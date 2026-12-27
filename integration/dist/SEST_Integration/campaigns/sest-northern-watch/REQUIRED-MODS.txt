@@ -6,10 +6,9 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (30): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (28): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a model a unit draws             <<E-3G>>
-  3416372890    a weapon a loadout hangs         Apex Predators MIG-29A & F-16A
   3602046770    a model a unit draws             Boeing P-8 Poseidon
   3850035178    a unit a mission places          Cruise Ships & Liners
   3606134711    a weapon a loadout hangs         Custom Loadout Editor
@@ -31,7 +30,6 @@ across every campaign in the pack.
   3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
   3434072450    a unit a mission places          Sukhoi Flanker Family (苏霍伊侧卫家族)
   3732654992    a unit a mission places          THE REDFOR MOD
-  3395022688    a weapon a loadout hangs         Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
   3606774881    a weapon a loadout hangs         U.S. Navy 2027 Capabilities mod
   3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
                                                    asked for by: Euromod - Modern Royal Australian Navy Mod
@@ -58,7 +56,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (212): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (214): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -72,6 +70,7 @@ shared file wins for the mods above.
   3461091581    Air Deck Operations Upgrade - Nimitz (2000s)
   3804868806    Anduril FQ-44 Fury US Navy Carrier Wingmen
   3819522350    Anduril Maritime Drones
+  3416372890    Apex Predators MIG-29A & F-16A
   3403993583    Armed Oil Rig with Helo MOD
   3502273861    ARRW (AGM-183)
   3774105087    Automatic SAR
@@ -259,6 +258,7 @@ shared file wins for the mods above.
   3491248180    The Royal Navy
   3509329205    TU-160 Blackjack
   3780118683    Tu-214R Family (图-214R家族)
+  3395022688    Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
   3411341227    Tu-95K-22 Bear G MOD
   3715323261    Tu-95MS (X-101)
   3486502935    Type 003 Fujian / Type 004 CVN Aircraft Carriers

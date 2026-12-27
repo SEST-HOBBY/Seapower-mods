@@ -1386,6 +1386,11 @@
       "mno_ko_cheonryong": {
         "Category": "ASM"
       },
+      "mno_lgm-30g": {
+        "WeaponCosts": "232057",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
       "mno_martlet": {
         "Category": "ASM"
       },
@@ -5932,6 +5937,10 @@
       },
       "ind_su-30mki": {
         "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      },
+      "ir_p-3f": {
+        "AircraftCosts": "36000000",
         "CurrentYearCost": "70000000"
       },
       "ir_su-35": {
@@ -15944,6 +15953,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "ir_p-3f",
+      "source": "usn_p-3c",
+      "origin": "mapping",
+      "basis": "The same P-3C airframe under Iran's flag (an alias of usn_p-3c); copies its estimate",
+      "fields": {
+        "AircraftCosts": "36000000",
+        "CurrentYearCost": "70000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -63408,6 +63428,48 @@
     },
     {
       "kind": "weapon",
+      "target": "mno_lgm-30g",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "WeaponCosts": "232057",
+        "CurrentYearCost": "2000000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "232057",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 1970,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "mno_martlet",
       "origin": "completion",
       "source": null,
@@ -86679,12 +86741,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2661,
-      "historical_known": 2661,
-      "current_known": 2661,
-      "sest_eligible": 176,
-      "sest_historical_known": 176,
-      "sest_current_known": 176,
+      "eligible": 2662,
+      "historical_known": 2662,
+      "current_known": 2662,
+      "sest_eligible": 189,
+      "sest_historical_known": 189,
+      "sest_current_known": 189,
       "unknown": []
     },
     "vessel": {
@@ -86697,12 +86759,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1065,
-      "historical_known": 1065,
-      "current_known": 1065,
-      "sest_eligible": 79,
-      "sest_historical_known": 79,
-      "sest_current_known": 79,
+      "eligible": 1066,
+      "historical_known": 1066,
+      "current_known": 1066,
+      "sest_eligible": 80,
+      "sest_historical_known": 80,
+      "sest_current_known": 80,
       "unknown": []
     },
     "land": {
@@ -104559,6 +104621,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_lgm-30g",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_lgm-30g.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "232057",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "anti-ship missile complete-round proxy",
+          "current": "anti-ship missile complete-round proxy"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "232057",
+          "current": "2000000",
+          "category": "ASM",
+          "source": null,
+          "basis": "anti-ship missile complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 1970,
+          "historical_basis": "configured service-year CPI model",
+          "confidence": "rough model",
+          "current_low": "1000000",
+          "current_high": "4000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "configured service-year CPI model",
+        "historical_reference_year": 1970,
+        "current_low": "1000000",
+        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -150173,8 +150273,8 @@
       {
         "kind": "weapon",
         "id": "wp_65-76",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_65-76.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_65-76.ini",
         "category": "Torpedo",
         "type": "Torpedo",
         "historical": "520000",
@@ -150695,8 +150795,8 @@
       {
         "kind": "weapon",
         "id": "wp_aa-10a",
-        "owner": "3416372890",
-        "path": "mods-source/3416372890/ammunition/wp_aa-10a.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_aa-10a.ini",
         "category": "AAM",
         "type": "Missile",
         "historical": "180000",
@@ -150887,8 +150987,8 @@
       {
         "kind": "weapon",
         "id": "wp_aa-11",
-        "owner": "3416372890",
-        "path": "mods-source/3416372890/ammunition/wp_aa-11.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_aa-11.ini",
         "category": "AAM",
         "type": "Missile",
         "historical": "100000",
@@ -151999,8 +152099,8 @@
       {
         "kind": "weapon",
         "id": "wp_as-14a",
-        "owner": "3451166840",
-        "path": "mods-source/3451166840/ammunition/wp_as-14a.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_as-14a.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "33000",
@@ -152415,8 +152515,8 @@
       {
         "kind": "weapon",
         "id": "wp_as-2",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_as-2.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_as-2.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "155000",
@@ -152487,8 +152587,8 @@
       {
         "kind": "weapon",
         "id": "wp_as-4",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_as-4.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_as-4.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "1930000",
@@ -152511,8 +152611,8 @@
       {
         "kind": "weapon",
         "id": "wp_as-4b",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_as-4b.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_as-4b.ini",
         "category": "Land Attack",
         "type": "Missile",
         "historical": "250000",
@@ -152535,8 +152635,8 @@
       {
         "kind": "weapon",
         "id": "wp_as-6",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_as-6.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_as-6.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "1930000",
@@ -155217,8 +155317,8 @@
       {
         "kind": "weapon",
         "id": "wp_rbk-250",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_rbk-250.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_rbk-250.ini",
         "category": "Bomb",
         "type": "Bomb",
         "historical": "4700",
@@ -157981,8 +158081,8 @@
       {
         "kind": "weapon",
         "id": "wp_ss-n-12",
-        "owner": "SEST_Replenishment",
-        "path": "integration/replenishment/SEST_Replenishment/ammunition/wp_ss-n-12.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_ss-n-12.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "1930000",
@@ -158139,8 +158239,8 @@
       {
         "kind": "weapon",
         "id": "wp_ss-n-19",
-        "owner": "SEST_Replenishment",
-        "path": "integration/replenishment/SEST_Replenishment/ammunition/wp_ss-n-19.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_ss-n-19.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "1930000",
@@ -158441,8 +158541,8 @@
       {
         "kind": "weapon",
         "id": "wp_ss-n-3",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_ss-n-3.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_ss-n-3.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "155000",
@@ -158513,8 +158613,8 @@
       {
         "kind": "weapon",
         "id": "wp_ss-n-7",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_ss-n-7.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_ss-n-7.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "155000",
@@ -158537,8 +158637,8 @@
       {
         "kind": "weapon",
         "id": "wp_ss-n-9",
-        "owner": "3395022688",
-        "path": "mods-source/3395022688/ammunition/wp_ss-n-9.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/wp_ss-n-9.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "155000",
@@ -199352,6 +199452,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ir_p-3f",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ir_p-3f.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "36000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_p-3c",
+          "current": "reviewed catalog mapping: usn_p-3c"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_p-3c; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -241052,17 +241176,17 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1460,
+      "weapon": 1462,
       "vessel": 218,
       "aircraft": 252,
       "land": 1231
     },
-    "known_fields_preserved": 7853,
+    "known_fields_preserved": 7855,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
       "Gun": 277,
-      "ASM": 438,
+      "ASM": 439,
       "AAM": 283,
       "Rocket": 43,
       "Pod": 270,
@@ -241148,7 +241272,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1063,
+      "Aircraft": 1064,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

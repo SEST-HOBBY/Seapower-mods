@@ -8225,6 +8225,15 @@
       ]
     },
     {
+      "name": "Bandar Abbas P-3F Orion detachment",
+      "side": "red",
+      "base": "ops_irn_bandar_abbas_air",
+      "type": "Air",
+      "units": [
+        "ir_p-3f x2"
+      ]
+    },
+    {
       "name": "RAF Lakenheath F-15E (492nd FS)",
       "side": "blue",
       "base": "ops_usa_lakenheath",
@@ -11408,6 +11417,7 @@
     "ins_sea_king_mk42c": 30,
     "iqaf_md500": 12,
     "ir_il-76md": 44,
+    "ir_p-3f": 104,
     "ir_su-35": 145,
     "irh_bell-212": 32,
     "iriaa_bell-212": 32,
@@ -24397,6 +24407,13 @@
       "side": "red",
       "nation": "Iran",
       "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ir_p-3f",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 1,
       "aircraft": true
     },
     {

@@ -6,12 +6,11 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (122): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (121): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a unit the player can buy        <<E-3G>>
   3459682829    a model a unit draws             A-10C
   3819522350    a unit a mission places          Anduril Maritime Drones
-  3416372890    a weapon a loadout hangs         Apex Predators MIG-29A & F-16A
   3403993583    a unit a mission places          Armed Oil Rig with Helo MOD
   3432668460    a unit a mission places          Auxilliary Merchant Pack
   3652097318    a weapon a loadout hangs         B-1B Lancer
@@ -136,7 +135,7 @@ across every campaign in the pack.
   3433957933    required by another mod          Virginia-, Seawolf-, and Ohio-class Submarines
                                                    asked for by: U.S. Navy 2027 Capabilities mod
 
-1b. ONLY FOR THE DISPATCHES (29): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
+1b. ONLY FOR THE DISPATCHES (30): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
 itself never loads them. Keep them installed anyway: SETUP checks every
 mod in LOAD-ORDER.txt and stops if one is missing.
 
@@ -145,6 +144,7 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3425450153    a squadron a flight comes from   AH-64 Apache
   3461091581    a unit a mission places          Air Deck Operations Upgrade - Nimitz (2000s)
   3804868806    a unit a mission places          Anduril FQ-44 Fury US Navy Carrier Wingmen
+  3416372890    a unit a mission places          Apex Predators MIG-29A & F-16A
   3502273861    a unit a mission places          ARRW (AGM-183)
   3558173926    a unit a mission places          David's Sling
   3448845252    a unit a mission places          F-117 Nighthawk

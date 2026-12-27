@@ -26,7 +26,7 @@ game runs. Nothing of Dynamic Campaign Mod is copied or shipped here:
 DynamicCampaignMod.dll stays its author's and comes from its own
 Workshop item.
 
-The 1233 encyclopedia pictures in ui/profiles/ are real
+The 1266 encyclopedia pictures in ui/profiles/ are real
 photographs from the MNO Gallery. Each carries its photographer
 and licence on the picture; the full credits, with sources, are
 in Gallery/PHOTO_CREDITS.txt.
@@ -112,14 +112,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-253 of the unit files here are another author's file with
+251 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 253 below
+every file of its kind in the collection, and the 251 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -460,8 +460,6 @@ listed whatever the percentage: they are still that author's.
 
   Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)  (workshop 3395022688)
        91%  ammunition/damage.ini
-       99%  ammunition/wp_ss-n-12.ini
-      100%  ammunition/wp_ss-n-19.ini
 
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
        98%  ammunition/plaaf_kd-88.ini
