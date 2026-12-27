@@ -1,10 +1,12 @@
 """MNO's lists of places for the mission editor's map (integration/editor-places).
 
-The lists are generated: from the GCO campaigns as the newest release record
-publishes them, from places.json, and from world.json (Natural Earth). These tests hold them to that source,
+The lists are generated: from the GCO campaigns as the pack ships them (the two
+regional ones, which it no longer does, as last published), from places.json,
+and from world.json (Natural Earth). These tests hold them to that source,
 to the form the editor's city loader reads, and to the rule MNO Runtime uses
 to tell a list of places from the game's other lists (EditorDefaultsRules,
-whose own test runs in the review suite on the same game files).
+whose own test runs in the review suite on the same game files). The names of
+the seas on MNO's map layer (seas.json, build_seas.py) are checked here too.
 """
 import json
 import sys
@@ -14,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "integration/editor-places"))
 import build_places  # noqa: E402
+import build_seas  # noqa: E402
 
 # The game's lists of places in 0.9.3-261216 (EditorDefaultsTests.GamePlaceLists).
 GAME_LISTS = ["asia_ports", "britishisles_cities", "cities", "middleeast_cities", "oceania_cities", "soviet_cities_west",
@@ -33,13 +36,11 @@ class Lists(unittest.TestCase):
                                  "Run: python3 integration/editor-places/build_places.py")
         self.assertEqual(sorted(p.name for p in build_places.OUT.glob("*")), sorted(self.files))
 
-    def test_the_bases_are_the_published_campaigns(self):
-        newest = max(v for f in build_places.RELEASES.iterdir() for v in [build_places.version(f)] if v)
+    def test_the_bases_are_the_campaigns_of_the_pack(self):
+        self.assertTrue((build_places.BUILT / build_places.CAMPAIGNS[0]).is_file(), "GCO is read as built here, not as last published")
         seen = {}
         for campaign in build_places.CAMPAIGNS:
-            raw, release = build_places.published(campaign)
-            self.assertEqual(tuple(int(x) for x in release.split(".")), newest, "the newest release record")
-            for base in json.loads(raw)["bases"]:
+            for base in json.loads(build_places.campaign_file(campaign))["bases"]:
                 seen[base["name"].strip()] = base
         shipped = {p[0]: p for key in ("naval-bases", "air-bases") for p in self.lists[key][1]}
         self.assertEqual(set(shipped), set(seen))
@@ -56,7 +57,7 @@ class Lists(unittest.TestCase):
         for name, lat, lon, _, _ in self.lists["cities"][1]:
             self.assertNotIn(name.lower(), {n for n, _, _ in game})
             self.assertFalse(any(build_places.km(lat, lon, a, o) < build_places.SAME_PLACE_KM for _, a, o in game), name)
-        world = json.loads(build_places.published(build_places.CAMPAIGNS[0])[0])
+        world = json.loads(build_places.campaign_file(build_places.CAMPAIGNS[0]))
         kept = {n for n, *_ in self.lists["cities"][1]}
         dropped = {c["name"] for c in world["keyCities"]} - kept
         self.assertIn("Sydney", dropped)            # oceania_cities
@@ -95,8 +96,31 @@ class Lists(unittest.TestCase):
         for point in data["points"]:
             self.assertTrue(point["source"].startswith(("Wikipedia: ", "Natural Earth: ")), point["name"])
         for must in ("Strait of Hormuz", "Bab-el-Mandeb Strait", "Suez Canal", "Strait of Malacca", "Taiwan Strait", "Luzon Strait",
-                     "Strait of Gibraltar", "Bosporus", "Panama Canal", "Bering Strait", "Denmark Strait", "Cape of Good Hope"):
+                     "Strait of Gibraltar", "Bosporus", "Panama Canal", "Kiel Canal", "Corinth Canal", "Kanmon Strait", "Bering Strait", "Denmark Strait", "Cape of Good Hope"):
             self.assertIn(must, {p["name"] for p in data["points"]})
+
+
+class Seas(unittest.TestCase):
+    def test_the_layers_names_are_a_fresh_build(self):
+        self.assertEqual(build_seas.OUTPUT.read_text(encoding="utf-8"), build_seas.render(), "Run: python3 integration/editor-places/build_seas.py")
+
+    def test_every_sea_is_named_once_and_no_point_is_a_sea(self):
+        seas = json.loads(build_seas.DATA.read_text(encoding="utf-8"))["seas"]
+        names = [s["name"] for s in seas]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertGreater(len(names), 80)
+        points = json.loads((build_places.HERE / "places.json").read_text(encoding="utf-8"))["points"]
+        self.assertFalse(set(names) & {p["name"] for p in points})
+        for sea in seas:
+            self.assertTrue(-90 <= sea["lat"] <= 90 and -180 <= sea["lon"] <= 180 and 0 <= sea["rank"] <= 4, sea)
+
+    def test_a_sea_that_gco_names_lies_where_gco_has_it(self):
+        labels = {s["text"]: s for s in json.loads(build_seas.CAMPAIGN.read_text(encoding="utf-8"))["labels"]}
+        shared = [s for s in json.loads(build_seas.DATA.read_text(encoding="utf-8"))["seas"] if s["name"] in labels]
+        self.assertGreater(len(shared), 10)
+        for sea in shared:
+            self.assertAlmostEqual(sea["lat"], labels[sea["name"]]["lat"], places=3, msg=sea["name"])
+            self.assertAlmostEqual((sea["lon"] - labels[sea["name"]]["lon"] + 180) % 360 - 180, 0, places=3, msg=sea["name"])
 
 
 class World(unittest.TestCase):
