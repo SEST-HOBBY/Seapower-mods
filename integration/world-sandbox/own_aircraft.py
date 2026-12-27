@@ -47,6 +47,11 @@ OWN = {
                        "and watches shipping in the North Sea, the Baltic and the North Atlantic.",
         "squadron": "P-8A MFG 3 'Graf Zeppelin',P-8A", "callsign": "Zeppelin",
         "livery": ("aircraft/P8_Poseidon/Upgrade/Liveries/", "USN.png"),
+        # The author's 65 t of fuel on the published empty weight is 49% over the
+        # maximum take-off weight, and in Northern Watch the US one stalled into the
+        # sea in a 4 g turn (27 Dec 2026). The figures are SEST Stat Fixes' for the
+        # other P-8As (PR 113), kept here so that this one never flies without them.
+        "keys": {"Performance": {"MaxFuel": "34096", "MaxG": "2.5"}},
     },
     "ger_f-35a": {
         "base": "raaf_f-35a", "nation": "Germany", "since": 2027,
@@ -65,8 +70,8 @@ OWN = {
         # Without the author's AntiArmor and AntiRunway fits: both are the MW-1
         # submunition dispenser, and Germany had destroyed its cluster
         # munitions by 25 November 2015 (its declaration to the Convention).
-        "loadouts": "Ferry,AntiShip,AntiShipHeavy,Strike,StrikeHeavy,StrikeLowAlt,StrikePrecision,"
-                    "StrikePrecisionHeavy",
+        "keys": {"WeaponSystems": {"AvailableLoadouts": "Ferry,AntiShip,AntiShipHeavy,Strike,StrikeHeavy,StrikeLowAlt,"
+                                                        "StrikePrecision,StrikePrecisionHeavy"}},
     },
     "ger_tornado_ecr": {
         "base": "am_tornado_ecr", "nation": "Germany", "since": 1996,
@@ -80,10 +85,10 @@ OWN = {
 
 
 def unit_text(a):
-    """The alias file: the base unit, and the fits offered where the nation's differ."""
+    """The alias file: the base unit, and the keys that differ from it."""
     text = f"#!alias aircraft/{a['base']}.ini\n"
-    if "loadouts" in a:
-        text += f"\n[WeaponSystems]\nAvailableLoadouts={a['loadouts']}\n"
+    for section, keys in a.get("keys", {}).items():
+        text += f"\n[{section}]\n" + "".join(f"{key}={value}\n" for key, value in keys.items())
     return text
 
 

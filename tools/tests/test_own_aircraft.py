@@ -48,7 +48,8 @@ class OwnAircraftTests(unittest.TestCase):
             self.assertEqual(text, own_aircraft.unit_text(a))
             self.assertTrue(text.startswith(f"#!alias aircraft/{a['base']}.ini\n"))
             fits = re.search(r"^AvailableLoadouts=([^\n#/]*)", b.text_of(a["base"]), re.M)[1].strip().split(",")
-            self.assertLessEqual(set(a.get("loadouts", fits[0]).split(",")), set(fits))
+            ours = a.get("keys", {}).get("WeaponSystems", {}).get("AvailableLoadouts", fits[0])
+            self.assertLessEqual(set(ours.split(",")), set(fits))
             rows = [r for r in self.world["catalogue"] if r["unit"] == uid]
             self.assertEqual([r["nation"] for r in rows], [a["nation"]])
             self.assertEqual(self.world["values"][uid], self.world["values"][a["base"]])
@@ -65,6 +66,15 @@ class OwnAircraftTests(unittest.TestCase):
                 mine = ours[p.name.replace(a["base"], uid, 1)].read_text(encoding="utf-8").split("\n")
                 self.assertEqual(mine[0], f"#!extend aircraft/{uid}.ini")
                 self.assertEqual(mine[2:], p.read_text(encoding="utf-8").split("\n")[1:])
+
+    def test_the_poseidon_takes_off_within_its_maximum_weight(self):
+        patch = (PACK / "aircraft_overwrite/ger_p-8a_SEST_stat.ini").read_text(encoding="utf-8")
+        empty = float(re.search(r"^EmptyMass=(\S+)", patch, re.M)[1])
+        text = (PACK / "aircraft/ger_p-8a.ini").read_text(encoding="utf-8")
+        fuel = float(re.search(r"^MaxFuel=(\S+)", text, re.M)[1])
+        # Full tanks and weapons cannot be carried together on the real one either.
+        self.assertLess(empty + fuel, 85820 * 1.15)
+        self.assertIn("\nMaxG=2.5\n", text)
 
     def test_the_luftwaffe_s_strike_aircraft_are_for_sale_and_for_the_start(self):
         mine = {r["unit"] for r in self.world["catalogue"] if r["nation"] == "Germany" and r.get("aircraft")}
