@@ -42,7 +42,8 @@ namespace Sest.RuntimeFixes;
 // (WorldSidesRules.cs), hands it to DCM's own reader and checks
 // (CampaignDefinition.FromText), and builds the page for it. Its id carries
 // the line-up, so DCM keeps its saves apart; line-ups with saves are offered
-// again by name. DCM 1.0.7 and later only; a fault here leaves the Blue or
+// again by name, and the first page has the saves of all of them
+// (WorldSavedGames.cs). DCM 1.0.7 and later only; a fault here leaves the Blue or
 // Red choice as it is.
 internal static class WorldSideChoice
 {
@@ -194,6 +195,7 @@ internal static class WorldSideChoice
         installed = true;
         Api.Hooks(show, typeof(WorldSideChoice), nameof(BeforeShow), nameof(AfterShow), HarmonyId, nameof(FinishShow));
         Api.Hooks(playerSide, typeof(WorldSideChoice), nameof(BeforePlayerSide), null, HarmonyId);
+        if (fromText != null) WorldSavedGames.Install(show.DeclaringType.Assembly);
         Api.Log("GCO side choice installed: Blue or Red on the start pages of " + GcoCampaigns.WorldTitle + ", " + GcoCampaigns.NorthernFlankTitle + " and " + GcoCampaigns.NorthernSeaRouteTitle + "; other campaigns' start pages unchanged");
     }
 
@@ -359,17 +361,23 @@ internal static class WorldSideChoice
     internal static object Make(string file, Dictionary<string, string> lineup) => Make(file, lineup, null);
 
     // joined: neutral countries that came into the war later (WorldNeutrals.cs);
-    // the id stays that of the line-up, and so do the saves.
-    internal static object Make(string file, Dictionary<string, string> lineup, Dictionary<string, string> joined)
+    // the id stays that of the line-up, and so do the saves. id: a save's own,
+    // which can be shorter than the line-up's code today (MakeFor).
+    internal static object Make(string file, Dictionary<string, string> lineup, Dictionary<string, string> joined, string id = null)
     {
         LoadWorld(file);
+        return MakeAs(lineup, id ?? (WorldSidesRules.Same(lineup, own) ? GcoCampaigns.World : GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup)), joined);
+    }
+
+    private static object MakeAs(Dictionary<string, string> lineup, string id, Dictionary<string, string> joined = null)
+    {
         string text = worldText;
         if (joined?.Count > 0)
-            text = WorldSidesRules.Json(WorldSidesRules.WithJoined(World, lineup, joined, GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup)));
-        else if (!WorldSidesRules.Same(lineup, own))
+            text = WorldSidesRules.Json(WorldSidesRules.WithJoined(World, lineup, joined, id));
+        else if (id != GcoCampaigns.World)
         {
             var root = World();
-            WorldSidesRules.Apply(root, lineup, GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup));
+            WorldSidesRules.Apply(root, lineup, id);
             text = WorldSidesRules.Json(root);
         }
         var args = fromText.GetParameters().Select(p => p.HasDefaultValue ? p.DefaultValue : null).ToArray();
@@ -402,6 +410,38 @@ internal static class WorldSideChoice
         var root = StormSidecar.ParseJson(text) as Dictionary<string, object> ?? throw new FormatException("campaign.json is not a JSON object");
         own = WorldSidesRules.Own(root);
         worldText = text; worldFile = file;
+    }
+
+    // ---- For the saved games of the first page (WorldSavedGames.cs) -------
+
+    internal static bool MakingPage(object definition) =>
+        building && fromText != null && ReferenceEquals(definition, campaign) && GcoCampaigns.IsWorld(definitionId.GetValue(definition) as string);
+
+    internal static void Read(object definition) => LoadWorld(filePath.GetValue(definition) as string);
+
+    // The nations of a campaign id of GCO's; null for any other id. After Read.
+    private static Dictionary<string, string> Nation(string id) =>
+        id == GcoCampaigns.World ? own : GcoCampaigns.IsLineup(id) ? WorldSidesRules.Decode(id.Substring(GcoCampaigns.LineupPrefix.Length), own) : null;
+
+    internal static bool CanMake(string id) => Nation(id) != null;
+
+    // A save of GCO's, but not of the campaign in hand.
+    internal static bool Another(object definition, string id) =>
+        definition != null && GcoCampaigns.IsWorld(id) && definitionId.GetValue(definition) is string now && now != id && GcoCampaigns.IsWorld(now);
+
+    // The campaign of a save. It keeps the save's own id, also when a nation
+    // has joined GCO since and the line-up's code would now be longer.
+    internal static object MakeFor(object definition, string id)
+    {
+        Read(definition);
+        return MakeAs(Nation(id) ?? throw new FormatException("no choice of nations in " + id), id);
+    }
+
+    internal static string TitleOf(object definition, string id)
+    {
+        if (!Another(definition, id)) return null;
+        Read(definition);
+        return Nation(id) is Dictionary<string, string> lineup ? Title(lineup) : null;
     }
 
     private static void AddLineup(object definition, StackPanel column, int at)
@@ -468,12 +508,13 @@ internal static class WorldSideChoice
             open ? null : "Put each nation on Blue, on Red, or leave it neutral.", () => { open = !open; note = null; Fill(panel); }));
         if (!ours) bar.Children.Add(Key("GCO's own sides", "#FF1C2328", "#FF8A949A", "Back to the sides Global Command Operations comes with.", () => Use(own, panel)));
         foreach (var kept in Kept())
-            bar.Children.Add(Key("Your saves: " + kept.Key, "#FF1C2328", "#FF8A949A", "Opens this line-up, with its own saved games.", () => Use(kept.Value, panel)));
+            bar.Children.Add(Key("Your saves: " + kept.Key, "#FF1C2328", "#FF8A949A", WorldSavedGames.On ? "Builds this page for these sides." : "Opens this line-up, with its own saved games.", () => Use(kept.Value, panel)));
         panel.Children.Add(bar);
         if (note != null) panel.Children.Add(Words(note, 12.5f, "#FFFFC46B"));
         if (!open) return;
 
-        panel.Children.Add(Words("Click a nation to change it: Blue, Red, Neutral. A neutral nation stays out of the war unless one side wins it over. Saved games are kept apart for each line-up."));
+        panel.Children.Add(Words("Click a nation to change it: Blue, Red, Neutral. A neutral nation stays out of the war unless one side wins it over. " +
+            (WorldSavedGames.On ? "Continue and Load on the first page have the saved games of every line-up." : "Saved games are kept apart for each line-up.")));
         var list = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 0f, 28f, 0f) };
         foreach (string nation in own.Keys.OrderBy(WorldSidesRules.Name, StringComparer.Ordinal))
         {

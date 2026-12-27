@@ -205,8 +205,8 @@ internal static class WorldNeutrals
 
     private static object Campaign(object definition, Dictionary<string, string> joined)
     {
-        string file = definitionFile.GetValue(definition) as string;
-        return WorldSideChoice.Make(file, WorldSideChoice.StartOf(file, definitionId.GetValue(definition) as string), joined);
+        string file = definitionFile.GetValue(definition) as string, id = definitionId.GetValue(definition) as string;
+        return WorldSideChoice.Make(file, WorldSideChoice.StartOf(file, id), joined, id);
     }
 
     // DCM goes on with the campaign it asked the save to be read for; the state
