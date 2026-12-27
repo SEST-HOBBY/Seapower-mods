@@ -3441,6 +3441,7 @@
       "faction": "utility",
       "type": "framework",
       "status": "active",
+      "captured": false,
       "requires": [
         "rats-keel (a Keel mod: Controls.dll 0.4.0)"
       ],
@@ -3455,6 +3456,7 @@
       "faction": "utility",
       "type": "framework",
       "status": "active",
+      "captured": false,
       "requires": [
         "controls-and-settings ([Keel] Requires=3839698527)",
         "rats-keel (a Keel mod: UNREP.dll 0.2.20 with YamlDotNet)"
@@ -3586,6 +3588,7 @@
       "faction": "utility",
       "type": "patch",
       "status": "active",
+      "captured": false,
       "requires": [
         "ct-unrep (3817593145, [Keel] Requires; UNREP 0.2.15 or later)"
       ],
@@ -3756,6 +3759,7 @@
       "faction": "utility",
       "type": "framework",
       "status": "active",
+      "captured": false,
       "requires": [
         "dynamic-campaign-mod"
       ],
@@ -3770,6 +3774,7 @@
       "faction": "utility",
       "type": "framework",
       "status": "active",
+      "captured": false,
       "requires": [
         "dynamic-campaign-mod"
       ],
