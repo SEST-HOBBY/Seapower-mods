@@ -32,6 +32,11 @@ namespace Sest.UiFixes
         static float nextUiTick;
         static string preferencePath;
 
+        // Group Manager is bound: its layout is one of the choices, and this
+        // class has the button. BoardChosen: MNO's own layout (FormationBoard).
+        internal static bool Installed { get; private set; }
+        internal static bool BoardChosen { get { return loaded && mode.Mno; } }
+
         sealed class Entry
         {
             internal GameWindow Window;
@@ -131,7 +136,8 @@ namespace Sest.UiFixes
                     postfix: new HarmonyMethod(typeof(FormationUiMode), nameof(AfterPluginTick)) { priority = Priority.Last });
                 harmony.Patch(tools.GetMethod("RefreshAppearance", All),
                     prefix: new HarmonyMethod(typeof(FormationUiMode), nameof(KeepToolbarVisible)));
-                ContactsFix.Log("Formation UI mode control installed: cached Stock UI / Enhanced UI controls; mission/host/template invalidation, map grouping retained.");
+                ContactsFix.Log("Formation UI mode control installed: cached Enhanced UI / MNO UI / Stock UI controls; mission/host/template invalidation, map grouping retained.");
+                Installed = true;
                 FormationLandFilter.Install(controller, bar, tools);
             }
             catch (Exception error)
@@ -181,7 +187,11 @@ namespace Sest.UiFixes
         {
             if (loaded) return;
             loaded = true;
-            try { mode.Restore(File.Exists(preferencePath) ? File.ReadAllText(preferencePath) : null); }
+            try
+            {
+                mode.Restore(File.Exists(preferencePath) ? File.ReadAllText(preferencePath) : null);
+                if (mode.Mno && !FormationBoard.Available) mode.Restore("stock");
+            }
             catch (Exception error) { Warn("Could not read UI choice; enhanced layout retained", error); }
         }
 
@@ -199,18 +209,20 @@ namespace Sest.UiFixes
         // grouping. Gate just SquadManagerController.Tick when stock is selected.
         public static bool BeforePanelTick(object __instance, MainGameViewModel __0)
         {
-            bool previous = mode.Stock;
+            var previous = mode.Layout;
             try
             {
                 if (!Ready || __0 == null) return true;
                 LoadPreference();
-                previous = mode.Stock;
+                previous = mode.Layout;
                 var entry = entries.GetValue(__instance, _ => new Entry());
                 var bar = ReferenceEquals(controllerMainField.GetValue(__instance), __0) ? barField.GetValue(__instance) : null;
                 GameWindow window = ResolveWindow(__0, entry, bar);
                 if (window != null && window.Maximized && mode.Pending.HasValue)
                     return !mode.Stock; // Keep a request pending until the window is restored.
                 bool changed = mode.Commit();
+                // The game's own contents go back in before Group Manager reads them.
+                if (!mode.Mno) FormationBoard.Detach();
                 if (changed && !mode.Stock && window != null)
                 {
                     entry.Stock = Placement.Capture(window);
@@ -244,7 +256,7 @@ namespace Sest.UiFixes
             }
             catch (Exception error)
             {
-                mode.Restore(previous ? "stock" : "enhanced");
+                mode.Restore(FormationModeState.Encode(previous));
                 Warn("Formation layout switch failed; previous mode retained", error);
                 return !mode.Stock;
             }
@@ -341,10 +353,12 @@ namespace Sest.UiFixes
                 bool compact = !mode.Stock && Valid(window.ActualWidth) && window.ActualWidth < (FormationLandFilter.Active ? 282 : 240);
                 float buttonWidth = compact ? 32 : 88;
                 if (entry.Button.Width != buttonWidth) entry.Button.Width = buttonWidth;
-                string label = compact ? "UI" : (mode.Stock ? "Enhanced UI" : "Stock UI");
+                string label = compact ? "UI" : FormationModeState.Label(NextLayout);
                 if (!Equals(entry.Button.Content, label)) entry.Button.Content = label;
                 string tip = window.Maximized ? "Restore the window before switching its layout" :
-                    (mode.Stock ? "Switch to the enhanced Formation Manager" : "Restore the original Formation Manager; map icon grouping stays as configured");
+                    NextLayout == FormationLayout.Enhanced ? "Switch to Group Manager's enhanced Formation Manager" :
+                    NextLayout == FormationLayout.Mno ? "Switch to MNO's Formation Manager; map icon grouping stays as configured" :
+                    "Restore the original Formation Manager; map icon grouping stays as configured";
                 if (!Equals(entry.Button.ToolTip, tip)) entry.Button.ToolTip = tip;
                 if (entry.Button.IsEnabled == window.Maximized) entry.Button.IsEnabled = !window.Maximized;
                 if (entry.PendingPlacement != null && (mode.Stock || bar != null))
@@ -357,9 +371,15 @@ namespace Sest.UiFixes
             catch (Exception error) { Warn("Formation UI control could not be refreshed", error); }
         }
 
+        // Enhanced, MNO, stock and round again; MNO's is left out when it did not start.
+        static FormationLayout NextLayout
+        {
+            get { return mode.Next == FormationLayout.Mno && !FormationBoard.Available ? FormationLayout.Stock : mode.Next; }
+        }
+
         static void OnToggle(object sender, RoutedEventArgs args)
         {
-            mode.Toggle(); // Never detach or rebuild a template during a routed click.
+            mode.Request(NextLayout); // Never detach or rebuild a template during a routed click.
             args.Handled = true;
         }
 
@@ -384,6 +404,7 @@ namespace Sest.UiFixes
             entries = new ConditionalWeakTable<object, Entry>();
             nextUiTick = 0;
             FormationLandFilter.Clear();
+            FormationBoard.Clear();
         }
 
         static GameWindow ResolveWindow(MainGameViewModel main, Entry entry, object bar)
@@ -396,7 +417,7 @@ namespace Sest.UiFixes
                 () => Walk(root).OfType<GameWindow>().FirstOrDefault(w => ReferenceEquals(w.DataContext, main.FormationManager)));
         }
 
-        static IEnumerable<DependencyObject> Walk(DependencyObject root)
+        internal static IEnumerable<DependencyObject> Walk(DependencyObject root)
         {
             if (root == null) yield break;
             var queue = new Queue<DependencyObject>(); queue.Enqueue(root);
