@@ -2,11 +2,11 @@
 """Cut SEST's painted portrait sheets into GCO's commander portraits.
 
 A sheet is a picture with rows of seven painted officers on a plain dark
-background, one nation a row, with two women in each row. This finds the
+background, as a rule one nation a row with two women in it. This finds the
 cells by that background, cuts the largest 4:5 box from the top of each (the
 cap stays whole, the loss is at the chest), scales it to 384 x 480 like
 Dynamic Campaign Mod's portraits and writes mno_<navy>_<nn>.jpg, nn being the
-place in the row. JPEG, not PNG: a painted face is 60 KB instead of 350 KB and
+officer's place in the nation's row. JPEG, not PNG: a painted face is 60 KB instead of 350 KB and
 looks the same at this size.
 
 gco_commanders/sheets.json lists the sheets in use and what is in them. The
@@ -34,7 +34,14 @@ runs into the wreath, give two boxes in a list. "marks": lines
 "boards": for a dark jacket whose navy wears its rank on the sleeve, both
 shoulders as {"edge": [[x, y], ...], "depth": n}: the jacket's upper edge from
 left to right and how far below it the shoulder board's gold reaches, which is
-painted over with the jacket's cloth.
+painted over with the jacket's cloth. "stars": the box round a mark inside the
+red star of a cap badge, which is painted over with the star's red.
+
+A row of officers from several nations, made to fill gaps or to replace single
+faces, has "faces" where the others have "navy": [navy, place] for each of the
+seven, the place being the one the officer takes in that nation's own row.
+Everything else in such a row goes by where the officer stands on the sheet.
+The nation's own row must have the replaced place under "skip".
 """
 import argparse
 import hashlib
@@ -159,6 +166,22 @@ def without_mark(face, line):
     return face
 
 
+def red(pixel):
+    return pixel[0] > 90 and pixel[1] < 50
+
+
+def without_star_mark(face, box):
+    """Paint a mark inside a red star over with the red round it. box: [left, top, right, bottom) in the finished picture."""
+    left, top, right, bottom = box
+    pixels = face.load()
+    mark = {(x, y) for y in range(top, bottom) for x in range(left, right)}
+    ring = [p for p in round_about(mark, 1) - mark if red(pixels[p])]
+    if len(ring) < (right - left + bottom - top) or all(red(pixels[p]) for p in mark):
+        raise ValueError(f"no mark in a red star in {box}")
+    fill(face, mark, ring)
+    return face
+
+
 def golden(pixel):
     red, green, blue = pixel
     return red - blue > 42 and green - blue > 16 and red - green < 75
@@ -191,7 +214,7 @@ def without_board(face, edge, depth):
     return face
 
 
-def picture(image, crop, crowns=(), marks=(), boards=()):
+def picture(image, crop, crowns=(), marks=(), boards=(), stars=()):
     x, y, w, h = crop
     face = image.crop((x, y, x + w, y + h)).resize(SIZE, Image.LANCZOS)
     for box in crowns:
@@ -200,9 +223,17 @@ def picture(image, crop, crowns=(), marks=(), boards=()):
         face = without_mark(face, line)
     for board in boards:
         face = without_board(face, board["edge"], board["depth"])
+    for box in stars:
+        face = without_star_mark(face, box)
     out = io.BytesIO()
     face.save(out, "JPEG", quality=90, subsampling=0, optimize=True)
     return out.getvalue()
+
+
+def faces_of(row):
+    """(where the officer stands on the sheet, navy, place in the navy's own row) for each face of a row in use."""
+    faces = row.get("faces") or [[row["navy"], place] for place in range(1, COLUMNS + 1)]
+    return [(at, navy, place) for at, (navy, place) in enumerate(faces, 1) if str(at) not in row.get("skip", {})]
 
 
 def cut(data, sheet):
@@ -212,25 +243,25 @@ def cut(data, sheet):
     for row, found in zip(sheet["rows"], cells(image, len(sheet["rows"]))):
         if row is None:
             continue
-        for place, cell in enumerate(found, 1):
-            if str(place) in row.get("skip", {}):
-                continue
-            crop = crop_of(cell)
-            entry = {"file": f"mno_{row['navy']}_{place:02d}.jpg", "navy": row["navy"]}
-            if place in row.get("women", WOMEN):
+        for at, navy, place in faces_of(row):
+            crop = crop_of(found[at - 1])
+            entry = {"file": f"mno_{navy}_{place:02d}.jpg", "navy": navy}
+            if at in row.get("women", WOMEN):
                 entry["sex"] = "f"
             entry.update({"kind": "painting", "credit": CREDIT, "licence": LICENCE, "source": sheet["name"],
                           "sourceSha256": sheet["sha256"], "crop": crop})
-            crowns = row.get("crowns", {}).get(str(place), [])
+            crowns = row.get("crowns", {}).get(str(at), [])
             if crowns and not isinstance(crowns[0], list):
                 crowns = [crowns]
-            marks = row.get("marks", {}).get(str(place), [])
-            boards = row.get("boards", {}).get(str(place), [])
+            marks = row.get("marks", {}).get(str(at), [])
+            boards = row.get("boards", {}).get(str(at), [])
+            stars = [row["stars"][str(at)]] if str(at) in row.get("stars", {}) else []
             edits = [text for done, text in ((crowns, "royal crown painted out of the cap badge"), (marks, "cuts on the skin painted over"),
-                                             (boards, "shoulder boards painted out of the dark jacket")) if done]
+                                             (boards, "shoulder boards painted out of the dark jacket"),
+                                             (stars, "mark painted out of the cap badge's star")) if done]
             if edits:
                 entry["edited"] = "; ".join(edits)
-            made.append((entry, picture(image, crop, crowns, marks, boards)))
+            made.append((entry, picture(image, crop, crowns, marks, boards, stars)))
     return made
 
 
@@ -277,7 +308,7 @@ def main(argv=None):
     made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet)]
     names = [entry["file"] for entry, _ in made]
     if len(set(names)) != len(names):
-        raise SystemExit(f"cut_gco_sheet: a navy has two rows: {sorted({n for n in names if names.count(n) > 1})}")
+        raise SystemExit(f"cut_gco_sheet: two faces have the same navy and place: {sorted({n for n in names if names.count(n) > 1})}")
     before = json.loads(text)["portraits"]
     for p in before:
         if p["kind"] == "painting":

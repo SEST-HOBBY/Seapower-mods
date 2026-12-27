@@ -1,8 +1,9 @@
 # Weather in the mission editor
 
-For the update after MNO 1.2.5. Not run in the game yet: every claim below
-comes from the review tests under Mono (`placed-weather`, 182 checks) and from
-reading the game's code and mission files (0.9.3-261216b and 0.9.3-261116).
+WX symbols are in MNO since 1.2.7. The editor's own ice and weather map (the
+next section) is in MNO since 1.2.12, on the stable Public Beta (played on
+0.9.3-261216b, 27 December 2026; review tests `editor-sea-ice-and-weather` and
+`placed-weather`).
 
 The owner's ask (25 Dec 2026): bring MNO's weather into the scenario editor,
 in a way that is effective, enjoyable and realistic. His choices the same day:
@@ -10,12 +11,52 @@ weather zones drawn in the editor, the simplicity of one switch for detailed
 weather that is randomised or extrapolated instead of a single state for the
 whole operation, and historical data by region.
 
+## The editor's map: sea ice and weather
+
+The owner's ask (27 Dec 2026): turn the weather on in the editor and customise
+it, and see the world's sea ice for the date entered.
+
+The editor's globe draws two layers, both on when the editor opens:
+
+- **Sea ice** for the mission's date: the ice edge, the heavy pack (where
+  submarines cannot surface) and a fill by concentration, from the same model
+  that battles and the campaign map use. Change the date and the ice changes.
+  The cursor gives the concentration at a point.
+- **Weather.** From far out, the world on an example day for that date: rain
+  and snow (blue), thunderstorms (orange), fog (grey), gales of 34 knots and
+  more (purple outline). Zoomed in, the mission's own weather: your WX zones
+  where they stand at the hour shown, with an example of the day's random
+  showers and fog where those play, or the weather data set that covers the
+  mission.
+
+A small panel at the map's lower left, **Weather and sea ice**, has:
+
+| Button | What it does | Changes the mission |
+| --- | --- | --- |
+| Sea ice, Weather | Shows or hides the layer; remembered | No |
+| - 1 h, + 1 h, + 6 h | Steps up to 24 hours from the mission's start | No |
+| Another example | Draws another random day of the same kind | No |
+| Mission weather | Goes round automatic, detailed, historical, single | Yes: the WX switch label at the map centre |
+| Add Rain, Storms, Fog, Snow | Then click the map: a zone is placed there | Yes: a circle symbol |
+| Kind, Size, Moving, Speed | Shown for the weather zone selected in the editor | Yes: that symbol |
+
+The panel folds away by its title. Everything it writes is an ordinary map
+symbol, so it can also be typed, moved or deleted in the editor as before.
+
+What the example is and is not: a play draws its own random cells, so the
+showers shown are the right kind and number for the day, not the ones you will
+meet. Zones you draw are shown as they will play. Weather set by timed Set
+Weather triggers is not shown.
+
+The world view needs Dynamic Campaign Mod (its weather model) and MNO's world
+climate; without them only that part is missing.
+
 ## How it works for a mission author
 
 The editor already has **Map Symbols**: circles, ovals, rectangles, polygons,
 lines and labels you place on the map and give a text. MNO reads them. A
 symbol whose text starts with **WX** is weather; every other symbol is left
-alone. There is no new window to learn, the game keeps the symbols through its
+alone. The game keeps the symbols through its
 own saves, and a mission still opens for a player without MNO (the symbol is
 then only a drawing).
 
@@ -113,13 +154,16 @@ moving zone, so the still drawing is best left off there.
 - Not in Dynamic Campaign Mod battles (GCO): those have their own weather
   model and a generated mission has no author's symbols.
 - Areas of scattered cells work best within about 250 nm of the map centre.
-- There is no preview of the moving weather inside the editor: the shapes
-  themselves are the preview.
+- The editor's ice and weather map needs the beta build (261216). On the
+  default build its editor map is another one; the log says so in one line and
+  the editor is as the game made it.
+- Ice at a coast is drawn in steps: land is known to a quarter of a degree.
 
 ## Settings
 
 `[Runtime] PlacedWeather=1` (default, on in code). `0` ignores WX symbols.
-Add the line to `sest_runtime.ini` beside `MissionWeather` at integration.
+`[Runtime] EditorWeatherMap=1` (default, on in code). `0` leaves the editor's
+map as the game draws it.
 
 ## Files
 
@@ -130,6 +174,11 @@ Add the line to `sest_runtime.ini` beside `MissionWeather` at integration.
 - `runtime/MissionWeather.cs`, `MetocService.cs`, `RuntimeFixesMod.cs`: the
   game binding, the historical switch, the setting.
 - `tests/PlacedWeatherTests.cs`, in `run-review-tests.sh` as `placed-weather`.
+- `runtime/EditorWeatherMap.cs`: the editor's layers and panel;
+  `runtime/EditorMapRules.cs` their pure part; `runtime/EditorLandMask.g.cs`
+  the polar land, made by `tools/make_polar_land_mask.py` from Natural Earth
+  (public domain); `tests/EditorMapTests.cs`, in `run-review-tests.sh` as
+  `editor-sea-ice-and-weather`.
 - `tools/make_placed_weather_test.py`: makes a test mission with five zones.
 
 ## Game facts this rests on

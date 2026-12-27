@@ -170,27 +170,25 @@ class GcoCommanders(unittest.TestCase):
         expected = {}
         for sheet in book["sheets"]:
             for row in filter(None, sheet["rows"]):
-                self.assertLessEqual(set(row), {"navy", "women", "skip", "crowns", "marks", "boards"})
-                for place in range(1, 8):
-                    if str(place) not in row.get("skip", {}):
-                        expected[f"mno_{row['navy']}_{place:02d}.jpg"] = (
-                            row["navy"], sheet["name"], sheet["sha256"], place in row.get("women", [6, 7]), str(place) in {**row.get("crowns", {}), **row.get("marks", {}), **row.get("boards", {})})
+                self.assertLessEqual(set(row), {"navy", "faces", "women", "skip", "crowns", "marks", "boards", "stars"})
+                self.assertEqual(("navy" in row) + ("faces" in row), 1)
+                edited = {at for edit in ("crowns", "marks", "boards", "stars") for at in row.get(edit, {})}
+                faces = row.get("faces") or [[row["navy"], place] for place in range(1, 8)]
+                self.assertEqual(len(faces), 7)
+                for at, (navy, place) in enumerate(faces, 1):
+                    if str(at) not in row.get("skip", {}):
+                        name = f"mno_{navy}_{place:02d}.jpg"
+                        self.assertNotIn(name, expected)
+                        expected[name] = (navy, sheet["name"], sheet["sha256"], at in row.get("women", [6, 7]), str(at) in edited)
         painted = {p["file"]: (p["navy"], p["source"], p["sourceSha256"], p.get("sex") == "f", "edited" in p)
                    for p in spec["portraits"] if p["kind"] == "painting"}
         self.assertEqual(painted, expected)
         campaign = json.loads((ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(encoding="utf-8"))
         navy_of = {n: v["id"] for v in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"] + spec["addNavies"] for n in v["nations"]}
         nations = {n for side in campaign["sides"] for n in side["nations"]}
-        # Singapore joined GCO after the sheets were made: its officers have the one
-        # portrait DCM ships for that navy. Take rsn out here when its row is cut.
-        without = {"rsn"}
-        self.assertEqual({navy_of.get(n, "soviet") for n in nations} - {p[0] for p in painted.values()}, without)
-        self.assertLessEqual({p[0] for p in painted.values()}, {navy_of.get(n, "soviet") for n in nations})
-        hidden = {h["file"] for h in spec["dcmPortraits"]["hide"]}
-        for navy in without:
-            theirs = [p["file"] for p in json.loads((DCM / "portraits/manifest.json").read_text(encoding="utf-8"))["portraits"]
-                      if p.get("navy") == navy and p["file"] not in hidden]
-            self.assertTrue(theirs, f"{navy} has neither a painted face nor one of DCM's")
+        # Every nation has its seven officers (Russia wears DCM's Soviet navy, soviet).
+        self.assertEqual({p[0] for p in painted.values()}, {navy_of.get(n, "soviet") for n in nations})
+        self.assertEqual({len([p for p in painted.values() if p[0] == navy]) for navy in {p[0] for p in painted.values()}}, {7})
 
     def test_cutting_a_sheet(self):
         from PIL import Image, ImageDraw
@@ -207,6 +205,12 @@ class GcoCommanders(unittest.TestCase):
         self.assertEqual([p["file"] for p in made], [f"mno_plan_{n:02d}.jpg" for n in range(2, 8)])
         self.assertEqual([p["file"] for p in made if p.get("sex") == "f"], ["mno_plan_03.jpg"])
         self.assertEqual(made[0]["crop"][2] * 5, made[0]["crop"][3] * 4)
+        # A row of officers from several nations: each takes the place it is given in its own nation's row.
+        faces = [["uae", 1], ["plan", 5], ["uae", 6], ["rn", 2], ["rn", 3], ["rn", 4], ["rn", 5]]
+        mixed = [entry for entry, _ in cutter.cut(data.getvalue(), dict(sheet, rows=[None, {"faces": faces, "women": [3], "skip": {"7": "x"}}]))]
+        self.assertEqual([p["file"] for p in mixed], ["mno_uae_01.jpg", "mno_plan_05.jpg", "mno_uae_06.jpg", "mno_rn_02.jpg", "mno_rn_03.jpg", "mno_rn_04.jpg"])
+        self.assertEqual([p["navy"] for p in mixed if p.get("sex") == "f"], ["uae"])
+        self.assertEqual([p["crop"] for p in mixed[1:]], [p["crop"] for p in made[:5]])
         with self.assertRaises(ValueError):
             cutter.cut(data.getvalue(), dict(sheet, rows=[None, None, {"navy": "plan"}]))
         text = '{\n  "portraits": [\n    {"file": "a"}\n  ],\n  "x": 1\n}\n'
@@ -226,6 +230,18 @@ class GcoCommanders(unittest.TestCase):
         self.assertEqual(after.crop((0, 0, 384, 46)).tobytes(), before.crop((0, 0, 384, 46)).tobytes())
         with self.assertRaises(ValueError):
             cutter.without_crown(after, [175, 46, 206, 73])
+
+    def test_painting_out_a_mark_in_a_star(self):
+        from PIL import Image, ImageDraw
+        face = Image.new("RGB", build.SIZE, (20, 20, 22))
+        draw = ImageDraw.Draw(face)
+        draw.rectangle((180, 110, 204, 134), fill=(160, 24, 18))  # the star
+        plain = face.copy()
+        draw.rectangle((188, 118, 194, 124), fill=(230, 150, 110))  # the mark
+        self.assertEqual(cutter.without_star_mark(face, [186, 116, 197, 127]).tobytes(), plain.tobytes())
+        for box in ([186, 116, 197, 127], [20, 20, 30, 30]):  # nothing left to paint out; no star there
+            with self.assertRaises(ValueError):
+                cutter.without_star_mark(face, box)
 
     def test_painting_out_a_shoulder_board(self):
         from PIL import Image, ImageDraw

@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2649 | 2649 | 2649 |
+| weapon | 2650 | 2650 | 2650 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1026 | 1026 | 1026 |
+| aircraft | 1028 | 1028 | 1028 |
 | land | 629 | 629 | 629 |
 
-Preserved 7754 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
+Preserved 7760 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1272,6 +1272,7 @@ Preserved 7754 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `spa_brp-250` | Bomb | 700 | 3000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_brps-250` | Bomb | 700 | 3000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_brps-500` | Bomb | 700 | 3000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `spa_cal_03in` | Gun | 0.1 | 0.9 | historical: existing usable value preserved (reviewed catalog mapping: usa_cal_03in); current: existing usable value preserved (reviewed catalog mapping: usa_cal_03in) | counted |
 | `spa_cal_105mm` | Gun | 220 | 1500 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_cal_120mm` | Gun | 320 | 2700 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_cal_203mm` | Gun | 550 | 6300 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4524,6 +4525,8 @@ Preserved 7754 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `spa_f104g` | Aircraft | 2000000 | 16000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_f1c` | Aircraft | 5000000 | 25000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_f1e` | Aircraft | 5000000 | 25000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `spa_ha-200` | Aircraft | 166000 | 1875351 | historical: existing usable value preserved (SEST checked research: Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price); current: existing usable value preserved (SEST checked research: Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price) | counted |
+| `spa_ha-220` | Aircraft | 166000 | 1875351 | historical: existing usable value preserved (SEST checked research: Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price); current: existing usable value preserved (SEST checked research: Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price) | counted |
 | `spa_md500` | Aircraft | 210000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_mirage_iii` | Aircraft | 1500000 | 15000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `spa_p-3a` | Aircraft | 36000000 | 70000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

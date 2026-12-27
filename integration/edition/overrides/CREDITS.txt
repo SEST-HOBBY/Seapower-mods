@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.11: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
+MODERN NAVAL OPERATIONS 1.2.12: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -40,7 +40,7 @@ gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 (gco_briefing/charts.bin) are drawn by SEST from Natural Earth
 map data (naturalearthdata.com, public domain).
 
-The 294 painted commander portraits in gco_commanders were
+The 308 painted commander portraits in gco_commanders were
 generated with Google Gemini by SocRefleX27 / SEST-DEV. The
 officers are invented and show no real person.
 

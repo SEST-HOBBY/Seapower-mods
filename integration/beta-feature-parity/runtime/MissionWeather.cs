@@ -577,7 +577,7 @@ internal static class MissionWeather
 
     // ---- the day's weather (off the main thread) -------------------------------
 
-    private static Task<MissionWeatherRegime> DayRegime(double lat, double lon, DateTime start, int seed)
+    internal static Task<MissionWeatherRegime> DayRegime(double lat, double lon, DateTime start, int seed)
     {
         if (!WorldClimate.Ready || string.IsNullOrEmpty(pack)) return null;
         string file = Path.Combine(pack, "dynamic_campaigns", "sest-world-regions-2028", ClimateSidecar.FileName);
@@ -614,6 +614,50 @@ internal static class MissionWeather
                         n++;
                     }
             return new MissionWeatherRegime { Rain = rain / n, Fog = fog / n, Thunder = (double)storms / n, Source = "Dynamic Campaign Mod weather with MNO's world climate" };
+        });
+    }
+
+    // The world's weather at one hour, on EditorWorldWeather's lattice, from
+    // the same model and climate (EditorWeatherMap.cs draws it on the mission
+    // editor's globe). Null when Dynamic Campaign Mod or the climate is not there.
+    internal static Task<EditorWorldWeather> WorldWeather(DateTime utc, int seed)
+    {
+        if (!WorldClimate.Ready || string.IsNullOrEmpty(pack)) return null;
+        string file = Path.Combine(pack, "dynamic_campaigns", "sest-world-regions-2028", ClimateSidecar.FileName);
+        var dcm = File.Exists(file) ? DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession") : null;
+        if (dcm == null) return null;
+        return System.Threading.Tasks.Task.Run(() =>
+        {
+            var spec = ClimateSidecar.Parse(File.ReadAllText(file), out string error) ?? throw new InvalidDataException(ClimateSidecar.FileName + ": " + error);
+            return SampleWorld(dcm, WorldClimate.Build(spec, 0, out _), utc, seed);
+        });
+    }
+
+    internal static EditorWorldWeather SampleWorld(Assembly dcm, object theatre, DateTime utc, int seed)
+    {
+        var modelType = dcm.GetType("DynamicCampaignMod.Core.Sim.WeatherModel", true);
+        var boundsType = dcm.GetType("DynamicCampaignMod.Core.Data.GeoBounds", true);
+        var pointType = dcm.GetType("DynamicCampaignMod.Core.Geo.GeoPoint", true);
+        var bounds = Activator.CreateInstance(boundsType);
+        boundsType.GetField("latMin").SetValue(bounds, -85.0);
+        boundsType.GetField("latMax").SetValue(bounds, 85.0);
+        boundsType.GetField("lonMin").SetValue(bounds, -180.0);
+        boundsType.GetField("lonMax").SetValue(bounds, 180.0);
+        var ctor = modelType.GetConstructor(new[] { theatre.GetType(), typeof(int), boundsType }) ?? throw new MissingMethodException("WeatherModel(WeatherTheatre, int, GeoBounds)");
+        object model = ctor.Invoke(new[] { theatre, (object)seed, bounds });
+        var at = modelType.GetMethod("At", new[] { pointType, typeof(DateTime) }) ?? throw new MissingMethodException("WeatherModel.At(GeoPoint, DateTime)");
+        var point = pointType.GetConstructor(new[] { typeof(double), typeof(double) }) ?? throw new MissingMethodException("GeoPoint(double, double)");
+        FieldInfo F(string name) => at.ReturnType.GetField(name) ?? throw new MissingFieldException("WeatherSample." + name);
+        FieldInfo rain = F("Rain"), snow = F("Snow"), storm = F("Thunderstorm"), fog = F("Fog"), wind = F("WindKnots"), from = F("WindFromDeg"), sea = F("SeaState");
+        object when = DateTime.SpecifyKind(utc, DateTimeKind.Utc);
+        return new EditorWorldWeather((lat, lon) =>
+        {
+            object s = at.Invoke(model, new[] { point.Invoke(new object[] { lat, lon }), when });
+            return new WorldPoint
+            {
+                Rain = (bool)rain.GetValue(s), Snow = (bool)snow.GetValue(s), Thunder = (bool)storm.GetValue(s), Fog = (bool)fog.GetValue(s),
+                WindKn = (double)wind.GetValue(s), WindFromDeg = (double)from.GetValue(s), SeaState = (int)sea.GetValue(s),
+            };
         });
     }
 

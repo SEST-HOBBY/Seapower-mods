@@ -15621,6 +15621,24 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/spa_ha-200": {
+   "unit": "spa_ha-200",
+   "supplier": "3630495619",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/spa_ha-220": {
+   "unit": "spa_ha-220",
+   "supplier": "3630495619",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/spa_md500": {
    "unit": "spa_md500",
    "supplier": "3630495619",
@@ -20140,8 +20158,8 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3485,
-  "units_from_required_items": 1989,
+  "units_named": 3487,
+  "units_from_required_items": 1991,
   "names_that_are_not_units": 196,
   "suppliers": 195
  },

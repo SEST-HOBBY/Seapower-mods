@@ -206,6 +206,11 @@
         "CurrentYearCost": "2500000",
         "Category": "AAM"
       },
+      "spa_cal_03in": {
+        "WeaponCosts": "0.1",
+        "CurrentYearCost": "0.9",
+        "Category": "Gun"
+      },
       "su_as-17a_lqs": {
         "WeaponCosts": "350000",
         "CurrentYearCost": "1000000",
@@ -5892,6 +5897,14 @@
       "s-70b-2_seahawk": {
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
+      },
+      "spa_ha-200": {
+        "AircraftCosts": "166000",
+        "CurrentYearCost": "1875351"
+      },
+      "spa_ha-220": {
+        "AircraftCosts": "166000",
+        "CurrentYearCost": "1875351"
       },
       "swe_loyaleye": {
         "AircraftCosts": "12000000",
@@ -18273,6 +18286,66 @@
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "spa_ha-200",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+      "fields": {
+        "AircraftCosts": "166000",
+        "CurrentYearCost": "1875351"
+      },
+      "estimate": {
+        "historical": "166000",
+        "historical_year": "1960",
+        "historical_method": "comparable recent purchase",
+        "current": "1875351",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: T-37B unit cost, a secondary source, taken as 1960. Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 1.88M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Cessna T-37B (read as search excerpt, 27 Dec 2026)",
+          "url": "https://pilotfriend.com/photo_albums/timeline/postwar_mil/2/29.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "spa_ha-220",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+      "fields": {
+        "AircraftCosts": "166000",
+        "CurrentYearCost": "1875351"
+      },
+      "estimate": {
+        "historical": "166000",
+        "historical_year": "1960",
+        "historical_method": "comparable recent purchase",
+        "current": "1875351",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: T-37B unit cost, a secondary source, taken as 1960. Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 1.88M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Cessna T-37B (read as search excerpt, 27 Dec 2026)",
+          "url": "https://pilotfriend.com/photo_albums/timeline/postwar_mil/2/29.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
     },
@@ -69288,6 +69361,18 @@
     },
     {
       "kind": "weapon",
+      "target": "spa_cal_03in",
+      "source": "usa_cal_03in",
+      "origin": "mapping",
+      "basis": "7.62mm machine-gun round of the HA-200 and HA-220: same calibre as usa_cal_03in; author gun762 model estimate",
+      "fields": {
+        "WeaponCosts": "0.1",
+        "CurrentYearCost": "0.9",
+        "Category": "Gun"
+      }
+    },
+    {
+      "kind": "weapon",
       "target": "spa_ef2000_fueltank",
       "origin": "completion",
       "source": null,
@@ -85523,9 +85608,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2649,
-      "historical_known": 2649,
-      "current_known": 2649,
+      "eligible": 2650,
+      "historical_known": 2650,
+      "current_known": 2650,
       "sest_eligible": 158,
       "sest_historical_known": 158,
       "sest_current_known": 158,
@@ -85541,9 +85626,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1026,
-      "historical_known": 1026,
-      "current_known": 1026,
+      "eligible": 1028,
+      "historical_known": 1028,
+      "current_known": 1028,
       "sest_eligible": 39,
       "sest_historical_known": 39,
       "sest_current_known": 39,
@@ -120616,6 +120701,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "spa_cal_03in",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/ammunition/spa_cal_03in.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "0.1",
+        "current": "0.9",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usa_cal_03in",
+          "current": "reviewed catalog mapping: usa_cal_03in"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usa_cal_03in; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -206410,6 +206519,54 @@
       },
       {
         "kind": "aircraft",
+        "id": "spa_ha-200",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/aircraft/spa_ha-200.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "166000",
+        "current": "1875351",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+          "current": "SEST checked research: Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price; original reference-year basis retained",
+        "historical_reference_year": "1960",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "spa_ha-220",
+        "owner": "3630495619",
+        "path": "mods-source/3630495619/aircraft/spa_ha-220.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "166000",
+        "current": "1875351",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+          "current": "SEST checked research: Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price; original reference-year basis retained",
+        "historical_reference_year": "1960",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "spa_md500",
         "owner": "3630495619",
         "path": "mods-source/3630495619/aircraft/spa_md500.ini",
@@ -238663,11 +238820,11 @@
       "aircraft": 248,
       "land": 1231
     },
-    "known_fields_preserved": 7754,
+    "known_fields_preserved": 7760,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
-      "Gun": 276,
+      "Gun": 277,
       "ASM": 426,
       "AAM": 281,
       "Rocket": 43,
@@ -238754,7 +238911,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1024,
+      "Aircraft": 1026,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

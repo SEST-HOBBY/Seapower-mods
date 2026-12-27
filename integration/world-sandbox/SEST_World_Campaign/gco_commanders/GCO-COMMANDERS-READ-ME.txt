@@ -20,7 +20,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-294 painted portraits for 43 navies, 84 of them of women: SocRefleX27 /
+308 painted portraits for 44 navies, 88 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's

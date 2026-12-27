@@ -1,4 +1,4 @@
-"""MNO 1.2.11: the update over the published 1.2.10 Workshop item, rebuilt from this checkout."""
+"""MNO 1.2.12: the update over the published 1.2.11 Workshop item, rebuilt from this checkout."""
 import hashlib
 import importlib.util
 import json
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RELEASE = ROOT / "docs/releases/1.2.11"
+RELEASE = ROOT / "docs/releases/1.2.12"
 
 
 def load(release):
@@ -18,7 +18,8 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-before = load(ROOT / "docs/releases/1.2.10")
+before = load(ROOT / "docs/releases/1.2.11")
+older_1210 = load(ROOT / "docs/releases/1.2.10")
 older_129 = load(ROOT / "docs/releases/1.2.9")
 older_128 = load(ROOT / "docs/releases/1.2.8")
 older_127 = load(ROOT / "docs/releases/1.2.7")
@@ -27,33 +28,30 @@ older_126 = load(ROOT / "docs/releases/1.2.6")
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.2.11 update over the published 1.2.10 item: files replaced, new ones added, twenty-five removed."""
+    """The 1.2.12 update over the published 1.2.11 item: files replaced, fourteen new faces, nothing removed."""
 
     def setUp(self):
         self.manifest, self.files = rebuild.manifest()
 
-    def test_the_update_lies_over_the_1210_item(self):
+    def test_the_update_lies_over_the_1211_item(self):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
-                         (4, "1.2.11", "3849057685", "1.2.10"))
+                         (4, "1.2.12", "3849057685", "1.2.11"))
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
-                         (40, 5, 25, 6937, 6917))
-        hulls = [name for name in self.manifest["delete"] if name.startswith("vessels/")]
-        self.assertEqual([name for name in self.manifest["delete"] if name not in hulls],
-                         ["DCM-ADDONS.txt", "DCM-LAND-PROFILES.ini", "OPTIONAL-MODS-READ-ME.txt", "OPTIONAL-TEST-PROFILES.ini",
-                          "vessels_overwrite/ger_ffg_f127_batch2_CrossDeck_SEST.ini"])
-        self.assertEqual(len(hulls), 20)
+                         (65, 14, 0, 6917, 6931))
+        self.assertTrue(all(re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name) for name in new), new)
 
-    def test_the_old_hull_copies_leave_the_item(self):
+    def test_the_old_hull_copies_stay_out_of_the_item(self):
         # The item kept whole copies of 139 hulls the pack no longer ships. Twenty of them hid
-        # their authors' newer files; the rebuilt F127 did not even appear in a battle.
+        # their authors' newer files; 1.2.11 took them out.
         item, pack = rebuild.expected(), ROOT / "integration/dist/SEST_Integration"
-        for name in self.manifest["delete"]:
-            if name.startswith("vessels/"):
-                self.assertNotIn(name, item)
-                self.assertFalse((pack / name).exists(), name)
-                self.assertIn(f"vessels_overwrite/{Path(name).stem}_Reload_SEST.ini", item)
+        hulls = [name for name in before.manifest()[0]["delete"] if name.startswith("vessels/")]
+        self.assertEqual(len(hulls), 20)
+        for name in hulls:
+            self.assertNotIn(name, item)
+            self.assertFalse((pack / name).exists(), name)
+            self.assertIn(f"vessels_overwrite/{Path(name).stem}_Reload_SEST.ini", item)
 
     def test_the_stat_fixes_taken_out_leave_the_item(self):
         # Their values came from an article about another type (integration/stat-fixes/not-applied.tsv).
@@ -67,7 +65,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual({name for name in shipped if not (pack / name).is_file()},
                          {"ammunition_overwrite/usn_aim-120d3_w_SEST_stat.ini"})
 
-    def test_every_change_of_the_pack_since_1210_is_in_the_update(self):
+    def test_every_change_of_the_pack_since_1211_is_in_the_update(self):
         # A pack file that differs from the published one and is not listed would go up stale or
         # not at all: 1.2.4 lost its briefing card that way. The folders checked are the ones
         # whose published bytes are the builders' own output.
@@ -83,26 +81,27 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_new_things_are_in_the_files(self):
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
-        self.assertIn("ger_ffg_MEKO_A-400_AMD", world["values"])
+        for unit in ("ger_ffg_MEKO_A-400_AMD", "spa_ha-200", "spa_ha-220"):
+            self.assertIn(unit, world["values"])
+        self.assertIn("[spa_ha-200]", rebuild.payload("systems/sest_aircraft_costs.ini").decode("utf-8"))
+        self.assertIn("[spa_cal_03in]", rebuild.payload("systems/sest_weapon_costs.ini").decode("utf-8"))
+        self.assertIn("\nEditorWeatherMap=1", rebuild.payload("plugins/sest_runtime.ini").decode("utf-8").replace("\r\n", "\n"))
+        # The load order did not change, so its profile keeps the 1.2.11 name and players load nothing again.
         order, required = (rebuild.payload(name).decode("utf-8") for name in ("LOAD-ORDER.txt", "REQUIRED-MODS.txt"))
         self.assertIn("[LoadOrderProfile_MNO 1.2.11]\nNumberOfModFiles=223\n", order)
         self.assertTrue(order.rstrip().endswith("Mod222Directory=3847479552\nMod223Directory=3849094699"))
         for text in (order, required):
-            for joined in ("3847479552", "3849094699"):
-                self.assertIn(joined, text)
-        for name in rebuild.expected():
-            if name.endswith(".txt") and name in self.files:
-                self.assertNotIn("DCM-ADDONS", rebuild.payload(name).decode("utf-8"), name)
+            for land in ("3847479552", "3849094699"):
+                self.assertIn(land, text)
 
-    def test_the_rebuilt_f127_reloads_its_missile_launchers_only(self):
-        # The author rebuilt the hull on 26 Dec 2026: systems 16-19 are guns and decoys now and
-        # 26-27 the torpedo tubes. The patch of 1.2.10 named the old numbers.
-        for hull in ("ger_ffg_f127", "ger_ffg_f127_batch2"):
-            text = rebuild.payload(f"vessels_overwrite/{hull}_Reload_SEST.ini").decode("utf-8")
-            self.assertEqual(re.findall(r"\[(WeaponSystem\d+)\]", text), ["WeaponSystem24", "WeaponSystem25"])
+    def test_every_navy_has_seven_painted_officers(self):
+        faces = [name for name in rebuild.expected() if re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name)]
+        navies = {name.rsplit("_", 1)[0] for name in faces}
+        self.assertEqual((len(faces), len(navies)), (308, 44))
+        self.assertIn("gco_commanders/mno_rsn", navies)
 
     def test_the_russian_airbase_has_its_new_aircraft(self):
-        text = rebuild.payload("land_units/wp_airbase_modern.ini").decode("utf-8")
+        text = (ROOT / "integration/dist/SEST_Integration/land_units/wp_airbase_modern.ini").read_text(encoding="utf-8")
         self.assertIn("wp_il-20m=Default,2", text)
         self.assertIn("wp_a40=Default,4", text)
 
@@ -127,9 +126,9 @@ class UpdateTests(unittest.TestCase):
         source = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text()
         version = source.split('internal const string Version = "', 1)[1].split('"', 1)[0]
         readme = rebuild.payload("plugins/SEST_RUNTIME_README.txt").decode("utf-8")
-        self.assertTrue(readme.startswith(f"MNO 1.2.11 | WHAT CHANGED (Runtime {version})"))
+        self.assertTrue(readme.startswith(f"MNO 1.2.12 | WHAT CHANGED (Runtime {version})"))
         self.assertIn(f"SEST Runtime {version}. SEST_RUNTIME_README.txt", rebuild.payload("plugins/README.txt").decode("utf-8"))
-        self.assertIn("Description=MNO 1.2.11. ", rebuild.payload("_info.ini").decode("utf-8"))
+        self.assertIn("Description=MNO 1.2.12. ", rebuild.payload("_info.ini").decode("utf-8"))
 
     def test_the_runtime_knows_dynamic_campaign_mod_107(self):
         images = json.loads((ROOT / "data/dcm-images.json").read_bytes())
@@ -143,7 +142,7 @@ class UpdateTests(unittest.TestCase):
 
 
 class PublishedItemTests(unittest.TestCase):
-    """What the published items hold, read from the 1.2.5 to 1.2.10 records."""
+    """What the published items hold, read from the 1.2.5 to 1.2.11 records."""
 
     def setUp(self):
         self.manifest, self.files = older.manifest()
@@ -156,10 +155,10 @@ class PublishedItemTests(unittest.TestCase):
         added = set(self.files) - set(published)
         self.assertEqual((len(added), len(set(self.files) & set(published)), len(self.manifest["delete"])), (40, 238, 6))
         self.assertEqual((len(older.expected()), len(older_126.expected()), len(older_127.expected()), len(older_128.expected()),
-                          len(older_129.expected()), len(before.expected())), (6574, 6574, 6580, 6577, 6577, 6937))
+                          len(older_129.expected()), len(older_1210.expected()), len(before.expected())), (6574, 6574, 6580, 6577, 6577, 6937, 6917))
 
-    def test_the_126_to_1210_files_keep_their_published_bytes(self):
-        for release in (older_126, older_127, older_128, older_129, before):
+    def test_the_126_to_1211_files_keep_their_published_bytes(self):
+        for release in (older_126, older_127, older_128, older_129, older_1210, before):
             _, files = release.manifest()
             for name, digest in files.items():
                 if name in ("_info.ini", "Gallery/specs.js") or name.startswith("plugins/") and not name.endswith(".dll"):

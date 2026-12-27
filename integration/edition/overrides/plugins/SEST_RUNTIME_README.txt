@@ -1,3 +1,15 @@
+MNO 1.2.12 | WHAT CHANGED (Runtime 1.23.0)
+Mission editor: the map shows the sea ice of the mission's date and the weather. Zoomed out
+you see typical weather for that date around the world, zoomed in the mission's own weather.
+A small panel at the map's lower left turns each layer on or off and steps the hour. It also
+adds rain, storms, fog or snow where you click, and sets each zone's size, course and speed
+(EditorWeatherMap=0 turns this off). It needs the stable Public Beta.
+R.A.T.S. Pop-Out Windows 2.1.1 and Topographic Map 1.8.2: MNO's pop-outs for F11, Strike F8,
+Group Manager and Contacts and MNO's style for the map work again.
+GCO commanders: 308 painted portraits, seven for each of 44 nations. Singapore has its own
+seven, and 28 others are redone.
+F11: prices for the Spanish Navy's HA-200 and HA-220.
+
 MNO 1.2.11 | WHAT CHANGED (Runtime 1.22.1)
 F11 battle costs: the Euromod Anchorchain Expansion Pack now brings its own copy of Combat
 Cost Tracker. MNO's F11 window works with that copy, with the separate Combat Cost Tracker

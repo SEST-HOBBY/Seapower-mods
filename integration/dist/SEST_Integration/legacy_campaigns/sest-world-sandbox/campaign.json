@@ -7771,6 +7771,8 @@
     "spa_f104g": 30,
     "spa_f1c": 46,
     "spa_f1e": 46,
+    "spa_ha-200": 39,
+    "spa_ha-220": 12,
     "spa_md500": 20,
     "spa_mirage_iii": 30,
     "spa_p-3a": 104,
@@ -15031,6 +15033,20 @@
     },
     {
       "unit": "spa_f1e",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "spa_ha-200",
+      "side": "blue",
+      "nation": "Spain",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "spa_ha-220",
       "side": "blue",
       "nation": "Spain",
       "tier": 0,

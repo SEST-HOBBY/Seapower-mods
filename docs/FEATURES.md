@@ -20,6 +20,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Weather by place in GCO battles | Sensors read Dynamic Campaign Mod's weather where each check happens | Beta |
 | Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default) |
 | Mission editor | New missions start on today's date; years to 2040; 910 more places on the map | Both |
+| Sea ice and weather in the mission editor | The map shows the sea ice of the mission's date and the weather; a panel at its lower left adds and changes weather zones. [Guide](mno/WEATHER-IN-THE-EDITOR.md) | Beta |
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
 | GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |

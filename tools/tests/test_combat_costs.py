@@ -182,7 +182,8 @@ class CompatibilityBuild(unittest.TestCase):
         # 23 Dec 2026: - 96. The tracker's author now prices those units himself, and an
         # author's entry is never replaced: SEST's figures for them are kept beside his in
         # integration/combat-costs/superseded-by-author.json.
-        self.assertEqual(count, 230)
+        # 27 Dec 2026: + the Spanish Navy mod's HA-200 and HA-220.
+        self.assertEqual(count, 232)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

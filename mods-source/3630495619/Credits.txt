@@ -25,6 +25,7 @@ CREDITS:
 * Mk32 torpedo: 3D model and textures by Jabeitor
 * P11 Barceló: Original model and texture created by Jayfield for the Chilean Navy Cold War mod, shared and modified with his permission by Jabeitor. Thank you, Jayfield, for your invaluable contribution.
 * D31 Audaz mod: 3D model and textures by Jabeitor
+* HA200 Saeta & HA220 Super Saeta: 3D model and textures by Jabeitor
 
 - Code and extras:
 Euromod team: Thank you to all the members of the Euromod Team for answering our questions and providing constant support

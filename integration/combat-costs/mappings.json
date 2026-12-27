@@ -590,6 +590,11 @@
       "source": "Shahed_136_white",
       "basis": "Geran-1 is the Russian-built Shahed 131, the smaller sibling of the Shahed 136: catalog Shahed 136 pair as comparator, not the anti-ship missile proxy",
       "category": "ASM"
+    },
+    {
+      "target": "spa_cal_03in",
+      "source": "usa_cal_03in",
+      "basis": "7.62mm machine-gun round of the HA-200 and HA-220: same calibre as usa_cal_03in; author gun762 model estimate"
     }
   ],
   "aircraft": [
@@ -4994,6 +4999,54 @@
       "target": "haf_f-16d_b52a",
       "source": "haf_f-16c-bl52plus",
       "basis": "Two-seat F-16D Block 52+ Advanced of the Hellenic Air Force: the author's own Block 52+ price; no invented premium for the second seat"
+    },
+    {
+      "target": "spa_ha-200",
+      "category": "Aircraft",
+      "basis": "Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+      "estimate": {
+        "historical": "166000",
+        "historical_year": "1960",
+        "historical_method": "comparable recent purchase",
+        "current": "1875351",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: T-37B unit cost, a secondary source, taken as 1960. Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 1.88M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Cessna T-37B (read as search excerpt, 27 Dec 2026)",
+          "url": "https://pilotfriend.com/photo_albums/timeline/postwar_mil/2/29.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "spa_ha-220",
+      "category": "Aircraft",
+      "basis": "Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+      "estimate": {
+        "historical": "166000",
+        "historical_year": "1960",
+        "historical_method": "comparable recent purchase",
+        "current": "1875351",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: T-37B unit cost, a secondary source, taken as 1960. Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 1.88M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Cessna T-37B (read as search excerpt, 27 Dec 2026)",
+          "url": "https://pilotfriend.com/photo_albums/timeline/postwar_mil/2/29.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "vessel": [
