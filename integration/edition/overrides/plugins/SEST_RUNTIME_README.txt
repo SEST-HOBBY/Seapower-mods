@@ -18,6 +18,10 @@ embark at Norfolk or Puget Sound, and F11 on the campaign map has a Land war pag
 Global Command Operations, unit lists: click CLASS, YEAR, EMPTY or the price to sort ships
 and aircraft; the Shipyard sorts by YEAR too. 364 more units show a year (WorldUnitLists=0
 turns this off).
+Global Command Operations, ship prices: a ship without weapons costs at least a quarter of
+her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
+gets 4,375 points for them instead of 3,500. Ships you own keep their worth
+(WorldHullPrices=0 turns this off).
 Base damage: a runway you put out in a battle you play stands on the front page of the
 battle report, its message opens that report, and struck bases are marked on the campaign
 map with the hours left (BaseDamage=0 turns this off).

@@ -638,6 +638,24 @@ leaves all of it out. `tests/WorldUnitListsTests.cs` sorts DCM's own lists.
 Entries another mod adds to the Shipyard (Expanded Ground Forces' divisions, each
 standing on a cargo ship) get no year and stand last (`WorldShipyard.Own`).
 
+`runtime/WorldHullPrices.cs` gives GCO's ships fairer prices (27 December,
+owner's request: "Many modern hulls cost only 1 point without weapons").
+Dynamic Campaign Mod asks a ship's campaign value less her standard weapons for
+the bare hull. The value follows displacement, the weapons the game's prices,
+so a modern hull is left at 1 point. Here a hull costs at least a quarter of
+the standard weapons of the ship's usual fit, one figure for every fit, and at
+most three times her campaign value; a dearer price of DCM's own stands. A ship
+that stood at 1 point costs a quarter more with her weapons, and a Career's
+ship starts get a quarter more points (3,500 becomes 4,375), so they buy as
+many. New orders and new Careers only: ships in service or in refit, orders
+already placed, points in hand, what a ship taken out of service pays, losses
+and score stay, and the AI does not buy with points. The prices come from each
+ship's own weapons in the game; `integration/world-sandbox/hull_prices.py`
+shows what they make of ships read on the screen, and why a quarter. Dynamic
+Campaign Mod 1.0.7 and later. A fault or `WorldHullPrices=0` leaves DCM's
+prices and points together. `tests/WorldHullPricesTests.cs` compares DCM's own
+price code before and after.
+
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
 broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request

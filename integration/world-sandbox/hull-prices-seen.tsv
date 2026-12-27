@@ -1,0 +1,17 @@
+# Prices the start page of a GCO Career showed for United States Navy ships with standard weapons, read on the
+# public beta 0.9.3-261216b with Dynamic Campaign Mod 1.0.6 on 23 December 2026 (MNO 1.2.3). hull: the EMPTY column.
+# unit: a GCO unit of that class and year; its campaign value is the same for the whole flight.
+# Read by hull_prices.py, which works out what WorldHullPrices.cs makes of them.
+unit	ship	price	hull
+usn_cg_ticonderoga	Ticonderoga, 1983	484	123
+usn_ddg_burke_f1_051_early	Arleigh Burke Flight I, 1991	498	1
+usn_ddg_burke_f2a_079_early	Arleigh Burke Flight IIA, 2000	832	1
+usn_ddg_burke_f2a_108	Arleigh Burke Flight IIA, 2011	885	1
+usn_ddg_burke_f3_125	Arleigh Burke Flight III, DDG-125	1281	1
+usn_ddg_burke_f2a_117	Arleigh Burke Flight IIA, 2022 fit	1773	1
+usn_ddg_arleigh_burke_flight3_2023	Arleigh Burke Flight III	1940	1
+usn_cg_bunker_hill_vls_2024	Ticonderoga, 2024	1879	1
+usn_cg_bunker_hill_111e	Bunker Hill, Block 111E	5283	1
+usn_ssn_seawolf	Seawolf	1072	1
+usn_ssn_virginia_blk5	Virginia Block V	1144	1
+usn_ssn_los_angeles_111e	Los Angeles, Block 111E	1572	1

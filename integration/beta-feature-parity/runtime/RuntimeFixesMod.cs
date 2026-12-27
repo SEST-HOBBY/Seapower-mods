@@ -217,6 +217,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldUnitLists.Start(assembly);
 			}
+			// Default on: WorldHullPrices=0 in [Runtime] leaves the ship prices of
+			// Global Command Operations as Dynamic Campaign Mod works them out:
+			// most modern hulls at 1 point (WorldHullPrices.cs).
+			if (Policy.TextOption(lines, "WorldHullPrices", "1") == "1") WorldHullPrices.Start(assembly);
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic
 			// Campaign Mod draws it, base names printed over each other where

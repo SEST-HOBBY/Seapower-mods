@@ -152,6 +152,10 @@
    "does": "puts the rows of the start page and the Shipyard in another order and fills in a missing year; view only, nothing chosen, bought or saved, and each part switches itself off on a fault",
    "unchanged": []
   },
+  "GCO ship prices": {
+   "does": "raises the price of a bare hull where DCM's own is below a quarter of the ship's standard weapons, and the points a Career gives for ships at its start by the same quarter; never lowers a price, changes nothing already bought or saved, and switches itself off on a fault",
+   "unchanged": []
+  },
   "base damage in reports and on the map": {
    "does": "adds a runway put out in a battle to the front page of the battle report, a mark to struck bases on the campaign map and a report to the message; view only, nothing saved, and each part switches itself off on a fault",
    "unchanged": []
