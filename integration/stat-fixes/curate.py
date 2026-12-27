@@ -82,6 +82,9 @@ SKIP = [
     (r"^rok_harm-ii$", "Power", 'the article is about the American AGM-88, not the Korean missile'),
     (r"^swe_torped_45$", "Power", 'the article is about the Torped 47, not the Torped 45'),
     (r"^ko_pkmr-211$", "Displacement", "the article's 156 t is another batch of the class"),
+    # taken out on 27 Dec 2026: SEST Collection Fixes ships the game's own file over the Tu-95MS mod's old copy
+    # (STALE_VANILLA_FILES), so these are the base game's own numbers again
+    (r"^wp_as-6$|^wp_ss-n-(3|7|9|19)$", ".", "the base game's own file loads again (SEST Collection Fixes)"),
 ]
 
 # Values changed from the proposal after review: (target, key) -> (value, note).
