@@ -45,7 +45,7 @@ class UpdateTests(unittest.TestCase):
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
-                         (77, 23, 0, 7081, 7101))
+                         (81, 23, 0, 7081, 7101))
         self.assertEqual(new, {
             "MOD-LIST.txt",
             "aircraft/usn_fa_47.ini", "aircraft/usn_fa_47_squadrons.ini",

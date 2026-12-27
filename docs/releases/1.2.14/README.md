@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.14
 
-An update of Workshop item 3849057685, over the published 1.2.13: 77 files are written, 23 of them new, and 3 are removed; the item then has 7,101 files. MNO Loader stays 1.2.4, so Keel asks no question. Nine Required Items leave (owner, 27 Dec: "Clean up outdated and required items list for both the pack and collection.", and "Drop all four now" for the four tools MNO replaces), so the item asks for 213 (212 mods and MNO Loader) and the collection holds 214:
+An update of Workshop item 3849057685, over the published 1.2.13: 81 files are written, 23 of them new, and 3 are removed; the item then has 7,101 files. MNO Loader stays 1.2.4, so Keel asks no question. Nine Required Items leave (owner, 27 Dec: "Clean up outdated and required items list for both the pack and collection.", and "Drop all four now" for the four tools MNO replaces), so the item asks for 213 (212 mods and MNO Loader) and the collection holds 214:
 
 | Leaves | Why | What takes its place |
 |---|---|---|

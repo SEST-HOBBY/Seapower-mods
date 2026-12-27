@@ -66,7 +66,7 @@ except ImportError:                            # pragma: no cover
 CAMPAIGN_ID = "sest.world_sandbox_2028"
 
 # The unit ids that only old saves name, and the units they are now.
-from legacy_units import (LEGACY_AIRCRAFT_ALIASES, LEGACY_HULL_ALIASES, LEGACY_HULL_SHIPS,   # noqa: E402
+from legacy_units import (LEGACY_AIRCRAFT_ALIASES, LEGACY_HULL_ALIASES, LEGACY_HULL_SHIPS, SOLD_BEFORE,   # noqa: E402
                           LEGACY_SQUADRONS)
 
 
@@ -1402,6 +1402,11 @@ def compose():
         if bp.unit_file(u)[1] is not None:
             values[u], value_basis[u] = value_of(u)
             value_basis[u] += "; no longer for sale, priced for running careers"
+    for u in SOLD_BEFORE:
+        current = renamed(u)
+        if current:
+            values[u], value_basis[u] = value_of(current)
+            value_basis[u] += f"; {current} under the id older versions sold, priced for running careers"
     report["arsenal"] = dict(arsenal_report, catalogue_by_side_nation={
         f"{s} {n}": {"ships": sum(1 for u, sn in buyable.items() if sn == (s, n) and not is_air(u)),
                      "aircraft": sum(1 for u, sn in buyable.items() if sn == (s, n) and is_air(u))}

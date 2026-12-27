@@ -4188,7 +4188,6 @@ RU_AIRCRAFT_LEFT_SOVIET = {
     "wp_p_42_rldn_98": "Red Storm Arsenal's '98 world: a fictional type",
     "wp_perun_satellite": "a fictional orbital weapon (ServiceDate 2030)",
     "wp_su-24mp": "the Su-24MP, a Cold War designation (1983)",
-    "wp_su-24sm3": "its own text: 'Fictional modern variant of Su-24M'",
     "wp_su-25": "the Su-25, a Cold War type",
     "wp_su-27": "the Su-27P, a Cold War designation (ServiceDate 1985)",
     "wp_su_27p": "the Su-27P, a Cold War designation (ServiceDate 1985)",

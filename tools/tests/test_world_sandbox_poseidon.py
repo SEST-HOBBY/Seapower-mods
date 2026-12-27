@@ -65,7 +65,7 @@ for uid in sys.argv[2:]:
 register = json.loads(b.REGISTER.read_text(encoding="utf-8"))
 quantity = {f"{p['world_id']} {r['asset_id']}": b.quantity(r)
             for p in register["packages"] for r in p["forces"]}
-json.dump({"substitutions": b.WORLD_UNIT_SUBSTITUTIONS, "still_priced": b.STILL_PRICED, "units": units, "quantity": quantity},
+json.dump({"substitutions": b.WORLD_UNIT_SUBSTITUTIONS, "still_priced": b.STILL_PRICED + b.SOLD_BEFORE, "units": units, "quantity": quantity},
           sys.stdout)
 """
 

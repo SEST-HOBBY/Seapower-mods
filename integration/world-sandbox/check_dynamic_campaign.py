@@ -294,7 +294,8 @@ def main():
         return bp.unit_file(uid)[1] is not None
 
     for old, new in (adapter.LEGACY_HULL_ALIASES | adapter.LEGACY_AIRCRAFT_ALIASES).items():
-        if resolves(new) and (old in cat_units or old in values):
+        if resolves(new) and (old in cat_units or old in force_units
+                              or (old in values and old not in adapter.SOLD_BEFORE)):
             sest.append(f"retired {old} appears in a new campaign; use {new} (retain an alias for saves)")
     for old, new in adapter.WORLD_UNIT_SUBSTITUTIONS.items():
         if old in force_units or old in cat_units or (old in values and old not in adapter.STILL_PRICED):

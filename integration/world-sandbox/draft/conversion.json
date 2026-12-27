@@ -10589,7 +10589,11 @@
   "wp_vt_boris_chilikin": "Displacement 24460 t",
   "wp_vt_kazbek": "Displacement 16250 t",
   "usaf_f_47": "Role Fighter, sixth generation; no longer for sale, priced for running careers",
-  "usn_fa_xx": "Role Fighter, sixth generation; no longer for sale, priced for running careers"
+  "usn_fa_xx": "Role Fighter, sixth generation; no longer for sale, priced for running careers",
+  "rn_type23": "Displacement 4900 t; rn_ff_type23_early under the id older versions sold, priced for running careers",
+  "rn_type23_refit": "Displacement 4900 t; rn_ff_type23 under the id older versions sold, priced for running careers",
+  "rn_lynx": "Role ASW, catalogue price USD 22.5M (x1.14); rn_sea_lynx_has3 under the id older versions sold, priced for running careers",
+  "wp_su-24sm3": "Role Bomber, catalogue price USD 50.0M (x1.09); wp_su-24m2 under the id older versions sold, priced for running careers"
  },
  "counts": {
   "register_rows": 318,
@@ -10611,7 +10615,7 @@
   },
   "patrols": 50,
   "catalogue": 1828,
-  "values": 1830,
+  "values": 1834,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

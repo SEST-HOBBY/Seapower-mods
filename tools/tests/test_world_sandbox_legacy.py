@@ -132,7 +132,10 @@ class WorldHullCompatibilityTests(unittest.TestCase):
                     self.assertIn(f"[Squadron{n}]", squadrons)
                     self.assertRegex(called("aircraft", old), rf"(?m)^Squadron{n}=\S")
         sold = {entry["unit"] for entry in regional["catalogue"]}
-        self.assertFalse({*ships, *aircraft} & (sold | set(regional["values"])))
+        self.assertFalse({*ships, *aircraft} & sold)
+        # Earlier versions sold them, so a running career may own one: each keeps a value.
+        for old, (new, _) in (ships | aircraft).items():
+            self.assertEqual(regional["values"][old], regional["values"][new], old)
         self.assertIn("rn_wildcat", sold)            # MNO's own under the old id
 
 

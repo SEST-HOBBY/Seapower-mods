@@ -66,7 +66,8 @@ class CompleteCatalog(unittest.TestCase):
         # The AVIC HARBIN Z-21 (3774746803) left the Workshop on 17 Dec 2026:
         # its five references stay in the original backlog and are listed as
         # retired in the crosswalk; every other reference has an installed row.
-        retired={'pla_z21','pla_akd-10-z21','pla_akk-90a-z21','z21_type-70_launcher','z21_type-70_rocket'}
+        # rn_jezebel, the sonobuoy of the old Lynx mod, left with that mod in 1.2.14.
+        retired={'pla_z21','pla_akd-10-z21','pla_akk-90a-z21','rn_jezebel','z21_type-70_launcher','z21_type-70_rocket'}
         self.assertEqual(sorted(uid for uid in set(backlog) if uid.casefold() not in ids),sorted(retired))
         crosswalk=(ROOT/'docs/combat-costs/backlog-resolution.md').read_text()
         self.assertIn('Retired references (no installed mod defines them any more): '

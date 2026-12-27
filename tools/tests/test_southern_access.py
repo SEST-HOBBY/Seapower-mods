@@ -103,6 +103,12 @@ class SouthernAccess(unittest.TestCase):
         # The F-47A Talon and the F/A-38A Specter, taken out by the owner (27 December
         # 2026): still shipped and priced for running careers, no longer for sale.
         replaced = {"usaf_f_47", "usn_fa_xx"}
+        # The units of three mods their own authors retired (1.2.14): aliases of the newer
+        # unit, at its value (legacy_units.SOLD_BEFORE), no longer for sale.
+        from legacy_units import SOLD_BEFORE
+        for unit in SOLD_BEFORE:
+            self.assertIn(unit, built["values"])
+        replaced |= set(SOLD_BEFORE)
         for unit in sorted(gone - replaced):
             self.assertFalse(list((ROOT / "mods-source").glob(f"*/*/{unit}.ini")), f"{unit} is still shipped")
         self.assertLessEqual(len(gone - replaced), 3)

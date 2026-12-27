@@ -1,5 +1,5 @@
 {
-  "_comment": "MNO 1.2.14 as an update of the published MNO 1.2.13 Workshop item 3849057685. files: the 77 files 1.2.14 writes (23 of them new), with their SHA-256. delete: 3. baseline: the 1.2.13 bytes of the ones it replaces and removes.",
+  "_comment": "MNO 1.2.14 as an update of the published MNO 1.2.13 Workshop item 3849057685. files: the 81 files 1.2.14 writes (23 of them new), with their SHA-256. delete: 3. baseline: the 1.2.13 bytes of the ones it replaces and removes.",
   "format": 4,
   "release": "1.2.14",
   "item": "3849057685",
@@ -27,7 +27,7 @@
     },
     {
       "path": "Gallery/specs.js",
-      "sha256": "f290463af6b0a92082b5cd4bde5445ce789a43721b60acf43a5de0e89c61f293"
+      "sha256": "2e8b6cb6a1c456dfb33ee234387f76fa25fb71bbc3c1428c1772f276d109a49a"
     },
     {
       "path": "LOAD-ORDER.txt",
@@ -146,6 +146,10 @@
       "sha256": "9a157275fa1260b34eeb6756fbdbfef20d9851e0f870ef7a35083dae2848a440"
     },
     {
+      "path": "ammunition/usn_aim-9x.ini",
+      "sha256": "b60711deda913dc9a1c7d2157bb984481098d855b9e788d74bd733b271b7bbc8"
+    },
+    {
       "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
       "sha256": "b321648c2c9f78efdfedd685544d14cbc636a7e84373b0ca7ce0b89818d838ec"
     },
@@ -171,7 +175,7 @@
     },
     {
       "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-      "sha256": "435dc35fc4ecbb821451d74b46f5f1fe316e9892ca743d9a50b993805c6aeab7"
+      "sha256": "a64411070611054c7758040b8568e3bce1b1dc037a4ab04ddaa120693be700f8"
     },
     {
       "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
@@ -215,7 +219,7 @@
     },
     {
       "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
-      "sha256": "852550a93473f5bcd965f9621a8216ce16a5504b1eebebb11b0c2201e8d58387"
+      "sha256": "36867a8cc038a5dc849a42f261b9110f8eeba3cabf0278efe9f0a016dd02783b"
     },
     {
       "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
@@ -244,6 +248,18 @@
     {
       "path": "plugins/SEST_RUNTIME_README.txt",
       "sha256": "04106bcca3bf6d030ce7acdfa14da44eef1a934fcf580777c7ad0a31b1416b22"
+    },
+    {
+      "path": "plugins/editor-places/air-bases.ini",
+      "sha256": "808d2d4652638947b62daf3ed0b352c6aae82af2cd5411743a1b8a7c33b7fdf1"
+    },
+    {
+      "path": "plugins/editor-places/cities.ini",
+      "sha256": "b04655ee5e251c773fa74e349a693d959ab3c9bb825ebbed078f14d6bd346b0f"
+    },
+    {
+      "path": "plugins/editor-places/naval-bases.ini",
+      "sha256": "d47e20a6577c8f23b5fc29dbea65aacd9fccc8821ccaf57f836d55080aa943cb"
     },
     {
       "path": "plugins/sest_runtime.ini",
@@ -393,6 +409,10 @@
       "sha256": "358290a02a04a195271e47619a215aa79e4542bc581b61ea58b26d6cc8b1f4b5"
     },
     {
+      "path": "ammunition/usn_aim-9x.ini",
+      "sha256": "71abeeca2273a65c864b2d34e629c85aa2285bda7f53831455050507a75f4c3c"
+    },
+    {
       "path": "ammunition_overwrite/rn_seaceptor_SEST_stat.ini",
       "sha256": "ddcd83a9ab7bc1831662a2b145066647741f348e9c245ff69d012fe12e53c83f"
     },
@@ -495,6 +515,18 @@
     {
       "path": "plugins/SEST_RUNTIME_README.txt",
       "sha256": "8fb0cf55a6548965cfdcee03655dedd5f9d8a02cbcfc92a09b8042827b9c139d"
+    },
+    {
+      "path": "plugins/editor-places/air-bases.ini",
+      "sha256": "faabc2ba7e2ebdcc83d23d06a37715c29b44a6afef7c6f4503724cc4e06dcf9b"
+    },
+    {
+      "path": "plugins/editor-places/cities.ini",
+      "sha256": "30ce3469aa60fd9d66ed483ca18057a297e5a61fb6715eda74b63dfaae003bee"
+    },
+    {
+      "path": "plugins/editor-places/naval-bases.ini",
+      "sha256": "c9b6cb55b2d25b591f918dbd8b06cf62a1942fe3da2dcca9489a26443fa72654"
     },
     {
       "path": "plugins/sest_runtime.ini",

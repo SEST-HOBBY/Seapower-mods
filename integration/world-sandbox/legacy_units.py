@@ -44,6 +44,9 @@ LEGACY_HULL_SHIPS = {
 # before the rename keep their helicopters through an alias.
 LEGACY_AIRCRAFT_ALIASES = {"usn_hh-60": "usn_hh-60h", "rn_lynx": "rn_sea_lynx_has3",
                            "wp_su-24sm3": "wp_su-24m2"}
+# Old ids that MNO's world campaign itself sold (until 1.2.13), so a running
+# career may own them: they keep a value, the one of the unit they are now.
+SOLD_BEFORE = ("rn_type23", "rn_type23_refit", "rn_lynx", "wp_su-24sm3")
 # How many squadrons a retired aircraft had, where the new one has fewer: a
 # saved "Squadron4" must still exist, so the new ones are counted round again.
 LEGACY_SQUADRONS = {"rn_lynx": 4}
