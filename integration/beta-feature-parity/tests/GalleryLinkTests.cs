@@ -131,6 +131,14 @@ static class GalleryLinkTests
                 .GroupBy(m => m.FullName).Select(g => g.First()).ToList();
             foreach (var member in used) Check(member.Resolve() != null, "there is a " + member.FullName);
             Check(used.Any(m => m.Name == "OpenURL"), "the page is opened through Unity, as the game's manual is");
+            foreach (var field in bodies.SelectMany(m => m.Body.Instructions).Select(i => i.Operand).OfType<FieldReference>().Where(f => f.DeclaringType.Scope.Name.StartsWith("Seapower-Scripts")))
+                Check(field.Resolve() != null, "there is a " + field.FullName);
+
+            // Keel starts the plugins after the first main menu is made, so its constructor is never seen by the hook.
+            var start = types[0].Methods.Single(m => m.Name == "Start").Body.Instructions.Select(i => (i.Operand as MethodReference)?.Name).ToList();
+            Check(start.IndexOf("AddToOpenScreens") > start.LastIndexOf("Postfix") && start.Contains("Postfix"), "the menu that is open already is looked at once the hooks are on");
+            var now = types[0].Methods.Single(m => m.Name == "AddToOpenScreens").Body.Instructions.Select(i => i.Operand as MemberReference).Where(m => m != null).Select(m => m.Name).ToList();
+            Check(now.Contains("Instance") && now.Contains("get_CurrentWindow"), "the first main menu and the page shown get their button");
 
             var views = types[0].Methods.Single(m => m.Name == ".cctor").Body.Instructions.Where(i => i.OpCode == OpCodes.Ldstr).Select(i => (string)i.Operand).Where(s => s.StartsWith("SeapowerUI.")).ToList();
             Check(views.Count == 7, "seven screens, " + views.Count + " found");
@@ -147,6 +155,8 @@ static class GalleryLinkTests
                         // The hook reads the contents, so they must be loaded before the constructor ends.
                         Check(type.Methods.Single(m => m.Name == ".ctor" && !m.HasParameters).Body.Instructions.Any(i => (i.Operand as MethodReference)?.Name == "InitializeComponent"), view + " loads its contents in its constructor");
                     }
+                    Check(game.GetType("SeapowerUI.MainMenuView").Fields.Any(f => f.Name == "Instance" && f.IsPublic && f.IsStatic && f.FieldType.FullName == "SeapowerUI.MainMenuView"), "MainMenuView.Instance in " + file);
+                    Check(game.GetType("SeapowerUI.ViewModels.MenuSystemViewModel")?.Properties.Any(p => p.Name == "CurrentWindow" && p.GetMethod.IsPublic && p.PropertyType.FullName == "System.Object") == true, "MenuSystemViewModel.CurrentWindow in " + file);
                     Check(game.GetType("SeapowerUI.MenuPage")?.Properties.Any(p => p.Name == "Header" && p.GetMethod.IsPublic && p.SetMethod.IsPublic) == true, "MenuPage.Header in " + file);
                 }
             return used.Count;

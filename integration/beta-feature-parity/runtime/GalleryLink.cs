@@ -3,6 +3,9 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Noesis;
+using SeaPower;
+using SeapowerUI;
+using SeapowerUI.ViewModels;
 using UnityEngine;
 
 namespace Sest.RuntimeFixes;
@@ -85,6 +88,8 @@ internal static class GalleryLink
                 try { Api.Postfix(Maker(game, place.View), typeof(GalleryLink), nameof(AfterMade), HarmonyId); hooked++; }
                 catch (Exception ex) { Api.LogFailure("no gallery button on the game's " + place.Name + " screen", ex); }
             }
+            try { AddToOpenScreens(); }
+            catch (Exception ex) { Api.LogFailure("the screen that is open now gets its gallery button the next time it is made", ex); }
             if (chord != null)
             {
                 var host = new GameObject("SEST GalleryLink") { hideFlags = HideFlags.HideAndDontSave };
@@ -104,19 +109,39 @@ internal static class GalleryLink
         return type.GetConstructor(Type.EmptyTypes) ?? throw new MissingMethodException(view, ".ctor");
     }
 
-    // The end of a screen's constructor: its contents are read, nothing is drawn yet.
-    internal static void AfterMade(object __instance)
+    // The game makes its first main menu once, while it starts, and Keel starts
+    // the plugins about twelve seconds after that: its constructor has run before
+    // there is a hook on it, and the game goes back to that same menu from some
+    // screens. So the main menu and the page shown now get their button here.
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static void AddToOpenScreens()
     {
-        if (page == null || NoesisTeardown.InProgress || !(__instance is UserControl view) || view.Content == null) return;
-        Place place = Array.Find(Places, p => p.View == __instance.GetType().FullName);
-        if (place == null) return;
-        try { place.Add(view, Open, tip); }
+        object menu = MainMenuView.Instance;
+        object shown = Singleton<MenuSystemViewModel>.InstanceExists() ? Singleton<MenuSystemViewModel>.Instance.CurrentWindow : null;
+        foreach (object screen in ReferenceEquals(menu, shown) ? new[] { menu } : new[] { menu, shown })
+        {
+            Place place = Add(screen);
+            if (place != null) Api.Log("gallery link: the game's " + place.Name + " screen was there before the plugin and has its button now");
+        }
+    }
+
+    // The end of a screen's constructor: its contents are read, nothing is drawn yet.
+    internal static void AfterMade(object __instance) { Add(__instance); }
+
+    // The place that got its button, or null.
+    private static Place Add(object screen)
+    {
+        if (page == null || NoesisTeardown.InProgress || !(screen is UserControl view) || view.Content == null) return null;
+        Place place = Array.Find(Places, p => p.View == screen.GetType().FullName);
+        if (place == null) return null;
+        try { place.Add(view, Open, tip); return place; }
         catch (Exception ex)
         {
             // Asked again the next time: a Task Force campaign can have the older of the game's two layouts.
-            if (place.Told) return;
+            if (place.Told) return null;
             place.Told = true;
             Api.LogFailure("no gallery button on the game's " + place.Name + " screen as it is built now", ex);
+            return null;
         }
     }
 

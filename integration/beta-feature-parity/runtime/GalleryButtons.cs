@@ -6,8 +6,9 @@ using SeapowerUI;
 namespace Sest.RuntimeFixes;
 
 // The gallery's button on each of the game's screens that come before a battle.
-// Each method gets the screen as the game has just made it, before it is drawn,
-// so everything is reached through names, contents and children, not through
+// Each method gets the screen as the game has just made it, before it is drawn
+// (the first main menu: on show already, GalleryLink.AddToOpenScreens), so
+// everything is reached through names, contents and children, not through
 // what is drawn. A screen that is not built as expected throws: it then stays
 // as the game makes it (GalleryLink.cs).
 internal static class GalleryButtons
