@@ -270,11 +270,18 @@ class OwnAircraftTests(unittest.TestCase):
                     continue
                 base = re.search(rf"^\[WeaponSystem{m[1]}\].*?(?=^\[)", b.text_of(a["base"]), re.M | re.S)
                 table = (base[0] if base else "") + "".join(
-                    f"\n{k}=" for k in keys.get(f"WeaponSystem{m[1]}", {}))
+                    f"\n{k}=" for k in {**review_data.UNIT_KEYS.get(a["base"], {"keys": {}})["keys"].get(
+                        f"WeaponSystem{m[1]}", {}), **keys.get(f"WeaponSystem{m[1]}", {})})
                 for key, value in fit.items():
                     if key.startswith("Station"):
                         store, _, rack = value.partition("|")
-                        self.assertIn(store.lower(), rounds, f"{uid} {name}")
+                        stores = [store]
+                        if store.startswith("DateBased_"):    # the author's rounds by year, listed in the base file
+                            by_year = re.search(rf"^{store}=(\S+)", b.text_of(a["base"]), re.M)
+                            self.assertIsNotNone(by_year, f"{uid} {name}: {store}")
+                            stores = [part.split(",")[1] for part in by_year[1].split("|")]
+                        for one in stores:
+                            self.assertIn(one.lower(), rounds, f"{uid} {name}")
                         self.assertIn(f"\n{key}=", table, f"{uid} {name}")
                         if rack:
                             self.assertIn(f"\n{rack}Positions=", table, f"{uid} {name}")
