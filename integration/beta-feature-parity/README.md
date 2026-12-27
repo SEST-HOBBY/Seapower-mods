@@ -576,6 +576,18 @@ is (`Lanes.StateOf`, which walks the list every time and took about half of the
 campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
 leaves it out. `tests/WorldLandTests.cs` covers both.
 
+`runtime/LoadOrderOffer.cs` puts "MNO recommended order" in the Mod Manager's
+Mod Profiles, always with the list of the installed MNO (`LOAD-ORDER.txt`).
+The line shows the version, for example "MNO recommended order (1.2.14)". A
+saved profile that ticks MNO and does not name mods that joined since is shown
+as "MNO 1.2 (outdated: switches off 12 mods)", because the game's Load unticks
+every mod a profile does not name. Only the shown text differs: Load, Save and
+Delete get the profile's real name back, and nothing in `usersettings.ini` is
+renamed or removed. Save under MNO's own name is kept as "My MNO order", since
+the next Load writes MNO's entry fresh. A mod the profile names unticked, or
+one that is not downloaded, does not count. `LoadOrderOffer=0` leaves the list
+to the game. `tests/LoadOrderOfferTests.cs` covers it.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does

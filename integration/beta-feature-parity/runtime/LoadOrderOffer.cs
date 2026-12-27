@@ -17,15 +17,30 @@ namespace Sest.RuntimeFixes;
 // game's and the player's to change. Delete removes the section; the entry
 // stays on offer while MNO is installed.
 //
+// The list also says what each line is. MNO's entry shows the installed version
+// ("MNO recommended order (1.2.14)"). A saved MNO profile that does not know
+// mods which joined MNO later says so ("MNO 1.2 (outdated: switches off 12
+// mods)"): Load switches off every mod a profile does not name (owner, 27 Dec
+// 2026: two MNO profiles in the panel and no way to tell the old one). Only the
+// text shown changes: nothing is renamed, removed or refused, and Load, Save
+// and Delete get the real name back. Save under MNO's own name goes to "My MNO
+// order", because the next Load of MNO's entry would write over it.
+//
 // Started before the pack's own on/off check: on the first start after
 // subscribing no mod is in usersettings.ini yet, which is when it is needed.
 internal static class LoadOrderOffer
 {
 	internal const string HarmonyId = "io.github.sest-hobby.load-order-offer";
 
-	internal static MethodInfo Names, Apply, Open, RemoveSection, Write, Save;
+	internal static MethodInfo Names, Apply, Keep, Delete, Open, RemoveSection, Write, Save;
+
+	private static readonly Dictionary<string, string> shown = new Dictionary<string, string>(StringComparer.Ordinal);
 
 	private static List<string> ids;
+
+	private static string version = "", settings, mods;
+
+	private static bool failed;
 
 	internal static void Bind(Assembly game)
 	{
@@ -33,19 +48,29 @@ internal static class LoadOrderOffer
 		Type directories = Api.Type(game, "SeaPower.SearchDirectory");
 		Type ini = Api.Type(game, "SeaPower.IniHandler");
 		Names = Api.Method(manager, "GetLoadOrderProfileNames", typeof(List<string>));
+		Delete = Api.Method(manager, "DeleteLoadOrderProfile", typeof(void), typeof(string));
 		Apply = null;
+		Keep = null;
 		foreach (MethodInfo method in manager.GetMethods(Api.All))
 		{
 			ParameterInfo[] parameters = method.GetParameters();
-			if (method.Name == "ApplyLoadOrderProfile" && method.ReturnType == typeof(bool) && parameters.Length == 2 && parameters[0].ParameterType == typeof(string)
-				&& parameters[1].ParameterType.IsGenericType && parameters[1].ParameterType.GetGenericArguments()[0] == directories)
+			if (parameters.Length != 2 || parameters[0].ParameterType != typeof(string)
+				|| !parameters[1].ParameterType.IsGenericType || parameters[1].ParameterType.GetGenericArguments()[0] != directories)
+			{
+				continue;
+			}
+			if (method.Name == "ApplyLoadOrderProfile" && method.ReturnType == typeof(bool))
 			{
 				Apply = method;
 			}
+			if (method.Name == "SaveLoadOrderProfile" && method.ReturnType == typeof(void))
+			{
+				Keep = method;
+			}
 		}
-		if (Apply == null)
+		if (Apply == null || Keep == null)
 		{
-			throw new MissingMethodException("SeaPower.FileManager.ApplyLoadOrderProfile(string, directories)");
+			throw new MissingMethodException("SeaPower.FileManager." + (Apply == null ? "Apply" : "Save") + "LoadOrderProfile(string, directories)");
 		}
 		Open = Api.Method(Api.Type(game, "SeaPower.Utils"), "openPersistentIniFile", ini, typeof(string), typeof(string), typeof(bool), typeof(bool));
 		RemoveSection = Api.Method(ini, "RemoveSection", typeof(void), typeof(string));
@@ -53,7 +78,7 @@ internal static class LoadOrderOffer
 		Save = Api.Method(ini, "saveFile", typeof(void), typeof(bool));
 	}
 
-	internal static void Start(Assembly game, bool enabled, string packFolder)
+	internal static void Start(Assembly game, bool enabled, string packFolder, string settingsFile)
 	{
 		if (!enabled)
 		{
@@ -63,11 +88,16 @@ internal static class LoadOrderOffer
 		try
 		{
 			ids = LoadOrderOfferRules.Read(File.ReadAllLines(Path.Combine(packFolder, "LOAD-ORDER.txt")));
+			version = LoadOrderOfferRules.Version(File.ReadAllLines(Path.Combine(packFolder, "_info.ini")));
+			settings = settingsFile;
+			mods = Directory.GetParent(packFolder)?.FullName;
 			Bind(game);
-			// Load first: without it the entry would do nothing.
+			// The list last: without the three others its lines would do nothing.
 			Api.Hooks(Apply, typeof(LoadOrderOffer), "BeforeApply", null, HarmonyId);
+			Api.Hooks(Keep, typeof(LoadOrderOffer), "BeforeSave", null, HarmonyId);
+			Api.Hooks(Delete, typeof(LoadOrderOffer), "BeforeDelete", null, HarmonyId);
 			Api.Hooks(Names, typeof(LoadOrderOffer), null, "AfterNames", HarmonyId);
-			Api.Log("load order entry in the Mod Manager installed: \"" + LoadOrderOfferRules.Name + "\", " + ids.Count + " mods");
+			Api.Log("load order entry in the Mod Manager installed: \"" + LoadOrderOfferRules.Name + "\" " + version + ", " + ids.Count + " mods");
 		}
 		catch (Exception error)
 		{
@@ -77,12 +107,52 @@ internal static class LoadOrderOffer
 
 	private static void AfterNames(ref List<string> __result)
 	{
-		__result = LoadOrderOfferRules.Offered(__result);
+		Dictionary<string, LoadOrderOfferRules.Saved> saved = null;
+		try
+		{
+			// The file itself, as the game just read it: it does not cache here.
+			saved = File.Exists(settings) ? LoadOrderOfferRules.Profiles(File.ReadAllLines(settings)) : null;
+		}
+		catch (Exception error)
+		{
+			if (!failed)
+			{
+				failed = true;
+				Api.LogFailure("saved profiles not compared with MNO's list; their names are shown as they are", error);
+			}
+		}
+		__result = LoadOrderOfferRules.Offered(__result, version, name => Left(saved, name), shown);
 	}
 
-	private static void BeforeApply(object[] __args)
+	private static int Left(Dictionary<string, LoadOrderOfferRules.Saved> saved, string name)
 	{
-		if (!LoadOrderOfferRules.IsOffer(__args[0] as string))
+		LoadOrderOfferRules.Saved profile;
+		if (saved == null || !saved.TryGetValue(name, out profile))
+		{
+			return 0;
+		}
+		int left = LoadOrderOfferRules.Left(profile, ids, id => Directory.Exists(Path.Combine(mods, id)));
+		if (left > 0)
+		{
+			Api.Log("saved profile \"" + name + "\" is older than MNO " + version + ": Load would switch off " + left + " mods of its list");
+		}
+		return left;
+	}
+
+	private static void BeforeSave(ref string __0)
+	{
+		__0 = LoadOrderOfferRules.SaveAs(__0, shown);
+	}
+
+	private static void BeforeDelete(ref string __0)
+	{
+		__0 = LoadOrderOfferRules.Real(__0, shown);
+	}
+
+	private static void BeforeApply(ref string __0)
+	{
+		__0 = LoadOrderOfferRules.Real(__0, shown);
+		if (!LoadOrderOfferRules.IsOffer(__0))
 		{
 			return;
 		}
