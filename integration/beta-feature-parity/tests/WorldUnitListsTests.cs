@@ -333,6 +333,21 @@ static class WorldUnitListsTests
             Check(got.Count(y => y > 0) > 5 && got.SkipWhile(y => y > 0).All(y => y == 0) && got.Where(y => y > 0).SequenceEqual(got.Where(y => y > 0).OrderBy(y => y)), "and is sorted by year");
             Check(part.Zip(got, (r, y) => y == 0 || ((string)Get(r, "Name")).EndsWith(" \u00b7 " + y) || y > 2028).All(ok => ok), "with the year after the name");
         }
+
+        // An entry another mod adds, as Expanded Ground Forces does with its divisions: it stands on a ship the campaign does not sell as this, and has no year of its own.
+        var ships = Rows(Get(definition, "catalogue")).Where(e => !(bool)Get(e, "aircraft") && !(bool)Get(e, "ground") && (int)Call(yard, "FirstYear", (string)Get(e, "unit")) > 0).Take(2).ToList();
+        object division = New(T("Core.Data.CatalogueEntry"));
+        foreach (string f in new[] { "unit", "side", "nation" }) Set(division, f, Get(ships[0], f));
+        string NameOf(object entry) => (string)Get(Call(view, "Row", entry, limits), "Name");
+        Check(NameOf(ships[0]).Contains(" \u00b7 ") && !NameOf(division).Contains(" \u00b7 "), "another mod's entry gets no year: " + NameOf(division));
+        object AskFor(object entry) { object c = New(request); Set(c, "Unit", Get(entry, "unit")); Set(c, "Name", "division"); Set(c, "Nation", "US"); Set(c, "Entry", entry); return c; }
+        Check(!((string)Get(Call(view, "AskRow", AskFor(division), limits), "Name")).Contains(" \u00b7 ") && ((string)Get(Call(view, "AskRow", AskFor(ships[0]), limits), "Name")).Contains(" \u00b7 "), "nor when it is asked for");
+        object mixed = New(viewType.GetNestedType("CatalogueType", All));
+        var entries = (IList)New(typeof(List<>).MakeGenericType(division.GetType()));
+        foreach (object e in new[] { division, ships[0], ships[1] }) entries.Add(e);
+        Set(mixed, "Key", "Ships|mixed"); Set(mixed, "Title", "Mixed"); Set(mixed, "Rows", entries); Set(mixed, "Unlocked", 3);
+        Call(view, "FillGroup", New(T("UI.Strategy.ShipyardGroup")), mixed, limits);
+        Check(!off("yardOff") && ReferenceEquals(entries[2], division), "and stands last by year");
         Console.WriteLine("  Shipyard: " + rows + " classes sorted by year, " + years + " with a year here (authors' own are not read without the game); " + asked.Count + " aircraft types to ask for too");
     }
 }

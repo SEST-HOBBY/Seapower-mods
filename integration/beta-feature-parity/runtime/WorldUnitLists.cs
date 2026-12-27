@@ -301,7 +301,7 @@ internal static class WorldUnitLists
 
     private static MethodInfo sortOn, fillGroup, fillAsked;
     private static bool yardHooked;
-    private static FieldInfo sortedBy, ascending, entryUnit, askedUnit;
+    private static FieldInfo sortedBy, ascending, entryUnit, askedUnit, askedEntry;
     private static Type procurement, sortType;
     private static Button yearHead;
 
@@ -323,6 +323,7 @@ internal static class WorldUnitLists
         ascending = Need(procurement.GetField("_ascending", Api.All), typeof(bool), "ProcurementViewModel._ascending");
         entryUnit = Need(entry.GetField("unit", Api.All), typeof(string), "CatalogueEntry.unit");
         askedUnit = Need(request.GetField("Unit", Api.All), typeof(string), "RequestClass.Unit");
+        askedEntry = Need(request.GetField("Entry", Api.All), entry, "RequestClass.Entry");
         catalogueRows = Need(line.GetField("Rows", Api.All), typeof(List<>).MakeGenericType(entry), "CatalogueType.Rows");
         catalogueFirst = Need(line.GetField("Unlocked", Api.All), typeof(int), "CatalogueType.Unlocked");
         askRows = Need(askLine.GetField("Rows", Api.All), typeof(List<>).MakeGenericType(request), "AskType.Rows");
@@ -358,10 +359,10 @@ internal static class WorldUnitLists
     private static bool ByYear(object model) => Convert.ToInt32(sortedBy.GetValue(model)) == YearSort;
 
     // DCM has made the list, what may be ordered first, and is about to show it.
-    internal static void BeforeFillGroup(object __instance, object __1) => Fill(__instance, __1, catalogueRows, catalogueFirst, entryUnit);
-    internal static void BeforeFillAsked(object __instance, object __1) => Fill(__instance, __1, askRows, askFirst, askedUnit);
+    internal static void BeforeFillGroup(object __instance, object __1) => Fill(__instance, __1, catalogueRows, catalogueFirst, entryUnit, row => row);
+    internal static void BeforeFillAsked(object __instance, object __1) => Fill(__instance, __1, askRows, askFirst, askedUnit, row => askedEntry.GetValue(row));
 
-    private static void Fill(object model, object line, FieldInfo rows, FieldInfo first, FieldInfo unit)
+    private static void Fill(object model, object line, FieldInfo rows, FieldInfo first, FieldInfo unit, Func<object, object> entry)
     {
         if (yardOff || line == null) return;
         try
@@ -369,7 +370,7 @@ internal static class WorldUnitLists
             if (!ByYear(model)) return;
             var list = (IList)rows.GetValue(line);
             bool up = (bool)ascending.GetValue(model);
-            object Key(object row) => WorldShipyard.FirstYear(unit.GetValue(row) as string) is int year && year > 0 ? year : (object)null;
+            object Key(object row) => WorldShipyard.Own(model, entry(row)) && WorldShipyard.FirstYear(unit.GetValue(row) as string) is int year && year > 0 ? year : (object)null;
             int may = Math.Min((int)first.GetValue(line), list.Count);
             var all = list.Cast<object>().ToList();
             var sorted = Order(all.Take(may), Key, up).Concat(Order(all.Skip(may), Key, up)).ToList();

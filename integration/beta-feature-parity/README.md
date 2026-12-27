@@ -635,6 +635,8 @@ own date always counts, and `tools/tests/test_unit_dates.py` names a new
 unit that has neither. The Shipyard shows the year after aircraft names too.
 View only. Each part switches itself off on a fault; `WorldUnitLists=0`
 leaves all of it out. `tests/WorldUnitListsTests.cs` sorts DCM's own lists.
+Entries another mod adds to the Shipyard (Expanded Ground Forces' divisions, each
+standing on a cargo ship) get no year and stand last (`WorldShipyard.Own`).
 
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
