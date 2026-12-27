@@ -270,7 +270,7 @@ run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFi
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/terrain-lookup"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
-run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3784474738/SATCOM.dll" "$ws/3784474738/ExtendedGuidance.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run turkish-straits-routes mono "$out/StraitsRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run canal-routes mono "$out/CanalRoutesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"

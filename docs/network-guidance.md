@@ -18,6 +18,14 @@ A modern missile with a published link in flight is told where its target is eve
 
 Otherwise it flies on from the last update. Seekers, decoys, jamming and hit chances are the game's. The target is never changed. All sides follow the same rule. No new data goes into a save.
 
+## Other authors' guidance goes first
+
+- **Euromod's SATCOM** (Euromod - Anchorchain Expansion Pack, 3784474738, on by default) gives a weapon file with `MidCourseCorrection=4` a satellite link of its own: the missile flies to a fixed point, worked out at launch, until the player gives it a new target. MNO leaves every such missile to it, in the final approach too. In MNO's required mods that is, of the weapons below: `usn_rgm-109e`, `usn_rgm-109e5`, `usn_rgm-109e5a`, `usn_rgm-109e5b`, `usn_ugm-109e`, `usn_ugm-109e5`, `usn_ugm-109e5a`, `usn_ugm-109e5b` and `usn_agm-158c-3` (Expansion Pack), `usn_rgm-109m` and `usn_agm-84n` (U.S. Navy 2027 Capabilities), `usn_jsm` and `b-2_lrasm_ER` (F-35C Alt. Loadouts). It is told by the kind of link, not by this list, so an author's later change counts at once. With Euromod's SATCOM switched off the game knows no link 4, and MNO's updates reach these missiles.
+- **Euromod's Extended Guidance** reckons for itself where a missile in flight has its target. MNO Loader leaves it out. Where it runs all the same, or any other mod that hooks the same place (`Missile.CalcEstimatedTargetPosition`), MNO's network guidance is off for that session and the log names that mod.
+- A launcher's own data link (`MidCourseCorrection` 1 and 3) goes first, as said above.
+
+MNO 1.2.15 did not have the first two rules: there, one of those thirteen missiles could turn towards the target's real place after its seeker had switched on and before it locked.
+
 ## The weapons, and where the link is published
 
 Known by the ammunition file's name, so any mod's version of the weapon has it.
@@ -73,4 +81,6 @@ One look every 2 seconds of game time. The test's worst case, 400 units on the n
 
 - Only units of the missile's own side pass updates on, not an ally's.
 - A missile that has started its search pattern is left to it.
+- The update carries the target's exact place, without the error a radar would have. The game's own link does the same. The link cannot be jammed.
+- The links of the AIM-260 and the 40N6 are reported, not confirmed.
 - The missile's card can still say "connection lost": that is the launcher's own link.

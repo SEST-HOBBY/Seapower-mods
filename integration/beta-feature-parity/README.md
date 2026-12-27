@@ -687,10 +687,14 @@ modern missiles in flight where their target is while their side holds it live. 
 game shares every contact across a side already; its missiles do not read that
 picture. A look every 2 s of game time writes the three values the launcher's own
 link writes (`InitialTargetGeoPosition`, `_lastKnownTargetVelocity`,
-`_lostGuidanceTime`); the missile's code has no hook. Sources, limits and cost:
-`docs/network-guidance.md`. `NetworkGuidance=0` leaves it out.
-`tests/MissileNetworkTests.cs` takes other versions' `Seapower-Scripts.dll` as
-further arguments and checks every member the feature uses against each.
+`_lostGuidanceTime`); the missile's code has no hook. Other authors' guidance goes
+first: a missile with a link of its author's own kind (Euromod's SATCOM, link 4) is
+left alone, and the feature is off while another mod hooks
+`Missile.CalcEstimatedTargetPosition` for all missiles (Euromod's Extended
+Guidance). Sources, limits and cost: `docs/network-guidance.md`.
+`NetworkGuidance=0` leaves it out. `tests/MissileNetworkTests.cs` takes other
+versions' `Seapower-Scripts.dll` as further arguments and checks every member the
+feature uses against each, and Euromod's `SATCOM.dll` and `ExtendedGuidance.dll`.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>
