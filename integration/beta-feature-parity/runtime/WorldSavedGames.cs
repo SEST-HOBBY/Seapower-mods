@@ -145,9 +145,10 @@ internal static class WorldSavedGames
         }
     }
 
+    // Without a word before them: the row holds about 65 letters, and only its tooltip has the rest.
     internal static void AfterContinue(object __0, object __1, ref string __result)
     {
-        if (Sides(__0, __1) is string sides) __result += " Sides: " + sides + ".";
+        if (Sides(__0, __1) is string sides) __result += " " + sides + ".";
     }
 
     internal static void AfterRunName(object __0, object __1, ref string __result)

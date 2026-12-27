@@ -202,7 +202,7 @@ static class WorldSavedGamesTests
         Call(saved, "Install", dcm);
         Check((bool)Get2(saved, "On"), "the hooks are on this Dynamic Campaign Mod");
         page = Page(world, loads);
-        Check(Enabled(page, "Continue") && Line(page, "Continue").StartsWith("Career, Captain Smith, ") && Line(page, "Continue").EndsWith("Saved today, 13:00. Sides: " + turkeySides + "."), "Continue is the newest save and names its sides: " + Line(page, "Continue"));
+        Check(Enabled(page, "Continue") && Line(page, "Continue").StartsWith("Career, Captain Smith, ") && Line(page, "Continue").EndsWith("Saved today, 13:00. " + turkeySides + "."), "Continue is the newest save and names its sides: " + Line(page, "Continue"));
         Check(Line(page, "Load") == "2 saved games" && Enabled(page, "Load"), "Load counts them: " + Line(page, "Load"));
 
         Save(world, "world-1", worldState, day.AddHours(10));
@@ -213,7 +213,7 @@ static class WorldSavedGamesTests
         File.WriteAllText(Path.Combine(saves, Id(asia), "damaged.json"), "{ broken");
         page = Page(world, loads);
         Check(Line(page, "Load") == "4 saved games", "all of GCO's saves, and only they: " + Line(page, "Load"));
-        Check(Line(page, "Continue").StartsWith("Theatre Commander, ") && Line(page, "Continue").EndsWith(" Sides: Japan against China."), "Continue is the newest of all: " + Line(page, "Continue"));
+        Check(Line(page, "Continue").StartsWith("Theatre Commander, ") && Line(page, "Continue").EndsWith(". Japan against China."), "Continue is the newest of all: " + Line(page, "Continue"));
         var runs = Runs(page);
         Check(runs.SequenceEqual(new[] { "Career · Smith · " + turkeySides + " (2)", "Theatre Commander · Japan against China (1)", "Theatre Commander (1)" }), "each war in the list with its sides: " + string.Join(" | ", runs));
 
@@ -226,7 +226,7 @@ static class WorldSavedGamesTests
         object other = T("Core.Data.CampaignDefinition").GetMethod("FromText", All).Invoke(null, T("Core.Data.CampaignDefinition").GetMethod("FromText", All).GetParameters()
             .Select((p, i) => i == 0 ? File.ReadAllText(file).Replace("\"sest.world_sandbox_2028.regional\"", "\"somebody.elses.campaign\"") : i == 1 ? file : p.DefaultValue).ToArray());
         page = Page(other, loads);
-        Check(Id(other) == "somebody.elses.campaign" && Line(page, "Load") == "1 saved game" && !Line(page, "Continue").Contains("Sides"), "another campaign's page has its own saves: " + Line(page, "Load"));
+        Check(Id(other) == "somebody.elses.campaign" && Line(page, "Load") == "1 saved game" && Line(page, "Continue").EndsWith("Saved today, 18:00."), "another campaign's page has its own saves: " + Line(page, "Load"));
 
         // 3. Loading, through DCM's own LoadUnder.
         page = Page(world, loads);
