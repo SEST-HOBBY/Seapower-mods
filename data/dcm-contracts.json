@@ -123,6 +123,10 @@
    "does": "counts what the campaign reports, pays friendly countries' credits into a side's points as the daily income does, and keeps its record behind DCM's own part of the save; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []
   },
+  "GCO's neutral countries": {
+   "does": "writes the running campaign to text as a save, reads it back for the same campaign with a new country in it, has DCM add the missing bases and make the country's forces, and opens that through DCM's own load; every member is checked by name and type first, the running campaign is only read until it opens, and on a fault the country stays neutral",
+   "unchanged": []
+  },
   "the GCO nuclear rules": {
    "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, and fires the AI side's answer through DCM's own strike order; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []

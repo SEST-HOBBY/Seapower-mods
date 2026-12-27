@@ -744,11 +744,48 @@ value also applies to games under way.
   groups within 150 nm of its bases (DCM's `Detection.Datum`) and pays 10
   credits a day, a partner (75) 20, at most 100 for a side. The enemy gets the
   same. A Career commander's points belong to the post, so no credits there.
-- No country joins the war: DCM knows two sides.
+- A country at 75 or more for three days joins the war on that side, see below.
 - Postfixes on `Lanes.RecordSinking`, `LaneFlow.Remember`, `Battles.Keep`,
   `Battles.NeutralShipsSunk` and `CampaignSim.Advance`. The record goes into the
   save behind DCM's own members (`SestGco`); DCM's reader passes over it, so the
   save opens without MNO too. A game begun earlier counts from its next load.
+
+## Neutral countries that join the war (`runtime/WorldNeutrals.cs`, `runtime/WorldSidesJoin.cs`)
+
+Only in a war with the player's own sides that leaves countries neutral; GCO's
+own sides have none.
+
+| What | Rule |
+|---|---|
+| When | Opinion of a side at 75 or more (`WorldNeutralsJoinAt`) for three days. It is announced on the first; if the opinion falls below, it stays out |
+| Pace | Two countries at a time at most, three days apart |
+| Which side | The one it favours, the enemy's as well. A country never joins against forces based on its soil (US bases in Japan, South Korea, Spain, Italy, Greece, the UK and Kenya), nor the US against its hosts |
+| What it brings | All its bases, ships (in port), aircraft, shipyards and buy list, and in the land war its soil and divisions |
+| Score | +50 for the side; its opinion and its credits end |
+
+- DCM builds its simulation and map for the bases a campaign opens with, so a
+  country joins through DCM's own load: the running campaign is written to text,
+  read back with the grown campaign, given the new bases
+  (`StateFactory.AddMissingBases`) and forces (`StateFactory.Create`), and opened
+  with `CampaignSession.Load`. The player sees one loading screen, at a moment
+  with the clock running, no battle and no question open; fast-forward stops for
+  it. An autosave is made first. The running campaign is only read until then: on
+  a fault the country stays neutral, with one log line.
+- The grown campaign is the war's own with the joined countries' rows added. Its
+  id, bases, fleets, sea regions, supply links and open fronts do not change.
+- The save names joined countries (`SestJoined`, only when there are any), and
+  `CampaignSave.Read` gets the campaign that fits the save, also when an earlier
+  save is opened from the running game. Older saves read as before. A save with
+  joined countries needs this version of MNO or a later one.
+- Not brought along: a joined country's named reserves and corps, and patrols
+  that were at sea at the start. No text or first order is written for them.
+- `WorldNeutrals.SideOf(state, nation)` and `MayStrike(state, side, nation)` tell
+  other features who is at war.
+- `WorldNeutralsJoin=0`: nobody new joins; saves with joined countries still open.
+- `tests/WorldScoreTests.cs` brings India and Russia into a running war in DCM's
+  own simulation, runs it on, saves and loads; `tests/WorldSidesTests.cs` loads
+  many line-ups with joined countries. The loading screen itself needs the game
+  and has not been seen.
 
 ## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
 

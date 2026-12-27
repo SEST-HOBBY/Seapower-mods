@@ -356,11 +356,17 @@ internal static class WorldSideChoice
         StormSidecar.ParseJson(worldText) as Dictionary<string, object> ?? throw new FormatException("campaign.json is not a JSON object");
 
     // DCM's campaign for a line-up; GCO itself when it is GCO's own.
-    internal static object Make(string file, Dictionary<string, string> lineup)
+    internal static object Make(string file, Dictionary<string, string> lineup) => Make(file, lineup, null);
+
+    // joined: neutral countries that came into the war later (WorldNeutrals.cs);
+    // the id stays that of the line-up, and so do the saves.
+    internal static object Make(string file, Dictionary<string, string> lineup, Dictionary<string, string> joined)
     {
         LoadWorld(file);
         string text = worldText;
-        if (!WorldSidesRules.Same(lineup, own))
+        if (joined?.Count > 0)
+            text = WorldSidesRules.Json(WorldSidesRules.WithJoined(World, lineup, joined, GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup)));
+        else if (!WorldSidesRules.Same(lineup, own))
         {
             var root = World();
             WorldSidesRules.Apply(root, lineup, GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup));
@@ -371,6 +377,23 @@ internal static class WorldSideChoice
         try { return fromText.Invoke(null, args); }
         catch (TargetInvocationException ex) { throw ex.InnerException ?? ex; }
     }
+
+    // The line-up a campaign id stands for, as it was at the start of the war.
+    internal static Dictionary<string, string> StartOf(string file, string id)
+    {
+        if (fromText == null || !GcoCampaigns.IsLineup(id)) return null;
+        LoadWorld(file);
+        return WorldSidesRules.Decode(id.Substring(GcoCampaigns.LineupPrefix.Length), own);
+    }
+
+    internal static bool MayJoin(string file, Dictionary<string, string> lineup, string nation, string side)
+    {
+        LoadWorld(file);
+        if (hosted == null || hostedFile != file) { hosted = World(); hostedFile = file; }
+        return WorldSidesRules.MayJoin(hosted, lineup, nation, side);
+    }
+    private static Dictionary<string, object> hosted; // read only
+    private static string hostedFile;
 
     private static void LoadWorld(string file)
     {
@@ -450,7 +473,7 @@ internal static class WorldSideChoice
         if (note != null) panel.Children.Add(Words(note, 12.5f, "#FFFFC46B"));
         if (!open) return;
 
-        panel.Children.Add(Words("Click a nation to change it: Blue, Red, Neutral. A neutral nation takes no part in the war. Saved games are kept apart for each line-up."));
+        panel.Children.Add(Words("Click a nation to change it: Blue, Red, Neutral. A neutral nation stays out of the war unless one side wins it over. Saved games are kept apart for each line-up."));
         var list = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 0f, 28f, 0f) };
         foreach (string nation in own.Keys.OrderBy(WorldSidesRules.Name, StringComparer.Ordinal))
         {

@@ -277,6 +277,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// each side (WorldScore.cs, shown with F11). Binds DCM on its own,
 			// never throws into it.
 			if (Policy.TextOption(lines, "WorldScore", "1") == "1") WorldScore.Start(assembly);
+			// Default on: WorldNeutralsJoin=0 in [Runtime] keeps neutral countries
+			// out of a Global Command Operations war with the player's own sides;
+			// on, one that stays a side's partner joins it (WorldNeutrals.cs, needs
+			// WorldScore). Always started: a save in which one has joined opens
+			// only through it. Binds DCM on its own, never throws into it.
+			WorldNeutrals.On = Policy.TextOption(lines, "WorldNeutralsJoin", "1") == "1";
+			// WorldNeutralsJoinAt: the opinion it needs, 10 to 100.
+			if (int.TryParse(Policy.TextOption(lines, "WorldNeutralsJoinAt", "75"), out int joinAt)) CampaignScore.JoinAt = Math.Max(10, Math.Min(100, joinAt));
+			WorldNeutrals.Start(assembly);
 			// Default on: WorldNuclear=0 in [Runtime] lets the nuclear missiles
 			// of a Global Command Operations campaign be fired as Dynamic
 			// Campaign Mod fires any land-attack missile, from the first day. On,

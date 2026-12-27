@@ -91,6 +91,7 @@ internal static class DcmContracts
         ["the commander book"] = new string[] { },
         ["the Russian navy"] = new string[] { },
         ["the GCO score"] = new string[] { },
+        ["GCO's neutral countries"] = new string[] { },
         ["the GCO nuclear rules"] = new string[] { },
         ["the GCO land war"] = new string[] {
             "DynamicCampaignMod.Core.Sim.LandBattle::Wave",
@@ -202,6 +203,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["the GCO score"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["GCO's neutral countries"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),
