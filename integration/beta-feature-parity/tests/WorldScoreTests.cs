@@ -452,7 +452,7 @@ static class WorldScoreTests
         // A save from before a nation joined GCO's list has a shorter code: it opens
         // under that id (WorldSavedGames.cs) and keeps it with its joined countries.
         string code = (string)Get(definition, "id"), shorter = code.Substring(0, code.Length - 1);
-        object old = Call(R("WorldSideChoice"), "MakeFor", definition, shorter), opened = Open(after, old);
+        object old = Call(R("WorldSideChoice"), "MakeFor", definition, shorter), opened = Open(after.Replace(code, shorter), old);
         Check((string)Get(Get(opened, "Definition"), "id") == shorter && At(opened, "India") == "blue", "an older, shorter code stays the save's id when countries have joined");
 
         // Another author's campaign is left alone.

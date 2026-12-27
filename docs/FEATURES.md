@@ -49,6 +49,7 @@ Global Command Operations has 275 bases, 390 forces and 67 patrols and land fron
 | Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time. Messages about strikes open their report |
 | Missile pallets in GCO | Rapid Dragon and MNO's own pallets cross the campaign map at the missiles' own speed, and every missile in a box counts |
 | Missiles in flight and battles | Missiles on the campaign map fly on by the time your battle took, instead of waiting where they were |
+| The world moves on while you fight | After a battle you fight, the campaign clock, ships, aircraft, repairs and the enemy have moved on by the time it took |
 | Decoys in settled battles | MALD decoys draw fire but do no damage in battles the campaign settles for you |
 | Ship prices in GCO | A ship without weapons costs at least a quarter of her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships gets a quarter more points for them. New ships and new Careers only |
 | Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |

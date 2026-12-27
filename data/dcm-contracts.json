@@ -168,6 +168,10 @@
    "does": "takes the warhead off a missile whose own file says it has none, when DCM gave it the usual one",
    "unchanged": []
   },
+  "the world moving on during a battle": {
+   "does": "runs the campaign's own clock on by the time a battle the player fought took, before the campaign map comes back",
+   "unchanged": []
+  },
   "missiles in flight after a battle": {
    "does": "moves the missiles on the campaign map along their route by the hours a played battle took, with the campaign's own movement, never to the target itself",
    "unchanged": []
