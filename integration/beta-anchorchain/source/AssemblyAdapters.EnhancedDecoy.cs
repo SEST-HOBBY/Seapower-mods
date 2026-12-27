@@ -100,6 +100,9 @@ public static partial class BetaAssemblyPolicy
     internal const string EnhancedDecoy1215Hash = "9cc054a86c0438ac8134d893eb8c4e6f6ff9a4c036821aadf8bcd54fab0044ef";
     // AC pack 26 Dec 2026: rebuilt with a newer compiler, terrain height helper, effect audio guard.
     internal const string EnhancedDecoy1226Hash = "726736c4dc799a2276b74a07b95fa2a5b30e911363fd65d872a46bca77589a1c";
+    // AC pack 27 Dec 2026, 21:40 UTC: the pack's shared start guard also looks for CombatCosts.dll
+    // beside the image, one more Assembly.Location read; every other rewritten site is as before.
+    internal const string EnhancedDecoy1227Hash = "3312898cd849b3ab8ba16d570be88652049d9db69b853ec6dbedf2d9416c31b6";
     internal const string EnhancedDecoyAudit = "chaff-attacher-field=1, chaff-attacher-read=2, chaff-band-ammo=33, cloud-launch-signature=1, " +
         "countermeasure-gate-target=1, effect-cartridges-signature=1, expiry-filter-off=1, flare-pass-through=3, launch-band-target=1, " +
         "locations=2, manual-band-signature=1, own-launch-band=5, own-ready-band=4, radar-ignore-filter-off=1, ready-band-target=1, " +
@@ -107,10 +110,11 @@ public static partial class BetaAssemblyPolicy
     private const string EnhancedDecoyHooks = "EnhancedDecoyMod.Hooks";
 
     private static ImageAdapter EnhancedDecoyAdapter() => new ImageAdapter {
-        Name = "EnhancedDecoy", Hashes = new[] { EnhancedDecoyHash, EnhancedDecoy1215Hash, EnhancedDecoy1226Hash },
+        Name = "EnhancedDecoy", Hashes = new[] { EnhancedDecoyHash, EnhancedDecoy1215Hash, EnhancedDecoy1226Hash, EnhancedDecoy1227Hash },
         RequireNative = EnhancedDecoyRequireNative,
         RewriteMethod = EnhancedDecoyRewrite,
         ExpectedAudit = EnhancedDecoyAudit,
+        AuditByHash = new() { [EnhancedDecoy1227Hash] = EnhancedDecoyAudit.Replace("locations=2", "locations=3") },
     };
 
     private static ModuleDefinition enhancedDecoyNative;

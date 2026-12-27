@@ -21,7 +21,7 @@ static partial class BetaApiTests
     static void R6_EnhancedDecoy(R6Context context)
     {
         string source = Path.Combine(context.Workshop, "3784474738", "EnhancedDecoyMod.dll");
-        string prepared = ChaffPrepared(context, source, new[] { "EnhancedDecoyHash", "EnhancedDecoy1215Hash", "EnhancedDecoy1226Hash" },
+        string prepared = ChaffPrepared(context, source, new[] { "EnhancedDecoyHash", "EnhancedDecoy1215Hash", "EnhancedDecoy1226Hash", "EnhancedDecoy1227Hash" },
             "EnhancedDecoyMod", "EnhancedDecoyAudit");
         if (prepared == null) return;
         var getter = typeof(WeaponSystemChaff).GetProperty("_ammoInUse", ChaffAll);
@@ -80,8 +80,10 @@ static partial class BetaApiTests
             }
             Check(launches == 5 && readies == 4, "Enhanced Decoy: its 5 own launches and 4 readiness checks ask for the chaff band (" + launches + "/" + readies + ")");
             ChaffBandHookBodies(adapted.GetType("EnhancedDecoyMod.Hooks"));
-            Check(fields == 33 && calls == 33 && locations == 2 && attachers == 2,
-                "Enhanced Decoy: 33 _ammoInUse reads use the chaff-band bridge, 2 attacher reads the same-round bridge, 2 location reads keep the Workshop path (" +
+            // The pack of 27 Dec 2026 has a third location read, in its shared start guard.
+            string sourceHash; using (var sha = System.Security.Cryptography.SHA256.Create()) sourceHash = BitConverter.ToString(sha.ComputeHash(File.ReadAllBytes(source))).Replace("-", "").ToLowerInvariant();
+            Check(fields == 33 && calls == 33 && locations == (sourceHash == (string)typeof(BetaAssemblyPolicy).GetField("EnhancedDecoy1227Hash", ChaffAll).GetValue(null) ? 3 : 2) && attachers == 2,
+                "Enhanced Decoy: 33 _ammoInUse reads use the chaff-band bridge, 2 attacher reads the same-round bridge, the 2 or 3 location reads keep the Workshop path (" +
                 fields + "/" + calls + "/" + attachers + "/" + locations + ")");
             var cctor = adapted.GetType("EnhancedDecoyMod.Hooks").Methods.Single(m => m.Name == ".cctor").Body.Instructions;
             Check(cctor.Count(i => Equals(i.Operand, "_rounds")) == 1 && !cctor.Any(i => Equals(i.Operand, "_chaff")),
@@ -424,6 +426,8 @@ static partial class BetaApiTests
         var messages = new List<string>();
         string prepared = BetaAssemblyPolicy.Prepare(source, context.Native, context.Cache, messages.Add);
         string audit = (string)typeof(BetaAssemblyPolicy).GetField(auditField, ChaffAll).GetValue(null);
+        // The pack of 27 Dec 2026 reads Assembly.Location once more, in its shared start guard.
+        if (inspected.Length > 3 && hash == inspected[3]) audit = audit.Replace("locations=2", "locations=3");
         Check(prepared != null && prepared != source && File.Exists(prepared), name + " is admitted through its 261123 adapter: " + string.Join(" | ", messages));
         Check(original.SequenceEqual(File.ReadAllBytes(source)), "Original " + name + " DLL retained byte for byte");
         Check(messages.Count == 1 && messages[0] == "ADAPTED " + name + " in private cache: " + audit + "; original Workshop DLL and asset paths preserved.",

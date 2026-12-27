@@ -11,6 +11,8 @@ MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKe
 
 Published as item 3857664985; version 1.2.4 went up on 26 December 2026 (`docs/releases/1.2.11`) with 53 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
 
+New in 1.2.5 (not published yet): the same four parts of the pack of 27 December 2026 (21:40 UTC) on the beta. Their shared start guard now also looks for `CombatCosts.dll` beside the image, one more place that reads the file's own location; every site MNO rewrites is as before. Without it Enhanced Decoy, Missile Control and Test Range report an error at the start and Multi-Stage Missiles' chaff rounds have two members missing. The earlier hashes stay claimed.
+
 New in 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range of the Euromod Anchorchain Expansion Pack of 26 December 2026 on the beta. The earlier hashes stay claimed.
 
 New in 1.2.3: [CT] UNREP, [CT] Controls & Settings and six Alpine parts on the beta (below), and the Dynamic Campaign Construction Extension 0.9.2 (Workshop 3849094699) on Dynamic Campaign Mod 1.0.7 (`src/Preparer/KeelReview.Construction.cs`, bridges in `src/Compat/CampaignAddOns.cs`, `tests/ConstructionTests.cs`). It is the first adapter that runs on every game build (`AnyGameBuild`), because the fault is between two mods: it asks for a fitting `DynamicCampaignMod.dll` in the same mods folder at every start and leaves the add-on as published without one.
