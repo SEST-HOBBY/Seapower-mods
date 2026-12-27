@@ -3925,6 +3925,44 @@ class HomeBases(unittest.TestCase):
         self.assertEqual(placed["Taskforce2Helicopter"][0][1]["HomeBase"],
                          "Taskforce2Vessel1")
 
+    def test_a_mission_with_an_airfield_opens_on_the_lead_ship(self):
+        # The game selects its first player unit, and land units come first:
+        # Northern Watch opened on Banak's runway (play test, 27 Dec 2026).
+        placed = self.placed()
+        self.assertIsNone(bp.open_on_the_ships(placed))       # no airfield: already on the ships
+        self.assertNotIn("SetSelected", placed["Taskforce1Vessel"][0][1])
+        placed["Taskforce1LandUnit"] = [
+            ("Taskforce1LandUnit1", _keys("airfield_small_1", 70, 20), None, False)]
+        self.assertEqual(bp.open_on_the_ships(placed), "Taskforce1Vessel1")
+        chosen = [t for entries in placed.values() for t, keys, _n, _x in entries
+                  if keys.get("SetSelected") == "True"]
+        self.assertEqual(chosen, ["Taskforce1Vessel1"])
+
+    def test_a_mixed_group_is_counted_by_kind_on_the_chart(self):
+        import briefing_maps
+        # "FF TYPE23 x7" was three warships, three merchantmen and a helicopter.
+        unit = lambda kind, name: dict(kind=kind, name=name, type="civ_ms_roro_b", side="friend")
+        self.assertEqual(briefing_maps.cluster_label([unit("Vessel", "VIPER")] * 4), "VIPER x4")
+        self.assertEqual(briefing_maps.cluster_label([unit("Vessel", "VIPER")]), "VIPER")
+        self.assertEqual(briefing_maps.cluster_label(
+            [unit("Vessel", "RICHMOND"), unit("Vessel", "LONGSTONE"), unit("Aircraft", "MERLIN")]),
+            "2 SHIPS, 1 AIRCRAFT")
+
+        # Each unit is counted by one label only, the closest.
+        near = lambda a, b: abs(a["lat"] - b["lat"]) < 0.33
+        far, ship, helo = (dict(unit("Vessel", n), lat=lat, lon=0.0)
+                           for n, lat in (("FAR", 1.0), ("SHIP", 0.5), ("HELO", 0.7)))
+        self.assertEqual([(lead["name"], [u["name"] for u in members]) for lead, members
+                          in briefing_maps.clusters_of([ship, far, helo], near)],
+                         [("SHIP", ["SHIP", "HELO"]), ("FAR", ["FAR"])])
+
+    def test_a_ship_that_joins_later_is_not_the_one_selected(self):
+        placed = self.placed()
+        placed["Taskforce1LandUnit"] = [
+            ("Taskforce1LandUnit1", _keys("airfield_small_1", 70, 20), None, False)]
+        placed["Taskforce1Vessel"][0][1]["Disabled"] = "True"
+        self.assertEqual(bp.open_on_the_ships(placed), "Taskforce1Vessel2")
+
     def test_a_mission_launched_as_authored_keeps_the_deck(self):
         placed = self.placed()
         self.assertEqual(bp.assign_home_bases(placed, generated=False), [])

@@ -32,7 +32,7 @@ static class MissionEndChoiceTests
         Binding(rt, game);
         Patches(rt, game);
         Console.WriteLine("Mission end choice: " + checks + " checks passed (owner's rules, words, the game's end path on Seapower-Scripts " + Sha(game.Location).Substring(0, 8)
-            + ", binding, six Harmony patches matched to the game's methods); no Unity, no PC gameplay claim.");
+            + ", binding, seven Harmony patches matched to the game's methods); no Unity, no PC gameplay claim.");
     }
 
     static string Sha(string path)
@@ -98,6 +98,11 @@ static class MissionEndChoiceTests
         Check(!MissionEndRules.RearmsExit(false, true), "an exit that ended the mission is left alone");
         Check(MissionEndRules.SavedPastEnd(true, false, true, true) && MissionEndRules.SavedPastEnd(true, true, false, false), "a save past the end point: a completed outcome or ending trigger");
         Check(!MissionEndRules.SavedPastEnd(false, true, true, true) && !MissionEndRules.SavedPastEnd(true, false, true, false), "not past the end point: nothing completed that ends it, or a milestone verdict");
+        // The report: "Lose none of the three ships" was listed as In Progress on a win (NW03, 27 Dec 2026).
+        Check(MissionEndRules.ReportStatus(0, false, true) == 1, "still open, completes at the end of the mission: listed as completed");
+        Check(MissionEndRules.ReportStatus(0, true, false) == -1 && MissionEndRules.ReportStatus(0, true, true) == -1, "still open, fails at the end of the mission: listed as failed (the game tests failing first)");
+        Check(MissionEndRules.ReportStatus(0, false, false) == 0, "still open, nothing decided by the end: left as the game lists it");
+        Check(new[] { 1, -1, 2 }.All(status => MissionEndRules.ReportStatus(status, true, true) == 0), "completed, failed or cancelled: left alone");
         Check(MissionEndRules.CivilianTallyRose(2f, 2.5f) && !MissionEndRules.CivilianTallyRose(2f, 2f) && !MissionEndRules.CivilianTallyRose(2f, 2.0005f), "civilian tally rise");
     }
 
@@ -183,6 +188,14 @@ static class MissionEndChoiceTests
               "the Outro message's Exit mission button opens the same exit flow");
         Check(messages.Methods.Any(m => m.Name == "GetDefaultButtonText" && m.Body.Instructions.Any(i => i.OpCode == OpCodes.Ldstr && (string)i.Operand == "Continue playing")), "Outro default button: Continue playing");
 
+        var report = module.GetType("SeapowerUI.ViewModels.MissionDebriefViewModel");
+        var made = report.Methods.Single(m => m.Name == ".ctor" && m.Parameters.Count == 0);
+        var score = report.Methods.Single(m => m.Name == "CalculateEndMissionData");
+        Check(Calls(made, "MissionDebriefViewModel", "CalculateEndMissionData") && Calls(made, "MissionDebriefViewModel", "get_MissionObjectives"), "the report's constructor scores the mission and lists its objectives");
+        var reads = score.Body.Instructions.Where(i => i.OpCode.Code == Code.Ldfld && i.Operand is FieldReference f && f.DeclaringType.Name == "MissionObjective").Select(i => ((FieldReference)i.Operand).Name).ToList();
+        Check(reads.IndexOf("_failOnMissionEnd") >= 0 && reads.IndexOf("_failOnMissionEnd") < reads.IndexOf("_completeOnMissionEnd"),
+              "the score decides an open objective by _failOnMissionEnd, then _completeOnMissionEnd");
+
         var unit = module.GetType("SeaPower.ObjectBase");
         var destroyed = unit.Methods.Single(m => m.Name == "setDestroyedFlag");
         Check(string.Join(",", destroyed.Parameters.Select(p => p.Name)) == "score,eventType", "setDestroyedFlag parameters by name");
@@ -203,7 +216,7 @@ static class MissionEndChoiceTests
         Check((string)mod.GetField("Version", All).GetValue(null) == "1.23.0", "Runtime version 1.23.0");
     }
 
-    // The six patches, matched the way Harmony matches them: every injected
+    // The seven patches, matched the way Harmony matches them: every injected
     // parameter (__instance, __state, __result, messageData, context,
     // pauseOnLoad, score, eventType) against the game's own method. Mono
     // cannot compile these game methods outside Unity (a dummy prefix fails
@@ -220,11 +233,12 @@ static class MissionEndChoiceTests
             ("SeaPower.MissionManager", "ResetData", new[] { "AfterReset" }),
             ("SeaPower.MissionManager", "OnUpdate", new[] { "AfterUpdate" }),
             ("SeaPower.ObjectBase", "setDestroyedFlag", new[] { "AfterDestroyed" }),
-            ("SeapowerUI.ViewModels.PauseMenuViewModel", "InitialiseMissionPause", new[] { "AfterPauseMenu" })
+            ("SeapowerUI.ViewModels.PauseMenuViewModel", "InitialiseMissionPause", new[] { "AfterPauseMenu" }),
+            ("SeapowerUI.ViewModels.MissionDebriefViewModel", ".ctor", new[] { "AfterReport" })
         };
         foreach (var (type, method, patches) in targets)
         {
-            var found = game.GetType(type, true).GetMethods(All).Where(m => m.Name == method && (method != "ResetData" && method != "OnUpdate" || m.GetParameters().Length == 0)).ToList();
+            var found = method == ".ctor" ? game.GetType(type, true).GetConstructors(All).Where(c => !c.IsStatic).Cast<MethodBase>().ToList() : game.GetType(type, true).GetMethods(All).Where(m => m.Name == method && (method != "ResetData" && method != "OnUpdate" || m.GetParameters().Length == 0)).Cast<MethodBase>().ToList();
             Check(found.Count == 1, type + "." + method + " is one method");
             var target = found[0];
             foreach (string name in patches)
@@ -238,7 +252,7 @@ static class MissionEndChoiceTests
                     string where = name + "(" + p.Name + ") on " + type + "." + method;
                     if (p.Name == "__instance") Check(!target.IsStatic && pt.IsAssignableFrom(target.DeclaringType), where);
                     else if (p.Name == "__state") Check(pt == held && (name != "BeforeTrigger" || p.IsOut), where);
-                    else if (p.Name == "__result") Check(pt == target.ReturnType, where);
+                    else if (p.Name == "__result") Check(target is MethodInfo made && pt == made.ReturnType, where);
                     else
                     {
                         var tp = target.GetParameters().SingleOrDefault(x => x.Name == p.Name);

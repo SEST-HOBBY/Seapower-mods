@@ -268,6 +268,45 @@ def unit_label(u):
     return " ".join(parts).upper()
 
 
+def cluster_label(members):
+    """What one label says about the friendly units drawn round it.
+
+    Alike units keep their name and number ('VIPER x4'). A mixed group is
+    counted by kind ('6 SHIPS, 1 AIRCRAFT'): the first unit's name with the
+    whole group's number called three frigates, a destroyer's convoy and a
+    helicopter 'FF TYPE23 x7'.
+    """
+    names = [unit_label(u) for u in members]
+    if len(set(names)) == 1:
+        return names[0] + (f" x{len(names)}" if len(names) > 1 else "")
+    words = (("Vessel", "SHIP", "SHIPS"), ("Submarine", "SUBMARINE", "SUBMARINES"),
+             ("Aircraft", "AIRCRAFT", "AIRCRAFT"), ("LandUnit", "SHORE UNIT", "SHORE UNITS"))
+    out = []
+    for kind, one, many in words:
+        n = sum(1 for u in members if u["kind"] == kind)
+        if n:
+            out.append(f"{n} {one if n == 1 else many}")
+    return ", ".join(out)
+
+
+def clusters_of(friends, near):
+    """[(the unit the label stands beside, the units it counts)], each unit counted once.
+
+    A unit near two labels belongs to the closer one: a patrol aircraft
+    twenty miles off the convoy was labelled with the convoy's ships as well.
+    """
+    leads = []
+    for u in friends:
+        if not any(near(u, v) for v in leads):
+            leads.append(u)
+    groups = [(lead, []) for lead in leads]
+    for u in friends:
+        _lead, members = min((g for g in groups if g[0] is u or near(u, g[0])),
+                             key=lambda g: _nm((u["lat"], u["lon"]), (g[0]["lat"], g[0]["lon"])))
+        members.append(u)
+    return groups
+
+
 def _nm(a, b):
     k = math.cos(math.radians((a[0] + b[0]) / 2))
     return math.hypot((a[0] - b[0]) * 60, (a[1] - b[1]) * 60 * k)
@@ -441,10 +480,10 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
         _text(d, (mid, y0 - 6 * S if above else y1 + 6 * S), a["label"], label_f, FRIEND,
               anchor="ms" if above else "ma")
 
-    # player forces: every unit, one label per cluster ("VIPER x4")
+    # player forces: every unit, one label per cluster (cluster_label)
     friends = [u for u in units if u["side"] == "friend"]
     near = lambda a, b: abs(a["lat"] - b["lat"]) < 0.33 and abs(a["lon"] - b["lon"]) < 0.33 / k
-    labelled = []
+    clusters = clusters_of(friends, near)
     for u in friends:
         x, y = to_px(u["lon"], u["lat"])
         r = 6 * S
@@ -457,12 +496,9 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
         else:
             pts = [(x - r, y - r), (x + r, y - r), (x + r, y + r), (x - r, y + r)]
         d.polygon(pts, fill=FRIEND, outline=(255, 255, 255), width=2)
-        if any(near(u, v) for v in labelled):
-            continue
-        labelled.append(u)
-        count = sum(1 for v in friends if near(u, v))
-        label = unit_label(u) + (f" x{count}" if count > 1 else "")
-        _text(d, (x + 12 * S, y), label, label_f, FRIEND, anchor="lm")
+        for lead, members in clusters:
+            if lead is u:
+                _text(d, (x + 12 * S, y), cluster_label(members), label_f, FRIEND, anchor="lm")
 
     # a hidden submarine is still a threat the player should be told about
     if any(u["side"] == "hostile" and u["kind"] == "Submarine" for u in mission["units"]):

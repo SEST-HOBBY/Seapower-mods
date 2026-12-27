@@ -3414,6 +3414,7 @@ def place(mission, snapper):
             for field in ("Waypoints", "Attack"):
                 if field in keys:
                     keys[field] = keys[field].replace(TARGET_MARK.format(ref), target)
+    open_on_the_ships(placed)
     landed = []
     stranded = assign_home_bases(placed, generated=bool(mission.get("generation")),
                                  landed=landed)
@@ -3453,6 +3454,27 @@ SMALL_UAV_TYPES = {"usn_rq7705", "usn_ForpostR705", "usn_orlan10705", "usn_Mugin
 def deck_places_needed(uid, kind):
     # Small UAVs need one place; a ship must still explicitly support the type.
     return 1 if kind == "Helicopter" or uid in SMALL_UAV_TYPES else 10
+
+
+def open_on_the_ships(placed):
+    """Have the mission open on the player's lead ship, not on the airfield.
+
+    The game selects the first player unit it created and centres the map on
+    it, and it creates land units first: every mission with an airbase of the
+    player's own opened on the runway, hundreds of miles from the ships
+    (Northern Watch 1 to 3 on Banak, play test of 27 December 2026).
+    SetSelected=True on a unit names another one
+    (ObjectsManager.SetInitialActiveObject, both game builds). A mission
+    without a land unit already opens on its ships and is left as it is.
+    """
+    if not placed.get("Taskforce1LandUnit"):
+        return None
+    for family in ("Taskforce1Vessel", "Taskforce1Submarine"):
+        for tag, keys, _name, _x in placed.get(family, []):
+            if keys.get("Disabled") != "True" and "SpawnByVariableAND" not in keys:
+                keys["SetSelected"] = "True"
+                return tag
+    return None
 
 
 def assign_home_bases(placed, generated=False, landed=None):

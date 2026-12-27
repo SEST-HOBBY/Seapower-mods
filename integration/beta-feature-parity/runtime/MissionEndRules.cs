@@ -135,6 +135,21 @@ internal static class MissionEndRules
 		return now > atEndPoint + 0.001f;
 	}
 
+	// How the after-action report lists an objective that is still open when
+	// the report opens. "Lose none of the three ships" is decided by the end
+	// of the mission: the game scores it then (fails it with
+	// _failOnMissionEnd, else completes it with _completeOnMissionEnd) but
+	// lists it as "In Progress" beside the points it has just given for it.
+	// 1 completed, -1 failed, 0 left as it is.
+	internal static int ReportStatus(int status, bool failOnMissionEnd, bool completeOnMissionEnd)
+	{
+		if (status != 0)
+		{
+			return 0;
+		}
+		return failOnMissionEnd ? -1 : completeOnMissionEnd ? 1 : 0;
+	}
+
 	internal static string Header(Outcome outcome)
 	{
 		switch (outcome)
