@@ -672,6 +672,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// small panel switches both, steps the time and places weather
 			// (EditorWeatherMap.cs, EditorMapRules.cs). 0 leaves the editor's map alone.
 			EditorWeatherMap.Start(assembly, Policy.TextOption(lines, "EditorWeatherMap", "1") == "1");
+			// Default on (owner, 27 Dec 2026: "the last trace of the other F-47,
+			// which still shows in the editor's air base hangar list"): the
+			// editor's menu of aircraft for a hangar leaves out what is hidden
+			// from the editor (EditorHangarList.cs). 0 = the game's own list.
+			EditorHangarList.Start(assembly, Policy.TextOption(lines, "EditorHangarList", "1") == "1");
 			// Default on (owner, 27 Dec 2026: "in house refined iterations of some
 			// code mods"): MNO's own contacts window, strike planner and tactical
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of

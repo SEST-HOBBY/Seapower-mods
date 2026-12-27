@@ -19,7 +19,7 @@
 # wheel scripts on the Stingray only, MNO's own Formation Manager layout, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
-# map symbols), the mission editor's own sea ice and weather, gridded weather data sets and the sensors' weather in DCM
+# map symbols), the mission editor's own sea ice and weather and its hangar lists, gridded weather data sets and the sensors' weather in DCM
 # battles, weather for infrared seekers and sonars against the game, MNO's own
 # contacts window, strike planner and map tools, the mouse wheel in menus, and the
 # MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle.
@@ -153,6 +153,7 @@ t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$b
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
+t EditorHangarListTests "$here/EditorHangarListTests.cs"
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
@@ -298,6 +299,7 @@ run generated-forces mono "$out/GeneratedForcesTests.exe" "$flat" "$out/SEST.Run
     "$root/integration/generated-forces/build-report.json" "$root/integration/generated-forces/missions"
 run editor-places-by-zoom mono "$out/EditorPlaceZoomTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
+run editor-hangar-list mono "$out/EditorHangarListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run metoc-and-tacview mono "$out/MetocTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/tools/tests/live_weather_sample.json"
 run mission-weather mono "$out/MissionWeatherTests.exe"
 run placed-weather mono "$out/PlacedWeatherTests.exe"

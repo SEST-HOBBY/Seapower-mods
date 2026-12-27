@@ -21,6 +21,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default, [CT] UNREP Beta on the beta) |
 | Mission editor | New missions start on today's date; years to 2040; 910 more places on the map | Both |
 | Sea ice and weather in the mission editor | The map shows the sea ice of the mission's date and the weather; a panel at its lower left adds and changes weather zones. [Guide](mno/WEATHER-IN-THE-EDITOR.md) | Beta |
+| Hidden aircraft in the mission editor | The menu that adds aircraft to an air base or carrier leaves out aircraft hidden from the editor (the F-47A Talon, the F/A-38A Specter and a few that other authors hide). A mission that has one aboard keeps it. | Both, not yet played |
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
 | Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. | Both |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
