@@ -84,3 +84,21 @@ Theatre Commander, Blue with the United States.
 7. Save, load: Minot still has 8 of 10.
 8. A career begun before 1.2.15 has the sites too.
 9. Log: "GCO land-based missiles installed: 9 sites".
+
+## First use by rank, and strikes on missile sites (for the update after 1.2.15, not seen in the game)
+
+1. Career below admiral: F11, Nuclear names the rank and has no arrows.
+2. Career as admiral (the rank with the whole theatre): one message says so. F11,
+   Nuclear has "Release": right arrow arms, again releases, left stands down.
+   Afterwards the order rows are there; the enemy's side stays locked.
+3. A destroyer or submarine with land-attack missiles in reach of a site (Chifeng
+   is about 350 nm from the Yellow Sea): its strike menu lists "Chifeng mobile
+   launchers (missile site)". Fire 24: the map shows them with their arrival time.
+4. Fight a battle meanwhile: afterwards they have flown on by the time it took.
+5. The strike's report: stamp "n LAUNCHERS DESTROYED", LAUNCHERS "n of 12" and
+   LAUNCHES "OUT .. H" beside each other, nothing cut off. The message opens it.
+6. F11, Nuclear: Chifeng "n destroyed by us | out of action until ...".
+7. An aircraft with a strike loadout has the site in its Strike menu, flies there
+   and releases on its own.
+8. Save and load with a strike in flight: it still arrives.
+9. Log: "GCO missile site strikes installed: the sites can be struck like a base".

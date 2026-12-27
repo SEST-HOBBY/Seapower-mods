@@ -30,7 +30,9 @@ internal static class MissileSiteStrikes
         done, notice, finished, entryKey, entryTip, entryEnabled, entryChildren, entryTarget, entrySite, entrySalvo;
     private static PropertyInfo atSea;
     private static MethodInfo siteOrder, siteHolder, landed, fireSite, releaseAt, view, seaMenu, airMenu, entry, orderFlight, orderGroup, refused, loadAt, loadOf, chosen, salvoWeight, loadWeight, strikeLoadout, distance, firingPoint;
-    private static FieldInfo loadoutName;
+    private static FieldInfo loadoutName, siteStrike, strikeOn, reportAt, facts, factsDone, boxes, targetLines, weightOf, weightShare, weightNote, boxLabel, boxValue, boxSub;
+    private static MethodInfo stamp, targetOf;
+    private static Type boxType;
     private static readonly Dictionary<int, object> made = new Dictionary<int, object>();
 
     internal static bool On => on && !stopped && !NuclearRules.Never && LandMissiles.On;
@@ -52,6 +54,8 @@ internal static class MissileSiteStrikes
             Api.Hooks(view, me, nameof(BeforeView), null, HarmonyId, nameof(FinallyView));
             Api.Postfix(seaMenu, me, nameof(AfterSeaMenu), HarmonyId);
             Api.Postfix(airMenu, me, nameof(AfterAirMenu), HarmonyId);
+            Api.Postfix(stamp, me, nameof(AfterStamp), HarmonyId);
+            Api.Postfix(targetOf, me, nameof(AfterTarget), HarmonyId);
             on = true;
             Api.Log("GCO missile site strikes installed: the sites can be struck like a base");
         }
@@ -106,6 +110,14 @@ internal static class MissileSiteStrikes
         if (sizes?.FieldType != typeof(Dictionary<int, int>)) throw new MissingFieldException(menu.FullName, "SalvoSizes");
         entryKey = F(item, "Key", text); entryTip = F(item, "Tip", text); entryEnabled = F(item, "Enabled", flag); entryChildren = F(item, "Children", typeof(List<>).MakeGenericType(item));
         entryTarget = F(item, "Target", typeof(Nullable<>).MakeGenericType(geo)); entrySite = F(item, "Site", orderType); entrySalvo = F(item, "Salvo", whole);
+
+        Type report = D("State.BattleReport"), paper = D("Sim.StrikePaper"), target = paper.GetNestedType("Target", Api.All) ?? throw new MissingMemberException(paper.FullName, "Target");
+        boxType = paper.GetNestedType("Box", Api.All) ?? throw new MissingMemberException(paper.FullName, "Box");
+        siteStrike = F(report, "SiteStrike", flag); strikeOn = F(report, "StrikeOn", text); reportAt = F(report, "At", typeof(DateTime));
+        facts = F(report, "StrikeFacts", D("State.StrikeFacts")); factsDone = F(facts.FieldType, "Done", text);
+        stamp = M(paper, "Stamp", text, report); targetOf = M(paper, "TargetOf", target, report, typeof(Func<IEnumerable<string>, string>));
+        boxes = F(target, "Boxes", typeof(List<>).MakeGenericType(boxType)); targetLines = F(target, "Lines", typeof(List<string>)); weightShare = F(target, "WeightShare", number); weightNote = F(target, "WeightNote", text);
+        boxLabel = F(boxType, "Label", text); boxValue = F(boxType, "Value", text); boxSub = F(boxType, "Sub", text); weightOf = F(target, "Weight", number);
         made.Clear();
     }
 
@@ -159,9 +171,53 @@ internal static class MissileSiteStrikes
             int gone = nuclear is int n ? s.DestroyedNuclear(n, left) : s.Destroyed(__2, roll, left);
             if (gone > 0) WorldScore.Change(state, score => score.Nuclear.Lost[s.Id] = score.Nuclear.LostAt(s.Id) + gone);
             WorldNuclear.Destroyed(gone);
-            string what = left == 0 ? "nothing was left there to destroy" : gone == 0 ? "no " + s.Things(1) + " was destroyed" : gone + " " + s.Things(gone) + (gone == 1 ? " was" : " were") + " destroyed" + (gone == left ? ", the last of them" : "");
+            double hours = gone >= left ? 0 : nuclear != null ? NuclearRules.OutHours : MissileSite.ShutHours(__2);
+            if (hours >= 0.5) WorldScore.Change(state, score => score.Nuclear.Close(s.Id, WorldNuclear.Now(state).AddHours(hours)));
+            string what = s.Did(gone, left, hours);
             done.SetValue(__result, what); finished.SetValue(__result, gone > 0);
             notice.SetValue(__result, s.Name + ": " + what + ".");
+        }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    // ---- The report ------------------------------------------------------------------
+    // Dynamic Campaign Mod's paper of a strike on a land site says "CARRIED OUT"
+    // and "needs one strike of 200 or more", which is about an Admiralty order.
+    // Here it says what is gone and for how long, as after a strike on an airfield.
+
+    private static MissileSite Reported(object report, out int gone, out int hours)
+    {
+        gone = hours = 0;
+        if (report == null || !(bool)siteStrike.GetValue(report) || !(facts.GetValue(report) is object told)) return null;
+        var s = MissileSite.All.FirstOrDefault(x => x.Name == strikeOn.GetValue(report) as string);
+        return s != null && MissileSite.Read(factsDone.GetValue(told) as string, out gone, out hours) ? s : null;
+    }
+
+    internal static void AfterStamp(object __0, ref string __result)
+    {
+        if (!On) return;
+        try { if (Reported(__0, out int gone, out int hours) is MissileSite s) __result = s.Stamp(gone, hours); }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    internal static void AfterTarget(object __0, object __result)
+    {
+        if (!On || __result == null) return;
+        try
+        {
+            if (!(Reported(__0, out int gone, out int hours) is MissileSite s)) return;
+            void Box(string label, string value, string sub)
+            {
+                object box = Activator.CreateInstance(boxType, true);
+                boxLabel.SetValue(box, label); boxValue.SetValue(box, value); boxSub.SetValue(box, sub);
+                ((IList)boxes.GetValue(__result)).Add(box);
+            }
+            Box(s.Things(2).ToUpperInvariant(), gone + " of " + s.Missiles, "destroyed");
+            if (hours > 0) Box("LAUNCHES", "OUT " + hours + " H", "to " + MissileSite.At(((DateTime)reportAt.GetValue(__0)).AddHours(hours)));
+            string done = (factsDone.GetValue(facts.GetValue(__0)) as string).ToUpperInvariant();
+            ((List<string>)targetLines.GetValue(__result)).RemoveAll(l => l == done);
+            weightShare.SetValue(__result, Math.Min(1, (double)weightOf.GetValue(__result) / MissileSite.ShutWeight));
+            weightNote.SetValue(__result, "a " + s.Things(1) + " takes " + N(s.Each));
         }
         catch (Exception ex) { Stop(ex); }
     }
@@ -285,5 +341,5 @@ internal static class MissileSiteStrikes
     }
 
     private static string Tip(MissileSite s, string hopes) =>
-        "Every " + s.Things(1) + " destroyed is one nuclear missile the enemy cannot fire. " + hopes + " The enemy's SAM sites in reach of it fire as at any strike. Settled without a battle unless enemy fighters meet your aircraft.";
+        "Every " + s.Things(1) + " destroyed is one nuclear missile the enemy cannot fire, and a struck site fires none for up to " + N(MissileSite.ShutMost) + " hours. " + hopes + " The enemy's SAM sites in reach of it fire as at any strike. Settled without a battle unless enemy fighters meet your aircraft.";
 }

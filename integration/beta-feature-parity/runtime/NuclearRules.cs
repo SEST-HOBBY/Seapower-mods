@@ -45,6 +45,10 @@ internal sealed class NuclearRules
     internal readonly Dictionary<string, int> Turns = new Dictionary<string, int>(); // strikes from ashore an AI side has ordered
     internal bool Authority; // the player was told that his rank may order the first use
 
+    internal readonly Dictionary<string, DateTime> Shut = new Dictionary<string, DateTime>(); // a struck site fires nothing until then
+
+    internal DateTime? ShutUntil(string site, DateTime now) => Shut.TryGetValue(site, out DateTime until) && until > now ? until : (DateTime?)null;
+    internal void Close(string site, DateTime until) { if (!Shut.TryGetValue(site, out DateTime had) || had < until) Shut[site] = until; }
     internal int LostAt(string site) => Lost.TryGetValue(site, out int n) ? n : 0;
     internal int TurnsOf(string side) => Turns.TryGetValue(side, out int n) ? n : 0;
 
@@ -78,7 +82,8 @@ internal sealed class NuclearRules
         ["why"] = Why.ToDictionary(p => p.Key, p => (object)p.Value),
         ["next"] = Next.ToDictionary(p => p.Key, p => (object)CampaignScore.Text(p.Value)),
         ["due"] = Due.Select(d => (object)new List<object> { d.Side, (double)d.Missiles, CampaignScore.Text(d.At) }).ToList(),
-        ["fired"] = Numbers(Fired), ["lost"] = Numbers(Lost), ["turns"] = Numbers(Turns), ["authority"] = Authority
+        ["fired"] = Numbers(Fired), ["lost"] = Numbers(Lost), ["turns"] = Numbers(Turns), ["authority"] = Authority,
+        ["shut"] = Shut.ToDictionary(p => p.Key, p => (object)CampaignScore.Text(p.Value))
     };
 
     internal static NuclearRules Load(Dictionary<string, object> kept)
@@ -90,6 +95,7 @@ internal sealed class NuclearRules
         foreach (List<object> d in (List<object>)kept["due"]) rules.Due.Add(new Answer { Side = (string)d[0], Missiles = (int)(double)d[1], At = CampaignScore.Time(d[2]) });
         // Not in older saves: the first from before 1.2.15, the others from before 1.2.16.
         Numbers(kept, "fired", rules.Fired); Numbers(kept, "lost", rules.Lost); Numbers(kept, "turns", rules.Turns);
+        if (kept.TryGetValue("shut", out object shut)) foreach (var p in (Dictionary<string, object>)shut) rules.Shut[p.Key] = CampaignScore.Time(p.Value);
         rules.Authority = kept.TryGetValue("authority", out object told) && told is bool yes && yes;
         return rules;
     }

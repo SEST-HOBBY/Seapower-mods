@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace Sest.RuntimeFixes;
 
@@ -63,6 +64,36 @@ internal sealed class MissileSite
 
     internal int DestroyedNuclear(int landed, int left) => Math.Min(left, Math.Max(0, landed) * (Mobile ? NuclearLaunchers : NuclearSilos));
 
+    // A struck site fires nothing for as long as the same weight closes a
+    // runway in Dynamic Campaign Mod: 48 hours at most, from a weight of 1,000.
+    internal const double ShutMost = 48, ShutWeight = 1000;
+    internal static double ShutHours(double weight) => ShutMost * Math.Min(1, Math.Max(0, weight) / ShutWeight);
+
+    internal static string At(DateTime t) => t.ToString("d MMM HH:mm", CultureInfo.InvariantCulture) + "Z";
+
+    // What a strike did, for the message and the report, which keeps only this
+    // sentence; Read has the figures back for the report's stamp and boxes.
+    internal string Did(int gone, int left, double hours)
+    {
+        string what = left == 0 ? "nothing was left there to destroy" : gone == 0 ? "no " + Things(1) + " was destroyed" : gone + " " + Things(gone) + (gone == 1 ? " was" : " were") + " destroyed" + (gone == left ? ", the last of them" : "");
+        return gone < left && hours >= 0.5 ? what + ", no launch from there for " + hours.ToString("0", CultureInfo.InvariantCulture) + " h" : what;
+    }
+
+    private static readonly Regex Done = new Regex(@"^(?:(?<gone>\d+) (?<what>silos?|launchers?) (?:was|were) destroyed|no (?:silo|launcher) was destroyed)(?:, the last of them)?(?:, no launch from there for (?<hours>\d+) h)?$", RegexOptions.CultureInvariant);
+
+    internal static bool Read(string done, out int gone, out int hours)
+    {
+        gone = hours = 0;
+        var m = Done.Match(done ?? "");
+        if (!m.Success) return false;
+        if (m.Groups["gone"].Success) gone = int.Parse(m.Groups["gone"].Value, CultureInfo.InvariantCulture);
+        if (m.Groups["hours"].Success) hours = int.Parse(m.Groups["hours"].Value, CultureInfo.InvariantCulture);
+        return true;
+    }
+
+    // The report's stamp, as "RUNWAY OUT 48 H" after a strike on an airfield.
+    internal string Stamp(int gone, int hours) => gone > 0 ? gone + " " + Things(gone).ToUpperInvariant() + " DESTROYED" : hours > 0 ? "SITE OUT " + hours + " H" : "LITTLE DAMAGE";
+
     // The campaign's map runs over more than one turn of the globe (a base may
     // stand at 243 degrees east) and flies missiles straight across it: the
     // launch is put on the turn nearest the target.
@@ -73,7 +104,7 @@ internal sealed class MissileSite
 internal sealed class MissileOrder
 {
     internal sealed class Target { internal string Id, Name, Country; internal double Nm; }
-    internal sealed class Silo { internal MissileSite Site; internal string Missile; internal int Left, Lost; internal double From, To; }
+    internal sealed class Silo { internal MissileSite Site; internal string Missile; internal int Left, Lost; internal double From, To; internal DateTime? Shut; }
 
     internal sealed class Picture
     {
@@ -99,8 +130,10 @@ internal sealed class MissileOrder
 
     private static string N(double nm) => nm.ToString("#,0", CultureInfo.InvariantCulture);
 
+    private static string Out(Silo s) => s.Left > 0 && s.Shut is DateTime until ? ", out of action until " + MissileSite.At(until) : "";
+
     internal static string Line(Silo s) => s.Site.Name + " | " + WorldSidesRules.Name(s.Site.Nation) + " | " + s.Missile + " | " +
-        (s.Left == 0 ? (s.Lost == 0 ? "all fired" : "none left") : s.Left + " of " + s.Site.Missiles + " left") + (s.Lost > 0 ? ", " + s.Lost + " destroyed" : "") + " | reach " + (s.From >= 500 ? N(s.From) + " to " : "") + N(s.To) + " nm";
+        (s.Left == 0 ? (s.Lost == 0 ? "all fired" : "none left") : s.Left + " of " + s.Site.Missiles + " left") + (s.Lost > 0 ? ", " + s.Lost + " destroyed" : "") + Out(s) + " | reach " + (s.From >= 500 ? N(s.From) + " to " : "") + N(s.To) + " nm";
 
     // The page, line by line, as LandWarRules.Page. changed: draw it again.
     // fire: launches, and answers with what to tell the player.
@@ -133,7 +166,7 @@ internal sealed class MissileOrder
         if (p.Ours.Count > 0)
         {
             detail(CostLineKind.Section, "ORDER A STRIKE");
-            string no = p.Closed ?? (!p.Open ? "Locked. " : left == 0 ? "We have no land-based missiles left." : null);
+            string no = p.Closed ?? (!p.Open ? "Locked. " : left == 0 ? "We have no land-based missiles left." : p.Ours.All(s => s.Left == 0 || s.Shut != null) ? "Every site with missiles left is out of action." : null);
             if (p.Closed == null && !p.Open) no += "The order is given here once they are released.";
             if (no != null) { Armed = false; detail(CostLineKind.Time, no); }
             else Order(p, detail, choose, changed, fire);
@@ -141,11 +174,11 @@ internal sealed class MissileOrder
         }
 
         detail(CostLineKind.Section, "THE ENEMY'S LAND-BASED MISSILES");
-        foreach (var s in p.Theirs) detail(CostLineKind.Item, s.Site.Name + " | " + WorldSidesRules.Name(s.Site.Nation) + " | " + s.Missile + (s.Lost > 0 ? " | " + s.Lost + " destroyed by us" + (s.Left == 0 ? ", none left" : "") : ""));
+        foreach (var s in p.Theirs) detail(CostLineKind.Item, s.Site.Name + " | " + WorldSidesRules.Name(s.Site.Nation) + " | " + s.Missile + (s.Lost > 0 ? " | " + s.Lost + " destroyed by us" + (s.Left == 0 ? ", none left" : "") : "") + Out(s).Replace(", out", " | out"));
         if (p.Theirs.Count == 0) detail(CostLineKind.Item, "None that we know of.");
         detail(CostLineKind.Time, (p.Struck
             ? "Destroy them before they are fired: aircraft with a strike loadout, land-attack missiles and our own nuclear missiles can strike a site in their reach, from the same menus as a base. A silo takes about " +
-              MissileSite.SiloWeight.ToString("0", CultureInfo.InvariantCulture) + " of warhead weight, a mobile launcher " + MissileSite.LauncherWeight.ToString("0", CultureInfo.InvariantCulture) + ". Submarines keep theirs. "
+              MissileSite.SiloWeight.ToString("0", CultureInfo.InvariantCulture) + " of warhead weight, a mobile launcher " + MissileSite.LauncherWeight.ToString("0", CultureInfo.InvariantCulture) + ". What is left there cannot be fired for up to " + MissileSite.ShutMost.ToString("0", CultureInfo.InvariantCulture) + " hours after a strike, as a struck runway. Submarines keep theirs. "
             : "Missile sites cannot be struck in this campaign, on either side. ") + "Missiles that are fired or destroyed are not replaced.");
     }
 
@@ -155,7 +188,7 @@ internal sealed class MissileOrder
         void Keep(ref string now, IList<string> all) { if (now == null || !all.Contains(now)) { now = all.FirstOrDefault(); Armed = false; } }
         void Changed(Action change) { change(); Armed = false; Said = null; changed(); }
 
-        var ready = p.Ours.Where(s => s.Left > 0).ToList();
+        var ready = p.Ours.Where(s => s.Left > 0 && s.Shut == null).ToList();
         var sites = ready.Select(s => s.Site.Id).ToList();
         Keep(ref Site, sites);
         var from = ready.First(s => s.Site.Id == Site);

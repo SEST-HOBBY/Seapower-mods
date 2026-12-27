@@ -55,6 +55,8 @@ static class LandMissilesTests
         {
             var call = (IMethodCallMessage)message;
             var method = (MethodInfo)call.MethodBase;
+            // DCM keeps what it works out for each unit list; one that equals nothing is worked out anew every time.
+            if (method.Name == "Equals") return new ReturnMessage(ReferenceEquals(call.InArgs[0], GetTransparentProxy()), null, 0, call.LogicalCallContext, call);
             string unit = call.InArgs.Length > 0 ? call.InArgs[0] as string ?? "" : "", key = method.Name + "|" + unit;
             if (!made.TryGetValue(key, out object value))
             {
@@ -66,7 +68,8 @@ static class LandMissilesTests
                         ((Dictionary<string, int>)Get(value, "Ammo"))["gun"] = 100;
                         if (unit == Shooter) ((Dictionary<string, int>)Get(value, "Ammo"))[Cruise] = 96;
                         break;
-                    case "Aircraft": value = New(T("Core.Data.AircraftSpec")); Set(value, "IniName", unit); Set(value, "DisplayName", unit); break;
+                    case "Aircraft": value = New(T("Core.Data.AircraftSpec")); Set(value, "IniName", unit); Set(value, "DisplayName", unit);
+                        object loadout = New(T("Core.Data.LoadoutSpec")); Set(loadout, "Name", "Strike"); ((IList)Get(value, "Loadouts")).Add(loadout); break;
                     case "Weapon":
                         value = New(T("Core.Data.WeaponSpec")); Set(value, "Key", unit);
                         if (Rounds.TryGetValue(unit, out var r))
@@ -78,7 +81,6 @@ static class LandMissilesTests
                     case "DisplayName": case "AmmoName": value = unit; break;
                     case "ShipSpeedKnots": value = 20.0; break;
                     case "IsSubmarine": value = new[] { "_ssn", "_ssk", "_ss_", "ssb", "ssg" }.Any(unit.Contains); break;
-                    case "Equals": value = false; break;
                     case "GetHashCode": value = 1; break;
                     default: value = method.ReturnType.IsValueType && method.ReturnType != typeof(void) ? Activator.CreateInstance(method.ReturnType) : null; break;
                 }
@@ -135,10 +137,10 @@ static class LandMissilesTests
         Check(Destroyed(silos, 299, 0.999, 10) == 0 && Destroyed(silos, 299, 0.5, 10) == 1 && Destroyed(silos, 900, 0.5, 10) == 3 && Destroyed(silos, 9000, 0, 10) == 10 && Destroyed(silos, 0, 0, 10) == 0, "a silo for each 300 of weight, and a chance for the rest");
         Check(Destroyed(trucks, 900, 0.5, 9) == 5 && Destroyed(trucks, 900, 0.5, 2) == 2, "launchers on wheels are softer");
         Check((int)Call(silos, "DestroyedNuclear", 2, 10) == 8 && (int)Call(trucks, "DestroyedNuclear", 1, 9) == 6 && (int)Call(silos, "DestroyedNuclear", 0, 10) == 0 && (int)Call(silos, "DestroyedNuclear", 5, 7) == 7, "a nuclear missile takes several");
-        ((IDictionary)Get(rules, "Lost"))["us_minot"] = 4; ((IDictionary)Get(rules, "Turns"))["red"] = 3; Set(rules, "Authority", true);
+        ((IDictionary)Get(rules, "Lost"))["us_minot"] = 4; ((IDictionary)Get(rules, "Turns"))["red"] = 3; Set(rules, "Authority", true); Call(rules, "Close", "us_minot", new DateTime(2028, 3, 4, 5, 0, 0)); Call(rules, "Close", "us_minot", new DateTime(2028, 3, 4, 1, 0, 0));
         back = Call(R("NuclearRules"), "Load", Call(R("StormSidecar"), "ParseJson", Text(rules)));
-        Check((int)Call(back, "LostAt", "us_minot") == 4 && (int)Call(back, "TurnsOf", "red") == 3 && (bool)Get(back, "Authority") && Text(back) == Text(rules), "what was destroyed is saved too");
-        before = (Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", Text(rules)); foreach (string k in new[] { "lost", "turns", "authority" }) before.Remove(k);
+        Check((int)Call(back, "LostAt", "us_minot") == 4 && (int)Call(back, "TurnsOf", "red") == 3 && (bool)Get(back, "Authority") && Get(back, "Shut") is Dictionary<string, DateTime> closed && closed["us_minot"].Hour == 5 && Text(back) == Text(rules), "what was destroyed is saved too");
+        before = (Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", Text(rules)); foreach (string k in new[] { "lost", "turns", "authority", "shut" }) before.Remove(k);
         back = Call(R("NuclearRules"), "Load", before);
         Check((int)Call(back, "LostAt", "us_minot") == 0 && !(bool)Get(back, "Authority") && (int)Call(back, "FiredFrom", "us_minot") == 5, "a save from 1.2.15 has none destroyed");
         if (dcm.GetType("DynamicCampaignMod.UI.Start.StartPage", false) == null)
@@ -176,7 +178,7 @@ static class LandMissilesTests
         var war = War("TheatreCommander", "US Japan", "China Russia");
         object sim = war[0], state = war[1], definition = war[2], score = Call(R("WorldScore"), "ScoreOf", state), nukes = Get(score, "Nuclear");
         DateTime Now() => (DateTime)Get(state, "Now");
-        void Run(double hours) { for (var end = Now().AddHours(hours); Now() < end; ) { Call(sim, "Advance", Now().AddMinutes(10)); Runs(); } }
+        void Run(double hours) { for (var end = Now().AddHours(hours); Now() < end; ) { Set(state, "PendingEngagement", null); Set(state, "PendingMerge", null); var was = Now(); Call(sim, "Advance", was.AddMinutes(10)); Runs(); if (Now() <= was) throw new Exception("the clock stands still at " + was + ", contact " + (Get(state, "PendingEngagement") is object met ? string.Join(",", met.GetType().GetFields(All).Where(f => !f.IsStatic).Select(f => f.Name + "=" + f.GetValue(met))) : "none")); } }
         List<object> Flying(string side) => Each(Get(state, "Salvos")).Where(s => (string)Get(s, "SideId") == side && sites.Any(x => (string)Get(x, "Name") == (string)Get(s, "Name"))).ToList();
         List<string> Told() => Each(Get(state, "Messages")).Where(m => (string)Get(m, "SideId") == "blue").Select(m => (string)Get(m, "Text")).ToList();
         string Signed() => (string)Call(R("LandMissiles"), "Signature", state);
@@ -323,6 +325,11 @@ static class LandMissilesTests
         var saved = new object[] { Call(T("Core.State.CampaignSave"), "Write", state, header), definition, null, null };
         object again = T("Core.State.CampaignSave").GetMethod("Read", All).Invoke(null, saved);
         Check(Each(Get(again, "Salvos")).Any(s => (int)Get(s, "SiteOrderId") == -9008), "a saved game keeps their target");
+        // A battle fought meanwhile: the missiles fly on by its hours.
+        Call(R("SalvosFlyOn"), "Bind", dcm); Call(R("SalvosFlyOn"), "Install");
+        Func<double> toGo = () => (double)Call(T("Core.Geo.GeoPoint"), "DistanceNm", Get(strike, "Position"), Get(Each(Get(strike, "Route")).Single(), "Point"));
+        double far = toGo(); Call(R("SalvosFlyOn"), "Move", state, 0.25);
+        Check(Math.Abs(far - toGo() - 120) < 2, "a quarter of an hour in a battle brings them 120 nm nearer: " + (far - toGo()));
         Run(4);
         int lost = (int)Call(nukes, "LostAt", "cn_chifeng");
         foreach (string m in Told().Where(m => m.Contains("Chifeng"))) Console.WriteLine("  > " + m);
@@ -331,12 +338,24 @@ static class LandMissilesTests
         Check(!(bool)Call(nukes, "Open", "red") && !(bool)Call(nukes, "Open", "blue"), "a conventional strike releases nobody");
         Draw(sim, state, "blue");
         Check(lines.Any(l => l.StartsWith("Chifeng mobile launchers | China") && l.Contains(lost + " destroyed by us")), "F11 counts them");
+        // Out of action, as a struck runway is, and on the report's front page.
+        object chifengSite = sites.First(s => (string)Get(s, "Id") == "cn_chifeng");
+        var shut = (DateTime?)Call(R("LandMissiles"), "Shut", state, chifengSite);
+        Check(shut > Now().AddHours(40) && shut <= Now().AddHours(48), "no launch from there for two days: " + shut);
+        Check(lines.Any(l => l.StartsWith("Chifeng mobile launchers | China") && l.Contains(" | out of action until ")), "F11 says so");
+        Check(((string)R("LandMissiles").GetMethod("Fire", All).Invoke(null, new object[] { sim, state, "red", chifengSite, "home_us_x", 1 })).StartsWith("The order was refused"), "an order to it is refused");
+        object report = Each(Get(state, "Reports")).Last(r => (bool)Get(r, "SiteStrike"));
+        string stamped = (string)Call(T("Core.Sim.StrikePaper"), "Stamp", report);
+        object slip = T("Core.Sim.StrikePaper").GetMethod("TargetOf", All).Invoke(null, new object[] { report, null });
+        string slipText = string.Join(" / ", Each(Get(slip, "Boxes")).Select(b => Get(b, "Label") + ": " + Get(b, "Value") + " " + Get(b, "Sub"))) + " / " + Get(slip, "WeightText") + ", " + Get(slip, "WeightNote") + " / " + string.Join(";", (List<string>)Get(slip, "Lines"));
+        Console.WriteLine("  [" + stamped + "] " + slipText);
+        Check(stamped == lost + " LAUNCHERS DESTROYED" && slipText.Contains("LAUNCHERS: " + lost + " of 12 destroyed / LAUNCHES: OUT 48 H to ") && slipText.Contains("a launcher takes 180") && ((List<string>)Get(slip, "Lines")).Count == 0, "the report shows what is gone and for how long");
         ((IDictionary)Get(nukes, "Lost"))["cn_chifeng"] = 12;
         Check(!Each(Get(Menu(cruiser).Single(e => (string)Get(e, "Key") == "seastrike"), "Children")).Any(e => ((string)Get(e, "Key")).EndsWith("-9008")), "an empty site is off the menu");
 
         // From an aircraft.
         object plane = New(T("Core.State.Flight"));
-        Set(plane, "Id", Call(state, "NextId")); Set(plane, "SideId", "blue"); Set(plane, "Nation", "US"); Set(plane, "Name", "Bomber"); Set(plane, "UnitIni", Bomber); Set(plane, "LoadoutName", "Strike"); Set(plane, "Position", Point(60, 40.5)); Set(plane, "SpeedKnots", 450.0); Set(plane, "FuelNm", 5000.0);
+        Set(plane, "Id", Call(state, "NextId")); Set(plane, "SideId", "blue"); Set(plane, "Nation", "US"); Set(plane, "Name", "Bomber"); Set(plane, "UnitIni", Bomber); Set(plane, "LoadoutName", "Strike"); Set(plane, "Position", Point(25, 40.5)); Set(plane, "SpeedKnots", 450.0); Set(plane, "FuelNm", 5000.0);
         ((Dictionary<string, int>)Get(plane, "Weapons"))[Cruise] = 12;
         object frame = New(T("Core.State.Airframe")); Set(frame, "UnitIni", Bomber); ((IList)Get(plane, "Airframes")).Add(frame);
         ((IList)Get(state, "Flights")).Add(plane);
@@ -346,7 +365,9 @@ static class LandMissilesTests
         Console.WriteLine("  [" + Get(teykovo, "Header") + "] " + Get(teykovo, "Tip"));
         wrong = (string)((Delegate)Get(teykovo, "Order")).DynamicInvoke();
         Check(wrong == null && Get(plane, "Mission") != null && Math.Abs((double)Get(Get(Get(plane, "Mission"), "Point"), "Lon") - 40.54) < 0.01, "and flies there: " + wrong);
-        Run(4);
+        Run(0.5);
+        Check(Each(Get(state, "Salvos")).All(s => (int)Get(s, "SiteOrderId") != -9006) && (int)Call(nukes, "LostAt", "ru_teykovo") == 0, "it takes its time: 1,900 nm at 450 knots, less the missiles' reach");
+        for (hours = 0; hours < 9 && (int)Call(nukes, "LostAt", "ru_teykovo") == 0; hours++) Run(1);
         foreach (string m in Told().Where(m => m.Contains("Teykovo"))) Console.WriteLine("  > " + m);
         Check((int)Call(nukes, "LostAt", "ru_teykovo") >= 1, "its missiles take launchers");
 

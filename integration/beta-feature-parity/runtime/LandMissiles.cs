@@ -107,6 +107,11 @@ internal static class LandMissiles
     internal static List<MissileSite> Of(object state, string of) => MissileSite.All.Where(s => SideOf(state, s.Nation) == of).ToList();
     internal static int Left(object state, MissileSite s) => WorldNuclear.Rules(state) is NuclearRules rules ? Math.Max(0, s.Missiles - rules.FiredFrom(s.Id) - rules.LostAt(s.Id)) : 0;
 
+    internal static DateTime? Shut(object state, MissileSite s) => WorldNuclear.Rules(state)?.ShutUntil(s.Id, WorldNuclear.Now(state));
+
+    // When a side's struck sites can fire again, null if none of them holds missiles.
+    internal static DateTime? Again(object state, string of) => !On ? null : Of(state, of).Where(s => Left(state, s) > 0).Select(s => Shut(state, s)).Where(t => t != null).Min();
+
     // Whether a side has any left to fire.
     internal static bool Any(object state, string of)
     {
@@ -136,7 +141,7 @@ internal static class LandMissiles
         try
         {
             object catalog = WorldNuclear.Catalog(sim);
-            var ready = Of(state, of).Where(s => Left(state, s) > 0).OrderByDescending(s => Left(state, s)).ThenBy(s => s.Id, StringComparer.Ordinal)
+            var ready = Of(state, of).Where(s => Left(state, s) > 0 && Shut(state, s) == null).OrderByDescending(s => Left(state, s)).ThenBy(s => s.Id, StringComparer.Ordinal)
                 .Select(s => new KeyValuePair<MissileSite, object>(s, WorldNuclear.Spec(catalog, s.Round))).ToList();
             // Every second strike goes for a missile site of the other side: the
             // one with the most left that nothing is flying to.
@@ -203,7 +208,7 @@ internal static class LandMissiles
         if (!On || state == null || !(WorldNuclear.Rules(state) is NuclearRules rules)) return "";
         var o = Order(state);
         return string.Join(",", rules.Released.Keys.OrderBy(k => k, StringComparer.Ordinal)) + "|" + string.Join(",", rules.Fired.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + p.Value)) + "|" +
-            string.Join(",", rules.Lost.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + p.Value)) + "|" + NuclearAuthority.May(state) + "|" + o.Releasing + "|" +
+            string.Join(",", rules.Lost.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + p.Value)) + "|" + string.Join(",", MissileSite.All.Where(s => Shut(state, s) != null).Select(s => s.Id + rules.Shut[s.Id].Ticks)) + "|" + NuclearAuthority.May(state) + "|" + o.Releasing + "|" +
             o.Site + "|" + o.Country + "|" + o.Base + "|" + o.Missiles + "|" + o.Armed + "|" + o.Said + "|" + string.Concat(WorldNuclear.Owners(state));
     }
 
@@ -221,7 +226,7 @@ internal static class LandMissiles
             MissileOrder.Silo Silo(MissileSite s)
             {
                 object spec = WorldNuclear.Spec(catalog, s.Round);
-                return new MissileOrder.Silo { Site = s, Missile = (string)ammoName.Invoke(catalog, new object[] { s.Round }), Left = Left(state, s), Lost = rules.LostAt(s.Id), From = (double)minRangeNm.GetValue(spec), To = (double)rangeNm.GetValue(spec) };
+                return new MissileOrder.Silo { Site = s, Missile = (string)ammoName.Invoke(catalog, new object[] { s.Round }), Left = Left(state, s), Lost = rules.LostAt(s.Id), Shut = Shut(state, s), From = (double)minRangeNm.GetValue(spec), To = (double)rangeNm.GetValue(spec) };
             }
             var p = new MissileOrder.Picture
             {
@@ -277,6 +282,7 @@ internal static class LandMissiles
             if (site == null ? b == null : SideOf(state, site.Nation) != CampaignScore.Other(of)) return "The order was refused: that target is no longer the enemy's.";
             string where = site?.Name ?? WorldNuclear.Name(b);
             if (n < 1 || n > Left(state, s)) return "The order was refused: " + s.Name + " has not that many missiles left.";
+            if (Shut(state, s) is DateTime until) return "The order was refused: " + s.Name + " is out of action until " + MissileSite.At(until) + ".";
             if (!Reaches(spec, site != null ? Between(s, site) : Miles(state, s, b))) return "The order was refused: " + where + " is out of reach.";
             Launch(catalog, state, of, s, spec, b, site, n);
             string words = n + (n == 1 ? " missile" : " missiles") + " launched at " + where;

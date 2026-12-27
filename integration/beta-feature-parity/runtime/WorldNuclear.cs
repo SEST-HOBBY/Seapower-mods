@@ -415,7 +415,10 @@ internal static class WorldNuclear
         foreach (var due in rules.Due.Where(d => d.At <= at).ToList())
         {
             int sent = Launch(sim, state, due.Side, due.Missiles);
-            if (sent > 0 || at > due.At.AddHours(NuclearRules.PatienceHours))
+            // Its sites were struck and there is no submarine: the answer waits for them.
+            if (sent == 0 && LandMissiles.Again(state, due.Side) is DateTime again && again > at && again <= at.AddHours(MissileSite.ShutMost))
+                WorldScore.Change(state, s => due.At = again);
+            else if (sent > 0 || at > due.At.AddHours(NuclearRules.PatienceHours))
                 WorldScore.Change(state, s => s.Nuclear.Due.Remove(due));
             if (sent > 0) return; // one strike an hour
         }

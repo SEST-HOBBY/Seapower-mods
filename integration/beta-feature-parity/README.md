@@ -938,20 +938,55 @@ come from submarines."
 - Same lock, release, costs, damage and answer as above. A site counts for the
   side its country fights on at that moment; a neutral country's is out of it.
 - **F11, Nuclear** shows both locks and each site, and gives the order: from,
-  country, base, missiles, launch. Launch takes two presses. In a Career the
-  missile forces are not the player's.
+  country, target, missiles, launch. Launch takes two presses. In a Career the
+  missile forces are the player's from the rank that may order the first use.
 - An AI side fires from a submarine on the map first, then from ashore, then
   from a submarine that is not on the map.
 - A launch adds DCM's own `Salvo`, as `BaseStrikes.Launch` does for a ship, so
   flight, air defences, strike and report are DCM's. The sites are no bases: map,
-  land grid and base list are unchanged, a running campaign has them too, and
-  nobody can strike them. Missiles fired are not replaced; the count is saved as
+  land grid and base list are unchanged, a running campaign has them too.
+  Missiles fired are not replaced; the count is saved as
   `fired` in the nuclear record.
 - No mod in the load order has a Minuteman. `mno_lgm-30g`
   (`world-sandbox/own_aircraft.py`) is the Trident II's file under its own name
   and figures; no unit carries it.
 - Off: `WorldLandMissiles=0`. Tested in DCM's own simulation
   (`tests/LandMissilesTests.cs`), not in the game.
+
+### The first use by rank, and strikes on missile sites (`runtime/NuclearAuthority.cs`, `runtime/MissileSiteStrikes.cs`)
+
+The owner (27 Dec 2026): "once you've reached a certain rank in career, it would
+make sense to be able to initiate", "attacking strategic sites, such as these. to
+negate opponents ability to utilise", and that strikes settled by the campaign
+should use what was built for strikes on airfields.
+
+- **Rank.** In a Career, F11, Nuclear has a Release row from DCM's rank 4 on, the
+  one that commands the whole theatre. Two presses; it releases our side only and
+  cannot be taken back. A message tells of it when the rank is reached. Release
+  itself costs nothing: the costs come with the first strike, as before.
+  `NuclearFirstUseRank` sets the rank (0 to 5), 9 = never. As Theatre Commander
+  the lock stays as the owner chose it on 26 Dec: locked until the war escalates.
+- **Sites as targets.** Each site stands in the ship's, submarine's and aircraft's
+  strike menus beside the bases, and in the target list of F11, Nuclear. DCM
+  strikes it as one of its Admiralty's land sites: flight time, air defences,
+  release point, fighters met on the way and report are DCM's. The site's order
+  has a number below zero (`MissileSite.Order`, never change one) and is in no list.
+- **What it does.** One silo per 300 of warhead weight that gets through, one
+  mobile launcher per 180 (a Tomahawk has 64); a nuclear missile takes four silos or
+  six launchers. What is left cannot be fired for as long as the same weight closes
+  a runway in DCM, up to 48 hours; a month after a nuclear hit. An answer that has
+  only struck sites to come from waits for them, for up to those 48 hours.
+- **Told like an airfield strike.** The report's stamp says "8 LAUNCHERS DESTROYED"
+  and its slip "LAUNCHES OUT 48 H"; the strike's message opens it (`BaseDamage`);
+  F11 has the counts and the time. Missiles on their way fly on while a battle is
+  played (`WorldMovesOn`, `SalvosFlyOn`).
+- A conventional strike on a site releases nobody's nuclear weapons. An AI side
+  aims every second strike from ashore at a missile site; its aircraft and ships
+  do not choose sites. Submarines keep their missiles whatever happens ashore.
+- The campaign map has no mark for the sites. Saves from 1.2.15 open; a strike
+  under way in a new save finds no target without MNO.
+- Off: `WorldMissileSiteStrikes=0`. The weights are MNO's own judgement.
+  Tested in DCM's own simulation (`tests/LandMissilesTests.cs`), not in the game.
 
 ## Nuclear blasts in battle (`runtime/NuclearBlast.cs`)
 
