@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.25.0";
+	internal const string Version = "1.26.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -292,6 +292,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
 			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
 			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
+			// Default on: WorldLift=0 in [Runtime] leaves a Global Command
+			// Operations campaign with Dynamic Campaign Mod's own airlift, which
+			// finds an airfield for two of its depots only, and its choice of
+			// ships for the computer's landings (WorldLift.cs). Transports a depot
+			// already has stay in the save. Binds DCM on its own, never throws.
+			if (Policy.TextOption(lines, "WorldLift", "1") == "1") WorldLift.Start(assembly);
 			// Default on: GroundForcesWindows=0 in [Runtime] leaves the windows of
 			// Expanded Ground Forces as that add-on makes them on Dynamic Campaign
 			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).

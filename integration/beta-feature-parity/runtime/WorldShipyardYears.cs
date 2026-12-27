@@ -911,5 +911,5 @@ internal static class WorldShipyardYears
         { "wp_vt_boris_chilikin", (1970, 0) },
         { "wp_vt_kazbek", (1955, 1996) },
     };
-    internal static readonly HashSet<string> ShipsTabToo = new() { "plan_lpd_type_071", "usn_lhd_wasp" };
+    internal static readonly HashSet<string> ShipsTabToo = new() { "ae_lhd_juan_carlos", "ae_lpa_castilla", "ae_lpd_galicia", "ae_lsd_galicia", "ae_lst_hernan_cortes", "bra_lph_Atlantico", "bra_lst_newport", "fr_lhd_mistral", "hn_acv_ithaki", "hn_lst_jason", "ita_lhd_trieste", "ita_lhd_trieste_saam16", "ita_lhd_trieste_saam32", "jmsdf_lst_osumi", "ko_lph-6111", "ko_lph-6112", "phl_lpd_tarlac", "plan_lpd_type_071", "plan_lst_yukan", "ran_lhd-cv_canberra", "ran_lhd-cv_canberra_late", "ran_lhd_canberra", "ran_lhd_canberra_late", "ran_lsd_choules", "ran_lsh_tobruk", "rfn_lha_11780", "rn_lpd_fearless", "rn_lph_ocean", "rn_lph_ocean_09", "rn_lph_ocean_asw", "rn_lph_ocean_asw_00", "rn_lph_ocean_asw_13", "rn_lsl_roundtable", "tha_lst_sichang", "usn_lha_tarawa", "usn_lha_tarawa_2014", "usn_lha_tarawa_refit", "usn_lha_tarawa_y2k", "usn_lha_tripoli", "usn_lhd_wasp", "usn_lhd_wasp_early", "usn_lka_charleston", "usn_lpd_austin", "usn_lst_newport", "wp_bdk_alligator", "wp_bdk_ivan_rogov", "wp_bdk_ivan_rogov90s", "wp_bdk_ivan_rogov_90", "wp_bdk_ropucha" };
 }

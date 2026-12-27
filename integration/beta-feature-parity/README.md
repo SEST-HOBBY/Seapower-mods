@@ -576,6 +576,19 @@ is (`Lanes.StateOf`, which walks the list every time and took about half of the
 campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
 leaves it out. `tests/WorldLandTests.cs` covers both.
 
+`runtime/WorldLift.cs` lets GCO's airlift fly. DCM gives a depot transports only
+when an air base names it as its "port"; GCO's air stations are bases of their
+own, so 51 of its 53 depots had none. Such a depot's transports now stand at
+the nearest airfield of its side (its own nation's within 750 nm, an ally's
+within 350 nm) and load from that field and the depot. A campaign begun earlier
+gets them once, at its next load. Transports the player buys join the airlift
+of the nearest depot, where DCM removed them. The computer's landings use ship
+classes GCO's navies have in service. The troops each amphibious class carries
+and each nation's transport aircraft are campaign data
+(`integration/world-sandbox/landings_airlift.py`). `WorldLift=0` leaves DCM's
+own airlift. `tests/WorldLiftTests.cs` runs it on DCM itself, from the order to
+the delivery.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does
