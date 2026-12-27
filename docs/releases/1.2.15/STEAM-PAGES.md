@@ -240,7 +240,7 @@ Required Items: 213 mods and MNO Loader (214). Collection: the same with MNO its
 ## 04 MNO Loader description, 3857664985
 
     [h1]MNO Loader[/h1]
-    [b]Loader 1.2.4 | Companion for Modern Naval Operations 1.2.2 and later[/b]
+    [b]Loader 1.2.5 | Companion for Modern Naval Operations 1.2.2 and later[/b]
     MNO Loader is the companion item for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]Modern Naval Operations[/url]. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
 
     [h2]What you need[/h2]

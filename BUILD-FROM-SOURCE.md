@@ -6,7 +6,7 @@ so that anyone can check the Workshop files against this repository.
 
 State of 27 December 2026: Modern Naval Operations 1.2.15
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
-MNO Loader 1.2.4 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+MNO Loader 1.2.5 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
 
 ## What ships
@@ -56,6 +56,15 @@ The output folder must be outside the repository. Compiler switches, the same in
 builds from the same inputs give the same bytes.
 
 ## Expected results
+
+### MNO Loader 1.2.5 (published 27 December 2026)
+
+SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
+| `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
 
 ### MNO 1.2.15 (published 27 December 2026)
 
@@ -120,7 +129,7 @@ Commit `8f4bbde9f4512559476cf40144d2950d989f112c`, SDK 8.0.134.
 | `MNO.Preparer.dll` | `f6feaf494cca282787e2fd79427b5c3c907b720d37fe797db3c6bbaa27f21635` |
 
 Checked on 22 December 2026 in a clean machine: identical. The default branch after commit
-`b0d911f9` carries later changes, so it gives the files of Loader 1.2.4 above.
+`b0d911f9` carries later changes, so it gives the files of Loader 1.2.5 above.
 
 ### MNO 1.2.2 (published 20 December 2026, replaced by 1.2.3)
 
