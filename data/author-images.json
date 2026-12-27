@@ -9,7 +9,8 @@
    "used_by": "UI Follow-up: Contacts pop-out surface, Formation UI mode, camera compass, timing observations; Runtime: pop-out bridge (Strike F8 and F11 windows)",
    "images": [
     {"version": "2.0.1", "sha256": "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb", "status": "reviewed", "reviewed": "2026-12-02", "note": "Pop-out monitor removed; Contacts, Group Manager and Strike F8 rebuilt for it"},
-    {"version": "2.1.0", "sha256": "2cbf932b42cd3771fae5ab9444c107d8f8f47eb173657b31fd68618edb71848d", "status": "reviewed", "reviewed": "2026-12-15", "note": "run-review-tests.sh on 0.9.3-261204b: HookTests (47) and NativeBindingTests pass; no Pop-Out method SEST binds was removed (43 added, 41 changed)"}
+    {"version": "2.1.0", "sha256": "2cbf932b42cd3771fae5ab9444c107d8f8f47eb173657b31fd68618edb71848d", "status": "reviewed", "reviewed": "2026-12-15", "note": "run-review-tests.sh on 0.9.3-261204b: HookTests (47) and NativeBindingTests pass; no Pop-Out method SEST binds was removed (43 added, 41 changed)"},
+    {"version": "2.1.1", "sha256": "1911146adfb7af9ee03e0fc47dc836dd1bcfb4a356f50041d99ee537680e50b8", "status": "reviewed", "reviewed": "2026-12-27", "note": "Author's change note: window places only (off-screen places ignored, windows made to fit). run-review-tests.sh passes on 0.9.3-261216; every Pop-Out member SEST binds is there"}
    ]
   },
   {
@@ -86,7 +87,8 @@
    "workshop": "3843688859",
    "used_by": "UI Follow-up: timing observations only",
    "images": [
-    {"version": "1.0.1", "sha256": "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"}
+    {"version": "1.0.1", "sha256": "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"},
+    {"version": "1.0.1, copy in Pop-Out Windows 2.1.1 and Topographic Map 1.8.2", "sha256": "554398c208c476ca83ff3f95234e8fcbc981d8529e77d97095dc5f16de65a450", "status": "reviewed", "reviewed": "2026-12-27", "note": "The same code as 478fcaa8, rebuilt with a shorter informational version"}
    ]
   },
   {
@@ -95,7 +97,8 @@
    "workshop": "3826122523",
    "used_by": "UI Follow-up: timing observations only",
    "images": [
-    {"version": "1.8.1", "sha256": "4c3c0868f3cd420db0c6f83dc92d373700909461782b14f53328c5cfad60475c", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"}
+    {"version": "1.8.1", "sha256": "4c3c0868f3cd420db0c6f83dc92d373700909461782b14f53328c5cfad60475c", "status": "reviewed", "reviewed": "2026-11-28", "note": "R16 review"},
+    {"version": "1.8.2", "sha256": "e135929b307bda7422bd967dd6c843a1b02a43df62cd0a68476d0e1899e5772b", "status": "reviewed", "reviewed": "2026-12-27", "note": "The world height file is looked up only when the mod list changes; every other method as in 1.8.1; run-review-tests.sh passes"}
    ]
   },
   {
