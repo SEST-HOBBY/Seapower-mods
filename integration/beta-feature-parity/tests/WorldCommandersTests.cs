@@ -97,8 +97,8 @@ static class WorldCommandersTests
         var faces = new HashSet<string>(((IList)Get(manifest, "Portraits")).Cast<object>().Where(o => (bool)Get(o, "Woman")).Select(o => (string)Get(o, "File")));
         var women = new Dictionary<string, object>();
         foreach (DictionaryEntry e in (IDictionary)Get(manifest, "Women")) women[(string)e.Key] = e.Value;
-        Check(women.Count == 43 && faces.Count == 84, "The shipped manifest has women's names for 43 navies and 84 women's portraits (" + women.Count + ", " + faces.Count + ")");
-        Check(Lines("women's names in 43 navies") == 1 && Lines("no women's names and portraits") == 0, "The line counts the navies with women");
+        Check(women.Count == 44 && faces.Count == 88, "The shipped manifest has women's names for 44 navies and 88 women's portraits (" + women.Count + ", " + faces.Count + ")");
+        Check(Lines("women's names in 44 navies") == 1 && Lines("no women's names and portraits") == 0, "The line counts the navies with women");
         Check(women.Keys.All(n => ((IEnumerable<string>)Get(women[n], "First")).All(First(book, n).Contains)), "Each of those navies has its women's names in GCO's book");
         Check(!First(dcmBook, "usn").Contains("Katherine") && !First(dcmBook, "soviet").Contains("Yelena"), "DCM's own book keeps its names");
         object campaign = Activator.CreateInstance(state);
@@ -386,11 +386,10 @@ static class WorldCommandersTests
             var blank = new[] { "captain", "flag1", "rear_admiral", "vice_admiral" }.Where(r => Enumerable.Range(1, 40).Any(i => faceOf(id, r, i, null) == null)).ToList();
             Check(blank.Count == 0, "Every officer of " + nation + " has a portrait" + string.Concat(blank.Select(r => " " + r)));
         }
-        // Singapore has DCM's one face and none of SEST's yet, so when the player takes
-        // it the other Singapore officers have none left (DCM never shows the player's
-        // twice). This check fails, as it should, once a row for Singapore is cut.
-        Check(faceOf("rsn", "rear_admiral", 7, null) == "rsn_01.png" && faceOf("rsn", "rear_admiral", 7, "rsn_01.png") == null,
-              "The known gap: Singapore's officers share DCM's one portrait");
+        // When the player takes one of Singapore's faces the other officers have the rest
+        // (DCM alone ships one for that navy and never shows the player's twice).
+        Check(Enumerable.Range(1, 40).All(i => { string file = faceOf("rsn", "rear_admiral", i, "rsn_01.png"); return file != null && file != "rsn_01.png"; }),
+              "Singapore's officers have faces left when the player takes one");
         foreach (var kv in new Dictionary<string, string> { ["India"] = "Indian Navy", ["Iran"] = "Islamic Republic of Iran Navy", ["US"] = "US Navy" })
         {
             object navy = Call(player, "NavyOf", new[] { definition, typeof(string) }, loaded, kv.Key);
