@@ -26,6 +26,13 @@ a modern ship or aircraft of their side has it on radar or in sight. The enemy's
 Canals and straits in battle: order a ship to the other side of one of 12 passages and the
 turns through it are set for you. Its formation follows in single file and takes its stations
 again behind it (CanalWaypoints=0 turns this off).
+World weather map: the weather panel of GCO's campaign map has a new picture, Satellite, with
+clouds as from space, rain coloured by its rate, snow and the night side in one. The mission
+editor's globe shows it too on the stable Public Beta (WorldWeatherMap=0 turns this off).
+Storms that move: where the season has a typhoon or a deep low near, a long scenario can get
+one. It brings cloud, wind, sea and rain, the forecast says when it arrives, the tactical map
+shows its track, and it moves on (MissionStorms=0 turns this off). In the mission editor
+"WX typhoon, 95 kn, moving 320 at 14 kn" or the weather panel's buttons place one.
 Canals, bases, ports, cities and the names of the seas on every map: Task Force planning,
 Instant Action and briefings show the world as the mission editor does, the editor and GCO
 show the canals, and a battle has them with a Layers entry "Bases and places"

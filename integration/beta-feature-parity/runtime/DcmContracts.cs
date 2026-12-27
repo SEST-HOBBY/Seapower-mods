@@ -113,6 +113,20 @@ internal static class DcmContracts
         ["missiles in flight after a battle"] = new string[] { },
         ["missiles dropped in pallets"] = new string[] { },
         ["the GCO tutorial"] = new string[] { },
+        ["world weather map"] = new string[] {
+            "DynamicCampaignMod.UI.Map.WeatherMapLayer::Frame",
+            "DynamicCampaignMod.UI.Map.WeatherMapLayer::Detach",
+            "DynamicCampaignMod.UI.Map.WeatherMapLayer::ShowHover",
+            "DynamicCampaignMod.UI.Map.GlobeDrape::Weather",
+            "DynamicCampaignMod.UI.Map.GlobeIdle::Wake",
+            "DynamicCampaignMod.UI.WeatherPanel.WeatherViewModel::.ctor",
+            "DynamicCampaignMod.UI.WeatherPanel.WeatherViewModel::RefreshScale",
+            "DynamicCampaignMod.Core.Sim.WeatherFrame::Build",
+            "DynamicCampaignMod.Core.Sim.WeatherFrame::Image",
+            "DynamicCampaignMod.Core.Sim.WeatherModel::For",
+            "DynamicCampaignMod.Core.Sim.WeatherModel::Grid",
+            "DynamicCampaignMod.Core.Sim.WeatherModel::At",
+        },
     };
 
     // Feature -> those methods' fingerprints in each image the feature was
@@ -226,6 +240,7 @@ internal static class DcmContracts
         ["the GCO land war"] = new Row[] {
             new Row("1.0.4", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
             new Row("1.0.5", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
+            new Row("1.0.6", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
             new Row("1.0.7", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
         },
         ["the GCO start pages"] = new Row[] {
@@ -287,6 +302,12 @@ internal static class DcmContracts
             new Row("1.0.5"),
             new Row("1.0.6"),
             new Row("1.0.7"),
+        },
+        ["world weather map"] = new Row[] {
+            new Row("1.0.4", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
+            new Row("1.0.5", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
+            new Row("1.0.6", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
+            new Row("1.0.7", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
         },
     };
 

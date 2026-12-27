@@ -6,7 +6,7 @@ next section) is in MNO since 1.2.12, on the stable Public Beta (played on
 `placed-weather`).
 
 The owner's ask (25 Dec 2026): bring MNO's weather into the scenario editor,
-in a way that is effective, enjoyable and realistic. His choices the same day:
+in a way that is effective, enjoyable and realistic. Chosen the same day:
 weather zones drawn in the editor, the simplicity of one switch for detailed
 weather that is randomised or extrapolated instead of a single state for the
 whole operation, and historical data by region.
@@ -22,9 +22,13 @@ The editor's globe draws two layers, both on when the editor opens:
   submarines cannot surface) and a fill by concentration, from the same model
   that battles and the campaign map use. Change the date and the ice changes.
   The cursor gives the concentration at a point.
-- **Weather.** From far out, the world on an example day for that date: rain
-  and snow (blue), thunderstorms (orange), fog (grey), gales of 34 knots and
-  more (purple outline). Zoomed in, the mission's own weather: your WX zones
+- **Weather.** From far out, the world on an example day for that date, as
+  MNO's world weather map (`WORLD-WEATHER-MAP.md`): cloud as from a satellite,
+  rain by its rate, snow, the night side, and the date's ice under the cloud.
+  The cursor reads it out in words. With `WorldWeatherMap=0`, or where the
+  picture cannot be drawn, plain areas instead: rain and snow (blue),
+  thunderstorms (orange), fog (grey), gales of 34 knots and more (purple
+  outline). Zoomed in, the mission's own weather: your WX zones
   where they stand at the hour shown, with an example of the day's random
   showers and fog where those play, or the weather data set that covers the
   mission.
@@ -38,6 +42,7 @@ A small panel at the map's lower left, **Weather and sea ice**, has:
 | Another example | Draws another random day of the same kind | No |
 | Mission weather | Goes round automatic, detailed, historical, single | Yes: the WX switch label at the map centre |
 | Add Rain, Storms, Fog, Snow | Then click the map: a zone is placed there | Yes: a circle symbol |
+| Add Cyclone, Deep low | The same for a storm that crosses the mission | Yes: a circle symbol, its gale radius |
 | Kind, Size, Moving, Speed | Shown for the weather zone selected in the editor | Yes: that symbol |
 
 The panel folds away by its title. Everything it writes is an ordinary map
@@ -74,6 +79,8 @@ Place a shape where the weather is when the mission starts and type what it is:
 | `WX showers` | Scattered showers that form, drift and die inside the shape |
 | `WX thunderstorms, numerous, from 0:30 to 3:00` | Scattered storms, only for those mission hours |
 | `WX snow, wind NW` | Snow, with the wind inside from the north-west |
+| `WX typhoon, 95 kn, moving 320 at 14 kn` | A whole tropical cyclone on its course: the circle is its gale radius, 95 kn its strongest wind. Eye, eye wall, rain bands, sea and cloud follow it (since 1.2.15) |
+| `WX deep low, winds 50 kn, moving NE at 25 kn` | A deep low: gales, rain or snow round its centre, a cold front trailing from it (since 1.2.15) |
 | `WX sea state 7` | Only a rough patch of sea (radar sea clutter now; sonar once the sensor weather work is in) |
 
 Words you can use:
@@ -81,6 +88,10 @@ Words you can use:
 - **Kind:** rain, light rain, heavy rain, thunderstorm (storm, squall), snow,
   fog; and for scattered cells inside the shape: showers, thunderstorms,
   showers and thunderstorms, fog patches, each isolated, scattered or numerous.
+- **A storm that crosses the mission:** typhoon, hurricane, cyclone, tropical
+  storm; deep low, storm low, gale. `95 kn`, `winds 95 kn` or `category 3` is
+  its strongest wind, `named Mina` its name. Without a radius its gales reach
+  100 nm. How it plays: `WORLD-WEATHER-MAP.md`.
 - **Movement:** `moving 090 at 15 kn`, `moving NE`, `270/12`, `at 20 kn`, or
   `stays`. With nothing written the zone drifts with the mission's wind, as
   MNO's own showers do. The shape is where the weather is when it begins.
@@ -164,6 +175,8 @@ moving zone, so the still drawing is best left off there.
 `[Runtime] PlacedWeather=1` (default, on in code). `0` ignores WX symbols.
 `[Runtime] EditorWeatherMap=1` (default, on in code). `0` leaves the editor's
 map as the game draws it.
+`[Runtime] WorldWeatherMap=1` (default, on in code). `0` draws the world's
+weather on the editor's globe as plain areas.
 
 ## Files
 

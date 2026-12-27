@@ -292,6 +292,8 @@ Keep a copy of your changes, as a Steam update may replace this file.
 |---|---|---|
 | Paused battle preparation | On | Seen on the owner's PC on Build 261204b (15 December) |
 | F11 World Operations (Overview, Forces, Combat Costs, Service) | On | Opened on the owner's PC on Build 261204b (15 December: in a mission and on the GCO globe); a GCO battle's result in it awaits PC confirmation |
+| Satellite picture in the campaign weather panel and on the mission editor's globe | On | Built and tested in automated checks, awaiting PC confirmation |
+| Storms that cross a mission | On | Built and tested in automated checks, awaiting PC confirmation |
 | Placed storms and the battle Weather layer | On | Built and tested in automated checks, awaiting PC confirmation |
 | Local battle weather in every Dynamic Campaign Mod battle | On | Built and tested in automated checks, awaiting PC confirmation |
 | Sea ice on the campaign map and in battles | On | Drawn on the GCO globe on the owner's PC on Build 261204b (15 December); in battles awaiting PC confirmation (R15 drew it in a polar battle, on another build) |
@@ -375,6 +377,14 @@ Everything after that is Dynamic Campaign Mod's own weather: its lows, gales, cy
 
 **Options.** `WorldClimate=0` gives GCO Dynamic Campaign Mod's own Pacific theatre again. A campaign without a `sest-climate.json` file is never changed.
 
+#### The Satellite picture
+
+**What it does.** Dynamic Campaign Mod's weather panel on the campaign map gets a seventh picture, **Satellite**: cloud as from a satellite, rain coloured by its rate from light blue to yellow, snow in pale cyan, the night side and the sea ice, in one image. It shows the same hour of the same weather as the panel's other pictures, and the panel's timeline, storm cards, isobars and wind streaks work with it.
+
+**How to use it.** Open the campaign map's weather panel. Satellite is the chosen picture the first time; after that your own choice counts. Point at a place to read its weather in words with the rain rate. The mission editor's globe shows the world's weather the same way, for an example day on the mission's date (stable Public Beta).
+
+**Options.** `WorldWeatherMap=0` leaves the panel with Dynamic Campaign Mod's own pictures.
+
 #### Placed storms
 
 **What it does.** A campaign author can place named storms with tracks. They appear inside Dynamic Campaign Mod's own weather: the weather layer, the storm list (past track, forecast points, cone), map hover, battle weather and Dynamic Campaign Mod's route and deck rules all see the same storm. Your saves and Dynamic Campaign Mod's files are not changed. A campaign without placed storms is untouched.
@@ -396,6 +406,12 @@ Hover inside a storm for a readout. The layer moves with the battle clock.
 **How to use it.** In a campaign battle, open the tactical map, open **Layers** and tick **Weather**.
 
 **Options.** `WorldStormsMapLayer=0` removes the menu entry.
+
+#### Storms that cross a mission
+
+**What it does.** In a mission with moving weather (not in Dynamic Campaign Mod battles, whose storms are the campaign's own), a storm that fits the place and the date can cross the map: a typhoon off Luzon in September, a deep low in the Norwegian Sea in January. It starts out of reach, then brings its cloud, wind, sea and rain, and moves on. The tactical map shows its gale ring, rain, core and track with its places in 3, 6 and 12 hours, and the forecast in the Intel screen says when it arrives. Missions with timed or clear weather of their own get none, and neither do saves made before this version.
+
+**Options.** `MissionStorms=0` adds no storms. A storm its author placed in the mission editor (`WX typhoon, 95 kn, moving 320 at 14 kn`) still crosses the map.
 
 #### Local battle weather
 

@@ -493,6 +493,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				CampaignIce.Start(assembly, lines);
 			}
+			// 1.27, default on: WorldWeatherMap=0 in [Runtime] leaves Dynamic
+			// Campaign Mod's weather panel with its own six pictures. On, a
+			// seventh, "Satellite", shows cloud, rain by its rate, snow and
+			// night in one image (WorldWeatherMap.cs). Binds DCM on its own,
+			// never throws. WorldWeatherMapDiagnostics=1 logs every picture.
+			WorldWeatherMap.Start(assembly, lines);
 			// 1.9, default on: Metoc=0 in [Runtime] leaves out the METOC forecast.
 			// On, every mission gets one forecast, from the best source it has:
 			// Dynamic Campaign Mod's weather model in a DCM battle, else a cached
@@ -540,8 +546,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// storm, fog, snow or an area of scattered showers that moves as its
 			// label says, and "WX detailed", "WX historical" and "WX single"
 			// switch the mission's weather (PlacedWeatherRules.cs); 0 ignores them.
+			// MissionStorms=1 (default): on a day whose weather has a tropical
+			// cyclone or a deep low about, one may cross the map while the
+			// mission is played, with its winds, seas, rain and cloud, its track
+			// on the tactical map and in METOC's forecast (MissionStormRules.cs);
+			// 0 leaves out all but the ones an author placed ("WX typhoon").
 			if (Policy.TextOption(lines, "MissionWeather", "1") == "1")
 			{
+				MissionWeather.StormsWanted = Policy.TextOption(lines, "MissionStorms", "1") == "1";
 				MissionWeather.Start(assembly, Policy.TextOption(lines, "MissionWeatherDiagnostics", "0") == "1", fullName,
 					Policy.TextOption(lines, "MissionWeatherMapLayer", "1") == "1", Policy.TextOption(lines, "BattleZoneSensors", "1") == "1",
 					Policy.TextOption(lines, "PlacedWeather", "1") == "1");
