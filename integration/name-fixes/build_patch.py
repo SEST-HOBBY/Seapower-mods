@@ -90,6 +90,9 @@ EXPLICIT = {
     ("aircraft_names.ini", "[plaaf_jh7a]", "Squadron1"): ("JH7A,JH7A", "JH-7A Flying Leopard,JH-7A"),
     ("aircraft_names.ini", "[usaf_rq-180]", "Callsigns"):
         ("Squadron1,蝙蝠,White Bat", "Squadron1,BAT,White Bat"),
+    # South Korea's two fighters with new MNO fits: a file id and no nickname.
+    ("aircraft_names.ini", "[rok_f15k]", "Default"): ("rok_f15k,rok_f15k", "F-15K Slam Eagle,F-15K"),
+    ("aircraft_names.ini", "[rok_kf21]", "Default"): ("KF-21,KF-21", "KF-21 Boramae,KF-21"),
     # Euromod - Turkiye Navy and Euromod - Singapore Navy (26 Dec 2026) leave
     # the ship's name out after its prefix.
     ("vessel_names.ini", "[tcg_Istanbul]", "Variant1"):

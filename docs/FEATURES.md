@@ -22,7 +22,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Mission editor | New missions start on today's date; years to 2040; 910 more places on the map | Both |
 | Sea ice and weather in the mission editor | The map shows the sea ice of the mission's date and the weather; a panel at its lower left adds and changes weather zones. [Guide](mno/WEATHER-IN-THE-EDITOR.md) | Beta |
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
-| Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. Not yet played | Next update |
+| Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. | Both |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
 | GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |
 | Quieter weather reports | At most one METOC brief per game hour, only after a significant forecast change | All |
@@ -38,9 +38,10 @@ Global Command Operations has 268 bases, 378 forces and 66 patrols and a land fr
 | Set topographic lighting | Ctrl+Alt+D for day, N for night or A to follow stock |
 | Show mission weather | Open Layers and enable weather. Hover over a front for details. |
 | Filter land rows in Group Manager | Ground units and Bases and installations buttons (left-click toggles); Ctrl+Alt+G or Layers for all land rows |
-| MNO's contacts window (next update) | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
-| MNO's strike planner (next update) | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
-| MNO's map tools (next update) | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
+| MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
+| MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 

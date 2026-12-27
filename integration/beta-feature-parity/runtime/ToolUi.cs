@@ -53,7 +53,7 @@ internal static class ToolUi
 
     internal static void Wheel(ScrollViewer scroll, MouseWheelEventArgs e)
     {
-        scroll.ScrollToVerticalOffset(Math.Max(0f, Math.Min(scroll.ScrollableHeight, scroll.VerticalOffset - e.Delta * 0.4f)));
+        scroll.ScrollToVerticalOffset(Math.Max(0f, Math.Min(scroll.ScrollableHeight, scroll.VerticalOffset - e.Delta * 0.4f * MenuWheel.Step)));
         e.Handled = true;
     }
 }

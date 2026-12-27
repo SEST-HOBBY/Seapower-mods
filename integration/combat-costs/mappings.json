@@ -870,9 +870,194 @@
       "basis": "The same Tornado ECR under the Luftwaffe's flag (an alias of am_tornado_ecr); copies its estimate"
     },
     {
+      "target": "ita_ef2000_fgr4_late",
+      "source": "eu_ef2000_fgr4_late",
+      "basis": "The same late Eurofighter under Italy's flag (an alias of eu_ef2000_fgr4_late); copies its estimate"
+    },
+    {
+      "target": "raf_ef2000_fgr4_late_41",
+      "source": "raf_ef2000_fgr4_late",
+      "basis": "The same RAF Typhoon in 41 Test and Evaluation Squadron (an alias of raf_ef2000_fgr4_late); copies its estimate"
+    },
+    {
+      "target": "ger_ef2000_fgr4_late_ek",
+      "source": "eu_ef2000_fgr4_late",
+      "basis": "The same Eurofighter as the German EK (the cost of the conversion is not in it) (an alias of eu_ef2000_fgr4_late); copies its estimate"
+    },
+    {
+      "target": "nor_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Norway's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "nld_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under the Netherlands' flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "pol_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Poland's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "dnk_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Denmark's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "ita_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Italy's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "raf_f-35b",
+      "source": "ran_f-35b",
+      "basis": "The same F-35B under the UK's flag (an alias of ran_f-35b); copies its estimate"
+    },
+    {
+      "target": "ita_f-35b",
+      "source": "ran_f-35b",
+      "basis": "The same F-35B under Italy's flag (an alias of ran_f-35b); copies its estimate"
+    },
+    {
       "target": "ger_a400m_rd",
       "source": "ger_a400m_airdroop-para",
       "basis": "The same A400M with missile pallets (an alias of ger_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "spa_a400m_rd",
+      "source": "spa_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of spa_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "fr_a400m_rd",
+      "source": "fr_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of fr_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "uk_a400m_rd",
+      "source": "uk_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of uk_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "raaf_c-17a_rd",
+      "category": "Aircraft",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price",
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "rf_il-76md_rd",
+      "source": "wp_il-76md",
+      "basis": "The same Il-76MD with missile pallets (an alias of wp_il-76md); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "ind_su-30mki",
+      "source": "wp_su-30sm",
+      "basis": "The Su-30SM's older sister under India's flag (an alias of wp_su-30sm); copies its estimate"
+    },
+    {
+      "target": "ind_mig-29upg",
+      "source": "wp_mig-29smt_918",
+      "basis": "The same upgraded MiG-29 under India's flag (an alias of wp_mig-29smt_918); copies its estimate"
+    },
+    {
+      "target": "ind_mig-29k",
+      "source": "wp_mig-29k_941",
+      "basis": "The same MiG-29K under India's flag (an alias of wp_mig-29k_941); copies its estimate"
+    },
+    {
+      "target": "vn_su-30mk2",
+      "source": "wp_su-30m",
+      "basis": "The Su-30MKK's naval export sister under Vietnam's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "idn_su-30mk2",
+      "source": "wp_su-30m",
+      "basis": "The Su-30MKK's naval export sister under Indonesia's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "alg_su-35",
+      "source": "wp_su-35s",
+      "basis": "The same Su-35 under Algeria's flag (an alias of wp_su-35s); copies its estimate"
+    },
+    {
+      "target": "ir_su-35",
+      "source": "wp_su-35s",
+      "basis": "The same Su-35 under Iran's flag (an alias of wp_su-35s); copies its estimate"
+    },
+    {
+      "target": "plaaf_su-30mkk_blue",
+      "source": "wp_su-30m",
+      "basis": "The same Su-30MKK under China's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "jasdf_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Japan's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "jasdf_f-15jsi",
+      "source": "jasdf_f-15j_peaceeagle",
+      "basis": "The F-15J with a new radar and JASSM-ER (an alias of jasdf_f-15j_peaceeagle); copies its estimate, the conversion adds no base price"
+    },
+    {
+      "target": "jp_f-2a_adtw",
+      "basis": "The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor",
+      "estimate": {
+        "historical": "80000000",
+        "historical_year": "1996",
+        "historical_method": "published price",
+        "current": "171000000",
+        "current_year": "1996",
+        "current_method": "CPI conversion",
+        "note": "Current: 80M x 334.4 / 156.9 (CPI-U 1996) = 170.50M, rounded"
+      },
+      "sources": [
+        {
+          "title": "GAO/NSIAD-97-76, U.S.-Japan Fighter Aircraft: Agreement on F-2 Production (govinfo)",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "GAO/NSIAD-97-76 footnote 6",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "F-2 (航空機), Japanese Wikipedia (cross-check only)",
+          "url": "https://ja.wikipedia.org/wiki/F-2_(航空機)"
+        },
+        {
+          "title": "Minneapolis Fed, Consumer Price Index 1913-",
+          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
+        }
+      ]
+    },
+    {
+      "target": "rok_kf21_blk2",
+      "source": "rok_kf21",
+      "basis": "The same KF-21 with ground attack weapons (an alias of rok_kf21); copies its estimate"
+    },
+    {
+      "target": "rok_f15k_plus",
+      "source": "rok_f15k",
+      "basis": "The F-15K with a new radar and electronic warfare suite (an alias of rok_f15k); copies its estimate, the conversion adds no base price"
     },
     {
       "target": "usaf_b-21_raider",
