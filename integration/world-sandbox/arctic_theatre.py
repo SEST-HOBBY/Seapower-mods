@@ -82,7 +82,7 @@ BASES = [
     {"id": "us_nsr_eielson", "name": "Eielson Air Force Base", "side": "blue", "nation": "US",
      "kind": "AirBase", "lat": 64.66564, "lon": 212.89857, "income": 3, "homeland": True,
      "field": _field("nato_small_airbase", 159, 64.66564, 212.89857), "depot": True, "production": 1,
-     "airlifts": 10},
+     "airlifts": 2},
 ]
 
 # The forces that hold them; key order as GCO's other forces.

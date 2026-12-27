@@ -129,6 +129,9 @@ def world(original, cfg, resolves=None):
     import land_warfare
     land_warfare.apply(new)
     land_warfare.apply_land(new)
+    # The troops every amphibious ship carries, and each nation's airlift transport.
+    import landings_airlift
+    landings_airlift.apply(new)
     # Missile batteries a player can buy for a base.
     import coastal_batteries
     coastal_batteries.apply(new)

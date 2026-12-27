@@ -80,6 +80,9 @@ class SouthernAccess(unittest.TestCase):
         # batteries for sale (26 December 2026, coastal_batteries.py): left out of
         # the comparison, then checked for what they are.
         sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        # Troops for every amphibious ship and the depots' transports (27 December 2026).
+        import landings_airlift
+        landings_airlift.write(published)
         added = {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}
         self.assertEqual({b["id"] for b in built["bases"]} - {b["id"] for b in published["bases"]}, added)
         self.assertEqual({n for side in built["sides"] for n in side["nations"]}
