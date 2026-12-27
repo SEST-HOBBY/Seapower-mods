@@ -8,14 +8,15 @@ namespace Sest.RuntimeFixes;
 
 // Campaign routes that follow the water in the Bosporus and the Dardanelles
 // (seen on the owner's PC, 26 Dec 2026: the lines crossed the Gallipoli
-// peninsula beside the strait).
+// peninsula beside the strait), and in the canals and other passages opened on
+// 27 Dec 2026.
 //
 // Dynamic Campaign Mod searches its routes on 0.1 degree cells and then pulls
 // them straight, which leaves them up to 4 km off a strait 1 to 6 km wide, and
 // its ships and supply lines follow the route. The part of a route that runs
 // along one of the straits is put on the middle of the water here
-// (StraitsData.Fairways, from the real shoreline). The rest of the route, its
-// first point and its last point stay as they are, and a route that only comes
+// (StraitsData.Fairways and CanalWays, from the real shoreline). The rest of the
+// route, its first point and its last point stay as they are, and a route that only comes
 // near a strait is left alone.
 //
 // The same grid joins the Gulf of Saros to the Sea of Marmara: two cells at the
@@ -47,7 +48,9 @@ internal static class StraitsRoutes
 		internal double South, North, West, East, Wide;
 	}
 
-	private static readonly Fairway[] fairways = StraitsData.Fairways.Select(Read).ToArray();
+	private static Fairway[] fairways = StraitsData.Fairways.Concat(StraitsData.CanalWays).Select(Read).ToArray();
+
+	private static bool turkish = true;
 
 	// The head of the Gulf of Saros, [lat, lon] of the two cells' middles.
 	private static readonly double[][] neck = { new[] { 40.55, 26.65 }, new[] { 40.55, 26.75 } };
@@ -58,10 +61,23 @@ internal static class StraitsRoutes
 
 	private static volatile bool stopped;
 
-	internal static void Start(Assembly game, bool enabled)
+	private static bool ready;
+
+	// straits: the Turkish ones; canals: the canals and other passages, and the
+	// map's edge between them; locks: who may pass.
+	internal static void Start(Assembly game, bool straits, bool canals, bool locks)
 	{
-		if (!enabled) return;
-		try { DcmAttach.When(game, Feature, Bind, Stop); }
+		if (!straits && !canals) return;
+		turkish = straits;
+		fairways = (straits ? StraitsData.Fairways : new double[0][]).Concat(canals ? StraitsData.CanalWays : new double[0][]).Select(Read).ToArray();
+		try
+		{
+			DcmAttach.When(game, Feature, a =>
+			{
+				Bind(a);
+				if (canals && ready) CanalRoutes.Bind(a, true, locks);
+			}, Stop);
+		}
 		catch (Exception error) { Stop(error); }
 	}
 
@@ -95,7 +111,8 @@ internal static class StraitsRoutes
 		MethodInfo find = Api.Method(grid, "FindPath", typeof(List<>).MakeGenericType(point), point, point);
 		Api.Postfix(make, typeof(StraitsRoutes), nameof(Made), HarmonyId);
 		Api.Postfix(find, typeof(StraitsRoutes), nameof(Found), HarmonyId);
-		Api.Log(Feature + " installed: campaign routes keep to the water in the Bosporus and the Dardanelles");
+		ready = true;
+		Api.Log(Feature + " installed: campaign routes keep to the water in " + fairways.Length + " straits and canals");
 	}
 
 	private static FieldInfo Number(Type type, string name) => Field(type, name, typeof(double));
@@ -110,7 +127,7 @@ internal static class StraitsRoutes
 	// After the route grid is made and before anything searches it.
 	private static void Made(object __instance)
 	{
-		if (stopped) return;
+		if (stopped || !turkish) return;
 		try
 		{
 			object bounds = boundsField.GetValue(__instance);
@@ -128,14 +145,14 @@ internal static class StraitsRoutes
 		catch (Exception error) { Stop(error); }
 	}
 
-	private static void Found(object __result)
+	private static void Found(object __instance, object __result)
 	{
-		if (stopped || !(__result is IList route) || route.Count < 2) return;
+		if (stopped || CanalRoutes.Inside || !(__result is IList route) || route.Count < 2) return;
 		try
 		{
 			var points = new List<double[]>(route.Count);
 			foreach (object point in route) points.Add(new[] { (double)latField.GetValue(point), (double)lonField.GetValue(point) });
-			List<double[]> bent = Follow(points);
+			List<double[]> bent = Follow(CanalRoutes.Best(__instance, points));
 			if (ReferenceEquals(bent, points)) return;
 			// All made before the first change, so a fault leaves the route whole.
 			List<object> made = bent.Select(p => pointCtor.Invoke(new object[] { p[0], p[1] })).ToList();
@@ -145,7 +162,7 @@ internal static class StraitsRoutes
 		catch (Exception error) { Stop(error); }
 	}
 
-	// The route itself when it runs along neither strait.
+	// The route itself when it runs along none of them.
 	internal static List<double[]> Follow(List<double[]> route)
 	{
 		foreach (Fairway fairway in fairways) route = Follow(route, fairway);
@@ -160,6 +177,7 @@ internal static class StraitsRoutes
 		for (int i = 1; i < route.Count; i++)
 		{
 			double[] a = route[i - 1], b = route[i];
+			if (Math.Abs(b[1] - a[1]) > 300) continue;      // over the map's edge (CanalRoutes)
 			if (Math.Max(a[0], b[0]) < way.South || Math.Min(a[0], b[0]) > way.North || Math.Max(a[1], b[1]) < way.West || Math.Min(a[1], b[1]) > way.East) continue;
 			int steps = Math.Max(1, (int)Math.Ceiling(Nm(way, a[0], a[1], b[0], b[1]) / StepNm));
 			for (int j = 0; j <= steps; j++)

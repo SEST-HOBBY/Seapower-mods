@@ -92,6 +92,7 @@ static class LandWarRun
         object definition = T("Core.Data.CampaignDefinition").GetMethods(All).First(m => m.IsStatic && m.ReturnType.Name == "CampaignDefinition" && m.GetParameters().Length == 1 && m.GetParameters()[0].ParameterType == typeof(string) && m.Name != "FromText").Invoke(null, new object[] { Path.GetFullPath(plain[2]) });
         object bounds = Get(definition, "bounds");
         object map = T("Core.Geo.Heightmap").GetMethod("Load", All).Invoke(null, new[] { bounds, Path.GetFullPath(plain[3]) });
+        map = Call(map, "Carve", Get(definition, "straits"));    // as the game does before it plans a route
         object nav = T("Core.Geo.NavGrid").GetConstructors(All).First(c => c.GetParameters().Length == 2).Invoke(new[] { map, bounds });
         object units = new Units().GetTransparentProxy();
         object options = New(T("Core.State.StartOptions"));

@@ -567,12 +567,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// every one worked out; the time it takes is logged either way.
 			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
 			// Default on (owner, 26 Dec 2026: the map does not show the Dardanelles
-			// or Istanbul's passage): both straits opened along the real shoreline
-			// as the game unpacks that terrain tile (Straits.cs, StraitsData.g.cs).
-			// TurkishStraits=0 keeps the game's heights. Never throws.
-			Straits.Start(assembly, Policy.TextOption(lines, "TurkishStraits", "1") == "1");
-			// and Dynamic Campaign Mod's ship routes on that water (StraitsRoutes.cs).
-			StraitsRoutes.Start(assembly, Policy.TextOption(lines, "TurkishStraits", "1") == "1");
+			// or Istanbul's passage; 27 Dec: "a lot of the other major shipping
+			// canals are not there or able to be traversed"): the straits and the
+			// canals opened as the game unpacks their terrain tiles (Straits.cs,
+			// StraitsData.g.cs). TurkishStraits=0 and ShippingCanals=0 keep the
+			// game's heights there. Never throws.
+			bool straits = Policy.TextOption(lines, "TurkishStraits", "1") == "1", canals = Policy.TextOption(lines, "ShippingCanals", "1") == "1";
+			Straits.Start(assembly, straits, canals);
+			// and Dynamic Campaign Mod's ship routes on that water (StraitsRoutes.cs),
+			// over the map's edge, and round a canal too small for a ship or in
+			// an enemy's waters (CanalRoutes.cs; CanalLimits=0 lets every ship through).
+			StraitsRoutes.Start(assembly, straits, canals, Policy.TextOption(lines, "CanalLimits", "1") == "1");
 			// Default on (owner, 25 Dec 2026: an F-15EX's folded wheel stood out
 			// of its bay): the MQ-25 Stingray mod puts its wheel and nose gear
 			// scripts on every aircraft with parts of those names; now on the

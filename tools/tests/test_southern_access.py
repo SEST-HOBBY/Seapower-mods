@@ -53,17 +53,19 @@ class SouthernAccess(unittest.TestCase):
         self.assertFalse(raw.endswith(b"\n"))
         # Africa and Antarctica (africa_antarctica.py) came after 1.2.4: the built
         # file is the published one with that layer applied, then the Turkish straits
-        # and the Caspian's name (turkish_straits.py, 26 December 2026), then the names
+        # and the Caspian's name (turkish_straits.py, 26 December 2026) and the
+        # shipping canals (shipping_canals.py, 27 December 2026), then the names
         # of its ships in the game's own spelling (hull_name_match.py), then the nation of
         # each group of borrowed hulls (force_nations.py), and nothing else.
         sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
         import africa_antarctica
         import force_nations
         import hull_name_match
+        import shipping_canals
         import turkish_straits
         built = json.loads(raw)
-        published = force_nations.apply(hull_name_match.apply(turkish_straits.apply(
-            africa_antarctica.apply(json.loads(self.rebuild.payload(GCO)))))[0])
+        published = force_nations.apply(hull_name_match.apply(shipping_canals.apply(turkish_straits.apply(
+            africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))))[0])
         # 1.2.7 writes Kadena's longitude with five decimals: the game's Mono reads
         # 127.769444 as another number than .NET does, which made the baked land map
         # look out of date in the game (land-bake/README.md).

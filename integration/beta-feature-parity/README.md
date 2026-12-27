@@ -601,6 +601,15 @@ the next Load writes MNO's entry fresh. A mod the profile names unticked, or
 one that is not downloaded, does not count. `LoadOrderOffer=0` leaves the list
 to the game. `tests/LoadOrderOfferTests.cs` covers it.
 
+`runtime/Straits.cs` opens the Turkish straits and the shipping canals in the
+game's terrain heights as it loads them, for the maps and for battle.
+`runtime/StraitsRoutes.cs` keeps DCM's ship routes on that water, and
+`runtime/CanalRoutes.cs` takes them over the edge of GCO's map in the Pacific and
+round a canal that a ship is too big for or that an enemy holds. The points
+come from `integration/straits` (`StraitsData.g.cs`). `TurkishStraits=0`,
+`ShippingCanals=0` and `CanalLimits=0` leave each out. `tests/StraitsTests.cs`,
+`tests/StraitsRoutesTests.cs` and `tests/CanalRoutesTests.cs` cover them.
+
 `runtime/WorldSites.cs` works with the Construction Extension for Dynamic
 Campaign Mod (Workshop 3849094699) when it is installed: the land war's
 countries get its real plants and dams too, and a site far from every base does
