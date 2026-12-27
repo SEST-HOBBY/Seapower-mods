@@ -4049,6 +4049,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/usaf_f_47": {
+   "unit": "usaf_f_47",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usaf_f_47_SEST_review.ini"
+   ]
+  },
   "aircraft/usaf_f_47_aurora": {
    "unit": "usaf_f_47_aurora",
    "supplier": "3862178424",
@@ -4533,6 +4542,15 @@
    "examples": [
     "aircraft_overwrite/usn_fa_18f_rsa_SEST_aar.ini",
     "aircraft_overwrite/usn_fa_18f_rsa_SEST_stat.ini"
+   ]
+  },
+  "aircraft/usn_fa_xx": {
+   "unit": "usn_fa_xx",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usn_fa_xx_SEST_review.ini"
    ]
   },
   "aircraft/usn_forpostr705": {
@@ -7559,7 +7577,7 @@
    "unit": "usn_agm-158b-2",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 15,
+   "uses": 16,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -7569,7 +7587,7 @@
    "unit": "usn_agm-158c-3",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 11,
+   "uses": 12,
    "examples": [
     "aircraft_overwrite/dnk_f-35a_SEST_review.ini",
     "aircraft_overwrite/ger_f-35a_SEST_review.ini"
@@ -7658,7 +7676,7 @@
    "unit": "usn_agm-88g",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 9,
+   "uses": 10,
    "examples": [
     "aircraft/usn_ea-18g.ini",
     "aircraft/usn_ea-18g_2020.ini"
@@ -7817,7 +7835,7 @@
    "unit": "usn_aim-120d3",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 9,
+   "uses": 10,
    "examples": [
     "aircraft/usn_ea-18g_2020.ini",
     "aircraft/usn_f-35c.ini"
@@ -7847,7 +7865,7 @@
    "unit": "usn_aim-260",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 7,
+   "uses": 8,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -7896,7 +7914,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 18,
+   "uses": 19,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8030,7 +8048,7 @@
    "unit": "usn_gbu-31v1",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/raaf_fa-18a_2011.ini",
     "aircraft/usn_f-35c.ini"
@@ -8127,9 +8145,10 @@
    "unit": "usn_gbu-53_quad",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usn_f-35c.ini"
+    "aircraft/usn_f-35c.ini",
+    "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini"
    ]
   },
   "ammunition/usn_gbu-75_jdam_lr": {
@@ -8155,7 +8174,7 @@
    "unit": "usn_jsm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8391,6 +8410,15 @@
    "examples": [
     "aircraft/ran_S-70B-2_Seahawk.ini",
     "aircraft/ran_mh-60r.ini"
+   ]
+  },
+  "ammunition/usn_siaw": {
+   "unit": "usn_siaw",
+   "supplier": "3418252667",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini"
    ]
   },
   "ammunition/usn_ssq-101": {
@@ -16575,15 +16603,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usaf_f_47": {
-   "unit": "usaf_f_47",
-   "supplier": "3413868677",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "aircraft/usaf_hh-3": {
    "unit": "usaf_hh-3",
    "supplier": "3373960386",
@@ -18334,15 +18353,6 @@
   "aircraft/usn_fa-18d": {
    "unit": "usn_fa-18d",
    "supplier": "3737267013",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/usn_fa_xx": {
-   "unit": "usn_fa_xx",
-   "supplier": "3413868677",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -20452,9 +20462,9 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3600,
-  "units_from_required_items": 2020,
-  "names_that_are_not_units": 198,
+  "units_named": 3613,
+  "units_from_required_items": 2021,
+  "names_that_are_not_units": 210,
   "suppliers": 195
  },
  "titles": {

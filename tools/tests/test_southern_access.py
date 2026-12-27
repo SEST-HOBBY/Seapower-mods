@@ -100,13 +100,17 @@ class SouthernAccess(unittest.TestCase):
         new = [entry["unit"] for entry in built["catalogue"]
                if entry["unit"] not in {e["unit"] for e in published["catalogue"]}]
         gone = {e["unit"] for e in published["catalogue"]} - {e["unit"] for e in built["catalogue"]}
-        for unit in sorted(gone):
+        # The F-47A Talon and the F/A-38A Specter, taken out by the owner (27 December
+        # 2026): still shipped and priced for running careers, no longer for sale.
+        replaced = {"usaf_f_47", "usn_fa_xx"}
+        for unit in sorted(gone - replaced):
             self.assertFalse(list((ROOT / "mods-source").glob(f"*/*/{unit}.ini")), f"{unit} is still shipped")
-        self.assertLessEqual(len(gone), 3)
+        self.assertLessEqual(len(gone - replaced), 3)
         self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new],
                          [e for e in published["catalogue"] if e["unit"] not in gone])
         aircraft = {e["unit"] for e in built["catalogue"] if e.get("aircraft")}
-        self.assertEqual({u: v for u, v in built["values"].items() if u not in new and u not in aircraft},
+        self.assertEqual({u: v for u, v in built["values"].items()
+                          if u not in new and u not in aircraft and u not in replaced},
                          {u: v for u, v in published["values"].items()
                           if u not in gone and u not in aircraft})
         self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
