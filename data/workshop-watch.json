@@ -7577,7 +7577,7 @@
    "unit": "usn_agm-158b-2",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 16,
+   "uses": 17,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -7587,7 +7587,7 @@
    "unit": "usn_agm-158c-3",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 12,
+   "uses": 13,
    "examples": [
     "aircraft_overwrite/dnk_f-35a_SEST_review.ini",
     "aircraft_overwrite/ger_f-35a_SEST_review.ini"
@@ -7676,7 +7676,7 @@
    "unit": "usn_agm-88g",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 10,
+   "uses": 12,
    "examples": [
     "aircraft/usn_ea-18g.ini",
     "aircraft/usn_ea-18g_2020.ini"
@@ -7835,7 +7835,7 @@
    "unit": "usn_aim-120d3",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 10,
+   "uses": 11,
    "examples": [
     "aircraft/usn_ea-18g_2020.ini",
     "aircraft/usn_f-35c.ini"
@@ -7865,7 +7865,7 @@
    "unit": "usn_aim-260",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 8,
+   "uses": 9,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -7914,7 +7914,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 19,
+   "uses": 21,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8058,7 +8058,7 @@
    "unit": "usn_gbu-31v2",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8145,7 +8145,7 @@
    "unit": "usn_gbu-53_quad",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini"
@@ -8174,7 +8174,7 @@
    "unit": "usn_jsm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 6,
+   "uses": 7,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8416,9 +8416,10 @@
    "unit": "usn_siaw",
    "supplier": "3418252667",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini"
+    "aircraft_overwrite/usaf_f_47_aurora_SEST_review.ini",
+    "aircraft_overwrite/usn_fa_47_SEST_review.ini"
    ]
   },
   "ammunition/usn_ssq-101": {
@@ -20462,9 +20463,9 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3613,
+  "units_named": 3616,
   "units_from_required_items": 2021,
-  "names_that_are_not_units": 210,
+  "names_that_are_not_units": 211,
   "suppliers": 195
  },
  "titles": {

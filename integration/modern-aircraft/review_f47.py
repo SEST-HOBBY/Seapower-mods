@@ -171,22 +171,24 @@ LOADOUTS = [
 ]
 
 # The air groups that carried them. Red Storm Arsenal's sixth-generation air base
-# flies the Aurora in [Default] and [Variant2] and the F-35C in its Navy
-# [Variant1]; its late United States-class carrier flies the F-35C. A count of 0
+# flies the Aurora in [Default] and [Variant2] and the F/A-47, MNO's Aurora for
+# carriers (world-sandbox/own_us_navy.py), in its Navy [Variant1]; its late
+# United States-class carrier flies the F/A-47 as well. A count of 0
 # empties the author's squadron, and CustomAirGroup comes first because the game
 # counts only the aircraft written after it.
-LIGHTNING = "usn_f-35c"
+CARRIER_AURORA = "usn_fa_47"
 BASE_WING = {"CustomAirGroup": "True", UNIT: "Squadron1,14", "usaf_f_47": "Squadron1,0"}
-NAVY_WING = {"CustomAirGroup": "True", LIGHTNING: "Squadron5,14", "usn_fa_xx": "Squadron1,0"}
+NAVY_WING = {"CustomAirGroup": "True", CARRIER_AURORA: "Squadron1,14", "usn_fa_xx": "Squadron1,0"}
 FILES = {
     "land_units_overwrite/usa_airbase_6thGEN_variants_SEST_review.ini": (
         "land_units/usa_airbase_6thGEN_variants.ini",
         "Red Storm Arsenal's sixth-generation air base flies the F-47 Aurora in place of the F-47A Talon, and in its "
-        "Navy variant the F-35C in place of the F/A-38A Specter.",
+        "Navy variant the F/A-47, the Aurora for carriers, in place of the F/A-38A Specter.",
         {"Default": BASE_WING, "Variant1": NAVY_WING, "Variant2": BASE_WING}),
     "vessels_overwrite/usn_cvn_united_states_late_variants_SEST_review.ini": (
         "vessels/usn_cvn_united_states_late_variants.ini",
-        "Red Storm Arsenal's late United States-class carrier flies the F-35C in place of the F/A-38A Specter.",
+        "Red Storm Arsenal's late United States-class carrier flies the F/A-47, the Aurora for carriers, in place of "
+        "the F/A-38A Specter.",
         {"Default": NAVY_WING, "Variant1": NAVY_WING}),
 }
 

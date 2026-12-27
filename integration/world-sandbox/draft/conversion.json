@@ -8598,7 +8598,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 263,
-    "aircraft": 184
+    "aircraft": 185
    },
    "blue Australia": {
     "ships": 48,
@@ -9654,6 +9654,7 @@
   "usn_fa_18d_rsa": "Role Fighter, fourth generation",
   "usn_fa_18e_rsa": "Role Fighter, generation 4.5",
   "usn_fa_18f_rsa": "Role Fighter, generation 4.5",
+  "usn_fa_47": "Role Fighter, sixth generation",
   "usn_ForpostR705": "Role Recon, catalogue price USD 2.0M (x0.53)",
   "usn_fury_escort": "Role Fighter, late third generation",
   "usn_fury_ew": "Role EW, catalogue price USD 15.0M (x0.62)",
@@ -10613,8 +10614,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1831,
-  "values": 1833,
+  "catalogue": 1832,
+  "values": 1834,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

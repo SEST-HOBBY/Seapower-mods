@@ -1,6 +1,7 @@
 """The F-47 (27 Dec 2026): the F-47 Aurora is fit for 2028 and is the only F-47
-a player is offered. The F-47A Talon and the F/A-38A Specter are out of sight,
-while careers and missions that have one still work."""
+a player is offered, with MNO's F/A-47, the same aircraft for carriers. The
+F-47A Talon and the F/A-38A Specter are out of sight, while careers and missions
+that have one still work."""
 import json
 import re
 import sys
@@ -8,13 +9,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT / "integration"), str(ROOT / "integration/modern-aircraft")]
+sys.path[:0] = [str(ROOT / "integration"), str(ROOT / "integration/modern-aircraft"),
+                str(ROOT / "integration/world-sandbox")]
+import own_us_navy  # noqa: E402
 import review_f47  # noqa: E402
 from common.effective_ini import effective  # noqa: E402
 
-NEW, OLD = review_f47.UNIT, "usaf_f_47"
+NEW, OLD, NAVY = review_f47.UNIT, "usaf_f_47", "usn_fa_47"
 # Each hidden jet, what flies in its place, and the air groups that carried it.
-HIDDEN = {OLD: NEW, "usn_fa_xx": "usn_f-35c"}
+HIDDEN = {OLD: NEW, "usn_fa_xx": NAVY}
 AIR_GROUPS = ("land_units/usa_airbase_6thGEN_variants.ini", "vessels/usn_cvn_united_states_late_variants.ini")
 WORLD = ROOT / "integration/world-sandbox/SEST_World_Campaign"
 CAMPAIGNS = (WORLD / "dynamic_campaigns/sest-world-regions-2028/campaign.json",
@@ -30,9 +33,11 @@ def place(text):
 
 
 class AuroraTests(unittest.TestCase):
+    UNIT, NAMES = NEW, ROOT / "integration/modern-aircraft/SEST_Modern_Aircraft/language_en/aircraft_names.ini"
+
     @classmethod
     def setUpClass(cls):
-        cls.unit = effective(f"aircraft/{NEW}.ini")
+        cls.unit = effective(f"aircraft/{cls.UNIT}.ini")
         cls.loadouts = [x.strip() for x in cls.unit.get("WeaponSystems", "AvailableLoadouts").split(",")
                         if x.strip() != "Empty"]
 
@@ -85,13 +90,55 @@ class AuroraTests(unittest.TestCase):
         # One step more stealth than the F-22 (Air Force chart, 13 May 2025).
         self.assertLess(float(get("SensorData", "RCS")), 0.0008)
         self.assertGreaterEqual(float(get("Performance", "MachLimit", "2")), 2)
-        text = (ROOT / "integration/modern-aircraft/SEST_Modern_Aircraft/language_en/aircraft_names.ini"
-                ).read_text(encoding="utf-8-sig")
-        self.assertIn(f"[{NEW}]", text)
-        squadrons = effective(f"aircraft/{NEW}_squadrons.ini")
+        names = re.search(rf"(?ms)^\[{self.UNIT}\]\n(.*?)(?=^\[|\Z)", self.NAMES.read_text(encoding="utf-8-sig"))[1]
+        self.assertIn("DefaultDescription=", names)
+        squadrons = effective(f"aircraft/{self.UNIT}_squadrons.ini")
         for section in squadrons.data:
             if re.fullmatch(r"Squadron\d+", section):
-                self.assertIn(f"{section}Description=", text)
+                # The author's squadrons have a text each, which would hide a new default one.
+                self.assertRegex(names, rf"(?m)^{section}{'Description' if self.UNIT == NEW else ''}=")
+
+
+class CarrierAuroraTests(AuroraTests):
+    """The F/A-47: the tests above, and what a carrier asks for."""
+    UNIT, NAMES = NAVY, WORLD / "language_en/aircraft_names.ini"
+
+    def test_it_is_the_same_model(self):
+        self.assertEqual(own_us_navy.OWN[NAVY]["base"], NEW)
+        changed = {key for keys in own_us_navy.OWN[NAVY]["keys"].values() for key in keys}
+        self.assertFalse([key for key in changed if re.search(r"Resources|Mesh|Material|Animation|Scale", key)])
+
+    def test_it_works_from_a_carrier_and_the_air_force_s_does_not(self):
+        land = effective(f"aircraft/{NEW}.ini")
+        self.assertEqual((self.unit.get("General", "CarrierCapable"), land.get("General", "CarrierCapable")),
+                         ("True", "False"))
+        # The point brought down on the wires: under the tail, level with the wheels, inside the 21.7 m of the model.
+        wheels, hook = (place(self.unit.get("General", key)) for key in ("GroundPivot", "LandingPivot"))
+        self.assertAlmostEqual(hook[1], wheels[1], places=2)
+        self.assertTrue(3 < wheels[2] - hook[2] < 6, wheels[2] - hook[2])
+        self.assertGreater(hook[2], -0.1369 * METRES)
+        # The game folds only wings the model can fold: it has to fit unfolded, as an F-14 with its wings spread does.
+        tomcat = effective("aircraft/usn_f-14a.ini")
+        for key in ("WingSpan", "StallSpeed"):
+            self.assertLessEqual(float(self.unit.get("Performance", key)), float(tomcat.get("Performance", key)), key)
+
+    def test_a_carrier_costs_weight_and_range(self):
+        land = effective(f"aircraft/{NEW}.ini")
+        self.assertGreater(float(self.unit.get("Performance", "EmptyMass")),
+                           float(land.get("Performance", "EmptyMass")))
+        ours, theirs = (float(u.get("Performance", "SpeedAndRange_Cruise").split(",")[1]) for u in (self.unit, land))
+        self.assertLess(ours, theirs)
+
+    def test_the_navy_s_tankers_can_fuel_it(self):
+        self.assertIn("ProbeAndDrogue", self.unit.get("AerialRefueling", "ReceiverSystems").split(","))
+        self.assertTrue(self.unit.get("AerialRefueling", "ProbeTip"))
+
+    def test_it_carries_the_navy_s_weapons(self):
+        carried = {store for loadout in self.loadouts for _, _, store, _ in self.stores(loadout)}
+        self.assertFalse(carried & {"usn_siaw", "usn_gbu-31v1"})     # the Air Force's
+        self.assertLessEqual({"usn_agm-158c-3", "usn_agm-88g", "usn_gbu-31v2", "usn_aim-260", "usn_aim-9x"}, carried)
+        named = (WORLD / "language_en/loadout_names.ini").read_text(encoding="utf-8")
+        self.assertIn("\nMNO_FA47_AARGM=", named)
 
 
 class HiddenJetTests(unittest.TestCase):

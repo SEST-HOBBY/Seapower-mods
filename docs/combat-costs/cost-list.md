@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2661 | 2661 | 2661 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1062 | 1062 | 1062 |
+| aircraft | 1063 | 1063 | 1063 |
 | land | 629 | 629 | 629 |
 
-Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No acquisition-point field was used as USD.
+Preserved 7848 pre-existing usable price fields. Filled 3162 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4747,6 +4747,7 @@ Preserved 7848 pre-existing usable price fields. Filled 3160 missing fields. No 
 | `usn_fa_18d_rsa` | Aircraft | 16100000 | 54200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_fa_18e_rsa` | Aircraft | 44100000 | 83300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_fa_18f_rsa` | Aircraft | 44100000 | 83300000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_fa_47` | Aircraft | 250000000 | 250000000 | historical: rough model (future/fictional combat aircraft rough model; not a published production price); current: rough model (future/fictional combat aircraft rough model; not a published production price) | counted |
 | `usn_fa_xx` | Aircraft | 250000000 | 250000000 | historical: rough model (future/fictional combat aircraft rough model; not a published production price); current: rough model (future/fictional combat aircraft rough model; not a published production price) | counted |
 | `usn_ForpostR705` | Aircraft | 1000000 | 2000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_fury_escort` | Aircraft | 15000000 | 15000000 | historical: rough model (combat collaborative aircraft rough air-vehicle model); current: rough model (combat collaborative aircraft rough air-vehicle model) | counted |

@@ -452,12 +452,13 @@ def water_point(lat, lon, radii=(25, 40, 60, 90, 130, 180)):
 # F-47A Talon, put together from base-game parts, makes way for it. MNO hides
 # the Talon from the encyclopedia and the mission editor as well
 # (integration/modern-aircraft/review_f47.py). The F/A-38A Specter, the same
-# author's Navy fighter, went the same way the same day; the F-35C stands in.
-WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027", "usaf_f_47": "usaf_f_47_aurora", "usn_fa_xx": "usn_f-35c"}
+# author's Navy fighter, went the same way the same day; MNO's own F/A-47, the
+# Aurora for carriers (own_us_navy.py), flies in its place.
+WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027", "usaf_f_47": "usaf_f_47_aurora", "usn_fa_xx": "usn_fa_47"}
 SUBSTITUTION_REASON = {
     "usn_p_8a": "2028 Poseidon model corrected from usn_p_8a (P-3 geometry)",
     "usaf_f_47": "F-47 Aurora in place of usaf_f_47 (base-game parts)",
-    "usn_fa_xx": "F-35C in place of usn_fa_xx (base-game parts)",
+    "usn_fa_xx": "F/A-47 Aurora in place of usn_fa_xx (base-game parts)",
 }
 
 # Replaced types a running career may own: earlier versions sold them. They keep
