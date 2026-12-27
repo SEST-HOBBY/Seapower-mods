@@ -969,6 +969,16 @@
       "basis": "The same Su-35 under Algeria's flag (an alias of wp_su-35s); copies its estimate"
     },
     {
+      "target": "alg_su-30mka",
+      "source": "wp_su-30sm",
+      "basis": "The Su-30SM's sister under Algeria's flag (an alias of wp_su-30sm); copies its estimate"
+    },
+    {
+      "target": "alg_su-57e",
+      "source": "wp_su-57",
+      "basis": "The Su-57 under Algeria's flag (an alias of wp_su-57); copies its estimate"
+    },
+    {
       "target": "ir_su-35",
       "source": "wp_su-35s",
       "basis": "The same Su-35 under Iran's flag (an alias of wp_su-35s); copies its estimate"
