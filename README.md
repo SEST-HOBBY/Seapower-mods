@@ -22,7 +22,7 @@ has no data files and must sit above MNO, or Keel reports load-order warnings. S
 SETUP step is needed. The retired *SEST Integration Pack* item (3812461539) is never
 updated again.
 
-The supported Windows game builds use Sea Power 0.9.3 and Keel 0.9.0. The default public
+The supported Windows game builds use Sea Power 0.9.3 and Keel 0.9.0 or later (1.2.15 was checked with 0.10.0). The default public
 build is 261116 and the stable public beta is 261216b. A few features need the
 beta's game code (weather along each line of sight, the topographic map on planning maps,
 F11 totals, UI Follow-up) and stay off on 261116. Every SEST plugin checks the game build

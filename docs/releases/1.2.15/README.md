@@ -2,7 +2,9 @@
 
 An update of Workshop item 3849057685, over the published 1.2.14: 448 files are written, 321 of them new, and 44 are removed; the item then has 7,378 files. MNO Loader stays 1.2.4, so Keel asks no question. One Required Item joins: [CT] UNREP Beta (3864104394; owner, 27 Dec: "It is standard. Should be included as standard."). The item asks for 214 (213 mods and MNO Loader) and the collection holds 215. In the load order it stands above Controls & Settings and the regular [CT] UNREP: on the default version Keel leaves its plugins out and the regular one runs, on the stable Public Beta MNO Loader runs the higher one.
 
-@PUBLISHED@
+Published on Steam 27 December 2026, 22:07 UTC, through the game's own uploader. The uploader could not measure ger_ffg_f126_ffbnw and rnn_ddg_zeven, because their authors' files name a model part that is not there; both keep their earlier sizes. The publishing copy after the upload has the 7,378 files of the list. 50 unit files differ from the repository's: they carry the sizes the uploader measured, and nothing else. Required Items (214) and the collection (215) were compared with `data/mod-list.tsv` on the public pages afterwards: the same.
+
+**Known fault in this release (point 16).** MNO's updates in flight also steer missiles that Euromod's Expansion Pack already guides by satellite to a point the player can change: Tomahawk Block IV and V, LRASM C-3 and the air-launched Harpoon Block II+. The sentence about LRASM and Tomahawk in `STEAM-CHANGE-NOTE.txt` is too broad for that reason. The correction leaves those missiles to Euromod and goes into the next update; until then `NetworkGuidance=0` in `sest_runtime.ini` switches MNO's part off.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.14 item with the changed files laid over it.
 
@@ -45,8 +47,30 @@ A check new in this release found 39 briefing pictures that eighteen missions na
 
 `build-receipt.json` names the sources and the three plugins as built (.NET SDK 8.0.428, MNO Loader 1.2.4).
 
-@SCRATCH@
+The from-scratch build in a second checkout, on the state of commit 2ca1d0e67, gave the committed output byte for byte. It was interrupted three times and resumed pack by pack: the first 20 packs come from the first run, the rest from the resumed one.
 
 ## Play test
 
-@PLAYTEST@
+27 December 2026, 215 mods in MNO's recommended order, both game versions, with the files listed here. This was a short start check: the owner does the longer play test after publication.
+
+On the stable Public Beta (261216b), with Keel 0.10.0:
+
+| Checked | Result |
+|---|---|
+| Start | 112 code mods run, none fails; every new part of 1.2.15 reports itself installed; the regular [CT] UNREP is skipped and [CT] UNREP Beta 0.2.24 runs |
+| Main menu | MNO GALLERY is there at once |
+| Global Command Operations, first page | Five rows, with Continue, Load ("3 saved games") and Tutorial |
+| Tutorial | Its set-up pages and the map with the first of 14 lessons. Two lines of the set-up page are cut at the right edge |
+| A GCO career saved before | Opens; the Satellite picture and the F11 window draw |
+| Mission editor | The map shows places |
+
+On the default version (261116):
+
+| Checked | Result |
+|---|---|
+| Start | 108 code mods run; the same five authors' parts fail as with 1.2.14. [CT] UNREP 0.2.20 runs, Keel leaves UNREP Beta's plugins out |
+| A GCO career saved before | Opens, with the Satellite picture |
+
+The authors of the Euromod Expansion Pack (3784474738) published an update at 21:40 UTC, shortly before the publication. A third start on the beta with it: 112 code mods run, three of the pack's parts report errors (Enhanced Decoys 0.5.4, Missile Control 0.1.18, Test Range 0.2.4), because MNO Loader 1.2.4 knows only the pack's earlier files and no longer adapts them. Multi-Stage Missiles 1.7.18 runs, with two members missing that chaff uses. The default version is not affected. The answer is an update of MNO Loader, not of this pack.
+
+Not played before publication: everything else in the table above, among it a destroyed base, a battle's time passing for the rest of the world, a country that joins, the land-based missiles, the canals in a battle, a storm that crosses, and the lessons after the first.
