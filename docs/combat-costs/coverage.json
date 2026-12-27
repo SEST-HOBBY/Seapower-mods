@@ -1365,13 +1365,22 @@
         "CurrentYearCost": "5000",
         "Category": "Pod"
       },
+      "mno_agm-84h": {
+        "Category": "ASM"
+      },
       "mno_astra": {
         "Category": "AAM"
       },
       "mno_brahmos_a": {
         "Category": "ASM"
       },
+      "mno_jp_aam5": {
+        "Category": "AAM"
+      },
       "mno_jp_type25_air": {
+        "Category": "ASM"
+      },
+      "mno_kh-69": {
         "Category": "ASM"
       },
       "mno_ko_cheonryong": {
@@ -1381,6 +1390,9 @@
         "Category": "ASM"
       },
       "mno_qader": {
+        "Category": "ASM"
+      },
+      "mno_rudram_1": {
         "Category": "ASM"
       },
       "mno_sea_venom": {
@@ -5198,9 +5210,17 @@
       }
     },
     "aircraft": {
+      "alg_su-30mka": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      },
       "alg_su-35": {
         "AircraftCosts": "47000000",
         "CurrentYearCost": "85000000"
+      },
+      "alg_su-57e": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
       },
       "boeing_rc135": {
         "AircraftCosts": "150000000",
@@ -9839,6 +9859,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "alg_su-30mka",
+      "source": "wp_su-30sm",
+      "origin": "mapping",
+      "basis": "The Su-30SM's sister under Algeria's flag (an alias of wp_su-30sm); copies its estimate",
+      "fields": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "alg_su-35",
       "source": "wp_su-35s",
       "origin": "mapping",
@@ -9846,6 +9877,17 @@
       "fields": {
         "AircraftCosts": "47000000",
         "CurrentYearCost": "85000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "alg_su-57e",
+      "source": "wp_su-57",
+      "origin": "mapping",
+      "basis": "The Su-57 under Algeria's flag (an alias of wp_su-57); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
       }
     },
     {
@@ -63086,6 +63128,46 @@
     },
     {
       "kind": "weapon",
+      "target": "mno_agm-84h",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1029904",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2000,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "mno_astra",
       "origin": "completion",
       "source": null,
@@ -63166,6 +63248,46 @@
     },
     {
       "kind": "weapon",
+      "target": "mno_jp_aam5",
+      "origin": "completion",
+      "source": null,
+      "basis": "short-range IR AAM complete-round proxy",
+      "fields": {
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "ir_aam",
+        "historical": "284928",
+        "current": "500000",
+        "category": "AAM",
+        "source": null,
+        "basis": "short-range IR AAM complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2004,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "250000",
+        "current_high": "1000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "mno_jp_type25_air",
       "origin": "completion",
       "source": null,
@@ -63182,6 +63304,46 @@
         "basis": "anti-ship missile complete-round proxy",
         "source_id": "policy",
         "historical_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_kh-69",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1876196",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2024,
         "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1000000",
@@ -63302,6 +63464,46 @@
         "basis": "anti-ship missile complete-round proxy",
         "source_id": "policy",
         "historical_year": 2014,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_rudram_1",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
         "historical_basis": "configured service-year CPI model",
         "confidence": "rough model",
         "current_low": "1000000",
@@ -86477,12 +86679,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2656,
-      "historical_known": 2656,
-      "current_known": 2656,
-      "sest_eligible": 171,
-      "sest_historical_known": 171,
-      "sest_current_known": 171,
+      "eligible": 2661,
+      "historical_known": 2661,
+      "current_known": 2661,
+      "sest_eligible": 176,
+      "sest_historical_known": 176,
+      "sest_current_known": 176,
       "unknown": []
     },
     "vessel": {
@@ -86495,12 +86697,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1063,
-      "historical_known": 1063,
-      "current_known": 1063,
-      "sest_eligible": 77,
-      "sest_historical_known": 77,
-      "sest_current_known": 77,
+      "eligible": 1065,
+      "historical_known": 1065,
+      "current_known": 1065,
+      "sest_eligible": 79,
+      "sest_historical_known": 79,
+      "sest_current_known": 79,
       "unknown": []
     },
     "land": {
@@ -104168,6 +104370,30 @@
       },
       {
         "kind": "weapon",
+        "id": "mno_agm-84h",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_agm-84h.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1300000",
+        "current": "2500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "mno_astra",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_astra.ini",
@@ -104216,6 +104442,54 @@
       },
       {
         "kind": "weapon",
+        "id": "mno_hacm",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_hacm.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "6720000",
+        "current": "8700000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_jp_aam5",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_jp_aam5.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "400000",
+        "current": "400000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "mno_jp_type25_air",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_jp_type25_air.ini",
@@ -104223,6 +104497,30 @@
         "type": "Missile",
         "historical": "4370000",
         "current": "5650000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_kh-69",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_kh-69.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "2000000",
+        "current": "2000000",
         "field_methods": {
           "historical": "existing usable value preserved",
           "current": "existing usable value preserved"
@@ -104439,6 +104737,30 @@
         "type": "Missile",
         "historical": "10550000",
         "current": "10550000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_rudram_1",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_rudram_1.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "350000",
+        "current": "1000000",
         "field_methods": {
           "historical": "existing usable value preserved",
           "current": "existing usable value preserved"
@@ -189744,6 +190066,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "alg_su-30mka",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/alg_su-30mka.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "35000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-30sm",
+          "current": "reviewed catalog mapping: wp_su-30sm"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-30sm; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "alg_su-35",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/alg_su-35.ini",
@@ -189762,6 +190108,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "reviewed catalog mapping: wp_su-35s; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "alg_su-57e",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/alg_su-57e.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-57",
+          "current": "reviewed catalog mapping: wp_su-57"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-57; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -240687,13 +241057,13 @@
       "aircraft": 252,
       "land": 1231
     },
-    "known_fields_preserved": 7839,
+    "known_fields_preserved": 7853,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
       "Gun": 277,
-      "ASM": 434,
-      "AAM": 282,
+      "ASM": 438,
+      "AAM": 283,
       "Rocket": 43,
       "Pod": 270,
       "SAM": 342,
@@ -240778,7 +241148,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1061,
+      "Aircraft": 1063,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

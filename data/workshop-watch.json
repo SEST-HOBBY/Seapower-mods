@@ -2312,10 +2312,10 @@
    "unit": "jasdf_f-15j_peaceeagle",
    "supplier": "3434693420",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_review.ini"
    ]
   },
   "aircraft/jasdf_f-35b": {
@@ -3659,10 +3659,10 @@
    "unit": "tuaf_f-16c",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft_overwrite/tuaf_f-16c_SEST_aar.ini",
-    "aircraft_overwrite/tuaf_f-16c_SEST_stat.ini"
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "aircraft/tur_a400m_airdroop-para": {
@@ -5437,6 +5437,15 @@
     "aircraft_overwrite/am_tornado_ids_95_SEST_review.ini"
    ]
   },
+  "ammunition/am_cldp": {
+   "unit": "am_cldp",
+   "supplier": "3505420313",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft/ger_tornado_ids.ini"
+   ]
+  },
   "ammunition/am_slyflash": {
    "unit": "am_slyflash",
    "supplier": "3629144864",
@@ -5866,9 +5875,10 @@
    "unit": "f16_anaaq-33",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/f16_gbu-31": {
@@ -6240,20 +6250,20 @@
    "unit": "jp_aam-3",
    "supplier": "3755769170",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 2,
    "examples": [
-    "aircraft/jasdf_f-15jsi.ini",
-    "aircraft/jp_f-2a_adtw.ini"
+    "aircraft/jp_f-2a_adtw.ini",
+    "ammunition_overwrite/jp_aam-3_SEST_stat.ini"
    ]
   },
   "ammunition/jp_aam-4": {
    "unit": "jp_aam-4",
    "supplier": "3755769170",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 4,
    "examples": [
     "aircraft/jasdf_f-15jsi.ini",
-    "ammunition_overwrite/jp_aam-4_SEST_stat.ini"
+    "aircraft_overwrite/jasdf_f-15j_peaceeagle_SEST_review.ini"
    ]
   },
   "ammunition/jp_tank_300_f-2a": {
@@ -6878,8 +6888,9 @@
    "unit": "su_aa-11_lqs",
    "supplier": "3659742367",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft/alg_su-57e.ini",
     "ammunition_overwrite/su_aa-11_lqs_SEST_stat.ini"
    ]
   },
@@ -7323,10 +7334,10 @@
    "unit": "usaf_aim-120d",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usaf_f-16cm-bl52d.ini",
-    "ammunition_overwrite/usaf_aim-120d_SEST_stat.ini"
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/usaf_alq-184": {
@@ -7374,6 +7385,16 @@
    "examples": [
     "aircraft/usn_fa-18e.ini",
     "aircraft/usn_fa-18f.ini"
+   ]
+  },
+  "ammunition/usaf_gbu-54": {
+   "unit": "usaf_gbu-54",
+   "supplier": "3758320372",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "aircraft/ger_tornado_ids.ini",
+    "aircraft/rok_kf21_blk2.ini"
    ]
   },
   "ammunition/usaf_gbu-54_double": {
@@ -7447,18 +7468,20 @@
    "unit": "usaf_tank_300_f16",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/usaf_tank_370_f16": {
    "unit": "usaf_tank_370_f16",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "aircraft_overwrite/tuaf_f-16c_SEST_review.ini"
    ]
   },
   "ammunition/usaf_tank_600_f16": {
@@ -7850,7 +7873,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 21,
+   "uses": 22,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8499,6 +8522,24 @@
    "uses": 1,
    "examples": [
     "aircraft/idn_su-30mk2.ini"
+   ]
+  },
+  "ammunition/wp_aa-10c": {
+   "unit": "wp_aa-10c",
+   "supplier": "3481228992",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "aircraft/ind_su-30mki.ini"
+   ]
+  },
+  "ammunition/wp_aa-10d": {
+   "unit": "wp_aa-10d",
+   "supplier": "3481228992",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "aircraft/ind_su-30mki.ini"
    ]
   },
   "ammunition/wp_aa-11": {
@@ -20360,8 +20401,8 @@
  },
  "stats": {
   "required_items": 212,
-  "units_named": 3614,
-  "units_from_required_items": 2015,
+  "units_named": 3628,
+  "units_from_required_items": 2019,
   "names_that_are_not_units": 211,
   "suppliers": 192
  },
