@@ -820,8 +820,46 @@ The rounds are those of `integration/nuclear-weapons/weapons.tsv`.
 - Hooks: `BaseStrikes.LandAttackLoad`, `AiAllowance`, `Arrive` and `Wreck`,
   `CampaignSim` (made, `Advance`), `UnitCatalog.LoadAircraft`,
   `OrdersMenu.SeaStrikeEntries`. A fault switches it off with a log line, and
-  DCM's own rules apply. Off: `WorldNuclear=0`.
-- Tested in DCM's own simulation (`tests/WorldNuclearTests.cs`), not in the game.
+  DCM's own rules apply. Off: `WorldNuclear=0`, which gives DCM's behaviour back
+  (they can be fired from the first day). `NuclearRelease=0` is the switch for a
+  campaign without nuclear strikes: locked for good, on both sides.
+- Tested in DCM's own simulation (`tests/WorldNuclearTests.cs`), and played in
+  part on 26 December 2026 (`docs/playtests/nuclear-20261226`).
+
+### Missiles ashore (`runtime/LandMissiles.cs`, `runtime/LandMissilesRules.cs`)
+
+The owner (27 Dec 2026): "Land-based ICBMs in GCO. Nuclear strikes there only
+come from submarines."
+
+| Country | Site | Missile | Ready | Reach |
+|---|---|---|---|---|
+| United States | Malmstrom, Minot and F.E. Warren silos | LGM-30G Minuteman III, 300 kt | 10 each | 1,000 to 7,560 nm |
+| Russia | Uzhur silos | RS-28 Sarmat, 500 kt | 6 | 2,000 to 8,000 nm |
+| Russia | Tatishchevo silos | Topol-M, 1 Mt | 10 | 100 to 5,950 nm |
+| Russia | Teykovo mobile launchers | Topol-M, 1 Mt | 9 | 100 to 5,950 nm |
+| China | Hanzhong and Chifeng mobile launchers | DF-41, 250 kt | 12 each | 100 to 8,100 nm |
+| China | Yumen silos | DF-41, 250 kt | 10 | 100 to 8,100 nm |
+
+- Where they stand and what they hold follows published accounts; that the Yumen
+  silos hold the DF-41 is not settled there. The numbers are MNO's own, one ready
+  unit each. France and Britain have theirs aboard submarines only.
+- Same lock, release, costs, damage and answer as above. A site counts for the
+  side its country fights on at that moment; a neutral country's is out of it.
+- **F11, Nuclear** shows both locks and each site, and gives the order: from,
+  country, base, missiles, launch. Launch takes two presses. In a Career the
+  missile forces are not the player's.
+- An AI side fires from a submarine on the map first, then from ashore, then
+  from a submarine that is not on the map.
+- A launch adds DCM's own `Salvo`, as `BaseStrikes.Launch` does for a ship, so
+  flight, air defences, strike and report are DCM's. The sites are no bases: map,
+  land grid and base list are unchanged, a running campaign has them too, and
+  nobody can strike them. Missiles fired are not replaced; the count is saved as
+  `fired` in the nuclear record.
+- No mod in the load order has a Minuteman. `mno_lgm-30g`
+  (`world-sandbox/own_aircraft.py`) is the Trident II's file under its own name
+  and figures; no unit carries it.
+- Off: `WorldLandMissiles=0`. Tested in DCM's own simulation
+  (`tests/LandMissilesTests.cs`), not in the game.
 
 ## Nuclear blasts in battle (`runtime/NuclearBlast.cs`)
 

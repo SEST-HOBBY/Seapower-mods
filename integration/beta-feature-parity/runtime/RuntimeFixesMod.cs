@@ -292,6 +292,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// they are locked until the war escalates, and then devastate, cost
 			// and are answered (WorldNuclear.cs). Needs WorldScore for release;
 			// without it they stay locked. Binds DCM on its own.
+			// Default on: NuclearRelease=0 keeps them locked for good, on both
+			// sides: a campaign without nuclear strikes.
+			NuclearRules.Never = Policy.TextOption(lines, "NuclearRelease", "1") == "0";
+			// Default on: WorldLandMissiles=0 leaves nuclear missiles there to
+			// the submarines, without silos and launchers ashore (LandMissiles.cs).
+			WorldNuclear.LandSites = Policy.TextOption(lines, "WorldLandMissiles", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).

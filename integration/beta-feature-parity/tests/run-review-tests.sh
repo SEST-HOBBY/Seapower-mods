@@ -109,6 +109,7 @@ t WorldSitesTests "$here/WorldSitesTests.cs"
 t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
+t LandMissilesTests "$here/LandMissilesTests.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
@@ -240,6 +241,8 @@ run ground-forces-windows mono "$out/GroundOrderLineTests.exe" "$flat" "$out/SES
 run world-score mono "$out/WorldScoreTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run land-missiles mono "$out/LandMissilesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"

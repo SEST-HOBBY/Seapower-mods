@@ -64,3 +64,23 @@ the silos and targets. With MNO:
 
 Dynamic Campaign Mod's own 1985 campaign after a GCO session: its nuclear
 loadouts and strikes are as its author made them.
+
+## Missiles ashore in GCO (for 1.2.15, not seen in the game)
+
+Theatre Commander, Blue with the United States.
+
+1. F11 on the campaign map has a sixth button, Nuclear, on one row with the
+   others. Three American sites with 10 of 10 left, "Minuteman III" and not a
+   file name; six enemy sites without a count; "Locked".
+2. Set the player's war will to 250 in a copy of a save and load it. Within an
+   hour of campaign time the alert names F11, Nuclear.
+3. The page now has From, Country, Base, Missiles and Launch. The arrows change
+   them; any change puts Launch back to Safe.
+4. Fire two from Minot at a Chinese base: right arrow twice on Launch. The map
+   shows them flying west over the Pacific for about half an hour of campaign
+   time; the panel says "Launched by Minot silos".
+5. The base is out for a month, the costs are those of a submarine's strike.
+6. About three hours later the enemy answers, from Russia or China.
+7. Save, load: Minot still has 8 of 10.
+8. A career begun before 1.2.15 has the sites too.
+9. Log: "GCO land-based missiles installed: 9 sites".

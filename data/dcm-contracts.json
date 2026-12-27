@@ -128,7 +128,7 @@
    "unchanged": []
   },
   "the GCO nuclear rules": {
-   "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, and fires the AI side's answer through DCM's own strike order; every member is checked by name and type first, and it switches itself off on a fault",
+   "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, fires the AI side's answer through DCM's own strike order, and adds launches from missile sites ashore to the salvos in flight; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []
   },
   "the GCO land war": {
