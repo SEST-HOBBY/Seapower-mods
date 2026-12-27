@@ -23,7 +23,11 @@ internal sealed class NuclearRules
     // One base under a nuclear hit.
     internal const double Weight = 8000, ParkedLost = 0.9, ShipsSunk = 0.6, ShipsHurt = 0.9, OutHours = 720;
 
-    internal const string Hit = "hit", Loses = "losing"; // why a side was released
+    internal const string Hit = "hit", Loses = "losing", Ordered = "ordered"; // why a side was released
+
+    // The rank from which a Career commander may order the first use, by its
+    // place in DCM's ladder: 4 is the admiral who commands the whole theatre.
+    internal static int FirstUseRank = 4; // NuclearFirstUseRank in sest_runtime.ini
 
     internal sealed class Answer { internal string Side; internal int Missiles; internal DateTime At; }
 
@@ -36,6 +40,13 @@ internal sealed class NuclearRules
 
     internal int FiredFrom(string site) => Fired.TryGetValue(site, out int n) ? n : 0;
     internal void Fire(string site, int missiles) => Fired[site] = FiredFrom(site) + missiles;
+
+    internal readonly Dictionary<string, int> Lost = new Dictionary<string, int>();  // missiles destroyed at a site
+    internal readonly Dictionary<string, int> Turns = new Dictionary<string, int>(); // strikes from ashore an AI side has ordered
+    internal bool Authority; // the player was told that his rank may order the first use
+
+    internal int LostAt(string site) => Lost.TryGetValue(site, out int n) ? n : 0;
+    internal int TurnsOf(string side) => Turns.TryGetValue(side, out int n) ? n : 0;
 
     internal static bool Never; // NuclearRelease=0 in sest_runtime.ini: locked for good, on both sides
 
@@ -67,7 +78,7 @@ internal sealed class NuclearRules
         ["why"] = Why.ToDictionary(p => p.Key, p => (object)p.Value),
         ["next"] = Next.ToDictionary(p => p.Key, p => (object)CampaignScore.Text(p.Value)),
         ["due"] = Due.Select(d => (object)new List<object> { d.Side, (double)d.Missiles, CampaignScore.Text(d.At) }).ToList(),
-        ["fired"] = Fired.ToDictionary(p => p.Key, p => (object)(double)p.Value)
+        ["fired"] = Numbers(Fired), ["lost"] = Numbers(Lost), ["turns"] = Numbers(Turns), ["authority"] = Authority
     };
 
     internal static NuclearRules Load(Dictionary<string, object> kept)
@@ -77,8 +88,16 @@ internal sealed class NuclearRules
         foreach (var p in (Dictionary<string, object>)kept["why"]) rules.Why[p.Key] = (string)p.Value;
         foreach (var p in (Dictionary<string, object>)kept["next"]) rules.Next[p.Key] = CampaignScore.Time(p.Value);
         foreach (List<object> d in (List<object>)kept["due"]) rules.Due.Add(new Answer { Side = (string)d[0], Missiles = (int)(double)d[1], At = CampaignScore.Time(d[2]) });
-        // Not in a save from before 1.2.15.
-        if (kept.TryGetValue("fired", out object fired)) foreach (var p in (Dictionary<string, object>)fired) rules.Fired[p.Key] = (int)(double)p.Value;
+        // Not in older saves: the first from before 1.2.15, the others from before 1.2.16.
+        Numbers(kept, "fired", rules.Fired); Numbers(kept, "lost", rules.Lost); Numbers(kept, "turns", rules.Turns);
+        rules.Authority = kept.TryGetValue("authority", out object told) && told is bool yes && yes;
         return rules;
+    }
+
+    private static object Numbers(Dictionary<string, int> all) => all.ToDictionary(p => p.Key, p => (object)(double)p.Value);
+
+    private static void Numbers(Dictionary<string, object> kept, string key, Dictionary<string, int> into)
+    {
+        if (kept.TryGetValue(key, out object all)) foreach (var p in (Dictionary<string, object>)all) into[p.Key] = (int)(double)p.Value;
     }
 }
