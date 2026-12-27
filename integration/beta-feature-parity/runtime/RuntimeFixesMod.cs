@@ -335,6 +335,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
 			// battle took (SalvosFlyOn.cs). Binds DCM on its own, never throws.
 			if (Policy.TextOption(lines, "SalvosFlyOn", "1") == "1") SalvosFlyOn.Start(assembly);
+			// Default on: DecoyRounds=0 in [Runtime] leaves Dynamic Campaign Mod
+			// giving a decoy (MALD) the warhead of an ordinary missile in the
+			// battles it settles itself (DecoyRounds.cs).
+			if (Policy.TextOption(lines, "DecoyRounds", "1") == "1") DecoyRounds.Start(assembly);
 			// Default on: PilotRestCrewedOnly=0 in [Runtime] leaves Dynamic Campaign
 			// Mod's "The pilots are worn out" memo as DCM sends it, for any squadron.
 			// On, a squadron whose main aircraft type is uncrewed gets none

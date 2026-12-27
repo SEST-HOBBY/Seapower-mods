@@ -680,7 +680,10 @@ box already flying in a save does at the next step. `PalletStrikes=0` leaves it 
 `runtime/SalvosFlyOn.cs` moves missiles in flight on by the hours a played battle
 took: DCM's clock stands still meanwhile. They stop a mile short, so DCM's next
 step lands them. Aircraft, ships and the clock stay as DCM has them.
-`SalvosFlyOn=0` leaves it out. Both in `tests/PalletStrikesTests.cs`.
+`SalvosFlyOn=0` leaves it out. `runtime/DecoyRounds.cs` takes the warhead off a
+missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and gave
+it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. All three in
+`tests/PalletStrikesTests.cs`.
 
 `tests/WorldSidesTests.cs` loads swapped, small, lopsided and random line-ups
 with DCM's reader. Lines: "GCO nation choice: start page rebuilt as <id>

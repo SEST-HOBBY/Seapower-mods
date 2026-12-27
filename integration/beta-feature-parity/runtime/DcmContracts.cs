@@ -106,6 +106,7 @@ internal static class DcmContracts
         ["ship routes in the straits"] = new string[] { },
         ["the GCO unit lists"] = new string[] { },
         ["base damage in reports and on the map"] = new string[] { },
+        ["decoys without a warhead"] = new string[] { },
         ["missiles in flight after a battle"] = new string[] { },
         ["missiles dropped in pallets"] = new string[] { },
     };
@@ -236,6 +237,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["base damage in reports and on the map"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["decoys without a warhead"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),
