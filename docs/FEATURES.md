@@ -58,6 +58,7 @@ Global Command Operations has 275 bases, 390 forces and 67 patrols and land fron
 | MNO Gallery while planning | The campaign's Encyclopedia entry, the MNO Gallery buttons on the menus before a battle, or Ctrl+F1: opens in your browser, on the other screen if you have two. Shift+click on the campaign's entry opens the game's own encyclopedia |
 | Land war in GCO | F11 on the campaign map, Land war: each front's supply and what ships and aircraft can do for it, reinforcements with their dates, divisions at sea, and the nation, kind and front of your next free division (not in a Career). Named reinforcements come on their dates in new campaigns |
 | Nuclear missiles ashore in GCO | F11 on the campaign map, Nuclear: the silos and mobile launchers of the United States, Russia and China, locked like the submarines' missiles until the war escalates; then choose site, base and number and press Launch twice (not in a Career) |
+| Learn GCO | Tutorial on GCO's first page: 14 lessons off Crete, one order at a time, then the whole war. It has its own saved games. Needs Dynamic Campaign Mod 1.0.7 |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 

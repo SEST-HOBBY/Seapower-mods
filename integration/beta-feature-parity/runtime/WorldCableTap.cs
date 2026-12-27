@@ -193,7 +193,7 @@ internal static class WorldCableTap
         if (!known)
         {
             string error = null;
-            try { taps = CableTapSidecar.Parse(File.ReadAllText(file), GcoCampaigns.IsLineup(id) ? GcoCampaigns.World : id, out error); }
+            try { taps = CableTapSidecar.Parse(File.ReadAllText(file), GcoCampaigns.MadeFrom(id), out error); }
             catch (Exception ex) { taps = null; error = ex.GetType().Name + ": " + ex.Message; }
             lock (gate) files[key] = taps;
             if (taps == null)

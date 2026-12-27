@@ -1,4 +1,8 @@
 MNO 1.2.15 | WHAT CHANGED (Runtime 1.27.0)
+Global Command Operations, tutorial: "Tutorial" on the first page starts 14 short lessons off
+Crete, from the clock and the first battle to an air strike, a landing and the war will. After
+the last one the whole war is yours. It has its own saved games. It needs Dynamic Campaign
+Mod 1.0.7 (WorldTutorial=0 leaves it out).
 Global Command Operations, neutral countries: in a war with your own choice of nations, a
 neutral country whose opinion of one side stays at 75 or more for three days joins the war on
 that side, with its bases, ships, aircraft and army. You are told three days ahead. The
@@ -22,6 +26,10 @@ a modern ship or aircraft of their side has it on radar or in sight. The enemy's
 Canals and straits in battle: order a ship to the other side of one of 12 passages and the
 turns through it are set for you. Its formation follows in single file and takes its stations
 again behind it (CanalWaypoints=0 turns this off).
+Canals, bases, ports, cities and the names of the seas on every map: Task Force planning,
+Instant Action and briefings show the world as the mission editor does, the editor and GCO
+show the canals, and a battle has them with a Layers entry "Bases and places"
+(WorldPlaces=canals draws the canals only, 0 nothing).
 Global Command Operations, saved games: Continue and Load on the first page have the saves of
 every choice of nations (WorldAllSaves=0 turns this off).
 Destroyed bases: in every campaign, single mission and GCO battle a line says when an air base,

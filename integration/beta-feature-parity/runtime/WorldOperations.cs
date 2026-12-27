@@ -75,6 +75,10 @@ internal static class WorldOperations
 
     internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear" };
 
+    // For the tutorial's lesson on this window: is it there, and which tab shows (-1: closed).
+    internal static bool Installed => ledger != null && !stopped;
+    internal static int OpenTab => StrategicActive && shown ? Tab : -1;
+
     // Selecting the open tab again refreshes it (Forces is a snapshot).
     internal static void SelectTab(int value)
     {

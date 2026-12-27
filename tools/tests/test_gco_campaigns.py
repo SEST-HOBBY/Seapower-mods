@@ -66,9 +66,10 @@ class GcoCampaignList(unittest.TestCase):
         # reinforcements, the player's next division and its port are GCO's own rules;
         # neutral countries join only wars with the player's own line-up;
         # the hull prices and the points of a ship start are for its ships alone.
+        # the tutorial's row stands on GCO's first page only.
         self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldHullPrices.cs",
                                 "WorldLand.cs", "WorldLandWar.cs", "WorldLift.cs", "WorldNeutrals.cs", "WorldNuclear.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
-                                "WorldSites.cs", "WorldStartPages.cs", "WorldUnitLists.cs"})
+                                "WorldSites.cs", "WorldStartPages.cs", "WorldTutorial.cs", "WorldUnitLists.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
         self.assertIn("WorldOpeningBriefing.IsWorldCampaign()", (RUNTIME / "WorldShipyard.cs").read_text(encoding="utf-8"))
 
