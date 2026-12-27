@@ -57,6 +57,8 @@ sys.path.insert(0, str(HERE))
 from common.effective_ini import (_ci_files, effective, layer_roots, parse,  # noqa: E402
                                   provider_of, winning)
 from review_data import FLIGHT_DATA, LOADOUTS  # noqa: E402
+sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
+from own_aircraft import OWN  # noqa: E402
 
 STUB_DIR = "aircraft_overwrite"
 STUB_SUFFIX = "_SEST_review"
@@ -89,7 +91,8 @@ def unit_files(kind):
             if not rel.startswith(kind + "/") or rel.count("/") != 1:
                 continue
             stem = rel[len(kind) + 1:-4]
-            if stem.endswith(SKIP_SUFFIXES):
+            # MNO's own-flag aliases take their base's patch (own_aircraft.py --patches).
+            if stem.endswith(SKIP_SUFFIXES) or kind == "aircraft" and stem in OWN:
                 continue
             out.add(rel)
     return sorted(out)
