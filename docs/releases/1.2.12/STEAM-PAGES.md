@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.12
 
-POSTED_LINE The change note is `STEAM-CHANGE-NOTE.txt`.
+Posted 27 December 2026, 02:32 to 02:38 UTC, and compared with the public pages. The change note is `STEAM-CHANGE-NOTE.txt`.
 
 Required Items, the collection's list, MNO Loader's page, the collection topic and the pinned load order topic do not change: they stand in `docs/releases/1.2.11/STEAM-PAGES.md`.
 

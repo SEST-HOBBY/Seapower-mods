@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.11: 65 files are written, fourteen of them new, and none is removed; the item then has 6,931 files. MNO Loader stays 1.2.4, so Keel asks no question. The Required Items (222), the collection (223) and the load order stay as they are; the profile in LOAD-ORDER.txt keeps the name "MNO 1.2.11".
 
-Publication on Steam: 27 December 2026 (see STEAM-PAGES.md).
+Published on Steam 27 December 2026, 02:32 UTC, through the game's own uploader. The uploader could not measure ger_ffg_f126_ffbnw and rnn_ddg_zeven, because their authors' files name a model part that is not there; both keep their earlier sizes.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.11 item with the changed files laid over it.
 
