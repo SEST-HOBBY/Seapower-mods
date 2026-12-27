@@ -24,6 +24,8 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
 | Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. | Both |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
+| F11 without a known tracker | F11 opens MNO's own cost window also when Combat Cost Tracker is off or is a version MNO does not know yet. The prices still come from the tracker author's lists, so without that mod the window opens without them. | Both, not yet played |
+| Aircraft groups on the map | Zoomed out, the aircraft of one formation share a symbol with a count, sooner than in the plain game. Select one of the wingmen and the flight opens again. | Both, not yet played |
 | GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |
 | Quieter weather reports | At most one METOC brief per game hour, only after a significant forecast change | All |
 | Contacts window | Leaves with the mission and reopens in the next one | Beta |
@@ -41,6 +43,7 @@ Global Command Operations has 268 bases, 378 forces and 66 patrols and a land fr
 | MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
 | MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
 | Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |

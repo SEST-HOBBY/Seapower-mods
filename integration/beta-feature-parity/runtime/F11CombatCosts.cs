@@ -203,7 +203,11 @@ internal static class F11CombatCosts
 			var found = new System.Collections.Generic.List<Assembly>();
 			foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
 				if (assembly.GetType("WeaponCostsMod.Overlay", throwOnError: false) != null) found.Add(assembly);
-			if (found.Count == 0) return;
+			if (found.Count == 0)
+			{
+				OwnKey(true, "no Combat Cost Tracker is on");
+				return;
+			}
 			var hashes = new string[found.Count];
 			var started = new bool[found.Count];
 			for (int i = 0; i < hashes.Length; i++)
@@ -216,13 +220,20 @@ internal static class F11CombatCosts
 				int choice = ChooseTracker(hashes, started, AuthorImages.CombatCosts);
 				if (choice < 0)
 				{
+					// A tracker version MNO has not seen: MNO's window needs nothing
+					// from it but the price lists, so F11 is MNO's and the tracker's
+					// panel stays closed. Where that cannot be done, the tracker
+					// keeps F11 and MNO's window has Shift+F11.
 					stopped = true;
 					AppDomain.CurrentDomain.AssemblyLoad -= TrackerLoaded;
-					detailsAvailable = true;
-					Api.Log("Compact tracker retained, no hooks on uninspected Combat Cost Tracker " + string.Join(", ", hashes) + ". Shift+F11 opens separate MNO details.");
+					string which = "Combat Cost Tracker " + string.Join(", ", hashes) + " is a version MNO does not know";
+					bool ours = true;
+					foreach (Assembly tracker in found) ours &= Hush(tracker);
+					OwnKey(ours, which);
 					return;
 				}
 				bound = found[choice];
+				if (detailsShown) { DismissDetails(); NativeCombatSurface.Close(); }
 				Bind(bound);
 				Type type = Api.Type(bound, "WeaponCostsMod.Overlay");
 				Api.Postfix(Api.Method(type, "Update", typeof(void)), typeof(F11CombatCosts), "AfterUpdate", "io.github.sest-hobby.cumulative-combat-costs");
@@ -245,10 +256,49 @@ internal static class F11CombatCosts
 		}
 	}
 
-	// The fallback only reads MNO's own game/debrief records. No calls into
-	// the unreviewed tracker, no suppression of its UI and no idle inventory scans.
+	// MNO's window without a tracker it knows: it reads MNO's own game and
+	// debrief records and the price lists, and calls nothing in a tracker.
 	private static volatile bool detailsAvailable;
 	private static bool detailsShown, detailsLive;
+	// ownKey: plain F11 is this window's. hushed: a tracker of an unknown
+	// version is kept from drawing and from answering F11.
+	private static bool ownKey;
+	private static bool hushed;
+	private static bool ownFailed;
+	private static double nextOwnCapture;
+
+	private static void OwnKey(bool ours, string why)
+	{
+		if (ownFailed || (detailsAvailable && ownKey == ours)) return;
+		NativeCombatSurface.Bind();
+		ownKey = ours;
+		hushed = ours;
+		detailsAvailable = true;
+		Api.Log(why + "; " + (ours ? "F11 opens MNO's own cost window" : "it keeps F11, and Shift+F11 opens MNO's own cost window"));
+	}
+
+	// Only the two calls Unity makes on every panel of this kind are held back,
+	// by name and shape; false leaves the tracker as it is.
+	internal static bool Hush(Assembly tracker)
+	{
+		try
+		{
+			Type type = Api.Type(tracker, "WeaponCostsMod.Overlay");
+			MethodBase update = Api.Method(type, "Update", typeof(void)), draw = Api.Method(type, "OnGUI", typeof(void));
+			Api.Hooks(update, typeof(F11CombatCosts), nameof(Unhushed), null, "io.github.sest-hobby.unknown-cost-tracker");
+			Api.Hooks(draw, typeof(F11CombatCosts), nameof(Unhushed), null, "io.github.sest-hobby.unknown-cost-tracker");
+			return true;
+		}
+		catch (Exception error)
+		{
+			Api.LogFailure("the Combat Cost Tracker keeps its own panel", error);
+			return false;
+		}
+	}
+
+	// False skips the tracker's method. When MNO's window fails, the tracker is back at once.
+	internal static bool Unhushed() => !hushed;
+
 	private static double refreshDetails;
 	private static int detailsScene;
 	private static CampaignCosts.CostView details;
@@ -260,9 +310,11 @@ internal static class F11CombatCosts
 	// Constants, so the view model sees the same string object at every refresh.
 	private const string LiveDetailsSubtitle = "Current mission | Shift+F11 closes | Drag the title bar to move";
 	private const string CampaignDetailsSubtitle = "Campaign | Shift+F11 closes | Drag the title bar to move";
+	private const string LiveOwnSubtitle = "Current mission | F11 closes | Drag the title bar to move";
+	private const string CampaignOwnSubtitle = "Campaign | F11 closes | Drag the title bar to move";
 	private static readonly Action DismissDetails = () => { detailsShown = false; details = null; detailsPrices = null; };
 
-	internal static bool DetailsChord(bool shift, bool ctrl, bool alt) => shift && !ctrl && !alt;
+	internal static bool DetailsChord(bool shift, bool ctrl, bool alt, bool own) => shift != own && !ctrl && !alt;
 
 	internal static void PollDetails()
 	{
@@ -277,7 +329,13 @@ internal static class F11CombatCosts
 			bool pressed = Input.GetKeyDown(KeyCode.F11) && DetailsChord(
 				Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift),
 				Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl),
-				Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt));
+				Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt), ownKey);
+			// The tracker's own update records the battle when MNO is bound to it.
+			if (ownKey && Now >= nextOwnCapture)
+			{
+				nextOwnCapture = Now + 0.5;
+				Record(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name == "mission");
+			}
 			if (!pressed && !detailsShown) return;
 			var activeScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 			if (detailsShown && (pressed || activeScene.handle != detailsScene))
@@ -303,19 +361,39 @@ internal static class F11CombatCosts
 				if (detailsPrices == null) detailsPrices = CampaignCosts.Catalogue();
 				details = live ? CampaignCosts.PricedLiveView(CampaignCosts.CaptureLive("Current mission"), detailsPrices)
 					: CampaignCosts.PricedCampaignView(CampaignCosts.SavedGames(), detailsPrices);
-				if (details.Subtitle == null) details.Subtitle = live ? LiveDetailsSubtitle : CampaignDetailsSubtitle;
+				if (details.Subtitle == null) details.Subtitle = ownKey ? (live ? LiveOwnSubtitle : CampaignOwnSubtitle) : live ? LiveDetailsSubtitle : CampaignDetailsSubtitle;
 				detailsShown = true;
 				refreshDetails = now + (live ? 0.5 : 2.0);
 			}
-			NativeCombatSurface.Tick(detailsLive, true, details, detailsLive ? "details-live" : "details-campaign", DismissDetails, now);
+			NativeCombatSurface.Tick(detailsLive, true, details, detailsLive ? "details-live" : "details-campaign", DismissDetails, now, compactScope: ownKey && detailsLive);
 		}
 		catch (Exception error)
 		{
 			detailsAvailable = false;
+			ownFailed = true;
+			hushed = false;
 			DismissDetails();
-			Api.LogFailure("Separate cost details disabled; original tracker retained", error);
+			Api.LogFailure("MNO's own cost window disabled; a tracker keeps its own panel", error);
 			try { NativeCombatSurface.Close(); } catch (Exception closeError) { Api.LogFailure("Cost details cleanup", closeError); }
 		}
+	}
+
+	private static void Record(bool live)
+	{
+		CombatGameRecord capture = null;
+		if (live)
+		{
+			string path = missionPath == null ? null : (string)missionPath.GetValue(null, null);
+			capture = CampaignCosts.CaptureLive(MissionName(path));
+		}
+		// The player's side is a new object in every battle, so it tells battles apart.
+		CombatHistory.Observe(capture?.Context, capture?.Context == null ? null : capture);
+	}
+
+	internal static string MissionName(string path)
+	{
+		string name = string.IsNullOrWhiteSpace(path) ? "Game" : Path.GetFileNameWithoutExtension(path);
+		return name.Length > 256 ? name.Substring(0, 256) : name;
 	}
 
 	internal static void BeforeDestroy()
@@ -393,12 +471,7 @@ internal static class F11CombatCosts
 			if (Now >= nextCapture)
 			{
 				nextCapture = Now + 0.5;
-				string text = ((!(missionPath == null)) ? ((string)missionPath.GetValue(null, null)) : null);
-				string text2 = ((!string.IsNullOrWhiteSpace(text)) ? Path.GetFileNameWithoutExtension(text) : "Game");
-				if (text2.Length > 256)
-				{
-					text2 = text2.Substring(0, 256);
-				}
+				string text2 = MissionName((!(missionPath == null)) ? ((string)missionPath.GetValue(null, null)) : null);
 				CombatHistory.Observe((!flag) ? null : mission.GetValue(__instance), (!flag) ? null : CampaignCosts.CaptureLive(text2));
 			}
 			SyncWindow(__instance, flag);
