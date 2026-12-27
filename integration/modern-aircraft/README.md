@@ -37,6 +37,15 @@ wins. This is `IniHandler.open` in the 261130 `Seapower-Scripts.dll`;
   shifts both, so the F-35s flew "Cruise" waypoints at 50,000 ft. The stub drops
   the steps above cruise, and the base game's own values are left alone.
 
+## Fits by region
+
+`review_pacific.py` holds the fits for Australia, Japan and South Korea, in the
+format of `review_data.py`, which imports it. Its `UNIT_KEYS` add what a fit needs
+and the author's file lacks: a station, a rack, a guidance sensor or a missing
+loadout section. Japan's and South Korea's own-flag aircraft are in
+`integration/world-sandbox/own_pacific.py`. `tools/tests/test_pacific_loadouts.py`
+reads all of them as the game does.
+
 ## Step speeds are computed in 0.9.3
 
 The Loiter, Cruise and Max steps the flight deck shows are computed. The game

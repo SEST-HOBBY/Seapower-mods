@@ -8605,7 +8605,7 @@
    },
    "blue Japan": {
     "ships": 62,
-    "aircraft": 21
+    "aircraft": 24
    },
    "blue France": {
     "ships": 39,
@@ -8665,7 +8665,7 @@
    },
    "blue South_Korea": {
     "ships": 18,
-    "aircraft": 14
+    "aircraft": 16
    },
    "blue Philippines": {
     "ships": 15,
@@ -9179,6 +9179,8 @@
   "jasdf_ec-2": "Role EW, catalogue price USD 350.0M (x2.00)",
   "jasdf_f-1": "Role Fighter, third generation",
   "jasdf_f-15j_peaceeagle": "Role Fighter, generation 4.5",
+  "jasdf_f-15jsi": "Role Fighter, generation 4.5",
+  "jasdf_f-35a": "Role Fighter, fifth generation",
   "jasdf_f-35b": "Role Fighter, fifth generation",
   "jasdf_f-4ej": "Role Fighter, third generation",
   "jasdf_t-2": "Role Fighter, third generation",
@@ -9195,6 +9197,7 @@
   "jmsdf_sh-60k": "Role ASW, catalogue price USD 36.5M (x1.43)",
   "jmsdf_us-1": "Role MPA, catalogue price USD 45.0M (x0.95)",
   "jp_f-2a": "Role Fighter, generation 4.5",
+  "jp_f-2a_adtw": "Role Fighter, generation 4.5",
   "jp_f-2a_late": "Role Fighter, generation 4.5",
   "js_sh-60l": "Role ASW, catalogue price USD 40.0M (x1.49)",
   "mm_ab212": "Role ASW, catalogue price USD 11.2M (x0.83)",
@@ -9430,12 +9433,14 @@
   "roc_737800_3701": "Role Airliner, catalogue price USD 65.7M (x0.94)",
   "roc_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
   "rok_f15k": "Role Fighter, generation 4.5",
+  "rok_f15k_plus": "Role Fighter, generation 4.5",
   "rok_f35a": "Role Fighter, fifth generation",
   "rok_f4e": "Role Fighter, catalogue price USD 37.5M (x1.00)",
   "rok_f5e": "Role Fighter, second generation",
   "rok_fa50": "Role Fighter, light fourth generation",
   "rok_kf16": "Role Fighter, upgraded fourth generation",
   "rok_kf21": "Role Fighter, generation 4.5, AESA radar",
+  "rok_kf21_blk2": "Role Fighter, generation 4.5, AESA radar",
   "rok_kuh1": "Role ASW, catalogue price USD 26.0M (x1.22)",
   "rok_mh60": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "rok_mk99": "Role ASW, catalogue price USD 22.5M (x1.14)",
@@ -10584,8 +10589,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1805,
-  "values": 1805,
+  "catalogue": 1810,
+  "values": 1810,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

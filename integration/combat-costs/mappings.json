@@ -875,6 +875,57 @@
       "basis": "The same A400M with missile pallets (an alias of ger_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
     },
     {
+      "target": "jasdf_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Japan's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "jasdf_f-15jsi",
+      "source": "jasdf_f-15j_peaceeagle",
+      "basis": "The F-15J with a new radar and JASSM-ER (an alias of jasdf_f-15j_peaceeagle); copies its estimate, the conversion adds no base price"
+    },
+    {
+      "target": "jp_f-2a_adtw",
+      "basis": "The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor",
+      "estimate": {
+        "historical": "80000000",
+        "historical_year": "1996",
+        "historical_method": "published price",
+        "current": "171000000",
+        "current_year": "1996",
+        "current_method": "CPI conversion",
+        "note": "Current: 80M x 334.4 / 156.9 (CPI-U 1996) = 170.50M, rounded"
+      },
+      "sources": [
+        {
+          "title": "GAO/NSIAD-97-76, U.S.-Japan Fighter Aircraft: Agreement on F-2 Production (govinfo)",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "GAO/NSIAD-97-76 footnote 6",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "F-2 (航空機), Japanese Wikipedia (cross-check only)",
+          "url": "https://ja.wikipedia.org/wiki/F-2_(航空機)"
+        },
+        {
+          "title": "Minneapolis Fed, Consumer Price Index 1913-",
+          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
+        }
+      ]
+    },
+    {
+      "target": "rok_kf21_blk2",
+      "source": "rok_kf21",
+      "basis": "The same KF-21 with ground attack weapons (an alias of rok_kf21); copies its estimate"
+    },
+    {
+      "target": "rok_f15k_plus",
+      "source": "rok_f15k",
+      "basis": "The F-15K with a new radar and electronic warfare suite (an alias of rok_f15k); copies its estimate, the conversion adds no base price"
+    },
+    {
       "target": "usaf_b-21_raider",
       "basis": "B-21 Raider: the Air Force's average procurement unit cost requirement for a 100-aircraft buy, USD 550M in base-year 2010 dollars, which the Air Force restates as USD 692M in 2022 dollars (B-21 fact sheet); a cost cap, not a contract price (lot prices are classified)",
       "estimate": {

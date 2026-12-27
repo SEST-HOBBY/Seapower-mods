@@ -45,6 +45,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import own_pacific  # noqa: E402
 
 OWN = {
     "ger_p-8a": {
@@ -152,6 +154,11 @@ OWN_ROUNDS = {
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
                 "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"}
 
+# Japan and South Korea, in a file of their own.
+OWN.update(own_pacific.OWN)
+OWN_ROUNDS.update(own_pacific.OWN_ROUNDS)
+OWN_LOADOUTS.update(own_pacific.OWN_LOADOUTS)
+
 
 def unit_text(a, folder="aircraft"):
     """The alias file: the base unit, and the keys that differ from it."""
@@ -195,7 +202,7 @@ def write_rounds(pack):
     out = pack / "ammunition"
     out.mkdir(parents=True, exist_ok=True)
     for ours, a in OWN_ROUNDS.items():
-        for needed in (a["base"], a["round"]):
+        for needed in filter(None, (a["base"], a.get("round"))):
             if not [*(ROOT / "mods-source").glob(f"*/ammunition/{needed}.ini")]:
                 raise SystemExit(f"own_aircraft.py: no mod has ammunition/{needed}.ini any more")
         (out / f"{ours}.ini").write_text(unit_text(a, "ammunition"), encoding="utf-8")

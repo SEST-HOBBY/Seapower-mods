@@ -14,9 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "integration/world-sandbox"
 PACK = HERE / "SEST_World_Campaign"
-sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign")]
+sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration/modern-aircraft")]
 import build_dynamic_campaign as b  # noqa: E402
 import own_aircraft  # noqa: E402
+import review_data  # noqa: E402
 
 # No Iranian patrol aircraft in the collection's catalogue yet (found 27 Dec 2026).
 KNOWN_WITHOUT = {"gco_ir_bandar_abbas"}
@@ -51,6 +52,8 @@ class OwnAircraftTests(unittest.TestCase):
             keys = a.get("keys", {})
             ours = keys.get("WeaponSystems", {}).get("AvailableLoadouts", fits[0])
             added = {s.removeprefix("WeaponSystem1") for s in keys if re.fullmatch(r"WeaponSystem1[A-Z]\w+", s)}
+            # The fits MNO's review adds to the base unit come with its patch.
+            added |= {r["key"] for r in review_data.LOADOUTS if r["aircraft"] == a["base"]}
             # The author's own Empty fit need not be on the author's list.
             self.assertLessEqual(set(ours.split(",")), set(fits) | added | {"Empty"})
             rows = [r for r in self.world["catalogue"] if r["unit"] == uid]
@@ -112,6 +115,8 @@ class OwnAircraftTests(unittest.TestCase):
 
     def test_the_taurus_box_fires_no_farther_than_its_missile(self):
         for a in own_aircraft.OWN_ROUNDS.values():
+            if "round" not in a:
+                continue
             text = next((ROOT / "mods-source").glob(f"*/ammunition/{a['round']}.ini")).read_text(encoding="utf-8")
             for key in ("MinLaunchRange", "MaxLaunchRange", "LandAttackCapability"):
                 ours = next(k[key] for k in a["keys"].values() if key in k)

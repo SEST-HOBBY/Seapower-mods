@@ -34,7 +34,9 @@ copied or edited. Four things go into a stub:
 3. Flight data corrected to public figures (review_data.FLIGHT_DATA).
 
 4. New loadouts built from loadouts the aircraft already has
-   (review_data.LOADOUTS), with English names and service-entry years.
+   (review_data.LOADOUTS), with English names and service-entry years, and the
+   stations, racks and guidance sensors some of them need
+   (review_data.UNIT_KEYS).
 
 Everything is read from the collection as it is at build time (every layer
 but this pack's own output), so the next capture's author updates are carried
@@ -44,6 +46,7 @@ not answered.
 
 Usage (repo root):  python3 integration/modern-aircraft/build_pack.py
 """
+import copy
 import re
 import shutil
 import sys
@@ -56,7 +59,7 @@ sys.path.insert(0, str(ROOT / "integration"))
 sys.path.insert(0, str(HERE))
 from common.effective_ini import (_ci_files, effective, layer_roots, parse,  # noqa: E402
                                   provider_of, winning)
-from review_data import FLIGHT_DATA, LOADOUTS  # noqa: E402
+from review_data import FLIGHT_DATA, LOADOUTS, UNIT_KEYS  # noqa: E402
 sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
 from own_aircraft import OWN  # noqa: E402
 
@@ -182,6 +185,9 @@ def build_loadout(eff, rec, problems):
                     continue
                 if (i, st) in mine:
                     v = mine.pop((i, st))
+                    swapped += 1
+                elif not v.strip():
+                    continue   # an author's empty station
                 else:
                     am, _, rack = v.partition("|")
                     new = swap.get(am.strip())
@@ -249,6 +255,18 @@ def rated_range_sections(eff, aid, spec, problems):
 
 
 # ---------------------------------------------------------------- per unit
+def with_unit_keys(eff, sections):
+    """The unit as it will be with our own keys, which win over every other file's."""
+    out = copy.copy(eff)
+    out.data = {name: dict(pairs) for name, pairs in eff.data.items()}
+    for name, keys in sections.items():
+        table = out.data.setdefault(name, {})
+        for k, v in keys.items():
+            table.pop(next((x for x in table if x.lower() == k.lower()), None), None)
+            table[k] = v
+    return out
+
+
 def review_unit(rel, recipes, problems):
     """(stub text, report entry) for one unit, or (None, None)."""
     eff = effective(rel, exclude=EXCLUDE)
@@ -259,6 +277,7 @@ def review_unit(rel, recipes, problems):
     aid = Path(eff.target).stem
     rel = f"{rel.split('/')[0]}/{Path(eff.target).name}"
     flight = FLIGHT_DATA.get(aid) if rel.startswith("aircraft/") else None
+    fitting = UNIT_KEYS.get(aid) if rel.startswith("aircraft/") else None
     notes, ws_keys, perf, extra = [], [], [], []
 
     # 1. hidden loadouts
@@ -310,7 +329,14 @@ def review_unit(rel, recipes, problems):
         elif steps and keep != steps:
             problems.append(f"{aid}: fewer than two altitude steps below cruise: {alts}")
 
-    # 4. new loadouts
+    # 4. new loadouts, and the stations and sensors they need
+    if fitting:
+        reserved = {"WeaponSystems", "Performance"} & set(fitting["keys"])
+        if reserved:
+            problems.append(f"{aid}: UNIT_KEYS may not set {sorted(reserved)}, which this builder writes")
+        extra += [(sec, list(keys.items())) for sec, keys in fitting["keys"].items()]
+        notes.append("Fittings: " + fitting["why"])
+        eff = with_unit_keys(eff, fitting["keys"])
     for r in recipes:
         extra += build_loadout(eff, r, problems)
         notes.append(f"Loadout {r['key']} \"{r['name']}\": {r['why']}")
@@ -380,7 +406,7 @@ def write_review(reports):
                 if (title == "Altitude steps" and n.startswith("Altitudes")) or \
                         (title == "Loadouts restored" and n.startswith("AvailableLoadouts")) or \
                         (title == "Flight data" and n.startswith("Flight data")) or \
-                        (title == "New loadouts" and n.startswith("Loadout ")):
+                        (title == "New loadouts" and n.startswith(("Loadout ", "Fittings"))):
                     md.append(f"- {n}")
             md.append("")
     md += ["## Sources", ""]
@@ -407,9 +433,9 @@ def main():
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup:
         problems.append(f"duplicate loadout keys: {dup}")
-    for aid in FLIGHT_DATA:
+    for aid in {**FLIGHT_DATA, **UNIT_KEYS}:
         if f"aircraft/{aid}.ini".lower() not in unit_files("aircraft"):
-            problems.append(f"FLIGHT_DATA names {aid}, which no layer ships")
+            problems.append(f"FLIGHT_DATA or UNIT_KEYS names {aid}, which no layer ships")
 
     stubs, reports = {}, []
     for kind in ("aircraft", "vessels"):

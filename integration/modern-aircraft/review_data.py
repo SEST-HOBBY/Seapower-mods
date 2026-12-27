@@ -244,3 +244,8 @@ LOADOUTS = [
          why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, ahead of four AGM-88G AARGM-ER, with AIM-9X, AIM-120D-3 and a tank.",
          sources=[MALDN_NAVY, MALDN_GS]),
 ]
+
+# Fits kept in files of their own, one per region.
+from review_pacific import LOADOUTS as PACIFIC_LOADOUTS, UNIT_KEYS  # noqa: E402
+
+LOADOUTS += PACIFIC_LOADOUTS

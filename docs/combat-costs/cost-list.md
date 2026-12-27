@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2651 | 2651 | 2651 |
+| weapon | 2653 | 2653 | 2653 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1033 | 1033 | 1033 |
+| aircraft | 1038 | 1038 | 1038 |
 | land | 629 | 629 | 629 |
 
-Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
+Preserved 7786 pre-existing usable price fields. Filled 3158 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -640,6 +640,8 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `mm_otomat_mk2e` | ASM | 985000 | 3070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_sclar_he` | Rocket | 700 | 3000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mm_si270_tipo_i` | Torpedo | 10000 | 220000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `mno_jp_type25_air` | ASM | 4370000 | 5650000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
+| `mno_ko_cheonryong` | ASM | 940000 | 1750000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mno_rd_box_taurus6` | ASM | 10550000 | 10550000 | historical: existing usable value preserved (inline equipment price); current: existing usable value preserved (inline equipment price) | counted |
 | `mq28_aim-120c7` | AAM | 835000 | 1380000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_aim-120c7; donor reference-year series retained; not a class-specific quote) | counted |
 | `mq28_aim-9x` | AAM | 291791 | 500000 | historical: rough model (short-range IR AAM complete-round proxy); current: rough model (short-range IR AAM complete-round proxy) | counted |
@@ -3832,7 +3834,7 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 
 | Reference | Category | Historical USD | Current USD | Provenance | Accounting |
 |---|---|---:|---:|---|---|
-| `ace_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote) | counted |
+| `ace_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote) | counted |
 | `adf_ah-1g` | Aircraft | 1100000 | 11200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `adf_ah-64e` | Aircraft | 12000000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `am_f104g` | Aircraft | 2000000 | 16000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4211,6 +4213,8 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `jasdf_ec-2` | Aircraft | 350000000 | 350000000 | historical: rough model (AEW/SIGINT special-mission aircraft fitted replacement proxy); current: rough model (AEW/SIGINT special-mission aircraft fitted replacement proxy) | counted |
 | `jasdf_f-1` | Aircraft | 12000000 | 30000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `jasdf_f-15j_peaceeagle` | Aircraft | 29900000 | 65000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `jasdf_f-15jsi` | Aircraft | 29900000 | 65000000 | historical: existing usable value preserved (reviewed catalog mapping: jasdf_f-15j_peaceeagle); current: existing usable value preserved (reviewed catalog mapping: jasdf_f-15j_peaceeagle) | counted |
+| `jasdf_f-35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (reviewed catalog mapping: raaf_f-35a); current: existing usable value preserved (reviewed catalog mapping: raaf_f-35a) | counted |
 | `jasdf_f-35b` | Aircraft | 183410000 | 121400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `jasdf_f-4ej` | Aircraft | 3300000 | 37500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `jasdf_t-2` | Aircraft | 12000000 | 30000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4227,7 +4231,8 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `jmsdf_sh-60k` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `jmsdf_sh60j` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (reviewed catalog mapping: jmsdf_sh-60j); current: existing usable value preserved (reviewed catalog mapping: jmsdf_sh-60j) | counted |
 | `jmsdf_us-1` | Aircraft | 10000000 | 45000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `jp_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote) | counted |
+| `jp_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote) | counted |
+| `jp_f-2a_adtw` | Aircraft | 80000000 | 171000000 | historical: existing usable value preserved (SEST checked research: The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor); current: existing usable value preserved (SEST checked research: The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor) | counted |
 | `jp_f-2a_late` | Aircraft | 80000000 | 171000000 | historical: existing usable value preserved (SEST checked research: Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor); current: existing usable value preserved (SEST checked research: Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor) | counted |
 | `js_sh-60l` | Aircraft | 5000000 | 40000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote) | counted |
 | `kaz_a400m_airdroop-para` | Aircraft | 150000000 | 190000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4490,12 +4495,14 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `roc_md500` | Aircraft | 210000 | 2200000 | historical: existing usable value preserved (reviewed catalog mapping: iaf_md500); current: existing usable value preserved (reviewed catalog mapping: iaf_md500) | counted |
 | `rok_f-50_ph` | Aircraft | 35200000 | 57100000 | historical: existing usable value preserved (SEST checked research: KAI FA-50PH (Philippine Air Force): 2014 contract of USD 422M for 12 (defensa.com); current is the June 2025 follow-on for 12 more, which includes logistics support, so an upper bound); current: existing usable value preserved (SEST checked research: KAI FA-50PH (Philippine Air Force): 2014 contract of USD 422M for 12 (defensa.com); current is the June 2025 follow-on for 12 more, which includes logistics support, so an upper bound) | counted |
 | `rok_f15k` | Aircraft | 82000000 | 120000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rok_f15k_plus` | Aircraft | 82000000 | 120000000 | historical: existing usable value preserved (reviewed catalog mapping: rok_f15k); current: existing usable value preserved (reviewed catalog mapping: rok_f15k) | counted |
 | `rok_f35a` | Aircraft | 121200000 | 92000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_f4e` | Aircraft | 3300000 | 37500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_f5e` | Aircraft | 2000000 | 15000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_fa50` | Aircraft | 30000000 | 39000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_kf16` | Aircraft | 18800000 | 60000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_kf21` | Aircraft | 75000000 | 82000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rok_kf21_blk2` | Aircraft | 75000000 | 82000000 | historical: existing usable value preserved (reviewed catalog mapping: rok_kf21); current: existing usable value preserved (reviewed catalog mapping: rok_kf21) | counted |
 | `rok_kuh1` | Aircraft | 19000000 | 26000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_mh60` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_mk99` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4611,8 +4618,8 @@ Preserved 7772 pre-existing usable price fields. Filled 3158 missing fields. No 
 | `usaf_f-22` | Aircraft | 143000000 | 200000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_f-22_s5` | Aircraft | 143000000 | 200000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_f-22_s6` | Aircraft | 143000000 | 200000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `usaf_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote) | counted |
-| `usaf_f-2a_late` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote) | counted |
+| `usaf_f-2a` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote) | counted |
+| `usaf_f-2a_late` | Aircraft | 80000000 | 171000000 | historical: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote) | counted |
 | `usaf_f-4d` | Aircraft | 3300000 | 37500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_f-4e` | Aircraft | 3300000 | 37500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_f-5a` | Aircraft | 800000 | 12000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
