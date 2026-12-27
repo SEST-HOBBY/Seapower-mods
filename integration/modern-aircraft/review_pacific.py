@@ -150,14 +150,15 @@ LOADOUTS = [
      "base": "StrikeLongRange", "year": 2028,
      "set": {(2, 3): "usn_agm-158b-2", (2, 4): "usn_agm-158b-2"}, "drop": [(2, 5), (2, 6)],
      "keys": {(1, "SubmodelsToHide"): F35_HIDE},
-     "why": "Ordered. Two JASSM-ER under the wings, two JSM and two AIM-120C-7 inside. The missile is in Australian "
-            "service on the Super Hornet, and Japan bought it for its F-35s.", "sources": [STRIKE_AU, STRIKE_JP]},
+     "why": "What-if for Australia, ordered for Japan. Two JASSM-ER under the wings, two JSM and two AIM-120C-7 inside. "
+            "Australia has the missile on the Super Hornet and plans it for the F-35A without a date; Japan bought "
+            "it for its F-35s.", "sources": [STRIKE_AU, STRIKE_JP]},
     {"aircraft": "raaf_f-35a", "key": "MNO_PAC_F35A_LRASM", "name": "Anti-Ship LRASM + JSM",
      "base": "AntiShipHeavy", "year": 2028,
      "set": {(2, 3): "usn_agm-158c-3", (2, 4): "usn_agm-158c-3"}, "drop": [(2, 5), (2, 6)],
      "keys": {(1, "SubmodelsToHide"): F35_HIDE},
-     "why": "Ordered. Two LRASM under the wings, two JSM and two AIM-120C-7 inside. Australia has the missile and "
-            "plans it for the F-35A.", "sources": [STRIKE_AU]},
+     "why": "What-if. Two LRASM under the wings, two JSM and two AIM-120C-7 inside. Australia has the missile and "
+            "plans it for the F-35A, without a date.", "sources": [STRIKE_AU]},
     {"aircraft": "raaf_p8", "key": "MNO_PAC_P8_PATROL", "name": "Armed Patrol LRASM + Mk 54",
      "base": "ASW", "year": 2026,
      "set": {(2, s): "usn_agm-158c-3|LRASM" for s in (1, 2, 3, 4)},
