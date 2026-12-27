@@ -161,6 +161,7 @@ def build_loadout(eff, rec, problems):
     swap, setv = rec.get("swap", {}), dict(rec.get("set", {}))
     drop, keys = set(rec.get("drop", [])), rec.get("keys", {})
     out, swapped = [], 0
+    new_racks = rec.get("racks", {})
     if not any(eff.has_section(f"WeaponSystem{i}{base}") for i in range(1, n + 1)):
         problems.append(f"{where}: base loadout {base} has no sections")
         return []
@@ -173,6 +174,10 @@ def build_loadout(eff, rec, problems):
             continue
         nst = int(number(table.get("NumberOfStations"), 0))
         racks = {k[:-9].lower() for k in table if k.lower().endswith("positions")}
+        for w, rack in new_racks:
+            if w == i and rack.lower() in racks:
+                problems.append(f"{where}: WS{i} already has {rack}Positions")
+        racks |= {rack.lower() for w, rack in new_racks if w == i}
         pairs, seen = [], set()
         for k, v in (src or {}).items():
             m = re.fullmatch(r"Station(\d+)", k, re.I)
@@ -181,6 +186,7 @@ def build_loadout(eff, rec, problems):
                 if (i, st) in drop:
                     continue
                 if (i, st) in mine:
+                    swapped += mine[(i, st)] != v
                     v = mine.pop((i, st))
                 else:
                     am, _, rack = v.partition("|")
@@ -311,6 +317,11 @@ def review_unit(rel, recipes, problems):
             problems.append(f"{aid}: fewer than two altitude steps below cruise: {alts}")
 
     # 4. new loadouts
+    racks = {}
+    for r in recipes:
+        for (w, rack), at in r.get("racks", {}).items():
+            racks.setdefault(f"WeaponSystem{w}", {})[f"{rack}Positions"] = at
+    extra += [(section, list(keys.items())) for section, keys in racks.items()]
     for r in recipes:
         extra += build_loadout(eff, r, problems)
         notes.append(f"Loadout {r['key']} \"{r['name']}\": {r['why']}")

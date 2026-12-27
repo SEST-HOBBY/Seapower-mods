@@ -43,6 +43,8 @@ import re
 import sys
 from pathlib import Path
 
+from own_aircraft_europe import EUROPE, F35A_JASSM, LOADOUTS_EUROPE, TORNADO_TAURUS
+
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
 
@@ -68,6 +70,12 @@ OWN = {
                        "at Buechel, where the first are due in 2027.",
         "squadron": "F-35A TaktLwG 33,F-35A", "callsign": "Eifel",
         "livery": ("assets/models/vehicle/aircraft/f-35/textures/", "f-35a_tex.png"),
+        # The base unit's fits, and the JASSM-ER Germany ordered for this aircraft.
+        "keys": {"WeaponSystems": {"AvailableLoadouts": "AirToAirStealth,AirToAir,StrikeStealth,Strike,"
+                                                        "StrikeLongRangeStealth,StrikeLongRange,AntiShip,AntiShipHeavy,"
+                                                        "Intercept260Stealth,Intercept260,Intercept260Beast,Malice424,"
+                                                        "MNO_EU_F35A_JASSM"},
+                 **F35A_JASSM},
     },
     "ger_tornado_ids": {
         "base": "am_tornado_ids_95", "nation": "Germany", "since": 1995,
@@ -79,7 +87,9 @@ OWN = {
         # submunition dispenser, and Germany had destroyed its cluster
         # munitions by 25 November 2015 (its declaration to the Convention).
         "keys": {"WeaponSystems": {"AvailableLoadouts": "Ferry,AntiShip,AntiShipHeavy,Strike,StrikeHeavy,StrikeLowAlt,"
-                                                        "StrikePrecision,StrikePrecisionHeavy"}},
+                                                        "StrikePrecision,StrikePrecisionHeavy,"
+                                                        "MNO_EU_TornadoTaurus"},
+                 **TORNADO_TAURUS},
     },
     "ger_tornado_ecr": {
         "base": "am_tornado_ecr", "nation": "Germany", "since": 1996,
@@ -128,7 +138,7 @@ OWN = {
             "WeaponSystem1StrikeRapidDragonBox": {"Station1": "usaf_rd_box12|RDBOX12"},
         },
     },
-}
+} | EUROPE
 
 # Rounds of ours, each an alias of an author's with the keys that differ.
 OWN_ROUNDS = {
@@ -150,7 +160,7 @@ OWN_ROUNDS = {
     },
 }
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
-                "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"}
+                "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"} | LOADOUTS_EUROPE
 
 
 def unit_text(a, folder="aircraft"):

@@ -14,9 +14,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = ROOT / "integration/world-sandbox"
 PACK = HERE / "SEST_World_Campaign"
-sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign")]
+sys.path[:0] = [str(HERE), str(ROOT / "integration/campaign"), str(ROOT / "integration")]
 import build_dynamic_campaign as b  # noqa: E402
 import own_aircraft  # noqa: E402
+from common.effective_ini import effective  # noqa: E402
 
 # No Iranian patrol aircraft in the collection's catalogue yet (found 27 Dec 2026).
 KNOWN_WITHOUT = {"gco_ir_bandar_abbas"}
@@ -107,6 +108,39 @@ class OwnAircraftTests(unittest.TestCase):
             for key in ("MinLaunchRange", "MaxLaunchRange", "LandAttackCapability"):
                 ours = next(k[key] for k in a["keys"].values() if key in k)
                 self.assertEqual(re.search(rf"^{key}=([^\s/]+)", text, re.M)[1], ours, key)
+
+    def test_what_the_game_reads_offers_the_european_fits(self):
+        """Every European fit, as the game assembles the aircraft: on the list, named, and
+        made of rounds, racks and stations that exist. The game reads patches first, so a
+        list in one of them would hide ours."""
+        names = (PACK / "language_en/loadout_names.ini").read_text(encoding="utf-8")
+        seen = set()
+        for uid, a in own_aircraft.OWN.items():
+            eff = effective(f"aircraft/{uid}.ini")
+            listed = eff.get("WeaponSystems", "AvailableLoadouts").split(",")
+            wanted = a.get("keys", {}).get("WeaponSystems", {}).get("AvailableLoadouts")
+            if wanted:
+                self.assertEqual(listed, wanted.split(","), uid)
+            for fit in (f for f in listed if f.startswith("MNO_EU_")):
+                seen.add(fit)
+                self.assertIn(f"\n{fit}=", names)
+                for n in (1, 2):
+                    table = eff.data[f"WeaponSystem{n}"]
+                    for key, value in eff.data.get(f"WeaponSystem{n}{fit}", {}).items():
+                        if not re.fullmatch(r"Station\d+", key):
+                            continue
+                        store, _, rack = value.partition("|")
+                        self.assertIn(key, table, f"{uid} {fit}")
+                        if rack:
+                            self.assertIn(f"{rack}Positions", table, f"{uid} {fit}")
+                        if not store.startswith("DateBased_"):
+                            self.assertIsNotNone(effective(f"ammunition/{store}.ini"), store)
+        self.assertEqual(seen, set(own_aircraft.LOADOUTS_EUROPE))
+
+    def test_the_german_tornado_keeps_clear_of_cluster_munitions(self):
+        fits = effective("aircraft/ger_tornado_ids.ini").get("WeaponSystems", "AvailableLoadouts").split(",")
+        self.assertIn("MNO_EU_TornadoTaurus", fits)
+        self.assertFalse({"AntiArmor", "AntiRunway"} & set(fits))
 
     def test_nordholz(self):
         units = [u for f in self.world["forces"] if f["base"] == "ops_deu_nordholz" for u in f["units"]]
