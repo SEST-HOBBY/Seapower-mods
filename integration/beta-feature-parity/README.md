@@ -88,6 +88,16 @@ method to its `unchanged` list and run `--write` on every reviewed DLL.
   that one call; the ships left behind keep their commander.
   `WorldRestationTests` runs both against DCM 1.0.5: all 59 charts, and the
   move on a Career state built with DCM's own `CommandTree.Sync`.
+- Hidden aircraft in the mission editor (27 December, owner's request; not yet
+  played). A unit with `HideIn=MissionEditor` is out of the editor's unit lists,
+  but the menu that adds aircraft to an air base or a carrier
+  (`FlightDeckEditorViewModel.AddableVehicles`) offered every aircraft the base
+  can take, on 0.9.3-261116 the only way to add one; the beta's aircraft picker
+  asks `HideIn`, its old menu does not. `EditorHangarList` takes the hidden ones
+  out of the menu once the game has filled it. `VehiclesOnBoard`, from which a
+  mission's air group is loaded and saved, stays whole, so a mission with a
+  hidden aircraft aboard keeps it. `EditorHangarList=0` leaves the menu alone.
+  `EditorHangarListTests` runs it on the classes of both versions.
 - MNO's own Formation Manager layout (27 December, owner's request; not yet
   played). `ui/FormationBoard*.cs` put compact cards and tiles into the game's
   own Formation Manager window: type filters, Compact / Detail, Fold all, Form
