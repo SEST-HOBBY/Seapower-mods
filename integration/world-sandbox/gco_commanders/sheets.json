@@ -98,7 +98,7 @@
     ]},
     {"name": "Singapore_01-07___7_Missing_Officers.jpeg", "sha256": "14126be3a8e12f9a6391a9881da62f88314162ca40394855b9049525188b4dc5", "rows": [
       {"navy": "rsn"},
-      {"faces": [["indonesian", 7], ["pakistani", 7], ["iranian", 1], ["uae", 1], ["qatari", 1], ["kuwaiti", 3], ["belgian", 4]], "women": [1, 2]}
+      {"faces": [["indonesian", 7], ["pakistani", 7], ["iranian", 1], ["uae", 1], ["qatari", 1], ["kuwaiti", 3], ["belgian", 4]], "women": [1, 2], "crowns": {"3": [166, 72, 187, 90]}}
     ]},
     {"name": "North_Korea__Japan_Full_Redos.jpeg", "sha256": "b63c77b69c274f4fbbb156a56a992a7cfe80cb83d85ff16651664899e7344ab8", "rows": [
       {"navy": "kpan", "stars": {"2": [184, 119, 193, 130], "4": [179, 119, 189, 130], "6": [190, 109, 200, 119]}},
