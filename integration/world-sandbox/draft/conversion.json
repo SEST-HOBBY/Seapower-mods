@@ -8629,7 +8629,7 @@
    },
    "blue Germany": {
     "ships": 26,
-    "aircraft": 12
+    "aircraft": 13
    },
    "blue Netherlands": {
     "ships": 12,
@@ -9124,6 +9124,7 @@
   "fr_super_etendard_modernise": "Role Fighter, late third generation",
   "fr_vsr700": "Role ASuW, catalogue price USD 2.2M (x0.50)",
   "ger_a400m_airdroop-para": "Role Transport, catalogue price USD 190.0M (x2.00), SEST choice (the winning file says Role AEW)",
+  "ger_a400m_rd": "Role Attack, catalogue price USD 190.0M (x2.00)",
   "ger_a400m_tankers": "Role Tanker, catalogue price USD 190.0M (x1.53), SEST choice (the winning file says Role AEW)",
   "ger_f-35a": "Role Fighter, fifth generation",
   "ger_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
@@ -10583,8 +10584,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1804,
-  "values": 1804,
+  "catalogue": 1805,
+  "values": 1805,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
