@@ -34,18 +34,20 @@ back what it cannot do.
 - [Modern Naval Operations — Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
 - [MNO Loader — companion item](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)
 - [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790)
-- [Player manual](docs/mno/manual/MNO-MANUAL.md) · [Current feature overview](docs/FEATURES.md) · [What changed in 1.2.3](docs/releases/1.2.3/STEAM-CHANGE-NOTE.txt) · [Playtest guide](docs/play-test-guide.md) · [Load order and paste-in profile](integration/edition/overrides/LOAD-ORDER.txt)
+- [Player manual](docs/mno/manual/MNO-MANUAL.md) · [Current feature overview](docs/FEATURES.md) · [Mod list](docs/MOD-LIST.md) · [Playtest guide](docs/play-test-guide.md) · [Load order and paste-in profile](integration/edition/overrides/LOAD-ORDER.txt)
 
-**Default branch** · `feature/mno-r16`. MNO 1.2.3 is an update laid over the published 1.2.2 item: start with the [1.2.3 record](docs/releases/1.2.3/README.md), whose `rebuild.py` rebuilds every changed file from this repository and checks it byte for byte. 1.2.2 itself was a verified 1.2.1 installation plus the R4 update ([1.2.2 handoff](docs/releases/1.2.2/README.md)). A clean canonical build alone will miss the published overlay.
+**Default branch** · `feature/mno-r16`. Each MNO version since 1.2.3 is an update laid over the published item before it. The newest folder in [docs/releases](docs/releases) is the current record; its `rebuild.py` rebuilds every changed file from this repository and checks it byte for byte. A clean canonical build alone will miss the published overlay.
 
 **Other optional integrations** · AAR Keel, True Squadron KC-10A and Reefwatch remain separate compatibility work. Pacific 2027 commander portraits are already implemented in 1.2 when its campaign assembly is loaded; Extras is an upstream Required Item for playing the full Pacific 2027 campaign, but not a portrait-file dependency in MNO. See [Pacific 2027: portrait-only testing vs. the full campaign](docs/mno/PACIFIC-2027-PORTRAITS.md). Ghost Shark XXL remains experimental and requires a verified matching XL/bridge version.
 
 ## Development
 
-[1.2.3 release record](docs/releases/1.2.3/README.md) · [1.2.2 release record](docs/releases/1.2.2/README.md) · [Playtest guide](docs/play-test-guide.md) · [Steam page copy](docs/releases/1.2.3/STEAM-PAGES.md)
+[Release records](docs/releases) · [Playtest guide](docs/play-test-guide.md)
 
-Run `python3 docs/releases/1.2.3/rebuild.py --check` to compare the 1.2.3 update files with what this checkout builds, and `python3 docs/releases/1.2.2/verify_release.py` on the 1.2.2 release commit to compare that source against its build receipt. Use the recorded R4 update and a verified installation to reconcile the campaign grids and author inputs before starting a new release.
+Run `python3 docs/releases/<version>/rebuild.py --check` to compare a release's update files with what this checkout builds; it holds for the newest release until the next change.
 
-The [previous developer reference](https://github.com/SEST-HOBBY/Seapower-mods/blob/8f4bbde9f4512559476cf40144d2950d989f112c/README.md#build-and-developer-reference) retains the repository layout, commands, campaign background and pack development instructions. It describes the older build. For the current release, start with the 1.2.3 record above.
+The mod list and the load order players get are written by two scripts. Edit `LOAD-ORDER.txt`, `data/mod-list.tsv` and `data/mod-list-changes.tsv`, or raise the version in `_info.ini`, then run `python3 tools/make_load_order_profile.py` and `python3 tools/make_mod_list.py`.
+
+The [previous developer reference](https://github.com/SEST-HOBBY/Seapower-mods/blob/8f4bbde9f4512559476cf40144d2950d989f112c/README.md#build-and-developer-reference) retains the repository layout, commands, campaign background and pack development instructions. It describes the older build. For the current release, start with the newest record in [docs/releases](docs/releases).
 
 [Licence and permissions](LICENSE.md)

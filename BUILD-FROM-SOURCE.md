@@ -4,9 +4,9 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 22 December 2026: Modern Naval Operations 1.2.3
+State of 27 December 2026: Modern Naval Operations 1.2.13
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
-MNO Loader 1.2 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+MNO Loader 1.2.4 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
 
 ## What ships
@@ -29,8 +29,8 @@ the original plus exactly that line. Nothing else is generated.
 ## What you need
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
-  - MNO Loader 1.2 was built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 and 1.2.3 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
+  - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.13 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -100,8 +100,7 @@ Commit `8f4bbde9f4512559476cf40144d2950d989f112c`, SDK 8.0.134.
 | `MNO.Preparer.dll` | `f6feaf494cca282787e2fd79427b5c3c907b720d37fe797db3c6bbaa27f21635` |
 
 Checked on 22 December 2026 in a clean machine: identical. The default branch after commit
-`b0d911f9` carries a later change to `AssemblyPolicy.cs` that is not in Loader 1.2, so the branch
-head gives another `MNO.Preparer.dll` until the next Loader release.
+`b0d911f9` carries later changes, so it gives the files of Loader 1.2.4 above.
 
 ### MNO 1.2.2 (published 20 December 2026, replaced by 1.2.3)
 
@@ -170,8 +169,6 @@ the one on Steam.
 
 - `SEST.MenuBackground.dll` on the Workshop is the committed `mcs` build described above. It is
   replaced by the deterministic build in a coming update.
-- MNO Loader on the Workshop is the build of commit `8f4bbde9`. The later change to
-  `AssemblyPolicy.cs` ships with the next MNO Loader release.
 
 ## Licence
 
