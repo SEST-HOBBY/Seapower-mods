@@ -141,7 +141,7 @@ t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$b
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
-t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs"
+t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"

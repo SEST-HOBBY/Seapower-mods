@@ -76,6 +76,19 @@ class Probe {
   Check(Choose(new[]{"new","old"},new[]{false,true})==1,"a tracker that started comes before one that only loaded");
   var named=costs.GetMethod("IsTrackerName",S);
   Check((bool)named.Invoke(null,new object[]{"CombatCosts"}) && (bool)named.Invoke(null,new object[]{"CombatCosts.ACPack"}) && !(bool)named.Invoke(null,new object[]{"Combat"}),"both tracker assemblies wake the F11 scan");
+  try {
+   // A version MNO does not know: its panel is held back only while MNO's own
+   // window has F11, and comes back when that fails.
+   var hushed=costs.GetField("hushed",S);var unhushed=costs.GetMethod("Unhushed",S);
+   Check((bool)costs.GetMethod("Hush",S).Invoke(null,new object[]{alone}),"an unknown tracker's panel can be held back");
+   foreach(string name in new[]{"Update","OnGUI"}) {
+    var info=HarmonyLib.Harmony.GetPatchInfo(alone.GetType("WeaponCostsMod.Overlay",true).GetMethod(name,BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public));
+    Check(info!=null && System.Linq.Enumerable.Any(info.Prefixes,p=>p.PatchMethod.Name=="Unhushed"),"held back: "+name);
+   }
+   hushed.SetValue(null,true);bool held=!(bool)unhushed.Invoke(null,null);
+   hushed.SetValue(null,false);Check(held && (bool)unhushed.Invoke(null,null),"it draws again when MNO's window lets go");
+   Check(!(bool)costs.GetMethod("Hush",S).Invoke(null,new object[]{typeof(string).Assembly}),"something without that panel is left alone");
+  } catch(Exception e){while(e.InnerException!=null)e=e.InnerException;Console.WriteLine("FAIL unknown tracker "+e);fails++;}
   string file=Path.Combine(args[2],"3784474738","CombatCosts.dll");
   if(!File.Exists(file)){Console.WriteLine("NOT RUN pack tracker: this capture's Anchorchain Expansion Pack has none");return fails;}
   try {
