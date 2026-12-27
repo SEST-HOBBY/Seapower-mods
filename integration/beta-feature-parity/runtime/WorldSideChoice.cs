@@ -204,8 +204,9 @@ internal static class WorldSideChoice
         if (first) Api.LogFailure("GCO side choice unavailable; " + Retained, ex);
     }
 
+    // The tutorial's lessons are written for Blue: no choice there.
     internal static bool IsWorld(object definition) =>
-        definition != null && definitionId != null && GcoCampaigns.Is(definitionId.GetValue(definition) as string);
+        definition != null && definitionId != null && definitionId.GetValue(definition) is string id && GcoCampaigns.Is(id) && id != GcoCampaigns.Tutorial;
 
     // Prefix on StartScreen.Show. DCM keeps the current window (the campaign
     // menu) for the page's Back; a rebuild puts it back first, so it is the

@@ -12,7 +12,7 @@
 # in DCM's strikes, and missiles in flight moving on by a battle's time; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
-# Land war page); and MNO's
+# Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
 # ini save fix, terrain lookup, the straits' and canals' terrain and ship routes, missile range answers for like shots, the MQ-25 Stingray mod's
@@ -110,6 +110,7 @@ t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+t WorldTutorialTests "$here/WorldTutorialTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
@@ -241,6 +242,8 @@ run world-score mono "$out/WorldScoreTests.exe" "$flat" "$out/SEST.RuntimeFixes.
 run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-tutorial mono "$out/WorldTutorialTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 for side in blue red; do
     run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

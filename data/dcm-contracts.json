@@ -163,6 +163,10 @@
   "missiles dropped in pallets": {
    "does": "gives a pallet box the facts of the round inside it, turns the boxes a flight releases and those already on their way into their rounds, and leaves a box alone whose speed is not the one in its file",
    "unchanged": []
+  },
+  "the GCO tutorial": {
+   "does": "adds a row to GCO's first page that starts a second campaign made in memory, which the campaign mod checks itself before it runs; it ticks a few tasks of that campaign's lessons and touches no other campaign",
+   "unchanged": []
   }
  },
  "images": {

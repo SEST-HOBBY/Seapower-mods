@@ -217,6 +217,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			{
 				WorldUnitLists.Start(assembly);
 			}
+			// Default on: WorldTutorial=0 in [Runtime] leaves out GCO's lessons,
+			// the "Tutorial" row on its first page (WorldTutorial.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "WorldTutorial", "1") == "1") WorldTutorial.Start(assembly);
 			// Beta only, default on: WorldStartChart=0 in [Runtime] leaves the
 			// Career start chart of Global Command Operations as Dynamic
 			// Campaign Mod draws it, base names printed over each other where

@@ -576,6 +576,27 @@ is (`Lanes.StateOf`, which walks the list every time and took about half of the
 campaign's time in samples). Same answers, checked at each use; `SeaLaneMemo=0`
 leaves it out. `tests/WorldLandTests.cs` covers both.
 
+`runtime/WorldTutorial.cs` adds the row "Tutorial" to GCO's first page: 14
+lessons at Souda Bay on DCM 1.0.7's own lesson engine, then the whole war.
+
+- Every text, the steps and the few forces they use are data:
+  `integration/world-sandbox/sest-tutorial.json`. Edit it there; `build_regions.py`
+  checks it against the campaign and the unit files (`world_tutorial.py`) and puts
+  the copy beside `campaign.json`, which is not changed.
+- The row lays that data over GCO's campaign in memory and gives it the id
+  `sest.world_sandbox_2028.tutorial`, so its saved games lie in a folder of their
+  own and no career is touched. GCO's land grid fits it (same bases and nations).
+  `GcoCampaigns.IsWorld` covers it, so GCO's other features run in it.
+- DCM opens only the orders a step names, holds the enemy until "Free play" and
+  skips what a lost unit can no longer do. Four marks are MNO's: the weather
+  window, the Arctic on the map, a tab of World Operations (F11), and any lane
+  for Cover a lane. A strike lesson also waits for missiles still in flight.
+- DCM 1.0.4 to 1.0.6 have no first page: no row, and nothing else changes.
+- `WorldTutorial=0` under `[Runtime]` leaves the row out.
+- `tests/WorldTutorialTests.cs` plays all lessons on DCM itself, without MNO's
+  marks and with every unit lost too; `tools/tests/test_gco_tutorial.py` checks
+  names, loadouts and hulls, and that no sentence of DCM's own tutorial is in it.
+
 `runtime/WorldLift.cs` lets GCO's airlift fly. DCM gives a depot transports only
 when an air base names it as its "port"; GCO's air stations are bases of their
 own, so 51 of its 53 depots had none. Such a depot's transports now stand at

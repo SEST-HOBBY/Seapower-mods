@@ -108,6 +108,7 @@ internal static class DcmContracts
         ["base damage in reports and on the map"] = new string[] { },
         ["missiles in flight after a battle"] = new string[] { },
         ["missiles dropped in pallets"] = new string[] { },
+        ["the GCO tutorial"] = new string[] { },
     };
 
     // Feature -> those methods' fingerprints in each image the feature was
@@ -248,6 +249,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["missiles dropped in pallets"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO tutorial"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),
