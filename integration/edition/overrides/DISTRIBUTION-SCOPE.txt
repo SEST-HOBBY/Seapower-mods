@@ -28,7 +28,7 @@ or round, names its source, and copies no author file.
 Code that adapts author mods to the game build is in the separate MNO
 Loader item, which Keel runs only after you choose Trust.
 
-Nuclear weapons (new in 1.2.10): 28 small files named *_SEST_nuclear.ini
+Nuclear weapons (new in 1.2.10): 29 small files named *_SEST_nuclear.ini
 under ammunition_overwrite\. Each sets only the blast values of another
 author's nuclear round and copies no author file.
 

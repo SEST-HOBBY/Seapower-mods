@@ -1,3 +1,34 @@
+MNO 1.2.15 | WHAT CHANGED (Runtime 1.27.0)
+Global Command Operations, neutral countries: in a war with your own choice of nations, a
+neutral country whose opinion of one side stays at 75 or more for three days joins the war on
+that side, with its bases, ships, aircraft and army. You are told three days ahead. The
+campaign map loads once when it joins (WorldNeutralsJoin=0 turns this off,
+WorldNeutralsJoinAt sets the opinion needed).
+Global Command Operations, the world moves on while you fight: after a battle you play, the
+clock, ships, aircraft, missiles, repairs and the enemy are further on by the time it took. A
+new contact on the way stops the clock there (WorldMovesOn=0 turns this off).
+Global Command Operations, land-based nuclear missiles: American, Russian and Chinese silos
+and launchers, locked like the submarines' until the war escalates, then fired from the
+Nuclear page of F11 (WorldLandMissiles=0 leaves them out). NuclearRelease=0 keeps every
+nuclear missile locked for both sides.
+Global Command Operations, ship prices: a ship without weapons costs at least a quarter of
+her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
+gets 4,375 points for them instead of 3,500. Ships you own keep their worth
+(WorldHullPrices=0 turns this off).
+Canals and straits in battle: order a ship to the other side of one of 12 passages and the
+turns through it are set for you. Its formation follows in single file and takes its stations
+again behind it (CanalWaypoints=0 turns this off).
+Global Command Operations, saved games: Continue and Load on the first page have the saves of
+every choice of nations (WorldAllSaves=0 turns this off).
+Messages about a strike on a base open that strike's report, yours and the enemy's.
+Decoy missiles such as MALD draw fire and do no damage in battles the campaign settles for
+you (DecoyRounds=0 turns this off).
+Mission editor: aircraft that were replaced or hidden by their authors are no longer offered
+for a hangar. Missions that have one keep it (EditorHangarList=0 turns this off).
+Iran flies the P-3F Orion from Bandar Abbas, armed with torpedoes and sonobuoys.
+The MNO Gallery button is on the main menu as soon as the game has started.
+[CT] UNREP Beta (Workshop 3864104394) is a Required Item now, above the regular [CT] UNREP.
+
 MNO 1.2.14 | WHAT CHANGED (Runtime 1.26.0)
 Global Command Operations, sea routes: the Suez, Panama, Kiel and Corinth canals, the
 Oresund, the Little Belt, the Kanmon Strait, the Strait of Magellan and the ways into
@@ -7,7 +38,7 @@ big for Panama, Kiel or Corinth goes round, and you are told why: no aircraft ca
 Panama. Kiel, Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
 Japan (CanalLimits=0 lets every ship through).
 In a battle the canals are about 1 km wide, more than in life, so that ships fit. Ships sail
-straight from waypoint to waypoint there: set one at each bend, and send them in single file.
+straight from waypoint to waypoint there. Since 1.2.15 MNO sets the waypoints for you.
 Global Command Operations, landings and airlift: amphibious ships of every navy land troops,
 and every supply depot with an airfield in reach has transports, also in campaigns you have
 already started (WorldLift=0 keeps Dynamic Campaign Mod's own airlift).
@@ -18,10 +49,6 @@ embark at Norfolk or Puget Sound, and F11 on the campaign map has a Land war pag
 Global Command Operations, unit lists: click CLASS, YEAR, EMPTY or the price to sort ships
 and aircraft; the Shipyard sorts by YEAR too. 364 more units show a year (WorldUnitLists=0
 turns this off).
-Global Command Operations, ship prices: a ship without weapons costs at least a quarter of
-her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
-gets 4,375 points for them instead of 3,500. Ships you own keep their worth
-(WorldHullPrices=0 turns this off).
 Base damage: a runway you put out in a battle you play stands on the front page of the
 battle report, its message opens that report, and struck bases are marked on the campaign
 map with the hours left (BaseDamage=0 turns this off).
