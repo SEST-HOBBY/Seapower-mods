@@ -57,6 +57,16 @@ builds from the same inputs give the same bytes.
 
 ## Expected results
 
+### MNO 1.2.13 (being tested, not published yet)
+
+SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.13/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `be909ae24e7012a9cd8aaac969b9efd73896aedde2338de54cb5e3485158ff91` |
+| `plugins/SEST.ContactsFix.dll` | `b402f44252dc08c3b159a021a26d7da4674799b22b24e738d23ad615dfe116fc` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `35bed4f93a114a305a9662d203633a57cc07f3cebd322580a1d2df73b4b7c424` |
+
 ### MNO 1.2.12 (published 27 December 2026)
 
 SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.12/build-receipt.json`.

@@ -1,0 +1,33 @@
+# Modern Naval Operations 1.2.13
+
+An update of Workshop item 3849057685, over the published 1.2.12: 437 files are written, 150 of them new, and none is removed; the item then has 7,081 files. MNO Loader stays 1.2.4, so Keel asks no question. The Required Items (222), the collection (223) and the load order stay as they are; the profile in LOAD-ORDER.txt keeps the name "MNO 1.2.11".
+
+**Not published yet.** It goes to Steam after a play test on both game versions.
+
+Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.12 item with the changed files laid over it.
+
+## What is in it
+
+| Part | Source |
+|---|---|
+| Missile carriers for seven nations, mixed pallets, special squadrons, AC-130J glide bombs | PRs 117 and 120; `integration/world-sandbox/pallet_carriers.py` |
+| European partners: Taurus, Storm Shadow, Meteor, JSM, JASSM-ER and AARGM fits, ten new types | PR 121; `own_aircraft_europe.py`, `integration/modern-aircraft/review_europe.py` |
+| India, Vietnam, Indonesia, Algeria, Iran and China: eight types, BrahMos-A, Astra and Qader, MiG-29SMT and F-4E fits | PR 122; `own_aircraft.py`, `review_data.py` |
+| Australia, Japan and South Korea: LRASM, JASSM-ER, AIM-260, JSM, Taurus, Meteor and IRIS-T fits, five new types | PR 123; `own_pacific.py`, `review_pacific.py` |
+| GCO: Career start at Nordholz; German P-8A, F-35A, Tornado IDS and ECR | PRs 112 and 114 |
+| Contacts window (Ctrl+F6), strike planner (Ctrl+F8), map layers | Runtime 1.24.0, PR 118 |
+| Formation Manager: MNO UI layout | `integration/beta-feature-parity/ui/FormationBoard*.cs`, PR 115 |
+| Northern Watch and P-8A fixes from the 1.2.12 play test | PR 113 |
+| [CT] UNREP Beta (3864104394) recognised | `UnrepHandoff.cs`, PR 116 |
+
+No author's file, model or texture is copied: the new aircraft and rounds are aliases of the authors' own units. Each fit is labelled in service, ordered or what-if, with its source, in the files named above.
+
+## Files
+
+`update.json` (format 4) names the files with their SHA-256 and the bytes they replace. `update/` holds the plugin list, worked out on the published one.
+
+    python3 docs/releases/1.2.13/rebuild.py --check
+    python3 docs/releases/1.2.13/rebuild.py --plugins BUILT_PLUGINS --out NEW_FOLDER
+    python3 docs/releases/1.2.13/rebuild.py --item-list FILE
+
+`build-receipt.json` names the sources and the three plugins as built (.NET SDK 8.0.428, MNO Loader 1.2.4). The same tool chain rebuilt 1.2.12's three plugins byte for byte first.

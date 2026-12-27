@@ -1370,6 +1370,21 @@
         "CurrentYearCost": "5000",
         "Category": "Pod"
       },
+      "mno_astra": {
+        "Category": "AAM"
+      },
+      "mno_brahmos_a": {
+        "Category": "ASM"
+      },
+      "mno_jp_type25_air": {
+        "Category": "ASM"
+      },
+      "mno_ko_cheonryong": {
+        "Category": "ASM"
+      },
+      "mno_qader": {
+        "Category": "ASM"
+      },
       "mq28_aim-120c7": {
         "WeaponCosts": "835000",
         "CurrentYearCost": "1380000",
@@ -5182,6 +5197,10 @@
       }
     },
     "aircraft": {
+      "alg_su-35": {
+        "AircraftCosts": "47000000",
+        "CurrentYearCost": "85000000"
+      },
       "boeing_rc135": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "220000000"
@@ -5818,6 +5837,10 @@
         "AircraftCosts": "132000000",
         "CurrentYearCost": "262664683"
       },
+      "dnk_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "dts_b-52h": {
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
@@ -5833,6 +5856,10 @@
       "ger_a400m_rd": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "190000000"
+      },
+      "ger_ef2000_fgr4_late_ek": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
       },
       "ger_f-35a": {
         "AircraftCosts": "121200000",
@@ -5870,13 +5897,57 @@
         "AircraftCosts": "55100000",
         "CurrentYearCost": "104200000"
       },
+      "idn_su-30mk2": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      },
+      "ind_mig-29k": {
+        "AircraftCosts": "35300000",
+        "CurrentYearCost": "54200000"
+      },
+      "ind_mig-29upg": {
+        "AircraftCosts": "20000000",
+        "CurrentYearCost": "45000000"
+      },
+      "ind_su-30mki": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      },
+      "ir_su-35": {
+        "AircraftCosts": "47000000",
+        "CurrentYearCost": "85000000"
+      },
       "irinavy_bell-212": {
         "AircraftCosts": "1900000",
         "CurrentYearCost": "11200000"
       },
+      "ita_ef2000_fgr4_late": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      },
+      "ita_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
+      "ita_f-35b": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
+      },
+      "jasdf_f-15jsi": {
+        "AircraftCosts": "29900000",
+        "CurrentYearCost": "65000000"
+      },
+      "jasdf_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "jmsdf_sh60j": {
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
+      },
+      "jp_f-2a_adtw": {
+        "AircraftCosts": "80000000",
+        "CurrentYearCost": "171000000"
       },
       "jp_f-2a_late": {
         "AircraftCosts": "80000000",
@@ -5890,6 +5961,14 @@
         "AircraftCosts": "62300000",
         "CurrentYearCost": "72300000"
       },
+      "nld_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
+      "nor_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "plaaf_j-11bs": {
         "AircraftCosts": "20000000",
         "CurrentYearCost": "50000000"
@@ -5902,13 +5981,29 @@
         "AircraftCosts": "20000000",
         "CurrentYearCost": "50000000"
       },
+      "plaaf_su-30mkk_blue": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      },
       "plan_z-18f": {
         "AircraftCosts": "19900000",
         "CurrentYearCost": "28100000"
       },
+      "pol_f-35a": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      },
       "raaf_c-17a_rd": {
         "AircraftCosts": "202300000",
         "CurrentYearCost": "412746309"
+      },
+      "raf_ef2000_fgr4_late_41": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      },
+      "raf_f-35b": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
       },
       "rf_il-76md_rd": {
         "AircraftCosts": "20000000",
@@ -5925,6 +6020,14 @@
       "rok_f-50_ph": {
         "AircraftCosts": "35200000",
         "CurrentYearCost": "57100000"
+      },
+      "rok_f15k_plus": {
+        "AircraftCosts": "82000000",
+        "CurrentYearCost": "120000000"
+      },
+      "rok_kf21_blk2": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "82000000"
       },
       "s-70b-2_seahawk": {
         "AircraftCosts": "11300000",
@@ -6013,6 +6116,10 @@
       "usn_p8_2027": {
         "AircraftCosts": "148000000",
         "CurrentYearCost": "170000000"
+      },
+      "vn_su-30mk2": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
       },
       "wp_il-78": {
         "AircraftCosts": "20000000",
@@ -9688,8 +9795,8 @@
       "kind": "aircraft",
       "target": "ace_f-2a",
       "origin": "completion",
-      "source": "jp_f-2a_late",
-      "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+      "source": "jp_f-2a_adtw",
+      "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
       "fields": {
         "AircraftCosts": "80000000",
         "CurrentYearCost": "171000000"
@@ -9699,8 +9806,8 @@
         "historical": "80000000",
         "current": "171000000",
         "category": "Aircraft",
-        "source": "jp_f-2a_late",
-        "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+        "source": "jp_f-2a_adtw",
+        "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
         "source_id": "tracker",
         "historical_year": null,
         "historical_basis": "donor reference year",
@@ -9724,6 +9831,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "alg_su-35",
+      "source": "wp_su-35s",
+      "origin": "mapping",
+      "basis": "The same Su-35 under Algeria's flag (an alias of wp_su-35s); copies its estimate",
+      "fields": {
+        "AircraftCosts": "47000000",
+        "CurrentYearCost": "85000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -15040,6 +15158,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "dnk_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Denmark's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "dts_b-52h",
       "source": "usaf_b-52g",
       "origin": "mapping",
@@ -15121,6 +15250,17 @@
       "fields": {
         "AircraftCosts": "150000000",
         "CurrentYearCost": "190000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ger_ef2000_fgr4_late_ek",
+      "source": "eu_ef2000_fgr4_late",
+      "origin": "mapping",
+      "basis": "The same Eurofighter as the German EK (the cost of the conversion is not in it) (an alias of eu_ef2000_fgr4_late); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
       }
     },
     {
@@ -15552,6 +15692,50 @@
     },
     {
       "kind": "aircraft",
+      "target": "idn_su-30mk2",
+      "source": "wp_su-30m",
+      "origin": "mapping",
+      "basis": "The Su-30MKK's naval export sister under Indonesia's flag (an alias of wp_su-30m with its hull); copies its estimate",
+      "fields": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ind_mig-29k",
+      "source": "wp_mig-29k_941",
+      "origin": "mapping",
+      "basis": "The same MiG-29K under India's flag (an alias of wp_mig-29k_941); copies its estimate",
+      "fields": {
+        "AircraftCosts": "35300000",
+        "CurrentYearCost": "54200000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ind_mig-29upg",
+      "source": "wp_mig-29smt_918",
+      "origin": "mapping",
+      "basis": "The same upgraded MiG-29 under India's flag (an alias of wp_mig-29smt_918); copies its estimate",
+      "fields": {
+        "AircraftCosts": "20000000",
+        "CurrentYearCost": "45000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ind_su-30mki",
+      "source": "wp_su-30sm",
+      "origin": "mapping",
+      "basis": "The Su-30SM's older sister under India's flag (an alias of wp_su-30sm); copies its estimate",
+      "fields": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "ins_sea_king_mk42",
       "origin": "completion",
       "source": null,
@@ -15716,6 +15900,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "ir_su-35",
+      "source": "wp_su-35s",
+      "origin": "mapping",
+      "basis": "The same Su-35 under Iran's flag (an alias of wp_su-35s); copies its estimate",
+      "fields": {
+        "AircraftCosts": "47000000",
+        "CurrentYearCost": "85000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "irh_bell-212",
       "origin": "completion",
       "source": "mm_ab212",
@@ -15809,6 +16004,39 @@
     },
     {
       "kind": "aircraft",
+      "target": "ita_ef2000_fgr4_late",
+      "source": "eu_ef2000_fgr4_late",
+      "origin": "mapping",
+      "basis": "The same late Eurofighter under Italy's flag (an alias of eu_ef2000_fgr4_late); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ita_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Italy's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "ita_f-35b",
+      "source": "ran_f-35b",
+      "origin": "mapping",
+      "basis": "The same F-35B under Italy's flag (an alias of ran_f-35b); copies its estimate",
+      "fields": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "jasdf_ec-2",
       "origin": "completion",
       "source": null,
@@ -15847,6 +16075,28 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "jasdf_f-15jsi",
+      "source": "jasdf_f-15j_peaceeagle",
+      "origin": "mapping",
+      "basis": "The F-15J with a new radar and JASSM-ER (an alias of jasdf_f-15j_peaceeagle); copies its estimate, the conversion adds no base price",
+      "fields": {
+        "AircraftCosts": "29900000",
+        "CurrentYearCost": "65000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "jasdf_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Japan's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -15945,8 +16195,8 @@
       "kind": "aircraft",
       "target": "jp_f-2a",
       "origin": "completion",
-      "source": "jp_f-2a_late",
-      "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+      "source": "jp_f-2a_adtw",
+      "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
       "fields": {
         "AircraftCosts": "80000000",
         "CurrentYearCost": "171000000"
@@ -15956,8 +16206,8 @@
         "historical": "80000000",
         "current": "171000000",
         "category": "Aircraft",
-        "source": "jp_f-2a_late",
-        "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+        "source": "jp_f-2a_adtw",
+        "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
         "source_id": "tracker",
         "historical_year": null,
         "historical_basis": "donor reference year",
@@ -15979,6 +16229,44 @@
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "jp_f-2a_adtw",
+      "source": null,
+      "origin": "estimate",
+      "basis": "The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor",
+      "fields": {
+        "AircraftCosts": "80000000",
+        "CurrentYearCost": "171000000"
+      },
+      "estimate": {
+        "historical": "80000000",
+        "historical_year": "1996",
+        "historical_method": "published price",
+        "current": "171000000",
+        "current_year": "1996",
+        "current_method": "CPI conversion",
+        "note": "Current: 80M x 334.4 / 156.9 (CPI-U 1996) = 170.50M, rounded"
+      },
+      "sources": [
+        {
+          "title": "GAO/NSIAD-97-76, U.S.-Japan Fighter Aircraft: Agreement on F-2 Production (govinfo)",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "GAO/NSIAD-97-76 footnote 6",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "F-2 (\u822a\u7a7a\u6a5f), Japanese Wikipedia (cross-check only)",
+          "url": "https://ja.wikipedia.org/wiki/F-2_(\u822a\u7a7a\u6a5f)"
+        },
+        {
+          "title": "Minneapolis Fed, Consumer Price Index 1913-",
+          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
         }
       ]
     },
@@ -16423,6 +16711,28 @@
           "url": "https://www.airframer.com/news/release/41903"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "nld_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under the Netherlands' flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "nor_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Norway's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -16988,6 +17298,17 @@
       "fields": {
         "AircraftCosts": "20000000",
         "CurrentYearCost": "50000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "plaaf_su-30mkk_blue",
+      "source": "wp_su-30m",
+      "origin": "mapping",
+      "basis": "The same Su-30MKK under China's flag (an alias of wp_su-30m with its hull); copies its estimate",
+      "fields": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
       }
     },
     {
@@ -17700,6 +18021,17 @@
     },
     {
       "kind": "aircraft",
+      "target": "pol_f-35a",
+      "source": "raaf_f-35a",
+      "origin": "mapping",
+      "basis": "The same F-35A under Poland's flag (an alias of raaf_f-35a); copies its estimate",
+      "fields": {
+        "AircraftCosts": "121200000",
+        "CurrentYearCost": "92000000"
+      }
+    },
+    {
+      "kind": "aircraft",
       "target": "profile_",
       "origin": "completion",
       "source": null,
@@ -17973,6 +18305,28 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "raf_ef2000_fgr4_late_41",
+      "source": "raf_ef2000_fgr4_late",
+      "origin": "mapping",
+      "basis": "The same RAF Typhoon in 41 Test and Evaluation Squadron (an alias of raf_ef2000_fgr4_late); copies its estimate",
+      "fields": {
+        "AircraftCosts": "65000000",
+        "CurrentYearCost": "100000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "raf_f-35b",
+      "source": "ran_f-35b",
+      "origin": "mapping",
+      "basis": "The same F-35B under the UK's flag (an alias of ran_f-35b); copies its estimate",
+      "fields": {
+        "AircraftCosts": "183410000",
+        "CurrentYearCost": "121400000"
+      }
     },
     {
       "kind": "aircraft",
@@ -18305,6 +18659,28 @@
           "url": "https://www.overtdefense.com/2025/06/11/philippines-signs-700-million-deal-for-12-more-fa-50ph-jets-from-south-korea"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "rok_f15k_plus",
+      "source": "rok_f15k",
+      "origin": "mapping",
+      "basis": "The F-15K with a new radar and electronic warfare suite (an alias of rok_f15k); copies its estimate, the conversion adds no base price",
+      "fields": {
+        "AircraftCosts": "82000000",
+        "CurrentYearCost": "120000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "rok_kf21_blk2",
+      "source": "rok_kf21",
+      "origin": "mapping",
+      "basis": "The same KF-21 with ground attack weapons (an alias of rok_kf21); copies its estimate",
+      "fields": {
+        "AircraftCosts": "75000000",
+        "CurrentYearCost": "82000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -19290,8 +19666,8 @@
       "kind": "aircraft",
       "target": "usaf_f-2a",
       "origin": "completion",
-      "source": "jp_f-2a_late",
-      "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+      "source": "jp_f-2a_adtw",
+      "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
       "fields": {
         "AircraftCosts": "80000000",
         "CurrentYearCost": "171000000"
@@ -19301,8 +19677,8 @@
         "historical": "80000000",
         "current": "171000000",
         "category": "Aircraft",
-        "source": "jp_f-2a_late",
-        "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+        "source": "jp_f-2a_adtw",
+        "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
         "source_id": "tracker",
         "historical_year": null,
         "historical_basis": "donor reference year",
@@ -19331,8 +19707,8 @@
       "kind": "aircraft",
       "target": "usaf_f-2a_late",
       "origin": "completion",
-      "source": "jp_f-2a_late",
-      "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+      "source": "jp_f-2a_adtw",
+      "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
       "fields": {
         "AircraftCosts": "80000000",
         "CurrentYearCost": "171000000"
@@ -19342,8 +19718,8 @@
         "historical": "80000000",
         "current": "171000000",
         "category": "Aircraft",
-        "source": "jp_f-2a_late",
-        "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+        "source": "jp_f-2a_adtw",
+        "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
         "source_id": "tracker",
         "historical_year": null,
         "historical_basis": "donor reference year",
@@ -20229,6 +20605,17 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "vn_su-30mk2",
+      "source": "wp_su-30m",
+      "origin": "mapping",
+      "basis": "The Su-30MKK's naval export sister under Vietnam's flag (an alias of wp_su-30m with its hull); copies its estimate",
+      "fields": {
+        "AircraftCosts": "35000000",
+        "CurrentYearCost": "70000000"
+      }
     },
     {
       "kind": "aircraft",
@@ -62653,6 +63040,206 @@
     },
     {
       "kind": "weapon",
+      "target": "mno_astra",
+      "origin": "completion",
+      "source": null,
+      "basis": "modern radar AAM complete-round proxy",
+      "fields": {
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "aam",
+        "historical": "1366776",
+        "current": "1500000",
+        "category": "AAM",
+        "source": null,
+        "basis": "modern radar AAM complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2023,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "750000",
+        "current_high": "3000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_brahmos_a",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1547847",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2020,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_jp_type25_air",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_ko_cheonryong",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "2000000",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "mno_qader",
+      "origin": "completion",
+      "source": null,
+      "basis": "anti-ship missile complete-round proxy",
+      "fields": {
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "1394856",
+        "current": "2000000",
+        "category": "ASM",
+        "source": null,
+        "basis": "anti-ship missile complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2014,
+        "historical_basis": "configured service-year CPI model",
+        "confidence": "rough model",
+        "current_low": "1000000",
+        "current_high": "4000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "existing usable value preserved",
+        "current": "existing usable value preserved"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "mq28_aim-120c7",
       "origin": "completion",
       "source": "usn_aim-120c7",
@@ -85822,12 +86409,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2656,
-      "historical_known": 2656,
-      "current_known": 2656,
-      "sest_eligible": 164,
-      "sest_historical_known": 164,
-      "sest_current_known": 164,
+      "eligible": 2661,
+      "historical_known": 2661,
+      "current_known": 2661,
+      "sest_eligible": 169,
+      "sest_historical_known": 169,
+      "sest_current_known": 169,
       "unknown": []
     },
     "vessel": {
@@ -85840,12 +86427,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1039,
-      "historical_known": 1039,
-      "current_known": 1039,
-      "sest_eligible": 50,
-      "sest_historical_known": 50,
-      "sest_current_known": 50,
+      "eligible": 1062,
+      "historical_known": 1062,
+      "current_known": 1062,
+      "sest_eligible": 73,
+      "sest_historical_known": 73,
+      "sest_current_known": 73,
       "unknown": []
     },
     "land": {
@@ -103507,6 +104094,126 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_astra",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_astra.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "476000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_brahmos_a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_brahmos_a.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "2240000",
+        "current": "3830000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_jp_type25_air",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_jp_type25_air.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "4370000",
+        "current": "5650000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_ko_cheonryong",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_ko_cheonryong.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "940000",
+        "current": "1750000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "mno_qader",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/ammunition/mno_qader.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "1167165",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "inline equipment price",
+          "current": "inline equipment price"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "inline equipment price; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -189029,16 +189736,16 @@
           "current": "catalog comparator estimate"
         },
         "field_sources": {
-          "historical": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote"
+          "historical": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote"
         },
         "completion": {
           "model": "fighter",
           "historical": "80000000",
           "current": "171000000",
           "category": "Aircraft",
-          "source": "jp_f-2a_late",
-          "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+          "source": "jp_f-2a_adtw",
+          "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
           "source_id": "tracker",
           "historical_year": null,
           "historical_basis": "donor reference year",
@@ -189097,6 +189804,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "alg_su-35",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/alg_su-35.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "47000000",
+        "current": "85000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-35s",
+          "current": "reviewed catalog mapping: wp_su-35s"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-35s; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -194733,6 +195464,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "dnk_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/dnk_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "dts_b-52h",
         "owner": "SEST_B52_ARRW",
         "path": "integration/b52-arrw/SEST_B52_ARRW/aircraft/dts_b-52h.ini",
@@ -196883,6 +197638,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "ger_ef2000_fgr4_late_ek",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_ef2000_fgr4_late_ek.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: eu_ef2000_fgr4_late",
+          "current": "reviewed catalog mapping: eu_ef2000_fgr4_late"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: eu_ef2000_fgr4_late; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ger_f-35a",
         "owner": "SEST_World_Campaign",
         "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ger_f-35a.ini",
@@ -197883,6 +198662,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "idn_su-30mk2",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/idn_su-30mk2.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "35000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-30m",
+          "current": "reviewed catalog mapping: wp_su-30m"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-30m; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "idn_tu-16ks1",
         "owner": "3455404959",
         "path": "mods-source/3455404959/aircraft/idn_tu-16ks1.ini",
@@ -197973,6 +198776,78 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ind_mig-29k",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ind_mig-29k.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "35300000",
+        "current": "54200000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_mig-29k_941",
+          "current": "reviewed catalog mapping: wp_mig-29k_941"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_mig-29k_941; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ind_mig-29upg",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ind_mig-29upg.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "20000000",
+        "current": "45000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_mig-29smt_918",
+          "current": "reviewed catalog mapping: wp_mig-29smt_918"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_mig-29smt_918; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ind_su-30mki",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ind_su-30mki.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "35000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-30sm",
+          "current": "reviewed catalog mapping: wp_su-30sm"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-30sm; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -198173,6 +199048,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ir_su-35",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ir_su-35.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "47000000",
+        "current": "85000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-35s",
+          "current": "reviewed catalog mapping: wp_su-35s"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-35s; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -198423,6 +199322,78 @@
       },
       {
         "kind": "aircraft",
+        "id": "ita_ef2000_fgr4_late",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ita_ef2000_fgr4_late.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: eu_ef2000_fgr4_late",
+          "current": "reviewed catalog mapping: eu_ef2000_fgr4_late"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: eu_ef2000_fgr4_late; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ita_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ita_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "ita_f-35b",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/ita_f-35b.ini",
+        "category": "Aircraft",
+        "type": "VTOL",
+        "historical": "183410000",
+        "current": "121400000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_f-35b",
+          "current": "reviewed catalog mapping: ran_f-35b"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_f-35b; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "ita_sh-101a",
         "owner": "3488139470",
         "path": "mods-source/3488139470/aircraft/ita_sh-101a.ini",
@@ -198551,6 +199522,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "jasdf_f-15jsi",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/jasdf_f-15jsi.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "29900000",
+        "current": "65000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: jasdf_f-15j_peaceeagle",
+          "current": "reviewed catalog mapping: jasdf_f-15j_peaceeagle"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: jasdf_f-15j_peaceeagle; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "jasdf_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/jasdf_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -198981,16 +200000,16 @@
           "current": "catalog comparator estimate"
         },
         "field_sources": {
-          "historical": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote"
+          "historical": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote"
         },
         "completion": {
           "model": "fighter",
           "historical": "80000000",
           "current": "171000000",
           "category": "Aircraft",
-          "source": "jp_f-2a_late",
-          "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+          "source": "jp_f-2a_adtw",
+          "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
           "source_id": "tracker",
           "historical_year": null,
           "historical_basis": "donor reference year",
@@ -199004,6 +200023,30 @@
         "historical_reference_year": null,
         "current_low": "85500000",
         "current_high": "342000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "jp_f-2a_adtw",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/jp_f-2a_adtw.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "80000000",
+        "current": "171000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor",
+          "current": "SEST checked research: The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor; original reference-year basis retained",
+        "historical_reference_year": "1996",
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "aircraft",
@@ -199809,6 +200852,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "nld_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/nld_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "nor_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/nor_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -201629,6 +202720,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "plaaf_su-30mkk_blue",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/plaaf_su-30mkk_blue.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "35000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-30m",
+          "current": "reviewed catalog mapping: wp_su-30m"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-30m; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "plaaf_wz-10",
         "owner": "3836566168",
         "path": "mods-source/3836566168/aircraft/plaaf_wz-10.ini",
@@ -203331,6 +204446,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "pol_f-35a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/pol_f-35a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "121200000",
+        "current": "92000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raaf_f-35a",
+          "current": "reviewed catalog mapping: raaf_f-35a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raaf_f-35a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "profile_",
         "owner": "3812111085",
         "path": "mods-source/3812111085/aircraft/profile_.ini",
@@ -204225,6 +205364,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "raf_ef2000_fgr4_late_41",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/raf_ef2000_fgr4_late_41.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "65000000",
+        "current": "100000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: raf_ef2000_fgr4_late",
+          "current": "reviewed catalog mapping: raf_ef2000_fgr4_late"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: raf_ef2000_fgr4_late; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "raf_f-35b",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/raf_f-35b.ini",
+        "category": "Aircraft",
+        "type": "VTOL",
+        "historical": "183410000",
+        "current": "121400000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_f-35b",
+          "current": "reviewed catalog mapping: ran_f-35b"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_f-35b; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -206067,6 +207254,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "rok_f15k_plus",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/rok_f15k_plus.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "82000000",
+        "current": "120000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: rok_f15k",
+          "current": "reviewed catalog mapping: rok_f15k"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: rok_f15k; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "rok_f35a",
         "owner": "3789208859",
         "path": "mods-source/3789208859/aircraft/rok_f35a.ini",
@@ -206205,6 +207416,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "rok_kf21_blk2",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/rok_kf21_blk2.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "75000000",
+        "current": "82000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: rok_kf21",
+          "current": "reviewed catalog mapping: rok_kf21"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: rok_kf21; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -209283,16 +210518,16 @@
           "current": "catalog comparator estimate"
         },
         "field_sources": {
-          "historical": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote"
+          "historical": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote"
         },
         "completion": {
           "model": "fighter",
           "historical": "80000000",
           "current": "171000000",
           "category": "Aircraft",
-          "source": "jp_f-2a_late",
-          "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+          "source": "jp_f-2a_adtw",
+          "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
           "source_id": "tracker",
           "historical_year": null,
           "historical_basis": "donor reference year",
@@ -209321,16 +210556,16 @@
           "current": "catalog comparator estimate"
         },
         "field_sources": {
-          "historical": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
-          "current": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote"
+          "historical": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote"
         },
         "completion": {
           "model": "fighter",
           "historical": "80000000",
           "current": "171000000",
           "category": "Aircraft",
-          "source": "jp_f-2a_late",
-          "basis": "design/family/role catalog comparator jp_f-2a_late; donor reference-year series retained; not a class-specific quote",
+          "source": "jp_f-2a_adtw",
+          "basis": "design/family/role catalog comparator jp_f-2a_adtw; donor reference-year series retained; not a class-specific quote",
           "source_id": "tracker",
           "historical_year": null,
           "historical_basis": "donor reference year",
@@ -212925,6 +214160,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "vn_su-30mk2",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/vn_su-30mk2.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "35000000",
+        "current": "70000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_su-30m",
+          "current": "reviewed catalog mapping: wp_su-30m"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_su-30m; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -239456,13 +240715,13 @@
       "aircraft": 250,
       "land": 1231
     },
-    "known_fields_preserved": 7792,
+    "known_fields_preserved": 7848,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
       "Gun": 277,
-      "ASM": 432,
-      "AAM": 281,
+      "ASM": 436,
+      "AAM": 282,
       "Rocket": 43,
       "Pod": 270,
       "SAM": 343,
@@ -239547,7 +240806,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1037,
+      "Aircraft": 1060,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

@@ -1,0 +1,8 @@
+Modern Naval Operations 1.2.13 | New loadouts for twenty nations, contacts window, strike planner, map tools
+- New loadouts and aircraft in GCO: cruise missile pallets dropped from the A400M, C-17A, Y-20B and Il-76MD; Taurus, Storm Shadow, Meteor, JSM and JASSM-ER for European partners; BrahMos-A and Astra for India's Su-30MKI; LRASM, JASSM-ER and AIM-260 for Australia; new fits for Japan, South Korea, Vietnam, Indonesia, Algeria, Iran and China.
+- GCO: a Career start at Nordholz in Germany, and German F-35A, Tornado IDS, Tornado ECR and P-8A.
+- Three tools of MNO's own: a contacts window (Ctrl+F6), a strike planner (Ctrl+F8) and map layers for weapon reach, radar reach, contact age and closest approach. Each stays off while Contact Log, Coordinated Strike Tool or Better TacMap runs. Untick those in the Mod Manager to use MNO's.
+- Formation Manager: a third layout, MNO UI, with drag and drop to join, split and merge formations, and a see-through background. The title-bar button switches layouts.
+- Fixed: the P-8A Poseidon no longer sinks into the sea on a torpedo attack. Northern Watch opens on your lead ship, and a win no longer lists "Lose none of the ships" as In Progress.
+- [CT] UNREP Beta (3864104394) works with MNO.
+- What to do: nothing. MNO Loader, the Required Items and the load order are the same, and running campaigns continue.

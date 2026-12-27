@@ -1,3 +1,15 @@
+MNO 1.2.13 | WHAT CHANGED (Runtime 1.24.0)
+Contacts window (Ctrl+F6): every contact in one list. Sort by any column, filter, see the
+details and which of your units can reach a contact (ContactsWindow). Strike planner
+(Ctrl+F8): weapons of several units arrive at one contact together or in turn
+(StrikePlanner). Map layers under Layers: weapon reach, radar reach, contact age and closest
+approach, all off at first (MapTools). Each stays off while Contact Log, Coordinated Strike
+Tool or Better TacMap runs; 0 turns it off, 2 keeps it on beside the other mod.
+Formation Manager: the title-bar button also offers MNO UI, a compact layout with drag and
+drop to join, split and merge formations and a see-through background.
+After action report: a win no longer lists "Lose none of the ships" as In Progress.
+[CT] UNREP Beta (Workshop 3864104394) takes over replenishment like the regular item.
+
 MNO 1.2.12 | WHAT CHANGED (Runtime 1.23.0)
 Mission editor: the map shows the sea ice of the mission's date and the weather. Zoomed out
 you see typical weather for that date around the world, zoomed in the mission's own weather.
@@ -292,7 +304,7 @@ Pilot rest memos for crewed squadrons only
 - MNO tells an uncrewed type by its unit id, its name and its type line: a word for it (UAV, UCAV, CCA, drone, unmanned...), a designation that says so (MQ-, RQ-, XQ-, FQ-, QF-; WZ-, GJ-, BZK-, WJ-) or a name only uncrewed aircraft carry (Reaper, Global Hawk, Bayraktar...). No list of units is kept, so aircraft from any mod are covered in any Dynamic Campaign Mod campaign. Player.log says once per squadron when a memo is left out.
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] PilotRestCrewedOnly=0, the memo comes for any squadron. If a type is told wrong, name its unit id in UncrewedAircraft or CrewedAircraft there.
 
-Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2) or [CT] UNREP Beta (3864104394; from the update after 1.2.12)
+Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2) or [CT] UNREP Beta (3864104394; since MNO 1.2.13)
 - [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. MNO's eight modern supply ships, which [CT] UNREP does not fit out, carry MNO's own fittings in its format and are handed over the same way; everything else MNO does for replenishment stays: the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").
 - sest_runtime.ini [Runtime]: UnrepHandoff=1 (shipped); UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 

@@ -8582,6 +8582,7 @@
    "Bermuda": 2,
    "Morocco": 2,
    "South_Vietnam": 2,
+   "Algeria": 1,
    "South_Africa": 1,
    "Bahrain": 1,
    "Brunei": 1,
@@ -8605,7 +8606,7 @@
    },
    "blue Japan": {
     "ships": 62,
-    "aircraft": 21
+    "aircraft": 24
    },
    "blue France": {
     "ships": 39,
@@ -8613,15 +8614,15 @@
    },
    "blue Italy": {
     "ships": 38,
-    "aircraft": 17
+    "aircraft": 20
    },
    "blue UK": {
     "ships": 54,
-    "aircraft": 47
+    "aircraft": 49
    },
    "blue Norway": {
     "ships": 8,
-    "aircraft": 0
+    "aircraft": 1
    },
    "blue Spain": {
     "ships": 43,
@@ -8629,11 +8630,11 @@
    },
    "blue Germany": {
     "ships": 26,
-    "aircraft": 13
+    "aircraft": 14
    },
    "blue Netherlands": {
     "ships": 12,
-    "aircraft": 5
+    "aircraft": 6
    },
    "blue Greece": {
     "ships": 19,
@@ -8641,7 +8642,7 @@
    },
    "blue Poland": {
     "ships": 1,
-    "aircraft": 3
+    "aircraft": 4
    },
    "blue Turkey": {
     "ships": 1,
@@ -8657,7 +8658,7 @@
    },
    "blue Denmark": {
     "ships": 2,
-    "aircraft": 1
+    "aircraft": 2
    },
    "blue Canada": {
     "ships": 1,
@@ -8665,7 +8666,7 @@
    },
    "blue South_Korea": {
     "ships": 18,
-    "aircraft": 14
+    "aircraft": 16
    },
    "blue Philippines": {
     "ships": 15,
@@ -8705,7 +8706,7 @@
    },
    "blue India": {
     "ships": 6,
-    "aircraft": 15
+    "aircraft": 18
    },
    "blue Egypt": {
     "ships": 2,
@@ -8721,7 +8722,7 @@
    },
    "red China": {
     "ships": 102,
-    "aircraft": 116
+    "aircraft": 117
    },
    "red Russia": {
     "ships": 125,
@@ -8729,15 +8730,15 @@
    },
    "red Iran": {
     "ships": 12,
-    "aircraft": 9
+    "aircraft": 10
    },
    "red Vietnam": {
     "ships": 2,
-    "aircraft": 1
+    "aircraft": 2
    },
    "red Indonesia": {
     "ships": 8,
-    "aircraft": 4
+    "aircraft": 5
    },
    "red Pakistan": {
     "ships": 7,
@@ -9052,6 +9053,7 @@
   "co_a330_mrtt": "Role Tanker, catalogue price USD 230.0M (x1.67), SEST choice (the winning file says Role AEW)",
   "de_nh90": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "de_sea_lynx_mk88": "Role ASW, catalogue price USD 22.5M (x1.14)",
+  "dnk_f-35a": "Role Fighter, fifth generation",
   "eaf_m2kbm": "Role Fighter, light fourth generation",
   "eaf_m2kem": "Role Fighter, light fourth generation",
   "eu_ef2000_fgr4": "Role Fighter, generation 4.5",
@@ -9127,6 +9129,7 @@
   "ger_a400m_airdroop-para": "Role Transport, catalogue price USD 190.0M (x2.00), SEST choice (the winning file says Role AEW)",
   "ger_a400m_rd": "Role Attack, catalogue price USD 190.0M (x2.00)",
   "ger_a400m_tankers": "Role Tanker, catalogue price USD 190.0M (x1.53), SEST choice (the winning file says Role AEW)",
+  "ger_ef2000_fgr4_late_ek": "Role Fighter, generation 4.5, AESA radar",
   "ger_f-35a": "Role Fighter, fifth generation",
   "ger_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "ger_p-8a": "Role MPA, catalogue price USD 170.0M (x1.76)",
@@ -9158,16 +9161,21 @@
   "iaf_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
   "iaf_netz": "Role Fighter, light fourth generation",
   "idn_mig-21": "Role Fighter, second generation",
+  "idn_su-30mk2": "Role Fighter, generation 4.5",
   "idn_tu-16ks1": "Role HeavyBomber, catalogue price USD 40.0M (x1.00)",
   "in_br1050": "Role MPA, catalogue price USD 15.0M (x0.57)",
   "ind_a400m_airdroop-para": "Role Transport, catalogue price USD 190.0M (x2.00), SEST choice (the winning file says Role AEW)",
   "ind_a400m_tankers": "Role Tanker, catalogue price USD 190.0M (x1.53), SEST choice (the winning file says Role AEW)",
+  "ind_mig-29k": "Role Fighter, upgraded fourth generation",
+  "ind_mig-29upg": "Role Fighter, upgraded fourth generation",
+  "ind_su-30mki": "Role Fighter, generation 4.5",
   "ins_sea_king_mk42": "Role ASW, catalogue price USD 30.0M (x1.30)",
   "ins_sea_king_mk42a": "Role ASW, catalogue price USD 30.0M (x1.30)",
   "ins_sea_king_mk42b": "Role ASW, catalogue price USD 30.0M (x1.30)",
   "ins_sea_king_mk42c": "Role Transport, catalogue price USD 30.0M (x1.30)",
   "iqaf_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
   "ir_il-76md": "Role Transport, catalogue price USD 70.0M (x1.92), SEST choice (the winning file says Role Airliner)",
+  "ir_su-35": "Role Fighter, generation 4.5, AESA radar",
   "irh_bell-212": "Role ASuW, catalogue price USD 11.2M (x0.83)",
   "iriaa_bell-212": "Role ASuW, catalogue price USD 11.2M (x0.83)",
   "iriaf_ah-1j": "Role ASuW, catalogue price USD 11.2M (x0.83)",
@@ -9175,11 +9183,16 @@
   "irina_sh-3d": "Role ASW, catalogue price USD 19.7M (x1.07)",
   "irinavy_bell-212": "Role ASuW, catalogue price USD 11.2M (x0.83)",
   "it_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
+  "ita_ef2000_fgr4_late": "Role Fighter, generation 4.5, AESA radar",
+  "ita_f-35a": "Role Fighter, fifth generation",
+  "ita_f-35b": "Role Fighter, fifth generation",
   "ita_sh-101a": "Role ASW, catalogue price USD 67.5M (x1.89)",
   "ita_sh90": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "jasdf_ec-2": "Role EW, catalogue price USD 350.0M (x2.00)",
   "jasdf_f-1": "Role Fighter, third generation",
   "jasdf_f-15j_peaceeagle": "Role Fighter, generation 4.5",
+  "jasdf_f-15jsi": "Role Fighter, generation 4.5",
+  "jasdf_f-35a": "Role Fighter, fifth generation",
   "jasdf_f-35b": "Role Fighter, fifth generation",
   "jasdf_f-4ej": "Role Fighter, third generation",
   "jasdf_t-2": "Role Fighter, third generation",
@@ -9196,6 +9209,7 @@
   "jmsdf_sh-60k": "Role ASW, catalogue price USD 36.5M (x1.43)",
   "jmsdf_us-1": "Role MPA, catalogue price USD 45.0M (x0.95)",
   "jp_f-2a": "Role Fighter, generation 4.5",
+  "jp_f-2a_adtw": "Role Fighter, generation 4.5",
   "jp_f-2a_late": "Role Fighter, generation 4.5",
   "js_sh-60l": "Role ASW, catalogue price USD 40.0M (x1.49)",
   "mm_ab212": "Role ASW, catalogue price USD 11.2M (x0.83)",
@@ -9221,6 +9235,8 @@
   "nl_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "nl_sea_lynx": "Role ASW, catalogue price USD 22.5M (x1.14)",
   "nl_sea_lynx_D": "Role ASW, catalogue price USD 22.5M (x1.14)",
+  "nld_f-35a": "Role Fighter, fifth generation",
+  "nor_f-35a": "Role Fighter, fifth generation",
   "paf_j-7PG": "Role Fighter, second generation",
   "paf_jf-17_blk_i": "Role Fighter, light fourth generation",
   "paf_jf-17_blk_ii": "Role Fighter, light fourth generation",
@@ -9278,6 +9294,7 @@
   "plaaf_kj100b": "Role AEW, catalogue price USD 55.0M (x0.83)",
   "plaaf_kj2000": "Role AEW, catalogue price USD 250.0M (x1.66)",
   "plaaf_su-27ubk": "Role Fighter, upgraded fourth generation",
+  "plaaf_su-30mkk_blue": "Role Fighter, generation 4.5",
   "plaaf_wz-10": "Role Recon, catalogue price USD 75.0M (x2.00)",
   "plaaf_wz-7_r7": "Role Recon, catalogue price USD 150.0M (x2.00)",
   "plaaf_y-20b": "Role Transport, catalogue price USD 150.0M (x2.00)",
@@ -9333,6 +9350,7 @@
   "planaf_z-20j_pg": "Role SAR, catalogue price USD 36.5M (x0.99)",
   "pns_sh-3h": "Role ASW, catalogue price USD 19.7M (x1.07)",
   "pol_a330_mrtt": "Role Tanker, catalogue price USD 230.0M (x1.67), SEST choice (the winning file says Role AEW)",
+  "pol_f-35a": "Role Fighter, fifth generation",
   "profile_": "Role Fighter",
   "qeaf_m2k-5dda": "Role Fighter, upgraded fourth generation",
   "qeaf_m2k-5dda_late": "Role Fighter, upgraded fourth generation",
@@ -9364,6 +9382,8 @@
   "raaf_searchmaster_l": "Role Airliner, catalogue price USD 8.2M (x0.50)",
   "raaf_winjeel": "Role Airliner, catalogue price USD 0.4M (x0.50)",
   "raf_ef2000_fgr4": "Role Fighter, generation 4.5",
+  "raf_ef2000_fgr4_late_41": "Role Fighter, generation 4.5, AESA radar",
+  "raf_f-35b": "Role Fighter, fifth generation",
   "raf_gr1": "Role Fighter, third generation",
   "raf_gr3": "Role Fighter, third generation",
   "raf_sc-7": "Role Airliner, catalogue price USD 4.8M (x0.50)",
@@ -9434,12 +9454,14 @@
   "roc_737800_3701": "Role Airliner, catalogue price USD 65.7M (x0.94)",
   "roc_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
   "rok_f15k": "Role Fighter, generation 4.5",
+  "rok_f15k_plus": "Role Fighter, generation 4.5",
   "rok_f35a": "Role Fighter, fifth generation",
   "rok_f4e": "Role Fighter, catalogue price USD 37.5M (x1.00)",
   "rok_f5e": "Role Fighter, second generation",
   "rok_fa50": "Role Fighter, light fourth generation",
   "rok_kf16": "Role Fighter, upgraded fourth generation",
   "rok_kf21": "Role Fighter, generation 4.5, AESA radar",
+  "rok_kf21_blk2": "Role Fighter, generation 4.5, AESA radar",
   "rok_kuh1": "Role ASW, catalogue price USD 26.0M (x1.22)",
   "rok_mh60": "Role ASW, catalogue price USD 56.2M (x1.74)",
   "rok_mk99": "Role ASW, catalogue price USD 22.5M (x1.14)",
@@ -9670,6 +9692,7 @@
   "usn_sh-60f": "Role ASW, catalogue price USD 36.5M (x1.43)",
   "usn_sh_3h": "Role ASW, catalogue price USD 19.7M (x1.07)",
   "usn_v-19a": "Role ASW, catalogue price USD 63.0M (x1.83)",
+  "vn_su-30mk2": "Role Fighter, generation 4.5",
   "wp_a-50": "Role AEW, catalogue price USD 250.0M (x1.66)",
   "wp_a-50b": "Role AEW, catalogue price USD 250.0M (x1.66)",
   "wp_a-50g": "Role AEW, catalogue price USD 250.0M (x1.66)",
@@ -10590,8 +10613,8 @@
    "Air": 110
   },
   "patrols": 50,
-  "catalogue": 1811,
-  "values": 1811,
+  "catalogue": 1833,
+  "values": 1833,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
