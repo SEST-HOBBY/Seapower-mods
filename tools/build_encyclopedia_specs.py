@@ -641,6 +641,13 @@ def build_specs(roots=None):
         uid = fname[:-4]
         if uid.endswith(SIDECARS):
             continue
+        # Eight ids name a round and a unit at once (wp_rs26 is a missile in
+        # ammunition/ and its launcher in land_units/). The sheet holds one
+        # record per id: the round's. Without this rule the folder the disk lists last won, and
+        # the gates' build came out different from the committed sheet (found
+        # 27 Dec 2026).
+        if uid in units and UNIT_KINDS.index(units[uid][0]) < UNIT_KINDS.index(folder):
+            continue
         units[uid] = (folder, rel, stack[0][1])
     unit_ids = set(units)
     names = localized_names(files, unit_ids)
