@@ -24,6 +24,7 @@ ARCTIC_BASES, ARCTIC_FORCES, ARCTIC_PATROLS = (len(arctic_theatre.BASES), len(ar
                                                len(arctic_theatre.PATROLS))
 ARCTIC_CARGO = sum(bool(f.get("cargo")) for f in arctic_theatre.FORCES)
 import africa_antarctica  # noqa: E402
+import own_aircraft  # noqa: E402
 AFRICA_BASES, AFRICA_FORCES, AFRICA_PATROLS = (len(africa_antarctica.BASES), len(africa_antarctica.FORCES),
                                                len(africa_antarctica.PATROLS))
 DETAIL_CARGO = sum(bool(s.get("cargo")) for s in fleet_detail.NEW_FORCES)
@@ -84,7 +85,11 @@ class RegionalExpansionTest(unittest.TestCase):
                          len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES + AFRICA_FORCES - len(left))
         self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS
                          + AFRICA_PATROLS)
-        self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]) - len(lacks))
+        # MNO's own aircraft for the nations that joined after the original's purchase list was made.
+        joined = {uid: a for uid, a in own_aircraft.OWN.items() if a["nation"] in africa_antarctica.NATION_SIDE}
+        self.assertEqual({r["unit"]: r["nation"] for r in self.variant["catalogue"] if r["unit"] in joined},
+                         {uid: a["nation"] for uid, a in joined.items()})
+        self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]) - len(lacks) + len(joined))
         kept = []
         for force in self.original["forces"]:
             if force["name"] in left:
@@ -100,10 +105,11 @@ class RegionalExpansionTest(unittest.TestCase):
                          "Combined campaign must retain every original patrols entry")
         self.assertEqual({b["id"] for b in self.variant["bases"][:len(self.original["bases"])]},
                          {b["id"] for b in self.original["bases"]})
-        self.assertEqual([{k:v for k,v in r.items() if k != "tier"} for r in self.variant["catalogue"]],
+        self.assertEqual([{k:v for k,v in r.items() if k != "tier"} for r in self.variant["catalogue"]
+                          if r["unit"] not in joined],
                          [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]
                           if r["unit"] not in lacks])
-        self.assertEqual(self.variant["values"],
+        self.assertEqual({unit: value for unit, value in self.variant["values"].items() if unit not in joined},
                          {unit: value for unit, value in self.original["values"].items() if unit not in lacks})
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
         bases = {b["id"]: b for b in self.variant["bases"]}

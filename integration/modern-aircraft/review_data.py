@@ -168,6 +168,16 @@ MODERN_AAM = {"dts_aim-120c_w": "dts_aim-120d-3_w", "dts_aim-120c": "dts_aim-120
               "dts_aim-9m": "dts_aim-9x", "usn_aim-9l": "dts_aim-9x",
               "usn_aim-7m": "dts_aim-120d-3"}
 
+MIG29SMT_AT = ("MiG-29SMT (Airforce Technology): two Kh-31A or two Kh-31P, or four KAB-500Kr",
+               "https://www.airforce-technology.com/?p=12692")
+MIG29UPG_AIN = ("First three upgraded MiG-29UPGs delivered to India (AIN, 21 December 2012): "
+                "Kh-29T/L, Kh-31A/P and Kh-35",
+                "https://www.ainonline.com/aviation-news/defense/2012-12-21/first-three-upgraded-mig-29upgs-delivered-india")
+QADER_WIKI = ("Qader (missile) (Wikipedia): 200 km, developed from the Noor",
+              "https://en.wikipedia.org/wiki/Qader_(missile)")
+QADER_F4 = ("Uskowi on Iran, September 2013: the air-launched Qader shown with an F-4E",
+            "https://www.uskowioniran.com/2013/09/")
+
 LOADOUTS = [
     # ---- USAF F-15E Strike Eagle (3553116604) - its 12 fits stop at AIM-7M, AIM-9L
     # ---- and AIM-120C; today's jet carries these.
@@ -243,4 +253,35 @@ LOADOUTS = [
          base="MH_SEAD2", swap={"usn_adm-160b": "usn_adm-160n"}, year=2023,
          why="The Navy's networked MALD-N in place of the Air Force ADM-160B on the same stations, ahead of four AGM-88G AARGM-ER, with AIM-9X, AIM-120D-3 and a tank.",
          sources=[MALDN_NAVY, MALDN_GS]),
+    # ---- MiG-29SMT (Russia) and, through own_aircraft.py's alias, India's MiG-29UPG:
+    # ---- the author's Precision fit is four plain FAB-500s and its anti-radar fit is not
+    # ---- on the list. The KH-29 rack (5 cm lower than the Kh-35's own on this mod's
+    # ---- MiG-29M) and the FAB-500 rack (1.5 cm lower than the KAB's) are used as they are.
+    dict(aircraft="wp_mig-29smt_918", key="MNO_SMT_Kh31A", name="Anti-Ship Kh-31A×2 / R-77×2",
+         base="SEAD", swap={"wp_as-17a": "su_as-17"},
+         set={(1, 3): "wp_aa-12|R-77", (1, 4): "wp_aa-12|R-77"},
+         why="In service. Two supersonic Kh-31A anti-ship missiles on the inner stations, with two "
+             "R-77, two R-73 and the centreline tank.",
+         sources=[MIG29SMT_AT, MIG29UPG_AIN]),
+    dict(aircraft="wp_mig-29smt_918", key="MNO_SMT_Kh31P", name="SEAD Kh-31P×2 / R-77×2",
+         base="SEAD", swap={"wp_as-17a": "su_as-17a"},
+         set={(1, 3): "wp_aa-12|R-77", (1, 4): "wp_aa-12|R-77"},
+         why="In service. Two Kh-31P anti-radar missiles, with two R-77, two R-73 and the centreline tank.",
+         sources=[MIG29SMT_AT, MIG29UPG_AIN]),
+    dict(aircraft="wp_mig-29smt_918", key="MNO_SMT_Kh35", name="Anti-Ship Kh-35×4",
+         base="AntiShip", swap={"wp_as-14b": "su_as-20"},
+         why="In service on India's MiG-29UPG, plausible what-if on the Russian SMT: four subsonic "
+             "Kh-35 sea-skimmers with two R-73 and the centreline tank.",
+         sources=[MIG29UPG_AIN]),
+    dict(aircraft="wp_mig-29smt_918", key="MNO_SMT_KAB500", name="Precision KAB-500Kr×4",
+         base="StrikePrecision", swap={"wp_fab-500": "wp_kab-500kr"}, retype=True,
+         why="In service. Four TV-guided KAB-500Kr bombs in place of the author's four unguided FAB-500s.",
+         sources=[MIG29SMT_AT]),
+    # ---- Iran's F-4E, which had no weapon against ships.
+    dict(aircraft="iriaf_f-4e", key="MNO_F4E_Qader", name="Anti-Ship Qader×2", year=2013,
+         base="StrikePrecision", swap={"usaf_gbu-2": "mno_qader"}, retype=True,
+         set={(1, 6): "usaf_alq-119|ALQ119"},
+         why="In service. Two Qader anti-ship missiles on the inboard pylons, where the author hangs the "
+             "GBU-2, with a jammer pod for the laser pod, two AIM-7E and two wing tanks.",
+         sources=[QADER_WIKI, QADER_F4]),
 ]

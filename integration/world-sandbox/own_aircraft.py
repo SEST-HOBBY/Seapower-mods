@@ -36,6 +36,33 @@ and its MC-130J fit, moved to this hold. The export has no meshes, so the
 places are worked out from the ramp hinge (z -0.1227, y -0.0226, taken as the
 cargo floor): each box stands as far ahead of it as on the MC-130J.
 
+India, Vietnam, Indonesia, Algeria, Iran and a Chinese aggressor squadron (27
+Dec 2026) fly the Flanker Family's and the MiG-29 mod's aircraft, which carry
+only Russian and Chinese flags or whose Indian squadron GCO does not sell.
+Labels: IN SERVICE, ORDERED or WHAT-IF. The Flankers wear their model's own
+paint: no mod has a livery of these countries. A fit is on a list only with a
+source for that country or for its exported type (R-77M, Kh-38 and Kh-35UE are
+left out).
+  ind_su-30mki   IN SERVICE. 222 Squadron with the BrahMos-A (Janes, January
+                 2020: 2.5 t, 292 km, one missile); Astra Mk 1 cleared on the
+                 type (en.wikipedia.org/wiki/Astra_(missile)). Empty weight
+                 18,400 kg (milavia.net). TACDE is the special squadron.
+  ind_mig-29upg  IN SERVICE. Kh-29T, Kh-31A/P and Kh-35 came with the upgrade
+                 (ainonline.com, 21 December 2012).
+  ind_mig-29k    IN SERVICE. The author's own Indian Navy squadron.
+  vn_su-30mk2    IN SERVICE. Kh-31A, Kh-59MK, R-77 with the 935th Regiment
+                 (baonghean.vn 10143057, 10162478, 10182137).
+  idn_su-30mk2   Aircraft IN SERVICE, Astra ORDERED (Aviation Week and Janes,
+                 July 2026; Janes calls the missile the likely one). No source
+                 found for Russian R-77 or Kh-31 deliveries, so none is fitted.
+  alg_su-35      Aircraft IN SERVICE at Oum Bouaghi (armyrecognition.com, 2025
+                 and 2026). Its weapons are not confirmed: WHAT-IF, the R-77-1
+                 and Kh-31 named there for the type.
+  ir_su-35       WHAT-IF: 48 on a leaked, unconfirmed order (iranintl.com
+                 202510069695).
+  plaaf_su-30mkk_blue  IN SERVICE. The PLAAF's aggressor brigade at Cangxian
+                 (en.wikipedia.org/wiki/66th_Brigade_(China)).
+
     python3 integration/world-sandbox/own_aircraft.py             # write the files
     python3 integration/world-sandbox/own_aircraft.py --patches   # MNO's patches under our ids
 """
@@ -45,6 +72,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
+
+# The Flanker models' tail numbers and emblem left blank, as the author does it.
+FLANKER_MARKINGS = {
+    "General": {"SerialnumberReferences": "number", "EmblemReference": "Emblem"},
+    "Squadron1": {"ResourcesSerialnumberFolder": "ui/number/", "SerialnumberTextures": ""}}
+FOUR_R73 = {"Station1": "wp_aa-11|R-73", "Station2": "wp_aa-11|R-73",
+            "Station3": "wp_aa-11|R-73_Outer", "Station4": "wp_aa-11|R-73_Outer"}
+# The Su-30MKK and MK2 are the same airframe. The author hides wp_su-30mkk from the
+# mission editor, and GCO does not sell a hidden unit, so ours take his Su-30M (the
+# same file but for the hull) with the Su-30MKK's hull.
+MKK_HULL = {"ResourcesMesh": "hull_mkk", "DamageModel1": "hull_dmg_mkk"}
+# The Su-35 as exported: the author's fits without the R-77M, R-37M, Kh-35 and
+# Kh-38, and the R-77-1 for the R-77M in the Default section.
+SU35_EXPORT = {
+    "WeaponSystems": {"AvailableLoadouts": "AirToAir,SEAD,AntiShipHeavy"},
+    "WeaponSystem1Default": {f"Station{n}": "su_aa-12_1" for n in (3, 4, 5, 6)},
+}
 
 OWN = {
     "ger_p-8a": {
@@ -128,6 +172,116 @@ OWN = {
             "WeaponSystem1StrikeRapidDragonBox": {"Station1": "usaf_rd_box12|RDBOX12"},
         },
     },
+    "ind_su-30mki": {
+        "base": "wp_su-30sm", "nation": "India", "since": 2002,
+        "type": "Fighter", "name": "Su-30MKI (India),Su-30MKI",
+        "description": "The Indian Air Force's main fighter, built under licence by HAL. 222 Squadron 'Tigersharks' at "
+                       "Thanjavur carries the BrahMos-A, a 2.5-tonne supersonic anti-ship missile, one under each "
+                       "aircraft. The Astra is India's own radar-guided air-to-air missile.",
+        "squadron": "Su-30MKI 222 Sqn 'Tigersharks',Su-30MKI", "callsign": "Tigershark",
+        "more_squadrons": [("Su-30MKI TACDE (tactics school),Su-30MKI", "Gwalior")],
+        "markings": FLANKER_MARKINGS,
+        "keys": {
+            "Performance": {"EmptyMass": "18400"},
+            "WeaponSystems": {"AvailableLoadouts": "AntiShipBrahMos,AirToAirAstra,AirToAir,SEAD,Strike,AntiShipHeavy"},
+            # On the centreline between the engines, 69 m to the unit: the missile's
+            # middle at y -0.0129, z -0.0135, where the Su-30SM2 mod hangs its Kh-59MK.
+            "WeaponSystem1": {"BrahMosPositions": "0,-0.0055,-0.0304"},
+            "WeaponSystem1AntiShipBrahMos": {
+                "ReadyUpTime": "40", "CoolDownTime": "60",
+                "SubModelsToHide": "aam1,aam3,aam_c1,aam_c2,aam_c3,aam_r27_1,agm_c1,aku-170_f,aku-170_r,bomb1,bomb2,"
+                                   "bomb3,bomb4,bomb5,r27_2,r77_2,r77_3,r77_c1,r77_c2",
+                "Station1": "su_aa-12_1|AA-12_Mid_L", "Station2": "su_aa-12_1|AA-12_Mid_R",
+                "Station5": "mno_brahmos_a|BrahMos"},
+            "WeaponSystem2AntiShipBrahMos": {"Station3": "wp_aa-11|R-73_Outer", "Station4": "wp_aa-11|R-73_Outer"},
+            "WeaponSystem1AirToAirAstra": {
+                "ReadyUpTime": "15", "CoolDownTime": "60",
+                "SubModelsToHide": "aam3,aam_c1,aam_c2,aam_c3,aam_r27_1,agm_c1,aku-170_f,aku-170_r,bomb1,bomb2,bomb3,"
+                                   "bomb4,bomb5,r27_2,r77_c1,r77_c2",
+                "Station1": "mno_astra|AA-12_Mid_L", "Station2": "mno_astra|AA-12_Mid_R",
+                "Station3": "mno_astra|AA-12_Hull", "Station4": "mno_astra|AA-12_Hull",
+                "Station7": "mno_astra|AA-12_Inner_R", "Station8": "mno_astra|AA-12_Inner_L"},
+            "WeaponSystem2AirToAirAstra": FOUR_R73,
+        },
+    },
+    "ind_mig-29upg": {
+        "base": "wp_mig-29smt_918", "nation": "India", "since": 2012,
+        "type": "Fighter", "name": "MiG-29UPG (India),MiG-29UPG",
+        "description": "India's upgraded MiG-29 with a new radar and more fuel. The upgrade added Kh-31 and Kh-35 "
+                       "missiles against ships and radars. Based at Adampur in Punjab.",
+        "squadron": "MiG-29UPG 28 Sqn,MiG-29UPG", "callsign": "Baaz",
+        "livery": ("assets/textures/mig-29/", "india_airforce.png"),
+    },
+    "ind_mig-29k": {
+        "base": "wp_mig-29k_941", "nation": "India", "since": 2010,
+        "type": "Fighter", "name": "MiG-29K (India),MiG-29K",
+        "description": "The Indian Navy's carrier fighter, flown from INS Vikramaditya, INS Vikrant and the shore base "
+                       "at Goa, with Kh-31 and Kh-35 anti-ship missiles.",
+        "squadron": "MiG-29K INAS 303 'Black Panthers',MiG-29K", "callsign": "Panther",
+        "livery": ("assets/textures/mig-29/", "india_navy.png"),
+    },
+    "vn_su-30mk2": {
+        "base": "wp_su-30m", "nation": "Vietnam", "since": 2004,
+        "type": "Fighter", "name": "Su-30MK2 (Vietnam),Su-30MK2",
+        "description": "Vietnam's long-range fighter over the South China Sea, with Kh-31A anti-ship and Kh-59 stand-off "
+                       "missiles. The 935th Regiment flies it from Bien Hoa.",
+        "squadron": "Su-30MK2 935th Regiment,Su-30MK2", "callsign": "Dong Nai",
+        "markings": FLANKER_MARKINGS,
+        "keys": {"WeaponSystems": {"AvailableLoadouts": "AirToAir,AirToAirLongRange,Strike,AntiShip,AntiShipHeavy"},
+                 "Models": MKK_HULL},
+    },
+    "idn_su-30mk2": {
+        "base": "wp_su-30m", "nation": "Indonesia", "since": 2008,
+        "type": "Fighter", "name": "Su-30MK2 (Indonesia),Su-30MK2",
+        "description": "Indonesia's Flankers of Air Squadron 11 at Makassar. In July 2026 Indonesia signed for Indian "
+                       "air-to-air missiles, reported to be the Astra; that fit is on order, not yet in service.",
+        "squadron": "Su-30MK2 Skadron Udara 11,Su-30MK2", "callsign": "Thunder",
+        "markings": FLANKER_MARKINGS,
+        "keys": {
+            "WeaponSystems": {"AvailableLoadouts": "AirToAirR27,AirToAirAstra"},
+            "WeaponSystem1AirToAirR27": {
+                "ReadyUpTime": "15", "CoolDownTime": "60",
+                "SubModelsToHide": "aam3,aam_c1,aam_c2,aam_c3,aam_r27_1,agm_c1,bomb1,bomb2,bomb3,bomb4,bomb5,r27_2,"
+                                   "r77_1,r77_2,r77_3,r77_c1,r77_c2",
+                "Station1": "wp_aa-10b|AA-10_Mid_L", "Station2": "wp_aa-10b|AA-10_Mid_R",
+                "Station3": "wp_aa-10a|AA-10_Hull", "Station4": "wp_aa-10a|AA-10_Hull"},
+            "WeaponSystem2AirToAirR27": FOUR_R73,
+            "WeaponSystem1AirToAirAstra": {
+                "ReadyUpTime": "15", "CoolDownTime": "60",
+                "SubModelsToHide": "aam3,aam_c1,aam_c2,aam_c3,aam_r27_1,agm_c1,bomb1,bomb2,bomb3,bomb4,bomb5,r27_2,"
+                                   "r77_3,r77_c1,r77_c2",
+                "Station1": "mno_astra|AA-12_Mid_L", "Station2": "mno_astra|AA-12_Mid_R",
+                "Station3": "mno_astra|AA-12_Hull", "Station4": "mno_astra|AA-12_Hull"},
+            "WeaponSystem2AirToAirAstra": FOUR_R73,
+            "Models": MKK_HULL,
+        },
+    },
+    "alg_su-35": {
+        "base": "wp_su-35s", "nation": "Algeria", "since": 2025,
+        "type": "Fighter", "name": "Su-35 (Algeria),Su-35",
+        "description": "Algeria received its first Su-35s from Russia in 2025, aircraft first built for Egypt, and bases "
+                       "them at Oum Bouaghi. Its weapons have not been published: the R-77-1 and Kh-31 are the "
+                       "type's usual export load.",
+        "squadron": "Su-35 Oum Bouaghi,Su-35", "callsign": "Fennec",
+        "markings": FLANKER_MARKINGS, "keys": SU35_EXPORT,
+    },
+    "ir_su-35": {
+        "base": "wp_su-35s", "nation": "Iran", "since": 2027,
+        "type": "Fighter", "name": "Su-35 (Iran),Su-35",
+        "description": "A what-if for 2028. Leaked Russian papers of 2025 describe 48 Su-35s for Iran; neither country "
+                       "has confirmed the order.",
+        "squadron": "Su-35 TFB 3 Hamadan,Su-35", "callsign": "Alvand",
+        "markings": FLANKER_MARKINGS, "keys": SU35_EXPORT,
+    },
+    "plaaf_su-30mkk_blue": {
+        "base": "wp_su-30m", "nation": "China", "since": 2012,
+        "type": "Fighter", "name": "Su-30MKK Blue Force (China),Su-30MKK",
+        "description": "The Chinese Air Force's aggressor unit at Cangxian. Its Su-30MKKs play the enemy in the big "
+                       "exercises, and its crews know foreign tactics better than any others.",
+        "squadron": "Su-30MKK 66th 'Blue Force' Brigade,Su-30MKK", "callsign": "Blue Force",
+        "livery": ("assets/textures/su-30m/", "mkk_2.png"),
+        "markings": FLANKER_MARKINGS, "keys": {"Models": MKK_HULL},
+    },
 }
 
 # Rounds of ours, each an alias of an author's with the keys that differ.
@@ -148,9 +302,48 @@ OWN_ROUNDS = {
             "Models": {"Submunition1Ammunition": "eu_kepd_350", "Submunition2Ammunition": "eu_kepd_350"},
         },
     },
+    # The BrahMos is the P-800's sister. REDFOR's air-launched P-800 with the
+    # weight and range of the BrahMos-A and the Euromod's missile body: the
+    # P-800's own launch mesh is an empty one, so it would not show on the wing.
+    "mno_brahmos_a": {
+        "base": "wp_as-26a", "same_range_as": "ins_brahmos",
+        "name": "BrahMos-A,,ASM,The air-launched BrahMos is a ramjet anti-ship missile built by India and Russia. At "
+                "2.5 tonnes it is the heaviest weapon of the Su-30MKI, which carries one. It flies high and at "
+                "supersonic speed, then drops to the sea for the last miles.",
+        "keys": {
+            "General": {"Mass": "2500", "WeaponCosts": "2240000", "CurrentYearCost": "3830000", "IOCDate": "2020",
+                        "FOCDate": "2020"},
+            "Guidance": {"MaxLaunchRange": "157.0"},
+            "Models": {"ResourcesFolder": "assets/europack/models/", "ResourcesRoot": "weapons.obj",
+                       "ResourcesMesh": "eu_missile_ss-n-26_stage2",
+                       "ResourcesMaterialFolder": "assets/europack/materials/SS-N-26/",
+                       "ResourcesMaterial": "SS-N-26_mat.ini",
+                       "ResourcesMeshForLaunch": "eu_missile_ss-n-26_stage2",
+                       "ResourcesMeshCanister": "eu_missile_ss-n-26_stage2", "NumberOfSubModels": "0"},
+        },
+    },
+    # 154 kg and 110 km, the range also published for the R-77-1, whose figures and model it uses.
+    "mno_astra": {
+        "base": "su_aa-12_1", "same_range_as": "su_aa-12_1",
+        "name": "Astra Mk 1,,AAM,India's own radar-guided air-to-air missile, in service on the Su-30MKI. It steers "
+                "itself for the last part of its flight. Its reach is close to that of the Russian R-77-1.",
+        "keys": {"General": {"Mass": "154", "WeaponCosts": "476000", "CurrentYearCost": "1000000", "IOCDate": "2022",
+                             "FOCDate": "2023"}},
+    },
+    # Iran's longer-range Noor, itself from the C-802: the C-802AK at the Qader's published 200 km.
+    "mno_qader": {
+        "base": "plaaf_c-802ak",
+        "name": "Qader,,ASM,Iran's longer-range development of the Noor, which began as the Chinese C-802. A subsonic "
+                "sea-skimming missile with a published range of 200 km. The Chinese C-802AK stands in for its shape.",
+        "keys": {"General": {"WeaponCosts": "1167165", "CurrentYearCost": "2000000", "IOCDate": "2013",
+                             "FOCDate": "2014"},
+                 "Guidance": {"MaxLaunchRange": "108"}},
+    },
 }
 OWN_LOADOUTS = {"StrikeTaurusPallet": "Taurus KEPD 350 Pallet (6)",
-                "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)"}
+                "StrikeTaurusPalletHeavy": "Taurus KEPD 350 Pallet Heavy (12)",
+                "AntiShipBrahMos": "Anti-Ship BrahMos-A", "AirToAirAstra": "Air-to-Air Astra",
+                "AirToAirR27": "Air-to-Air R-27"}
 
 
 def unit_text(a, folder="aircraft"):
@@ -176,15 +369,19 @@ def write(pack=PACK):
         body = f"ServiceDate={a['since']}\n{paint}Nation={a['nation']}\n"
         general, squadron = ("".join(f"{key}={value}\n" for key, value in a.get("markings", {}).get(s, {}).items())
                              for s in ("General", "Squadron1"))
+        more = a.get("more_squadrons", [])
+        squadrons = "\n".join(f"[Squadron{n}]\n{squadron}{body}" for n in range(1, 2 + len(more)))
         (out / f"{ours}_squadrons.ini").write_text(
             f"# MNO: {a['base']} under {a['nation']}'s flag (integration/world-sandbox/own_aircraft.py)\n"
             f"# The aircraft itself is loaded from its author's own mod.\n"
-            f"[General]\n{general}NationFlagReference=Flag1\nNumberOfSquadrons=1\n\n"
-            f"[Default]\n{body}\n[Squadron1]\n{squadron}{body}", encoding="utf-8")
+            f"[General]\n{general}NationFlagReference=Flag1\nNumberOfSquadrons={1 + len(more)}\n\n"
+            f"[Default]\n{body}\n{squadrons}", encoding="utf-8")
+        flown = [(a["squadron"], a["callsign"]), *more]
         text = re.sub(rf"(?ms)^\[{re.escape(ours)}\]\n.*?(?=^\[|\Z)", "", text).rstrip("\n")
         text += ("\n\n" if text else "") + (
             f"[{ours}]\nType={a['type']}\nDefault={a['name']}\nDefaultDescription={a['description']}\n"
-            f"Squadron1={a['squadron']}\nCallsigns=Squadron1,{a['callsign']}\n")
+            + "".join(f"Squadron{n}={name}\n" for n, (name, _) in enumerate(flown, 1))
+            + "Callsigns=" + "|".join(f"Squadron{n},{call}" for n, (_, call) in enumerate(flown, 1)) + "\n")
     names.parent.mkdir(parents=True, exist_ok=True)
     names.write_text(text, encoding="utf-8")
     write_rounds(pack)
@@ -195,7 +392,7 @@ def write_rounds(pack):
     out = pack / "ammunition"
     out.mkdir(parents=True, exist_ok=True)
     for ours, a in OWN_ROUNDS.items():
-        for needed in (a["base"], a["round"]):
+        for needed in (a["base"], a.get("round", a["base"])):
             if not [*(ROOT / "mods-source").glob(f"*/ammunition/{needed}.ini")]:
                 raise SystemExit(f"own_aircraft.py: no mod has ammunition/{needed}.ini any more")
         (out / f"{ours}.ini").write_text(unit_text(a, "ammunition"), encoding="utf-8")
@@ -225,6 +422,9 @@ def write_patches(pack=PACK):
             line, rest = path.read_text(encoding="utf-8").split("\n", 1)
             if line != f"#!extend aircraft/{a['base']}.ini":
                 raise SystemExit(f"own_aircraft.py: {path.name} does not start with the line expected: {line}")
+            # The game takes the first value it reads, and it reads the patches first.
+            if "AvailableLoadouts" in a.get("keys", {}).get("WeaponSystems", {}) and "\nAvailableLoadouts=" in rest:
+                raise SystemExit(f"own_aircraft.py: {path.name} sets a loadout list and would hide the one of {ours}")
             target = out / path.name.replace(a["base"], ours, 1)
             target.write_text(f"#!extend aircraft/{ours}.ini\n# {path.name} again for {ours}, an alias of {a['base']} "
                               f"(integration/world-sandbox/own_aircraft.py --patches).\n{rest}", encoding="utf-8")

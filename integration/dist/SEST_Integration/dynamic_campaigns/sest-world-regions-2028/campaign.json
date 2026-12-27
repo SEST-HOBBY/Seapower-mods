@@ -11325,16 +11325,21 @@
     "iaf_md500": 12,
     "iaf_netz": 75,
     "idn_mig-21": 30,
+    "idn_su-30mk2": 125,
     "idn_tu-16ks1": 172,
     "in_br1050": 51,
     "ind_a400m_airdroop-para": 46,
     "ind_a400m_tankers": 92,
+    "ind_mig-29k": 110,
+    "ind_mig-29upg": 110,
+    "ind_su-30mki": 125,
     "ins_sea_king_mk42": 51,
     "ins_sea_king_mk42a": 51,
     "ins_sea_king_mk42b": 51,
     "ins_sea_king_mk42c": 30,
     "iqaf_md500": 12,
     "ir_il-76md": 44,
+    "ir_su-35": 145,
     "irh_bell-212": 32,
     "iriaa_bell-212": 32,
     "iriaf_ah-1j": 32,
@@ -11445,6 +11450,7 @@
     "plaaf_kj100b": 200,
     "plaaf_kj2000": 401,
     "plaaf_su-27ubk": 110,
+    "plaaf_su-30mkk_blue": 125,
     "plaaf_wz-10": 56,
     "plaaf_wz-7_r7": 56,
     "plaaf_y-20b": 46,
@@ -11831,6 +11837,7 @@
     "usn_sh-60f": 56,
     "usn_sh_3h": 42,
     "usn_v-19a": 71,
+    "vn_su-30mk2": 125,
     "wp_a-50": 401,
     "wp_a-50b": 401,
     "wp_a-50g": 401,
@@ -12730,7 +12737,8 @@
     "wp_tavkr_ulyanovsk": 977,
     "wp_vt_akademik_pashin": 314,
     "wp_vt_boris_chilikin": 458,
-    "wp_vt_kazbek": 347
+    "wp_vt_kazbek": 347,
+    "alg_su-35": 145
   },
   "catalogue": [
     {
@@ -20940,6 +20948,27 @@
       "aircraft": true
     },
     {
+      "unit": "ind_mig-29k",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ind_mig-29upg",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "ind_su-30mki",
+      "side": "blue",
+      "nation": "India",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "ins_sea_king_mk42",
       "side": "blue",
       "nation": "India",
@@ -22017,6 +22046,13 @@
     },
     {
       "unit": "plaaf_su-27ubk",
+      "side": "red",
+      "nation": "China",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "plaaf_su-30mkk_blue",
       "side": "red",
       "nation": "China",
       "tier": 0,
@@ -24160,6 +24196,13 @@
       "aircraft": true
     },
     {
+      "unit": "ir_su-35",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "irh_bell-212",
       "side": "red",
       "nation": "Iran",
@@ -24228,6 +24271,13 @@
       "tier": 2
     },
     {
+      "unit": "vn_su-30mk2",
+      "side": "red",
+      "nation": "Vietnam",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "wp_mig-17",
       "side": "red",
       "nation": "Vietnam",
@@ -24284,6 +24334,13 @@
     },
     {
       "unit": "idn_mig-21",
+      "side": "red",
+      "nation": "Indonesia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "idn_su-30mk2",
       "side": "red",
       "nation": "Indonesia",
       "tier": 0,
@@ -24413,6 +24470,13 @@
       "side": "red",
       "nation": "Pakistan",
       "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "alg_su-35",
+      "side": "red",
+      "nation": "Algeria",
+      "tier": 0,
       "aircraft": true
     }
   ],

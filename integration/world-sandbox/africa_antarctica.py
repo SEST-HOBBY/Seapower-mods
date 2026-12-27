@@ -347,6 +347,14 @@ def apply(world):
         new["convoys"]["escorts"][nation] = units["escorts"]
         new["convoys"]["airlifts"][nation] = units["airlifts"]
     side_of = {n: s["id"] for s in new["sides"] for n in s["nations"]}
+    # The world's purchase list was drawn up before these nations joined it: MNO's own
+    # aircraft under their flags are added here, at the price of the aircraft they are.
+    from own_aircraft import OWN
+    rows = {r["unit"]: r for r in new["catalogue"]}
+    for uid, a in OWN.items():
+        if a["nation"] in NATION_SIDE:
+            new["values"][uid] = new["values"][a["base"]]
+            new["catalogue"].append(dict(rows[a["base"]], unit=uid, side=NATION_SIDE[a["nation"]], nation=a["nation"]))
     bases = {b["id"]: b for b in new["bases"]}
     for b in BASES:
         if b["id"] in bases:

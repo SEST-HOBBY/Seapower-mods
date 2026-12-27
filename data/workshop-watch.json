@@ -4936,10 +4936,10 @@
    "unit": "wp_mig-29smt_918",
    "supplier": "3417446309",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
-    "aircraft_overwrite/wp_mig-29smt_918_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_stat.ini"
    ]
   },
   "aircraft/wp_mig-29smt_918_squadrons": {
@@ -6788,6 +6788,36 @@
     "ammunition_overwrite/su_aa-11_lqs_SEST_stat.ini"
    ]
   },
+  "ammunition/su_aa-12_1": {
+   "unit": "su_aa-12_1",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft/alg_su-35.ini",
+    "aircraft/ind_su-30mki.ini"
+   ]
+  },
+  "ammunition/su_as-17": {
+   "unit": "su_as-17",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
+  "ammunition/su_as-17a": {
+   "unit": "su_as-17a",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
   "ammunition/su_as-18": {
    "unit": "su_as-18",
    "supplier": "3434072450",
@@ -6804,6 +6834,16 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/su_as-18a_lqs_SEST_stat.ini"
+   ]
+  },
+  "ammunition/su_as-20": {
+   "unit": "su_as-20",
+   "supplier": "3434072450",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
    ]
   },
   "ammunition/su_kh-38": {
@@ -8273,6 +8313,44 @@
     "ammunition_overwrite/wp_9k720_nuke_SEST_nuclear.ini"
    ]
   },
+  "ammunition/wp_aa-10a": {
+   "unit": "wp_aa-10a",
+   "supplier": "3416372890",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "aircraft/idn_su-30mk2.ini"
+   ]
+  },
+  "ammunition/wp_aa-10b": {
+   "unit": "wp_aa-10b",
+   "supplier": "3481228992",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "aircraft/idn_su-30mk2.ini"
+   ]
+  },
+  "ammunition/wp_aa-11": {
+   "unit": "wp_aa-11",
+   "supplier": "3416372890",
+   "mno_copy": false,
+   "uses": 4,
+   "examples": [
+    "aircraft/idn_su-30mk2.ini",
+    "aircraft/ind_su-30mki.ini"
+   ]
+  },
+  "ammunition/wp_aa-12": {
+   "unit": "wp_aa-12",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
+   ]
+  },
   "ammunition/wp_as-15": {
    "unit": "wp_as-15",
    "supplier": "3395022688",
@@ -8336,6 +8414,16 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/wp_fizik-2_mw_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_kab-500kr": {
+   "unit": "wp_kab-500kr",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
    ]
   },
   "ammunition/wp_kh_38": {
@@ -8498,6 +8586,16 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/wp_ss_n_19a_SEST_stat.ini"
+   ]
+  },
+  "ammunition/wp_tank_1500_mig-29": {
+   "unit": "wp_tank_1500_mig-29",
+   "supplier": "3417446309",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/ind_mig-29upg_SEST_review.ini",
+    "aircraft_overwrite/wp_mig-29smt_918_SEST_review.ini"
    ]
   },
   "ammunition/yf23_aim120d_internal": {
@@ -20176,8 +20274,8 @@
  },
  "stats": {
   "required_items": 221,
-  "units_named": 3500,
-  "units_from_required_items": 1993,
+  "units_named": 3531,
+  "units_from_required_items": 2003,
   "names_that_are_not_units": 196,
   "suppliers": 195
  },
