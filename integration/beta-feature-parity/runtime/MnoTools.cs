@@ -60,7 +60,7 @@ internal static class MnoTools
         }
     }
 
-    private static MnoToolsRules.Chord Key(string text, string name, out KeyCode code)
+    internal static MnoToolsRules.Chord Key(string text, string name, out KeyCode code)
     {
         code = KeyCode.None;
         var c = MnoToolsRules.Parse(text, k => Enum.TryParse(k, true, out KeyCode found) && found != KeyCode.None);
@@ -88,7 +88,7 @@ internal static class MnoTools
     }
     private static string Say(bool on, string option, string other) => on ? "on" : option == "0" ? "off" : "off, " + other + " is running";
 
-    private static bool Pressed(MnoToolsRules.Chord c, KeyCode code) =>
+    internal static bool Pressed(MnoToolsRules.Chord c, KeyCode code) =>
         c != null && Input.GetKeyDown(code) &&
         c.Ctrl == (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) &&
         c.Shift == (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) &&
