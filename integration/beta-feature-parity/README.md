@@ -663,6 +663,9 @@ nothing; its "RUNWAY OUT" stamp is for strikes it settles itself. The report now
 has the stamp and a RESULT with the hours and what was lost there, also for
 battles already in a save; the message opens it; and a base whose runway or
 depot is out has a mark, the hours left and a tooltip line on the campaign map.
+A message about a strike (bombs, cruise missiles, pallets, ours or the enemy's)
+opens that strike's report, which DCM shows once, and never for another
+commander's base in a career. DCM's "my command" filter does not learn of it.
 Stock and depots cannot be hit in a battle that is played. View only;
 `BaseDamage=0` leaves it out. The map part hangs on `CampaignUI.Tick`, not on
 `BaseLayer`: a hook there runs its static constructor, which makes brushes long
