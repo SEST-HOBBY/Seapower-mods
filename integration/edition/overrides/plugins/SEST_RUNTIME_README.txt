@@ -70,6 +70,13 @@ Battles in a Career: friendly forces outside your command are yours to order, un
 are on a planned task (WorldBattleCommand=0 turns it off).
 The Bosporus and the Dardanelles are open on the map and in battle, and campaign ships
 follow the channel (TurkishStraits=0 keeps the game's terrain).
+The Suez, Panama, Kiel and Corinth canals, the Oresund, the Little Belt, the Kanmon Strait,
+the Strait of Magellan and the ways into Severomorsk and Brest are open too, for both sides
+and for supply routes (ShippingCanals=0 keeps the game's terrain and routes). San Diego now
+reaches Panama directly. A group with a ship too big for Panama, Kiel or Corinth goes round,
+and you are told why: no aircraft carrier fits Panama. Kiel, Corinth and the Kanmon Strait
+are closed to the enemies of Germany, Greece and Japan; the rest are open to both sides, as
+the treaties have it (CanalLimits=0 lets every ship through).
 Frame rate, stable public beta: in battles with many units the game worked out the reach of
 the same missiles again and again. MNO now uses an answer again for a moment (RangeMemo=0
 turns it off).

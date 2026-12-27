@@ -115,6 +115,10 @@ def world(original, cfg, resolves=None):
     # The Bosporus and the Dardanelles as passages for ships, and the Caspian's name.
     import turkish_straits
     new = turkish_straits.apply(new)
+    # The Suez, Panama, Kiel and Corinth canals, and four straits and harbour ways
+    # that were land on the route planner's map.
+    import shipping_canals
+    new = shipping_canals.apply(new)
     # Named ships spelled the way the game's own hull list spells them, so each
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match

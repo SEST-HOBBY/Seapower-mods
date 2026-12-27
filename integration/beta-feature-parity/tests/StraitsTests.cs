@@ -9,6 +9,7 @@ using System.Runtime.CompilerServices;
 // each strait is one channel, connected edge to edge from sea to sea, between
 // banks that stay land; what is already right is left alone; and the two
 // methods of the game it follows exist in the shape it needs.
+// The shipping canals: opened in their own tiles, each switch on its own.
 // StraitsTests.exe <flat references> <SEST.RuntimeFixes.dll> [other game DLL]
 static class StraitsTests
 {
@@ -23,7 +24,7 @@ static class StraitsTests
         string refs = Path.GetFullPath(args[0]);
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
         Run(Assembly.LoadFrom(Path.GetFullPath(args[1])), Path.Combine(refs, "Seapower-Scripts.dll"));
-        Console.WriteLine("Turkish Straits: " + checks + " checks passed");
+        Console.WriteLine("Straits and canals: " + checks + " checks passed");
     }
 
     static byte[] Ground(short metres)
@@ -50,7 +51,7 @@ static class StraitsTests
         Func<string, byte[], int> apply = (key, data) => (int)applyTo.Invoke(null, new object[] { key, (Func<int, byte>)(i => data[i]), (Action<int, byte>)((i, v) => data[i] = v) });
 
         var tiles = ((IEnumerable<string>)type.GetProperty("Tiles", All).GetValue(null)).ToList();
-        Check(tiles.Count == 1 && tiles[0] == Tile, "one terrain tile holds both straits: " + string.Join(",", tiles));
+        Check(string.Join(" ", tiles.OrderBy(t => t, StringComparer.Ordinal)) == "y2x10 y3x09 y3x11 y3x16 y5x06", "the tiles of the straits and the canals: " + string.Join(" ", tiles));
 
         byte[] land = Ground(80);
         int changed = apply(Tile, land);
@@ -77,6 +78,25 @@ static class StraitsTests
             int metres = (short)(land[i] | (land[i + 1] << 8));
             if (metres != 80 && (metres > -15 || metres < -60)) Check(false, "depth out of range: " + metres);
         }
+
+        // The canals, by places on them and beside them, in the tile each lies in.
+        byte[] panama = Ground(80), kiel = Ground(80);
+        Check(apply("y5x06", panama) > 300 && apply("y2x10", kiel) > 150, "Panama and Kiel are dug");
+        Func<byte[], int, int, double, double, int> height = (data, y, x, lat, lon) => { int i = 2 * ((Row(lat) - (y - 1) * Size) * Size + Column(lon) - (x - 1) * Size); return (short)(data[i] | (data[i + 1] << 8)); };
+        Check(height(panama, 5, 6, 9.2, -79.9) < 0 && height(panama, 5, 6, 9.0, -79.5) == 80, "Gatun Lake is water, Panama City is not");
+        Check(Enumerable.Range(0, 9).Any(i => height(kiel, 2, 10, 54.27 + i / 120.0, 9.66) == -15) && height(kiel, 2, 10, 54.2, 9.9) == 80, "the canal at Rendsburg is water, the land south of it is not");
+        Check(height(land, 3, 11, 37.93, 22.985) < 0, "the Isthmus of Corinth is cut");
+
+        // Each switch opens its own.
+        FieldInfo open = type.GetField("tiles", All);
+        object both = open.GetValue(null);
+        MethodInfo build = type.GetMethod("Build", All);
+        open.SetValue(null, build.Invoke(null, new object[] { true, false }));
+        Check(((IEnumerable<string>)type.GetProperty("Tiles", All).GetValue(null)).Single() == Tile, "ShippingCanals=0: one tile holds both Turkish straits");
+        open.SetValue(null, build.Invoke(null, new object[] { false, true }));
+        byte[] closed = Ground(80);
+        Check(apply(Tile, closed) == 18 && At(closed, Column(26.377), Row(40.14)) == 80, "TurkishStraits=0: Suez and Corinth only");
+        open.SetValue(null, both);
 
         Assembly scripts = Assembly.LoadFrom(game);
         Type loader = scripts.GetType("SeaPower.TerrainLoader", true), layers = scripts.GetType("SeaPower.FileLayerSnapshot", true);

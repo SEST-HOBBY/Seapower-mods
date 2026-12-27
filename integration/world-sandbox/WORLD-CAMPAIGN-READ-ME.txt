@@ -18,6 +18,17 @@ Nome and Eielson for the coalition. The route is clear of ice until about
 the middle of October; then the pack closes it from the Vilkitsky Strait
 east, and a ship without an ice class can barely move in it.
 
+CANALS AND STRAITS
+Ships of both sides and the supply routes sail through the Suez, Panama,
+Kiel and Corinth canals, the Bosporus and the Dardanelles, the Oresund, the
+Little Belt, the Kanmon Strait and the Strait of Magellan. San Diego reaches
+Panama directly. A group with a ship too big for a canal goes round, and you
+are told why: Panama takes 370.33 x 51.25 m (no aircraft carrier), Kiel
+235.5 x 32.5 m, Corinth 17.6 m in width; Suez takes every warship. Kiel,
+Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
+Japan. CanalLimits=0 in plugins\sest_runtime.ini lets every ship through.
+Zoom in to see the canals: the wide map is too coarse for them.
+
 GCO: NORTHERN FLANK 2028 AND GCO: NORTHERN SEA ROUTE 2028
 These two regional entries have been removed, and a career saved in either
 of them no longer opens. What they held is in GCO, and the Arctic war is now
