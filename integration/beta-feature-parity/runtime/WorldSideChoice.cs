@@ -363,7 +363,9 @@ internal static class WorldSideChoice
     // joined: neutral countries that came into the war later (WorldNeutrals.cs);
     // the id stays that of the line-up, and so do the saves. id: a save's own,
     // which can be shorter than the line-up's code today (MakeFor).
-    internal static object Make(string file, Dictionary<string, string> lineup, Dictionary<string, string> joined, string id = null)
+    internal static object Make(string file, Dictionary<string, string> lineup, Dictionary<string, string> joined) => Make(file, lineup, joined, null);
+
+    internal static object Make(string file, Dictionary<string, string> lineup, Dictionary<string, string> joined, string id)
     {
         LoadWorld(file);
         return MakeAs(lineup, id ?? (WorldSidesRules.Same(lineup, own) ? GcoCampaigns.World : GcoCampaigns.LineupPrefix + WorldSidesRules.Code(lineup)), joined);
