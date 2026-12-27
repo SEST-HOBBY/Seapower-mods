@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.14
 
-To be posted with the item on 27 December 2026. The change note is `STEAM-CHANGE-NOTE.txt`.
+Posted 27 December 2026, 14:27 to 14:46 UTC, and compared with the public pages. The change note is `STEAM-CHANGE-NOTE.txt`.
 
 Required Items: 212 mods and MNO Loader (213). Collection: the same with MNO itself (214). The nine that left are in `README.md`.
 
@@ -574,7 +574,7 @@ Required Items: 212 mods and MNO Loader (213). Collection: the same with MNO its
     Mod214Directory=3849094699
     [/code]
 
-## 09 New pinned topic "Mod list: what MNO needs and what changed"
+## 09 New topic, not pinned, "Mod list: what MNO needs and what changed"
 
     The 212 Workshop mods that MNO 1.2.14 needs besides MNO Loader. What each one is for and who made it: [url=https://github.com/SEST-HOBBY/Seapower-mods/blob/feature/mno-r16/docs/MOD-LIST.md]the full mod list[/url].
 
