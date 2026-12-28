@@ -6,10 +6,12 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (118): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (123): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a unit a mission places          <<E-3G>>
-  3459682829    a model a unit draws             A-10C
+  3414146266    a weapon a loadout hangs         A-10A Thunderbolt II
+  3459682829    a weapon a loadout hangs         A-10C
+  3425450153    a squadron a flight comes from   AH-64 Apache
   3819522350    a unit a mission places          Anduril Maritime Drones
   3403993583    a unit a mission places          Armed Oil Rig with Helo MOD
   3432668460    a unit a mission places          Auxilliary Merchant Pack
@@ -24,6 +26,7 @@ across every campaign in the pack.
   3567256221    a unit the player can buy        Charles De Gaulle & Modern French Navy Pack (WIP)
   3481228992    a unit a mission places          ChengDu J-10C Vigorous Dragon
   3417801942    a unit a mission places          Chinese Navy (PLAN)
+  3836566168    a unit a mission places          Chinese UAV Collection — Fictional
   3746453639    a unit a mission places          Civil Aircraft Mod (Airbus Family)
   3606134711    a weapon a loadout hangs         Custom Loadout Editor
   3760871384    a weapon a loadout hangs         Dingtools Weapon Pack
@@ -67,12 +70,14 @@ across every campaign in the pack.
   3776340577    a unit a mission places          Ka-27RLD
   3722749887    a unit a mission places          KC-135 STRATOTANKER
   3744475027    a unit a mission places          KC-46A Pegasus - Strategic Tanker
+  3559495372    a unit a mission places          Lockheed AC-130 Pack
+  3740293822    a unit a mission places          McDonnell Douglas KC-10A Extender - Strategic Tanker
   3430106996    a unit a mission places          Merchants Expanded
   3465256032    a unit a mission places          Mi-8 T/TV
   3458148344    a unit a mission places          Mi-8EW
-  3417446309    a weapon a loadout hangs         MIG-29 Family
+  3417446309    a unit a mission places          MIG-29 Family
   3799742828    a unit a mission places          MiG-31 Foxhound
-  3659742367    a weapon a loadout hangs         MiG-35 Fulcrum-F (米格-35 支点-F)
+  3659742367    a unit a mission places          MiG-35 Fulcrum-F (米格-35 支点-F)
   3513571010    a unit a mission places          Mil Mi-24 Hind
   3841089493    a unit a mission places          Mil Mi-26 Halo
   3775128499    a unit a mission places          Modern PLAN Systems
@@ -114,8 +119,9 @@ across every campaign in the pack.
   3732654992    a unit a mission places          THE REDFOR MOD
   3509329205    a unit a mission places          TU-160 Blackjack
   3780118683    a unit a mission places          Tu-214R Family (图-214R家族)
-  3395022688    a weapon a loadout hangs         Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
+  3395022688    a unit a mission places          Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
   3486502935    a unit a mission places          Type 003 Fujian / Type 004 CVN Aircraft Carriers
+  3468959181    a unit a mission places          U-2 "Dragon Lady"
   3606774881    a unit a mission places          U.S. Navy 2027 Capabilities mod
   3737267013    a unit a mission places          United States Naval Aviation
   3806466625    a unit a mission places          V-22 Osprey / SV-22 2024 ASW prototype
@@ -123,22 +129,18 @@ across every campaign in the pack.
   3782020901    a unit a mission places          Y-20 / KJ-3000
   3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
                                                    asked for by: Euromod - Modern Royal Australian Navy Mod, Modern US Navy
-  3559495372    required by another mod          Lockheed AC-130 Pack
-                                                   asked for by: FAMM and MACE Loadouts
   3835527459    required by another mod          R.A.T.S. Keel
-                                                   asked for by: Anduril Maritime Drones, B-2 Spirit, B-21 Raider, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
+                                                   asked for by: Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
   3470643173    required by another mod          Type 12 SSM-ER Anti-Ship Missile System
                                                    asked for by: Pakistani Pack
   3433957933    required by another mod          Virginia-, Seawolf-, and Ohio-class Submarines
                                                    asked for by: U.S. Navy 2027 Capabilities mod
 
-1b. ONLY FOR THE DISPATCHES (29): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
+1b. ONLY FOR THE DISPATCHES (25): the optional browser missions in missions/Southern Watch - Dispatches place these; the campaign
 itself never loads them. Keep them installed anyway: SETUP checks every
 mod in LOAD-ORDER.txt and stops if one is missing.
 
   3438479626    a unit a mission places          1143.5 Kuznetsov
-  3414146266    a unit a mission places          A-10A Thunderbolt II
-  3425450153    a squadron a flight comes from   AH-64 Apache
   3461091581    a unit a mission places          Air Deck Operations Upgrade - Nimitz (2000s)
   3804868806    a unit a mission places          Anduril FQ-44 Fury US Navy Carrier Wingmen
   3416372890    a unit a mission places          Apex Predators MIG-29A & F-16A
@@ -148,7 +150,6 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3373960386    a unit a mission places          Flight Deck Ops
   3408662804    a unit a mission places          Iskander TBM
   3406985435    a unit a mission places          Kirov-class (Pyotr Velikiy Upgrade)
-  3740293822    a unit a mission places          McDonnell Douglas KC-10A Extender - Strategic Tanker
   3590477166    a model a unit draws             MH-60R Seahawk
   3810611344    a unit a mission places          MV-75 Cheyenne II
   3595014060    a model a unit draws             NATO E-3A Sentry
@@ -162,7 +163,6 @@ mod in LOAD-ORDER.txt and stops if one is missing.
   3711297532    a squadron a flight comes from   Thailand: The Siam Shield
   3411341227    a unit a mission places          Tu-95K-22 Bear G MOD
   3715323261    a unit a mission places          Tu-95MS (X-101)
-  3468959181    a unit a mission places          U-2 "Dragon Lady"
   3478767194    a unit a mission places          VH-3D Marine One MOD
   3796349767    a unit a mission places          YF-23 Black Widow II
 
@@ -253,12 +253,11 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3862627016    other campaigns                  Whales & Dolphins of the World
   3862178424    other campaigns                  六代机补全计划 (F-47)
 
-4. NOT USED BY THIS CAMPAIGN (19): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (18): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3855256787    ADM-160-N MALD-N
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
-  3836566168    Chinese UAV Collection — Fictional
   3806197116    Civilian AS350 Ecureuil/AStar MOD
   3850035178    Cruise Ships & Liners
   3807164392    Euromod - Modern Indian Navy
