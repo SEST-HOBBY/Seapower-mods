@@ -50,6 +50,14 @@ def test_no_ship_sails_twice():
     assert {n: named.count(n) for n in mine} == dict.fromkeys(mine, 1)
 
 
+def test_the_set_up_page_shows_whole_lines():
+    # Dynamic Campaign Mod's set-up page does not wrap these and cuts them at
+    # its column's edge. In 1.2.15 a line of 76 characters fitted, 89 did not.
+    start = DOC["lessons"]["start"]
+    lines = start["lines"] + [start["count"].replace("{n}", "Fourteen")]
+    assert [x for x in lines if len(x) > 78] == []
+
+
 def test_the_words_are_our_own():
     # Six words in a row that Dynamic Campaign Mod's tutorial has too may only
     # be a path through its menus or the place of a button.
