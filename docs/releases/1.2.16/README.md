@@ -2,7 +2,20 @@
 
 A small update of Workshop item 3849057685, over the published 1.2.15: 20 files are written, 0 of them new, and 0 are removed; the item then has 7,378 files. MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
-Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`).
+Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`). Hotfix 1 followed the same day at 08:27 UTC; this folder now holds the item with the hotfix.
+
+## Hotfix 1
+
+R.A.T.S. Pop-Out Windows 2.2.0 came out on 28 December. MNO accepts Pop-Out by the SHA-256 of its DLL, so with the new version MNO's pop-out support stayed off: the F11 cost window and MNO's other windows could not be popped out. The hotfix adds the reviewed DLLs of Pop-Out Windows 2.2.0 and Rigging 1.1.1 to `data/author-images.json`. Sensor Views 0.7.0 needs no change. The Runtime is 1.28.1.
+
+Five files of the item differ from the first 1.2.16 upload, all in `plugins/`: the three SEST plugins, `README.txt` and `SEST_RUNTIME_README.txt`. The owner's word of 28 December 2026, 07:04 UTC: "For all of these updates and required work, please push a hotfix if necessary."
+
+Checked: the review tests with the new DLLs (86 passed, 0 failed); one start on the public beta 261216b with Keel 0.10.0 (112 code mods run, none failed, no Trust question). In Northern Watch 01 the log says "native window bridge attached to the inspected Pop-Out Windows image", and F11 opens, closes and opens again. The hotfix was not started on the default version 261116, and the step that moves F11 into a window of its own was not completed: a message of the mission lay over it.
+
+Seen in that start, not caused by the hotfix:
+
+- `SEST.ContactsFix.dll` logs "inactive; original behavior retained: MissingMemberException: ContactLog.ContactLogBehaviour". The plugin starts only when Contact Log is loaded, and Contact Log left the Required Items in 1.2.14. Without it the camera compass and the plugin's Formation Manager layout stay off. The logs of 1.2.15 and the first 1.2.16 have the same line.
+- With the game's World View on another monitor and the map popped out, the monitor with the controls kept old pictures: closed windows stayed visible. Not looked into further.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.15 item with the changed files laid over it.
 
@@ -19,7 +32,7 @@ The owner's word of 28 December 2026, 00:52 UTC: "Do all updates and push hot fi
 | The Hellenic Navy's 0.50 inch rounds cost $5, not $4,000: their files give the calibre in hundredths of an inch | `integration/common/cost_completion.py` |
 | Fires on six tankers and supply ships (Teide, T2, Kaiser, Pashin, Kazbek, HMAS Supply): the game's T2 tanker has `0,0.0.064` for a fire's place, which is no number, and the other five took it over | `integration/replenishment/build_patch.py`, `integration/ran-fleet/build_fleet.py` |
 
-The Runtime is 1.28.0. No author's file, model or texture is copied anew.
+The Runtime of the first upload is 1.28.0. No author's file, model or texture is copied anew.
 
 The mods their authors updated on 27 December (Modern US Navy, Russian Submarines, German Navy, Spanish Navy 3.87, REDFOR, Republic of Korea, MQ-25A, Modern Hellenic Air Force, the Euromod Expansion Pack and others) were compared with the files MNO builds on. No unit file MNO names was removed or renamed, and MNO's patches still find their sections. New units in Modern Hellenic Air Force and REDFOR are not yet in MNO's lists.
 
@@ -35,7 +48,7 @@ The mods their authors updated on 27 December (Modern US Navy, Russian Submarine
 
 ## Play test
 
-28 December 2026, 215 mods in MNO's recommended order, both game versions, with the files listed here. This was a short start check: the owner does the longer play test after publication.
+The first 1.2.16 upload, 28 December 2026, 215 mods in MNO's recommended order, both game versions. This was a short start check: the owner does the longer play test after publication.
 
 | | Stable Public Beta 261216b | Default 261116 |
 |---|---|---|

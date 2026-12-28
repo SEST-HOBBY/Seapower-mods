@@ -14,6 +14,7 @@ internal static class AuthorImages
         "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb", // 2.0.1 (reviewed 2026-12-02)
         "2cbf932b42cd3771fae5ab9444c107d8f8f47eb173657b31fd68618edb71848d", // 2.1.0 (reviewed 2026-12-15)
         "1911146adfb7af9ee03e0fc47dc836dd1bcfb4a356f50041d99ee537680e50b8", // 2.1.1 (reviewed 2026-12-27)
+        "f944bb8c272ab5ae1b6c5b4da946871c7eb74968f32d4d75442ed364b6f94e0b", // 2.2.0 (reviewed 2026-12-28)
     };
 
     // Sea Power Group Manager (Workshop 3818251045): UI Follow-up: Formation UI mode, timing observations; Runtime: pop-out bridge (formation window)
@@ -60,6 +61,7 @@ internal static class AuthorImages
     internal static readonly string[] SeaPowerRigging = {
         "478fcaa84845ec072be27a7d5cc20cf9f10ffd351b5561907ed98cafa5b36a6b", // 1.0.1 (reviewed 2026-11-28)
         "554398c208c476ca83ff3f95234e8fcbc981d8529e77d97095dc5f16de65a450", // 1.0.1, copy in Pop-Out Windows 2.1.1 and Topographic Map 1.8.2 (reviewed 2026-12-27)
+        "4cd413a78f2beefe8cad5e67518d661405c17b58176bca114beeb970e0026033", // 1.1.1 (reviewed 2026-12-28)
     };
 
     // R.A.T.S. Topographic Map (Workshop 3826122523): UI Follow-up: timing observations only

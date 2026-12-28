@@ -29,7 +29,7 @@ Source: integration/menu-background/ in github.com/SEST-HOBBY/Seapower-mods
 
 SEST's other plugins share this folder:
 
-  SEST.RuntimeFixes.dll    SEST Runtime 1.28.0. SEST_RUNTIME_README.txt
+  SEST.RuntimeFixes.dll    SEST Runtime 1.28.1. SEST_RUNTIME_README.txt
   SEST_RUNTIME_README.txt  says what it does; sest_runtime.ini turns its
   sest_runtime.ini         corrections off one at a time.
   editor-places            lists of places SEST Runtime shows on the
@@ -59,7 +59,7 @@ SEST's other plugins share this folder:
                            Popping Contacts, Group Manager or the
                            Coordinated Strike F8 panel out into a desktop
                            window of its own needs Pop-Out Windows 2.0.1
-                           or 2.1.0. It writes timing lines to Player.log
+                           to 2.2.0. It writes timing lines to Player.log
                            every 30 seconds. Each bridge checks the author
                            code it touches and stays off on a version MNO
                            has not reviewed.

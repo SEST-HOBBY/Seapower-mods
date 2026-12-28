@@ -1,3 +1,10 @@
+== Hotfix 1, 28 December 2026, 08:27 UTC ==
+Modern Naval Operations 1.2.16, hotfix 1 | R.A.T.S. Pop-Out Windows 2.2.0
+- MNO works with R.A.T.S. Pop-Out Windows 2.2.0 of 28 December. With that version MNO's own pop-out support switched itself off, so the F11 cost window and MNO's other windows could not be popped out into windows of their own.
+- R.A.T.S. Rigging 1.1.1 and Sensor Views 0.7.0 (firing arc on the map) were checked too and need no change in MNO.
+- What to do: nothing. The mods, the load order and MNO Loader are the same, and running campaigns continue.
+
+== 1.2.16, 28 December 2026, 02:07 UTC ==
 Modern Naval Operations 1.2.16 | Hot fixes: Euromod's satellite missiles, first nuclear use by rank, strikes on missile sites
 - Euromod's satellite-guided missiles (Tomahawk Block IV and V, LRASM C-3 and others) are left entirely to Euromod's own guidance. In 1.2.15 MNO could turn them in the last part of the flight.
 - GCO nuclear weapons: in a Career, the admiral who commands the whole theatre (rank Force Commander) can order the first use, on the Nuclear page of F11, in two steps. It opens your side only, and it cannot be taken back. For the Theatre Commander the lock stays until the war escalates.

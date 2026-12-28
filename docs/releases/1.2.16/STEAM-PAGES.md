@@ -2,6 +2,8 @@
 
 Posted 28 December 2026, 02:07 to 02:17 UTC, and compared with the public pages. The change note is `STEAM-CHANGE-NOTE.txt`. The texts of 04 and 08 did not change.
 
+Hotfix 1, 28 December 2026, 08:27 UTC: text 01 and a change note of its own went up with the files. Both were read back from the public pages. The other texts did not change.
+
 Required Items: 213 mods and MNO Loader (214). Collection: the same with MNO itself (215). No mod joined or left.
 
 ## 01 Item description, 3849057685
@@ -15,6 +17,7 @@ Required Items: 213 mods and MNO Loader (214). Collection: the same with MNO its
 
     [h2]New in 1.2.16[/h2]
     [list]
+    [*][b]Hotfix 1:[/b] works with R.A.T.S. Pop-Out Windows 2.2.0.
     [*][b]Fixed:[/b] Euromod's satellite-guided missiles (Tomahawk Block IV and V, LRASM C-3 and others) fly by Euromod's own guidance alone.
     [*][b]Nuclear weapons in GCO:[/b] an admiral who commands the whole theatre can order the first use, and both sides can attack missile silos and launchers.
     [/list]
@@ -29,7 +32,7 @@ Required Items: 213 mods and MNO Loader (214). Collection: the same with MNO its
     [*][b]Red forces:[/b] 150 weapon figures corrected, 36 new photos. Fairer ship prices.
     [*][b]One more required mod:[/b] [CT] UNREP Beta.
     [/list]
-    [b]New in 1.2.14:[/b] canals, landings, airlift and a Land war page in GCO, a new F11 cost window, nine required mods fewer.
+    [b]New in 1.2.14:[/b] canals, landings and airlift in GCO, a new F11 window.
 
     [b]Keys:[/b] Ctrl+Shift+D/N/A sets day, night or automatic map lighting, Ctrl+Alt+D/N/A the topographic one.
 
