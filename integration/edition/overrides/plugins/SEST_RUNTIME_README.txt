@@ -1,4 +1,8 @@
-MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.0)
+MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.1)
+Hotfix 1: R.A.T.S. Pop-Out Windows 2.2.0 of 28 December is reviewed. Until this hotfix MNO's
+parts that work with it stayed off with the new version: popping out F11 and Group Manager,
+the camera compass, the corrected Contacts pop-out and Group Manager's Enhanced UI / MNO UI /
+Stock UI switch. The new R.A.T.S. Rigging 1.1.1 and Sensor Views 0.7.0 need no change.
 Missiles on a link of their author's own, such as Euromod's satellite link (Tomahawk Block IV
 and V, LRASM C-3, Harpoon Block II+ from aircraft, JSM and others), are left to it from launch
 to hit. In 1.2.15 MNO could turn them in the last part of the flight. If another mod guides
