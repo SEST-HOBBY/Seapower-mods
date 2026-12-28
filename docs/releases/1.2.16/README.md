@@ -2,7 +2,7 @@
 
 A small update of Workshop item 3849057685, over the published 1.2.15: 20 files are written, 0 of them new, and 0 are removed; the item then has 7,378 files. MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
-Being prepared for Steam on 28 December 2026.
+Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`).
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.15 item with the changed files laid over it.
 
@@ -21,7 +21,7 @@ The owner's word of 28 December 2026, 00:52 UTC: "Do all updates and push hot fi
 
 The Runtime is 1.28.0. No author's file, model or texture is copied anew.
 
-The mods their authors updated on 27 December (among them German Navy, U.S. Navy 2027, Spanish Navy 3.87, REDFOR, Republic of Korea, MQ-25A, Modern Hellenic Air Force and the Euromod Expansion Pack) were compared with the files MNO builds on. No unit file MNO names was removed or renamed, and MNO's patches still find their sections. New units in Modern Hellenic Air Force and REDFOR are not yet in MNO's lists.
+The mods their authors updated on 27 December (Modern US Navy, Russian Submarines, German Navy, Spanish Navy 3.87, REDFOR, Republic of Korea, MQ-25A, Modern Hellenic Air Force, the Euromod Expansion Pack and others) were compared with the files MNO builds on. No unit file MNO names was removed or renamed, and MNO's patches still find their sections. New units in Modern Hellenic Air Force and REDFOR are not yet in MNO's lists.
 
 ## Files
 
@@ -35,4 +35,19 @@ The mods their authors updated on 27 December (among them German Navy, U.S. Navy
 
 ## Play test
 
-To follow with the publication.
+28 December 2026, 215 mods in MNO's recommended order, both game versions, with the files listed here. This was a short start check: the owner does the longer play test after publication.
+
+| | Stable Public Beta 261216b | Default 261116 |
+|---|---|---|
+| Code mods run | 112 | 108 |
+| Reported a failed start | none | the five known author parts: MV-22 Deck Operations and four of JMSDF Fleet |
+| Keel's question about MNO Loader | not asked | none open: the code mods ran |
+| GCO career opens | yes | yes |
+| F11, Nuclear page | names the rank of Force Commander and the nine missile sites | opens |
+| Tutorial, first page | both lines whole | not looked at |
+
+The log names "GCO missile site strikes installed" and "network guidance installed" (23 weapon families) on the beta.
+
+Not played: a strike on a missile site, the first nuclear use itself, and a satellite-guided missile in its last approach. The rules behind them are covered by the review tests on the game's own code (87 of 87).
+
+The uploader could not measure `ger_ffg_f126_ffbnw` and `rnn_ddg_zeven`, as in earlier releases. The upload left the publishing copy unchanged.
