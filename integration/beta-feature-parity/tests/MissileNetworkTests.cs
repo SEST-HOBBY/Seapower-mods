@@ -13,8 +13,11 @@ using Sest.RuntimeFixes;
 // link goes first, who can be heard from where, what a look costs with many
 // units and missiles, that the hook goes on the game's own method, and that every
 // member of the game it uses is there with the same shape in each game version
-// given. The game's missile code is not run here.
-// MissileNetworkTests.exe <flat references> <SEST.RuntimeFixes.dll> [another version's Seapower-Scripts.dll ...]
+// given. Euromod's missiles with a link of Euromod's own are left alone, and all
+// of it is off while another mod guides missiles in flight; with a copy of
+// Euromod's SATCOM.dll and ExtendedGuidance.dll, that both still are what those
+// rules look for. The game's missile code is not run here.
+// MissileNetworkTests.exe <flat references> <SEST.RuntimeFixes.dll> [another version's Seapower-Scripts.dll, SATCOM.dll or ExtendedGuidance.dll ...]
 static class MissileNetworkTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -25,10 +28,21 @@ static class MissileNetworkTests
     {
         string refs = Path.GetFullPath(args[0]);
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
-        Weapons(); Launcher(); Radio(); Cost();
+        Run(refs, args);
+    }
+
+    // On its own, so that Main is compiled before the references are asked for.
+    [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+    static void Run(string refs, string[] args)
+    {
+        Weapons(); Launcher(); Others(); Radio(); Cost();
         string runtime = Path.GetFullPath(args[1]);
-        Game(refs, Assembly.LoadFrom(runtime));
-        foreach (string game in new[] { Path.Combine(refs, "Seapower-Scripts.dll") }.Concat(args.Skip(2))) Members(runtime, refs, Path.GetFullPath(game));
+        var feature = Assembly.LoadFrom(runtime);
+        Game(refs, feature);
+        StandsBack(feature);
+        var euromod = args.Skip(2).Where(a => Path.GetFileName(a) == "SATCOM.dll" || Path.GetFileName(a) == "ExtendedGuidance.dll").ToArray();
+        foreach (string game in new[] { Path.Combine(refs, "Seapower-Scripts.dll") }.Concat(args.Skip(2).Except(euromod))) Members(runtime, refs, Path.GetFullPath(game));
+        foreach (string plugin in euromod) Euromod(refs, Path.GetFullPath(plugin));
         Console.WriteLine("MissileNetwork: " + checks + " checks passed");
     }
 
@@ -72,6 +86,79 @@ static class MissileNetworkTests
         Check(MissileNetworkRules.LauncherHasIt(true, true, false, false), "lost, and the launcher still has its ten seconds");
         Check(!MissileNetworkRules.LauncherHasIt(true, true, true, false), "after the ten seconds the network");
         Check(MissileNetworkRules.Age > 0.0001 && MissileNetworkRules.Age < 0.01, "an update is reckoned on from, not taken as the launcher's");
+    }
+
+    const string Satcom = "io.github.euromod.satcom.harmony", Extended = "euromod.extended-guidance", Ours = "io.github.sest-hobby.missile-network";
+
+    // Other authors' guidance goes first.
+    static void Others()
+    {
+        Check(new[] { 0, 1, 2, 3 }.All(kind => !MissileNetworkRules.AuthorsOwnLink(kind)), "the game's own four kinds of link");
+        Check(MissileNetworkRules.AuthorsOwnLink(4) && MissileNetworkRules.AuthorsOwnLink(5) && MissileNetworkRules.AuthorsOwnLink(-1), "any other kind is its author's");
+        Check(MissileNetworkRules.OtherGuidance(null) == null && MissileNetworkRules.OtherGuidance(new string[0]) == null, "nobody hooks the place");
+        Check(MissileNetworkRules.OtherGuidance(new[] { Ours, Satcom, null }) == null, "MNO itself, and Euromod's SATCOM, which keeps to its own missiles");
+        Check(MissileNetworkRules.OtherGuidance(new[] { Satcom, Extended }) == Extended, "Extended Guidance");
+        Check(MissileNetworkRules.OtherGuidance(new[] { "somebody.else" }) == "somebody.else", "any other author");
+    }
+
+    public static void Reckons() { throw new InvalidOperationException("never called"); }
+    public static void Hook() { }
+
+    // The feature's own look at who hooks the place, with real hooks on a stand-in.
+    static void StandsBack(Assembly runtime)
+    {
+        var feature = runtime.GetType("Sest.RuntimeFixes.MissileNetwork", true);
+        var place = typeof(MissileNetworkTests).GetMethod(nameof(Reckons));
+        void Set(string field, object value) => feature.GetField(field, All).SetValue(null, value);
+        bool Alone() { Set("alone", false); Set("stopped", false); return (bool)feature.GetMethod("Alone", All).Invoke(null, null); }
+        bool Stopped() => (bool)feature.GetField("stopped", All).GetValue(null);
+        void Add(string name) => new HarmonyLib.Harmony(name).Patch(place, prefix: new HarmonyLib.HarmonyMethod(typeof(MissileNetworkTests).GetMethod(nameof(Hook))));
+        Set("reckoning", place);
+        Check(Alone() && !Stopped(), "no hooks: MNO guides");
+        Add(Satcom);
+        Check(Alone() && !Stopped(), "with SATCOM: MNO guides the rest");
+        Add(Extended);
+        Check(!Alone() && Stopped(), "with Extended Guidance: MNO's is off");
+        new HarmonyLib.Harmony(Extended).UnpatchSelf();
+        Check(Alone(), "without it MNO guides again");
+        Set("alone", false); Set("reckoning", null);
+    }
+
+    // What the rules look for, in Euromod's own files.
+    static void Euromod(string refs, string plugin)
+    {
+        var resolver = new DefaultAssemblyResolver();
+        resolver.AddSearchDirectory(refs);
+        using (var theirs = AssemblyDefinition.ReadAssembly(plugin, new ReaderParameters { AssemblyResolver = resolver }))
+        {
+            var types = theirs.MainModule.Types.SelectMany(t => new[] { t }.Concat(t.NestedTypes)).ToArray();
+            var texts = new HashSet<string>(types.SelectMany(t => t.Methods).Where(m => m.HasBody).SelectMany(m => m.Body.Instructions).Select(i => i.Operand as string).Where(t => t != null));
+            if (Path.GetFileName(plugin) == "SATCOM.dll")
+            {
+                Check(texts.Contains(Satcom), "SATCOM's Harmony name in " + plugin);
+                var links = types.Where(t => t.BaseType?.FullName == "SeaPower.AmmunitionParameters/MidCourseCorrection").ToArray();
+                Check(links.Length == 1, "SATCOM's one kind of link in " + plugin);
+                var number = links[0].Methods.Single(m => m.Name == "get_Index").Body.Instructions.Select(Number).First(n => n != null);
+                Check(MissileNetworkRules.AuthorsOwnLink(number.Value), "its number " + number + " is not one of the game's");
+                Console.WriteLine("  Euromod's SATCOM " + theirs.MainModule.Assembly.Name.Version + ": link " + number + ", left to it");
+            }
+            else
+            {
+                Check(texts.Contains(Extended) && texts.Contains("CalcEstimatedTargetPosition"), "Extended Guidance hooks the place under its name in " + plugin);
+                Console.WriteLine("  Euromod's Extended Guidance " + theirs.MainModule.Assembly.Name.Version + ": MNO's guidance is off while it runs");
+            }
+        }
+    }
+
+    static int? Number(Instruction line)
+    {
+        switch (line.OpCode.Code)
+        {
+            case Code.Ldc_I4_M1: return -1;
+            case Code.Ldc_I4: return (int)line.Operand;
+            case Code.Ldc_I4_S: return (sbyte)line.Operand;
+            default: return line.OpCode.Code >= Code.Ldc_I4_0 && line.OpCode.Code <= Code.Ldc_I4_8 ? line.OpCode.Code - Code.Ldc_I4_0 : (int?)null;
+        }
     }
 
     static MissileNetworkRules.Node At(double nm, double feet) => new MissileNetworkRules.Node { X = (float)(nm * MissileNetworkRules.UnitsInNm), Z = 0, Sight = MissileNetworkRules.Sight(feet) };

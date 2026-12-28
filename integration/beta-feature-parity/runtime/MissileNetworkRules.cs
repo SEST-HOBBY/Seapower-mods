@@ -112,6 +112,28 @@ internal static class MissileNetworkRules
         return !lost || !ownFinish;
     }
 
+    // The game's own kinds of link are 0 to 3 (none, radio command, wire, data
+    // link). Another number is a mod author's own kind, with that author's rules:
+    // Euromod's SATCOM is 4, a missile that flies to a fixed point which the
+    // player can change. Those missiles are left to their author.
+    internal const int LastOfTheGame = 3;
+    internal static bool AuthorsOwnLink(int kind) => kind < 0 || kind > LastOfTheGame;
+
+    // Mods that hook where the game reckons a missile's target to be, but only
+    // for missiles with a link of their own kind (Harmony names).
+    internal static readonly string[] OwnMissilesOnly = { "io.github.euromod.satcom.harmony" };
+
+    // Whoever else hooks that place guides missiles in flight by rules of its
+    // own, such as Euromod's Extended Guidance: then MNO stands back. Returns
+    // that mod's Harmony name, or null.
+    internal static string OtherGuidance(IEnumerable<string> hooks)
+    {
+        if (hooks == null) return null;
+        foreach (string name in hooks)
+            if (name != null && !name.StartsWith("io.github.sest-hobby.", StringComparison.Ordinal) && Array.IndexOf(OwnMissilesOnly, name) < 0) return name;
+        return null;
+    }
+
     // Radio line of sight over the sea, in nautical miles, heights in feet.
     internal static double RadioNm(double feet, double otherFeet) => 1.23 * (Math.Sqrt(Math.Max(0, feet)) + Math.Sqrt(Math.Max(0, otherFeet)));
 
