@@ -269,6 +269,9 @@ def select_model(kind, uid, sections):
             match = re.search(r"(?:cal[_-]?|^|_)(\d+(?:\.\d+)?)(?:mm|in)", name)
             calibre = number(match[1]) if match else 30
             if "in" in name and "mm" not in name: calibre *= 25.4
+            # hn_cal_05in is a .50 round of 0.13 kg, not a 5-inch shell: no
+            # shell of an inch calibre from 3 inches up weighs under a kilogram.
+            if calibre >= 70 and 0 < number(general.get("mass")) < 1: calibre /= 10
             bands = [(8,1),(13,5),(21,40),(26,65),(35,90),(45,250),(60,1700),(80,2500),(110,3000),(135,4000),(160,8000),(500,20000)]
             value = next((p for c,p in bands if calibre <= c), 20000)
             return "projectile", value

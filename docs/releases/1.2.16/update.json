@@ -1,0 +1,172 @@
+{
+  "_comment": "MNO 1.2.16 as an update of the published MNO 1.2.15 Workshop item 3849057685. files: the 20 files 1.2.16 writes (0 of them new), with their SHA-256. delete: none. baseline: the 1.2.15 bytes of the ones it replaces.",
+  "format": 4,
+  "release": "1.2.16",
+  "item": "3849057685",
+  "over": "1.2.15",
+  "files": [
+    {
+      "path": "CREDITS.txt",
+      "sha256": "42d4bc1c9a24110fdaa9e824ce858a1a044080e68c05583248707994c73930f8"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "66d80c346ab0ac0156a2e11237255e6143ef1c383734fff00160a4790522912c"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "5ead7af5a530ad99dff62acfaddb2e8bc75a6bbe379076ef31ef2439e1eed3c2"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "b96ddd5454c3993bff0300733b956be1693c977036eaf82a7a29cdc82b68bce2"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "f74ee2c160839aec1e6fc2d2a2ed21df848da79fc0a4fc2a8d1bfc7540d48c9f"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "d7d60515f31fb201777932cfcb3b0caef78201023bca4b074b9bef9745e540d0"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+      "sha256": "ddbcb1cee58184fb3cd4e342ef3598c1b25336473fbe0c020ed199e616f7d0e8"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "7075bab15464412a12890f7a2fb8400f09937f6d00f0619300574ba56ee57004"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "e49f14d216bf4400859d667224092e1ace066b93507627925c550d70f40eae0c"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "8c0d6ba4fce6a05c8884ee1679beb5a771570d2ca0446683303aa0fdea68f4fb"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "ec12614b032af65e8793f554a7fa2ea448529394369c64f01fc2da985ac3237d"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "18638886874b475852595369ac7571e852b7dc091c9ad2b08d5e0da7b1ff2119"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "1bf95bf2593dd4e098cd285d490dcc13024227cf1b8423699e36227c3b87471a"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "96671c0fd73ae127f748979fdad99681f3cf6f1b96e5063f970db615f9d3e348"
+    },
+    {
+      "path": "vessels/ae_ao_teide.ini",
+      "sha256": "5f26a5edb3091788ffe8c2cc2c87bc7009d82022f1988fd7ad47c1345fa80b26"
+    },
+    {
+      "path": "vessels/ran_aor_supply.ini",
+      "sha256": "ce195e2615faee0499371edbf2f38fafd859ed3473ec5569494cab5a8483cafc"
+    },
+    {
+      "path": "vessels/rfn_aor_pashin.ini",
+      "sha256": "4274e504a3d8840ce47dd45c02fc89d598c58d9fb65843bdb76ee0a16fd12b2f"
+    },
+    {
+      "path": "vessels/usn_ao_t2.ini",
+      "sha256": "2fb8ed1ce10244f52ffa4f349f5535996fb372b8e8f53b3c148fbd235af3c508"
+    },
+    {
+      "path": "vessels/usn_tao_kaiser.ini",
+      "sha256": "f6f93ba8fdff585c7ae8d2869afe4a45caad14fb4894c30a69735467822a6763"
+    },
+    {
+      "path": "vessels/wp_vt_kazbek.ini",
+      "sha256": "c19a122134034bef5e7fd07b27c8018df56437271dd883732b5761c2927eec78"
+    }
+  ],
+  "delete": [],
+  "baseline": [
+    {
+      "path": "CREDITS.txt",
+      "sha256": "2418ecf1bf8fdec570b124865f2ced2cdf065796bb3b17f50d77bb456e5c9724"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "b61a68e885336f32da625f2eca32a127c4ed7c0908191918ffef92fb6fd70f4f"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "d5eda84f595c8b2c653b207c740c0c87a33697238a73d5d6a81fa6abbcc0fd5f"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "d539c191955a568ebb0476320d0464dccba50c9069a437a6e72b2a7992824133"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "c12e6362235679d78d9545f196aed4857cb4810ea46bf7dfd9b4fa1dcbcba3cf"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "e4c5be48bd870e8ebd3e6e057a982c97b3a450910f4920f7102cbd692c4c052e"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+      "sha256": "776925e20a823bb27dd6a804750defcaafe7ef588aab010c0d7556172616ac1d"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "82053cbc87a4a9c90451340d25f32b0f1a1d3c4102df360a38a9a7b3317ce9e7"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "7fea44bc7ce0a524343fdfc3ad48fca5c2868e03268a26d47cee50f9b1f7e337"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "a488d112a2da01b293c814662c66f1645f872ff80480542556238cd5cf1a9d20"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "9317025620ebd8c3a67d4203eaf99e883856c1eb54d16ed4bd74f3793bf6d087"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "da67fa0828e2f2750eb4b426817c205eb70549560c939eb774125aeed4b108e1"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "5960ad8f27fa28fb9508deee6b7e00f8fcd46fe8806018e05bd4baceae202cf7"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "4835d5bf554b2658faca27b1fa622c7170660a58010472e12cfbde5d6b3463b6"
+    },
+    {
+      "path": "vessels/ae_ao_teide.ini",
+      "sha256": "34127f72ad41e0bd6045899ca822a0a903886366cc03a237297674be92008cf1"
+    },
+    {
+      "path": "vessels/ran_aor_supply.ini",
+      "sha256": "951a55ca11b7f2455b5f9a88b43f7fb56f937f865114e95654b901fb0efa82eb"
+    },
+    {
+      "path": "vessels/rfn_aor_pashin.ini",
+      "sha256": "dcd3a3567960cd6128942182e0b8f143884df8f532cba0302399f8673cfd036d"
+    },
+    {
+      "path": "vessels/usn_ao_t2.ini",
+      "sha256": "fd02362366ac9e464579ee40a64dceb594895acc7e1b26d8887846bfab691cbb"
+    },
+    {
+      "path": "vessels/usn_tao_kaiser.ini",
+      "sha256": "e11fc8fac7b8efaf4fdf3bdcaf0fcd394753ab80d55a191bbfd60733fe393caf"
+    },
+    {
+      "path": "vessels/wp_vt_kazbek.ini",
+      "sha256": "47da844ba75dcc48d441b93a616eb087ac5bdbef4bfaf080099f2f9577dd866d"
+    }
+  ]
+}

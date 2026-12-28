@@ -408,8 +408,14 @@ def ammo_layers(ammo_id):
 CODEC = dict(encoding="utf-8", errors="surrogateescape")
 
 
+FIRE_PLACE = ("FirePosition=0,0.0.064,", "FirePosition=0,0.064,")
+
+
 def read(path):
-    return path.read_text(**CODEC)
+    text = path.read_text(**CODEC)
+    # The base game's T2 tanker and every hull made from it give a fire's place
+    # as "0,0.0.064,-0.21". The Spanish Navy mod corrected its Teide on 27 Dec 2026.
+    return text.replace(*FIRE_PLACE)
 
 
 def write(rel, text):

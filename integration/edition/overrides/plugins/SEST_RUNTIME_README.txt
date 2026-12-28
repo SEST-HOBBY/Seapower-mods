@@ -1,3 +1,21 @@
+MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.0)
+Missiles on a link of their author's own, such as Euromod's satellite link (Tomahawk Block IV
+and V, LRASM C-3, Harpoon Block II+ from aircraft, JSM and others), are left to it from launch
+to hit. In 1.2.15 MNO could turn them in the last part of the flight. If another mod guides
+every missile itself, MNO's network stays out of its way for that session, and the log names it.
+Global Command Operations, first use of nuclear weapons: in a Career, the admiral who commands
+the whole theatre can order it on the Nuclear page of F11, in two steps. It releases your side
+only and cannot be taken back (NuclearFirstUseRank=4 sets the rank, 0 to 5; 9 = never). The
+Theatre Commander's lock stays: locked until the war escalates.
+Global Command Operations, strikes on missile sites: ships, submarines and aircraft find the
+silos and launchers in range in their strike menus. A strike destroys some of them and closes
+the rest for up to 48 hours, a nuclear one for a month. The enemy strikes yours too
+(WorldMissileSiteStrikes=0 turns this off).
+Global Command Operations, tutorial: two lines on its first page were cut off at the edge.
+F11 cost window: the 0.50 inch rounds of the Hellenic Navy cost $5 each, not $4,000.
+Fires on the Teide, T2, Kaiser and Pashin tankers, the Kazbek and HMAS Supply burn where they
+should amidships.
+
 MNO 1.2.15 | WHAT CHANGED (Runtime 1.27.0)
 Global Command Operations, tutorial: "Tutorial" on the first page starts 14 short lessons off
 Crete, from the clock and the first battle to an air strike, a landing and the war will. After

@@ -229,6 +229,8 @@ def main():
         want = Path(src).read_bytes().replace(b"\r\n", b"\n")
         if Path(rel).stem in SUPPLIERS or Path(rel).stem in CLONES:
             want = UPSTREAM_BLOCK.sub(b"", want)
+            # The T2 tanker's fire whose place was no number, put right by the builder.
+            want = want.replace(*(part.encode("ascii") for part in builder.FIRE_PLACE))
         elif rel.startswith("vessels/"):
             # Store repairs are applied FORWARD to the upstream copy rather
             # than reversed out of the shipped one, because the reversal is
