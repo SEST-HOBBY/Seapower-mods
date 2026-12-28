@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using HarmonyLib;
 using SeaPower;
 using UnityEngine;
 
@@ -33,6 +34,11 @@ namespace Sest.RuntimeFixes;
 // the last update, as in the game. Its own seeker, jamming, decoys and hits stay
 // the game's. The same holds for every side.
 //
+// Other authors' guidance goes first. A missile with a link of its author's own
+// kind, such as Euromod's SATCOM (Tomahawk Block IV and V, LRASM C-3 and others),
+// is left alone. While another mod reckons for itself where missiles in flight
+// have their target (Euromod's Extended Guidance), this whole feature is off.
+//
 // No hook in the missile's own code: a look every 2 seconds of game time writes
 // the three values the game's own link writes. Nothing else goes into a save.
 // The time it takes goes into the log once a minute.
@@ -55,12 +61,13 @@ internal static class MissileNetwork
     private static readonly Dictionary<Taskforce, Side> sides = new Dictionary<Taskforce, Side>();
     private static readonly Stack<Side> spare = new Stack<Side>();
     private static readonly Dictionary<string, MissileNetworkRules.Family> families = new Dictionary<string, MissileNetworkRules.Family>(StringComparer.OrdinalIgnoreCase);
-    private static bool stopped, gathered;
+    private static bool stopped, gathered, alone;
+    private static MethodBase reckoning;
     private static double lastSeen, due;
 
     // For the log.
     private static readonly HashSet<int> told = new HashSet<int>(), untold = new HashSet<int>();
-    private static readonly HashSet<string> named = new HashSet<string>();
+    private static readonly HashSet<string> named = new HashSet<string>(), left = new HashSet<string>();
     private static long windowStart, ticks, worst;
     private static int looks, updates, mostMissiles;
     private static float largest;
@@ -76,6 +83,7 @@ internal static class MissileNetwork
         {
             string missing = Missing(native);
             if (missing != null) throw new MissingMemberException(missing);
+            reckoning = Api.Method(Api.Type(native, "SeaPower.Missile"), "CalcEstimatedTargetPosition", typeof(void));
             Api.Postfix(Api.Method(Api.Type(native, "SeaPower.GameMain"), "Update", typeof(void)), typeof(MissileNetwork), nameof(AfterUpdate), HarmonyId);
             Api.Log("network guidance installed: missiles with a link in flight follow their side's live contacts (" + MissileNetworkRules.Families.Length + " weapon families)");
         }
@@ -99,7 +107,7 @@ internal static class MissileNetwork
             (missile, "_lastKnownTargetVelocity"), (missile, "_wasInMissileGroup"), (missile, "GroupWingman"),
             (unit, "_taskforce"), (unit, "_type"), (unit, "_geoPosition"), (unit, "UnityVelocityVector"), (unit, "PlottingTable"), (unit, "IsDestroyed"), (unit, "IsAirUnit"), (unit, "UniqueID"), (unit, "isSubmerged"),
             (seeker, "_guidanceType"), (seeker, "_lockedOnTarget"), (seeker, "_lockedOnCountermeasure"), (seeker, "isActive"),
-            (rounds, "_ammunitionFileName"), (rounds, "_midCourseCorrection"), (rounds, "CanFinishOnOwnSeeker"),
+            (rounds, "_ammunitionFileName"), (rounds, "_midCourseCorrection"), (rounds, "CanFinishOnOwnSeeker"), (missile, "CalcEstimatedTargetPosition"),
             (vehicle, "HasLiveTrack"), (vehicle, "DetectingSensors"), (table, "LocalVehicles"),
             (T("ReactionTime"), "DatalinkTier"), (T("ReactionTime"), "IsDatalinkSource"), (T("ObjectsManager"), "_listOfAllWeapons"), (T("ObjectsManager"), "_listOfAllUnits"),
             (T("GameTime"), "missionElapsedTime"), (T("SensorEcho"), "_objectBase"), (T("GeoPosition"), "ToUnity")
@@ -128,7 +136,7 @@ internal static class MissileNetwork
     {
         double now = GameTime.missionElapsedTime;
         // Another battle, or a save loaded.
-        if (now < lastSeen) due = 0;
+        if (now < lastSeen) { due = 0; alone = false; }
         lastSeen = now;
         if (now < due) return;
         due = now + MissileNetworkRules.Every;
@@ -152,6 +160,12 @@ internal static class MissileNetwork
             if (!(weapons[i] is Missile missile) || missile == null || missile.IsDestroyed || missile._ap == null || missile._seeker == null) continue;
             var family = FamilyOf(missile._ap._ammunitionFileName);
             if (family == null) continue;
+            if (MissileNetworkRules.AuthorsOwnLink(missile._ap._midCourseCorrection.Index))
+            {
+                if (left.Add(missile._ap._ammunitionFileName)) Api.Log("network guidance: " + missile._ap._ammunitionFileName + " has a link of its author's own (" + missile._ap._midCourseCorrection + ") and is left to it");
+                continue;
+            }
+            if (!Alone()) return 0;
             missiles++;
             if (!Wants(missile, out ObjectBase target)) continue;
             if (!gathered) Gather();
@@ -166,6 +180,21 @@ internal static class MissileNetwork
         foreach (var side in sides.Values) { side.Clear(); spare.Push(side); }
         sides.Clear();
         return missiles;
+    }
+
+    // Whether no other mod guides missiles in flight. Asked with the first such
+    // missile of a battle, when every mod has long started.
+    private static bool Alone()
+    {
+        if (alone) return true;
+        string other = MissileNetworkRules.OtherGuidance(Harmony.GetPatchInfo(reckoning)?.Owners);
+        if (other != null)
+        {
+            stopped = true;
+            Api.Log("network guidance off: another mod guides missiles in flight (" + other + "), and they are left to it");
+            return false;
+        }
+        return alone = true;
     }
 
     private static MissileNetworkRules.Family FamilyOf(string id)

@@ -33,7 +33,7 @@ internal static class WorldNuclear
     private static bool ours; // inside our own launch for an AI side
     internal static bool LandSites = true; // WorldLandMissiles in sest_runtime.ini
 
-    private sealed class Strike { internal object Salvo, Spec; internal double Power; internal int Landed = -1; }
+    private sealed class Strike { internal object Salvo, Spec; internal double Power; internal int Landed = -1, Destroyed; internal MissileSite Site; }
     private static Strike current;
 
     private static FieldInfo strikesState, strikesCatalog, simState, simStrikes, definitionField, definitionId, now, playerSide, taskForces, squadrons, bases, baseId, baseName, baseKind;
@@ -137,6 +137,7 @@ internal static class WorldNuclear
         Api.Postfix(loadAircraft, typeof(WorldNuclear), nameof(AfterAircraft), HarmonyId);
         Api.Postfix(seaStrikes, typeof(WorldNuclear), nameof(AfterMenu), HarmonyId);
         Api.Log("GCO nuclear rules installed: nuclear missiles are locked until a side is losing badly or is hit first");
+        NuclearAuthority.Install(a);
         if (LandSites) LandMissiles.Install(a);
     }
 
@@ -149,6 +150,16 @@ internal static class WorldNuclear
     internal static string Name(object b) => baseName.GetValue(b) as string;
 
     // For LandMissiles.cs.
+    internal static object StateOf(object strikes) => strikesState.GetValue(strikes);
+    internal static object StateIn(object sim) => simState.GetValue(sim);
+    internal static object Strikes(object sim) => simStrikes.GetValue(sim);
+    internal static bool InWorld(object state) => World(state);
+    internal static bool IsNuclear(string round) => Nuclear(round);
+    internal static bool Armed(object state, string side) => Carriers(state, side).Count > 0 || LandMissiles.Any(state, side);
+    // The nuclear missiles that got through, where such a strike is arriving; else null.
+    internal static int? Landing(double weight) => current == null ? (int?)null : current.Landed = (int)Math.Round(weight / NuclearRules.Weight);
+    internal static void Destroyed(int missiles) { if (current != null) current.Destroyed = missiles; }
+
     internal static object Definition(object state) => definitionField.GetValue(state);
     internal static object Catalog(object sim) => strikesCatalog.GetValue(simStrikes.GetValue(sim));
     internal static object Spec(object catalog, string round) => weaponOf.Invoke(catalog, new object[] { round });
@@ -259,12 +270,14 @@ internal static class WorldNuclear
             string target = salvoBase.GetValue(__0) as string, side = salvoSide.GetValue(__0) as string;
             object state = strikesState.GetValue(__instance);
             string owner = target == null ? null : ownerOf.Invoke(state, new object[] { target }) as string;
-            if (target != null && (owner == null || owner == side)) return; // DCM: nothing struck
+            var site = target == null && MissileSiteStrikes.On ? MissileSite.Of((int)salvoSite.GetValue(__0)) : null;
+            if (site != null) owner = LandMissiles.SideOf(state, site.Nation);
+            if ((target != null || site != null) && (owner == null || owner == side)) return; // DCM: nothing struck
             object spec = weaponOf.Invoke(strikesCatalog.GetValue(__instance), new object[] { round });
             if (spec == null) return;
             // DCM weighs a strike by the round's Power, which for a carrier of
             // separate warheads is 0. Set for this arrival only.
-            __state = current = new Strike { Salvo = __0, Spec = spec, Power = (double)specPower.GetValue(spec) };
+            __state = current = new Strike { Site = site, Salvo = __0, Spec = spec, Power = (double)specPower.GetValue(spec) };
             specPower.SetValue(spec, NuclearRules.Weight);
         }
         catch (Exception ex) { Stop(ex); }
@@ -320,7 +333,7 @@ internal static class WorldNuclear
             string by = (string)salvoSide.GetValue(s.Salvo), on = CampaignScore.Other(by);
             int fired = (int)salvoCount.GetValue(s.Salvo), landed = s.Landed < 0 ? fired : s.Landed;
             object b = salvoBase.GetValue(s.Salvo) is string id ? baseOf.Invoke(state, new object[] { id }) : null;
-            string where = b == null ? "a target ashore" : Name(b);
+            string where = s.Site?.Name ?? (b == null ? "a target ashore" : Name(b));
             DateTime at = Now(state);
             bool first = false, released = false;
             WorldScore.Change(state, score =>
@@ -336,12 +349,13 @@ internal static class WorldNuclear
             string hit = landed == 0 ? (fired == 1 ? "it was shot down" : "all were shot down") : landed + " of " + fired + " got through";
             Tell(state, (mine ? "Our nuclear strike on " : "The enemy's nuclear strike on ") + where + ": " + hit + ". " +
                 (landed > 0 && b != null ? "The base is out for about a month. " : "") +
+                (s.Destroyed > 0 ? s.Destroyed + (s.Destroyed == 1 ? " missile was" : " missiles were") + " destroyed there. " : "") +
                 (mine ? "Expect an answer in kind." : released ? "Our own nuclear missiles are released. " + How(state, on) + "." : "Our nuclear missiles stay released."), alert, stopAttacked);
         }
         catch (Exception ex) { Stop(ex); }
     }
 
-    private static string How(object state, string side) => "Order them from the menu of a ballistic missile submarine at sea" + (LandMissiles.Any(state, side) ? ", or from the silos and launchers ashore with F11, Nuclear" : "");
+    internal static string How(object state, string side) => "Order them from the menu of a ballistic missile submarine at sea" + (LandMissiles.Any(state, side) ? ", or from the silos and launchers ashore with F11, Nuclear" : "");
 
     private static void Will(object state, string side, double amount, string why)
     {
@@ -384,6 +398,12 @@ internal static class WorldNuclear
     {
         if (NuclearRules.Never) return;
         var rules = Rules(state);
+        string his = playerSide.GetValue(state) as string;
+        if (!rules.Authority && !rules.Open(his) && NuclearAuthority.May(state) && Armed(state, his))
+        {
+            WorldScore.Change(state, s => s.Nuclear.Authority = true);
+            Tell(state, "Your rank now lets you order the first use of nuclear weapons: F11, Nuclear. The first use costs score and nearly every neutral friend, and the enemy will answer.", notice);
+        }
         foreach (string side in new[] { CampaignScore.Blue, CampaignScore.Red })
             if (!rules.Open(side) && Losing(state, side) && (Carriers(state, side).Count > 0 || LandMissiles.Any(state, side) || !Player(state, side) && Boats(sim, state, side).Any()))
             {
@@ -395,7 +415,10 @@ internal static class WorldNuclear
         foreach (var due in rules.Due.Where(d => d.At <= at).ToList())
         {
             int sent = Launch(sim, state, due.Side, due.Missiles);
-            if (sent > 0 || at > due.At.AddHours(NuclearRules.PatienceHours))
+            // Its sites were struck and there is no submarine: the answer waits for them.
+            if (sent == 0 && LandMissiles.Again(state, due.Side) is DateTime again && again > at && again <= at.AddHours(MissileSite.ShutMost))
+                WorldScore.Change(state, s => due.At = again);
+            else if (sent > 0 || at > due.At.AddHours(NuclearRules.PatienceHours))
                 WorldScore.Change(state, s => s.Nuclear.Due.Remove(due));
             if (sent > 0) return; // one strike an hour
         }
@@ -474,8 +497,8 @@ internal static class WorldNuclear
         finally { ours = false; }
     }
 
-    internal static void Warn(object state, int n, object b) =>
-        Tell(state, "Early warning: " + n + (n == 1 ? " ballistic missile" : " ballistic missiles") + " launched at " + Name(b) + ". Nuclear warheads are likely.", alert, stopInbound);
+    internal static void Warn(object state, int n, string where) =>
+        Tell(state, "Early warning: " + n + (n == 1 ? " ballistic missile" : " ballistic missiles") + " launched at " + where + ". Nuclear warheads are likely.", alert, stopInbound);
 
     private static int From(object strikes, object state, object group, List<object> targets, int missiles)
     {
@@ -484,7 +507,7 @@ internal static class WorldNuclear
             int n = Math.Min(missiles, ((Dictionary<string, int>)loadInReach.Invoke(strikes, new[] { group, b })).Values.Sum());
             if (n <= 0) continue;
             if (fire.Invoke(strikes, new[] { group, b, n, null, null }) != null) return 0; // this group cannot fire
-            Warn(state, n, b);
+            Warn(state, n, Name(b));
             return n;
         }
         return 0;
@@ -525,7 +548,8 @@ internal static class WorldNuclear
         All(ships.GetValue(group)).Any(h => ((Dictionary<string, int>)hullAmmo.GetValue(h)).Any(a => a.Value > 0 && Nuclear(a.Key)));
 
     private static string LockWords(object state) => NuclearRules.Never ? "They stay locked on both sides: NuclearRelease=0 in sest_runtime.ini." :
-        "They are released when the enemy uses his first, or when our war will is down to " + Math.Round(NuclearRules.LosingShare * 100) + " % of what it was and below the enemy's.";
+        "They are released when the enemy uses his first, or when our war will is down to " + Math.Round(NuclearRules.LosingShare * 100) + " % of what it was and below the enemy's." +
+        (NuclearAuthority.May(state) ? " Your rank lets you release them yourself: F11, Nuclear." : NuclearAuthority.Words(state) is string rank ? " In a Career you can release them yourself from the rank of " + rank + "." : "");
 
     private static string CostWords(object state, string side)
     {
@@ -541,7 +565,7 @@ internal static class WorldNuclear
         if (stopped || willOn == null || !(Rules(state) is NuclearRules rules)) return lines;
         string enemy = CampaignScore.Other(side);
         lines.Add("#NUCLEAR WEAPONS  |  OURS " + (rules.Open(side) ? "RELEASED" : "LOCKED") + "  |  THE ENEMY'S " + (rules.Open(enemy) ? "RELEASED" : "LOCKED"));
-        lines.Add(rules.Open(side) ? (rules.Why[side] == NuclearRules.Hit ? "Ours were released when the enemy used his. " : "Ours were released because we were losing the war. ") + CostWords(state, side) : LockWords(state));
+        lines.Add(rules.Open(side) ? (rules.Why[side] == NuclearRules.Hit ? "Ours were released when the enemy used his. " : rules.Why[side] == NuclearRules.Ordered ? "You released ours. " : "Ours were released because we were losing the war. ") + CostWords(state, side) : LockWords(state));
         return lines;
     }
 }

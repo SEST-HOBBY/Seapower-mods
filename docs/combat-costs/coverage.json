@@ -961,13 +961,13 @@
         "Category": "Gun"
       },
       "hn_cal_05in": {
-        "WeaponCosts": "4000",
-        "CurrentYearCost": "4000",
+        "WeaponCosts": "5",
+        "CurrentYearCost": "5",
         "Category": "Gun"
       },
       "hn_cal_05in_api": {
-        "WeaponCosts": "4000",
-        "CurrentYearCost": "4000",
+        "WeaponCosts": "5",
+        "CurrentYearCost": "5",
         "Category": "Gun"
       },
       "hn_cal_20mm_lionfish": {
@@ -59583,14 +59583,14 @@
       "source": null,
       "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
       "fields": {
-        "WeaponCosts": "4000",
-        "CurrentYearCost": "4000",
+        "WeaponCosts": "5",
+        "CurrentYearCost": "5",
         "Category": "Gun"
       },
       "completion": {
         "model": "projectile",
-        "historical": "4000",
-        "current": "4000",
+        "historical": "5",
+        "current": "5",
         "category": "Gun",
         "source": null,
         "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
@@ -59598,8 +59598,8 @@
         "historical_year": 2026,
         "historical_basis": "2026 replacement proxy; IOC unknown",
         "confidence": "rough model",
-        "current_low": "2000",
-        "current_high": "8000",
+        "current_low": "3",
+        "current_high": "10",
         "disposition": "counted"
       },
       "field_methods": {
@@ -59625,14 +59625,14 @@
       "source": null,
       "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
       "fields": {
-        "WeaponCosts": "4000",
-        "CurrentYearCost": "4000",
+        "WeaponCosts": "5",
+        "CurrentYearCost": "5",
         "Category": "Gun"
       },
       "completion": {
         "model": "projectile",
-        "historical": "4000",
-        "current": "4000",
+        "historical": "5",
+        "current": "5",
         "category": "Gun",
         "source": null,
         "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
@@ -59640,8 +59640,8 @@
         "historical_year": 2026,
         "historical_basis": "2026 replacement proxy; IOC unknown",
         "confidence": "rough model",
-        "current_low": "2000",
-        "current_high": "8000",
+        "current_low": "3",
+        "current_high": "10",
         "disposition": "counted"
       },
       "field_methods": {
@@ -97591,8 +97591,8 @@
         "path": "mods-source/3842577610/ammunition/hn_cal_05in.ini",
         "category": "Gun",
         "type": "Projectile",
-        "historical": "4000",
-        "current": "4000",
+        "historical": "5",
+        "current": "5",
         "field_methods": {
           "historical": "rough model",
           "current": "rough model"
@@ -97603,8 +97603,8 @@
         },
         "completion": {
           "model": "projectile",
-          "historical": "4000",
-          "current": "4000",
+          "historical": "5",
+          "current": "5",
           "category": "Gun",
           "source": null,
           "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
@@ -97612,15 +97612,15 @@
           "historical_year": 2026,
           "historical_basis": "2026 replacement proxy; IOC unknown",
           "confidence": "rough model",
-          "current_low": "2000",
-          "current_high": "8000",
+          "current_low": "3",
+          "current_high": "10",
           "disposition": "counted"
         },
         "disposition": "counted",
         "historical_basis": "2026 replacement proxy; IOC unknown",
         "historical_reference_year": 2026,
-        "current_low": "2000",
-        "current_high": "8000"
+        "current_low": "3",
+        "current_high": "10"
       },
       {
         "kind": "weapon",
@@ -97629,8 +97629,8 @@
         "path": "mods-source/3842577610/ammunition/hn_cal_05in_api.ini",
         "category": "Gun",
         "type": "Projectile",
-        "historical": "4000",
-        "current": "4000",
+        "historical": "5",
+        "current": "5",
         "field_methods": {
           "historical": "rough model",
           "current": "rough model"
@@ -97641,8 +97641,8 @@
         },
         "completion": {
           "model": "projectile",
-          "historical": "4000",
-          "current": "4000",
+          "historical": "5",
+          "current": "5",
           "category": "Gun",
           "source": null,
           "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
@@ -97650,15 +97650,15 @@
           "historical_year": 2026,
           "historical_basis": "2026 replacement proxy; IOC unknown",
           "confidence": "rough model",
-          "current_low": "2000",
-          "current_high": "8000",
+          "current_low": "3",
+          "current_high": "10",
           "disposition": "counted"
         },
         "disposition": "counted",
         "historical_basis": "2026 replacement proxy; IOC unknown",
         "historical_reference_year": 2026,
-        "current_low": "2000",
-        "current_high": "8000"
+        "current_low": "3",
+        "current_high": "10"
       },
       {
         "kind": "weapon",

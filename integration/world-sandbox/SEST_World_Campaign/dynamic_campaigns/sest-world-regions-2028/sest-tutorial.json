@@ -72,10 +72,10 @@
       "sub": "Lessons off the coast of Crete, then the whole war",
       "lines": [
         "You need no experience with dynamic campaigns. Every lesson explains itself.",
-        "Orders are handed to you one by one, and the enemy's fleets wait until you have finished.",
+        "Orders come to you one by one, and the enemy waits until you are done.",
         "Then the truce ends, and you can play the war on from there."
       ],
-      "count": "{n} short lessons in about an hour and a half. Saved games of your other wars are left alone."
+      "count": "{n} short lessons, about an hour and a half. Other saves are left alone."
     },
     "groups": {
       "gravely": "Surface Action Group Gravely",

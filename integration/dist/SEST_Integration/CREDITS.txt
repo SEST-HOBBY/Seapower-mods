@@ -381,7 +381,7 @@ listed whatever the percentage: they are still that author's.
        93%  vessels/usn_taoe_supply.ini from usn_aoe_sacramento.ini
        97%  vessels/wp_pb_don.ini
        95%  vessels/wp_vt_boris_chilikin.ini
-       94%  vessels/wp_vt_kazbek.ini
+       93%  vessels/wp_vt_kazbek.ini
 
   Red Storm Arsenal  (workshop 3413868677)
        96%  aircraft/usaf_b-52o.ini

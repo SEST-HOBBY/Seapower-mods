@@ -9,7 +9,9 @@ There is no `AnchorChain.dll` in the folder. Under Keel, Anchor Chain mods run a
 
 MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKeel.dll. Keel finds the preparer through assembly metadata and calls it by reflection with BCL types only. MNO Compat finds Keel's `SeaPowerKeel.Keel.SourceOf` by reflection.
 
-Published as item 3857664985; version 1.2.4 went up on 26 December 2026 (`docs/releases/1.2.11`) with 53 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
+Published as item 3857664985; version 1.2.5 went up on 27 December 2026, 23:15 UTC (`docs/releases/1.2.15`) with 57 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
+
+New in 1.2.5: the same four parts of the pack of 27 December 2026 (21:40 UTC) on the beta. Their shared start guard now also looks for `CombatCosts.dll` beside the image, one more place that reads the file's own location; every site MNO rewrites is as before. Without it Enhanced Decoy, Missile Control and Test Range report an error at the start and Multi-Stage Missiles' chaff rounds have two members missing. The earlier hashes stay claimed.
 
 New in 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range of the Euromod Anchorchain Expansion Pack of 26 December 2026 on the beta. The earlier hashes stay claimed.
 

@@ -1,0 +1,9 @@
+Modern Naval Operations 1.2.16 | Hot fixes: Euromod's satellite missiles, first nuclear use by rank, strikes on missile sites
+- Euromod's satellite-guided missiles (Tomahawk Block IV and V, LRASM C-3 and others) are left entirely to Euromod's own guidance. In 1.2.15 MNO could turn them in the last part of the flight.
+- GCO nuclear weapons: in a Career, the admiral who commands the whole theatre (rank Force Commander) can order the first use, on the Nuclear page of F11, in two steps. It opens your side only, and it cannot be taken back. For the Theatre Commander the lock stays until the war escalates.
+- GCO missile sites can be attacked: ships, submarines and aircraft find the silos and launchers in range in their strike menus. A strike destroys some of them and closes the rest for up to 48 hours, a nuclear one for a month. The enemy strikes your sites too.
+- Switches in plugins\sest_runtime.ini: NuclearFirstUseRank (0 to 5, 9 = never) and WorldMissileSiteStrikes.
+- GCO tutorial: two lines on its first page were cut off at the edge.
+- F11: the Hellenic Navy's 0.50 inch rounds cost $5 each, not $4,000.
+- Fires on the tankers Teide, T2, Kaiser and Pashin, the Kazbek and HMAS Supply burn amidships, where they should.
+- What to do: nothing. The mods, the load order and MNO Loader are the same as with 1.2.15, and running campaigns continue.
