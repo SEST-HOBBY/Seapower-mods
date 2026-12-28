@@ -308,6 +308,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Default on: WorldLandMissiles=0 leaves nuclear missiles there to
 			// the submarines, without silos and launchers ashore (LandMissiles.cs).
 			WorldNuclear.LandSites = Policy.TextOption(lines, "WorldLandMissiles", "1") == "1";
+			// Default 4, the admiral with the whole theatre: the rank (0 to 5)
+			// from which a Career commander may order the first use of nuclear
+			// weapons; 9 = never (NuclearAuthority.cs).
+			if (int.TryParse(Policy.TextOption(lines, "NuclearFirstUseRank", "4"), out int firstUse)) NuclearRules.FirstUseRank = firstUse;
+			// Default on: WorldMissileSiteStrikes=0 leaves the missile sites
+			// ashore out of every strike menu, and out of the enemy's aim
+			// (MissileSiteStrikes.cs).
+			MissileSiteStrikes.Wanted = Policy.TextOption(lines, "WorldMissileSiteStrikes", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
