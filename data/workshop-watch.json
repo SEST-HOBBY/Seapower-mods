@@ -1499,7 +1499,7 @@
   "land_units/airbase_us": {
    "unit": "airbase_us",
    "supplier": "3592460366",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 2,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway.ini",
@@ -2744,10 +2744,10 @@
    "unit": "plaaf_j-16",
    "supplier": "3812111085",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/plaaf_j-16_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/plaaf_j-16_navy_SEST.ini"
    ]
   },
   "aircraft/plaaf_j-16d": {
@@ -6836,8 +6836,9 @@
    "unit": "plaaf_kab-1500kr",
    "supplier": "3812111085",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft_overwrite/plaaf_j-16_navy_SEST.ini",
     "ammunition_overwrite/plaaf_kab-1500kr_SEST_stat.ini"
    ]
   },
@@ -20906,7 +20907,7 @@
   "land_units/wp_s-500_40n6_tel": {
    "unit": "wp_S-500_40n6_tel",
    "supplier": "3496055699",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 2,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",

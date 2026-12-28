@@ -90,6 +90,10 @@ ALLOW = {
         "whole-file override of a workshop aircraft. Surfaced by the SEST "
         "Banda vignettes, which field the Biak airfield this aircraft flies "
         "from; latent in every mission that does",
+    ("plaaf_j-16 (3812111085/aircraft)", "|KAB-1500c"):
+        "the same case mismatch, put right by SEST Collection Fixes' #!extend "
+        "(NAVY_KEYS in its builder), which this check does not read; "
+        "tools/tests/test_own_units.py holds it to that",
     "plan_j-15d (3486502935/aircraft)":
         "upstream writes |KH-31 against its own Kh-31Positions key - a case "
         "mismatch worth at most a ~17 cm seat offset on two YJ-91s; not worth "

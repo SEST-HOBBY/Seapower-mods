@@ -112,14 +112,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-251 of the unit files here are another author's file with
+249 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 251 below
+every file of its kind in the collection, and the 249 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -316,9 +316,6 @@ listed whatever the percentage: they are still that author's.
   J-20 (歼-20 威龙)  (workshop 3591563716)
       100%  aircraft/plaaf_j-20a.ini
 
-  Modern Chinese Airbase (Large)  (workshop 3631042692)
-       99%  land_units/pla_airbase_modern.ini
-
   Modern PLAN Systems  (workshop 3775128499)
       100%  ammunition/plan_48n6e1.ini
       100%  ammunition/plan_cj-10.ini
@@ -333,9 +330,6 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/plan_yj-19.ini
       100%  ammunition/plan_yj-20.ini
       100%  ammunition/plan_yj-62.ini
-
-  Modern Russian Airbase (Large)  (workshop 3629269283)
-       99%  land_units/wp_airbase_modern.ini
 
   Modern US Navy  (workshop 3390330875)
        93%  ammunition/sest_agr-30_pod19.ini from usn_lau-3a_apache.ini

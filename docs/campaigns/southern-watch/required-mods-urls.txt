@@ -1,6 +1,6 @@
 Southern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-151 items, in canonical load order. NOT the Workshop item's
+147 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -120,7 +120,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3729578404    # PLA Sheny
 https://steamcommunity.com/sharedfiles/filedetails/?id=3729579342    # PLA Sukhoi Su-27UBK
 https://steamcommunity.com/sharedfiles/filedetails/?id=3796113927    # RQ-180 White Bat Airframe
 https://steamcommunity.com/sharedfiles/filedetails/?id=3392434750    # SA-21/S-400 SAM
-https://steamcommunity.com/sharedfiles/filedetails/?id=3496055699    # S-500
 https://steamcommunity.com/sharedfiles/filedetails/?id=3524446392    # S-350 Vityaz
 https://steamcommunity.com/sharedfiles/filedetails/?id=3673250557    # SAAB AEW&C PACK
 https://steamcommunity.com/sharedfiles/filedetails/?id=3461519690    # SCUD-B
@@ -151,9 +150,6 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3470643173    # Type 12 S
 https://steamcommunity.com/sharedfiles/filedetails/?id=3571718093    # Road Mobile ICBMs (Topol-M, DF-41)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3603306548    # Russian Ground Enhancement Series 1: Artillery
 https://steamcommunity.com/sharedfiles/filedetails/?id=3603367264    # NATO Ground Enhancement Series 2: Artillery
-https://steamcommunity.com/sharedfiles/filedetails/?id=3631042692    # Modern Chinese Airbase (Large)
-https://steamcommunity.com/sharedfiles/filedetails/?id=3629269283    # Modern Russian Airbase (Large)
-https://steamcommunity.com/sharedfiles/filedetails/?id=3592460366    # Modern US Airbase
 https://steamcommunity.com/sharedfiles/filedetails/?id=3732654992    # THE REDFOR MOD
 https://steamcommunity.com/sharedfiles/filedetails/?id=3758943352    # French Air Force
 https://steamcommunity.com/sharedfiles/filedetails/?id=3812111085    # PLAAF Aircraft Pack
