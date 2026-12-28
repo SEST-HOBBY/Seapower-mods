@@ -66,16 +66,16 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 | `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
 | `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
 
-### MNO 1.2.16 with hotfix 1 (28 December 2026)
+### MNO 1.2.16 with hotfix 2 (prepared 28 December 2026)
 
 SDK 8.0.428. MNO Loader stays 1.2.5. Record: `docs/releases/1.2.16/build-receipt.json`.
-The first 1.2.16 upload, without the hotfix, was built from commit `4f8b3fe00`.
+The first 1.2.16 upload was built from commit `4f8b3fe00`, hotfix 1 from `95ed04e9f`.
 
 | File | SHA-256 |
 |---|---|
-| `plugins/SEST.RuntimeFixes.dll` | `204b910c31c005cc8747d59f92059f1693bb0cc9347033f1b868af936b96bb52` |
-| `plugins/SEST.ContactsFix.dll` | `19542966920d9a73332eca83044319b4c8759c241148b0494102552b518da990` |
-| `plugins/SEST.IdentifyDataPaths.dll` | `8c201f95b249dca7641f060fbb6b176fa083396d8e70f7e07d035677d292d4ba` |
+| `plugins/SEST.RuntimeFixes.dll` | `9299e898a1fd2a63d9ebed5ca2aa4bc2cee1ab29eac2df9edef018565580513d` |
+| `plugins/SEST.ContactsFix.dll` | `0abf417f464c49c22531b4ed4e6e80586a1bb8c0c4c77b13933f80f95de38110` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `580e9bb020a13a207e3b0f7c670a63a6724d49f0fca0af1c0356bd877954713e` |
 
 ### MNO 1.2.15 (published 27 December 2026)
 
