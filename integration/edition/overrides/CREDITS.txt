@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.16: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
+MODERN NAVAL OPERATIONS 1.2.17: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -117,14 +117,14 @@ round of US Army Long Range Fires (workshop 3854695894).
 The *_SEST_nuclear.ini files set blast values only and copy no
 author file.
 
-391 of the unit files here are another author's file with
+389 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 391 below
+every file of its kind in the collection, and the 389 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -415,9 +415,6 @@ listed whatever the percentage: they are still that author's.
   Kirov-class (Pyotr Velikiy Upgrade)  (workshop 3406985435)
       100%  vessels/wp_rkr_kirov_improved.ini
 
-  Modern Chinese Airbase (Large)  (workshop 3631042692)
-       99%  land_units/pla_airbase_modern.ini
-
   Modern PLAN Systems  (workshop 3775128499)
       100%  ammunition/plan_48n6e1.ini
       100%  ammunition/plan_cj-10.ini
@@ -436,9 +433,6 @@ listed whatever the percentage: they are still that author's.
       100%  vessels/plan_956e_2019.ini
       100%  vessels/plan_956em_2005.ini
       100%  vessels/plan_956em_2026.ini
-
-  Modern Russian Airbase (Large)  (workshop 3629269283)
-       99%  land_units/wp_airbase_modern.ini
 
   Modern US Navy  (workshop 3390330875)
       100%  vessels/usn_lhd_wasp.ini

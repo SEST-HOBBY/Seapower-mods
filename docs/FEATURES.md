@@ -34,7 +34,7 @@ Land warfare in Global Command Operations comes with two Required Items since 1.
 
 ## Campaign play
 
-Global Command Operations has 275 bases, 390 forces and 67 patrols and land fronts in Korea, the High North, Karelia and the Baltic. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
+Global Command Operations has 275 bases, 392 forces and 67 patrols and land fronts in Korea, the High North, Karelia and the Baltic. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 
 | Action | Control |
 | --- | --- |
@@ -45,6 +45,7 @@ Global Command Operations has 275 bases, 390 forces and 67 patrols and land fron
 | MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
 | MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| Ranges from the right-click menu | Right-click your unit, or a contact whose class is reported: "Show ranges" puts its weapons, radars and sonars on the tactical map as rings, cut to the arcs they cover, until you untick them. Off while Better TacMap is on |
 | Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
 | Destroyed bases in every mission | A line in the mission when an air base, port, bridge, oil rig or other fixed site is destroyed or a runway is out, with whose it was and its name. The report at the end and a campaign's debrief list them too |
 | Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time. Messages about strikes open their report |
@@ -60,6 +61,7 @@ Global Command Operations has 275 bases, 390 forces and 67 patrols and land fron
 | Nuclear missiles ashore in GCO | F11 on the campaign map, Nuclear: the silos and mobile launchers of the United States, Russia and China, locked like the submarines' missiles until the war escalates; then choose site, target and number and press Launch twice; in a Career they come with the rank of admiral |
 | First nuclear use by rank | In a GCO Career, the rank that commands the theatre may release our nuclear missiles before the enemy uses his: F11, Nuclear, Release, two presses (`NuclearFirstUseRank`) |
 | Strikes on missile sites | Aircraft with a strike loadout, land-attack missiles and nuclear missiles can strike the enemy's silos and launchers from the same menus as a base: missiles there are destroyed and the rest cannot be fired for up to 48 hours. The enemy does the same to ours |
+| MNO's own modern air bases and S-500 | The modern American, Chinese and Russian air bases and the S-500 battery are MNO's own units on the game's models, with air groups of the 2020s and every loadout open. Missions and saved games keep them under the same names | Both, not yet played |
 | Learn GCO | Tutorial on GCO's first page: 14 lessons off Crete, one order at a time, then the whole war. It has its own saved games. Needs Dynamic Campaign Mod 1.0.7 |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |

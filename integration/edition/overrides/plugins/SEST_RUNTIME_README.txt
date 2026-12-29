@@ -1,4 +1,33 @@
-MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.1)
+MNO 1.2.17 | WHAT CHANGED (Runtime 1.28.3)
+The F-35As of Germany, Norway, the Netherlands, Poland, Denmark, Italy and Japan carry their
+missiles again. They stood on another F-35A on Steam than in our tests, so several loadouts
+came up empty. They now stand on the Block 4 F-35A of Euromod's Royal Australian Navy mod.
+MNO's own missiles show their names instead of file names.
+MNO has its own modern US, Chinese and Russian air bases and its own S-500, on the game's
+models. The ids are the old ones, so campaigns and saves go on.
+Modern Hellenic Air Force: C-130H, C-27J, Erieye and Super Puma in Global Command Operations,
+with F11 prices. The squadrons at Tanagra come with a new campaign.
+F11 prices for the new units of Royal Navy Expansion, THE REDFOR MOD, Russian Submarines and
+German Navy; Russia can buy the Oscar II refit 949AM in Global Command Operations.
+On the default game version supply ships can hand over the mods' own weapons, SM-6 and ESSM
+among them. Ballistic missiles are no longer handed over at sea.
+Right-click a unit and choose Show ranges to put its weapon, radar and sonar ranges on the
+tactical map.
+F11 in a campaign mission also shows the campaign's costs so far on each side's card, and its
+title now says that the rest is this mission. The original Combat Cost Tracker window no longer
+flashes up while a mission loads or closes.
+Eighteen Spanish and German warships have their measured hull sizes back on the beta.
+The battle's tactical map fills in the heaviest sea ice, which stayed dark in the far north.
+Nuclear weapons show one of the game's large explosions if Euromod's Anchorchain Expansion
+Pack is not installed.
+
+MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.2)
+Hotfix 2: a window moved out with R.A.T.S. Pop-Out Windows gets no larger than its monitor.
+A tactical map left popped out could grow until the graphics card was full, and loading a
+battle or the Encyclopedia then stood still (PopOutSizeLimit=0 turns the limit off).
+MNO's Formation Manager layout, the camera compass and the preparation checklist of GCO battles
+start again without Contact Log. They had stayed off since 1.2.14, when that mod left the
+Required Items (SEST UI Follow-up 1.6.1).
 Hotfix 1: R.A.T.S. Pop-Out Windows 2.2.0 of 28 December is reviewed. With the new version
 MNO's own pop-out support stayed off, so the F11 cost window and MNO's other windows could not
 be popped out into windows of their own. The new R.A.T.S. Rigging 1.1.1 and Sensor Views 0.7.0

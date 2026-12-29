@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -76,12 +77,14 @@ internal static class SeaIceMap
     private static DateTime gridDate, pendingDate;
     private static readonly IceLandCache landCache = new IceLandCache();
     private static int maskLand, maskAsked;
+    // per fill band at the last redraw: patches drawn, patches in the band, length of the path text, paths (diagnostics)
+    internal static readonly int[] FillPaths = new int[IceMapStyle.BandFloors.Length], FillKept = new int[IceMapStyle.BandFloors.Length], FillRings = new int[IceMapStyle.BandFloors.Length], FillChars = new int[IceMapStyle.BandFloors.Length];
     private static double projectGap = ProjectEvery, lastRedrawMs, maxRedrawMs, nextAttach;
     private static int attachTries;
     private static int maskNext;
     private static bool geometryReady;
     private static List<List<double[]>> edgeLines, heavyLines;
-    private static List<List<double[]>>[] fillBands;
+    private static List<EditorIceBlock>[] fillBands;
     private static double nextCheck, nextRegister, nextReport;
     private static int rebuilds, redraws, layerFailures;
 
@@ -317,6 +320,7 @@ internal static class SeaIceMap
                     "grid " + grid.Rows + " x " + grid.Cols + " at " + grid.CellLat.ToString("0.##", CultureInfo.InvariantCulture) + " x " + grid.CellLon.ToString("0.##", CultureInfo.InvariantCulture) + " deg, " +
                     grid.South.ToString("0.0", CultureInfo.InvariantCulture) + " to " + grid.North.ToString("0.0", CultureInfo.InvariantCulture) + "N, max " + Pct(grid.MaxPercent) + ", " + grid.IceCells + " ice cells" +
                     (grid.Land == null ? "" : ", land mask")) + (pending == null ? "" : "; next grid " + pending.Rows + " x " + pending.Cols + (pending.Land == null ? "" : ", mask " + maskNext + " of " + pending.Land.Length)) +
+                    "; fill patches drawn of made by band " + string.Join(", ", Enumerable.Range(0, FillKept.Length).Select(i => FillKept[i] + "/" + FillRings[i] + " (" + FillChars[i] + " chars, " + FillPaths[i] + " paths)")) +
                     "; " + rebuilds + " grid(s), " + redraws + " redraw(s), last " + lastRedrawMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms, max " + maxRedrawMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms; land cache " + landCache.Count + " (hits " + landCache.Hits + ", misses " + landCache.Misses + ")");
             }
         }
@@ -400,11 +404,11 @@ internal static class SeaIceMap
         var sw2 = Stopwatch.StartNew();
         var edges = IceMapGeometry.Contour(g, SeaIceBattle.EdgePercent);
         var heavies = SeaIceBattle.HeavyPercent > SeaIceBattle.EdgePercent ? IceMapGeometry.Contour(g, SeaIceBattle.HeavyPercent) : new List<List<double[]>>();
-        var bands = FillOn ? IceMapGeometry.Fill(g, SeaIceBattle.EdgePercent) : null;
+        var bands = FillOn ? EditorIce.Fill(g, SeaIceBattle.EdgePercent) : null;
         if (bands != null)
         {
             int verts = 0;
-            foreach (var b in bands) foreach (var ring in b) verts += ring.Count;
+            foreach (var b in bands) foreach (var block in b) foreach (var ring in block.Outline) verts += ring.Count;
             if (verts > IceMapGrid.MaxVertices)
             {
                 bands = null;
@@ -428,7 +432,8 @@ internal static class SeaIceMap
         internal string Placement;
         private Noesis.Panel host;
         private Noesis.Canvas canvas;
-        private readonly Noesis.Path[] fill = new Noesis.Path[IceMapStyle.BandFloors.Length];
+        // a band's paths: one, and more when its text would be long (EditorIce.Paths)
+        private readonly List<Noesis.Path>[] fill = new List<Noesis.Path>[IceMapStyle.BandFloors.Length];
         private Noesis.Path edge, heavy;
         private MapCursorNotes notes;
         private double probeX = double.NaN, probeY, probeX2, probeY2, width, height, originX, originY, lastProject = -1;
@@ -441,7 +446,7 @@ internal static class SeaIceMap
             var o = new Overlay { Map = map };
             o.canvas = new Noesis.Canvas { IsHitTestVisible = false, Visibility = Noesis.Visibility.Collapsed, Name = CanvasName };
             for (int i = 0; i < o.fill.Length; i++)
-                o.fill[i] = o.Path(null, 0, C(CampaignIceStyle.Fill, IceMapStyle.BandAlpha(i, SeaIceBattle.EdgePercent, Opacity)));
+                o.fill[i] = new List<Noesis.Path> { o.FillPath(i) };
             o.heavy = o.Path(CampaignIceStyle.HeavyLine, IceMapStyle.LineHeavyPx, default);
             o.edge = o.Path(CampaignIceStyle.EdgeLine, IceMapStyle.LineEdgePx, default);
             if (underUnits)
@@ -485,6 +490,8 @@ internal static class SeaIceMap
             return p;
         }
 
+        private Noesis.Path FillPath(int band) => Path(null, 0, C(CampaignIceStyle.Fill, IceMapStyle.BandAlpha(band, SeaIceBattle.EdgePercent, Opacity)));
+
         internal void Show(bool on)
         {
             var v = on ? Noesis.Visibility.Visible : Noesis.Visibility.Collapsed;
@@ -497,7 +504,7 @@ internal static class SeaIceMap
         {
             if (empty) return;
             empty = true;
-            foreach (var p in fill) p.Data = null;
+            foreach (var band in fill) foreach (var p in band) p.Data = null;
             edge.Data = heavy.Data = null;
             notes?.Refresh();
         }
@@ -524,7 +531,7 @@ internal static class SeaIceMap
         // under two fixed view points, the origin or the size shift: a pan,
         // zoom or globe turn), at most every 50 ms; a move inside that window
         // is drawn on the next frame after it.
-        internal bool Draw(IceMapGrid g, List<List<double[]>> edges, List<List<double[]>> heavies, List<List<double[]>>[] bands, double now, double gap, out double ms)
+        internal bool Draw(IceMapGrid g, List<List<double[]>> edges, List<List<double[]>> heavies, List<EditorIceBlock>[] bands, double now, double gap, out double ms)
         {
             ms = 0;
             double vw = Map.ActualWidth, vh = Map.ActualHeight;
@@ -549,10 +556,21 @@ internal static class SeaIceMap
             };
             for (int i = 0; i < fill.Length; i++)
             {
-                if (bands == null) { fill[i].Data = null; continue; }
-                var data = new StringBuilder();
-                foreach (var ring in bands[i]) IceMapGeometry.AppendRing(data, ring, project, jump);
-                fill[i].Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString());
+                // one path per band held the heaviest ice's text over the whole view, and at 81.5N that band
+                // was not drawn at all (24 Dec 2026): outlines without inner sides, in paths of bounded length
+                int kept = 0;
+                var texts = bands == null ? new List<string>() : EditorIce.Paths(bands[i], project, jump, out kept);
+                while (fill[i].Count < texts.Count)
+                {
+                    var more = FillPath(i);
+                    // under the lines, like the first
+                    canvas.Children.Remove(more);
+                    canvas.Children.Insert(0, more);
+                    fill[i].Add(more);
+                }
+                for (int k = 0; k < fill[i].Count; k++)
+                    fill[i][k].Data = k < texts.Count ? new Noesis.StreamGeometry(texts[k]) { FillRule = Noesis.FillRule.Nonzero } : null;
+                FillKept[i] = kept; FillRings[i] = bands == null ? 0 : bands[i].Count; FillChars[i] = texts.Sum(t => t.Length); FillPaths[i] = texts.Count;
             }
             var ed = new StringBuilder();
             foreach (var l in edges) StormMapGeometry.AppendPolyline(ed, l, project, jump);

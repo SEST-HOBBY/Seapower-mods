@@ -1726,6 +1726,14 @@ static class SeaIceTests
         // Fill.
         var bands = IceMapGeometry.Fill(g, 15);
         {
+            // a ring whose points "project" to infinity is left out and writes nothing (two infinities in a row pass the jump test)
+            var far = new List<double[]> { new[] { 80.0, 10.0 }, new[] { 80.0, 11.0 }, new[] { 80.2, 11.0 }, new[] { 80.2, 10.0 }, new[] { 80.0, 10.0 } };
+            var text = new System.Text.StringBuilder();
+            Check(!IceMapGeometry.AppendRing(text, far, (double la, double lo, out double x, out double y) => { x = double.PositiveInfinity; y = 5; return true; }, 500) && text.Length == 0, "map fill: a ring at infinity is left out");
+            Check(!IceMapGeometry.AppendRing(text, far, (double la, double lo, out double x, out double y) => { x = 3e7; y = 5; return true; }, 500) && text.Length == 0, "map fill: a ring millions of pixels away is left out");
+            Check(IceMapGeometry.AppendRing(text, far, (double la, double lo, out double x, out double y) => { x = lo * 20; y = -la * 20; return true; }, 500) && text.Length > 0 && !text.ToString().Contains("Infinity") && !text.ToString().Contains("NaN"), "map fill: an ordinary ring is drawn");
+        }
+        {
             // 24 Dec 2026: no fill ring runs on for more than MaxRunDegrees of longitude (a ring is drawn only
             // when all of it projects, so a ring along a whole row of heavy pack was left out), and cutting
             // the runs loses no cell: the March pack north of Svalbard, as in the PC test at 81.5N 38E
@@ -2330,7 +2338,7 @@ static class SeaIceTests
         Check(Index(tick, i => Calls(i, "Sest.RuntimeFixes.SeaIceMap", "TryEnsureLayer")) >= 0, "the Layers menu entry is retried from every tick, not only on a grid rebuild");
         Check(tick.Body.Instructions.Count(i => Field(i, Code.Stsfld, "Sest.RuntimeFixes.SeaIceMap", "attachTries") && i.Previous != null && i.Previous.OpCode.Code == Code.Ldc_I4_0) >= 2,
               "the attach retry count starts again for each tactical map and after an attach succeeds (ten tries per map, not per session)");
-        var hoverM = map.NestedTypes.Single(t => t.Name == "Overlay").Methods.Single(m => m.Name == "OnMove");
+        var hoverM = map.NestedTypes.Single(t => t.Name == "Overlay").Methods.Single(m => m.Name == "Note");
         Check(Index(hoverM, i => Calls(i, "Sest.RuntimeFixes.IceMapStyle", "BattlePercent")) >= 0 && Index(hoverM, i => Calls(i, "Sest.RuntimeFixes.IceMapGeometry", "Sample")) < 0, "the readout reads the battle's tile value, not the drawn grid");
         Check(Index(hoverM, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.SeaIceBattle", "ShipsOn")) >= 0 && Index(hoverM, i => Field(i, Code.Ldsfld, "Sest.RuntimeFixes.SeaIceBattle", "SubsOn")) >= 0, "the readout follows SeaIceShips / SeaIceSubmarines");
         var render = map.Methods.Single(m => m.Name == "AfterMapRender");
@@ -2339,7 +2347,7 @@ static class SeaIceTests
         Check(attach.Body.ExceptionHandlers.Any(h => h.HandlerType == ExceptionHandlerType.Catch), "drawing inside the map falls back to over the map when the insert throws");
         var mask = map.Methods.Single(m => m.Name == "AdvanceMask");
         Check(Index(mask, i => Calls(i, "Sest.RuntimeFixes.IceLandCache", "TryGet")) >= 0 && Index(mask, i => Calls(i, "Sest.RuntimeFixes.IceLandCache", "TryGet")) < Index(mask, i => Calls(i, "SeaPower.TerrainUtils", "GetHeightAt")), "land heights come from the cache first");
-        Check(Index(mask, i => Field(i, Code.Stsfld, "Sest.RuntimeFixes.SeaIceMap", "grid")) > Index(mask, i => Calls(i, "Sest.RuntimeFixes.IceMapGeometry", "Fill")), "the new grid is drawn only once its geometry is built");
+        Check(Index(mask, i => Field(i, Code.Stsfld, "Sest.RuntimeFixes.SeaIceMap", "grid")) > Index(mask, i => Calls(i, "Sest.RuntimeFixes.EditorIce", "Fill")) && Index(mask, i => Calls(i, "Sest.RuntimeFixes.EditorIce", "Fill")) >= 0, "the new grid is drawn only once its geometry is built");
         Console.WriteLine("runtime: patch signatures and install order checked");
     }
 }

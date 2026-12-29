@@ -61,6 +61,63 @@ static class EditorMapTests
         }
     }
 
+    // The battle's tactical map (SeaIceMap) draws the same patches. A globe seen from above lat0/lon0.
+    static StormMapGeometry.Project Globe(double lat0, double lon0, double pxPerKm, double w, double h)
+    {
+        double rad = Math.PI / 180, R = 6371 * pxPerKm, s0 = Math.Sin(lat0 * rad), c0 = Math.Cos(lat0 * rad);
+        return (double lat, double lon, out double x, out double y) =>
+        {
+            double sl = Math.Sin(lat * rad), cl = Math.Cos(lat * rad), cd = Math.Cos((lon - lon0) * rad);
+            x = w / 2 + R * cl * Math.Sin((lon - lon0) * rad); y = h / 2 - R * (c0 * sl - s0 * cl * cd);
+            return s0 * sl + c0 * cl * cd > 0;
+        };
+    }
+
+    static double PathArea(IEnumerable<string> paths)   // signed: a hole takes its cells away again
+    {
+        double area = 0;
+        foreach (var path in paths)
+            foreach (var part in path.Split(new[] { 'M' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var q = part.Replace("Z", "").Split('L').Select(t => t.Trim()).Where(t => t.Length > 0).Select(t => t.Split(',').Select(v => double.Parse(v, CultureInfo.InvariantCulture)).ToArray()).ToList();
+                for (int i = 0; i < q.Count; i++) { var n = q[(i + 1) % q.Count]; area += (q[i][0] * n[1] - n[0] * q[i][1]) / 2; }
+            }
+        return Math.Abs(area);
+    }
+
+    static void BattleMap()
+    {
+        const double W = 2560, H = 1440, Scale = 2.03;   // about the view of the PC test of 24 December 2026: 1,260 km wide
+        foreach (var (lat, lon, what) in new[] { (81.5, 38.0, "heavy pack"), (78.3, 38.0, "drift ice"), (86.0, 170.0, "near the pole, over the date line") })
+        {
+            var project = Globe(lat, lon, Scale, W, H);
+            double half = W / 2 / Scale / 111.0, up = half * H / W, wide = Math.Min(180, half / Math.Max(0.02, Math.Cos(Math.Min(89.5, lat + up) * Math.PI / 180)));
+            var g = IceMapGrid.For(lat - up, Math.Min(90, lat + up), lon - wide, lon + wide, D(2029, 3, 10));
+            g.Land = new bool[g.Rows * g.Cols];
+            for (int k = 0; k < 40; k++) g.Land[(k * 7919) % g.Land.Length] = true;   // holes
+            var old = IceMapGeometry.Fill(g, 10);
+            int oldIce = g.IceCells;
+            var bands = EditorIce.Fill(g, 10);
+            Check(g.IceCells == oldIce && oldIce > 100, what + ": the same ice cells as before, " + g.IceCells + " for " + oldIce);
+            string sizes = "";
+            for (int i = 0; i < bands.Length; i++)
+            {
+                var before = new StringBuilder();
+                foreach (var ring in old[i]) IceMapGeometry.AppendRing(before, ring, project, W / 2);
+                var paths = EditorIce.Paths(bands[i], project, W / 2, out int drawn);
+                double was = PathArea(new[] { before.ToString() }), now = PathArea(paths);
+                Check(Math.Abs(was - now) <= 5e-3 * was + 50, what + ": band " + i + " covers what it did, " + now + " for " + was);
+                Check(paths.All(t => t.StartsWith("M ") && t.EndsWith(" Z") && !t.Contains("N") && !t.Contains("I")), what + ": whole path text");
+                Check(paths.All(t => t.Length <= 2 * EditorIce.PathChars), what + ": no long path, " + (paths.Count == 0 ? 0 : paths.Max(t => t.Length)));
+                Check((drawn > 0) == (paths.Count > 0), what + ": patches drawn are counted");
+                sizes += "  " + before.Length + " > " + paths.Sum(t => t.Length) + "/" + paths.Count;
+            }
+            Console.WriteLine("battle map, " + what + " (" + g.Rows + " x " + g.Cols + " at " + g.CellLat + "): characters by band, before > now/paths:" + sizes);
+        }
+        var none = EditorIce.Paths(EditorIce.Fill(IceMapGrid.For(80, 84, 20, 50, D(2029, 3, 10)), 10)[4], (double a, double b, out double x, out double y) => { x = y = 0; return false; }, 500, out int zero);
+        Check(none.Count == 0 && zero == 0, "nothing in view, nothing drawn");
+    }
+
     static string ice;
     static void Ice()
     {
@@ -239,7 +296,7 @@ static class EditorMapTests
 
     static void Main(string[] args)
     {
-        Land(); Ice(); Labels(); Preview(); Seam(); Game(args);
+        Land(); Ice(); BattleMap(); Labels(); Preview(); Seam(); Game(args);
         Console.WriteLine("Mission editor sea ice and weather: " + checks + " checks passed (" + ice + "; world " + world + "); no Unity, no PC gameplay claim.");
     }
 }

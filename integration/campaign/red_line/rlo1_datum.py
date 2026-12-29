@@ -139,7 +139,7 @@ MISSION = dict(
         # win and the Aircraft objective can name her.
         U("blue", "modern-plan-systems", "plan_y-9fq", "mpa", name="Sea Ear 31",
           squadron="Squadron1", loadout="ASW", alt=8000, weapons="Hold"),
-        U("blue", "modern-chinese-airbase", "pla_airbase_modern", "field",
+        U("blue", "SEST_Own_Units", "pla_airbase_modern", "field",
           name="Enclave field (PLAAF detachment)", weapons="Hold"),
         # Dived, slow, working west towards the route the fuel run takes,
         # weapons Hold: she has nothing to shoot at that flies. Still

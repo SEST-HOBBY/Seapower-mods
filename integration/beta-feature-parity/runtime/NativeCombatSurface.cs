@@ -98,6 +98,9 @@ internal static class NativeCombatSurface
 
 	internal static bool Ready => startup.Ready && !NoesisTeardown.InProgress;
 
+	// Not "not yet": it could not be started and will not be tried again.
+	internal static bool Failed => startup.Failed;
+
 	internal static bool IsMouseOver => shown && window != null && window.IsVisible && window.IsMouseOver || MnoWindow.AnyMouseOver;
 
 	// The public beta (0.9.3-261216) and the default version (0.9.3-261116). Their

@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.16 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.2.17 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 six Task Force campaigns, their missions, briefings and service records,
@@ -30,9 +30,16 @@ Loader item, which Keel runs only after you choose Trust.
 
 Nuclear weapons (new in 1.2.10): 29 small files named *_SEST_nuclear.ini
 under ammunition_overwrite\. Each sets only the blast values of another
-author's nuclear round and copies no author file.
+author's nuclear round, and the explosion shown, and copies no
+author file.
 
-Game versions: 1.2.16 runs on Sea Power's Default Public Version
+MNO's own air bases and S-500 (new in 1.2.17): airbase_us,
+pla_airbase_modern, wp_airbase_modern, wp_S-500_*, wp_91n6_bigbird and
+wp_96l6 under land_units\, and ammunition\wp_77n6.ini. They build on the
+game's own units and models; nothing is taken from the Workshop items
+of the same names.
+
+Game versions: 1.2.17 runs on Sea Power's Default Public Version
 (0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
 The two land add-ons of the world campaign, DCM: Expanded Ground Forces
 (3847479552) and DCM Construction Extension (3849094699), are Required

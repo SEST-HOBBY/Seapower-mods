@@ -149,8 +149,8 @@ def apply_watch(missions, U, S):
     ring["stations"]["old_field"] = deepcopy(door["stations"]["field"])
     ring["stations"]["old_helos"] = S(-1.2, 136.4, "Surviving detachment", 180, 4000)
     for uid, variable, label, mod in (
-        ("pla_airbase_modern", "SW08MainFieldLost", "Surviving runway complex", "modern-chinese-airbase"),
-        ("wp_airbase_modern", "SW08DispersalLost", "Surviving dispersal", "modern-russian-airbase")):
+        ("pla_airbase_modern", "SW08MainFieldLost", "Surviving runway complex", "SEST_Own_Units"),
+        ("wp_airbase_modern", "SW08DispersalLost", "Surviving dispersal", "SEST_Own_Units")):
         ring["units"].append(U("red", mod, uid, "old_field", name=label,
                                air_group=[], spawn_if=(variable, "IsFalse")))
     for uid, var, mod, name in (("wp_mi-24p", "SW08HindLost", "mi-24", "Hind 21"),

@@ -359,7 +359,8 @@ internal static class F11CombatCosts
 				detailsLive = live;
 				detailsScene = activeScene.handle;
 				if (detailsPrices == null) detailsPrices = CampaignCosts.Catalogue();
-				details = live ? CampaignCosts.PricedLiveView(CampaignCosts.CaptureLive("Current mission"), detailsPrices)
+				CombatGameRecord current = live ? CampaignCosts.CaptureLive("Current mission") : null;
+				details = live ? CampaignSoFar.Added(CampaignCosts.PricedLiveView(current, detailsPrices), current, detailsPrices)
 					: CampaignCosts.PricedCampaignView(CampaignCosts.SavedGames(), detailsPrices);
 				if (details.Subtitle == null) details.Subtitle = ownKey ? (live ? LiveOwnSubtitle : CampaignOwnSubtitle) : live ? LiveDetailsSubtitle : CampaignDetailsSubtitle;
 				detailsShown = true;
@@ -484,11 +485,11 @@ internal static class F11CombatCosts
 		}
 	}
 
-	internal static bool BeforeGUI(object __instance)
-	{
-		if (WorldOperations.StrategicActive && NativeCombatSurface.Ready) return false;
-        return !attached || stopped || !(bool)ready.GetValue(__instance) || !NativeCombatSurface.Ready;
-	}
+	// The tracker counts a mission as running while it still loads and while it
+	// closes, when MNO's window cannot be drawn: its own panel then showed for a
+	// moment (owner, 29 Dec 2026). It stays hidden for as long as F11 is MNO's,
+	// and returns only when MNO's window has failed.
+	internal static bool BeforeGUI() => !attached || stopped || NativeCombatSurface.Failed;
 
 	private static void SyncWindow(object owner, bool live)
 	{

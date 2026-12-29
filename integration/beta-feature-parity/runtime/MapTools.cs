@@ -18,6 +18,9 @@ namespace Sest.RuntimeFixes;
 // The game already has drawings, waypoint times, range circles round a contact
 // and the arcs of a weapon the mouse is on, so these are left out here. All
 // three start off; what the player switches on stays on in later missions.
+// The right-click menu of your unit, and of a contact whose class is reported,
+// has "Show ranges" (RangeMenu.cs): what is ticked there is drawn here too, for
+// as many units as wanted, until it is unticked or the mission ends.
 // Ranges are the weapons' and radars' stated ones: weather, height and jamming
 // make them shorter in play.
 internal static class MapTools
@@ -51,6 +54,7 @@ internal static class MapTools
     {
         foreach (var h in Plan(game)) h.Apply(HarmonyId);
         installed = true;
+        RangeMenu.Install(game);
     }
 
     internal static void AfterMapRender(object __instance)
@@ -64,6 +68,7 @@ internal static class MapTools
     {
         if (stopped) return;
         stopped = true;
+        RangeMenu.Ready = false;
         try { overlay?.Detach(); } catch { }
         overlay = null;
         Api.LogFailure("map tools stopped; the game's own map is unchanged", ex);
@@ -71,7 +76,8 @@ internal static class MapTools
 
     private static string ChoicesFile => Path.Combine(MnoWindow.Folder, "map-tools.txt");
 
-    internal static void Reset() { overlay?.Show(false); }
+    internal static void Reset() { RangeMenu.Reset(); overlay?.Show(false); }
+    internal static void Refresh() { nextPicture = 0; }
 
     internal static void Tick(double now)
     {
@@ -81,7 +87,8 @@ internal static class MapTools
             var map = watch.Map;
             if (map == null) return;
             if (layers[0] == null && !Layers(now)) return;
-            bool any = false, changed = false;
+            RangeMenu.Ready = true;
+            bool any = RangeMenu.Any, changed = false;
             for (int i = 0; i < 3; i++)
             {
                 bool v = TacticalMapHost.Visible(layers[i]);
@@ -141,6 +148,7 @@ internal static class MapTools
         if (own != null && on[0]) Rings(p, own._geoPosition, MapToolsRules.Rings(Weapons(own, false), own.Heading.Value, false));
         if (chosen != null && on[0] && TacticalPicture.ClassKnown(chosen) && chosen.Object.isUnit()) Rings(p, chosen.Position.Value, MapToolsRules.Rings(Weapons(chosen.Object, true), 0, true));
         if (own != null && on[1]) Rings(p, own._geoPosition, Radars(own));
+        RangeMenu.Draw((unit, centre, rings) => Rings(p, centre, rings), own, on[0], on[1]);
         if (on[2])
         {
             foreach (var r in TacticalPicture.Rows(own))
@@ -194,7 +202,7 @@ internal static class MapTools
     }
 
     // A contact's weapons are those its class carries, whether it still has them or not.
-    private static List<MapToolsRules.Weapon> Weapons(ObjectBase o, bool contact)
+    internal static List<MapToolsRules.Weapon> Weapons(ObjectBase o, bool contact)
     {
         var list = new List<MapToolsRules.Weapon>();
         foreach (var pair in o.AmmunitionNameToAmmunitionDictionary)
@@ -216,7 +224,7 @@ internal static class MapTools
         return list;
     }
 
-    private static IEnumerable<MapToolsRules.Ring> Radars(ObjectBase o)
+    internal static IEnumerable<MapToolsRules.Ring> Radars(ObjectBase o)
     {
         double air = 0, sea = 0, airHorizon = 0, seaHorizon = 0;
         if (o._obp?._sensorSystems == null) yield break;
@@ -231,6 +239,30 @@ internal static class MapTools
         }
         yield return MapToolsRules.Radar("Radar, a ship", sea, seaHorizon, 180);
         yield return MapToolsRules.Radar("Radar, a high aircraft", air, airHorizon, 200);
+    }
+
+    // Every radar and sonar with a stated range, as the menu lists them. The
+    // view of your own unit's sensor is the one its mount has now; a contact's
+    // is drawn all round.
+    internal static List<MapToolsRules.Weapon> Sensors(ObjectBase o, bool contact)
+    {
+        var list = new List<MapToolsRules.Weapon>();
+        if (o._obp?._sensorSystems == null) return list;
+        foreach (var s in o._obp._sensorSystems)
+        {
+            if (s == null || !contact && s.Inoperable.Value) continue;
+            var e = new MapToolsRules.Weapon { Name = s.DisplayName?.Value };
+            if (s is SensorSystemRadar r && r._radar?._rp != null) { e.Target = 3; e.Nm = r._radar._rp._maxRange * TacticalRules.NmPerUnit; }
+            else if (s is SensorSystemSonar n && n._sonar?._sp != null) { e.Target = 4; e.Nm = Math.Max(n._sonar._sp._activeRangeInKm, n._sonar._sp._passiveRangeInKm) / 1.852; }
+            else continue;
+            if (!contact && s._mountObject != null)
+            {
+                var view = MapToolsRules.View(s._horizontalViewArc.x, s._horizontalViewArc.y, s._mountObject.transform.eulerAngles.y);
+                if (view != null) e.Arcs.Add(view);
+            }
+            list.Add(e);
+        }
+        return list;
     }
 
     private static double Horizon(float height, double targetMetres) =>
@@ -252,7 +284,8 @@ internal static class MapTools
         private static readonly (MapToolStyle style, byte r, byte g, byte b, string dashes)[] Looks =
         {
             (MapToolStyle.Radar, 170, 180, 195, "4 3"), (MapToolStyle.Air, 120, 190, 255, null), (MapToolStyle.Surface, 255, 190, 90, null),
-            (MapToolStyle.Subsurface, 120, 225, 190, null), (MapToolStyle.Known, 255, 120, 110, "6 3"), (MapToolStyle.Pass, 240, 230, 140, "3 3"), (MapToolStyle.Track, 215, 215, 215, null)
+            (MapToolStyle.Subsurface, 120, 225, 190, null), (MapToolStyle.Known, 255, 120, 110, "6 3"), (MapToolStyle.Pass, 240, 230, 140, "3 3"), (MapToolStyle.Track, 215, 215, 215, null),
+            (MapToolStyle.Sonar, 150, 160, 255, "6 3")
         };
 
         internal static Overlay Attach(MapControl.MapBase map)

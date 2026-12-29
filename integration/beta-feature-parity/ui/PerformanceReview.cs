@@ -97,17 +97,7 @@ namespace Sest.UiFixes
             }
             catch (Exception e) { pictures.UnpatchSelf(); ContactsFix.Log("Picture performance patch inactive: " + e.Message); }
 
-            var contacts = new Harmony("io.github.sest-hobby.performance-contact-controls");
-            try
-            {
-                contactWindow = ContactsFix.Find("ContactLog.NativeWindow").GetField("_window", All);
-                if (contactWindow == null || contactWindow.FieldType != typeof(object))
-                    throw new MissingFieldException("Inspected Contacts window reference");
-                contacts.Patch(ContactsFix.Find("Sest.RuntimeFixes.ContactWindowBridge").GetMethod("AfterTick", All),
-                    prefix: Hook(nameof(BeforeContactControls)));
-                ContactsFix.Log("Performance: Contacts screen-button refresh capped at 5 Hz; window/open transitions refresh immediately, original contact polling retained.");
-            }
-            catch (Exception e) { contacts.UnpatchSelf(); ContactsFix.Log("Contacts control cadence patch inactive: " + e.Message); }
+            if (ContactsFix.HasContactLog) InstallContactControls();
 
             var cv = new Harmony("io.github.sest-hobby.cv16-helicopter-flight-flag");
             try
@@ -126,20 +116,25 @@ namespace Sest.UiFixes
             try
             {
                 MethodInfo[] methods = { typeof(SeaPower.GameMain).GetMethod("PerformFixedUpdate", All),
-                    ContactsFix.Find("ContactLog.GameBridge").GetMethod("Begin", All),
-                    ContactsFix.Find("ContactLog.GameBridge").GetMethod("Step", All),
+                    Optional("ContactLog.GameBridge", "Begin"),
+                    Optional("ContactLog.GameBridge", "Step"),
                     ContactsFix.Find("Sest.RuntimeFixes.CampaignCosts").GetMethod("CaptureLive", All),
-                    ContactsFix.Find("SeaPowerSquadPanel.SquadManagerController").GetMethod("Tick", All),
-                    ContactsFix.Find("SeaPowerSquadPanel.SquadRowLayout").GetMethod("Apply", All),
-                    ContactsFix.Find("SeaPowerSquadPanel.SquadRowLayout").GetMethod("FullScale", All),
-                    ContactsFix.Find("SeaPowerSquadPanel.SquadBarController").GetMethod("DiscoverTrees", All),
+                    Optional("SeaPowerSquadPanel.SquadManagerController", "Tick"),
+                    Optional("SeaPowerSquadPanel.SquadRowLayout", "Apply"),
+                    Optional("SeaPowerSquadPanel.SquadRowLayout", "FullScale"),
+                    Optional("SeaPowerSquadPanel.SquadBarController", "DiscoverTrees"),
                     ContactsFix.Find("Sest.RuntimeFixes.PopOutBridge").GetMethod("AfterFormation", All),
                     typeof(FormationUiMode).GetMethod("AfterPluginTick", All),
                     typeof(NoesisView).GetMethod("LateUpdate", All),
                     typeof(FormationBoard).GetMethod("AfterUpdate", All) };
                 for (int i = 0; i < methods.Length; i++)
                 {
-                    if (methods[i] == null) throw new MissingMethodException(samples[i].Name);
+                    if (methods[i] == null)
+                    {
+                        // Contact Log (1, 2) and Group Manager (4 to 7) are optional.
+                        if (i == 1 || i == 2 || (i >= 4 && i <= 7)) continue;
+                        throw new MissingMethodException(samples[i].Name);
+                    }
                     slots.Add(methods[i], i);
                     metrics.Patch(methods[i], prefix: Hook(i == 0 ? nameof(BeginSimulation) : nameof(BeginSample)), finalizer: Hook(i == 0 ? nameof(EndSimulation) : nameof(EndSample)));
                 }
@@ -147,6 +142,29 @@ namespace Sest.UiFixes
                 ContactsFix.Log("Performance samples enabled: one aggregate line every 30 seconds; original simulation and contact polling cadence retained.");
             }
             catch (Exception e) { metrics.UnpatchSelf(); slots.Clear(); ContactsFix.Log("Performance samples inactive: " + e.Message); }
+        }
+
+        static void InstallContactControls()
+        {
+            var contacts = new Harmony("io.github.sest-hobby.performance-contact-controls");
+            try
+            {
+                contactWindow = ContactsFix.Find("ContactLog.NativeWindow").GetField("_window", All);
+                if (contactWindow == null || contactWindow.FieldType != typeof(object))
+                    throw new MissingFieldException("Inspected Contacts window reference");
+                contacts.Patch(ContactsFix.Find("Sest.RuntimeFixes.ContactWindowBridge").GetMethod("AfterTick", All),
+                    prefix: Hook(nameof(BeforeContactControls)));
+                ContactsFix.Log("Performance: Contacts screen-button refresh capped at 5 Hz; window/open transitions refresh immediately, original contact polling retained.");
+            }
+            catch (Exception e) { contacts.UnpatchSelf(); ContactsFix.Log("Contacts control cadence patch inactive: " + e.Message); }
+        }
+
+        // Null for a method of another author's mod that is not loaded.
+        static MethodInfo Optional(string type, string method)
+        {
+            var found = AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType(type, false)).FirstOrDefault(t => t != null);
+            if (found == null) return null;
+            return found.GetMethod(method, All) ?? throw new MissingMethodException(type + "." + method);
         }
 
         static HarmonyMethod Hook(string name) { return new HarmonyMethod(typeof(PerformanceReview), name); }

@@ -1499,7 +1499,7 @@
   "land_units/airbase_us": {
    "unit": "airbase_us",
    "supplier": "3592460366",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 2,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 02 - Steel Highway.ini",
@@ -2744,10 +2744,10 @@
    "unit": "plaaf_j-16",
    "supplier": "3812111085",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft_overwrite/plaaf_j-16_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "aircraft_overwrite/plaaf_j-16_navy_SEST.ini"
    ]
   },
   "aircraft/plaaf_j-16d": {
@@ -5432,6 +5432,24 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "ammunition/071_726_4_chaff": {
+   "unit": "071_726_4_chaff",
+   "supplier": "3774572038",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/countermeasures_UNREPPool_SEST.ini"
+   ]
+  },
+  "ammunition/30mm_lionfish_ab": {
+   "unit": "30mm_lionfish_AB",
+   "supplier": "3488139470",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/autocannon_and_ciws_UNREPPool_SEST.ini"
+   ]
+  },
   "ammunition/3m22": {
    "unit": "3m22",
    "supplier": "3509329205",
@@ -5548,12 +5566,31 @@
     "aircraft/usn_fa-18e.ini"
    ]
   },
-  "ammunition/bra_mansup": {
-   "unit": "bra_mansup",
+  "ammunition/bofors_cal_57mm_3p": {
+   "unit": "bofors_cal_57mm_3P",
+   "supplier": "3629144864",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/naval_gun_ammunition_UNREPPool_SEST.ini"
+   ]
+  },
+  "ammunition/bra_ikara": {
+   "unit": "bra_ikara",
    "supplier": "3678767059",
    "mno_copy": false,
    "uses": 1,
    "examples": [
+    "ammunition_overwrite/asw_rockets_and_depth_charges_UNREPPool_SEST.ini"
+   ]
+  },
+  "ammunition/bra_mansup": {
+   "unit": "bra_mansup",
+   "supplier": "3678767059",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "ammunition_overwrite/anti_ship_missiles_UNREPPool_SEST.ini",
     "ammunition_overwrite/bra_mansup_SEST_stat.ini"
    ]
   },
@@ -5564,6 +5601,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/bra_python4_SEST_stat.ini"
+   ]
+  },
+  "ammunition/ch_barak": {
+   "unit": "ch_barak",
+   "supplier": "3776730617",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/point_defense_missiles_UNREPPool_SEST.ini"
    ]
   },
   "ammunition/dts_agm-154a": {
@@ -5797,6 +5843,15 @@
     "ammunition_overwrite/eu_brimstone_mmw_SEST_stat.ini"
    ]
   },
+  "ammunition/eu_hydef": {
+   "unit": "eu_hydef",
+   "supplier": "3575847216",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/area_defense_missiles_UNREPPool_SEST.ini"
+   ]
+  },
   "ammunition/eu_iris-t": {
    "unit": "eu_iris-t",
    "supplier": "3587877691",
@@ -5831,9 +5886,10 @@
    "unit": "eu_mu_90_ship",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "ammunition_overwrite/eu_mu_90_ship_SEST_stat.ini"
+    "ammunition_overwrite/eu_mu_90_ship_SEST_stat.ini",
+    "ammunition_overwrite/lightweight_torpedoes_UNREPPool_SEST.ini"
    ]
   },
   "ammunition/eu_scalp-eg": {
@@ -5931,14 +5987,32 @@
     "aircraft/usaf_f-16cm-bl52d.ini"
    ]
   },
+  "ammunition/fr__f21": {
+   "unit": "fr__f21",
+   "supplier": "3629144864",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/heavyweight_torpedoes_UNREPPool_SEST.ini"
+   ]
+  },
   "ammunition/fr__m51": {
    "unit": "fr__m51",
    "supplier": "3567256221",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "ammunition_overwrite/fr__m51_SEST_nuclear.ini",
     "ammunition_overwrite/fr__m51_SEST_stat.ini"
+   ]
+  },
+  "ammunition/fr__mdcn": {
+   "unit": "fr__mdcn",
+   "supplier": "3629144864",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/land_attack_missiles_UNREPPool_SEST.ini"
    ]
   },
   "ammunition/fr_am-39_b2": {
@@ -6222,6 +6296,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/ins_barak_8-er_SEST_stat.ini"
+   ]
+  },
+  "ammunition/ins_brahmos": {
+   "unit": "ins_brahmos",
+   "supplier": "3629144864",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/heavy_anti_ship_missiles_UNREPPool_SEST.ini"
    ]
   },
   "ammunition/ir_kowsar": {
@@ -6836,8 +6919,9 @@
    "unit": "plaaf_kab-1500kr",
    "supplier": "3812111085",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
+    "aircraft_overwrite/plaaf_j-16_navy_SEST.ini",
     "ammunition_overwrite/plaaf_kab-1500kr_SEST_stat.ini"
    ]
   },
@@ -7982,10 +8066,10 @@
    "unit": "usaf_aim-120c7",
    "supplier": "3672072359",
    "mno_copy": true,
-   "uses": 15,
+   "uses": 2,
    "examples": [
-    "aircraft/dnk_f-35a.ini",
-    "aircraft/ger_f-35a.ini"
+    "aircraft/raaf_f-35a.ini",
+    "ammunition_overwrite/usaf_aim-120c7_SEST_stat.ini"
    ]
   },
   "ammunition/usaf_aim-120c7_lqs": {
@@ -8203,7 +8287,7 @@
    "unit": "usn_agm-158b-2",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 17,
+   "uses": 10,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8213,10 +8297,10 @@
    "unit": "usn_agm-158c-3",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 13,
+   "uses": 5,
    "examples": [
-    "aircraft_overwrite/dnk_f-35a_SEST_review.ini",
-    "aircraft_overwrite/ger_f-35a_SEST_review.ini"
+    "aircraft_overwrite/raaf_fa-18f_SEST_review.ini",
+    "aircraft_overwrite/raaf_p8_SEST_review.ini"
    ]
   },
   "ammunition/usn_agm-176": {
@@ -8433,9 +8517,10 @@
    "unit": "usn_aim-120c7",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 8,
    "examples": [
-    "ammunition_overwrite/usn_aim-120c7_SEST_stat.ini"
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
    ]
   },
   "ammunition/usn_aim-120d": {
@@ -8491,20 +8576,20 @@
    "unit": "usn_aim-260",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 9,
+   "uses": 17,
    "examples": [
-    "aircraft/usn_f-35c.ini",
-    "aircraft/usn_fa-18e.ini"
+    "aircraft/ger_f-35a.ini",
+    "aircraft/usn_f-35c.ini"
    ]
   },
   "ammunition/usn_aim-260_w": {
    "unit": "usn_aim-260_w",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
-    "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/ger_f-35a.ini",
+    "aircraft/usn_fa-18e.ini"
    ]
   },
   "ammunition/usn_aim-424": {
@@ -8540,7 +8625,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 22,
+   "uses": 24,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8674,10 +8759,10 @@
    "unit": "usn_gbu-31v1",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 10,
    "examples": [
-    "aircraft/raaf_fa-18a_2011.ini",
-    "aircraft/usn_f-35c.ini"
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
    ]
   },
   "ammunition/usn_gbu-31v2": {
@@ -8800,10 +8885,10 @@
    "unit": "usn_jsm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 7,
+   "uses": 17,
    "examples": [
-    "aircraft/usn_f-35c.ini",
-    "aircraft/usn_fa-18e.ini"
+    "aircraft/ger_f-35a.ini",
+    "aircraft/jasdf_f-35a.ini"
    ]
   },
   "ammunition/usn_jsm_land": {
@@ -11295,6 +11380,42 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/haf_as-332c1": {
+   "unit": "haf_as-332c1",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_c-130h": {
+   "unit": "haf_c-130h",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_c-27j": {
+   "unit": "haf_c-27j",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_emb-145h": {
+   "unit": "haf_emb-145h",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/haf_mirage_2000-5": {
    "unit": "haf_mirage_2000-5",
    "supplier": "3863050647",
@@ -12898,10 +13019,10 @@
    "unit": "mm_cg_garibaldi",
    "supplier": "3505420313",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/mm_cg_garibaldi_Reload_SEST.ini"
+    "vessels_overwrite/mm_cg_garibaldi_NoReload_SEST.ini"
    ]
   },
   "vessels/mm_cgh_andrea_doria": {
@@ -13144,7 +13265,7 @@
    "uses": 2,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/mm_ssbn_archimede_Reload_SEST.ini"
+    "vessels_overwrite/mm_ssbn_archimede_NoReload_SEST.ini"
    ]
   },
   "vessels/mm_ssn_marconi": {
@@ -20480,7 +20601,7 @@
    "uses": 2,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/wp_ssbn_redoctober_Reload_SEST.ini"
+    "vessels_overwrite/wp_ssbn_redoctober_NoReload_SEST.ini"
    ]
   },
   "vessels/wp_ssbn_typhoon": {
@@ -20490,7 +20611,7 @@
    "uses": 2,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/wp_ssbn_typhoon_Reload_SEST.ini"
+    "vessels_overwrite/wp_ssbn_typhoon_NoReload_SEST.ini"
    ]
   },
   "vessels/wp_ssgn_oscar2": {
@@ -20501,6 +20622,16 @@
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/wp_ssgn_oscar2_Reload_SEST.ini"
+   ]
+  },
+  "vessels/wp_ssgn_oscar2_949am": {
+   "unit": "wp_ssgn_oscar2_949am",
+   "supplier": "3468260539",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/wp_ssgn_oscar2_949am_Reload_SEST.ini"
    ]
   },
   "vessels/wp_ssgn_papa": {
@@ -20906,7 +21037,7 @@
   "land_units/wp_s-500_40n6_tel": {
    "unit": "wp_S-500_40n6_tel",
    "supplier": "3496055699",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 2,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 07 - Long Way Home.ini",
@@ -21250,9 +21381,9 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3728,
-  "units_from_required_items": 2112,
-  "names_that_are_not_units": 211,
+  "units_named": 3744,
+  "units_from_required_items": 2126,
+  "names_that_are_not_units": 212,
   "suppliers": 192
  },
  "titles": {

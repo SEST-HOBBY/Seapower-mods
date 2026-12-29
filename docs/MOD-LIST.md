@@ -1,4 +1,4 @@
-# Mod list of Modern Naval Operations 1.2.16
+# Mod list of Modern Naval Operations 1.2.17
 
 <!-- Written by tools/make_mod_list.py. Edit data/mod-list.tsv, not this page. -->
 
@@ -8,7 +8,7 @@ The first column is the place in the load order. To set the order, press Load ne
 
 ## What changed
 
-### MNO 1.2.16
+### MNO 1.2.17
 
 - No mod joined or left.
 
@@ -34,7 +34,7 @@ The first column is the place in the load order. To set the order, press Load ne
 ### MNO 1.2.10
 
 - Joined: Modern Hellenic Navy. The modern Greek navy: frigates, fast attack craft, submarines, landing ships and its aircraft.
-- Joined: Modern Hellenic Air Force. The modern Greek air force: F-4E, F-16, Mirage 2000 and Rafale.
+- Joined: Modern Hellenic Air Force. The modern Greek air force: F-4E, F-16, Mirage 2000, Rafale, the Erieye radar aircraft, transports and the Super Puma.
 - Joined: Euromod - Turkiye Navy. The Turkish Istanbul-class frigate.
 - Joined: Euromod - Singapore Navy. Singapore's Formidable-class frigates and Independence-class mission vessels.
 - Joined: US Army Long Range Fires. US Army launchers: Typhon, Dark Eagle and Enduring Shield.
@@ -205,7 +205,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 100 | [French Helicopter Package](https://steamcommunity.com/sharedfiles/filedetails/?id=3567228449) | misaka | French helicopters for transport, submarine hunting and attack. |  |
 | 39 | [Italian Navy Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3505420313) | zzocalu | The Italian navy of the Cold War. |  |
 | 168 | [JAS-39 Gripen](https://steamcommunity.com/sharedfiles/filedetails/?id=3520352434) | Steam user "2154545636" | The Gripen with a wide choice of loadouts. |  |
-| 200 | [Modern Hellenic Air Force](https://steamcommunity.com/sharedfiles/filedetails/?id=3863050647) | savvas | The modern Greek air force: F-4E, F-16, Mirage 2000 and Rafale. | 1.2.10 |
+| 200 | [Modern Hellenic Air Force](https://steamcommunity.com/sharedfiles/filedetails/?id=3863050647) | savvas | The modern Greek air force: F-4E, F-16, Mirage 2000, Rafale, the Erieye radar aircraft, transports and the Super Puma. | 1.2.10 |
 | 199 | [Modern Hellenic Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3842577610) | savvas | The modern Greek navy: frigates, fast attack craft, submarines, landing ships and its aircraft. | 1.2.10 |
 | 88 | [NATO E-3A Sentry](https://steamcommunity.com/sharedfiles/filedetails/?id=3595014060) | Ewok\_Pilot | NATO's own E-3A radar aircraft. |  |
 | 160 | [NATO Ground Enhancement Series 2: Artillery](https://steamcommunity.com/sharedfiles/filedetails/?id=3603367264) | FallschimJager705 | Self-propelled guns: PzH 2000 and K9 for several NATO armies and South Korea. |  |

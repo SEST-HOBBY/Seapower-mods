@@ -43,6 +43,8 @@ Sources
   https://military-history.fandom.com/wiki/Hypersonic_Attack_Cruise_Missile
 """
 
+from own_aircraft_europe import F35A_BASE, F35A_LIVERY, f35a_keys
+
 GPS = {"Type": "Radar", "SystemName": "GPS_Receiver", "Mount": "Dummy", "ModuleType": "Sensor"}
 READY = {"ReadyUpTime": "15", "CoolDownTime": "120"}
 
@@ -60,15 +62,14 @@ KF21_IRIST = stations((11, 12), "eu_iris-t|MNO_IRIST")
 
 OWN = {
     "jasdf_f-35a": {
-        "base": "raaf_f-35a", "nation": "Japan", "since": 2018,
+        "base": F35A_BASE, "nation": "Japan", "since": 2018,
         "type": "Fighter", "name": "F-35A Lightning II (Japan),F-35A",
         "description": "Japan's first F-35As went to Misawa, where the 301st and 302nd Tactical Fighter Squadrons fly "
                        "them. They carry the Joint Strike Missile inside, and the JASSM-ER is on order for them.",
         "squadron": "F-35A 301st TFS,F-35A", "callsign": "Misawa",
-        "livery": ("assets/models/vehicle/aircraft/f-35/textures/", "f-35a_tex.png"),
-        "keys": {"WeaponSystems": {"AvailableLoadouts": "AirToAirStealth,AirToAir,StrikeStealth,Strike,"
-                                                        "StrikeLongRangeStealth,StrikeLongRange,AntiShip,"
-                                                        "AntiShipHeavy,MNO_PAC_F35A_JASSM"}},
+        "livery": F35A_LIVERY,
+        "keys": f35a_keys("AirToAirStealth,AirToAir,StrikeStealth,Strike,StrikeLongRangeStealth,StrikeLongRange,"
+                          "AntiShip,AntiShipHeavy,MNO_PAC_F35A_JASSM"),
     },
     "jasdf_f-15jsi": {
         "base": "jasdf_f-15j_peaceeagle", "nation": "Japan", "since": 2028,
@@ -209,6 +210,7 @@ OWN_ROUNDS = {
 }
 
 OWN_LOADOUTS = {
+    "MNO_PAC_F35A_JASSM": "Standoff Strike JASSM-ER",
     "MNO_PAC_F15JSI_AIR": "Air-to-Air AAM-4 + AAM-5",
     "MNO_PAC_F15JSI_JASSM": "Standoff Strike JASSM-ER",
     "MNO_PAC_F2_TYPE25": "Anti-Ship Type 25",

@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.28.1";
+	internal const string Version = "1.28.3";
 
 	public void TriggerEntryPoint()
 	{
@@ -757,6 +757,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// entry, a button on the menus before a battle and Ctrl+F1 open the MNO
 			// Gallery in the browser (GalleryLink.cs). GalleryLink=0 leaves it out.
 			GalleryLink.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback), fullName);
+			// Default on (owner, 28 Dec 2026: "games seemed to freeze loading into
+			// the encyclodedia"): a window popped out with R.A.T.S. Pop-Out Windows
+			// gets no larger than its monitor (PopOutSizeLimit.cs). The tactical
+			// map and Pop-Out's picture made each other larger, up to 16384 x 16384.
+			// PopOutSizeLimit=0 leaves the size to Pop-Out.
+			PopOutSizeLimit.Start(assembly, Policy.TextOption(lines, "PopOutSizeLimit", "1") == "1");
 			if (!Policy.OptionEnabled(lines, "CumulativeCombatCosts"))
 			{
 				return;

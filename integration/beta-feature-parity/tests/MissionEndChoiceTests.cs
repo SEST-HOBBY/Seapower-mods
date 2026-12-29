@@ -213,7 +213,7 @@ static class MissionEndChoiceTests
         string missing = (string)choice.GetMethod("Bind", All).Invoke(null, new object[] { game });
         Check(missing == null, "Bind on this game: " + missing);
         var mod = rt.GetType("Sest.RuntimeFixes.RuntimeFixesMod", true);
-        Check((string)mod.GetField("Version", All).GetValue(null) == "1.28.1", "Runtime version 1.28.1");
+        Check((string)mod.GetField("Version", All).GetValue(null) == "1.28.3", "Runtime version 1.28.2");
     }
 
     // The seven patches, matched the way Harmony matches them: every injected

@@ -1,0 +1,13 @@
+Modern Naval Operations 1.2.17 | F-35A loadouts load again, MNO's own air bases and S-500, resupply at sea
+- F-35A: the loadouts of Germany, Norway, the Netherlands, Poland, Denmark, Italy and Japan carry their missiles again, among them the AIM-260 and AIM-424. These jets now stand on the Block 4 F-35A of Euromod's Royal Australian Navy mod. Thanks to Spectre for the report.
+- MNO's own missiles (BrahMos-A, Astra, SLAM-ER, AAM-5 and others) show their names instead of file names.
+- MNO has its own modern US, Chinese and Russian air bases and its own S-500, built on the game's models. The air groups are aircraft of the 2020s, and the S-500 is guided by its 91N6 radar. They keep their old ids for running campaigns and saves.
+- Modern Hellenic Air Force: the C-130H, C-27J, EMB-145H Erieye and Super Puma can be bought in GCO and have F11 prices. In a new campaign two Erieyes and two Super Pumas are based at Tanagra, and Greece flies its airlift with its own C-130H.
+- New units of four mods updated since 27 December have F11 prices: Royal Navy Expansion (Scorpion, Tracked Rapier), THE REDFOR MOD (BTR-50PK, BTR-60PB, BTR-70, OT-62, PT-85, Shturm-S), Russian Submarines (the Oscar II refit 949AM, also for sale to Russia in GCO) and German Navy (the F127's laser).
+- Resupply at sea: on the default game version, supply ships can hand over about 500 missiles, shells and torpedoes of the mods, among them SM-6, ESSM and Aster. Ballistic missiles are no longer handed over at sea.
+- Right-click a unit and choose Show ranges to put its weapon, radar and sonar ranges on the tactical map. Better TacMap had such entries until 1.2.14.
+- F11 in a campaign mission also shows the campaign's costs so far, and its title says that the rest is this mission. The original Combat Cost Tracker window no longer flashes up while a mission loads or closes.
+- Eighteen Spanish and German warships have their measured hull sizes back on the beta, so sonar echoes from them are right again.
+- Sea ice: the tactical map in battles fills in the heaviest ice, which stayed dark in the far north.
+- Nuclear weapons show one of the game's large explosions if Euromod's Anchorchain Expansion Pack is not installed.
+- What to do: nothing. The mods, the load order and MNO Loader are the same.

@@ -24,6 +24,11 @@ The rule is the one Euromod's nuclear rounds in Anchorchain Expansion Pack
 The explosions are the Anchorchain Expansion Pack's own (a Required Item),
 named by path and scaled to the yield; nothing of theirs is copied.
 
+Without that pack the paths lead nowhere. The game reads the key's "Class" only
+when the path gives no effect (SeaPower.EffectsManager.spawnEffect, both game
+versions), so each explosion also names one of the game's own classes: a large
+conventional burst instead of nothing. With the pack installed it is never used.
+
 A missile with several warheads that its author made one round (Bulava,
 Sineva, R-39, M51) stays one explosion, of one warhead. The yields
 and warhead counts also go to the Runtime as NuclearWeaponsData.g.cs, which
@@ -51,6 +56,10 @@ EMITTERS = "effects/explosions/emitters"
 LAND = ("HitDefaultExplosion", "HitGroundExplosion", "HitAirExplosion")
 SEA = ("HitShipExplosion", "HitWaterSplash")
 FAST = {"HighSpeedHitDefaultExplosion": LAND, "HighSpeedHitGroundExplosion": LAND, "HighSpeedHitShipExplosion": SEA}
+# The game's own classes (effects/effects.ini), shown only while the pack is missing.
+STAND_IN = {"HitDefaultExplosion": "VeryLargeGroundHitExplosions", "HitGroundExplosion": "VeryLargeGroundHitExplosions",
+            "HitAirExplosion": "LargeMissileExplosions", "HitShipExplosion": "LargeShipHitExplosion",
+            "HitWaterSplash": "LargeWaterSplashes"}
 SETS = ("all", "fast", "size", "none")
 INFO_INI = """[Language_en]
 Name=SEST Nuclear Weapons
@@ -96,7 +105,7 @@ def values(row):
         for key in LAND + SEA:
             out += [("Particles", key, land if key in LAND else sea), ("Particles", key + "Position", "0,0,0"),
                     ("Particles", key + "Rotation", "0,360,0"), ("Particles", key + "Scale", f"{scale},{scale},{scale}"),
-                    ("Particles", key + "Class", "")]
+                    ("Particles", key + "Class", STAND_IN[key])]
         if row["set"] == "fast":
             out += [("Particles", key, land if kind is LAND else sea) for key, kind in FAST.items()]
         # the author's second mushroom cloud on top of the one above

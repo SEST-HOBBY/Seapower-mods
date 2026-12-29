@@ -120,7 +120,7 @@ MISSION = dict(
           loadout="AirToAir", weapons="Tight", slot="CAP"),
         U("blue", "type-003-004-maneuverwarfare", "plan_j-15", "cap", alt=28000,
           loadout="AirToAir", weapons="Tight", slot="CAP"),
-        U("blue", "modern-chinese-airbase", "pla_airbase_modern", "field",
+        U("blue", "SEST_Own_Units", "pla_airbase_modern", "field",
           name="Enclave field (PLAAF detachment)", weapons="Hold"),
         # Chinese UAV Collection (3836566168): the WZ-7 HALE reconnaissance UAV.
         U("blue", "chinese-uav-fictional", "plaaf_wz-7_r7", "hale", name="Soaring Dragon 21",

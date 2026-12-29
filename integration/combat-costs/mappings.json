@@ -565,6 +565,21 @@
       "target": "spa_cal_03in",
       "source": "usa_cal_03in",
       "basis": "7.62mm machine-gun round of the HA-200 and HA-220: same calibre as usa_cal_03in; author gun762 model estimate"
+    },
+    {
+      "target": "wp_9m114_shturm-s",
+      "source": "wp_9m114",
+      "basis": "Shturm-S: the ground-launched 9M114 of the 9P149, the same missile"
+    },
+    {
+      "target": "wp_cal_762mm_pkt",
+      "source": "ger_cal_762",
+      "basis": "7.62 mm vehicle machine gun round (PKT): the 7.62 mm price"
+    },
+    {
+      "target": "ger_f127_hel",
+      "source": "ger_HEL",
+      "basis": "The F127's laser: its author's German laser price per shot"
     }
   ],
   "aircraft": [
@@ -5242,6 +5257,68 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "haf_c-130h",
+      "source": "usaf_c-130",
+      "basis": "The same C-130H; comparator copied from the tracker author's catalog, not a price Greece paid"
+    },
+    {
+      "target": "haf_as-332c1",
+      "source": "fr_as_532l",
+      "basis": "AS 332C1 Super Puma, the same family as the AS 532; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_c-27j",
+      "category": "Aircraft",
+      "basis": "C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia)",
+      "estimate": {
+        "historical": "31700000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "47000000",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Current: 31.7M x 334.4 / 225.7 (policy CPI anchors, 2012 interpolated) = 46.97M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Alenia C-27J Spartan (read 28 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Alenia_C-27J_Spartan"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "haf_emb-145h",
+      "category": "Aircraft",
+      "basis": "EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M",
+      "estimate": {
+        "historical": "117500000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "234000000",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 470M / 4. Current: 117.5M x 334.4 / 168.1 (policy CPI anchors, 1999 interpolated) = 233.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Aviation Week, The Greek Ministry of Defense has signed a contract (search summary, page not opened)",
+          "url": "https://ngstage.aviationweek.com/greek-ministry-defense-has-signed-contract"
+        },
+        {
+          "title": "Emerald, Ericsson signs contract with Greek government (search summary, page not opened)",
+          "url": "https://www.emerald.com/aeat/article/doi/10.1108/aeat.1999.12771fab.035/41802/Ericsson-signs-contract-with-Greek-government"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "vessel": [
@@ -6886,6 +6963,11 @@
       "target": "ger_ffg_MEKO_A-400_AMD",
       "source": "ger_ffg_f127",
       "basis": "The F127 as first designed (MEKO A-400 AMD), kept by its author beside the rebuilt F127: the author's F127 price"
+    },
+    {
+      "target": "wp_ssgn_oscar2_949am",
+      "source": "wp_ssgn_oscar2",
+      "basis": "Project 949AM, the Oscar II refitted with P-800: the Oscar II price; the refit itself is not priced"
     }
   ],
   "land": [

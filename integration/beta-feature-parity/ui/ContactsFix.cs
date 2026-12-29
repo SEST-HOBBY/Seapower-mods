@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace Sest.UiFixes
 {
-    [ACPlugin("io.github.sest-hobby.contacts-input-fix", "SEST UI Follow-up Beta", "1.6.0", null, new[] { "io.github.sest-hobby.runtime-fixes" })]
+    [ACPlugin("io.github.sest-hobby.contacts-input-fix", "SEST UI Follow-up Beta", "1.6.1", null, new[] { "io.github.sest-hobby.runtime-fixes" })]
     public sealed class ContactsFix : IAnchorChainMod
     {
         internal const BindingFlags All = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance;
@@ -78,7 +78,6 @@ namespace Sest.UiFixes
         {
             if (installed) return;
             var start = System.Diagnostics.Stopwatch.StartNew();
-            Harmony harmony = null;
             try
             {
                 var pack = Directory.GetParent(typeof(ContactsFix).Assembly.Location).Parent.FullName;
@@ -90,49 +89,38 @@ namespace Sest.UiFixes
                 var enabled = runtime.GetMethod("PackEnabled", All);
                 if (!(bool)enabled.Invoke(null, new object[] { File.ReadAllLines(settings), new DirectoryInfo(pack).Name }))
                 { Log("inactive: owning pack is disabled"); return; }
-                var behaviour = Find("ContactLog.ContactLogBehaviour");
-                RequireAny(behaviour.Assembly, AuthorImages.ContactLog);
                 string game = Sha256(BetaAssemblyPolicy.OriginalLocation(typeof(SeaPower.ObjectBase).Assembly));
                 if (!GameBuilds.IsReviewed(game))
                     Log("game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; the UI fixes start behind their own guards");
                 RequireAny(typeof(Noesis.GUI).Assembly, NativeHashes);
-                var shortcut = Find("BepInEx.Configuration.KeyboardShortcut");
-                mainKey = shortcut.GetProperty("MainKey", All);
-                if (mainKey == null) throw new MissingMemberException("KeyboardShortcut.MainKey");
-                var matches = behaviour.GetMethod("Matches", All, null,
-                    new[] { shortcut, typeof(Event) }, null);
-                if (matches == null || !matches.IsStatic || matches.ReturnType != typeof(bool))
-                    throw new MissingMethodException("Inspected ContactLogBehaviour.Matches");
-                var bridge = Find("Sest.RuntimeFixes.ContactWindowBridge");
-                var tick = bridge.GetMethod("AfterTick", All);
-                if (tick == null) throw new MissingMethodException("ContactWindowBridge.AfterTick");
-                harmony = new Harmony("io.github.sest-hobby.contacts-input-fix");
-                harmony.Patch(matches, prefix: new HarmonyMethod(typeof(ContactsFix), nameof(BeforeMatches)));
-                harmony.Patch(tick, transpiler: new HarmonyMethod(typeof(ContactsFix), nameof(LogicalParents)));
                 installed = true;
-                Log("1.6.0 beta input fix installed; full Runtime 1.8.0 paired; Contacts time-control behavior retained.");
             }
             catch (Exception error)
             {
-                if (harmony != null) harmony.UnpatchSelf();
                 while (error is TargetInvocationException && error.InnerException != null) error = error.InnerException;
                 Log("inactive; original behavior retained: " + error.GetType().Name + ": " + error.Message);
             }
             if (installed)
             {
-                // Each UI module has its own rollback boundary; neither can
-                // remove the independently installed, PC-confirmed input fix.
+                // Each part has its own rollback boundary, the Contact Log one
+                // too: that mod left the Required Items in MNO 1.2.14, and the
+                // others do not need it.
                 // 3.x: one line with each module's start time (Keel's report
                 // gave 961 ms for the whole plugin on 19 Dec 2026).
                 var clock = System.Diagnostics.Stopwatch.StartNew();
-                var took = new List<string> { "input fix " + start.ElapsedMilliseconds + " ms" };
+                var took = new List<string> { "checks " + start.ElapsedMilliseconds + " ms" };
                 void Timed(string name, Action install)
                 {
                     long before = clock.ElapsedMilliseconds;
                     install();
                     took.Add(name + " " + (clock.ElapsedMilliseconds - before) + " ms");
                 }
-                Timed("Contacts surface", ContactsSurfaceFix.Install);
+                if (HasContactLog)
+                {
+                    Timed("Contacts input fix", InstallInputFix);
+                    Timed("Contacts surface", ContactsSurfaceFix.Install);
+                }
+                else Log("Contact Log is not loaded: its own fixes are left out, every other part starts.");
                 Timed("formation UI", FormationUiMode.Install);
                 Timed("MNO formation layout", FormationBoard.Install);
                 Timed("performance", PerformanceReview.Install);
@@ -142,6 +130,41 @@ namespace Sest.UiFixes
                 Timed("stutter observations", StutterDiagnostics.Install);
                 Timed("chain timing", ChainTimingProbe.Install);
                 Log("UI start took " + (start.ElapsedMilliseconds) + " ms: " + string.Join(", ", took) + ".");
+            }
+        }
+
+        // Contact Log is optional. Everything that changes it, or makes room
+        // for its F9 key, asks here first.
+        internal static bool HasContactLog
+        {
+            get { return AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetType("ContactLog.ContactLogBehaviour", false) != null); }
+        }
+
+        static void InstallInputFix()
+        {
+            var harmony = new Harmony("io.github.sest-hobby.contacts-input-fix");
+            try
+            {
+                var behaviour = Find("ContactLog.ContactLogBehaviour");
+                RequireAny(behaviour.Assembly, AuthorImages.ContactLog);
+                var shortcut = Find("BepInEx.Configuration.KeyboardShortcut");
+                mainKey = shortcut.GetProperty("MainKey", All);
+                if (mainKey == null) throw new MissingMemberException("KeyboardShortcut.MainKey");
+                var matches = behaviour.GetMethod("Matches", All, null,
+                    new[] { shortcut, typeof(Event) }, null);
+                if (matches == null || !matches.IsStatic || matches.ReturnType != typeof(bool))
+                    throw new MissingMethodException("Inspected ContactLogBehaviour.Matches");
+                var tick = Find("Sest.RuntimeFixes.ContactWindowBridge").GetMethod("AfterTick", All);
+                if (tick == null) throw new MissingMethodException("ContactWindowBridge.AfterTick");
+                harmony.Patch(matches, prefix: new HarmonyMethod(typeof(ContactsFix), nameof(BeforeMatches)));
+                harmony.Patch(tick, transpiler: new HarmonyMethod(typeof(ContactsFix), nameof(LogicalParents)));
+                Log("1.6.0 beta input fix installed; full Runtime 1.8.0 paired; Contacts time-control behavior retained.");
+            }
+            catch (Exception error)
+            {
+                harmony.UnpatchSelf();
+                while (error is TargetInvocationException && error.InnerException != null) error = error.InnerException;
+                Log("Contacts input fix inactive; Contact Log's own behavior retained: " + error.GetType().Name + ": " + error.Message);
             }
         }
 

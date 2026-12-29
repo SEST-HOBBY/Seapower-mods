@@ -93,7 +93,7 @@ import sys
 from pathlib import Path
 
 import pallet_carriers
-from own_aircraft_europe import EUROPE, F35A_JASSM, LOADOUTS_EUROPE, TORNADO_LJDAM, TORNADO_TAURUS
+from own_aircraft_europe import EUROPE, F35A_BASE, F35A_LIVERY, LOADOUTS_EUROPE, TORNADO_LJDAM, TORNADO_TAURUS, f35a_keys
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
@@ -135,18 +135,16 @@ OWN = {
         "keys": {"Performance": {"MaxFuel": "34096", "MaxG": "2.5"}},
     },
     "ger_f-35a": {
-        "base": "raaf_f-35a", "nation": "Germany", "since": 2027,
+        "base": F35A_BASE, "nation": "Germany", "since": 2027,
         "type": "Fighter", "name": "F-35A Lightning II (Germany),F-35A",
         "description": "Germany ordered 35 F-35As to replace the Tornado. They go to Taktisches Luftwaffengeschwader 33 "
                        "at Buechel, where the first are due in 2027.",
         "squadron": "F-35A TaktLwG 33,F-35A", "callsign": "Eifel",
-        "livery": ("assets/models/vehicle/aircraft/f-35/textures/", "f-35a_tex.png"),
-        # The base unit's fits, and the JASSM-ER Germany ordered for this aircraft.
-        "keys": {"WeaponSystems": {"AvailableLoadouts": "AirToAirStealth,AirToAir,StrikeStealth,Strike,"
-                                                        "StrikeLongRangeStealth,StrikeLongRange,AntiShip,AntiShipHeavy,"
-                                                        "Intercept260Stealth,Intercept260,Intercept260Beast,Malice424,"
-                                                        "MNO_EU_F35A_JASSM"},
-                 **F35A_JASSM},
+        "livery": F35A_LIVERY,
+        # The JASSM-ER is ordered for this aircraft; the AIM-260 and AIM-424 are what-ifs.
+        "keys": f35a_keys("AirToAirStealth,AirToAir,StrikeStealth,Strike,StrikeLongRangeStealth,StrikeLongRange,"
+                          "AntiShip,AntiShipHeavy,Intercept260Stealth,Intercept260,Intercept260Beast,Malice424,"
+                          "MNO_EU_F35A_JASSM"),
     },
     "ger_tornado_ids": {
         "base": "am_tornado_ids_95", "nation": "Germany", "since": 1995,

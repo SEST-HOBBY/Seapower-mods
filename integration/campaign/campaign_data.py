@@ -213,6 +213,18 @@ EXCUSES = {
     "nimitz-expanded": (
         "shadowed", "ships one file, `vessels/usn_cvn_nimitz_variants.ini`, "
         "which SEST Collection Fixes replaces - that patch is why it exists"),
+    "modern-us-airbase": (
+        "shadowed", "ships one unit, `airbase_us`. Since 28 Dec 2026 SEST Own Units "
+        "carries it under the same id, on the game's own models"),
+    "modern-chinese-airbase": (
+        "shadowed", "ships one unit, `pla_airbase_modern`. Since 28 Dec 2026 SEST Own Units "
+        "carries it under the same id, on the game's own models"),
+    "modern-russian-airbase": (
+        "shadowed", "ships one unit, `wp_airbase_modern`. Since 28 Dec 2026 SEST Own Units "
+        "carries it under the same id, on the game's own models"),
+    "s-500": (
+        "shadowed", "ships the S-500 battery's launchers, radars and 77N6 round. Since 28 Dec 2026 SEST Own Units "
+        "carries each of them under the same id, on the game's own models"),
     "real-photos-aircraft": (
         "library", "encyclopedia profile pictures only (ui/profiles/), no unit, round "
         "or text file; nothing a mission can place"),
@@ -912,7 +924,7 @@ MISSIONS.append(dict(
           name="Gulf vehicle carrier"),
         U("neutral", "_vanilla", "civ_fv_sterntrawler_a", "traffic",
           name="Gulf trawler"),
-        U("blue", "modern-us-airbase", "airbase_us", "moresby",
+        U("blue", "SEST_Own_Units", "airbase_us", "moresby",
           name="Jackson Field", nation="australia", weapons="Hold"),
         U("blue", "buildings-targets-missions", "Liberty", "moresby",
           name="Moresby wharf", weapons="Hold"),
@@ -1748,8 +1760,8 @@ MISSIONS.append(dict(
           weapons="Hold"),
         U("red", "il-78", "wp_il-78", "red_support", name="Midas 30",
           weapons="Hold"),
-        # S-500 (3496055699): the 40N6 launcher, flagged Russian.
-        U("red", "s-500", "wp_S-500_40n6_tel", "red_sam", name="S-500 battery (Biak)",
+        # MNO's own S-500: the 40N6 launcher, flagged Russian.
+        U("red", "SEST_Own_Units", "wp_S-500_40n6_tel", "red_sam", name="S-500 battery (Biak)",
           nation="Russia"),
         U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 02",
           weapons="Hold"),
@@ -1888,9 +1900,9 @@ MISSIONS.append(dict(
           name="Transporter-erector"),
         U("red", "pla-land-unit-pack", "pla_apc_zbl-08", "field",
           name="Field security"),
-        U("red", "modern-chinese-airbase", "pla_airbase_modern", "field",
+        U("red", "SEST_Own_Units", "pla_airbase_modern", "field",
           name="Enclave airfield"),
-        U("red", "modern-russian-airbase", "wp_airbase_modern", "field",
+        U("red", "SEST_Own_Units", "wp_airbase_modern", "field",
           name="Detachment dispersal"),
         U("red", "mi-24", "wp_mi-24p", "detach", name="Hind 21", alt=3000),
         U("red", "mi-8-t-tv", "wp_mi-8tv", "detach", name="Hip 41", alt=2500),
@@ -3389,7 +3401,7 @@ MISSIONS.append(dict(
           weapons="Tight"),
         U("blue", "kuznetsov-1143-5", "ru_cv_kuznetsov", "escort",
           name="Carrier, covering group"),
-        U("blue", "modern-russian-airbase", "wp_airbase_modern", "field",
+        U("blue", "SEST_Own_Units", "wp_airbase_modern", "field",
           name="Enclave dispersal field", weapons="Hold"),
         U("blue", "kuznetsov-1143-5", "wp_su-33", "cap", name="Flanker-D 14"),
         # Tight: the patrol "will not start a fight today unless you give it
@@ -3670,7 +3682,7 @@ MISSIONS.append(dict(
           name="Type 004 picket"),
         U("blue", "_vanilla", "airfield_small_1", "strip",
           name="Langgur forward strip", weapons="Hold", air_group=LANGGUR_AIR_GROUP),
-        U("red", "modern-chinese-airbase", "pla_airbase_modern", "red_field",
+        U("red", "SEST_Own_Units", "pla_airbase_modern", "red_field",
           name="Enclave field", weapons="Hold"),
         U("blue", "SEST_RAAF_Bases", "airbase_raaf_darwin", "home",
           name="RAAF Base Darwin", nation="australia", weapons="Hold"),

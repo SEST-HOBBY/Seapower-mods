@@ -10,10 +10,8 @@
     [*]Tu-16N air tanker 
     [*]TU-95MA strategic bomber
     [*]1L269 jammer
-    [*]S-300PMU2 complex 
-    [*]S-400 complex
-    [*]Iskander-K
-    [*]Iskander-M
+    [*]S-300PMU2&S-400 complex
+    [*]Iskander-K&Iskander-M
     [*]D-20 howitzer 
     [*]NEWA-SC sam
     [*]Tochka SRBM
@@ -52,9 +50,12 @@
     [*]Mig-29A&UB (9.12)
     [*]Projekt 1174 (Mitrofan Moskalenko) 
     [*]Geran-1 drone
-    [*]BM-30 Smerch 
-    [*]9K512 Uragan-1M
+    [*]BM-30 Smerch&9K512 Uragan-1M 
     [*]Russian Infantry Squad (2014)
+    [*]Baku Cruiser
+    [*]BTR-60PB&BTR-70&BTR-50PK&OT-62
+    [*]PT-85
+    [*]9P149 Shturm 
 [/list] 
 [h3]S-400[/h3]
 [img]https://i.imgur.com/ALjyWzq.jpeg[/img]
@@ -74,8 +75,8 @@
 [h3]Buk-M3[/h3]
 [img]https://i.imgur.com/pmEitff.jpeg[/img]
 
-[b]UPDATE 0.1 "TOP PLATING"[/b]            [b]UPDATE 0.9 "Fulcrum"[/b]
-[b]UPDATE 0.2 "COASTLINE SENTINEL"[/b]     [b]UPDATE 1.0 "Ground Forces"[/b]
+[b]UPDATE 0.1 "TOP PLATING"[/b]                  [b]UPDATE 0.9 "Fulcrum"[/b]
+[b]UPDATE 0.2 "COASTLINE SENTINEL"[/b]           [b]UPDATE 1.0 "Ground Forces"[/b]
 [b]UPDATE 0.3 "APEX PREDATOR"[/b]
 [b]UPDATE 0.4 "SHTURMOVIK"[/b]
 [b]UPDATE 0.5 "PROTOTYPE UBOATS"[/b]
@@ -88,6 +89,7 @@
 [b]Big thanks to RU NAVY21 team @Veronica Anatolia and @Pointinthevoid  for allowing me to use some of their assets![/b]
 [b]Big thanks to @Cellinia_Texas for allowing me to use Flanker Family![/b]
 [b]Big thanks to @xXlRelaxoO for his Anchar and Plavnik submarines![/b]
+[b]BTR-60PB&BTR-70&BTR-50PK&OT-62,PT-85,9P149 Shturm from @Filip7370[/b]
 [b]MIG-29[/b]
 [b]Author: Bohmerang MiG-29 - Fighter Jet - Free License: CC Attribution-NonCommercial-ShareAlike from Sketchfab[/b]
 [b]Changes made: Edited model to make landing gear working,removed refueling probe,added another cockpit in UB variant, converted to SEA POWER format (moving control surfaces)[/b] 

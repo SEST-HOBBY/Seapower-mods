@@ -40,6 +40,17 @@ namespace Sest.UiFixes
         internal void Reset() { observed = null; }
     }
 
+    // The open checklist holds the pause, but not for ever: a player whose
+    // checklist went away without its button must still be able to start.
+    internal sealed class WorldBattleHold
+    {
+        internal const int Most = 4;
+        int taken;
+        internal int Taken { get { return taken; } }
+        internal bool Take() { if (taken >= Most) return false; taken++; return true; }
+        internal void Reset() { taken = 0; }
+    }
+
     internal static class WorldBattleFlow
     {
         static readonly WorldBattleOpeningGate opening = new WorldBattleOpeningGate();
@@ -53,7 +64,7 @@ namespace Sest.UiFixes
         // For the first minute after a world battle's checklist opens, record
         // what starts the clock (one stack per change), so a PC log names it.
         static double openingUntil;
-        static bool heldOnce;
+        static readonly WorldBattleHold hold = new WorldBattleHold();
         static float lastLoggedSpeed = -1;
         public static void AfterSpeedChange()
         {
@@ -167,7 +178,7 @@ namespace Sest.UiFixes
             try
             {
                 bool battle = IsBattle();
-                if (!battle) { opening.Reset(); preparation = null; heldOnce = false; return; }
+                if (!battle) { opening.Reset(); preparation = null; hold.Reset(); return; }
                 if (!Singleton<GameMain>.InstanceExists() || MainGameView.Instance == null) return;
                 var game = Singleton<GameMain>.Instance;
                 // While the checklist is open the battle stays paused. The
@@ -177,11 +188,15 @@ namespace Sest.UiFixes
                 // clock behind it (owner's PC, 21 Nov 2026). Hold it here.
                 if (preparation != null && !GameTime.IsPaused())
                 {
-                    GameTime.Pause(true);
-                    if (!heldOnce)
+                    if (!hold.Take())
                     {
-                        heldOnce = true;
-                        ContactsFix.Log("World battle: the clock started behind the open preparation checklist; paused again until the player starts it.");
+                        preparation = null;
+                        ContactsFix.Log("World battle: the clock was started again behind the preparation checklist; it runs now.");
+                    }
+                    else
+                    {
+                        GameTime.Pause(true);
+                        if (hold.Taken == 1) ContactsFix.Log("World battle: the clock started behind the open preparation checklist; paused again until the player starts it.");
                     }
                 }
                 bool ready = (bool)initialized.GetValue(game) && !(bool)closing.GetValue(game);
@@ -197,7 +212,7 @@ namespace Sest.UiFixes
                 SetBox(box, "MessageBoxType", MessageBoxType.Info);
                 SetBox(box, "AcknowledgeCommandLabel", "Start preparation");
                 SetBox(box, "AcknowledgeCommand", new DelegateCommand(_ => ClosePreparation(box)));
-                preparation = box;
+                preparation = box; hold.Reset();
                 WindowHostCommands.OpenWindowCommand.Execute(box, MainGameView.Instance);
                 ContactsFix.Log(wasRunning
                     ? "World battle loaded with the clock running; paused for the preparation checklist. Start preparation keeps the mission paused."
@@ -217,8 +232,9 @@ namespace Sest.UiFixes
 
         static void ClosePreparation(object box)
         {
-            if (!ReferenceEquals(preparation, box) || MainGameView.Instance == null) return;
+            if (MainGameView.Instance == null) return;
             WindowHostCommands.CloseWindowCommand.Execute(box, MainGameView.Instance);
+            if (!ReferenceEquals(preparation, box)) return; // The clock was let go already.
             preparation = null;
             // Unpausing remains an explicit player action after preparation.
             // Closing a native message box can restore the clock it found;

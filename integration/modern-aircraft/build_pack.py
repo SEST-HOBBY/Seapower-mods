@@ -70,7 +70,12 @@ STUB_SUFFIX = "_SEST_review"
 # SEST Stat Fixes builds after this pack and reads its stubs; leaving it out
 # here keeps this build the same whether or not a previous Stat Fixes build
 # is on disk (build_all --from-scratch deletes it first, a plain run does not).
-EXCLUDE = (OUT, ROOT / "integration" / "stat-fixes" / "SEST_Stat_Fixes")
+# The RAAF F-35A pack is left out because the published MNO leaves it out
+# (integration/edition): players get raaf_f-35a from Euromod's Royal Australian
+# Navy mod, and a patch written for the pack's file gave that one a loadout list
+# whose fits it does not have (MNO 1.2.13 to 1.2.16).
+EXCLUDE = (OUT, ROOT / "integration" / "stat-fixes" / "SEST_Stat_Fixes",
+           ROOT / "integration" / "raaf-f-35a-jatm" / "SEST_RAAF_F-35A_JATM")
 SKIP_SUFFIXES = ("_squadrons", "_variants", "_shared", "shared_settings")
 MAX_HEAVIER = 1.35
 RESERVED = ("Empty", "Ferry")   # a section NAME containing these adds the loadout (LoadLoadouts)

@@ -1,3 +1,10 @@
+== Hotfix 2, 29 December 2026, 11:47 UTC ==
+Modern Naval Operations 1.2.16, hotfix 2 | Popped-out map no longer stops the game, Formation Manager is back
+- With R.A.T.S. Pop-Out Windows 2.2.0, a tactical map left popped out at full size could grow until the graphics card's memory was full. Loading a battle or the Encyclopedia then stood still. MNO now holds each popped-out window to the size of your screen.
+- MNO's layout for the Formation Manager, the camera compass (stable Public Beta) and the preparation checklist of GCO battles work again. Since 1.2.14 they had stayed off for everyone who does not use Contact Log.
+- Switch in plugins\sest_runtime.ini: PopOutSizeLimit (0 = off).
+- What to do: nothing. The mods, the load order and MNO Loader are the same, and running campaigns continue.
+
 == Hotfix 1, 28 December 2026, 08:27 UTC ==
 Modern Naval Operations 1.2.16, hotfix 1 | R.A.T.S. Pop-Out Windows 2.2.0
 - MNO works with R.A.T.S. Pop-Out Windows 2.2.0 of 28 December. With that version MNO's own pop-out support switched itself off, so the F11 cost window and MNO's other windows could not be popped out into windows of their own.

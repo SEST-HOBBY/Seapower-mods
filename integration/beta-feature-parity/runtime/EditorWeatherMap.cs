@@ -709,14 +709,7 @@ internal static class EditorWeatherMap
             void Fill(Noesis.Path path, List<EditorIceBlock> blocks)
             {
                 var data = new StringBuilder();
-                if (blocks != null)
-                    foreach (var block in blocks)
-                    {
-                        int before = data.Length;
-                        if (block.Outline.All(ring => IceMapGeometry.AppendRing(data, ring, project, jump))) continue;
-                        data.Length = before;
-                        foreach (var ring in block.Cells) IceMapGeometry.AppendRing(data, ring, project, jump);
-                    }
+                if (blocks != null) foreach (var block in blocks) EditorIce.Append(data, block, project, jump);
                 path.Data = data.Length == 0 ? null : new Noesis.StreamGeometry(data.ToString()) { FillRule = Noesis.FillRule.Nonzero };
             }
             void Lines(Noesis.Path path, IEnumerable<List<double[]>> lines)

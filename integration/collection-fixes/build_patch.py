@@ -45,6 +45,7 @@ from common.ras import LAND_ATTACK, LONG_RANGE_SAM, tag_ammunition  # noqa: E402
 from common import combat  # noqa: E402
 from common import quotes  # noqa: E402
 from common import airbase  # noqa: E402
+from common import unrep_rounds  # noqa: E402
 from common import drift  # noqa: E402
 from common import flags  # noqa: E402
 from common import aim424  # noqa: E402
@@ -1104,6 +1105,7 @@ def main():
     extended = build_extends()
     dated = build_fit_dates()
     russian = build_russian_registrations()
+    in_port = build_no_reload()
     built.extend(build_land_variants())
     navies = build_navy_stubs()
     retargeted = build_stale_overwrites()
@@ -1124,6 +1126,7 @@ def main():
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     print(f"built {OUT.relative_to(ROOT)}: {len(built)} overrides - {', '.join(built)}")
     print(f"  + {len(added)} sensor definitions no mod supplied: {', '.join(added)}")
+    print(f"  + {in_port} ship(s) whose ballistic missiles are loaded in port, not at sea")
     print(f"  + {dark_eagle}: Dark Eagle fires at land targets without a datalink")
     print(f"  + {len(radars)} radar(s) with a Role or Type the game cannot read, corrected: {', '.join(radars)}")
     print(f"  + sensors.ini: {len(e7a_restored)} section(s) taken back from the E-7A item's pre-0.9.0 copy "
@@ -2669,10 +2672,9 @@ MOD_NAMES = {"3629144864": "Euromod Main Pack", "3606774881": "U.S. Navy 2027 Ca
 # no longer wins the file, so the retune is never applied to a copy the game
 # does not load.
 #   unit id -> the mod whose file is retuned
+# The modern Chinese and Russian bases are MNO's own (integration/own-units).
 AIRBASE_RETUNE = {
-    "pla_airbase_modern": "3631042692",     # Modern Chinese Airbase
     "plaaf_airlift_airbase": "3782020901",  # PLAAF airlift base (Y-20, KJ-3000)
-    "wp_airbase_modern": "3629269283",      # Modern Russian airbase (Biak)
     "china_large_airbase": "3413868677",    # Modern PLAN Systems' large base
     "usa_airbase": "3413868677",            # the US base the NF missions use
 }
@@ -3724,7 +3726,11 @@ def missile_stub(uid, spec):
              if not (t == "SEST_Integration" and p.parent.name == "ammunition_overwrite"
                      and p.name.lower() == name.lower())
              and not (kw == "alias" and (uid, p.relative_to(MODS).as_posix().lower())
-                      in ALIAS_READERS_DECIDED)]
+                      in ALIAS_READERS_DECIDED)
+             # MNO's [CT] UNREP pool files set one key of their own, never a model's.
+             and not (kw == "extend" and p.parent.name == "ammunition_overwrite"
+                      and p.name.endswith(f"{unrep_rounds.SUFFIX}.ini")
+                      and t in ("SEST_Integration", "SEST_Replenishment"))]
     if aimed:
         sys.exit(f"{uid}: " + "; ".join(f"{p.relative_to(ROOT).as_posix()} #!{kw}s it"
                                         for kw, p in aimed)
@@ -4033,6 +4039,7 @@ RU_REREGISTER = {
                                       "batch's hulls, Chichagov to Spiridonov, building"),
     "wp_skr_admiral_grigorovich_rsa": "Project 11356R in Red Storm Arsenal's fit",
     "wp_ssgn_yasen": "Project 885/885M Yasen (Severodvinsk, in service 2014)",
+    "wp_ssgn_oscar2_949am": "Project 949AM, the Oscar II refit with P-800 (the file's ServiceDate 2022)",
     "wp_ssgn_belgorod": ("Project 09852 Belgorod (K-329, laid down at Sevmash 1992, "
                          "in service 2022)"),
     "wp_ssbn_borei": "Project 955/955A Borei (Yury Dolgorukiy, in service 2013)",
@@ -4526,6 +4533,13 @@ NAVY_KEYS = {
         [("WeaponSystem1Empty", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the Euromod's buoy"),
          ("WeaponSystem1ASW", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same"),
          ("WeaponSystem1AntiShip", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same")]),
+    # The J-16 of MNO's own Chinese air base (integration/own-units).
+    "aircraft/plaaf_j-16.ini": (
+        "3812111085",
+        "The file places the bomb under the belly by KAB-1500CPositions, with a capital C, and the "
+        "loadout asks for KAB-1500c, which nothing defines, so the bomb is not put where it belongs.",
+        [("WeaponSystem1StrikePrecisionHeavy", "Station11", "plaaf_kab-1500kr|KAB-1500c",
+          "plaaf_kab-1500kr|KAB-1500C", "the name the file defines")]),
 }
 # Variants a hull's file does not have, copied key for key from its [Variant1]
 # but for the year: target -> [(section, ServiceDate)].
@@ -4582,6 +4596,21 @@ def build_navy_stubs():
         (OUT / f"{Path(rel).parts[0]}_overwrite" / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         made.append(uid)
     return made
+
+
+def build_no_reload():
+    """Ballistic-missile launchers a supply ship cannot reload: the key is set
+    to False, so MNO's reload-at-sea rule leaves them alone, here and in the
+    game (common/unrep_rounds.NO_RELOAD)."""
+    for rel, (sections, _what) in unrep_rounds.NO_RELOAD.items():
+        top = top_provider(rel)
+        for section in sections:
+            if not re.search(rf"^\[{section}\]", read(top, rel), re.M):
+                sys.exit(f"{rel}: no [{section}] in {top}'s copy - check unrep_rounds.NO_RELOAD")
+        path = OUT / unrep_rounds.no_reload_path(rel)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(unrep_rounds.render_no_reload(rel), encoding="utf-8")
+    return len(unrep_rounds.NO_RELOAD)
 
 
 def build_russian_registrations():

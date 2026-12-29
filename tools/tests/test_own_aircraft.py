@@ -258,7 +258,8 @@ class OwnAircraftTests(unittest.TestCase):
 
     def test_each_fit_of_ours_hangs_known_rounds_on_racks_and_stations_that_exist(self):
         rounds = {p.stem.lower() for p in (ROOT / "mods-source").glob("*/ammunition/*.ini")} | {
-            p.stem.lower() for p in (ROOT / "mods-source/_vanilla/original/ammunition").glob("*.ini")} | set(
+            p.stem.lower() for p in (ROOT / "mods-source/_vanilla/original/ammunition").glob("*.ini")} | {
+            p.stem.lower() for p in (ROOT / "integration/f-35c-jatm/SEST_F-35C_JATM/ammunition").glob("*.ini")} | set(
             own_aircraft.OWN_ROUNDS)
         for uid, a in own_aircraft.OWN.items():
             keys = a.get("keys", {})
