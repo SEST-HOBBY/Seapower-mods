@@ -165,7 +165,9 @@ mission drew the same force twice. A mission written in the editor's format
 (one ship a side with `DynamicGenerationMnoForce=Same`, one of them a group of
 2 to 4) drew 15 different forces in 15 starts. With `GeneratedForces=0` it
 keeps the placed ships, and the two built missions tried that way still vary,
-from the lists written in them.
+from the lists written in them. That run had the units' own files without
+other mods' `#!extend` files; repeated with those, five starts each on each
+build, it gave the same result.
 
 Seen in the game (24 December 2026): the folder shows under Scenarios. On the
 beta 261216b Coral Sea - Surface action loads with 6 of 6 slots set, Restart

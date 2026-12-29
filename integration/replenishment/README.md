@@ -705,7 +705,9 @@ not gate depth and the restriction cannot be provided from data.
     all 138 have them, with the copies in the item or without them; without copies and without
     fill-ins 91 have none. Default build: 1 of 138 has sizes today and 27 once the copies are
     gone. No size is lost and no reload flag changes in either build. What has not been seen is
-    the same thing inside the running game; a Sonar Test on `ger_ffg_f124` shows it.
+    the same thing inside the running game. Mod Manager > Modding Tools > Sonar Test shows it:
+    target `F125 Baden-Wuerttemberg-class` at aspect 0 reads 18.6 dB with its size file and
+    12.5 dB without (the page prints hull areas for submarines only).
   - **For the 45 hulls with sizes in `[General]`** the game reads the author's numbers again
     once the copy is gone. On the beta they take the place of the newer measurement in MNO's
     copy: the frontal area differs by 5 % at the median and the side area by 6 %, five hulls by
