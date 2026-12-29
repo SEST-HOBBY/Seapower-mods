@@ -25,6 +25,7 @@ internal sealed class CostEntry
 internal sealed class CostSideSheet
 {
     internal string Side;
+    internal string Campaign, CampaignHint;    // the whole campaign with this mission; null outside one
     internal readonly CombatAmount[] Amounts = Enumerable.Range(0, CostBoardRules.Groups).Select(i => new CombatAmount()).ToArray();
     internal readonly List<CostEntry> Entries = new List<CostEntry>();
     internal CombatAmount Total => CombatAmount.Sum(Amounts);

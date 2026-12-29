@@ -359,7 +359,8 @@ internal static class F11CombatCosts
 				detailsLive = live;
 				detailsScene = activeScene.handle;
 				if (detailsPrices == null) detailsPrices = CampaignCosts.Catalogue();
-				details = live ? CampaignCosts.PricedLiveView(CampaignCosts.CaptureLive("Current mission"), detailsPrices)
+				CombatGameRecord current = live ? CampaignCosts.CaptureLive("Current mission") : null;
+				details = live ? CampaignSoFar.Added(CampaignCosts.PricedLiveView(current, detailsPrices), current, detailsPrices)
 					: CampaignCosts.PricedCampaignView(CampaignCosts.SavedGames(), detailsPrices);
 				if (details.Subtitle == null) details.Subtitle = ownKey ? (live ? LiveOwnSubtitle : CampaignOwnSubtitle) : live ? LiveDetailsSubtitle : CampaignDetailsSubtitle;
 				detailsShown = true;
