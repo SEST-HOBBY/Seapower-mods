@@ -1,5 +1,5 @@
 {
-  "_comment": "MNO 1.2.17 as an update of the published MNO 1.2.16 Workshop item 3849057685. files: the 227 files 1.2.17 writes (142 of them new), with their SHA-256. delete: 10. baseline: the 1.2.16 bytes of the ones it replaces and removes.",
+  "_comment": "MNO 1.2.17 as an update of the published MNO 1.2.16 Workshop item 3849057685. files: the 228 files 1.2.17 writes (142 of them new), with their SHA-256. delete: 10. baseline: the 1.2.16 bytes of the ones it replaces and removes.",
   "format": 4,
   "release": "1.2.17",
   "item": "3849057685",
@@ -412,6 +412,10 @@
     {
       "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
       "sha256": "17e4bebb1592f619a54cde4f3cf1c7a76ffc5b942aca881d373039b29a5bdf97"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "806f6c03bbd868f4a1305107590b1e558709a7be8c931423a9ab0c54722c72f7"
     },
     {
       "path": "plugins/SEST.ContactsFix.dll",
@@ -1254,6 +1258,10 @@
     {
       "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
       "sha256": "ed236bd38dfede31c70924778f697e013741a704fd3eef53d7ae92d0403c63ff"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "def455af6206d58a3124ae2a88e5cda330039e38f5c79d3ef46d97daec4303f3"
     },
     {
       "path": "plugins/SEST.ContactsFix.dll",

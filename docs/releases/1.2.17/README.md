@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.17
 
-An update of Workshop item 3849057685, over the published 1.2.16 with hotfix 2: 227 files are written, 142 of them new, and 10 are removed; the item then has 7,510 files. The three SEST plugins are built anew (Runtime 1.28.3), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
+An update of Workshop item 3849057685, over the published 1.2.16 with hotfix 2: 228 files are written, 142 of them new, and 10 are removed; the item then has 7,510 files. The three SEST plugins are built anew (Runtime 1.28.3), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
 Candidate of 29 December 2026. NOT published: publishing waits for the owner's word.
 
@@ -39,4 +39,16 @@ The four Workshop items the own units stand in for (3592460366, 3631042692, 3629
 
 ## Checks
 
-See below.
+Outside the game: the review tests (89 passed, 0 failed), this release's own test, and the repository checks on the packs. Two of the repository checks fail for reasons that are older than 1.2.17: `test_powershell_scripts` in the build machine's own setup, and the strict release-consistency check, which also fails on `feature/mno-r16`. The packs were not rebuilt from scratch in one run after the last merge; the parts that changed were.
+
+In the game, 29 December 2026, one start on the public beta (0.9.3-261216b) with these files over the installed item:
+
+- 215 of 217 mod folders ran, SEST Runtime 1.28.3 started, one mission was left for another without an error in the log.
+- 81.5N in March: the heaviest ice is filled on the tactical map, close up and zoomed out (log: every band's patches drawn).
+- "Show ranges" on an own frigate: Farthest weapons, Radar reach, Each weapon, Each sensor and Hide are there; Farthest weapons draws its rings and Hide clears them.
+- F11: new title; weapons fired, ships lost and stores lost aboard were counted. The original tracker's window was in none of the pictures taken while a mission loaded and closed.
+- German F-35As: Intercept260 shows six AIM-260 and two AIM-9X, Malice424 two AIM-260 and two AIM-424, with names.
+- [CT] UNREP takes over the USNS Henry J. Kaiser's supplies from MNO's own system (log).
+
+Not seen in the game: a finished supply transfer, the campaign's costs on the F11 cards, the hull sizes (Sonar Test was not in the main menu), the other partners' F-35As and the look of any F-35A, MNO's own air bases and S-500, the new Hellenic, British, Russian and German units, the stand-in explosions, and the default game version (0.9.3-261116).
+
