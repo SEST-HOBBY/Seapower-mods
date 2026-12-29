@@ -1,4 +1,4 @@
-MNO 1.2.17 | WHAT CHANGED (Runtime 1.28.2)
+MNO 1.2.17 | WHAT CHANGED (Runtime 1.28.3)
 The F-35As of Germany, Norway, the Netherlands, Poland, Denmark, Italy and Japan carry their
 missiles again. They stood on another F-35A on Steam than in our tests, so several loadouts
 came up empty. They now stand on the Block 4 F-35A of Euromod's Royal Australian Navy mod.
@@ -7,6 +7,8 @@ MNO has its own modern US, Chinese and Russian air bases and its own S-500, on t
 models. The ids are the old ones, so campaigns and saves go on.
 Modern Hellenic Air Force: C-130H, C-27J, Erieye and Super Puma in Global Command Operations,
 with F11 prices. The squadrons at Tanagra come with a new campaign.
+F11 prices for the Scorpion and Tracked Rapier of Royal Navy Expansion 1.2.0.
+The battle's tactical map fills in the heaviest sea ice, which stayed dark in the far north.
 Nuclear weapons show one of the game's large explosions if Euromod's Anchorchain Expansion
 Pack is not installed.
 

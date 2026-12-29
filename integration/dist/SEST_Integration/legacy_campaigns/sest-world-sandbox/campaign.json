@@ -6991,6 +6991,7 @@
     "wp_ssbn_yankee": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssgn_oscar1": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssgn_oscar2": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_ssgn_oscar2_949am": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssgn_yasen": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssgn_yasen_m": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_ssn_akula": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -8897,6 +8898,7 @@
     "wp_ssgn_charlie2": 167,
     "wp_ssgn_echo2": 172,
     "wp_ssgn_oscar1": 432,
+    "wp_ssgn_oscar2_949am": 432,
     "wp_ssgn_papa": 198,
     "wp_ssgn_yasen_m": 311,
     "wp_ssn_akula1_971": 295,
@@ -19481,6 +19483,12 @@
     },
     {
       "unit": "wp_ssgn_oscar2",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 2
+    },
+    {
+      "unit": "wp_ssgn_oscar2_949am",
       "side": "red",
       "nation": "Russia",
       "tier": 2
