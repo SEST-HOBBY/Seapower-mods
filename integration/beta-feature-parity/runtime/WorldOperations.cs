@@ -481,6 +481,17 @@ internal static class WorldOperations
         }
     }
 
+    // What this campaign's battle total rests on; null outside such a battle.
+    internal static string BattleState()
+    {
+        if (stopped || state == null || battle == null || scope.Length == 0 || !(bool)Prop(battle, "Active") || Get(Prop(battle, "Plan"), "Engagement") == null) return null;
+        return scope + "|" + liveReports.Count;
+    }
+
+    // The campaign's recorded battles without the one being fought.
+    internal static List<CombatGameRecord> EarlierBattles(CombatGameRecord live) =>
+        RecordedGames(CombatHistory.Games, liveReports, scope).Where(g => g.Source != live.Source || g.MissionIndex != live.MissionIndex).ToList();
+
     private static string Subtitle() => campaignName + " | " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + " | F11 closes | Drag title bar to move";
 
     // What the open tab shows, without building it. The campaign clock is

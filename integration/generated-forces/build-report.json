@@ -572,8 +572,8 @@
       2
      ],
      "seed": "Norwegian Sea|Submarine barrier|first",
-     "types_installed": 12,
-     "types_in_file": 12
+     "types_installed": 13,
+     "types_in_file": 13
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -582,8 +582,8 @@
       2
      ],
      "seed": "Norwegian Sea|Submarine barrier|second",
-     "types_installed": 12,
-     "types_in_file": 12
+     "types_installed": 13,
+     "types_in_file": 13
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -1057,8 +1057,8 @@
       1
      ],
      "seed": "Eastern Mediterranean|Convoy escort|ambush",
-     "types_installed": 12,
-     "types_in_file": 12
+     "types_installed": 13,
+     "types_in_file": 13
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -1092,8 +1092,8 @@
       2
      ],
      "seed": "Eastern Mediterranean|Submarine barrier|first",
-     "types_installed": 12,
-     "types_in_file": 12
+     "types_installed": 13,
+     "types_in_file": 13
     },
     "Taskforce2Submarine2": {
      "draws": "second",
@@ -1102,8 +1102,8 @@
       1
      ],
      "seed": "Eastern Mediterranean|Submarine barrier|second",
-     "types_installed": 12,
-     "types_in_file": 12
+     "types_installed": 13,
+     "types_in_file": 13
     },
     "NeutralVessel1": {
      "draws": "traffic",

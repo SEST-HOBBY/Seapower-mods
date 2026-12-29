@@ -155,16 +155,27 @@ both game builds, a unit read from the game's own unit type, and that the
 Runtime works out the same list as the builder for every slot of every built
 mission.
 
-Seen in the game (beta 261216b, 24 December 2026, the first build of these
-missions): the folder shows under Scenarios, Coral Sea - Surface action loads
-with 6 of 6 slots set, and Restart Mission draws another force. That start
-also drew Red Storm Arsenal's cruisers for 2028, which is why the rule on
-alternate history above was added; the rule itself has not been run in the
-game yet. Not yet looked at: the enemy side, the default build 261116, and
-how the game's AI handles a drawn group's orders (the attack
-order of an air raid's wingmen, a convoy's formation speed), whether two
-forces drawn at random are a fair fight, and the Deployment zone with a drawn
-force. Forces are drawn by count, not by points, so the balance of a mission
+Run with the game's own compiled generator of both builds, outside the game
+(29 December 2026; the mods as captured, 2,213 units read from the game's own
+unit table, with the Runtime's hook in front): all 22 missions, eight starts
+each on each build. Every slot was filled, every group had the size it asks
+for, every formation and trigger list named units that exist, every unit
+matched its slot's side and year, no alternate-history unit was drawn, and no
+mission drew the same force twice. A mission written in the editor's format
+(one ship a side with `DynamicGenerationMnoForce=Same`, one of them a group of
+2 to 4) drew 15 different forces in 15 starts. With `GeneratedForces=0` it
+keeps the placed ships, and the two built missions tried that way still vary,
+from the lists written in them.
+
+Seen in the game (24 December 2026): the folder shows under Scenarios. On the
+beta 261216b Coral Sea - Surface action loads with 6 of 6 slots set, Restart
+Mission draws another force, and Coral Sea - Convoy escort loads. On the
+default build 261116 Coral Sea - Submarine barrier loads with 5 of 5 slots
+set. Not yet looked at in the game: any of these missions played to its end,
+an editor mission saved with the keys, how the game's AI handles a drawn
+group's orders (the attack order of an air raid's wingmen, a convoy's
+formation speed), whether two forces drawn at random are a fair fight, and the
+Deployment zone with a drawn force. Forces are drawn by count, not by points, so the balance of a mission
 varies from start to start; that is the intended variety, and it is also the
 first thing to tune after play.
 

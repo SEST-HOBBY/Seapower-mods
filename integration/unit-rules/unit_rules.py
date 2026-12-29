@@ -568,6 +568,41 @@ def reach(rules, layers):
     return hits, left
 
 
+# ---------------------------------------------------------------- measured sizes
+
+SIZE_KEYS = ("FrontalArea", "SideArea", "BottomArea", "Volume")
+
+
+def size_in_use(merged, key):
+    """(section, value) of a measured size as the game takes it
+    (SeaPower.MeasuredData.Read): the key in [General] when it is a number
+    above zero, else the key in [Measured], else None. Hull areas set a
+    ship's sonar echo by aspect and its size as a gun target."""
+    for section in ("General", "Measured"):
+        for k, v in (merged or {}).get(section, {}).items():
+            if k.lower() != key.lower():
+                continue
+            try:
+                if float(v) > 0:
+                    return section, v
+            except ValueError:
+                pass
+            break
+    return None
+
+
+def fill_in_name(rel, suffix):
+    return patch_name(rel, suffix)
+
+
+def fill_in_text(rel, section, values, about):
+    """A "#!prepend" file: the game reads it after the unit's own files, so
+    each key counts only while the unit's author leaves it out."""
+    lines = [f"#!prepend {rel}"] + [f"# {line}" for line in about] + ["", f"[{section}]"]
+    lines += [f"{k}={v}" for k, v in values.items()]
+    return "\n".join(lines) + "\n"
+
+
 # ---------------------------------------------------------------- patches
 
 def patch_name(rel, suffix):

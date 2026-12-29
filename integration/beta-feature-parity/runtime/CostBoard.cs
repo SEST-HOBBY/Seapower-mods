@@ -23,7 +23,7 @@ internal sealed class CostBoard
         "<TextBlock Name='Status' Height='28' FontSize='11' TextWrapping='Wrap' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Border></Grid>";
 
     private const string SideXaml = "<Border" + ToolUi.Ns + " BorderThickness='1' BorderBrush='{DynamicResource Brush.Border.Normal}' Background='{DynamicResource Brush.Window.BackgroundDark}' Padding='8,4,8,6'>" +
-        "<StackPanel><TextBlock Name='Name' FontSize='11' Foreground='{DynamicResource Brush.Foreground.Normal}'/><TextBlock Name='Total' FontSize='18' FontWeight='DemiBold' TextTrimming='CharacterEllipsis'/><Grid Name='Bar' Height='5' Margin='0,3,0,0'/></StackPanel></Border>";
+        "<StackPanel><TextBlock Name='Name' FontSize='11' Foreground='{DynamicResource Brush.Foreground.Normal}'/><TextBlock Name='Total' FontSize='18' FontWeight='DemiBold' TextTrimming='CharacterEllipsis'/><Grid Name='Bar' Height='5' Margin='0,3,0,0'/><TextBlock Name='Campaign' FontSize='11' Margin='0,4,0,0' TextTrimming='CharacterEllipsis' Visibility='Collapsed' Foreground='{DynamicResource Brush.Foreground.Normal}'/></StackPanel></Border>";
 
     // The four columns are the same in the headings and in every line.
     private const string Columns = "<Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='52'/><ColumnDefinition Width='70'/><ColumnDefinition Width='86'/></Grid.ColumnDefinitions>";
@@ -52,7 +52,7 @@ internal sealed class CostBoard
         internal int Used;
     }
 
-    private sealed class SideCard { internal string Side; internal Border Root; internal TextBlock Name, Total; internal Grid Bar; internal string BarKey; }
+    private sealed class SideCard { internal string Side; internal Border Root; internal TextBlock Name, Total, Campaign; internal Grid Bar; internal string BarKey; }
 
     internal readonly Grid Root;
     internal readonly ScrollViewer Scroll;
@@ -152,7 +152,7 @@ internal sealed class CostBoard
     private SideCard MakeSide(Grid into, string side, int column)
     {
         var root = ToolUi.Parse<Border>(SideXaml);
-        var card = new SideCard { Side = side, Root = root, Name = ToolUi.Find<TextBlock>(root, "Name"), Total = ToolUi.Find<TextBlock>(root, "Total"), Bar = ToolUi.Find<Grid>(root, "Bar") };
+        var card = new SideCard { Side = side, Root = root, Name = ToolUi.Find<TextBlock>(root, "Name"), Total = ToolUi.Find<TextBlock>(root, "Total"), Bar = ToolUi.Find<Grid>(root, "Bar"), Campaign = ToolUi.Find<TextBlock>(root, "Campaign") };
         card.Name.Text = CostBoardRules.SideName(side);
         card.Total.Foreground = sideInk[side == "Player" ? 0 : 1];
         for (int i = 0; i < CostBoardRules.Groups; i++)
@@ -177,7 +177,7 @@ internal sealed class CostBoard
         var s = Of(side);
         if (s == null) return CostBoardRules.SideName(side) + ": nothing recorded";
         var parts = Enumerable.Range(0, CostBoardRules.Groups).Where(i => s.Amounts[i].Count > 0 || s.Amounts[i].Incomplete).Select(i => CostBoardRules.Names[i] + " " + s.Amounts[i].Text);
-        return CostBoardRules.SideName(side) + ": " + string.Join(", ", parts) + ". Click to show " + (settings.Side == side ? "both sides." : "only this side.");
+        return CostBoardRules.SideName(side) + ": " + string.Join(", ", parts) + ". " + (s.CampaignHint == null ? "" : s.CampaignHint + ". ") + "Click to show " + (settings.Side == side ? "both sides." : "only this side.");
     }
 
     private void Changed()
@@ -224,6 +224,8 @@ internal sealed class CostBoard
         {
             var s = Of(c.Side);
             ToolUi.Set(c.Total, s == null ? "$0" : s.Total.Text);
+            ToolUi.Set(c.Campaign, s?.Campaign ?? "");
+            ToolUi.Show(c.Campaign, s?.Campaign != null);
             var parts = CostBoardRules.Parts(s);
             string key = string.Join(",", parts.Select(p => p.ToString("0.000")));
             if (key != c.BarKey) { c.BarKey = key; for (int i = 0; i < parts.Length; i++) c.Bar.ColumnDefinitions[i].Width = new GridLength(parts[i], GridUnitType.Star); }

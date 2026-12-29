@@ -115,6 +115,8 @@ internal static class CampaignCosts
 
 	private static MethodInfo campaignSave;
 
+	private static MethodInfo playedMission;
+
 	private static PropertyInfo summaryRows;
 
 	private static PropertyInfo ammoRef;
@@ -251,6 +253,13 @@ internal static class CampaignCosts
 		openCampaign = Api.Method(type2, "OpenCampaignIni", type);
 		taskforceEnabled = Api.Method(type2, "IsTaskForceModeEnabled", typeof(bool), type);
 		campaignSave = Api.Method(Api.Type(game, "SeaPower.SaveLoadManager"), "GetGlobalCampaignSaveFilePath", typeof(string));
+		// Only "campaign so far" in a mission needs it; without it that line is left out.
+		playedMission = Api.Type(game, "SeaPower.LinearCampaign").GetProperty("PlayedMissionIfRunning", Api.All)?.GetGetMethod(true);
+		if (playedMission == null || !playedMission.IsStatic || playedMission.ReturnType != missionIndex.DeclaringType)
+		{
+			playedMission = null;
+			Api.Log("campaign costs so far are not shown in missions: the game's played mission was not found");
+		}
 	}
 
 	internal static bool TaskForceMenuAvailable()
@@ -264,6 +273,24 @@ internal static class CampaignCosts
 		{
 			return false;
 		}
+	}
+
+	// The number of the campaign mission being played; 0 outside one.
+	internal static int PlayedMission()
+	{
+		object mission = playedMission?.Invoke(null, null);
+		return mission == null ? 0 : (int)missionIndex.GetValue(mission);
+	}
+
+	internal static Dictionary<string, CombatAmount> Totals(IEnumerable<CombatGameRecord> games, CombatPrices prices)
+	{
+		var sums = new Dictionary<string, CombatAmount>(StringComparer.Ordinal);
+		foreach (CombatSideRecord side in games.SelectMany(g => g.Sides))
+		{
+			if (!sums.TryGetValue(side.Name, out CombatAmount sum)) sums[side.Name] = sum = new CombatAmount();
+			sum.Merge(PriceRaw(side, prices).Total);
+		}
+		return sums;
 	}
 
 	internal static string CurrentSource()
@@ -859,7 +886,8 @@ internal static class CampaignCosts
 
 	internal static CostView LiveView(CombatGameRecord game)
 	{
-		return PricedLiveView(game, Prices());
+		CombatPrices prices = Prices();
+		return CampaignSoFar.Added(PricedLiveView(game, prices), game, prices);
 	}
 
 	// The separate details window reuses one catalogue per visit, as the world
