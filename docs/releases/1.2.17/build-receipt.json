@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "e2baf000e40a4e111a403fa660e19052a6cbbb30a0040a793356ef707f9f59e1",
-    "SEST.ContactsFix.dll": "86fee7287001b4c2d493577abae8f03b7c15ab543fd988fe42f097f5924b8a6c",
-    "SEST.IdentifyDataPaths.dll": "624024c3a3dbc1250160d669246a400f7f5ed4a75fa2ea882c8c3e0c0fdd3cd0"
+    "SEST.RuntimeFixes.dll": "087e40b55c4c79eef1072323841dd88490bb692f000f76dc4e96ab6a1a49a86a",
+    "SEST.ContactsFix.dll": "20b95e0a08763d68932906c27d87ece77bc0c9deb537a5f62876ed78c525439f",
+    "SEST.IdentifyDataPaths.dll": "82ae5940e32724506a368af9245bc19f0252e11a1466bc1b43e4d5bfe1f7484d"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -105,7 +105,7 @@
     "integration/beta-feature-parity/runtime/EditorPlaceZoomRules.cs": "8b6d77e080ea213fe0030a8d8bed3475ce24a78c5b1a6b68ba9da6683a6b90e0",
     "integration/beta-feature-parity/runtime/EditorSatellite.cs": "98d1c2772ebb6ddb99a1bacffc4a296864398e1af9a17d56364684e5de9a02ba",
     "integration/beta-feature-parity/runtime/EditorWeatherMap.cs": "3e59bd2c97c4200be25808c9467eb672f82bdc13cee6cd9e4b4ad19e56486e28",
-    "integration/beta-feature-parity/runtime/F11CombatCosts.cs": "8ea94aa1fcc9796a3197060fffc3aa551f19ea9bc7f1bb327d0e53e61321c791",
+    "integration/beta-feature-parity/runtime/F11CombatCosts.cs": "b97f55d7f1af6949ef5fc1b18a78a8b2ed061e06c72856be79ae6e3621f3426d",
     "integration/beta-feature-parity/runtime/GalleryButtons.cs": "ef0bb7e215cff26d294afe6b484be0c412e7783afd6784d9d1c9729ddb8d3a50",
     "integration/beta-feature-parity/runtime/GalleryLink.cs": "32e0e699b396e9d7d27eb43f64942b4b49dce801be541f190ccd55f49df1f126",
     "integration/beta-feature-parity/runtime/GalleryLinkRules.cs": "48fcf3d2eb16efb8710542a3c988cc52c5009c069dbed4625b4d7c79ab04ca9a",
@@ -164,7 +164,7 @@
     "integration/beta-feature-parity/runtime/MnoToolsRules.cs": "1eb31e451ff5774fc2f1a066e3ba9231f23c926497cfc8986beafb2010c5e3aa",
     "integration/beta-feature-parity/runtime/MnoWindow.cs": "80a7a72a45e28f0a7c68bc010f948347dafcd34cd6b8e720049b597deed51d0f",
     "integration/beta-feature-parity/runtime/ModifierRegistry.cs": "cd343b723f56d0b486e2a744ff33907ce71c73196d56ab611a58636ee095ca4c",
-    "integration/beta-feature-parity/runtime/NativeCombatSurface.cs": "5ec5248eb1de937538d801226192da277c698807eb8e1dd0fb639bb1e2bbb0dc",
+    "integration/beta-feature-parity/runtime/NativeCombatSurface.cs": "fa702efe4354c2c783f5c84787b77a16924827619910704e4e73afdd73d87505",
     "integration/beta-feature-parity/runtime/NativeCostTypography.cs": "f6b28da161c34c1a839695b273ea415047d17c8078263ede0e37eceb6f3dfd5b",
     "integration/beta-feature-parity/runtime/NuclearAuthority.cs": "5acb96c8e2b2836be9d738c55ab1de09e1ebbcb32a597d16a8508319ddbfc617",
     "integration/beta-feature-parity/runtime/NuclearBlast.cs": "2d557c95f67ae121b38d15daf10eee57e20ded5acc8b4fe77761b1bb4d5e02c6",

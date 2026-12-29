@@ -12,7 +12,8 @@ German Navy; Russia can buy the Oscar II refit 949AM in Global Command Operation
 On the default game version supply ships can hand over the mods' own weapons, SM-6 and ESSM
 among them. Ballistic missiles are no longer handed over at sea.
 F11 in a campaign mission also shows the campaign's costs so far on each side's card, and its
-title now says that the rest is this mission.
+title now says that the rest is this mission. The original Combat Cost Tracker window no longer
+flashes up while a mission loads or closes.
 Eighteen Spanish and German warships have their measured hull sizes back on the beta.
 The battle's tactical map fills in the heaviest sea ice, which stayed dark in the far north.
 Nuclear weapons show one of the game's large explosions if Euromod's Anchorchain Expansion
