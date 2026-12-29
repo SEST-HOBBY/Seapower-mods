@@ -401,7 +401,7 @@
   },
   "canonical_upload": {
     "scope": "Current R16 build from SEST-Workshop-Capture-20261202-013651.zip; refresh_upload_manifest.py --check matches the built pack.",
-    "file_count": 7276,
+    "file_count": 7290,
     "verify": {
       "name": "verify-only",
       "exit_code": 0,
