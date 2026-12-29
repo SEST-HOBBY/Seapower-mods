@@ -40,9 +40,10 @@ SEST's other plugins share this folder:
                            Earth, public domain). A list of your own in
                            that folder is shown too (EditorWorldPlaces
                            in sest_runtime.ini).
-  SEST.ContactsFix.dll     SEST UI Follow-up 1.6.0, for Contact
-                           Log: its window no longer opens or closes on the
-                           time-control keys; the live F11 cost report
+  SEST.ContactsFix.dll     SEST UI Follow-up 1.6.1. It has MNO's own
+                           layout for the Formation Manager. With Contact
+                           Log on, that mod's window no longer opens or
+                           closes on the time-control keys. The live F11 cost report
                            reuses each mission's price lists instead of
                            rereading them twice a second; Quick Load moves
                            (below). It turns off the [SEST Pictures] log
@@ -66,7 +67,7 @@ SEST's other plugins share this folder:
   SEST.IdentifyDataPaths.dll  SEST Identify Data Paths 1.1.0, the data-path
                            bridge for Identify Expanded.
 
-Quick Load moves to Ctrl+F9 where SEST UI Follow-up is on. Each time the
+Quick Load moves to Ctrl+F9 where Contact Log is on. Each time the
 game loads its key bindings, a Quick Load key of F9 alone (the game's
 default) becomes Ctrl+F9; any other Quick Load key is kept. F9 alone then
 no longer quick-loads. It opens Contacts only if you set Contact Log's key

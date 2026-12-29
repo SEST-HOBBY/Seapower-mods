@@ -74,7 +74,7 @@ The first 1.2.16 upload was built from commit `4f8b3fe00`, hotfix 1 from `95ed04
 | File | SHA-256 |
 |---|---|
 | `plugins/SEST.RuntimeFixes.dll` | `9299e898a1fd2a63d9ebed5ca2aa4bc2cee1ab29eac2df9edef018565580513d` |
-| `plugins/SEST.ContactsFix.dll` | `0abf417f464c49c22531b4ed4e6e80586a1bb8c0c4c77b13933f80f95de38110` |
+| `plugins/SEST.ContactsFix.dll` | `1e3c96965558bf69093538a379d812e7a892c49d06d85c2120100e2caa57836f` |
 | `plugins/SEST.IdentifyDataPaths.dll` | `580e9bb020a13a207e3b0f7c670a63a6724d49f0fca0af1c0356bd877954713e` |
 
 ### MNO 1.2.15 (published 27 December 2026)

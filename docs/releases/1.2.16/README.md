@@ -10,9 +10,11 @@ The owner's word of 28 December 2026: "games seemed to freeze loading into the e
 
 `PopOutSizeLimit.cs` gives every popped-out window a largest size before Pop-Out lays it out: its monitor's work area while it fills the picture, the whole desktop while it has a size of its own. `PopOutSizeLimit=0` in `sest_runtime.ini` turns it off. The Runtime is 1.28.2.
 
+The owner, 28 December 2026: "Playtesting doesn't appear the updated formation manager is in". `SEST.ContactsFix.dll` started only with Contact Log loaded, which left the Required Items in 1.2.14; the PC's log of that morning says "inactive ... MissingMemberException: ContactLog.ContactLogBehaviour". The plugin (1.6.1, from pull request 154) now starts without it: MNO's Formation Manager layout, the camera compass, the preparation checklist of GCO battles, terrain cleanup and the price cache. Without Contact Log, F9 stays the game's quick load. Publishing this part waits for the owner's word.
+
 Six files of the item differ from hotfix 1, all in `plugins/`: the three SEST plugins, `README.txt`, `SEST_RUNTIME_README.txt` and `sest_runtime.ini`.
 
-Checked: the review tests (88 passed, 0 failed), and outside the game Pop-Out's arithmetic round a window drawn by the interface engine (NoesisGUI 4.0.1): 16384 x 16384 without the limit, 4096 x 3072 with it on a 2560 x 1440 monitor. NOT run in the game, and not yet confirmed there as the cause of the freeze.
+Checked: the review tests (89 passed, 0 failed), and outside the game Pop-Out's arithmetic round a window drawn by the interface engine (NoesisGUI 4.0.1): 16384 x 16384 without the limit, 4096 x 3072 with it on a 2560 x 1440 monitor. NOT run in the game, and not yet confirmed there as the cause of the freeze.
 
 ## Hotfix 1
 
