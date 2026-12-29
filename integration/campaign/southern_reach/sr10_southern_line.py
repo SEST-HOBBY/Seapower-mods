@@ -103,8 +103,12 @@ MISSION = dict(
         U("blue", "SEST_RAN_Fleet", "ran_ddg_hobart", "escort", weapons="Tight"),
         U("blue", "SEST_Allied_Fixes", "ran_mh-60r", "flight", alt=500, weapons="Tight",
           slot="HeloRecon"),
+        # Her fighters stay on deck (stock's FlightDeckAIDisabled): what a
+        # computer-run carrier launches by herself is weapons Free whatever
+        # her own order, and she would put a patrol over the player at once.
         U("red", "liaoning-type-001", "plan_cv16_liaoning", "group", name="Liaoning", variant="Variant3",
-          weapons="Tight", route=[(-60.40, 118.90, 0)], telegraph=2),
+          weapons="Tight", route=[(-60.40, 118.90, 0)], telegraph=2,
+          extra={"FlightDeckAIDisabled": "True"}),
         U("red", "modern-plan-systems", "plan_type_054a_p5", "group",
           name="Type 054A frigate", weapons="Tight",
           route=[(-60.40, 118.90, 0)], telegraph=2),
@@ -119,8 +123,10 @@ MISSION = dict(
           alt=9000, weapons="Hold", loadout="AEW",
           route=[(-60.00, 118.30, 9000), (-60.20, 118.80, 9000)], telegraph=2),
         # In the line only if Beneath the South did not put her on the bottom.
+        # Hold, not Tight: a Tight boat still fires her anti-ship missiles at
+        # a ship the rest of her side has classified, and the Ka-31 is up.
         U("red", "russian-submarines", "wp_ssn_akula", "red_sub", name="Contact VICTOR",
-          depth="belowlayer", weapons="Tight", spawn_if=("SR07AkulaSunk", "IsFalse"),
+          depth="belowlayer", weapons="Hold", spawn_if=("SR07AkulaSunk", "IsFalse"),
           route=[(-59.85, 118.00, "belowlayer")], telegraph=2),
         U("neutral", "_vanilla", "civ_fv_okean", "fleet", name="Factory trawler Nan Hai 21",
           route=[(-60.40, 118.20, 0)], telegraph=2),

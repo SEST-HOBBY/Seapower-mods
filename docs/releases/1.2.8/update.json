@@ -1,0 +1,149 @@
+{
+ "_comment": "MNO 1.2.8 as an update of the published MNO 1.2.7 Workshop item 3849057685. files: the 15 files 1.2.8 writes (1 of them new), with their SHA-256. delete: the four files it removes. baseline: the 1.2.7 bytes of the ones it replaces and removes.",
+ "format": 4,
+ "release": "1.2.8",
+ "item": "3849057685",
+ "over": "1.2.7",
+ "files": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "a54fb6a3c4cbd581274cca8efc7cc49af43c3fe753b4e91550ab9bac55d64144"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "4083ea1ea6523af71a424f15c59239f0819b794b247804fe4623c2f05ec2c5e6"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "875b2998da43bea95d7f683df07e25e180262c57f7ece3d0b723bfcfa5933280"
+  },
+  {
+   "path": "aircraft_overwrite/spa_f104g_SEST_review.ini",
+   "sha256": "7a5ea8ecb49ca27abd66641a1896dd62c53b423907d449e8b89a892eb63176f7"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "4debbf68312b3c7fd30406ab4fef30169fabec6b19eb05b6460a01982b21886d"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "29855306a4398e9512f9df888f86ee99af279f1441339328afcf6c907b6abfd4"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "b53da3fda0ae634bb464bbd8a42462731a73f690eac9b7f61e82faaa4c5fd12a"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "72828cb7667c1ff08527fbc17f062edbce6eb3b0128fa9e62490e20fc2a219b9"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "2759f8b5687ef2446ca5ef6b0e2aecec9a8a6ed32eed55240c89ac92a4aa3374"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "a069170db2ee3c43dfb4ecb64c33ec70dee7e44803211463877fce9bbedb87c3"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "087b3d2b3a3d04c69f634720f5d38104f3a5c0615c5733e067c82ed5ee7c4e71"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "646e9a8c7f062db5edc154512a9d9258b5e11467119e6263e5e1f3583c322aa2"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "0f853fd9cf9fa14f84d6bb95fab1db43a037b997a5c56b0cd4122bc770b0d5ae"
+  },
+  {
+   "path": "systems/sest_land_costs.ini",
+   "sha256": "7d1469a5ceeab97b7c15d8a9032e131b08061b5fe53697eddf12555cd4f229ee"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "1a29c798022d6583d5cbd87e9e06abb2d5dd2f712256c9eabf93598237ab571c"
+  }
+ ],
+ "delete": [
+  "aircraft_overwrite/spa_av-8a_SEST_stat.ini",
+  "aircraft_overwrite/usmc_av-8a_SEST_stat.ini",
+  "ammunition_overwrite/rok_harm-ii_SEST_stat.ini",
+  "ammunition_overwrite/swe_torped_45_SEST_stat.ini"
+ ],
+ "baseline": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "ae18a012536b04c31a44623396dcc3cc6be469d9ec9bc2059d8e1b7b37c842f5"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "c87c610518a6670441dadbb77eca610d5c44d15a566e7f3dc052967ed739dba0"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "d190655e3cc09927b01efb7615fca6150449957fa18bba3f6a0b5354fcbc5f4f"
+  },
+  {
+   "path": "aircraft_overwrite/spa_av-8a_SEST_stat.ini",
+   "sha256": "8d3051121e72b2aba9ee188aca090ebf6236d6c3ed0cc7ca929d47fe6fb36255"
+  },
+  {
+   "path": "aircraft_overwrite/usmc_av-8a_SEST_stat.ini",
+   "sha256": "20e3b3db9e193996339603189816f80fde5044cf9e9ab1db3008f72c1b22c994"
+  },
+  {
+   "path": "ammunition_overwrite/rok_harm-ii_SEST_stat.ini",
+   "sha256": "720c8fe0f4eb617627e054b3ae8a1d3444735cff11a2dd729cac8f6d3a75280a"
+  },
+  {
+   "path": "ammunition_overwrite/swe_torped_45_SEST_stat.ini",
+   "sha256": "372b9cd415e9ec216cc13eca00d79a2d06cbd4b808f2097a1565cf54d8c63e1f"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "308acfe769ff4a0045e5fd1e2b78c9a51749887c07620d3e477af92619c7e5c5"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "436020fdc5c5024096b447e5762536c3252f63e016e0cba8f975dfe7dc3d24ce"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "902004097b6a58de423755bd8254abf3459eb586f5645a1bb5cdee99b034134f"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "548313eed6777b544c18875a9ebb4074391e5bce76c8d49ff5a6d130eaeb53bc"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "1180b5a437281bed9ee0c5562bc1d93759d6dec3c6fa0be3860162762149dffa"
+  },
+  {
+   "path": "plugins/editor-places/air-bases.ini",
+   "sha256": "034383c0a61d499f4c98d66b5cee2416e7be90fda4f2a7207d9aadf316a3e927"
+  },
+  {
+   "path": "plugins/editor-places/cities.ini",
+   "sha256": "634d187d7c554c10b242b46fe8bccf0112c65acf857ae3ad86a7d1b29e945aa6"
+  },
+  {
+   "path": "plugins/editor-places/naval-bases.ini",
+   "sha256": "1b78f6c41b85c962995f72722ab64a1ccf967a54d5e0bceb89bc3e9031270b79"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "b8d4393e97b119f2269d648ee36812ca762145442f2f6f6477e7ff34d8ca74eb"
+  },
+  {
+   "path": "systems/sest_land_costs.ini",
+   "sha256": "de69a157188f00ec4de44de03d82cf251cb39674fd7fc6ecdd7ea9e6adb539af"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "542f9ed93e749b029baa7be67f2f3e95e511d725692ad0a7e910d4feb4e4f718"
+  }
+ ]
+}

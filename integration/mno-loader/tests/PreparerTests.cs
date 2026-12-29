@@ -141,10 +141,10 @@ static class PreparerTests
         string identifyHash = (string)policy.GetField("IdentifyHash", any).GetValue(null), strikeHash = (string)policy.GetField("StrikeHash", any).GetValue(null);
         adapted.Add(identifyHash); adapted.Add(strikeHash);
         // The Dynamic Campaign Mod adapter covers three images (1.0.4, 1.0.5
-        // and 1.0.6 of 18 Dec 2026); others cover the 15 Dec 2026 Missile
+        // and 1.0.6 of 18 Dec 2026); others cover the 15, 26 and 27 Dec 2026 Missile
         // Control, Test Range, Enhanced Decoy and Multi-Stage Chaff images
         // beside their earlier ones.
-        Check(adapted.Count == 21, "21 adapted hashes (13 ImageAdapters on 19 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
+        Check(adapted.Count == 30, "30 adapted hashes (13 ImageAdapters on 28 images, Identify 9f0ec630, Strike 093b8ad6; found " + adapted.Count + ")");
         var holds = (IDictionary<string, string>)policy.GetField("StartupHolds", any).GetValue(null);
         var byDesign = (ICollection<string>)policy.GetField("ByDesignHolds", any).GetValue(null);
         var mnoHolds = holds.Keys.Where(h => !byDesign.Contains(h)).ToList();
@@ -154,6 +154,13 @@ static class PreparerTests
         var entries = nested.Keys.Cast<string>().ToList();
         var companionHashes = new List<string>();
         foreach (DictionaryEntry e in nested) foreach (object c in (Array)e.Value) companionHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
+        // Holds MNO Loader has an adapter for since 26 Dec 2026
+        // (KeelReview.Alpine.cs): fixed for this build instead of held.
+        var releasedHolds = new[] {
+            "01b7d62baaf9e7760ebfe2cac1811229feb7949cc8f93573a432b70abe527cb1", "ec57f1dc8b8ed6368deb56f29d389ba83b9db3ebd7c76c3bd2cf7d7ba9a1d384",
+            "10d4e9fd2e4aab1abe9699e239005f28acc535677b9559d56a542536258a0288", "b34a7a1a52d75509c959bf14e8c407e1010c9017d1f40fe8e44a7fa80bfb6a62",
+            "c229173e2c5b6fed8e4fb380064f34a83eeb09dc8bd92aa54d7464dc04f51281" };
+        Check(releasedHolds.All(mnoHolds.Contains) && mnoHolds.RemoveAll(releasedHolds.Contains) == 5, "5 of the 8 holds are released, 3 stay");
         var expectedClaims = new HashSet<string>(adapted.Concat(mnoHolds).Concat(pins).Concat(entries).Concat(companionHashes.Where(adapted.Contains)), StringComparer.Ordinal);
         // MNO's own Keel-only review (src/Preparer/KeelReview.cs): images first
         // seen under Keel, which the fork's tables never list.
@@ -167,6 +174,11 @@ static class PreparerTests
             "MNO's adapters are the fork's 13 plus its Keel-only " + String.Join(", ", keelOnlyNames));
         var keelOnlyAdapted = mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)))
             .SelectMany(a => (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)).ToList();
+        // Each Keel-only hash's adapter, asked for its audit on this build in 5c.
+        var keelAdapterOf = new Dictionary<string, object>(StringComparer.Ordinal);
+        foreach (var a in mnoAdapters.Where(a => keelOnlyNames.Contains((string)mnoAdapterType.GetField("Name", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a))))
+            foreach (string h in (string[])mnoAdapterType.GetField("Hashes", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a)) keelAdapterOf[h] = a;
+        var keelAuditOn = mnoAdapterType.GetMethod("ExpectedAuditOn", BindingFlags.NonPublic | BindingFlags.Instance);
         var keelPins = ((IDictionary)mnoPolicy.GetField("KeelReviewedBepInPlugins", any).GetValue(null)).Keys.Cast<string>().ToList();
         // MNO's own nested loader (src/Preparer/KeelReview.Clm.cs): Custom
         // Loadout Editor's LoadoutSelector and the LoadoutManagerBeta it loads.
@@ -176,14 +188,23 @@ static class PreparerTests
             keelNestedHashes.Add((string)e.Key);
             foreach (object c in (Array)e.Value) keelNestedHashes.Add((string)c.GetType().GetField("Item2").GetValue(c));
         }
-        Check(keelOnlyAdapted.Count == 3 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
-            keelOnlyAdapted.All(h => keelPins.Contains(h) ^ keelNestedHashes.Contains(h)) && keelOnlyAdapted.Count(keelPins.Contains) == 1 &&
+        // One Keel-only adapter fixes an image the fork starts as published,
+        // from its own pins: the Ghost Shark editor 0.6.12 (KeelReview.GhostShark.cs).
+        // The four JMSDF Fleet plugins (KeelReview.Jmsdf.cs) and the Construction
+        // Extension (KeelReview.Construction.cs) are in no other table.
+        // [CT] UNREP and Controls & Settings (KeelReview.Unrep.cs) are not either;
+        // of Alpine's six (KeelReview.Alpine.cs), five are released holds.
+        Check(releasedHolds.All(keelOnlyAdapted.Contains), "every released hold has a Keel-only adapter");
+        var keelOnlyNew = keelOnlyAdapted.Where(h => !releasedHolds.Contains(h) && !keelPins.Contains(h) && !keelNestedHashes.Contains(h) && !pins.Contains(h)).ToList();
+        Check(keelOnlyAdapted.Count == 17 && keelOnlyNew.Count == 8 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+            keelOnlyAdapted.Except(keelOnlyNew).Except(releasedHolds).All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
+            keelOnlyAdapted.Count(keelPins.Contains) == 1 && keelOnlyAdapted.Count(pins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 3 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta), "
-            + "5 reviewed BepInEx images, none in the fork's tables");
+            "the Keel-only review: 17 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
+            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins; UNREP and Controls & Settings; six Alpine parts; the Construction Extension 0.9.2), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
-        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 8 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
+        Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 3 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
             + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
         Check(byDesign.All(h => !claims.ContainsKey(h)), "no claim on the 3 Keel images");
 
@@ -208,10 +229,10 @@ static class PreparerTests
         // in Keel's order with the decision Keel got; diagnostics only.
         var timing = File.ReadAllLines(Path.Combine(cacheRoot, "mno-timing.txt"));
         var called = dlls.Where(d => rows[d].Called).ToArray();
-        Check(timing.Length == 3 + called.Length && timing[0] == "format=1" && timing[1].StartsWith("begin-pass-ms=", StringComparison.Ordinal)
+        Check(timing.Length == 3 + called.Length && timing[0] == "format=2" && timing[1].StartsWith("begin-pass-ms=", StringComparison.Ordinal)
             && long.TryParse(timing[1].Substring("begin-pass-ms=".Length), out _) && timing[2] == "native=" + nativeSha.Substring(0, 8),
             "mno-timing.txt: format, BeginPass ms, game build, then one line per Prepare (" + (timing.Length - 3) + " for " + called.Length + ")");
-        Check(timing.Length == 3 + called.Length && called.Select((dll, i) => timing[3 + i].Split('\t')).Zip(called, (f, dll) => f.Length == 4 && long.TryParse(f[0], out long ms) && ms >= 0
+        Check(timing.Length == 3 + called.Length && called.Select((dll, i) => timing[3 + i].Split('\t')).Zip(called, (f, dll) => f.Length == 6 && long.TryParse(f[4], out _) && long.TryParse(f[5], out _) && long.TryParse(f[0], out long ms) && ms >= 0
             && f[1] == rows[dll].Decision && f[2] == new FileInfo(dll).Directory.Name && f[3] == Path.GetFileName(dll)).All(ok => ok),
             "each timing line: ms, the decision Keel got, folder and file, in Keel's order");
 
@@ -221,25 +242,36 @@ static class PreparerTests
         // this build lacks (the part using them fails alone, and authors guard
         // it, as EC-2 Comms does), or a BepInEx plugin MNO has not reviewed
         // (Keel's own checks and crash guard apply).
+        // A third case since the Ghost Shark fix: an image the fork starts as
+        // published, which MNO starts from its own fixed copy (Keel-only adapter).
         var leftToKeel = new List<string>();
+        var fixedForKeel = new List<string>();
         foreach (string dll in dlls) {
             var row = rows[dll];
             string mine = MnoClass(row, dll), theirs = forkRows[dll];
             bool keelCall = theirs == "NotStarted" && mine == "Start" && row.Warn.Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal) ||
                 w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal));
+            bool keelFix = theirs == "Start" && mine == "AdaptedStart" && keelOnlyAdapted.Contains(shaOf[dll]);
+            // A fourth: a hold MNO released with its adapter, and a second item's
+            // byte-identical copy of it, which stands aside for the first.
+            keelFix |= theirs == "NotStarted" && releasedHolds.Contains(shaOf[dll]) && (mine == "AdaptedStart" || RunsElsewhere(row));
             if (keelCall) leftToKeel.Add(Rel(dll));
-            Check(mine == theirs || keelCall, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
+            if (keelFix && row.Decision == "Use") fixedForKeel.Add(Rel(dll));
+            Check(mine == theirs || keelCall || keelFix, "same outcome as the fork for " + Rel(dll) + ": MNO " + mine + " " + row + "; fork " + theirs);
         }
         Console.WriteLine("held by the fork, started by Keel with MNO's note: " + String.Join(", ", leftToKeel));
+        Console.WriteLine("started as published or held by the fork, started from MNO's fixed copy under Keel: " + String.Join(", ", fixedForKeel));
         // 5b. Claimed hashes in the captured set.
         foreach (string dll in dlls) {
             string hash = shaOf[dll];
             if (!claims.ContainsKey(hash)) continue;
             var row = rows[dll];
             if (mnoHolds.Contains(hash)) Check(row.Decision == "KeepOut", "hold " + Rel(dll) + " is KeepOut: " + row);
+            else if (releasedHolds.Contains(hash)) Check(row.Decision == "Use" || RunsElsewhere(row), "released hold " + Rel(dll) + " is Use, or its other copy is: " + row);
             else if (companionHashes.Contains(hash)) Check(row.Decision == "Skip" && row.Reason.StartsWith("runs through UAVWorkshopEntry.dll", StringComparison.Ordinal),
                 "adapted companion " + Rel(dll) + " is Skip as its own plugin entry (its entry loads it): " + row);
             else if (adapted.Contains(hash)) Check(row.Decision == "Use", "adapter " + Rel(dll) + " is Use: " + row);
+            else if (keelOnlyAdapted.Contains(hash) && (pins.Contains(hash) || keelOnlyNew.Contains(hash))) Check(row.Decision == "Use", "image with a Keel-only adapter " + Rel(dll) + " is Use: " + row);
             else if (entries.Contains(hash)) Check(row.Decision == "Unchanged" && row.LoadFirst.Length == 1, "entry " + Rel(dll) + " is Unchanged with one LoadFirst: " + row);
             else Check(row.Decision == "Unchanged", "pin " + Rel(dll) + " is Unchanged: " + row);
         }
@@ -258,7 +290,9 @@ static class PreparerTests
             string source = dlls.First(d => shaOf[d] == hash && Path.GetDirectoryName(d) == Path.GetDirectoryName(row.Dll));
             images.Add((first, source, Record(cacheRoot, hash)["audit"]));
         }
-        Check(images.Count == forkAudits.Count, images.Count + " adapted images, as the fork adapted " + forkAudits.Count);
+        int keelOnlyImages = images.Count(i => keelOnlyAdapted.Contains(shaOf[i.Source]));
+        Check(images.Count == forkAudits.Count + keelOnlyImages && keelOnlyImages == fixedForKeel.Count,
+            images.Count + " adapted images: the " + forkAudits.Count + " the fork adapted and " + keelOnlyImages + " only MNO adapts under Keel");
         foreach (var (image, source, audit) in images) {
             string hash = shaOf[source];
             using var imageResolver = new DefaultAssemblyResolver();
@@ -270,7 +304,11 @@ static class PreparerTests
                 string expected = (string)auditOn.Invoke(owner, new object[] { hash, game });
                 Check(audit == expected, name + " audit equals the fork's ExpectedAudit on this build: " + audit + " / " + expected);
             }
-            Check(forkAudits.TryGetValue(name, out string forkAudit) && forkAudit == audit, name + " audit equals the fork's own rewrite: " + audit + " / " + forkAudit);
+            if (keelAdapterOf.TryGetValue(hash, out object keelOwner)) {
+                string expected = (string)keelAuditOn.Invoke(keelOwner, new object[] { hash, game });
+                Check(audit == expected && !forkAudits.ContainsKey(name), name + " audit equals its Keel-only adapter's ExpectedAudit, and the fork wrote no image for it: " + audit + " / " + expected);
+            }
+            else Check(forkAudits.TryGetValue(name, out string forkAudit) && forkAudit == audit, name + " audit equals the fork's own rewrite: " + audit + " / " + forkAudit);
             var layout = (List<string>)inspect.Invoke(null, new object[] { module, game });
             Check(layout.Count == 0, name + " passes the native-field re-check (" + String.Join("; ", layout) + ")");
             var missing = (List<string>)members.Invoke(null, new object[] { module, game });
@@ -354,7 +392,8 @@ static class PreparerTests
         var rows2 = KeelPass(second, begin, prepare, cacheRoot, nativeSha, dlls, shaOf, loadedNames, claims);
         Console.WriteLine("pass 2: " + time.ElapsedMilliseconds + " ms; " + Count(rows2));
         Check((int)type.GetProperty("CacheWrites").GetValue(second) == 0, "pass 2 writes nothing");
-        Check((int)type.GetProperty("CacheReuses").GetValue(second) == images.Count, "pass 2 reuses all " + images.Count + " cached images (" + type.GetProperty("CacheReuses").GetValue(second) + ")");
+        int copies = rows.Values.Count(r => releasedHolds.Contains(shaOf[r.Dll]) && RunsElsewhere(r));
+        Check((int)type.GetProperty("CacheReuses").GetValue(second) == images.Count + copies, "pass 2 reuses all " + images.Count + " cached images and looks up " + copies + " second copies (" + type.GetProperty("CacheReuses").GetValue(second) + ")");
         Check(stamps.All(s => File.GetLastWriteTimeUtc(s.Key) == s.Value.Item1 && Sha(s.Key) == s.Value.Item2), "cached images are untouched by pass 2");
         Check(dlls.All(d => rows2[d].ToString() == rows[d].ToString()), "pass 2 gives the same decisions, paths and audits");
 
@@ -369,16 +408,20 @@ static class PreparerTests
 
         // 8. A game build MNO did not review (a NativeModuleSha256 that is not
         // the installed file's): the claims say native=*, so Keel still asks
-        // for every claimed DLL, and MNO adapts and holds nothing there.
+        // for every claimed DLL, and MNO adapts and holds nothing there, except
+        // where the fault is between two mods and both are here (AnyGameBuild).
+        var anyBuild = new HashSet<string>(keelAdapterOf.Where(a => (bool)mnoAdapterType.GetField("AnyGameBuild", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a.Value)).Select(a => a.Key));
+        Check(anyBuild.Count == 1, "one adapter runs on every game build: the Construction Extension's");
         var wrong = Activator.CreateInstance(type);
         string other = new string('0', 64);
         var rowsWrong = KeelPass(wrong, begin, prepare, Path.Combine(scratch, "cache-other-build"), other, dlls, shaOf, loadedNames, claims);
-        Check(rowsWrong.Values.All(r => r.Decision != "Use"), "no Use on another game build");
-        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha)).All(r => r.Called && r.Decision == "Unchanged" && r.Reason.Contains("loads as published")),
-            "on another game build every claimed DLL is asked and loads as published: no adaptation, no hold");
+        Check(rowsWrong.Values.All(r => r.Decision != "Use" || anyBuild.Contains(r.Sha)), "no other Use on another game build");
+        foreach (var r in rowsWrong.Values.Where(r => anyBuild.Contains(r.Sha))) Check(r.Decision == "Use" && r.Audit == rows[r.Dll].Audit && Sha(r.Path) == Sha(rows[r.Dll].Path), Rel(r.Dll) + " gets the same image on another game build: " + r);
+        Check(rowsWrong.Values.Where(r => claims.ContainsKey(r.Sha) && !anyBuild.Contains(r.Sha)).All(r => r.Called && r.Decision == "Unchanged" && r.Reason.Contains("loads as published")),
+            "on another game build every other claimed DLL is asked and loads as published: no adaptation, no hold");
         Check(rowsWrong.Values.Where(r => !claims.ContainsKey(r.Sha)).All(r => r.Called && r.ToString() == rows[r.Dll].ToString()),
             "unclaimed DLLs are still checked against the installed game, with the same answers");
-        Check(!(bool)type.GetProperty("BuildMatches").GetValue(wrong) && (int)type.GetProperty("CacheWrites").GetValue(wrong) == 0, "nothing is adapted or cached on another build");
+        Check(!(bool)type.GetProperty("BuildMatches").GetValue(wrong) && (int)type.GetProperty("CacheWrites").GetValue(wrong) == rowsWrong.Values.Count(r => anyBuild.Contains(r.Sha)), "nothing else is adapted or cached on another build");
         var direct = Answer(prepare.Invoke(wrong, new object[] { Input(topo.Dll, shaOf[topo.Dll], claims, nativeSha) }));
         Check(direct["Decision"] as string == "Unchanged", "asked on another build, a claimed adapter loads as published: " + direct["Reason"]);
 
@@ -396,6 +439,17 @@ static class PreparerTests
         var pinAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(reupload, Sha(reupload), claims, nativeSha) }));
         Check(pinAnswer["Decision"] as string == "Unchanged" && ((string[])pinAnswer["Warn"]).Any(w => w.StartsWith("MNO: a BepInEx plugin MNO has not reviewed", StringComparison.Ordinal)),
             "an unpinned BepInEx-only plugin (a re-upload of a pin at a new hash) runs under Keel's checks, with MNO's note: " + String.Join(" | ", (string[])pinAnswer["Warn"]));
+        // A Dynamic Campaign Mod version MNO Loader does not name: Keel would
+        // refuse a changed copy of it, so it starts as published, and Keel's
+        // report says what the player may miss on this game build.
+        string newDcm = Path.Combine(scratch, "mods", "3813157776", "DynamicCampaignMod.dll");
+        Directory.CreateDirectory(Path.GetDirectoryName(newDcm));
+        File.Copy(Path.Combine(workshop, "3813157776", "DynamicCampaignMod.dll"), newDcm);
+        using (var stream = new FileStream(newDcm, FileMode.Append)) stream.Write(new byte[16], 0, 16);
+        var dcmAnswer = Answer(prepare.Invoke(seeded, new object[] { Input(newDcm, Sha(newDcm), claims, nativeSha) }));
+        Check(dcmAnswer["Decision"] as string == "Unchanged" && ((string[])dcmAnswer["Warn"]).Any(w => w.StartsWith("MNO: this Dynamic Campaign Mod version is newer than this MNO Loader", StringComparison.Ordinal)),
+            "a new Dynamic Campaign Mod version starts as published, with MNO's note: " + dcmAnswer["Decision"] + " " + String.Join(" | ", (string[])dcmAnswer["Warn"]));
+        Check(!rows.Values.Any(r => r.Warn.Any(w => w.Contains("newer than this MNO Loader"))), "no DLL of the capture gets that note: its Dynamic Campaign Mod is adapted");
         var echidna = rows.Values.Single(r => Path.GetFileName(r.Dll) == "EchidnaRadarPower.dll");
         Check(echidna.Decision == "Unchanged", "the reviewed pin itself is Unchanged: " + echidna);
         foreach (string own in new[] { "MNO.Preparer.dll", "MNO.Compat.dll" }) {
@@ -566,6 +620,8 @@ static class PreparerTests
         .Where(l => l.Contains('=')).ToDictionary(l => l.Substring(0, l.IndexOf('=')), l => l.Substring(l.IndexOf('=') + 1));
 
     // NotStarted, Start or AdaptedStart, from MNO's answer.
+    static bool RunsElsewhere(Row row) => row.Decision == "Skip" && row.Reason.StartsWith("another copy runs: ", StringComparison.Ordinal);
+
     static string MnoClass(Row row, string dll)
     {
         if (row.Decision == "Use") return "AdaptedStart";

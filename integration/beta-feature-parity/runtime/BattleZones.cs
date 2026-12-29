@@ -119,7 +119,7 @@ internal static class BattleZones
             if (zones != null && now >= nextReport)
             {
                 nextReport = now + (diagnostics ? 30 : 300);
-                Api.Log("battle zone sensors: " + ZoneSensors.Report() + "; " + lattices + " lattice" + (lattices == 1 ? "" : "s") + " so far, the last made in " +
+                Api.Log("battle zone sensors: " + ZoneSensors.Report() + "; " + SensorWeather.Report() + "; " + lattices + " lattice" + (lattices == 1 ? "" : "s") + " so far, the last made in " +
                         lastBuildMs.ToString("0.0", CultureInfo.InvariantCulture) + " ms of work over " + lastBuildSeconds.ToString("0.0", CultureInfo.InvariantCulture) + " s");
             }
         }

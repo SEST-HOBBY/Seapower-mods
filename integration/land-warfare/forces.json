@@ -11,6 +11,14 @@
      "page": "List of equipment of the Republic of Korea Army",
      "find": "K55",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "skr_k239_mlrs",
+     "stands_for": "K239 Chunmoo",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "Chunmoo",
+     "checked": "2026-12-26"
     }
    ],
    "airDefence": [
@@ -21,21 +29,48 @@
      "page": "Republic of Korea Air Force",
      "find": "Patriot",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "skr_sam_site_kmsam_705",
+     "stands_for": "KM-SAM (Cheongung)",
+     "basis": "in service",
+     "page": "Republic of Korea Air Force",
+     "find": "KM-SAM",
+     "checked": "2026-12-26"
     }
    ],
    "troops": [
     {
-     "unit": "ko_mbt_k2",
+     "unit": "skr_k2_705",
      "stands_for": "K2 Black Panther",
      "basis": "in service",
      "page": "List of equipment of the Republic of Korea Army",
      "find": "K2 Black Panther",
-     "checked": "2026-12-22"
+     "checked": "2026-12-26"
     },
     {
-     "unit": "usa_ifv_bradley",
+     "unit": "skr_k21_705",
      "stands_for": "K21 infantry fighting vehicle",
-     "basis": "stand-in"
+     "basis": "in service",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "K21",
+     "checked": "2026-12-26"
+    },
+    {
+     "unit": "skr_k200_705",
+     "stands_for": "K200 armoured personnel carrier",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "K200",
+     "checked": "2026-12-26"
+    },
+    {
+     "unit": "skr_chunma_705",
+     "stands_for": "K-SAM Chunma",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "Chunma",
+     "checked": "2026-12-26"
     },
     {
      "unit": "usa_aaa_vulcan",
@@ -1468,6 +1503,43 @@
      "page": "List of equipment of the Indonesian Army",
      "find": "M113",
      "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Singapore": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "SSPH Primus",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "fr_sam_site_samp-t_small",
+     "stands_for": "SAMP/T with Aster 30",
+     "basis": "in service",
+     "page": "Republic of Singapore Air Force",
+     "find": "SAMP/T",
+     "checked": "2026-12-26"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2SG (2A4)",
+     "basis": "in service",
+     "page": "List of equipment of the Singapore Army",
+     "find": "Leopard 2",
+     "checked": "2026-12-26"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113A2 Ultra",
+     "basis": "in service",
+     "page": "List of equipment of the Singapore Army",
+     "find": "M113",
+     "checked": "2026-12-26"
     }
    ]
   }

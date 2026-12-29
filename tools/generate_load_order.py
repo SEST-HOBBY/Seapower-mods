@@ -39,16 +39,11 @@ TIER0 = [
 ]
 
 # Explicit sequences (order within these lists is the recommendation)
-TIER1 = [("anchor-chain", "loader, with its preloader (SeaLifter is not needed)")]
+TIER1 = []   # Anchor Chain until 1.2.14; Keel carries its library now
 TIER1B = [
     ("custom-loadout-editor", "code mod — position not order-sensitive"),
-    ("better-tacmap", "code mod — UI"),
-    ("formation-manager-replacement", "compact formation UI and aircraft map grouping; Anchor Chain"),
-    ("contact-log", "code mod — sortable contact-log window; no game data, one _info.ini"),
     ("sea-power-topographic-map", "code mod — tactical-map heights and depths; no game data"),
     ("sea-power-pop-out-windows", "code mod — game windows on a second monitor; no game data"),
-    ("combat-cost-tracker", "USD expenditure and loss overlay; SEST cost catalog extensions load above it"),
-    ("coordinated-strike-tool", "code mod — time-on-target planner (F8); no game data, one _info.ini"),
     ("automatic-sar", "code mod — right-click SAR; the campaign pays for survivors"),
     ("identify-expanded", "code mod — identification and challenge orders; reads its own ini"),
 ]
@@ -80,8 +75,8 @@ TIER6_EXTRA = []   # SEST RAAF Bases moved to TIER0
 # none of its files, sits below it) it keeps its unique content and loses every
 # duplicate.
 TIER7 = [
-    ("the-redfor-mod", "consolidation pack below the specialists it copied (S-300PMU2, "
-     "ISKANDER-M, Su-27, TU-16N, P-750, Russian Navy 21, Euromod): loses every shared file"),
+    ("the-redfor-mod", "consolidation pack below the specialists it copied ("
+     "Su-27, TU-16N, P-750, Russian Navy 21, Euromod): loses every shared file"),
     ("ultimate-missile-workshop", "below everything it duplicates, on the player's call: "
      "its author's 'above all' would take 91 rounds and break the Gripen's AIM-120C-7"),
     ("red-storm-arsenal", "near the bottom - 638 unique files kept, 13 duplicated ones all "
@@ -117,8 +112,6 @@ def bucket():
 t4, t5, t6 = bucket()
 
 NOTES = {
-    "rn-type23-old": "verified additive — position free",
-    "rn-lynx-has3-old": "verified additive — position free",
     "e-7a-wedgetail": "KEEP — the only source of E7A_Wedgetail, which the campaigns place; SEST RAAF Wedgetail and SEST RAAF Bases depend on it",
     "pla-plan-plaaf-aep": "Anchorchain expansion — below the loader, with the Euromod one",
     "j-16-multirole": "duplicate platform with Shenyang J-16A — different unit ids, both load",
@@ -148,7 +141,6 @@ NOTES = {
     "s-350-vityaz": "below S-500; loses its 2 shared files to Euromod",
     "ground-upgrade-ifv": "below KC-135 so the game's [TOW_M2] holds",
     "s-500": "below S-400 SAM (the Flap Lid SEST places)",
-    "s-300pmu2": "above S-400, S-500 and THE REDFOR MOD",
 }
 
 # The canonical order this page explains but does not reproduce.

@@ -1,0 +1,447 @@
+{
+ "_comment": "What each GCO feature needs from Dynamic Campaign Mod (DCM) beyond the members it binds. A DCM image on data/dcm-images.json was reviewed and runs as that list says. On any other image each feature decides for itself (runtime/DcmFit.cs): it still checks every member it binds, by type and signature, and it runs only when every method named here under 'unchanged' has the same code as in one image it was reviewed on. 'unchanged' lists the methods the feature hooks, replaces or calls whose inside it depends on; a method it only uses as a clock or a trigger is not listed, and an empty list means the member checks are enough. 'images' holds the methods' fingerprints (runtime/DcmFingerprint.cs), written by tools/dcm_contracts.py from the published DLL, never by hand. tools/sync_game_builds.py writes this file into runtime/DcmContracts.cs.",
+ "format": 1,
+ "features": {
+  "campaign ice": {
+   "does": "writes into the weather frame's pixels and the groups' weather speed limit",
+   "unchanged": [
+    "UI.Map.WeatherMapLayer::Frame",
+    "UI.Map.WeatherMapLayer::Detach",
+    "UI.Map.WeatherMapLayer::ShowHover",
+    "UI.Map.GlobeDrape::Weather",
+    "Core.Sim.WeatherFrame::Build",
+    "Core.Geo.NavGrid::IsWater",
+    "Core.Sim.WeatherEffects::UpdateCaps",
+    "Core.Sim.Movement::SpeedText",
+    "Core.Sim.Movement::OwnSpeedOf",
+    "Core.Sim.Movement::WeatherCapOf",
+    "Core.Sim.Logistics::SpeedOf"
+   ]
+  },
+  "world storms": {
+   "does": "adds systems to the weather model's snapshots and clears its caches",
+   "unchanged": [
+    "Core.Sim.WeatherModel::For",
+    "Core.Sim.WeatherModel::Build",
+    "Core.Sim.WeatherModel::SnapshotAt",
+    "Core.Sim.WeatherModel::Grid",
+    "Core.Sim.WeatherModel::Label",
+    "Core.Sim.WeatherSystem::At",
+    "Core.Sim.WeatherSystem::ReachNm"
+   ]
+  },
+  "world climate": {
+   "does": "replaces the weather theatre of one campaign",
+   "unchanged": [
+    "Core.Sim.WeatherTheatre::Of",
+    "Core.Sim.ClimateRegion::Check"
+   ]
+  },
+  "the battle briefing": {
+   "does": "adds a file and one ini line to the battle folder the mission writer made",
+   "unchanged": [
+    "Game.Battle.MissionWriter::Write",
+    "Core.Sim.BriefingPaper::Body"
+   ]
+  },
+  "GCO restationing": {
+   "does": "calls the career's own relief and posting code, and the result is saved",
+   "unchanged": [
+    "Core.Sim.Promotions::Relieve",
+    "Core.Sim.Promotions::ReliefPost",
+    "Core.Sim.Promotions::Of",
+    "Core.Sim.Promotions::On",
+    "Core.Sim.Promotions::FlagshipGroupId",
+    "Core.Sim.Promotions::Own",
+    "Core.Sim.Admiralty::FirstOrder"
+   ]
+  },
+  "command of friendly forces": {
+   "does": "takes the allied mark off friendly units that are not on a planned task, for one battle",
+   "unchanged": [
+    "Core.Sim.BattleSides::Mark",
+    "Core.Sim.BattleSides::Settle",
+    "Core.Sim.BattleSides::HomePairs",
+    "Core.Sim.CommandBattles::AlliedIn",
+    "Core.Sim.CommandBattles::BesideYouLine"
+   ]
+  },
+  "the cable tap": {
+   "does": "sets the campaign's cable tap before the Admiralty reads it, and the order is saved",
+   "unchanged": [
+    "Core.Sim.Admiralty::.ctor",
+    "Core.Sim.Admiralty::CableTapOrder"
+   ]
+  },
+  "pilot rest": {
+   "does": "answers the one question the worn-out memo's trigger asks",
+   "unchanged": [
+    "Core.Sim.Events.EventTriggers::WornOutNow",
+    "Core.Sim.Events.EventTriggers::MainType"
+   ]
+  },
+  "GCO's commander look": {
+   "does": "replaces the portrait file a commander is shown with",
+   "unchanged": [
+    "Core.Data.CommanderBook::PortraitFile",
+    "Core.Sim.PlayerCommander::PortraitPath"
+   ]
+  },
+  "the GCO commander name": {
+   "does": "asks for a new name when a portrait is chosen",
+   "unchanged": [
+    "UI.Start.CareerSetupViewModel::ChoosePortrait",
+    "UI.Start.CareerSetupViewModel::DrawName"
+   ]
+  },
+  "the GCO side choice": {
+   "does": "rebuilds the campaign's start page",
+   "unchanged": [
+    "UI.Start.StartScreen::Show",
+    "Core.Data.CampaignDefinition::PlayerSide"
+   ]
+  },
+  "the GCO start chart labels": {
+   "does": "redraws the start chart's labels",
+   "unchanged": [
+    "UI.Start.CareerSetupViewModel::ShowBrief"
+   ]
+  },
+  "World Operations": {
+   "does": "reads the campaign by name, writes only MNO's own record, and closes its window on a fault",
+   "unchanged": []
+  },
+  "the commander book": {
+   "does": "sets one empty folder path and takes it back when the mod cannot read its book through it",
+   "unchanged": []
+  },
+  "the Russian navy": {
+   "does": "changes the nation asked for, only where the book has no navy for Russia, and for a ship that registers Soviet, only where its side lists Russia and not Soviet",
+   "unchanged": []
+  },
+  "the GCO score": {
+   "does": "counts what the campaign reports, pays friendly countries' credits into a side's points as the daily income does, and keeps its record behind DCM's own part of the save; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
+  },
+  "GCO's neutral countries": {
+   "does": "writes the running campaign to text as a save, reads it back for the same campaign with a new country in it, has DCM add the missing bases and make the country's forces, and opens that through DCM's own load; every member is checked by name and type first, the running campaign is only read until it opens, and on a fault the country stays neutral",
+   "unchanged": []
+  },
+  "the GCO nuclear rules": {
+   "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, fires the AI side's answer through DCM's own strike order, and adds launches from missile sites ashore to the salvos in flight; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
+  },
+  "the GCO land war": {
+   "does": "sets the day a named reinforcement is counted from before DCM looks at it, raises the player's next free division through DCM's own production call, and names the port American divisions embark at; the F11 page only reads",
+   "unchanged": [
+    "Core.Sim.LandBattle::Wave",
+    "Core.Sim.LandBattle::ProduceFor",
+    "Core.Sim.LandBattle::Produced",
+    "Core.Sim.LandBattle::HomePort",
+    "Core.Sim.LandBattle::RankedNeeds",
+    "Core.Sim.LandBattle::Held",
+    "Core.Sim.LandBattle::CapFactor",
+    "Core.Sim.LandBattle::ProductionDays"
+   ]
+  },
+  "the GCO start pages": {
+   "does": "moves the theatre picture of the start window and adds words beside two lists; view only, nothing chosen or saved, and it switches itself off on a fault",
+   "unchanged": []
+  },
+  "ship routes in the straits": {
+   "does": "bends the list of points a route search hands back onto the middle of the strait or canal, joins a shorter way over the map's edge, and sends a group round a canal its ships do not fit or an enemy holds; leaves the list as it is on a fault",
+   "unchanged": []
+  },
+  "the GCO unit lists": {
+   "does": "puts the rows of the start page and the Shipyard in another order and fills in a missing year; view only, nothing chosen, bought or saved, and each part switches itself off on a fault",
+   "unchanged": []
+  },
+  "GCO ship prices": {
+   "does": "raises the price of a bare hull where DCM's own is below a quarter of the ship's standard weapons, and the points a Career gives for ships at its start by the same quarter; never lowers a price, changes nothing already bought or saved, and switches itself off on a fault",
+   "unchanged": []
+  },
+  "base damage in reports and on the map": {
+   "does": "adds a runway put out in a battle to the front page of the battle report, a mark to struck bases on the campaign map and a report to the message; view only, nothing saved, and each part switches itself off on a fault",
+   "unchanged": []
+  },
+  "decoys without a warhead": {
+   "does": "takes the warhead off a missile whose own file says it has none, when DCM gave it the usual one",
+   "unchanged": []
+  },
+  "the world moving on during a battle": {
+   "does": "runs the campaign's own clock on by the time a battle the player fought took, before the campaign map comes back",
+   "unchanged": []
+  },
+  "missiles in flight after a battle": {
+   "does": "moves the missiles on the campaign map along their route by the hours a played battle took, with the campaign's own movement, never to the target itself",
+   "unchanged": []
+  },
+  "missiles dropped in pallets": {
+   "does": "gives a pallet box the facts of the round inside it, turns the boxes a flight releases and those already on their way into their rounds, and leaves a box alone whose speed is not the one in its file",
+   "unchanged": []
+  },
+  "the GCO tutorial": {
+   "does": "adds a row to GCO's first page that starts a second campaign made in memory, which the campaign mod checks itself before it runs; it ticks a few tasks of that campaign's lessons and touches no other campaign",
+   "unchanged": []
+  },
+  "world weather map": {
+   "does": "adds a Satellite picture to the weather panel, paints it in place of DCM's own when it is chosen, hands a finer one to the globe and words the readout beside the cursor; view only, nothing saved but the chosen picture, which DCM keeps itself",
+   "unchanged": [
+    "UI.Map.WeatherMapLayer::Frame",
+    "UI.Map.WeatherMapLayer::Detach",
+    "UI.Map.WeatherMapLayer::ShowHover",
+    "UI.Map.GlobeDrape::Weather",
+    "UI.Map.GlobeIdle::Wake",
+    "UI.WeatherPanel.WeatherViewModel::.ctor",
+    "UI.WeatherPanel.WeatherViewModel::RefreshScale",
+    "Core.Sim.WeatherFrame::Build",
+    "Core.Sim.WeatherFrame::Image",
+    "Core.Sim.WeatherModel::For",
+    "Core.Sim.WeatherModel::Grid",
+    "Core.Sim.WeatherModel::At"
+   ]
+  }
+ },
+ "images": {
+  "1.0.4": {
+   "Core.Data.CampaignDefinition::PlayerSide": "d98775023665e571",
+   "Core.Data.CommanderBook::PortraitFile": "38d017198c99cec4",
+   "Core.Geo.NavGrid::IsWater": "70936777f19a2f8e",
+   "Core.Sim.Admiralty::.ctor": "69d1b111eb850c6b",
+   "Core.Sim.Admiralty::CableTapOrder": "c072a3b6bd9f5151",
+   "Core.Sim.Admiralty::FirstOrder": "8b1cdb3611d53394",
+   "Core.Sim.BattleSides::HomePairs": "10a829b90bbbcc62",
+   "Core.Sim.BattleSides::Mark": "7a2de66601e98754",
+   "Core.Sim.BattleSides::Settle": "270d1fb418c7a15d",
+   "Core.Sim.BriefingPaper::Body": "0f369b851f5149ca",
+   "Core.Sim.ClimateRegion::Check": "0548bc848b8e81fa",
+   "Core.Sim.CommandBattles::AlliedIn": "3d9be985d6e7b8bf",
+   "Core.Sim.CommandBattles::BesideYouLine": "15feab00044768ac",
+   "Core.Sim.Events.EventTriggers::MainType": null,
+   "Core.Sim.Events.EventTriggers::WornOutNow": null,
+   "Core.Sim.LandBattle::CapFactor": "44b86f8b226f7d66",
+   "Core.Sim.LandBattle::Held": "aa0f164741196bad",
+   "Core.Sim.LandBattle::HomePort": "f1251af77fedb19b",
+   "Core.Sim.LandBattle::ProduceFor": "7ef1595cf36fc975",
+   "Core.Sim.LandBattle::Produced": "2e210e50ba61e882",
+   "Core.Sim.LandBattle::ProductionDays": "1114d0e4c4b03906",
+   "Core.Sim.LandBattle::RankedNeeds": "984f7408d2df014c",
+   "Core.Sim.LandBattle::Wave": "7d873b60021dea59",
+   "Core.Sim.Logistics::SpeedOf": "561ba393258bfaf7",
+   "Core.Sim.Movement::OwnSpeedOf": "3bd43be24da76134",
+   "Core.Sim.Movement::SpeedText": "e48d34825ac836fa",
+   "Core.Sim.Movement::WeatherCapOf": "e7ee11522fbe9e95",
+   "Core.Sim.PlayerCommander::PortraitPath": "a2cf295e6695ace3",
+   "Core.Sim.Promotions::FlagshipGroupId": "c156aa33f2663873",
+   "Core.Sim.Promotions::Of": "710702d0e4bd8b12",
+   "Core.Sim.Promotions::On": "60cb9110ae609f8f",
+   "Core.Sim.Promotions::Own": "d701dc5b9e2b3d41",
+   "Core.Sim.Promotions::ReliefPost": "2220493332525350",
+   "Core.Sim.Promotions::Relieve": "68c9769461bb7435",
+   "Core.Sim.WeatherEffects::UpdateCaps": "d03b6df5cd0ec7e9",
+   "Core.Sim.WeatherFrame::Build": "4de28efd689f6f19",
+   "Core.Sim.WeatherFrame::Image": "4338d8f274fe3b06",
+   "Core.Sim.WeatherModel::At": "d79e8335f47262f6",
+   "Core.Sim.WeatherModel::Build": "390940859935d574",
+   "Core.Sim.WeatherModel::For": "29a0868cec0f029a",
+   "Core.Sim.WeatherModel::Grid": "d57cd177221e8b27",
+   "Core.Sim.WeatherModel::Label": "1a53c37a0a3d6687",
+   "Core.Sim.WeatherModel::SnapshotAt": "b6786b4108098092",
+   "Core.Sim.WeatherSystem::At": "c2fd4bb49d07e569",
+   "Core.Sim.WeatherSystem::ReachNm": "d1bd49646cf45354",
+   "Core.Sim.WeatherTheatre::Of": "b6661ab9a519424b",
+   "Game.Battle.MissionWriter::Write": "ca9d918bdf67fb97",
+   "UI.Map.GlobeDrape::Weather": "9c059c241f85b630",
+   "UI.Map.GlobeIdle::Wake": "5a4928ad1d48a3be",
+   "UI.Map.WeatherMapLayer::Detach": "8b73b2e2fc13876a",
+   "UI.Map.WeatherMapLayer::Frame": "58ccd3d72353ffbc",
+   "UI.Map.WeatherMapLayer::ShowHover": "6cd0f491790a8b78",
+   "UI.Start.CareerSetupViewModel::ChoosePortrait": "f2ee86ede0485ba3",
+   "UI.Start.CareerSetupViewModel::DrawName": "61a81fe9c7303e21",
+   "UI.Start.CareerSetupViewModel::ShowBrief": "63f429e7e41ba41d",
+   "UI.Start.StartScreen::Show": "0312db651eba9012",
+   "UI.WeatherPanel.WeatherViewModel::.ctor": "6ddf5ab5d32e1257",
+   "UI.WeatherPanel.WeatherViewModel::RefreshScale": "b0eb78e21a6ba55e"
+  },
+  "1.0.5": {
+   "Core.Data.CampaignDefinition::PlayerSide": "d98775023665e571",
+   "Core.Data.CommanderBook::PortraitFile": "38d017198c99cec4",
+   "Core.Geo.NavGrid::IsWater": "70936777f19a2f8e",
+   "Core.Sim.Admiralty::.ctor": "69d1b111eb850c6b",
+   "Core.Sim.Admiralty::CableTapOrder": "c072a3b6bd9f5151",
+   "Core.Sim.Admiralty::FirstOrder": "8b1cdb3611d53394",
+   "Core.Sim.BattleSides::HomePairs": "10a829b90bbbcc62",
+   "Core.Sim.BattleSides::Mark": "7a2de66601e98754",
+   "Core.Sim.BattleSides::Settle": "270d1fb418c7a15d",
+   "Core.Sim.BriefingPaper::Body": "0f369b851f5149ca",
+   "Core.Sim.ClimateRegion::Check": "0548bc848b8e81fa",
+   "Core.Sim.CommandBattles::AlliedIn": "3d9be985d6e7b8bf",
+   "Core.Sim.CommandBattles::BesideYouLine": "15feab00044768ac",
+   "Core.Sim.Events.EventTriggers::MainType": null,
+   "Core.Sim.Events.EventTriggers::WornOutNow": null,
+   "Core.Sim.LandBattle::CapFactor": "44b86f8b226f7d66",
+   "Core.Sim.LandBattle::Held": "aa0f164741196bad",
+   "Core.Sim.LandBattle::HomePort": "f1251af77fedb19b",
+   "Core.Sim.LandBattle::ProduceFor": "7ef1595cf36fc975",
+   "Core.Sim.LandBattle::Produced": "2e210e50ba61e882",
+   "Core.Sim.LandBattle::ProductionDays": "1114d0e4c4b03906",
+   "Core.Sim.LandBattle::RankedNeeds": "984f7408d2df014c",
+   "Core.Sim.LandBattle::Wave": "7d873b60021dea59",
+   "Core.Sim.Logistics::SpeedOf": "561ba393258bfaf7",
+   "Core.Sim.Movement::OwnSpeedOf": "3bd43be24da76134",
+   "Core.Sim.Movement::SpeedText": "e48d34825ac836fa",
+   "Core.Sim.Movement::WeatherCapOf": "e7ee11522fbe9e95",
+   "Core.Sim.PlayerCommander::PortraitPath": "a2cf295e6695ace3",
+   "Core.Sim.Promotions::FlagshipGroupId": "c156aa33f2663873",
+   "Core.Sim.Promotions::Of": "710702d0e4bd8b12",
+   "Core.Sim.Promotions::On": "60cb9110ae609f8f",
+   "Core.Sim.Promotions::Own": "d701dc5b9e2b3d41",
+   "Core.Sim.Promotions::ReliefPost": "2220493332525350",
+   "Core.Sim.Promotions::Relieve": "68c9769461bb7435",
+   "Core.Sim.WeatherEffects::UpdateCaps": "d03b6df5cd0ec7e9",
+   "Core.Sim.WeatherFrame::Build": "4de28efd689f6f19",
+   "Core.Sim.WeatherFrame::Image": "4338d8f274fe3b06",
+   "Core.Sim.WeatherModel::At": "d79e8335f47262f6",
+   "Core.Sim.WeatherModel::Build": "390940859935d574",
+   "Core.Sim.WeatherModel::For": "29a0868cec0f029a",
+   "Core.Sim.WeatherModel::Grid": "d57cd177221e8b27",
+   "Core.Sim.WeatherModel::Label": "1a53c37a0a3d6687",
+   "Core.Sim.WeatherModel::SnapshotAt": "b6786b4108098092",
+   "Core.Sim.WeatherSystem::At": "c2fd4bb49d07e569",
+   "Core.Sim.WeatherSystem::ReachNm": "d1bd49646cf45354",
+   "Core.Sim.WeatherTheatre::Of": "b6661ab9a519424b",
+   "Game.Battle.MissionWriter::Write": "3aeab6d04fa68aab",
+   "UI.Map.GlobeDrape::Weather": "9c059c241f85b630",
+   "UI.Map.GlobeIdle::Wake": "5a4928ad1d48a3be",
+   "UI.Map.WeatherMapLayer::Detach": "8b73b2e2fc13876a",
+   "UI.Map.WeatherMapLayer::Frame": "58ccd3d72353ffbc",
+   "UI.Map.WeatherMapLayer::ShowHover": "6cd0f491790a8b78",
+   "UI.Start.CareerSetupViewModel::ChoosePortrait": "f2ee86ede0485ba3",
+   "UI.Start.CareerSetupViewModel::DrawName": "61a81fe9c7303e21",
+   "UI.Start.CareerSetupViewModel::ShowBrief": "63f429e7e41ba41d",
+   "UI.Start.StartScreen::Show": "0312db651eba9012",
+   "UI.WeatherPanel.WeatherViewModel::.ctor": "6ddf5ab5d32e1257",
+   "UI.WeatherPanel.WeatherViewModel::RefreshScale": "b0eb78e21a6ba55e"
+  },
+  "1.0.6": {
+   "Core.Data.CampaignDefinition::PlayerSide": "d98775023665e571",
+   "Core.Data.CommanderBook::PortraitFile": "38d017198c99cec4",
+   "Core.Geo.NavGrid::IsWater": "70936777f19a2f8e",
+   "Core.Sim.Admiralty::.ctor": "69d1b111eb850c6b",
+   "Core.Sim.Admiralty::CableTapOrder": "c072a3b6bd9f5151",
+   "Core.Sim.Admiralty::FirstOrder": "8b1cdb3611d53394",
+   "Core.Sim.BattleSides::HomePairs": "10a829b90bbbcc62",
+   "Core.Sim.BattleSides::Mark": "7a2de66601e98754",
+   "Core.Sim.BattleSides::Settle": "270d1fb418c7a15d",
+   "Core.Sim.BriefingPaper::Body": "0f369b851f5149ca",
+   "Core.Sim.ClimateRegion::Check": "0548bc848b8e81fa",
+   "Core.Sim.CommandBattles::AlliedIn": "3d9be985d6e7b8bf",
+   "Core.Sim.CommandBattles::BesideYouLine": "15feab00044768ac",
+   "Core.Sim.Events.EventTriggers::MainType": "bb51c820e0a2cddb",
+   "Core.Sim.Events.EventTriggers::WornOutNow": "2d98a2df88d53866",
+   "Core.Sim.LandBattle::CapFactor": "44b86f8b226f7d66",
+   "Core.Sim.LandBattle::Held": "aa0f164741196bad",
+   "Core.Sim.LandBattle::HomePort": "f1251af77fedb19b",
+   "Core.Sim.LandBattle::ProduceFor": "7ef1595cf36fc975",
+   "Core.Sim.LandBattle::Produced": "2e210e50ba61e882",
+   "Core.Sim.LandBattle::ProductionDays": "1114d0e4c4b03906",
+   "Core.Sim.LandBattle::RankedNeeds": "984f7408d2df014c",
+   "Core.Sim.LandBattle::Wave": "7d873b60021dea59",
+   "Core.Sim.Logistics::SpeedOf": "561ba393258bfaf7",
+   "Core.Sim.Movement::OwnSpeedOf": "3bd43be24da76134",
+   "Core.Sim.Movement::SpeedText": "e48d34825ac836fa",
+   "Core.Sim.Movement::WeatherCapOf": "e7ee11522fbe9e95",
+   "Core.Sim.PlayerCommander::PortraitPath": "a2cf295e6695ace3",
+   "Core.Sim.Promotions::FlagshipGroupId": "c156aa33f2663873",
+   "Core.Sim.Promotions::Of": "710702d0e4bd8b12",
+   "Core.Sim.Promotions::On": "60cb9110ae609f8f",
+   "Core.Sim.Promotions::Own": "d701dc5b9e2b3d41",
+   "Core.Sim.Promotions::ReliefPost": "2220493332525350",
+   "Core.Sim.Promotions::Relieve": "68c9769461bb7435",
+   "Core.Sim.WeatherEffects::UpdateCaps": "d03b6df5cd0ec7e9",
+   "Core.Sim.WeatherFrame::Build": "4de28efd689f6f19",
+   "Core.Sim.WeatherFrame::Image": "4338d8f274fe3b06",
+   "Core.Sim.WeatherModel::At": "d79e8335f47262f6",
+   "Core.Sim.WeatherModel::Build": "390940859935d574",
+   "Core.Sim.WeatherModel::For": "29a0868cec0f029a",
+   "Core.Sim.WeatherModel::Grid": "d57cd177221e8b27",
+   "Core.Sim.WeatherModel::Label": "1a53c37a0a3d6687",
+   "Core.Sim.WeatherModel::SnapshotAt": "b6786b4108098092",
+   "Core.Sim.WeatherSystem::At": "c2fd4bb49d07e569",
+   "Core.Sim.WeatherSystem::ReachNm": "d1bd49646cf45354",
+   "Core.Sim.WeatherTheatre::Of": "b6661ab9a519424b",
+   "Game.Battle.MissionWriter::Write": "3aeab6d04fa68aab",
+   "UI.Map.GlobeDrape::Weather": "9c059c241f85b630",
+   "UI.Map.GlobeIdle::Wake": "5a4928ad1d48a3be",
+   "UI.Map.WeatherMapLayer::Detach": "8b73b2e2fc13876a",
+   "UI.Map.WeatherMapLayer::Frame": "58ccd3d72353ffbc",
+   "UI.Map.WeatherMapLayer::ShowHover": "6cd0f491790a8b78",
+   "UI.Start.CareerSetupViewModel::ChoosePortrait": "f2ee86ede0485ba3",
+   "UI.Start.CareerSetupViewModel::DrawName": "61a81fe9c7303e21",
+   "UI.Start.CareerSetupViewModel::ShowBrief": "63f429e7e41ba41d",
+   "UI.Start.StartScreen::Show": "0312db651eba9012",
+   "UI.WeatherPanel.WeatherViewModel::.ctor": "6ddf5ab5d32e1257",
+   "UI.WeatherPanel.WeatherViewModel::RefreshScale": "b0eb78e21a6ba55e"
+  },
+  "1.0.7": {
+   "Core.Data.CampaignDefinition::PlayerSide": "d98775023665e571",
+   "Core.Data.CommanderBook::PortraitFile": "38d017198c99cec4",
+   "Core.Geo.NavGrid::IsWater": "70936777f19a2f8e",
+   "Core.Sim.Admiralty::.ctor": "69d1b111eb850c6b",
+   "Core.Sim.Admiralty::CableTapOrder": "c072a3b6bd9f5151",
+   "Core.Sim.Admiralty::FirstOrder": "8b1cdb3611d53394",
+   "Core.Sim.BattleSides::HomePairs": "10a829b90bbbcc62",
+   "Core.Sim.BattleSides::Mark": "7a2de66601e98754",
+   "Core.Sim.BattleSides::Settle": "270d1fb418c7a15d",
+   "Core.Sim.BriefingPaper::Body": "0f369b851f5149ca",
+   "Core.Sim.ClimateRegion::Check": "0548bc848b8e81fa",
+   "Core.Sim.CommandBattles::AlliedIn": "3d9be985d6e7b8bf",
+   "Core.Sim.CommandBattles::BesideYouLine": "8055f0915681c0d7",
+   "Core.Sim.Events.EventTriggers::MainType": "bb51c820e0a2cddb",
+   "Core.Sim.Events.EventTriggers::WornOutNow": "2d98a2df88d53866",
+   "Core.Sim.LandBattle::CapFactor": "44b86f8b226f7d66",
+   "Core.Sim.LandBattle::Held": "aa0f164741196bad",
+   "Core.Sim.LandBattle::HomePort": "f1251af77fedb19b",
+   "Core.Sim.LandBattle::ProduceFor": "7ef1595cf36fc975",
+   "Core.Sim.LandBattle::Produced": "2e210e50ba61e882",
+   "Core.Sim.LandBattle::ProductionDays": "1114d0e4c4b03906",
+   "Core.Sim.LandBattle::RankedNeeds": "984f7408d2df014c",
+   "Core.Sim.LandBattle::Wave": "7d873b60021dea59",
+   "Core.Sim.Logistics::SpeedOf": "561ba393258bfaf7",
+   "Core.Sim.Movement::OwnSpeedOf": "3bd43be24da76134",
+   "Core.Sim.Movement::SpeedText": "e48d34825ac836fa",
+   "Core.Sim.Movement::WeatherCapOf": "e7ee11522fbe9e95",
+   "Core.Sim.PlayerCommander::PortraitPath": "a2cf295e6695ace3",
+   "Core.Sim.Promotions::FlagshipGroupId": "c156aa33f2663873",
+   "Core.Sim.Promotions::Of": "710702d0e4bd8b12",
+   "Core.Sim.Promotions::On": "60cb9110ae609f8f",
+   "Core.Sim.Promotions::Own": "d701dc5b9e2b3d41",
+   "Core.Sim.Promotions::ReliefPost": "2220493332525350",
+   "Core.Sim.Promotions::Relieve": "8cf2e8df1345f1b9",
+   "Core.Sim.WeatherEffects::UpdateCaps": "d03b6df5cd0ec7e9",
+   "Core.Sim.WeatherFrame::Build": "4de28efd689f6f19",
+   "Core.Sim.WeatherFrame::Image": "4338d8f274fe3b06",
+   "Core.Sim.WeatherModel::At": "d79e8335f47262f6",
+   "Core.Sim.WeatherModel::Build": "390940859935d574",
+   "Core.Sim.WeatherModel::For": "29a0868cec0f029a",
+   "Core.Sim.WeatherModel::Grid": "d57cd177221e8b27",
+   "Core.Sim.WeatherModel::Label": "1a53c37a0a3d6687",
+   "Core.Sim.WeatherModel::SnapshotAt": "b6786b4108098092",
+   "Core.Sim.WeatherSystem::At": "c2fd4bb49d07e569",
+   "Core.Sim.WeatherSystem::ReachNm": "d1bd49646cf45354",
+   "Core.Sim.WeatherTheatre::Of": "b6661ab9a519424b",
+   "Game.Battle.MissionWriter::Write": "3aeab6d04fa68aab",
+   "UI.Map.GlobeDrape::Weather": "9c059c241f85b630",
+   "UI.Map.GlobeIdle::Wake": "5a4928ad1d48a3be",
+   "UI.Map.WeatherMapLayer::Detach": "8b73b2e2fc13876a",
+   "UI.Map.WeatherMapLayer::Frame": "58ccd3d72353ffbc",
+   "UI.Map.WeatherMapLayer::ShowHover": "6cd0f491790a8b78",
+   "UI.Start.CareerSetupViewModel::ChoosePortrait": "f2ee86ede0485ba3",
+   "UI.Start.CareerSetupViewModel::DrawName": "61a81fe9c7303e21",
+   "UI.Start.CareerSetupViewModel::ShowBrief": null,
+   "UI.Start.StartScreen::Show": "a29a912837105967",
+   "UI.WeatherPanel.WeatherViewModel::.ctor": "6ddf5ab5d32e1257",
+   "UI.WeatherPanel.WeatherViewModel::RefreshScale": "b0eb78e21a6ba55e"
+  }
+ }
+}

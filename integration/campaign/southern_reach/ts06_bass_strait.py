@@ -75,10 +75,12 @@ MISSION = dict(
             "with a Kilo somewhere under her track. She anchors off "
             "Wilsons Promontory and waits for tomorrow.",
     stations={
-        # The tanker and escort 30 NM east of the Promontory (16 NM off the Kent Group) on 250; the Kilo
-        # 17 NM south-west across the track; the corvette 30 NM east
-        # coming in past the platforms; the decoy 15 NM south-east on a
-        # slow westbound beat; the ferries on the real crossing; the supply
+        # The tanker and escort 30 NM east of the Promontory (16 NM off the
+        # Kent Group) on 250; the Kilo 17 NM south-west across the track; the
+        # corvette 28 NM east, coming in south of the platforms, with her Z-9
+        # over her, 30 NM from the tanker (at 23 the Z-9 gave the corvette's
+        # missiles a track from the first second); the decoy 20 NM south-east on
+        # a slow westbound beat; the ferries on the real crossing; the supply
         # boats running out to the rigs; East Sale 75 NM north.
         "tanker": S(-39.25, 147.10, "Bass Provider", heading=250),
         "escort": S(-39.30, 147.05, "Escort group", heading=250),
@@ -88,7 +90,7 @@ MISSION = dict(
         "red_decoy": S(-39.55, 147.30, "Southern Compliance", heading=270),
         "red_sub": S(-39.45, 146.75, "Contact KILO", heading=90),
         "red_056": S(-39.20, 147.70, "Type 056A", heading=270),
-        "red_dip": S(-39.25, 147.60, "Z-9 dip", heading=270, alt=1500),
+        "red_dip": S(-39.25, 147.74, "Z-9 dip", heading=270, alt=1500),
         "ferry1": S(-39.60, 146.60, "Spirit of the Strait (Devonport-Geelong)", heading=340),
         "ferry2": S(-39.00, 146.20, "Spirit of the Strait (Geelong-Devonport)", heading=160),
         "bulker": S(-39.60, 147.55, "Bulker", heading=270),

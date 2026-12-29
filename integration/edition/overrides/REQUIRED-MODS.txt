@@ -1,10 +1,11 @@
-MODERN NAVAL OPERATIONS 1.3 - required Steam Workshop mods
+MODERN NAVAL OPERATIONS - required Steam Workshop mods
 
 Start with the Steam page's Required Items: Keel - Sea Power Mod
 Loader (3835527459) and MNO Loader start MNO's code, and Steam
 offers the rest of the Required Items when you subscribe. The
 Modern Naval Operations collection subscribes you to everything
-below in one press. This list is here to check against.
+below in one press. This list is here to check against;
+MOD-LIST.txt says what each mod is for and what changed.
 
 213 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
@@ -25,7 +26,7 @@ S-70B-2 Seahawk 3403661005) left in 1.2: MNO's E-7A now flies on
 Modern RAN's raaf_e-7a and its Seahawk draws RADF's model.
 ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) left
 in 1.2 too: THE REDFOR MOD ships every file they had.
-In 1.3 four more left for the same reason (ISKANDER-M, Tu-16N,
+In 1.2.4 four more left for the same reason (ISKANDER-M, Tu-16N,
 Su-30SM2, 3M25 Meteorit: THE REDFOR MOD ships them), the six
 separate Swedish mods became their author's one Swedish Armed
 Forces - Combined pack (3836992660), and five items no MNO
@@ -33,6 +34,20 @@ mission or campaign uses are no longer required: The Second
 Northern War, Mare Nostrum '28, Operation STEADFAST LANTERN,
 Prithvi TBM and ICBM silos. Keep them subscribed if you play
 them; MNO works with or without them.
+In 1.2.10 S-300PMU2, Modern Radars and BUK-M3 left as well: their
+author merged them into THE REDFOR MOD.
+In 1.2.11 two add-ons of Dynamic Campaign Mod join: DCM: Expanded
+Ground Forces (3847479552) and DCM Construction Extension (3849094699).
+In 1.2.14 nine more left, and you can unsubscribe from them. MNO has
+its own windows now for Contact Log (3819427362, Ctrl+F6), Coordinated
+Strike Tool (3806686336, Ctrl+F8), Better TacMap (3768036424, map
+layers) and Group Manager (3818251045, Formation Manager); they wait
+while the old mod is on, so keep one if you prefer it. Keel does the job
+of Anchor Chain (3380210757), the Euromod Anchorchain Expansion Pack
+includes Combat Cost Tracker (3807187341), and THE REDFOR MOD includes
+MORE SU-24M VARIANTS (3716049886). The two Royal Navy mods their author
+marks [OLD], Type 23 (3378409795) and Lynx (3373356293), are replaced by
+Euromod - Modern British Navy and MNO's own Wildcat.
 
 Workshop id   supplies                         mod
 
@@ -57,7 +72,6 @@ Workshop id   supplies                         mod
 3855033344    a unit a mission places          Boeing MQ-28A & MQ-28N Ghost Bat
 3602046770    a model a unit draws             Boeing P-8 Poseidon
 3600788156    a unit a mission places          Buildings and Targets for Missions
-3564792549    a hull variant in use            BUK-M3
 3801363152    a unit a mission places          CH-53E Standalone v0.1.0
 3567256221    a unit a mission places          Charles De Gaulle & Modern French Navy Pack (WIP)
 3481228992    a unit a mission places          ChengDu J-10C Vigorous Dragon
@@ -135,7 +149,6 @@ Workshop id   supplies                         mod
 3390330875    a unit a mission places          Modern US Navy
 3456859157    a hull variant in use            Mogami-class Frigate
 3485917612    a unit a mission places          Moloti's Armed Merchantmen
-3716049886    a unit a mission places          MORE SU-24M VARIANTS
 3810611344    a unit a mission places          MV-75 Cheyenne II
 3595014060    a model a unit draws             NATO E-3A Sentry
 3603367264    a unit a mission places          NATO Ground Enhancement Series 2: Artillery
@@ -159,13 +172,10 @@ Workshop id   supplies                         mod
 3413868677    a unit a mission places          Red Storm Arsenal
 3571718093    a model a unit draws             Road Mobile ICBMs (Topol-M, DF-41)
 3455404959    a hull variant in use            Royal Australian Defence Forces
-3378409795    a hull variant in use            Royal Navy Type 23 'Duke Class' Frigate [OLD]
-3373356293    a unit a mission places          Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
 3796113927    a unit a mission places          RQ-180 White Bat Airframe
 3603306548    a unit a mission places          Russian Ground Enhancement Series 1: Artillery
 3597650470    a hull variant in use            Russian Navy 21
 3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
-3652906664    a unit a mission places          S-300PMU2
 3524446392    a unit a mission places          S-350 Vityaz
 3496055699    a unit a mission places          S-500
 3392434750    a unit a mission places          SA-21/S-400 SAM
@@ -180,7 +190,6 @@ Workshop id   supplies                         mod
 3670643788    a unit a mission places          Shenyang J-50 (沈阳航空工业 歼-50)
 3601891050    a unit a mission places          Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
 3524112296    a unit a mission places          Soviet AEW&C + Transport Aircraft (A-50 / Il-76)
-3551621846    a unit a mission places          SOVIET/RUSSIAN MODERN RADARS
 3820576916    a unit a mission places          Steelfin
 3451166840    a unit a mission places          Su-25 Frogfoot
 3503594612    a unit a mission places          SU-57 Felon (重刑犯)
@@ -210,37 +219,32 @@ above says it cannot run without them, in its own description or
 in what data/mod-catalog.json records of it. Skipping one breaks
 the mod that asked for it.
 
-3380210757    required by another mod          Anchor Chain
-                                                 asked for by: ADM-160-N MALD-N, Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Boeing MQ-28A & MQ-28N Ghost Bat, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
 3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
                                                  asked for by: ADM-160-N MALD-N, Euromod - Modern Royal Australian Navy Mod, Modern US Navy
 3835527459    required by another mod          R.A.T.S. Keel
-                                                 asked for by: ADM-160-N MALD-N, Boeing MQ-28A & MQ-28N Ghost Bat, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV
+                                                 asked for by: ADM-160-N MALD-N, Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Boeing MQ-28A & MQ-28N Ghost Bat, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, Euromod - Anchorchain Expansion Pack, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
 3491248180    required by another mod          The Royal Navy
                                                  asked for by: Royal Australian Defence Forces
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (17), and left in the order
+Also enabled while this was built (13), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
-[CT] UNREP, Controls & Settings and [CT] TRAM joined in 1.2.
-UNREP (and TRAM's reloads through it) runs on the game's default
-branch; on the beta branch (0.9.3-261216b) Keel
-reports that it failed to start, and MNO keeps its own replenishment
-there until UNREP is updated for that build.
+[CT] UNREP, Controls & Settings and [CT] TRAM joined in 1.2,
+[CT] UNREP Beta in 1.2.15. Keep both UNREP items on: UNREP Beta
+runs on the public beta, the regular one on the default version.
+TRAM runs on the default version only.
 
 3851022357    library                          [CT] TRAM
 3817593145    library                          [CT] UNREP
+3864104394    library                          [CT] UNREP Beta
 3774105087    library                          Automatic SAR
-3768036424    library                          Better TacMap
-3807187341    library                          Combat Cost Tracker
-3819427362    library                          Contact Log
 3839698527    library                          Controls & Settings
-3806686336    library                          Coordinated Strike Tool
+3849094699    library                          DCM Construction Extension
+3847479552    library                          DCM: Expanded Ground Forces
 3813157776    library                          Dynamic Campaign Mod
-3818251045    library                          Group Manager
 3790594162    library                          Identify Expanded
 3432592449    shadowed                         Nimitz Expanded
 3843688859    library                          R.A.T.S. Rigging
@@ -251,11 +255,15 @@ there until UNREP is updated for that build.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (24):
+In the collection for other campaigns and scenarios (33):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt because 1.0 was tested with them enabled. The
 MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
+The Hellenic, Turkish and Singapore navies, the Hellenic Air Force,
+the US Army fires, the South Korean land units, the F-47 and the
+whales joined in 1.2.10: Global Command Operations
+places or sells their units, the whales are for your own missions.
 
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
@@ -264,6 +272,8 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
 3850035178    other campaigns                  Cruise Ships & Liners
 3555361900    other campaigns                  Etendard Family Jets
+3855121987    other campaigns                  Euromod - Singapore Navy
+3857585294    other campaigns                  Euromod - Turkiye Navy
 3776730617    other campaigns                  EUROMOD-Armada de Chile
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
 3434693420    other campaigns                  F-15J Peace Eagle
@@ -274,13 +284,20 @@ MQ-25A, Ka-52K, hypersonic suite and cruise ships joined in 1.1.1.
 3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
 3840530663    other campaigns                  Mil Mi-6 Hook
+3863050647    other campaigns                  Modern Hellenic Air Force
+3842577610    other campaigns                  Modern Hellenic Navy
 3833955155    other campaigns                  Modern JMSDF Submarines
 3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
 3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
+3859980738    other campaigns                  RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
 3628247436    other campaigns                  Sea Venom - Aquilon
+3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3836992660    other campaigns                  Swedish Armed Forces - Combined pack
 3672072359    other campaigns                  Ultimate Missile Workshop
+3854695894    other campaigns                  US Army Long Range Fires
+3862627016    other campaigns                  Whales & Dolphins of the World
+3862178424    other campaigns                  六代机补全计划 (F-47)
 
 --------------------------------------------------------------------------
 

@@ -1,10 +1,9 @@
-MODERN NAVAL OPERATIONS 1.0 - RIBBONS AND NATIONAL AWARDS
-17 December 2026 | SEST-DEV
+MODERN NAVAL OPERATIONS - RIBBONS AND NATIONAL AWARDS
+SEST-DEV
 
 WORLD OPERATIONS - F11 > SERVICE (BETA)
 World Operations is part of SEST Runtime, which Keel starts from this
-item's plugins folder; 1.0 was tested on Sea Power 0.9.3 Build 261216
-(see SEST-PROFILES.txt). 25 fictional world
+item's plugins folder (see SEST-PROFILES.txt). 25 fictional world
 awards recognise manual battle service, distinct
 campaign battle days, theatre experience and successful Admiralty duties.
 Original awards and v1 service records are preserved. New task records use

@@ -159,6 +159,21 @@ internal sealed class IceMapGrid
         }
     }
 
+    // Any other field on the same lattice (the mission editor's world weather):
+    // the value at each node, 0..100.
+    internal IceMapGrid(double south, double west, double cellLat, double cellLon, int rows, int cols, Func<int, int, double> node)
+    {
+        South = south; West = west; CellLat = cellLat; CellLon = cellLon; Rows = rows; Cols = cols;
+        Node = new float[(rows + 1) * (cols + 1)];
+        for (int r = 0; r <= rows; r++)
+            for (int c = 0; c <= cols; c++)
+            {
+                double v = node(r, c);
+                Node[r * (cols + 1) + c] = (float)v;
+                if (v > MaxPercent) MaxPercent = v;
+            }
+    }
+
     internal float At(int r, int c) => Node[r * (Cols + 1) + c];
     internal double LatOf(int r) => South + r * CellLat;
     internal double LonOf(int c) => West + c * CellLon;
@@ -388,7 +403,8 @@ internal static class IceMapGeometry
     // longitude so they follow the globe), and the cells the edge line crosses
     // clipped to the ice side of it (the lowest band), so the fill ends exactly
     // on the edge line. Cells on land are left out.
-    internal static List<List<double[]>>[] Fill(IceMapGrid g, double edge)
+    internal const double MaxRunDegrees = 4.0;
+    internal static List<List<double[]>>[] Fill(IceMapGrid g, double edge, double maxRun = MaxRunDegrees, double runStep = 1.0)
     {
         var bands = new List<List<double[]>>[IceMapStyle.BandFloors.Length];
         for (int i = 0; i < bands.Length; i++) bands[i] = new List<List<double[]>>();
@@ -407,9 +423,12 @@ internal static class IceMapGeometry
                     if (all) band = IceMapStyle.Band(g.CellMean(r, c), edge);
                     else if (any) clipped = true;
                 }
-                if (band != runBand)
+                // a run is cut every MaxRunDegrees of longitude: a ring is drawn only when every point of it
+                // projects (AppendRing), so one ring along a whole row of unbroken heavy pack, tens of degrees
+                // past the view on both sides, was left out and the heavy pack round the ship stayed unfilled
+                if (band != runBand || (runBand >= 0 && (c - runStart) * g.CellLon >= maxRun - 1e-9))
                 {
-                    if (runBand >= 0) bands[runBand].Add(Run(g, r, runStart, c));
+                    if (runBand >= 0) bands[runBand].Add(Run(g, r, runStart, c, runStep));
                     runBand = band; runStart = c;
                 }
                 if (clipped)
@@ -425,10 +444,10 @@ internal static class IceMapGeometry
     }
 
     // Cells c0..c1-1 of row r as one ring.
-    internal static List<double[]> Run(IceMapGrid g, int r, int c0, int c1)
+    internal static List<double[]> Run(IceMapGrid g, int r, int c0, int c1, double step = 1.0)
     {
         double s = g.LatOf(r), n = g.LatOf(r + 1), w = g.LonOf(c0), e = g.LonOf(c1);
-        int steps = Math.Max(1, (int)Math.Ceiling((e - w) / 1.0));
+        int steps = Math.Max(1, (int)Math.Ceiling((e - w) / step));
         var ring = new List<double[]>(2 * steps + 3);
         for (int i = 0; i <= steps; i++) ring.Add(new[] { s, w + (e - w) * i / steps });
         for (int i = steps; i >= 0; i--) ring.Add(new[] { n, w + (e - w) * i / steps });

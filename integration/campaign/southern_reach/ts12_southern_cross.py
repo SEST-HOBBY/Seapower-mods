@@ -107,8 +107,8 @@ MISSION = dict(
         "withdrawing": S(-40.90, 156.20, "Withdrawing group", heading=0),
         "spoiler": S(-41.00, 155.00, "The spoiler", heading=40),
         "agi": S(-40.35, 155.75, "Research trawler", heading=80),
-        "red_sub": S(-40.80, 154.90, "Contact ROMEO", heading=50),
-        "red_air": S(-41.60, 156.60, "Strike pair", heading=320, alt=25000),
+        "red_sub": S(-40.84, 154.86, "Contact ROMEO", heading=50),
+        "red_air": S(-41.70, 156.74, "Strike pair", heading=320, alt=25000),
         "bulker": S(-40.20, 156.00, "Tasman bulker", heading=250),
         "airliner": S(-40.70, 154.80, "Sydney-Wellington", heading=90, alt=37000),
         "east_sale": S(-38.099, 147.149, "RAAF Base East Sale"),
@@ -147,15 +147,13 @@ MISSION = dict(
           variant="Variant1", name="Replenishment ship Hulunhu (withdrawing)",
           weapons="Hold", route=[(-39.50, 156.40, 0)], telegraph=3),
         # Tight-then-Free, as the bible has her: she closes under the
-        # ceasefire for the first 3 NM of her track and turns weapons free
-        # there, about twelve minutes in at fifteen knots - stock's own
-        # SetWeaponStatus waypoint (Dong Hoi, PLAN 03). That is the brief's
+        # ceasefire with her weapons off for the first twelve minutes, about
+        # 3 NM of her track, and is Free from there. That is the brief's
         # "a target when she fires". Free from the first second, she held
         # the Poseidon 17 NM off inside her HQ-16 (13 Oct opening gate).
         U("red", "modern-plan-systems", "plan_type_054a_p5", "spoiler",
           name="Type 054A frigate (the spoiler)", weapons="Tight",
-          route=[(-40.97, 155.04, 0, [("SetWeaponStatus", "Free")]),
-                 (-40.55, 155.60, 0)], telegraph=3),
+          arm=12, route=[(-40.97, 155.04, 0), (-40.55, 155.60, 0)], telegraph=3),
         U("red", "_vanilla", "wp_agi_okean", "agi", name="Research trawler Nan Hai 27",
           weapons="Hold", route=[(-40.45, 156.30, 0)], telegraph=2),
         U("red", "plan-submarines", "plan_ssn_type_093b", "red_sub", name="Contact ROMEO",

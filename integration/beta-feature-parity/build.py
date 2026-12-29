@@ -88,7 +88,7 @@ def main():
     # facades cannot resolve Harmony's mscorlib System.Reflection.Emit.Label.
     names = ['mscorlib.dll', 'netstandard.dll', 'System.dll', 'System.Core.dll',
              'System.Xml.dll', 'System.Numerics.dll', 'Seapower-Scripts.dll',
-             'Noesis.NoesisGUI.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
+             'Noesis.NoesisGUI.dll', 'UniRx.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
              'UnityEngine.IMGUIModule.dll', 'UnityEngine.InputLegacyModule.dll',
              'UnityEngine.ParticleSystemModule.dll']
     references = [managed / n for n in names]
@@ -170,6 +170,7 @@ def main():
     source_files += [ROOT / 'integration/world-sandbox/build_battle_briefings.py', ROOT / 'tools/tests/test_battle_briefings.py',
                      ROOT / 'integration/world-sandbox/SEST_World_Campaign/gco_briefing/manifest.json',
                      ROOT / 'integration/world-sandbox/build_gco_commanders.py', ROOT / 'integration/world-sandbox/make_gco_portrait.py',
+                     ROOT / 'integration/world-sandbox/cut_gco_sheet.py',
                      ROOT / 'tools/tests/test_gco_commanders.py',
                      ROOT / 'integration/world-sandbox/SEST_World_Campaign/gco_commanders/manifest.json']
     source_files += [ROOT / 'tools/make_sea_ice_data.py', ROOT / 'tools/sea_ice_model.py', ROOT / 'tools/sea_ice_edges.json', ROOT / 'tools/tests/test_sea_ice_model.py']

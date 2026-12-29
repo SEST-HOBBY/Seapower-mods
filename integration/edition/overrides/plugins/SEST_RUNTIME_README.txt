@@ -1,9 +1,276 @@
-MNO 1.3 | WHAT CHANGED (Runtime 1.16.0)
-Sea ice in battles: the ice is one level sheet at the sea's level, the sea is cut away
-under it to its drawn edge and lies calm in and beside the ice. This answers the tiled
-look and the water washing over the ice in a seaway. sest_runtime.ini [Runtime]
-SeaIceLevelSheet, SeaIceClipTexels, SeaIceClipErode and SeaIceCalm each bring back the
-1.2.3 behaviour for their part.
+MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.1)
+Hotfix 1: R.A.T.S. Pop-Out Windows 2.2.0 of 28 December is reviewed. With the new version
+MNO's own pop-out support stayed off, so the F11 cost window and MNO's other windows could not
+be popped out into windows of their own. The new R.A.T.S. Rigging 1.1.1 and Sensor Views 0.7.0
+need no change.
+Missiles on a link of their author's own, such as Euromod's satellite link (Tomahawk Block IV
+and V, LRASM C-3, Harpoon Block II+ from aircraft, JSM and others), are left to it from launch
+to hit. In 1.2.15 MNO could turn them in the last part of the flight. If another mod guides
+every missile itself, MNO's network stays out of its way for that session, and the log names it.
+Global Command Operations, first use of nuclear weapons: in a Career, the admiral who commands
+the whole theatre can order it on the Nuclear page of F11, in two steps. It releases your side
+only and cannot be taken back (NuclearFirstUseRank=4 sets the rank, 0 to 5; 9 = never). The
+Theatre Commander's lock stays: locked until the war escalates.
+Global Command Operations, strikes on missile sites: ships, submarines and aircraft find the
+silos and launchers in range in their strike menus. A strike destroys some of them and closes
+the rest for up to 48 hours, a nuclear one for a month. The enemy strikes yours too
+(WorldMissileSiteStrikes=0 turns this off).
+Global Command Operations, tutorial: two lines on its first page were cut off at the edge.
+F11 cost window: the 0.50 inch rounds of the Hellenic Navy cost $5 each, not $4,000.
+Fires on the Teide, T2, Kaiser and Pashin tankers, the Kazbek and HMAS Supply burn where they
+should amidships.
+
+MNO 1.2.15 | WHAT CHANGED (Runtime 1.27.0)
+Global Command Operations, tutorial: "Tutorial" on the first page starts 14 short lessons off
+Crete, from the clock and the first battle to an air strike, a landing and the war will. After
+the last one the whole war is yours. It has its own saved games. It needs Dynamic Campaign
+Mod 1.0.7 (WorldTutorial=0 leaves it out).
+Global Command Operations, neutral countries: in a war with your own choice of nations, a
+neutral country whose opinion of one side stays at 75 or more for three days joins the war on
+that side, with its bases, ships, aircraft and army. You are told three days ahead. The
+campaign map loads once when it joins (WorldNeutralsJoin=0 turns this off,
+WorldNeutralsJoinAt sets the opinion needed).
+Global Command Operations, the world moves on while you fight: after a battle you play, the
+clock, ships, aircraft, missiles, repairs and the enemy are further on by the time it took. A
+new contact on the way stops the clock there (WorldMovesOn=0 turns this off).
+Global Command Operations, land-based nuclear missiles: American, Russian and Chinese silos
+and launchers, locked like the submarines' until the war escalates, then fired from the
+Nuclear page of F11 (WorldLandMissiles=0 leaves them out). NuclearRelease=0 keeps every
+nuclear missile locked for both sides.
+Global Command Operations, ship prices: a ship without weapons costs at least a quarter of
+her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
+gets 4,375 points for them instead of 3,500. Ships you own keep their worth
+(WorldHullPrices=0 turns this off).
+Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
+AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
+a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same
+(NetworkGuidance=0 turns this off).
+Canals and straits in battle: order a ship to the other side of one of 12 passages and the
+turns through it are set for you. Its formation follows in single file and takes its stations
+again behind it (CanalWaypoints=0 turns this off).
+World weather map: the weather panel of GCO's campaign map has a new picture, Satellite, with
+clouds as from space, rain coloured by its rate, snow and the night side in one. The mission
+editor's globe shows it too on the stable Public Beta (WorldWeatherMap=0 turns this off).
+Storms that move: where the season has a typhoon or a deep low near, a long scenario can get
+one. It brings cloud, wind, sea and rain, the forecast says when it arrives, the tactical map
+shows its track, and it moves on (MissionStorms=0 turns this off). In the mission editor
+"WX typhoon, 95 kn, moving 320 at 14 kn" or the weather panel's buttons place one.
+Canals, bases, ports, cities and the names of the seas on every map: Task Force planning,
+Instant Action and briefings show the world as the mission editor does, the editor and GCO
+show the canals, and a battle has them with a Layers entry "Bases and places"
+(WorldPlaces=canals draws the canals only, 0 nothing).
+Global Command Operations, saved games: Continue and Load on the first page have the saves of
+every choice of nations (WorldAllSaves=0 turns this off).
+Destroyed bases: in every campaign, single mission and GCO battle a line says when an air base,
+port, bridge, oil rig or other fixed site is destroyed, or a runway is out, whose it was and its
+name. The report at the end lists them (BaseAlerts=0 turns this off).
+Messages about a strike on a base open that strike's report, yours and the enemy's.
+Decoy missiles such as MALD draw fire and do no damage in battles the campaign settles for
+you (DecoyRounds=0 turns this off).
+Mission editor: aircraft that were replaced or hidden by their authors are no longer offered
+for a hangar. Missions that have one keep it (EditorHangarList=0 turns this off).
+Iran flies the P-3F Orion from Bandar Abbas, armed with torpedoes and sonobuoys.
+The MNO Gallery button is on the main menu as soon as the game has started.
+[CT] UNREP Beta (Workshop 3864104394) is a Required Item now, above the regular [CT] UNREP.
+
+MNO 1.2.14 | WHAT CHANGED (Runtime 1.26.0)
+Global Command Operations, sea routes: the Suez, Panama, Kiel and Corinth canals, the
+Oresund, the Little Belt, the Kanmon Strait, the Strait of Magellan and the ways into
+Severomorsk and Brest are open, for both sides and for supply routes (ShippingCanals=0 keeps
+the game's terrain and routes). San Diego reaches Panama directly. A group with a ship too
+big for Panama, Kiel or Corinth goes round, and you are told why: no aircraft carrier fits
+Panama. Kiel, Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
+Japan (CanalLimits=0 lets every ship through).
+In a battle the canals are about 1 km wide, more than in life, so that ships fit. Ships sail
+straight from waypoint to waypoint there. Since 1.2.15 MNO sets the waypoints for you.
+Global Command Operations, landings and airlift: amphibious ships of every navy land troops,
+and every supply depot with an airfield in reach has transports, also in campaigns you have
+already started (WorldLift=0 keeps Dynamic Campaign Mod's own airlift).
+Global Command Operations, land war: named reinforcements arrive on their days, you choose
+the nation, kind and front of your next free division (not in a Career), American divisions
+embark at Norfolk or Puget Sound, and F11 on the campaign map has a Land war page
+(WorldLandWar=0 turns this off).
+Global Command Operations, unit lists: click CLASS, YEAR, EMPTY or the price to sort ships
+and aircraft; the Shipyard sorts by YEAR too. 364 more units show a year (WorldUnitLists=0
+turns this off).
+Base damage: a runway you put out in a battle you play stands on the front page of the
+battle report, its message opens that report, and struck bases are marked on the campaign
+map with the hours left (BaseDamage=0 turns this off).
+F11 combat costs: a window to click on. A card for each side, buttons for weapons, ships,
+aircraft, land units and stores, columns that sort, headings that open and close. It opens
+without a Combat Cost Tracker too, or with a version of it MNO does not know. The prices
+come from the tracker in the Euromod Anchorchain Expansion Pack; the separate Combat Cost
+Tracker item is not needed any more.
+Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the campaign map
+at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
+turns this off). Missiles in flight on the campaign map fly on by the time your battle took
+(SalvosFlyOn=0 turns this off).
+Aircraft groups on the map: zoomed out, a formation's aircraft share their leader's symbol
+with a count. The entry is under Layers and waits while Group Manager runs
+(AircraftGrouping, AircraftGroupingPixels).
+MNO Gallery while planning: the campaign's Encyclopedia entry, a button on the menus before
+a battle and Ctrl+F1 open it in your browser, on the other screen if you have two.
+Shift+click on the campaign's entry opens the game's own encyclopedia (GalleryLink,
+GalleryKey, GalleryScreen).
+Mod Profiles: "MNO recommended order" shows the MNO version behind it, and a profile left by
+an older MNO is marked as outdated when loading it would switch off mods that joined since.
+MNO never changes or deletes a profile by itself.
+
+MNO 1.2.13 | WHAT CHANGED (Runtime 1.25.0)
+Contacts window (Ctrl+F6): every contact in one list. Sort by any column, filter, see the
+details and which of your units can reach a contact (ContactsWindow). Strike planner
+(Ctrl+F8): weapons of several units arrive at one contact together or in turn
+(StrikePlanner). Map layers under Layers: weapon reach, radar reach, contact age and closest
+approach, all off at first (MapTools). Each stays off while Contact Log, Coordinated Strike
+Tool or Better TacMap runs; 0 turns it off, 2 keeps it on beside the other mod.
+Formation Manager: the title-bar button also offers MNO UI, a compact layout with drag and
+drop to join, split and merge formations and a see-through background.
+Mouse wheel in menus: a list with nothing to scroll no longer stops the page around it, and a
+notch moves about three rows instead of one and a half (MenuWheel=0 turns this off,
+MenuWheelStep sets the step).
+After action report: a win no longer lists "Lose none of the ships" as In Progress.
+[CT] UNREP Beta (Workshop 3864104394) takes over replenishment like the regular item.
+
+MNO 1.2.12 | WHAT CHANGED (Runtime 1.23.0)
+Mission editor: the map shows the sea ice of the mission's date and the weather. Zoomed out
+you see typical weather for that date around the world, zoomed in the mission's own weather.
+A small panel at the map's lower left turns each layer on or off and steps the hour. It also
+adds rain, storms, fog or snow where you click, and sets each zone's size, course and speed
+(EditorWeatherMap=0 turns this off). It needs the stable Public Beta.
+R.A.T.S. Pop-Out Windows 2.1.1 and Topographic Map 1.8.2: MNO's pop-outs for F11, Strike F8,
+Group Manager and Contacts and MNO's style for the map work again.
+GCO commanders: 308 painted portraits, seven for each of 44 nations. Singapore has its own
+seven, and 28 others are redone.
+F11: prices for the Spanish Navy's HA-200 and HA-220.
+
+MNO 1.2.11 | WHAT CHANGED (Runtime 1.22.1)
+F11 battle costs: the Euromod Anchorchain Expansion Pack now brings its own copy of Combat
+Cost Tracker. MNO's F11 window works with that copy, with the separate Combat Cost Tracker
+item, or with both. With both, one counts and the other stays quiet, so F11 opens one window.
+Expanded Ground Forces and the Construction Extension are Required Items now. The Shipyard's
+Ground card shows the front and the nation of each division, nations have their names of
+2028, and the campaign no longer starts with a row of "Enemy spotted" messages for places
+the Construction Extension has put on the map.
+
+MNO 1.2.10 | WHAT CHANGED (Runtime 1.22.0)
+Nuclear weapons in battle: every nuclear round, from the ICBMs to the older missiles and
+bombs, now has one rule for its blast. Damage weakens with distance from the centre, where
+the game gave every ship in reach the full force (NuclearBlast=0 turns this off).
+Global Command Operations: nuclear missiles are locked for both sides at first. They are
+released when a side is losing badly or is hit first. Using them costs score and the
+goodwill of neutral countries, and the enemy answers. The orders menu shows the lock and
+F11 shows both sides (WorldNuclear=0 turns this off).
+GCO commanders: 294 painted portraits for 43 nations beside Dynamic Campaign Mod's own, and
+women officers with fitting names. Groups that sail borrowed hulls now have officers of
+their own navy.
+Singapore is a nation of GCO, the 44th you can put on Blue, Red or neutral.
+Optional land add-ons with Dynamic Campaign Mod 1.0.7: the Shipyard's Request button and
+"Your divisions" work again with Expanded Ground Forces (GroundForcesWindows=0 leaves its
+windows alone), and MNO Loader 1.2.3 mends the Construction Extension's windows.
+B-21 Raider: B21LightsOff=1 lets it fly with its position lights and beacons dark. It is
+off (0) as MNO ships it.
+
+MNO 1.2.9 | WHAT CHANGED (Runtime 1.20.0)
+Global Command Operations, land war: four fronts from the first day (Korea, High North,
+Karelia and Baltic) with 158 divisions of 17 armies, and more fronts in Taiwan, Hokkaido and
+the Nansei Islands when troops land there. It needs a new campaign with new rules. A campaign
+saved with an older MNO loads and runs on; its new fronts start with garrisons and fill
+with reinforcements (WorldLand=0 leaves the land map with GCO's own sides).
+"Choose nations" on the start window: put each of 43 nations on Blue or Red, or leave it
+neutral. Bases, fleets, the land war and the campaign's stories follow. Saves are kept
+apart for each line-up (WorldNationSides=0 turns it off).
+Campaign score: F11 on the campaign map shows points for raids, deliveries and battles, and
+what neutral countries think of each side. Enemy supply ships taken over or abandoned count
+more than sunk ones: when you leave a battle, a supply ship with no fit escort within 20 nm
+and one of your warships within 2 nm is taken over, one that is crippled and stopped is
+abandoned (WorldScore=0 turns the score off).
+Battles in a Career: friendly forces outside your command are yours to order, unless they
+are on a planned task (WorldBattleCommand=0 turns it off).
+The Bosporus and the Dardanelles are open on the map and in battle, and campaign ships
+follow the channel (TurkishStraits=0 keeps the game's terrain).
+Frame rate, stable public beta: in battles with many units the game worked out the reach of
+the same missiles again and again. MNO now uses an answer again for a moment (RangeMemo=0
+turns it off).
+Default public version: MNO's F11 window, the Formation Manager's ground and base buttons,
+the preparation window and the other interface changes start there too.
+The start map no longer sticks after a quick drag, and F11 works on the campaign map before
+the first battle.
+
+MNO 1.2.8 | WHAT CHANGED (Runtime 1.19.0)
+Global Command Operations, new campaign: you can choose Blue or Red again with Dynamic
+Campaign Mod 1.0.7, as Theatre Commander or in a career. The map in section 1 moves (drag),
+zooms (mouse wheel) and goes back (right-click), and section 2 says in a line what each
+strength and flaw tells about your officer. They are for the story only
+(WorldSideChoice=0 and WorldStartPages=0 turn these off).
+Campaign missions: the Air Ops button on the mission's card now lists the aircraft the
+mission gives your airfields, so flights can be armed and ready when the mission starts.
+It offers only loadouts the airfield has weapons for. Ready nothing and the mission starts
+as it always did (AirfieldPreparation=0 turns it off).
+Landing gear: the MQ-25 Stingray mod also turned the wheels of other aircraft whose parts
+have the same names, such as the F-15EX, F-15E, F-104 and JAS 39. On an F-15EX they
+circled the leg while taxiing and could stand out of the bay after take-off. The mod now
+turns the Stingray's wheels only (StingrayWheelsOnly=0 leaves it as it ships).
+Main menu: when MNO Loader did not finish during a start of the game, a box says so. Start
+the game again then (LoaderCheck=0 turns the box off).
+
+MNO 1.2.7 | WHAT CHANGED (Runtime 1.18.0)
+Weather in the mission editor: a map symbol whose label starts with WX plays as moving
+weather. Draw a circle, oval, box, polygon or line and label it, for example
+"WX thunderstorm moving 070 at 15 kn" or "WX fog stays". "WX detailed" gives the mission
+moving weather made for its day, "WX historical" uses a weather data set, "WX single" keeps the game's
+one weather. Missions without a WX symbol play as before (PlacedWeather=0 turns it off).
+Placed weather shows on the tactical map from the start; Map Layers > Mission weather hides it.
+Map Layers: with several mods' layers added, the list ran off the bottom of the screen and its
+last entries could not be reached. A menu taller than the window is now drawn smaller to fit.
+Infrared missile seekers: rain, snow, fog and cloud on the line to the target shorten the
+range at which the seeker locks, on the stable public beta. An AGM-158C with the infrared
+seeker locks at about 4 nm in steady rain instead of 25 (InfraredSeekerWeather=0 turns it off).
+Sonar: rain adds to the sea's noise, and each sonar hears the sea state where it is
+(SonarWeatherNoise=0 turns it off).
+New versions of Dynamic Campaign Mod: an update of that mod no longer switches off all of
+MNO's additions to Global Command Operations until MNO follows. Each addition now checks
+the parts of Dynamic Campaign Mod it uses: it keeps running when they are unchanged, and
+only an addition that no longer fits stands down, with the reason in the log
+(DcmNewVersions=0 brings back the old rule). On the stable public beta the campaign map
+can still miss its task groups after such an update until MNO Loader is updated too.
+Mod Manager: MNO lists its own load order under Mod Profiles as "MNO recommended order".
+Press Load, then Accept; nothing to paste into usersettings.ini. It always holds the list
+of the MNO you have installed, and your own profiles stay as they are (LoadOrderOffer=0
+turns it off).
+Frame rate: with R.A.T.S. Topographic Map loaded, the game searched every ticked mod's
+folder on disk for one height file in every frame. MNO now has it look only in the
+folders that hold terrain files; the file it finds is the same (TerrainLookup=0 turns
+it off).
+
+MNO 1.2.6 | WHAT CHANGED (Runtime 1.17.1)
+Dynamic Campaign Mod 1.0.7 (24 December 2026): MNO's additions to Global Command
+Operations run on it again: weather, storms and sea ice on the campaign map, restationing
+by Fly Out, the commanders and their names, the battle briefing, pilot rest for crewed
+squadrons only and the rest. On 1.0.7 the sea-ice speed note is written into its new
+fleet list. Two additions stand down on 1.0.7 and say so in the log, because it rebuilt
+the pages they belonged to: the Blue or Red side choice (a new GCO career starts on the
+Blue side) and MNO's labels on the old start chart (its new Start page draws its own
+map). Both still run on 1.0.4 to 1.0.6.
+On the stable public beta, MNO Loader 1.2.1 is needed as well: without it Dynamic
+Campaign Mod 1.0.7 cannot draw task groups on the campaign map.
+
+MNO 1.2.5 | WHAT CHANGED (Runtime 1.17.0)
+Combat costs (F11): the Player and Enemy headings are set like the totals, and every
+lost ship, submarine, aircraft and land unit is listed by type under its side with the
+number lost, the unit price and the line total.
+GCO pilot rest: the memorandum "The pilots are worn out" no longer comes for a squadron
+of uncrewed aircraft (sest_runtime.ini [Runtime] PilotRestCrewedOnly=0 brings it back).
+AGM-158C LRASM with the infrared seeker (four rounds from other mods): the seeker now
+switches on 25 nm from the aim point, sees 25 nm and looks 45 degrees wide, so a salvo
+fired from long range still finds a group that turned after launch. The figures are
+estimates; each is named in its SEST Stat Fixes file.
+
+MNO 1.2.4 | WHAT CHANGED (Runtime 1.16.0)
+Sea ice in battles: the ice is one level sheet at the sea's level with plates, cracks
+and snow drift drawn on it, and the sea is cut away under it to its drawn edge. This
+answers the tiled look and the water washing over the ice in a seaway. sest_runtime.ini
+[Runtime] SeaIceLevelSheet, SeaIceClipTexels and SeaIceClipErode each bring back the
+1.2.3 behaviour for their part; SeaIceSurface=0 gives plain white ice.
 Mission editor: the globe draws with the topographic map (with R.A.T.S. Topographic Map
 loaded), and place names come in by zoom instead of lying over each other with the whole
 globe in view (EditorPlacesByZoom=0 turns it off, =added thins only MNO's places).
@@ -153,7 +420,12 @@ Global Command Operations recon order
 - GCO names a cable for each side you may take (sest-cable-taps.json beside its campaign.json): a Blue player taps the Hainan-Paracels cable, a Red player the Okinawa-Guam cable. Both are scenario choices for 2028.
 - Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] WorldCableTap=0, the order names the cable campaign.json gives (the Blue player's).
 
-Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2)
+Pilot rest memos for crewed squadrons only
+- Dynamic Campaign Mod sends a decision memo, "The pilots are worn out", when a squadron at one of your fields has flown three missions in a day: rest the squadron, rest two pilots or keep flying. MNO leaves that memo out for a squadron whose main aircraft type is uncrewed (an MQ-25 Stingray, MQ-28 Ghost Bat or MQ-9 squadron, for example). Crewed squadrons get it as before, with Dynamic Campaign Mod's own text and choices.
+- MNO tells an uncrewed type by its unit id, its name and its type line: a word for it (UAV, UCAV, CCA, drone, unmanned...), a designation that says so (MQ-, RQ-, XQ-, FQ-, QF-; WZ-, GJ-, BZK-, WJ-) or a name only uncrewed aircraft carry (Reaper, Global Hawk, Bayraktar...). No list of units is kept, so aircraft from any mod are covered in any Dynamic Campaign Mod campaign. Player.log says once per squadron when a memo is left out.
+- Reviewed Dynamic Campaign Mod images only. Otherwise, or with sest_runtime.ini [Runtime] PilotRestCrewedOnly=0, the memo comes for any squadron. If a type is told wrong, name its unit id in UncrewedAircraft or CrewedAircraft there.
+
+Running with [CT] UNREP (AGM-114, Workshop 3817593145; Runtime 1.10.2) or [CT] UNREP Beta (3864104394; since MNO 1.2.13)
 - [CT] UNREP and Controls & Settings are Required Items from MNO 1.2. While [CT] UNREP is enabled in the Mod Manager, a stock replenishment ship it fits out as a supplier (Sacramento, Kilauea, T2 oiler, Boris Chilikin, Kazbek, Delvar) loads with [CT] UNREP's supply sections only. The supply settings MNO's own file adds and [CT] UNREP's does not (automatic transfer speed, range, targets) are left out, so the game's automatic resupply does not run beside [CT] UNREP's transfers. [CT] UNREP's own cargo holds and values stay exactly as it writes them. MNO's eight modern supply ships, which [CT] UNREP does not fit out, carry MNO's own fittings in its format and are handed over the same way; everything else MNO does for replenishment stays: the other suppliers and the reloadable launchers. This happens only while [CT] UNREP's code is running: [CT] UNREP 0.2.20 is made for game 0.9.3-261116 and does not start on the 261216 beta, and then MNO keeps its supply on those ships (Player.log: "UNREP handoff waiting").
 - sest_runtime.ini [Runtime]: UnrepHandoff=1 (shipped); UnrepHandoff=0 keeps MNO's supply on those ships; UnrepHandoffShips limits it to the unit ids listed (blank = every such ship). A save made before [CT] UNREP was enabled keeps MNO's supply on them until the mission is started again.
 
@@ -182,8 +454,13 @@ Topographic Map on planning maps (stable beta only)
 Weather that differs across the map (Runtime 1.14.0)
 - In missions (not Dynamic Campaign Mod battles), the mission's timed weather now crosses the map as a front moving with the wind, with showers, thunderstorms and fog banks drifting across the sea. The weather you see and feel is the weather where the camera is, and a change arrives about when the Intel forecast said.
 - On the stable beta, sensors see the weather along each line of sight: visual and infrared detection drop through rain, cloud and fog between two units, and radar fades in heavy rain, so a ship can hide behind a squall and find it again when the storm moves on.
-- Mission weather starts hidden. Enable it in Layers for a thin front line and hover details. Weather effects continue while hidden.
+- Mission weather starts hidden, except in a mission with a weather data set or weather placed in the editor. Enable it in Layers for a thin front line and hover details. Weather effects continue while hidden.
 - sest_runtime.ini [Runtime] MissionWeather=0 brings back the game's one map-wide weather; MissionWeatherMapLayer=0 leaves out the map layer.
+
+Friendly forces in Global Command Operations battles
+- In a Career, ships, aircraft and air bases of your side outside your own command used to fight under Dynamic Campaign Mod's battle AI, and their losses could turn your battle into a defeat. They are now yours to command in the battle, unless they are on a planned task: a convoy or its escort, a landing, a planned strike, support of a land front, supply, an airlift or a move to another base. The Deploy tab names those that stay under their own commanders, and why. After the battle every force is back under its own commander.
+- Losses of a force on a planned task still count for your side in the battle report, as Dynamic Campaign Mod scores them. Its own option "Command every ally yourself" (Options, Battles) gives you those forces too.
+- sest_runtime.ini [Runtime] WorldBattleCommand=0 brings back Dynamic Campaign Mod's own rule.
 
 Startup timing
 - Look for "start took" in Player.log to measure the Runtime. Keel's cache contains mno-timing.txt for MNO Loader preparation. Compare runs with the same game build and mod profile.

@@ -73,10 +73,16 @@ internal static class WorldOperations
         Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
     }
 
+    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear" };
+
+    // For the tutorial's lesson on this window: is it there, and which tab shows (-1: closed).
+    internal static bool Installed => ledger != null && !stopped;
+    internal static int OpenTab => StrategicActive && shown ? Tab : -1;
+
     // Selecting the open tab again refreshes it (Forces is a snapshot).
     internal static void SelectTab(int value)
     {
-        if (value < 0 || value > 3) return;
+        if (value < 0 || value >= Tabs.Length) return;
         Tab = value; report = null; nextView = 0;
     }
 
@@ -133,7 +139,7 @@ internal static class WorldOperations
         var a = DcmAttach.Find("DynamicCampaignMod.Game.Session.CampaignSession");
         if (a == null) return;
         string campaignSha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
-        if (DcmImages.Refusal(campaignSha, "World Operations") is string refused)
+        if (DcmAttach.Refusal(a, "World Operations") is string refused)
             throw new InvalidOperationException(refused);
         session = a.GetType("DynamicCampaignMod.Game.Session.CampaignSession", true);
         battle = a.GetType("DynamicCampaignMod.Game.Battle.BattleSession", true);
@@ -480,8 +486,9 @@ internal static class WorldOperations
     // What the open tab shows, without building it. The campaign clock is
     // excluded: it is shown in the bound subtitle.
     private static string[] dispatches = new string[0];
+    private static List<string> score = new List<string>();
     private static Type unsupportedDispatchState;
-    private static bool IsRegional => S(definition,"id") == GcoCampaigns.World;
+    private static bool IsRegional => GcoCampaigns.IsWorld(S(definition,"id"));
 
     internal static string Signature()
     {
@@ -502,6 +509,8 @@ internal static class WorldOperations
                     }
                     foreach (string line in dispatches) b.Append('|').Append(line);
                 }
+                score = WorldScore.Report(state, side);
+                foreach (string line in score) b.Append('|').Append(line);
                 var owners = Get(state, "BaseOwner") as IDictionary;
                 b.Append('|').Append(owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side));
                 b.Append('|').Append(Size("TaskForces")).Append('|').Append(Size("Squadrons")).Append('|').Append(Size("BuildOrders")).Append('|').Append(Size("Operations"));
@@ -520,6 +529,12 @@ internal static class WorldOperations
             case 3:
                 b.Append('|').Append(ledger.Revision).Append('|').Append(ledger.ReadOnly);
                 break;
+            case 4:
+                b.Append('|').Append(WorldLandWar.Signature(state));
+                break;
+            case 5:
+                b.Append('|').Append(LandMissiles.Signature(state));
+                break;
         }
         return b.ToString();
     }
@@ -532,12 +547,14 @@ internal static class WorldOperations
         v.Notes[0] = "Campaign credits and USD catalogue estimates are separate. Orders and purchases stay in the native campaign panels.";
         v.Notes[1] = "Service record belongs to this profile and coalition across saves. Native commander records and saves are unchanged.";
         v.Notes[2] = "";
-        v.AddSummary(CostLineKind.Basis, "Coalition " + side + " | " + new[] { "Overview", "Forces", "Combat Costs", "Service" }[Tab]);
+        v.AddSummary(CostLineKind.Basis, "Coalition " + side + " | " + Tabs[Tab]);
         switch (Tab) {
             case 0: Overview(v); break;
             case 1: Forces(v); break;
             case 2: Costs(v); break;
             case 3: Service(v); break;
+            case 4: LandWar(v); break;
+            case 5: Nuclear(v); break;
         }
         return v;
     }
@@ -545,6 +562,8 @@ internal static class WorldOperations
     private static void Overview(CampaignCosts.CostView v)
     {
         v.AddSummary(CostLineKind.PlayerTotal, "Campaign budget: " + Dict(Get(state, "Points"), side) + " credits");
+        foreach (string line in score)
+            v.AddDetail(line[0] == '#' ? CostLineKind.Section : CostLineKind.Item, line.TrimStart('#'));
         if (IsRegional && dispatches.Length > 0)
         {
             v.AddDetail(CostLineKind.Section, "REGIONAL WATCH  |  RECENT CONTACT AND SUPPLY REPORTS");
@@ -611,7 +630,7 @@ internal static class WorldOperations
         v.AddDetail(CostLineKind.Body, "SUPPLIES: depot production feeds convoys; airlift moves urgent ammunition; loaded replenishment ships support forces at sea. Protect deliveries and raise a short base's supply priority. Credits fund purchases and are separate from physical stocks.");
         v.AddDetail(CostLineKind.Section, "CURRENT ADMIRALTY TASKS");
         var orders = Rows(Get(gameState, "AdmiraltyOrders")).Where(x => S(x, "SideId") == ours && (S(x, "Status") == "Offered" || S(x, "Status") == "Active")).OrderBy(x => (DateTime)Get(x, "Deadline")).ToList();
-        if (S(def, "id") == GcoCampaigns.World)
+        if (GcoCampaigns.IsWorld(S(def, "id")))
         {
             var support = orders.Where(x => RegionalWatch.Priority(S(x, "Kind"))).ToList();
             foreach (var task in support.Where(x => !orders.Take(4).Contains(x)).Take(3))
@@ -681,6 +700,8 @@ internal static class WorldOperations
         if (ledger.ReadOnly) v.AddDetail(CostLineKind.Body, "The profile service record is read-only because its saved format could not be validated; the file is kept unchanged. Costs below use this save's battle reports.");
         v.AddDetail(CostLineKind.Basis, completed.Count + " manual battle reports in this campaign save | " + games.Count + " with SEST itemised cost history. Dynamic Campaign Mod keeps a save's latest 100 battle reports; reloaded attempts use the latest record for the same engagement.");
         var costs = CampaignCosts.PricedCampaignView(games, MapPrices());
+        v.Sheets = costs.Sheets;
+        v.Lead = v.DetailRows.Count == 0 ? costs.Lead : string.Join(" | ", v.DetailRows.Where(r => r.Kind == CostLineKind.Body || r.Text.StartsWith("Campaign budget", StringComparison.Ordinal)).Select(r => r.Text)) + "\n" + costs.Lead;
         foreach (var row in costs.SummaryRows) v.AddSummary(row.Kind, row.Text);
         foreach (var row in costs.DetailRows) v.AddDetail(row.Kind, row.Text);
         v.Notes[0] = "USD totals cover SEST-recorded manual battles in this campaign save. Earlier campaigns of this world and coalition count towards the profile Service record only. Older and auto-resolved battles may lack itemised USD evidence.";
@@ -701,6 +722,29 @@ internal static class WorldOperations
                 game.CompletedAt = new DateTime(ticks);
         }
         return games;
+    }
+
+    // LandWarRules.cs has the page; WorldLandWar.cs reads it.
+    private static void LandWar(CampaignCosts.CostView v)
+    {
+        v.Notes[0] = "Air support, strikes and convoys are ordered in Dynamic Campaign Mod's own windows; its Fronts window has the map.";
+        v.Notes[1] = "What is said of the enemy is what our troops and reconnaissance see.";
+        var war = WorldLandWar.Read(Prop(session, "Sim"), out string reason);
+        if (war == null) { v.AddDetail(CostLineKind.Body, reason); return; }
+        LandWarRules.Page(war, v.AddSummary, v.AddDetail, v.AddChoice, change =>
+        {
+            WorldScore.Change(state, s => change(s.Land));
+            report = null; nextView = 0;
+        });
+    }
+
+    // LandMissilesRules.cs has the page; LandMissiles.cs reads it and fires.
+    private static void Nuclear(CampaignCosts.CostView v)
+    {
+        v.Notes[0] = "The enemy answers a nuclear strike in kind. The first use costs score, war will and the goodwill of neutral countries.";
+        v.Notes[1] = "Missiles aboard submarines are fired from the submarine's own orders menu.";
+        if (!LandMissiles.Page(Prop(session, "Sim"), state, side, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
+            v.AddDetail(CostLineKind.Body, reason);
     }
 
     private static void Service(CampaignCosts.CostView v)

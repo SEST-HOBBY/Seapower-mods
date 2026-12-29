@@ -1,0 +1,9 @@
+Base asset: SH-60B Seahawk Helicopter, Muhamad Mirza Arrafi (@MirzaArrafiERV_45)
+https://sketchfab.com/3d-models/sh-60b-seahawk-helicopter-558373489bc145e292342efbe4b982ed
+Licence declared on Sketchfab: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Changes: adjusted scale, separated rotors and tail, modelled exterior fittings,
+reconstructed materials, adapted texture colours and added Hellenic markings,
+generated LOD and collider, and authored Sea Power INI and animations.
+The original ownership and texture provenance remain unverified.
+

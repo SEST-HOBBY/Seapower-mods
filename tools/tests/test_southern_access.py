@@ -41,20 +41,113 @@ class SouthernAccess(unittest.TestCase):
         On the sources of 1.2.3 (feature/mno-r16 at 40ec2d207) the built file was
         the published one byte for byte (sha256 a10f353e...). Authors' updates
         since then add units, which the builder puts on sale: those may be added
-        to catalogue, values and yardChoices, and nothing else may differ.
+        to catalogue, values and yardChoices, and nothing else may differ. A unit
+        may leave the list only when no captured mod ships it any more (Modern US
+        Navy renamed usn_sh-60b_late to usn_sh-60b_y2k on 24 December 2026).
+
+        The update after 1.2.4 reprices aircraft (aircraft_values.py): the value
+        of a purchase-list aircraft may differ from the published one, and no
+        ship's value may.
         """
         raw = (BUILT / GCO).read_bytes()
         self.assertFalse(raw.endswith(b"\n"))
-        built, published = json.loads(raw), json.loads(self.rebuild.payload(GCO))
+        # Africa and Antarctica (africa_antarctica.py) came after 1.2.4: the built
+        # file is the published one with that layer applied, then the Turkish straits
+        # and the Caspian's name (turkish_straits.py, 26 December 2026) and the
+        # shipping canals (shipping_canals.py, 27 December 2026), then the names
+        # of its ships in the game's own spelling (hull_name_match.py), then the nation of
+        # each group of borrowed hulls (force_nations.py), and nothing else.
+        sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        import africa_antarctica
+        import force_nations
+        import hull_name_match
+        import shipping_canals
+        import turkish_straits
+        built = json.loads(raw)
+        published = force_nations.apply(hull_name_match.apply(shipping_canals.apply(turkish_straits.apply(
+            africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))))[0])
+        # 1.2.7 writes Kadena's longitude with five decimals: the game's Mono reads
+        # 127.769444 as another number than .NET does, which made the baked land map
+        # look out of date in the game (land-bake/README.md).
+        for base in published["bases"]:
+            for place in (base, base.get("field") or {}):
+                if place.get("lon") == 127.769444:
+                    place["lon"] = 127.76944
+        # The land war of 26 December 2026 (land-warfare/theatres.json) replaces the
+        # one front of 1.2.2, together with the land grid baked for it.
+        import land_map
+        if land_map.own_countries(built):
+            published = module("mno_land_warfare_for_world", ROOT / "integration/land-warfare/land_warfare.py").apply_land(published)
+        # The Greek, Turkish and Singaporean navies, the Korean land units and the
+        # batteries for sale (26 December 2026, coastal_batteries.py): left out of
+        # the comparison, then checked for what they are.
+        sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+        # Troops for every amphibious ship and the depots' transports (27 December 2026).
+        import landings_airlift
+        landings_airlift.write(published)
+        # The harbours of the land war come with apply_land above, on both sides here.
+        added = {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}
+        self.assertEqual({b["id"] for b in built["bases"]} - {b["id"] for b in published["bases"]}, added)
+        self.assertEqual({n for side in built["sides"] for n in side["nations"]}
+                         - {n for side in published["sides"] for n in side["nations"]}, {"Singapore"})
+        renewed = added | {"home_grc_tanagra", "home_grc_salamis", "home_tur_golcuk"}
+        self.leave_out(built, renewed)
+        self.leave_out(published, renewed)
         self.assertEqual(list(built), list(published))
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
                 self.assertEqual(built[key], published[key], key)
         new = [entry["unit"] for entry in built["catalogue"]
                if entry["unit"] not in {e["unit"] for e in published["catalogue"]}]
-        self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new], published["catalogue"])
-        self.assertEqual({u: v for u, v in built["values"].items() if u not in new}, published["values"])
+        gone = {e["unit"] for e in published["catalogue"]} - {e["unit"] for e in built["catalogue"]}
+        # The F-47A Talon and the F/A-38A Specter, taken out by the owner (27 December
+        # 2026): still shipped and priced for running careers, no longer for sale.
+        replaced = {"usaf_f_47", "usn_fa_xx"}
+        # The units of three mods their own authors retired (1.2.14): aliases of the newer
+        # unit, at its value (legacy_units.SOLD_BEFORE), no longer for sale.
+        from legacy_units import SOLD_BEFORE
+        for unit in SOLD_BEFORE:
+            self.assertIn(unit, built["values"])
+        replaced |= set(SOLD_BEFORE)
+        for unit in sorted(gone - replaced):
+            self.assertFalse(list((ROOT / "mods-source").glob(f"*/*/{unit}.ini")), f"{unit} is still shipped")
+        self.assertLessEqual(len(gone - replaced), 3)
+        self.assertEqual([e for e in built["catalogue"] if e["unit"] not in new],
+                         [e for e in published["catalogue"] if e["unit"] not in gone])
+        aircraft = {e["unit"] for e in built["catalogue"] if e.get("aircraft")}
+        self.assertEqual({u: v for u, v in built["values"].items()
+                          if u not in new and u not in aircraft and u not in replaced},
+                         {u: v for u, v in published["values"].items()
+                          if u not in gone and u not in aircraft})
         self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
+
+    @staticmethod
+    def leave_out(world, bases):
+        """Take the renewed bases' forces and the new nation out of a world."""
+        gone = {force["name"] for force in world["forces"] if force["base"] in bases}
+        # Iran's Orions at Bandar Abbas (27 December 2026).
+        gone |= {"Bandar Abbas P-3F Orion detachment"}
+        # Nordholz's squadrons and Russia's answer to them (27 December 2026).
+        gone |= {"Nordholz P-8A Poseidon (MFG 3)", "Nordholz NH90 Sea Tiger (MFG 5)",
+                 "Severomorsk-3 (naval aviation) Il-38N"}
+        world["bases"] = [base for base in world["bases"]
+                          if base["id"] not in {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}]
+        world["forces"] = [force for force in world["forces"] if force["name"] not in gone]
+        world["patrols"] = [patrol for patrol in world["patrols"] if patrol["force"] not in gone]
+        for side in world["sides"]:
+            side["nations"] = [nation for nation in side["nations"] if nation != "Singapore"]
+        for part in (world, world["ground"], world["convoys"]):
+            for value in part.values():
+                if isinstance(value, dict):
+                    value.pop("Singapore", None)
+        world["ground"].pop("defences", None)
+        for section in ("garrisons", "airDefence", "troops"):
+            world["ground"][section].pop("South_Korea")
+        world["careerStarts"]["starts"] = [start for start in world["careerStarts"]["starts"]
+                                           if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus",
+                                                               "gco_de_nordholz"}]
+        world["standIns"] = [name for name in world["standIns"]
+                             if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS "))]
 
     def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):
         built = json.loads((BUILT / OPERATIONS).read_bytes())
@@ -96,7 +189,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (232, 345, 64))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (275, 390, 67))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":

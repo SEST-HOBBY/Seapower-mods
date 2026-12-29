@@ -114,13 +114,12 @@ internal static class WorldCableTap
         return f;
     }
 
-    // Hash-locked, all members checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), all members checked; false (one log line) on any mismatch.
     internal static bool Bind(Assembly a)
     {
         try
         {
-            string sha = Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a));
-            if (DcmImages.Refusal(sha, "the cable tap") is string refused)
+            if (DcmAttach.Refusal(a, "the cable tap") is string refused)
             {
                 Api.Log("cable tap not installed: " + refused + "; " + Retained);
                 return false;
@@ -194,7 +193,7 @@ internal static class WorldCableTap
         if (!known)
         {
             string error = null;
-            try { taps = CableTapSidecar.Parse(File.ReadAllText(file), id, out error); }
+            try { taps = CableTapSidecar.Parse(File.ReadAllText(file), GcoCampaigns.MadeFrom(id), out error); }
             catch (Exception ex) { taps = null; error = ex.GetType().Name + ": " + ex.Message; }
             lock (gate) files[key] = taps;
             if (taps == null)
@@ -206,7 +205,10 @@ internal static class WorldCableTap
         if (taps == null) return "not used";
         string side = playerSide.GetValue(state) as string ?? "";
         string done;
-        if (taps.TryGetValue(side, out var spec))
+        // With the player's own Red and Blue a cable is only the enemy's while
+        // the nation at its ends is.
+        string cable = GcoCampaigns.IsLineup(id) ? WorldSidesRules.CableSide(side, WorldSideChoice.SideOf(definition)) : side;
+        if (cable != null && taps.TryGetValue(cable, out var spec))
         {
             object made = tapNew.Invoke(null);
             tapName.SetValue(made, spec.Name); tapSea.SetValue(made, spec.Sea); tapStory.SetValue(made, spec.Story);

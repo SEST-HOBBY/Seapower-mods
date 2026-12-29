@@ -74,14 +74,14 @@ MISSION = dict(
     stations={
         # The voyage on 250; the escorts five miles astern; the boat 25 NM
         # west across the track; the two escorts 45 NM south-west closing;
-        # the strike pair 90 NM east with the AEW helicopter, routed onto
+        # the strike pair 95 NM south-east with the AEW helicopter, routed onto
         # the voyage. No field anywhere: the Seahawk is the aviation.
         "convoy": S(-55.30, 128.40, "Last voyage", heading=250),
         "escort": S(-55.35, 128.55, "Escort", heading=250),
         "flight": S(-55.37, 128.53, "Ship's flight", heading=250, alt=500),
         "red_sag": S(-55.90, 127.30, "Escorts closing", heading=60),
         "red_sub": S(-55.55, 127.70, "Contact ROMEO", heading=80),
-        "red_air": S(-56.00, 130.60, "Strike pair", heading=300, alt=25000),
+        "red_air": S(-56.08, 130.80, "Strike pair", heading=300, alt=25000),
         "red_helo": S(-55.90, 130.20, "Ka-31 orbit", heading=300, alt=9000),
         "fleet": S(-55.70, 128.90, "Factory trawler", heading=250),
         "whale": S(-55.45, 128.10, "Biologic", heading=270),

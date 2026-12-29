@@ -94,6 +94,22 @@ file; the builder refuses a unit whose stated mod the game would not read.
 - `weapons="Tight"|"Hold"|"Free"` (default Free). Merchants and auxiliaries
   that carry guns (`ran_ms_*`, `anl_*`) are always `Hold`. An identification
   mission's player units are `Tight`.
+  On an opposing or neutral unit the builder also writes
+  `OverrideWeaponStatus`, because the game sets every unit outside the
+  player's task force Free as the mission loads and reads only that key after
+  it (both Steam builds). What the pinned status then means:
+  - `Hold` fires at nothing, not even back. It is the one to use for a unit
+    that must not fire first.
+  - `Tight` fires at weapons coming at it and at a ship or boat attacking it
+    from inside 10 NM - with two exceptions of the game's own: a submarine
+    still fires her anti-ship missiles at a ship her side has classified, and
+    an aircraft still fires at aircraft inside its own missile range.
+  - Either way its radars stay as `radars=` left them; an alert no longer
+    switches them on.
+  - Aircraft a computer-run carrier or airfield launches by herself are always
+    weapons Free, whatever her own status. A carrier that is not to fight also
+    takes `extra={"FlightDeckAIDisabled": "True"}` (stock writes it 72 times).
+  To release a held unit by the clock use `arm=` (below).
 - `alt=feet` for aircraft (overrides the station's); `depth="belowlayer"|"periscope"|"shallow"|0` for submarines and the whale.
 - `route=[(lat, lon, alt_or_depth), ...]`, `telegraph=1..5` (2 slow, 3 cruise; 1 is a damaged hull). Every waypoint of a vessel or submarine is checked against the coastline.
 - `loop=True` on a routed aircraft flies the route until the clock runs out (`|Loop` after the last waypoint, stock's own form). Without it an aircraft that reaches its last waypoint circles there: a racetrack written as its two ends three times over is half an hour of a Poseidon's cruise. A patrol, a barrier or an AEW orbit that must last the mission loops; a ship, an unrouted aircraft or an airliner may not.
@@ -104,9 +120,9 @@ file; the builder refuses a unit whose stated mod the game would not read.
 - `nation="australia"` on RAAF bases, `nation="NewZealand"` on RNZAF bases and New Zealand airfields - the game's own key, no space (`language_en/nations.ini`); "New Zealand" with a space shows no flag.
 - `no_neutral_penalty=True` exempts a neutral from the neutral-loss rule (a range target). Do not use it here.
 - `independent=True` on a player hull that sails unescorted on purpose: the closure gate does not measure its distance to an escort (below).
-- Waypoint orders: a route point may carry a fourth element, a list of orders carried out on reaching it - `("SetTelegraph", 0-5)`, `("SetWeaponStatus", "Hold"|"Tight"|"Free")` or `("AttackAtWaypoint", ammunition, target station ref, rounds)`. The last is a single scripted strike at one named unit, fired whatever the shooter's weapon status (stock: 06 Raid on Lombok's Osa, `OverrideWeaponStatus=Tight`, which the builder writes for you). The round must be one the unit carries in its fit, and the target exactly one unit on the other side, never a neutral or a slot. TS11A's frigate fires at the defecting corvette and at nothing else this way.
+- Waypoint orders: a route point may carry a fourth element, a list of orders carried out on reaching it - `("SetTelegraph", 0-5)`, `("SetWeaponStatus", "Hold"|"Tight"|"Free")` on the player's own units only (a computer-run unit does not keep it, and the builder refuses it) or `("AttackAtWaypoint", ammunition, target station ref, rounds)`. The last is a single scripted strike at one named unit, fired whatever the shooter's weapon status (stock: 06 Raid on Lombok's Osa, `OverrideWeaponStatus=Tight`, which the builder writes for you). The round must be one the unit carries in its fit, and the target exactly one unit on the other side, never a neutral or a slot. TS11A's frigate fires at the defecting corvette and at nothing else this way.
 - `disable=("weapons", "sensors", "propulsion")` - those systems off from the first second (stock: 08 Defense of North Borneo, Trigger4). Not on the anchor or a slot. A hull with its weapons disabled is not counted as an armed escort by the closure gate.
-- `arm=<minute>` on an opposing unit - its weapons are off from the first second and come on at that minute of the mission (stock: 08 Defense of North Borneo, Trigger4 and Trigger5). This is the way to make a red unit hold fire for a time. `weapons="Hold"` or `"Tight"` alone does not: a computer-run unit that notices an enemy goes on alert and the game sets it Free, unless its section carries `OverrideWeaponStatus`, and a unit pinned with that key was not seen to fire again after a `SetWeaponStatus` waypoint (PC play test of Northern Watch 03, 23 December 2026). The minute must lie between the quiet opening (5) and the end of the window. Not with `enter=`, `held=` or `disable=("weapons",)`.
+- `arm=<minute>` on an opposing unit - its weapons are off from the first second and come on at that minute of the mission (stock: 08 Defense of North Borneo, Trigger4 and Trigger5). This is the way to make a red unit hold fire for a time; it is Free from its minute, whatever `weapons=` says. `weapons="Hold"` or `"Tight"` holds it for the whole mission, and a unit pinned that way was not seen to fire again after a `SetWeaponStatus` waypoint (PC play test of Northern Watch 03, 23 December 2026). The minute must lie between the quiet opening (5) and the end of the window. Not with `enter=`, `held=`, `disable=("weapons",)` or a scripted attack.
 
 ### Stations and geometry - the coastline gate
 
@@ -270,6 +286,16 @@ unit at `weapons="Hold"` whose every role is a known non-combat one (an armed
 coaster in company, `Role=Spy`; the list is the builder's `NONCOMBAT_HINT`):
 it will not open the engagement. A role the list does not name counts as one
 that fights - `usn_ssgn_ohio` declares only `SSGN`.
+
+The quiet opening is a second gate (`check_opening`): for the first five
+minutes nothing opposing may be able to fire. A Free ship or boat starts 25 NM
+or more from the player's hulls, an armed aircraft 20 NM beyond its own launch
+range, and no ship or battery holds a player aircraft inside its missiles. The
+status counted is the one the game gives the unit, pin and all. Both gates
+measure true miles, as the game does. The mission file does not: a mile of
+longitude in it is cos(latitude) of a real one - 0.8 at 36 S, 0.5 at 60 S, 0.3
+at 72 N - so read distances off the coordinates, not off
+`RelativePositionInNM`.
 
 The closure check also refuses a protected hull further from its nearest
 armed escort than the escort can steam in the clock (24 kn for a ship, 10 kn

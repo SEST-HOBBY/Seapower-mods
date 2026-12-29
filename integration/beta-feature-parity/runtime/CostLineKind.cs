@@ -14,5 +14,10 @@ internal enum CostLineKind
 	Category,
 	Spacer,
 	Item,
-    Ribbon
+    Ribbon,
+	// A side's heading in the mission report, set like that side's total.
+	PlayerSection,
+	EnemySection,
+	// A label and a value with an arrow on each side (Land war page).
+	Choice
 }

@@ -1,0 +1,4 @@
+MNO Loader 1.2.5 | Euromod Expansion Pack of 27 December
+- On the stable Public Beta: Enhanced Decoys, Missile Control, Multi-Stage Missiles and Test Range of the Euromod - Anchorchain Expansion Pack run again with the pack's update of 27 December. Without this, three of them report an error at the start.
+- The Default Public Version is not affected.
+- What to do: start the game. Keel asks about MNO Loader once, because its files changed: press Trust, exit and start the game again.

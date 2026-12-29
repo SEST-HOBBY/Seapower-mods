@@ -26,6 +26,7 @@ public sealed class Preparer
     private readonly object gate = new();
     private MnoPass pass;
     private PassTiming timing;
+    private WorkerRoom room;
 
     public Preparer() { }
 
@@ -90,6 +91,8 @@ public sealed class Preparer
             // Touch the claim table here, on the main thread.
             _ = BetaAssemblyPolicy.MnoClaims();
             pass = next;
+            room?.Restore();
+            room = WorkerRoom.Make((Get(info, "Dlls") as ICollection)?.Count ?? 0, Say);
             timing = PassTiming.Begin(next.CacheRoot, clock.ElapsedMilliseconds, next.NativeFileSha256);
         }
     }
@@ -101,6 +104,7 @@ public sealed class Preparer
         lock (gate) {
             if (pass == null) throw new InvalidOperationException("Prepare was called before BeginPass");
             string path = Text(dll, "OriginalPath") ?? throw new ArgumentException("OriginalPath is missing");
+            long gap = room?.Entered() ?? 0, at = room?.Now ?? 0;
             var clock = Stopwatch.StartNew();
             MnoDecision decision;
             try {
@@ -110,7 +114,8 @@ public sealed class Preparer
                 // MNO Loader fails closed for one DLL, as R16 skipped it.
                 decision = MnoDecision.Make(MnoDecision.KeepOut, "MNO Loader could not check this DLL (" + e.GetType().Name + ": " + e.Message + ")");
             }
-            timing?.Prepared(clock.ElapsedMilliseconds, decision.Decision, path);
+            timing?.Prepared(clock.ElapsedMilliseconds, decision.Decision, path, at, gap);
+            room?.Answered();
             return new Dictionary<string, object>(StringComparer.Ordinal) {
                 ["Decision"] = decision.Decision,
                 ["Path"] = decision.Decision == MnoDecision.Use ? decision.Path : null,
@@ -134,6 +139,14 @@ public sealed class Preparer
             natives[path] = (sha, module);
             return module;
         }
+    }
+
+    // One line in the game's log, from any thread.
+    private static readonly Lazy<BepInEx.Logging.ManualLogSource> log = new(() => BepInEx.Logging.Logger.CreateLogSource("MNO Loader"));
+    private static void Say(string line)
+    {
+        try { log.Value.LogInfo("Pass: " + line); }
+        catch (Exception) { }
     }
 
     private static object Get(IReadOnlyDictionary<string, object> map, string key) => map.TryGetValue(key, out object value) ? value : null;

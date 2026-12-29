@@ -108,10 +108,37 @@ def world(original, cfg, resolves=None):
     # Route campaign held until GCO became the one dynamic campaign.
     import arctic_theatre
     new = arctic_theatre.apply(new)
-    # Real ground forces at the bases (garrisons, air defence, troops).
+    # Africa and Antarctica: five African navies, the real foreign footprint
+    # round the continent, its sea lanes, and the Antarctic logistics airfields.
+    import africa_antarctica
+    new = africa_antarctica.apply(new)
+    # The Bosporus and the Dardanelles as passages for ships, and the Caspian's name.
+    import turkish_straits
+    new = turkish_straits.apply(new)
+    # The Suez, Panama, Kiel and Corinth canals, and four straits and harbour ways
+    # that were land on the route planner's map.
+    import shipping_canals
+    new = shipping_canals.apply(new)
+    # Named ships spelled the way the game's own hull list spells them, so each
+    # gets its hull number; the names with no hull are declared stand-ins.
+    import hull_name_match
+    new = hull_name_match.apply(new)[0]
+    # A group of borrowed hulls says whose it is, so its commander, flag and crew
+    # are its own navy's and not the hull donor's.
+    import force_nations
+    new = force_nations.apply(new)
+    # Real ground forces at the bases (garrisons, air defence, troops), and the
+    # land war: its fronts, countries and divisions (land-warfare/README.md).
     sys.path.insert(0, str(ROOT / "integration" / "land-warfare"))
     import land_warfare
     land_warfare.apply(new)
+    land_warfare.apply_land(new)
+    # The troops every amphibious ship carries, and each nation's airlift transport.
+    import landings_airlift
+    landings_airlift.apply(new)
+    # Missile batteries a player can buy for a base.
+    import coastal_batteries
+    coastal_batteries.apply(new)
     return new
 
 
@@ -128,6 +155,9 @@ def main():
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years
     service_years.write(new)
+    # The sourced years of the units without a ServiceDate (WorldUnitLists.cs).
+    import unit_dates
+    unit_dates.write()
     output = PACK / cfg["campaign"]["folder"] / "campaign.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     # The published campaign.json ends without a line break (the 1.2.2 kit wrote
@@ -140,9 +170,21 @@ def main():
     # World weather for the SEST runtime (WorldClimate.cs); campaign.json is not changed.
     import world_climate
     world_climate.write(output.parent)
+    # The tutorial's lessons for the SEST runtime (WorldTutorial.cs); campaign.json is not changed.
+    import world_tutorial
+    world_tutorial.write(output.parent, new, lambda uid: bp.unit_file(uid)[1] is not None)
     # Dynamic Campaign Mod 1.0.4 reads "seaRegions" from beside the campaign folders.
     import command_structure
     (PACK / command_structure.REGIONS_FILE).write_text(render(command_structure.regions_file()), encoding="utf-8")
+    # Dynamic Campaign Mod's baked sector map. Without it a Career has no fleet
+    # or sector commanders; the bake is committed, checked here against the
+    # bounds and regions just written (sector_map.py, sector-bake/README.md).
+    import sector_map
+    sector_map.install(output.parent)
+    # Dynamic Campaign Mod's baked land grid, held to the bases, land nations
+    # and cities just written the same way (land_map.py, land-bake/README.md).
+    import land_map
+    land_map.install(output.parent)
     # Remove only our superseded generated menu entry. Never touch player saves.
     old_entry = PACK / "sest-world-sandbox" / "campaign.json"
     if old_entry.exists():

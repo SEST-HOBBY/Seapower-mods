@@ -1,0 +1,17 @@
+Modern Naval Operations 1.2.15 | A GCO tutorial, a world that moves on, neutral countries that join, weather map, maps, missiles that follow
+- GCO tutorial: "Tutorial" on the first page starts 14 short lessons off Crete, from the clock and the first battle to an air strike and a landing. After the last one the whole war is yours. It has its own saved games.
+- GCO moves on while you fight: after a battle you play, the clock, ships, aircraft, missiles and the enemy are further on by the time it took.
+- GCO neutral countries: in a war with your own choice of nations, a country whose opinion of one side stays at 75 or more for three days joins the war with its bases, ships, aircraft and army. You are told three days ahead.
+- GCO nuclear missiles ashore: American, Russian and Chinese silos and launchers, locked until the war escalates. NuclearRelease=0 in plugins\sest_runtime.ini keeps every nuclear missile locked for both sides.
+- GCO ship prices: a ship without weapons costs at least a quarter of her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships gets 4,375 points for them. Ships you own keep their worth.
+- GCO: Continue and Load on the first page have the saves of every choice of nations. A message about a strike on a base opens its report. Decoys such as MALD do no damage in battles the campaign settles. Iran flies the P-3F Orion from Bandar Abbas.
+- World weather map: a satellite picture with clouds, rain, snow and the night side in GCO's weather panel and, on the stable Public Beta, on the mission editor's globe. Storms: a typhoon or a deep low can cross a long scenario, with a forecast and its track on the map. You can place one in the mission editor.
+- Maps: bases, ports, cities, the names of the seas and the canals on the Task Force, Instant Action and briefing maps; canals in the editor, in GCO and in battles, with a Layers entry "Bases and places".
+- Canals and straits in battle: order a ship to the other side and the turns are set for you; its formation follows in single file.
+- Modern missiles with a data link (SM-6, AIM-120D, Meteor, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch while a modern unit of their side still sees it. The enemy's do the same. Missiles on Euromod's satellite link (Tomahawk Block IV and V, LRASM C-3 and others) keep Euromod's way: they fly to a fixed point until you give them a new target.
+- Destroyed bases: a line in every campaign, scenario and GCO battle when an air base, port, bridge or oil rig is destroyed or a runway is out, and a list in the closing report.
+- Russian, Chinese and Iranian weapons: 150 figures corrected from published sources, real loads for Kuznetsov, Varyag, Admiral Nakhimov, the Song and the Chinese Kilo, and 36 new real photos. Mission briefings that had an empty place for a picture (Liaoning, Il-78, Song and others) show it now.
+- More partner loadouts: SLAM-ER on the F-15K and the Turkish F-16, GBU-54 on the F-15K, KF-21 and German Tornado, HACM for Australia, AAM-5 for Japan, Rudram-1 for India, and Algeria's Su-30MKA and Su-57E.
+- The mission editor no longer offers hidden aircraft such as the F-47A Talon for a hangar. The MNO Gallery button is on the main menu from the start.
+- One more Required Item: [CT] UNREP Beta (213 mods). It sits above the regular [CT] UNREP, which stays.
+- What to do: subscribe to [CT] UNREP Beta, open the Mod Manager and press Load next to "MNO recommended order", then restart. Running campaigns continue.

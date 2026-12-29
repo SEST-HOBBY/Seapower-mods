@@ -105,7 +105,8 @@ internal static class CampaignIce
     private static Type layerType, frameType, requestType, drapeType, simType, stateType, navType, geoType, boundsType, vmType;
     private static Type effectsType, catalogType, taskForceType, moverType, hullType, movementType, mapBaseType, geoPositionType;
     private static MethodInfo frameBuild, layerFrame, layerDetach, showHover, drapeWeather, isWater, shownUtc, continuous;
-    private static MethodInfo updateCaps, speedText, ownSpeedOf, atSea, isSubmarine, isSubmarineIni, tryToGeo, logisticsSpeedOf, fleetLine;
+    private static MethodInfo updateCaps, speedText, ownSpeedOf, atSea, isSubmarine, isSubmarineIni, tryToGeo, logisticsSpeedOf, fleetLine, fleetTexts, fleetAtSea;
+    private static FieldInfo fleetRowGroup;
     private static FieldInfo fPixels, fWidth, fHeight, fSouth, fWest, fCell, fNoImage, fUtc, rWater;
     private static FieldInfo lSim, lVm, lBounds, lRoot, lDraped, lHover, lHoverBody, lHoverAt;
     private static FieldInfo simState, simNav, stateNow, stateTaskForces, latMin, latMax, lonMin, lonMax, geoLat, geoLon, posLat, posLon;
@@ -229,14 +230,14 @@ internal static class CampaignIce
         return m;
     }
 
-    // Hash-locked, every member checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), every member checked; false (one log line) on any mismatch.
     // game: Seapower-Scripts (MapBase.TryViewToGeoPosition, GeoPosition) for
     // the hover; null finds it among the loaded assemblies.
     internal static bool Bind(Assembly a, Assembly game = null)
     {
         try
         {
-            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "campaign ice") is string refused)
+            if (DcmAttach.Refusal(a, "campaign ice") is string refused)
                 throw new InvalidOperationException(refused);
             dcm = a;
             const string ns = "DynamicCampaignMod.";
@@ -312,10 +313,18 @@ internal static class CampaignIce
             // The fleet list's out-of-fuel text, and DCM's weather perf toggle.
             // 1.0.4/1.0.5 pass the supply hours (long); 1.0.6 passes the supply
             // text (string). The postfix reads only the group and the result.
-            var fleetModel = T("UI.Strategy.FleetViewModel");
-            fleetLine = fleetModel.GetMethod("Line", Api.All, null, new[] { taskForceType, typeof(string) }, null) != null
-                ? M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(string))
-                : M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(long));
+            // 1.0.7 has no Line: FleetViewModel.Texts(FleetGroupRow, ...) formats
+            // the same text and hands it to the static FleetLines.AtSea(leaving,
+            // port, eta, speed, mission), which is not told the group. There the
+            // group is taken as Texts starts and AtSea's line is reworded.
+            // The list was rebuilt twice in three versions; when it is rebuilt
+            // again only its wording is left to DCM, not the ice.
+            try { BindFleetList(T); }
+            catch (Exception ex)
+            {
+                fleetLine = fleetTexts = fleetAtSea = null; fleetRowGroup = null;
+                Api.LogFailure("campaign ice: the fleet list keeps Dynamic Campaign Mod's own words; the ice on the map and the groups' speed in it are unaffected", ex);
+            }
             hideWeather = F(T("UI.Map.MapPerf"), "HideWeather", typeof(bool), true);
             Compile();
             Member("movement delegates compiled", fAtSea != null && fLat != null && fCapability != null && fIsSubmarine != null && fHideWeather != null);
@@ -328,6 +337,25 @@ internal static class CampaignIce
             bound = false;
             Stop("campaign ice unavailable; " + Unchanged, ex);
             return false;
+        }
+    }
+
+    private static void BindFleetList(Func<string, Type> T)
+    {
+        var fleetModel = T("UI.Strategy.FleetViewModel");
+        fleetLine = fleetTexts = fleetAtSea = null; fleetRowGroup = null;
+        if (fleetModel.GetMethods(Api.All).Any(m => m.Name == "Line"))
+            fleetLine = fleetModel.GetMethod("Line", Api.All, null, new[] { taskForceType, typeof(string) }, null) != null
+                ? M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(string))
+                : M(fleetModel, "Line", typeof(string), false, taskForceType, typeof(long));
+        else
+        {
+            var row = T("UI.Strategy.FleetGroupRow");
+            fleetRowGroup = F(row, "Group", taskForceType);
+            fleetTexts = fleetModel.GetMethods(Api.All).SingleOrDefault(m => m.Name == "Texts" && !m.IsStatic && m.ReturnType == typeof(void) &&
+                                                                          m.GetParameters().Length > 0 && m.GetParameters()[0].ParameterType == row);
+            Member("FleetViewModel.Texts(FleetGroupRow, ...) : Void", fleetTexts != null);
+            fleetAtSea = M(T("Core.Sim.FleetLines"), "AtSea", typeof(string), true, typeof(string), typeof(string), typeof(string), typeof(string), typeof(string));
         }
     }
 
@@ -435,7 +463,12 @@ internal static class CampaignIce
             {
                 Api.Postfix(updateCaps, typeof(CampaignIce), nameof(AfterUpdateCaps), HarmonyId + ".movement");
                 Api.Postfix(speedText, typeof(CampaignIce), nameof(AfterSpeedText), HarmonyId + ".movement");
-                Api.Postfix(fleetLine, typeof(CampaignIce), nameof(AfterFleetLine), HarmonyId + ".movement");
+                if (fleetLine != null) Api.Postfix(fleetLine, typeof(CampaignIce), nameof(AfterFleetLine), HarmonyId + ".movement");
+                else if (fleetTexts != null)
+                {
+                    Api.Hooks(fleetTexts, typeof(CampaignIce), nameof(BeforeFleetTexts), null, HarmonyId + ".movement", nameof(FleetTextsDone));
+                    Api.Postfix(fleetAtSea, typeof(CampaignIce), nameof(AfterFleetAtSea), HarmonyId + ".movement");
+                }
                 parts.Add("movement (surface groups slowed by ice class, submarines pass under; routes unchanged)");
             }
             catch (Exception ex) { StopMovement("campaign ice movement unavailable; Dynamic Campaign Mod's movement unchanged", ex); }
@@ -460,6 +493,7 @@ internal static class CampaignIce
         if (mapStopped || __result == null) return;
         try
         {
+            if (WorldWeatherMap.Painted(__result)) return;   // the ice is in it already, under the cloud
             int n = Composite(__0, __result);
             if (n <= 0) return;
             int count = System.Threading.Interlocked.Increment(ref FramesComposited);
@@ -483,6 +517,30 @@ internal static class CampaignIce
         if (raster.MaxPercent < CampaignIceStyle.EdgePercent) return 0;
         bool[] water = request == null ? null : (bool[])rWater.GetValue(request);
         return raster.Composite(pixels, water);
+    }
+
+    // The ice alone in a picture's own size, for MNO's satellite picture, which
+    // lays its cloud over it (WorldWeatherMap.cs); null without ice or with the
+    // ice switched off. The last one is kept: an hour's picture asks for the
+    // same day's ice.
+    private static byte[] under;
+    private static IceRaster underOf;
+    private static readonly object underGate = new object();
+
+    internal static byte[] Under(double south, double west, double cell, int width, int height, DateTime utc, bool[] water)
+    {
+        if (!installed || mapStopped || stopped) return null;
+        try
+        {
+            var raster = FrameRasters.Get(south, west, cell, width, height, utc);
+            if (raster.MaxPercent < CampaignIceStyle.EdgePercent) return null;
+            lock (underGate)
+            {
+                if (!ReferenceEquals(raster, underOf)) { under = raster.Paint(water != null && water.Length == width * height ? water : null); underOf = raster; }
+                return under;
+            }
+        }
+        catch (Exception ex) { StopMap("campaign ice map stopped; " + Unchanged, ex); return null; }
     }
 
     // ---- Map: the ice alone, with the weather layer off ----
@@ -880,6 +938,34 @@ internal static class CampaignIce
         try
         {
             if (IceHolds(__0)) __result = CampaignIceSpeed.Text(__result, true);
+        }
+        catch (Exception ex) { StopMovement("campaign ice movement stopped; Dynamic Campaign Mod's movement unchanged", ex); }
+    }
+
+    // 1.0.7: the group whose fleet-list texts are being written. Prefix and
+    // finalizer on FleetViewModel.Texts(FleetGroupRow row, ...); the list is
+    // filled on the game's main thread.
+    [ThreadStatic] private static object fleetTextsGroup;
+
+    internal static void BeforeFleetTexts(object __0)
+    {
+        fleetTextsGroup = null;
+        if (moveStopped || __0 == null) return;
+        try { fleetTextsGroup = fleetRowGroup.GetValue(__0); }
+        catch (Exception ex) { StopMovement("campaign ice movement stopped; Dynamic Campaign Mod's movement unchanged", ex); }
+    }
+
+    internal static void FleetTextsDone() => fleetTextsGroup = null;
+
+    // Postfix on static FleetLines.AtSea(leaving, port, eta, speed, mission):
+    // the same rewording as AfterFleetLine, for the group Texts is writing.
+    internal static void AfterFleetAtSea(ref string __result)
+    {
+        object group = fleetTextsGroup;
+        if (moveStopped || group == null || __result == null) return;
+        try
+        {
+            if (IceHolds(group)) __result = CampaignIceSpeed.Text(__result, true);
         }
         catch (Exception ex) { StopMovement("campaign ice movement stopped; Dynamic Campaign Mod's movement unchanged", ex); }
     }

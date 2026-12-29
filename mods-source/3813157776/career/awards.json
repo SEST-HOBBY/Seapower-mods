@@ -117,7 +117,7 @@
       "signatory": "Chief of Naval Staff",
       "names": {
         "navy_cross": "Distinguished Service Order", "distinguished_service": "Officer of the Order of Australia (Military Division)", "silver_star": "Distinguished Service Cross",
-        "meritorious_service": "Member of the Order of Australia (Military Division)", "bronze_star": "Mention in Despatches", "commendation": "Chief of Naval Staff Commendation",
+        "meritorious_service": "Member of the Order of Australia (Military Division)", "bronze_star": "Mention in Despatches", "commendation": "Medal of the Order of Australia (Military Division)",
         "achievement": "Maritime Commander's Commendation", "combat_action": "General Service Medal", "unit_presidential": "Governor-General's Unit Citation",
         "unit_navy": "Chief of Naval Staff Unit Commendation", "unit_meritorious": "Maritime Commander's Unit Commendation", "sea_service": "Naval General Service clasp" } },
     { "id": "rn", "issuer": "Ministry of Defence", "issuance": "Her Majesty the Queen has been graciously pleased to approve the award of the",

@@ -1,0 +1,8 @@
+Modern Naval Operations 1.2.6 | Dynamic Campaign Mod 1.0.7
+- Dynamic Campaign Mod 1.0.7 (24 December) switched off MNO's additions to Global Command Operations. They run on it again: world weather, storms and sea ice, Fly Out, the commanders, the battle briefing and the rest.
+- MNO Loader 1.2.1 goes with this update. On the stable Public Beta it brings back the task groups, sectors and terrain on the campaign map.
+- Keel asks you once to Trust the changed MNO Loader. If the question is not on the main menu, close the News window and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+- Off on 1.0.7 for now: the Blue or Red side choice for a new GCO career, and MNO's labels on the start chart.
+- The optional Expanded Ground Forces 2.7.1 leaves the Shipyard's Request button blank on 1.0.7. Switch it off to request ships.
+- The battle briefing card in Global Command Operations shows its photo and chart again. It had been missing since 1.2.4, which went up with an old photo file.
+- The load order and Required Items are unchanged: keep the profile "MNO 1.2.4".

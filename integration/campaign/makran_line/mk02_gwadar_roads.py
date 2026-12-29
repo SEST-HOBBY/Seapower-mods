@@ -88,7 +88,7 @@ MISSION = dict(
         "flight": S(24.96, 62.47, "Ship's flight", heading=270, alt=500),
         "anchorage": S(25.00, 62.30, "Tankers at anchor", heading=200),
         "merchants": S(24.96, 62.22, "Merchants at anchor", heading=200),
-        "launcher": S(24.95, 62.20, "Armed freighter", heading=200),
+        "launcher": S(24.94, 62.19, "Armed freighter", heading=200),
         # The Meridian trawlers, 33 miles south-west of the screen.
         "raiders": S(24.62, 62.02, "Meridian trawlers", heading=40),
         "dhows": S(24.90, 62.40, "Fishing dhows", heading=120),

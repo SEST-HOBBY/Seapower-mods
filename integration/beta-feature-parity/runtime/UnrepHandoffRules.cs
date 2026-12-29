@@ -8,8 +8,14 @@ namespace Sest.RuntimeFixes;
 // case without Unity). See UnrepHandoff.cs for what the player gets.
 internal static class UnrepHandoffRules
 {
-	// AGM-114's [CT] UNREP on the Steam Workshop.
+	// AGM-114's [CT] UNREP on the Steam Workshop: the regular item, and since
+	// 27 Dec 2026 [CT] UNREP Beta (0.2.24, for 0.9.3-261216b), which players
+	// use in place of it. Both carry the same fittings and format.
 	internal const string UnrepWorkshopId = "3817593145";
+
+	internal const string UnrepBetaWorkshopId = "3864104394";
+
+	internal static readonly string[] UnrepWorkshopIds = { UnrepWorkshopId, UnrepBetaWorkshopId };
 
 	internal enum Mode
 	{
@@ -75,7 +81,7 @@ internal static class UnrepHandoffRules
 			return new Decision(active: false, "off (UnrepHandoff=0): MNO's supply ships keep their own supply system");
 		}
 		return unrepEnabled
-			? new Decision(active: true, "[CT] UNREP (" + UnrepWorkshopId + ") is enabled: on the ships it fits out as suppliers, its supply sections replace MNO's while its code runs")
+			? new Decision(active: true, "[CT] UNREP is enabled: on the ships it fits out as suppliers, its supply sections replace MNO's while its code runs")
 			: new Decision(active: false, "[CT] UNREP is not enabled: MNO's supply ships keep their own supply system");
 	}
 
@@ -117,6 +123,23 @@ internal static class UnrepHandoffRules
 			if (folder.Length > 0 && (folder == workshopId || (parts.Length >= 3 && parts[2].Trim() == workshopId)) && !folders.Contains(folder))
 			{
 				folders.Add(folder);
+			}
+		}
+		return folders;
+	}
+
+	// The same for either [CT] UNREP item.
+	internal static List<string> UnrepFolders(IReadOnlyCollection<string> usersettings)
+	{
+		List<string> folders = new List<string>();
+		foreach (string id in UnrepWorkshopIds)
+		{
+			foreach (string folder in EnabledFolders(usersettings, id))
+			{
+				if (!folders.Contains(folder))
+				{
+					folders.Add(folder);
+				}
 			}
 		}
 		return folders;

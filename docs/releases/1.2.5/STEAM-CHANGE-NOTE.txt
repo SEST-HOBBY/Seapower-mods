@@ -1,0 +1,8 @@
+Modern Naval Operations 1.2.5 | Aircraft points, combat costs detail, LRASM seeker, drone squadrons
+- GCO aircraft points now differ by type instead of every fighter costing 46: F-22 240, F-35A/B/C 185, F/A-18E/F Block III and F-15EX 145, F/A-18E/F 125, F-16C 110, F/A-18C 95; tankers and AEW aircraft are priced as what they are (KC-46A 89, E-2D 340), the MQ-9 drops to 47. Ship points are unchanged.
+- Combat costs (F11): the Player and Enemy headings are set like the totals, and every lost ship, submarine, aircraft and land unit is listed by type with the number lost, the unit price and the line total.
+- AGM-158C LRASM with the infrared seeker: the seeker switches on 25 nm from the aim point, sees 25 nm and looks 45 degrees wide, so a salvo fired from long range still finds a group that turned after launch. Estimates, named in SEST Stat Fixes.
+- GCO: no "The pilots are worn out" memorandum for a squadron of uncrewed aircraft (PilotRestCrewedOnly=0 in plugins\sest_runtime.ini brings it back).
+- Rebuilt on the authors' updates to 24 December 2026, 15:42 UTC (Japanese ground forces pack).
+- The load order and Required Items are unchanged: keep the profile "MNO 1.2.4".
+- Thanks for the play test reports.

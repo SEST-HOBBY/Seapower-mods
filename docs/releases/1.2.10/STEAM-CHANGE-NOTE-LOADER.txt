@@ -1,0 +1,5 @@
+MNO Loader 1.2.3 | goes with MNO 1.2.10
+- On the stable Public Beta, [CT] UNREP, [CT] Controls & Settings and six AlpineStatic parts run again.
+- The optional Construction Extension opens its windows with Dynamic Campaign Mod 1.0.7, on both game versions.
+- The authors' files stay as they made them. A new version from an author loads as published.
+- Keel asks once whether to trust the changed loader: press Trust, exit, start the game again. No question on the main menu? Close News and start any scenario: it shows on the loading screen.

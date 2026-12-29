@@ -1,6 +1,6 @@
 Northern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-30 items, in canonical load order. NOT the Workshop item's
+28 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -13,11 +13,11 @@ list 1: the mods a mission or the roster names a file of, then 5
 that such a mod says it cannot run without (its own _info.ini, or
 data/mod-catalog.json 'requires'), each marked 'required by'.
 
-https://steamcommunity.com/sharedfiles/filedetails/?id=3380210757    # Anchor Chain - required by Euromod - Anchorchain Expansion Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3784474738    # Euromod - Anchorchain Expansion Pack - required by Euromod - Modern Royal Australian Navy Mod
+https://steamcommunity.com/sharedfiles/filedetails/?id=3606134711    # Custom Loadout Editor
+https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by Euromod - Anchorchain Expansion Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3606774881    # U.S. Navy 2027 Capabilities mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864    # Euromod - Main Pack
-https://steamcommunity.com/sharedfiles/filedetails/?id=3395022688    # Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3820759806    # Euromod - Modern Royal Australian Navy Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3695809489    # Euromod - Modern Japanese Maritime Self Defence Force
 https://steamcommunity.com/sharedfiles/filedetails/?id=3444379330    # Euromod - Modern Dutch navy
@@ -35,9 +35,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3781062859    # <<E-3G>>
 https://steamcommunity.com/sharedfiles/filedetails/?id=3587877691    # Eurofighter Typhoon
 https://steamcommunity.com/sharedfiles/filedetails/?id=3567228449    # French Helicopter Package - required by Euromod - Modern Royal Australian Navy Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3722749887    # KC-135 STRATOTANKER
-https://steamcommunity.com/sharedfiles/filedetails/?id=3416372890    # Apex Predators MIG-29A & F-16A
 https://steamcommunity.com/sharedfiles/filedetails/?id=3434072450    # Sukhoi Flanker Family (苏霍伊侧卫家族)
-https://steamcommunity.com/sharedfiles/filedetails/?id=3373356293    # Royal Navy Westland Lynx HAS.3 Kitbash [OLD]
 https://steamcommunity.com/sharedfiles/filedetails/?id=3571718093    # Road Mobile ICBMs (Topol-M, DF-41)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3732654992    # THE REDFOR MOD
 https://steamcommunity.com/sharedfiles/filedetails/?id=3413868677    # Red Storm Arsenal

@@ -1,0 +1,10 @@
+Modern Naval Operations 1.2.9 | GCO land war, choose your nations, campaign score
+- Global Command Operations, land war: a new campaign with new rules opens with four fronts (Korea, the High North, Karelia and the Baltic) and 158 divisions of 17 armies. Taiwan, Hokkaido and the Nansei Islands become fronts when troops land there. Older campaigns run on; their new fronts start thin and fill with reinforcements.
+- "Choose nations" on the start window: put each of 43 nations on Blue or Red, or leave it neutral. Bases, fleets, the land war and the stories follow, and each line-up keeps its own saves.
+- Campaign score with F11 on the campaign map: raids, deliveries and battles, and what neutral countries think of each side. An enemy supply ship taken over or abandoned counts more than a sunk one. To take one over, end the battle with a warship within 2 nm of it and no fit escort of its own within 20 nm.
+- GCO battles in a career: friendly forces outside your command take your orders, unless they are on a planned task.
+- The Bosporus and the Dardanelles are open on the map and in battle, and campaign ships follow the channel. More place names in the Black Sea and the Caspian.
+- Stable Public Beta: battles with many units run smoother (16-20 to 26-29 frames a second in our test battle). Short freezes remain.
+- Default Public Version: the F11 window, the Formation Manager's ground and base buttons and the preparation window now start there too.
+- The start window's map no longer sticks after a quick drag, and F11 works on the campaign map before the first battle.
+- MNO Loader has not changed, so Keel asks nothing. The load order and Required Items are unchanged.

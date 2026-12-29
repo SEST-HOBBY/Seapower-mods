@@ -1,0 +1,88 @@
+HYDRA EXTERIOR v0.9.11
+Model: MEKO 200HN HYDRA HELLENIC NAVY, attributed to Vangelis V.
+See THIRD_PARTY_HYDRA.md for source and reuse notices.
+Source axes and inch units decoded; hull normalized to 117m x 14.8m.
+The main OBJ includes a simplified collision mesh for compartment raycasts.
+Hydra embarks the same local Greek MH-60R Romeo as Kimon. See aircraft/hn_mh-60r/CREDITS.txt for the model provenance.
+NATO badge removed from its two atlas references.
+The original Mk45 housing/barrel and DA08 antenna are articulated.
+Curved Mk45 shell normals now join continuously while true hard edges remain.
+The fixed cylindrical foundation no longer stretches deck grain into stripes;
+its UVs sample existing painted steel and its radial normals are smooth.
+The Mk45 barrel pivots at its breech; native flash/projectile offsets are aligned.
+Native Phalanx and shared STIR directors are positioned on the new exterior.
+The MW08 antenna on the mast turns. The navigation radar heads do not.
+This is an adaptation of a third-party model, not a surveyed exact replica.
+The source stops at the waterline. The local model adds an enclosed submerged
+shell traced to that edge, with an estimated bow, keel and stern run.
+The sonar fairing blends into the continuous submerged shell.
+The Mk32 meshes retain their source tube caps. The two mounts slew and their
+caps open before the native firing sequence. Visual torpedo origins use the
+actual tube mouths. Chaff particles appear above the superstructure.
+The four broadside textures share the same paint response and a single
+continuous boot stripe. Their texture gutters use the same pixel data.
+Internal steel gussets support the forward bulwark above the forecastle.
+The forecastle mooring and chain gear has separate metal profiles, open
+chain covers, rounded deck cases and fasteners. The recessed stern mooring
+posts and rail are rounded steel. The bridge panes have a dedicated
+specular mask registered to the original texture. The flight deck uses
+low-profile tie-downs sampled against its actual deck surface.
+Broadside shading is softened at the shallow midship chine; original texture
+coordinates retain the plate and fitting detail.
+Fine cutout details and narrow whips are excluded from shadow casting.
+The first distance mesh keeps the upper mast detail and the variant hull numbers.
+Unit Reference uses a transparent profile rendered from the current model.
+The four variant profiles display their own hull number and the official
+ship crest from the Hellenic Navy frigate pages.
+https://hellenicnavy.gr/o-stolos-mas/fregates/
+Four variants use antialiased 2048x1024 marking atlases.
+Three wooden nameplates (port/stbd stern and starboard bridge) use the variant ship name.
+Four relief plates per bridge side display each ship's published call sign.
+Placement follows the Hydra photo and the existing model on both sides;
+the sister ships' exact plate layout has not been verified from photographs.
+https://hellenicnavy.gr/wp-content/uploads/2022/08/fg_ydra_5.jpg
+https://www.navy-radio.com/manuals/acp/acp-113ai.pdf
+Native flag_us cloth rendering uses a 1536x1024 Greek woven-fabric texture.
+The flag mesh, hoist weighting and material references are recorded in quality-flag.json.
+The restored main atlas removes baked numbers without flat masking rectangles.
+The auxiliary starboard number island now shares the exact adjoining hull UVs.
+Two openings on each aft quarter are actual cutouts with interior depth. The forward cut follows the rounded, sloped frame.
+Both upper transom windows are cut through the skin and inner bulkhead.
+The aft bay opens across the beam; interior fittings are visual approximations.
+Other painted markings and the underlying model retain the supplied Hydra baseline.
+Dedicated diffuse maps increase detail on the bridge, both side bulkheads,
+hull, hangar wall, transom and flightdeck without changing their shape.
+Four overlapping-gutter hull tiles replace the former single low-density strip.
+New bridge and hull paint use restrained flush welds, without oversized rivet rows.
+A focused tile restores the paired recess walls amidships.
+Subtle numeric normal/specular maps use verified native Marmoset properties.
+Native Spruance/Perry materials were inspected directly as the finish benchmark.
+Bow-to-broadside vertex normals are continuous across the diagonal join below the hull numbers. The aft netting no longer casts a fine striped shadow.
+Seven tiny raised-door maps and the red firebox share the hangar's measured UVs.
+Both side openings now share a through bay, with no forward-window inboard cap.
+Twelve offline raycasts verify visibility through both side pairs and transom.
+The flightdeck uses a matte response with separate metal glints on tie-downs.
+The main weather deck, adjacent walking platforms and boat surfaces have
+separate subdued materials for strong sunlight.
+The bridge wing panes share the window gloss mask. Hull gloss and drainage
+are authored in one continuous field that gradually brightens near the waterline.
+New photographic surface details were restored with the built-in image tool;
+fine fittings/wear are artistic reconstruction, not surveyed exact ship data.
+Existing painted signal pennants are covered by the relief plates.
+Transparent number-panel margins are clipped to isolate the wood/number atlas
+regions and prevent dark repeat-filtering dashes above hull numbers.
+The upward forecastle deck faces have an isolated darker matte non-skid material.
+The exposed upper bow gains a small inward rim return and shallow-curve normal
+smoothing. Its external outline remains unchanged. The 60mm return and 15mm
+lip are restrained visual estimates, not measured original steelwork dimensions.
+Two oversized photographic chain sheets are replaced by alternating 3D stud links
+on their original visible guide-to-capstan paths. Nominal link dimensions are
+visual scale estimates, not surveyed engineering specifications.
+Central hull tiles gain restrained plate-tone and rain-drainage variation.
+The real port-offset hangar aperture has four independently animated panels,
+native open/close hooks and an offset spawn/ride route. The door mechanism is
+an overhead-panel approximation; see hangar-operations.json for measured data.
+The Greek airframe reuses the donor flight model, rotor controls and main rotor.
+The original Greek tail, tail rotor and stabilizer have independent pivots.
+See helicopter-hangar-fit.json for geometry, folded clearance and limitations.
+

@@ -144,12 +144,12 @@ internal static class WorldClimate
         return f;
     }
 
-    // Hash-locked, all members checked; false (one log line) on any mismatch.
+    // Reviewed or fitting image only (DcmAttach.Refusal), all members checked; false (one log line) on any mismatch.
     internal static bool Bind(Assembly a)
     {
         try
         {
-            if (DcmImages.Refusal(Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a)), "world climate") is string refused)
+            if (DcmAttach.Refusal(a, "world climate") is string refused)
                 throw new InvalidOperationException(refused);
             const string sim = "DynamicCampaignMod.Core.Sim.";
             theatreType = a.GetType(sim + "WeatherTheatre", true);

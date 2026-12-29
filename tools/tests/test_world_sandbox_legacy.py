@@ -44,7 +44,7 @@ class WorldHullCompatibilityTests(unittest.TestCase):
         # Until 23 Dec 2026 both ids were SEST entries. The Combat Cost Tracker's author now
         # prices both himself, and an author's entry is never replaced: each id must be priced
         # by exactly one of the two lists, and by MNO's figures wherever MNO still ships it.
-        author = (ROOT / "mods-source/3807187341/systems/vesselcosts.ini").read_text(encoding="utf-8", errors="replace")
+        author = (ROOT / "mods-source/3784474738/systems/vesselcosts.ini").read_text(encoding="utf-8", errors="replace")
         for pack in (Path("integration/combat-costs/SEST_Combat_Costs"), DIST):
             cfg = (ROOT / pack / "systems/sest_vessel_costs.ini").read_text(encoding="utf-8")
             for uid in (LEGACY, CURRENT):
@@ -98,6 +98,45 @@ class WorldHullCompatibilityTests(unittest.TestCase):
         entries = json.loads((ROOT / "data/mod-catalog.json").read_text(encoding="utf-8"))["local_packs"]
         prices = next(p for p in entries if p["folder"] == "SEST_Combat_Costs")
         self.assertIn("SEST_World_Campaign", prices["build_after"])
+
+    def test_units_of_the_mods_retired_in_1214_live_on_in_saves(self):
+        # Owner, 27 Dec 2026: "Clean up outdated and required items list". A saved ship or
+        # squadron keeps its number, so each old id has as many as its retired mod had.
+        ships = {"rn_type23": ("rn_ff_type23_early", ["Westminster", "Marlborough", "Argyll", "Grafton", "Monmouth",
+                                                      "Montrose"]),
+                 "rn_type23_refit": ("rn_ff_type23", ["Iron Duke", "Lancaster", "Richmond", "Somerset", "Portland",
+                                                      "St Albans"])}
+        aircraft = {"rn_lynx": ("rn_sea_lynx_has3", 4), "wp_su-24sm3": ("wp_su-24m2", 4)}
+        regional = json.loads((ROOT / WORLD / "dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(
+            encoding="utf-8"))
+        for pack in (WORLD, DIST):
+            names = {kind: (ROOT / pack / f"language_en/{kind}_names.ini").read_text(encoding="utf-8")
+                     for kind in ("vessel", "aircraft")}
+
+            def called(kind, uid):
+                return re.search(rf"(?ms)^\[{re.escape(uid)}\]\n(.*?)(?=^\[|\Z)", names[kind]).group(1)
+            for old, (new, crew) in ships.items():
+                hull = (ROOT / pack / f"vessels/{old}.ini").read_text(encoding="utf-8")
+                self.assertEqual(hull.strip(), f"#!alias vessels/{new}.ini")
+                variants = (ROOT / pack / f"vessels/{old}_variants.ini").read_text(encoding="utf-8")
+                self.assertIn(f"NumberOfVariants={len(crew)}", variants)
+                for n, ship in enumerate(crew, 1):
+                    self.assertIn(f"[Variant{n}]", variants)
+                    self.assertRegex(called("vessel", old), rf"(?m)^Variant{n}=.*,{ship}$")
+            for old, (new, count) in aircraft.items():
+                unit = (ROOT / pack / f"aircraft/{old}.ini").read_text(encoding="utf-8")
+                self.assertEqual(unit.strip(), f"#!alias aircraft/{new}.ini")
+                squadrons = (ROOT / pack / f"aircraft/{old}_squadrons.ini").read_text(encoding="utf-8")
+                self.assertIn(f"NumberOfSquadrons={count}", squadrons)
+                for n in range(1, count + 1):
+                    self.assertIn(f"[Squadron{n}]", squadrons)
+                    self.assertRegex(called("aircraft", old), rf"(?m)^Squadron{n}=\S")
+        sold = {entry["unit"] for entry in regional["catalogue"]}
+        self.assertFalse({*ships, *aircraft} & sold)
+        # Earlier versions sold them, so a running career may own one: each keeps a value.
+        for old, (new, _) in (ships | aircraft).items():
+            self.assertEqual(regional["values"][old], regional["values"][new], old)
+        self.assertIn("rn_wildcat", sold)            # MNO's own under the old id
 
 
 if __name__ == "__main__":

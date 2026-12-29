@@ -465,6 +465,33 @@ def unit_families(rel, parsed):
     return out
 
 
+def weapon_status_holds(rel, parsed):
+    """A computer-run unit written Hold or Tight is one the game holds.
+
+    The game reads WeaponStatus for the player's own units only: it sets every
+    other unit Free as the mission loads, and reads OverrideWeaponStatus after
+    that. So an opposing or neutral section on Hold or Tight carries the
+    override too, or its weapon systems are switched off by a trigger (stock:
+    08 Defense of North Borneo, Trigger4). In December 2026, 164 units in 62
+    campaign missions had neither, and were free to fire from the start.
+    """
+    off = set()
+    for tag, keys in parsed.items():
+        if tag.startswith("Trigger") and keys.get(
+                "Action_EnableDisableWeaponSystems") == "Disable":
+            off.update(ref.strip() for ref in keys.get("Action_Units", "").split(","))
+    out = []
+    for tag, keys in parsed.items():
+        status = keys.get("WeaponStatus")
+        if not re.fullmatch(r"(Taskforce2|Neutral)[A-Za-z]+\d+", tag) or status not in (
+                "Hold", "Tight"):
+            continue
+        if tag not in off and keys.get("OverrideWeaponStatus") != status:
+            out.append(f"{rel}: [{tag}] {keys.get('Type')} is weapons {status} with no "
+                       "OverrideWeaponStatus: the game sets it Free as the mission loads")
+    return out
+
+
 _GAME_NATIONS = None
 
 
@@ -808,6 +835,7 @@ def main():
         problems += trigger_integrity(f, text, parsed)
         problems += declared_counts(rel, parsed)
         problems += unit_families(rel, parsed)
+        problems += weapon_status_holds(rel, parsed)
         problems += nations(rel, parsed)
         for tag, keys in parsed.items():
             uid = keys.get("Type")

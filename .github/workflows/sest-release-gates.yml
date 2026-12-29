@@ -5,8 +5,8 @@
 # It reads the repository and nothing else: no secrets, no push, no
 # artifact upload, no release, no Workshop or Steam step, and no game is
 # installed. The jobs build in a throwaway checkout and report pass or
-# fail. The gates job is the same sequence as a session's gate run: the
-# from-scratch build, the 14 checks, the two test suites, then a clean
+# fail. The gates job is the same sequence as a session's gate run: two
+# quick checks, the from-scratch build, the 14 checks, the two test suites, then a clean
 # git status, which proves the committed pack output is what the builders
 # produce.
 name: SEST release gates
@@ -41,6 +41,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      # First, because they need no pack build. The runner image has the .NET
+      # SDK, and the compile needs no game file.
+      - name: Portable code stays game-free
+        run: python tools/check_portable_code.py --require-compile
+      - name: Platform record matches the reference sheets
+        run: python integration/platform-record/build_record.py --check
       - name: Builder and test dependencies at the versions the committed output was built with
         run: |
           sudo apt-get update

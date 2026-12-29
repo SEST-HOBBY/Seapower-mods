@@ -73,6 +73,15 @@ def section_of(e, key):
     return None
 
 
+def place(e, key):
+    """(section, key) a fixes.tsv key names. "Section/Key" says which section, for a
+    key several sections carry (a magazine's count, one launcher's cells)."""
+    sec, _, name = key.rpartition("/")
+    if sec:
+        return (sec if e.get(sec, name) is not None else None), name
+    return section_of(e, name), name
+
+
 def numbers(text):
     return [float(x) for x in re.findall(r"-?\d+(?:\.\d+)?", text or "")]
 
@@ -89,11 +98,11 @@ def plan():
         if e is None:
             left.append((r, "no layer ships this unit any more"))
             continue
-        sec = section_of(e, r["key"])
+        sec, key = place(e, r["key"])
         if sec is None:
             left.append((r, f"the unit has no {r['key']} key to correct"))
             continue
-        setter = e.set_by(sec, r["key"])
+        setter = e.set_by(sec, key)
         if setter and is_sest_extend(setter):
             pack = Path(setter).resolve().relative_to(ROOT / "integration").parts[0]
             left.append((r, f"{r['key']} is set by another SEST stub ({pack}); correct it there"))
@@ -133,10 +142,10 @@ def plan():
         folder, name = target.split("/", 1)
         unit = name[:-4]
         stub = stubs.setdefault(target, {"id": unit, "folder": folder, "sections": OrderedDict(), "rows": []})
-        stub["sections"].setdefault(sec, OrderedDict())[r["key"]] = r["value"]
+        stub["sections"].setdefault(sec, OrderedDict())[key] = r["value"]
         for (s, k), v in extra.items():
             stub["sections"].setdefault(s, OrderedDict())[k] = v
-        stub["rows"].append((r, sec, e.get(sec, r["key"]), setter, extra))
+        stub["rows"].append((r, sec, e.get(sec, key), setter, extra))
     return stubs, left
 
 

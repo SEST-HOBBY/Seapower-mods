@@ -23,7 +23,7 @@ import io
 import json
 import re
 
-TRACKER_ID = "3807187341"
+TRACKER_ID = "3784474738"  # Euromod Anchorchain Expansion Pack: it carries Combat Cost Tracker's price lists
 KINDS = {
     "weapon": ("ammunition", "weaponcosts", "WeaponCosts", "WeaponCostCategory"),
     "vessel": ("vessels", "vesselcosts", "VesselCosts", "VesselCostCategory"),

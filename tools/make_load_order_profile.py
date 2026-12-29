@@ -17,15 +17,22 @@ ApplyLoadOrderProfile and IniHandler.ReadFileToIni):
   - Listed mods move to the top in this order; every mod the profile does not
     list is switched off. Mods the player has not downloaded are skipped.
   - A section name already seen in the file is ignored on its second
-    appearance (the first one wins), so the profile name carries the MNO
-    version: a later release adds a new profile instead of a dead duplicate.
+    appearance (the first one wins).
   - "//" and "#" start a comment anywhere in a line, so nothing in the
     block may contain them.
 
+The profile has the name of the entry MNO itself keeps in Mod Profiles
+(LoadOrderOffer.cs), "MNO recommended order", and no version. MNO writes that
+entry fresh from the installed LOAD-ORDER.txt at every Load, so a pasted one
+cannot grow old. Up to 1.2.13 the name carried the version ("MNO 1.2.11"):
+those profiles stayed behind after an update, and loading one switched off
+the mods that had joined since.
+
 The list rows of LOAD-ORDER.txt are the single source: this script derives
 the block from them and rewrites everything from the PASTE-IN heading to the
-end of the file. --check (what the test runs) fails if the block, the
-header count or the row numbering has drifted.
+end of the file, and puts the version of _info.ini in the first line. --check
+(what the test runs) fails if the block, the version, the header count or the
+row numbering has drifted.
 
     python3 tools/make_load_order_profile.py            # rewrite the section
     python3 tools/make_load_order_profile.py --check    # verify only
@@ -38,6 +45,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LOAD_ORDER = ROOT / "integration" / "edition" / "overrides" / "LOAD-ORDER.txt"
+INFO = LOAD_ORDER.with_name("_info.ini")
+PROFILE = "MNO recommended order"  # LoadOrderOfferRules.Name
 MNO = "3849057685"
 MNO_LOADER = "3857664985"  # lib/common.ps1 $MnoLoaderWorkshopId
 HEADING = "PASTE-IN VERSION FOR USERSETTINGS.INI"
@@ -52,11 +61,20 @@ def split(text):
     return text[:i], text[i:]
 
 
-def version(text):
-    m = re.match(r"MODERN NAVAL OPERATIONS (\d+(?:\.\d+)+) ", text)
+def mno_version():
+    """The version in the item's _info.ini, which the Mod Manager shows."""
+    m = re.search(r"^Description=MNO (\d+(?:\.\d+)+)\. ", INFO.read_text(encoding="utf-8"), re.M)
     if not m:
-        raise ValueError("first line does not name the MNO version")
+        raise ValueError(f"{INFO.name} does not start its description with the MNO version")
     return m.group(1)
+
+
+def stamp(list_part, ver):
+    """The list with ver in its first line."""
+    out, n = re.subn(r"\A(MODERN NAVAL OPERATIONS )\d+(?:\.\d+)+(?= )", rf"\g<1>{ver}", list_part)
+    if not n:
+        raise ValueError("first line does not name the MNO version")
+    return out
 
 
 def rows(list_part):
@@ -92,39 +110,35 @@ def problems(list_part):
     return found
 
 
-def profile_name(ver):
-    return f"MNO {ver}"
-
-
-def block(ids, ver):
-    lines = [f"[LoadOrderProfile_{profile_name(ver)}]", f"NumberOfModFiles={len(ids)}"]
+def block(ids):
+    lines = [f"[LoadOrderProfile_{PROFILE}]", f"NumberOfModFiles={len(ids)}"]
     lines += [f"Mod{i}Directory={w}" for i, w in enumerate(ids, 1)]
     text = "\n".join(lines) + "\n"
     assert "//" not in text and "#" not in text
     return text
 
 
-def section(ids, ver):
-    name = profile_name(ver)
+def section(ids):
     return (
         f"{HEADING}\n"
         "\n"
-        "The Mod Manager's Mod Profiles can set the whole list above in\n"
-        f"one go. The lines at the end of this file are that list as a\n"
-        f"profile named {name}. To add it:\n"
+        f"Only needed when Mod Profiles does not list {PROFILE}.\n"
+        "The lines at the end of this file are the list above under that\n"
+        "name. To add it:\n"
         "\n"
         "1. Let Steam finish downloading, start Sea Power once to the main\n"
         "   menu, then quit.\n"
-        "2. With the game closed, press Windows key + R, paste\n"
-        "   %USERPROFILE%\\AppData\\LocalLow\\Triassic Games\\Sea Power\n"
-        "   and press Enter. Right-click usersettings.ini (it may appear as\n"
-        "   usersettings) and choose Open with > Notepad.\n"
-        "3. Go to the very end of usersettings.ini, start a new line, and\n"
-        f"   paste everything from [LoadOrderProfile_{name}] to the last\n"
-        "   line of this file. Change nothing else. Save and close.\n"
+        "2. With the game closed, press Windows key + R, paste this line and\n"
+        "   press Enter; the settings open in Notepad:\n"
+        "notepad \"%USERPROFILE%\\AppData\\LocalLow\\Triassic Games\\Sea Power\\usersettings.ini\"\n"
+        "3. Go to the very end of the file, start a new line, and paste\n"
+        f"   everything from [LoadOrderProfile_{PROFILE}]\n"
+        "   to the last line of this file. Change nothing else. Save and\n"
+        "   close.\n"
         "4. Start the game and open the Mod Manager. Under Mod Profiles,\n"
-        f"   press Load next to {name}: MNO Loader and Modern Naval\n"
-        "   Operations move to the top and the list falls into this order.\n"
+        f"   press Load next to {PROFILE}: MNO Loader and\n"
+        "   Modern Naval Operations move to the top and the list falls into\n"
+        "   this order.\n"
         "   Optional Pacific 2027 portraits in GCO: subscribe to the main\n"
         "   Pacific 2027 campaign (3820272150). Steam lists Pacific 2027\n"
         "   Extras (3855294021) among that campaign's Required Items, and\n"
@@ -144,6 +158,10 @@ def section(ids, ver):
         "   Ctrl+Shift+K). If the report starts with \"Waiting for your\n"
         "   OK: MNO Loader\", press Trust there and restart the game.\n"
         "\n"
+        "Pasted it before? The game reads only the first section of a name.\n"
+        f"Press Delete next to {PROFILE} in the Mod Manager,\n"
+        "close the game, then paste the new one.\n"
+        "\n"
         "Loading a profile switches off every mod the profile does not\n"
         "list. Your other mods stay at the bottom: tick the ones you want\n"
         "before you press Accept.\n"
@@ -155,21 +173,14 @@ def section(ids, ver):
         "the Sort button both put those mods above MNO, and then their files\n"
         "win over MNO's fixes.\n"
         "\n"
-        "The same steps are pinned on MNO's Steam page as the discussion\n"
-        f"\"Paste-in load order for MNO {ver}\".\n"
-        "\n"
-        "Pasted it twice, or an older MNO profile is in the file? The game\n"
-        "reads only the first section of each name, so remove the extra copy\n"
-        "or delete the old profile in the Mod Manager.\n"
-        "\n"
-        + block(ids, ver)
+        + block(ids)
     )
 
 
-def build(text):
-    list_part, _ = split(text)
+def build(text, ver):
+    list_part = stamp(split(text)[0], ver)
     ids = [w for _, w, _ in rows(list_part)]
-    return list_part.rstrip("\n") + "\n\n\n" + section(ids, version(text))
+    return list_part.rstrip("\n") + "\n\n\n" + section(ids)
 
 
 def main(argv=None):
@@ -187,15 +198,15 @@ def main(argv=None):
         return 1
     if a.print:
         ids = [w for _, w, _ in rows(list_part)]
-        sys.stdout.write(block(ids, version(text)))
+        sys.stdout.write(block(ids))
         return 0
-    want = build(text)
+    want = build(text, mno_version())
     if a.check:
         if text != want:
-            print(f"PROBLEM {a.file.name}: the paste-in section does not match the list; "
-                  "run tools/make_load_order_profile.py")
+            print(f"PROBLEM {a.file.name}: the paste-in section or the version in the first line "
+                  "is out of date; run tools/make_load_order_profile.py")
             return 1
-        print(f"ok: {len(rows(list_part))} mods, profile {profile_name(version(text))}")
+        print(f"ok: MNO {mno_version()}, {len(rows(list_part))} mods, profile {PROFILE}")
         return 0
     if text != want:
         a.file.write_text(want, encoding="utf-8", newline="\n")

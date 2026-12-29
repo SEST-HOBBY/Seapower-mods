@@ -293,16 +293,16 @@ plaaf_j-10c	j10c	same_type	J-10 in Bayi display-team livery with no nose pitot b
 plaaf_j-11	j11	same_family	Single-seat PLAAF J-11B Flanker in flight; same airframe as the J-11, with small fit differences. / Single-seat J-11B with a black radome and Chinese missiles; this is the later Chinese-built model, not the licence-built Su-27SK-standard J-11.
 plaaf_j-11a	j11	same_family	Single-seat PLAAF J-11B Flanker in flight; same airframe as the J-11A, with small fit differences. / Single-seat J-11B photo; the J-11A is the same Flanker family with different radome, avionics and weapons.
 plaaf_j-11b	j11	same_type	Single-seat PLAAF J-11B with a black radome and missiles, in flight. / PLAAF single-seat J-11B in grey with black radome, PL-8/PL-12 missiles and WS-10-style nozzles, on takeoff.
-plaaf_j-11bg	j11	same_family	Single-seat PLAAF J-11B; the BG radar upgrade is not visible, and the airframe is identical. / Standard J-11B; the photo does not show the BG AESA-radar upgrade, so it is a family photo.
-plaaf_j-11bgh	j11	same_family	Single-seat J-11B in PLAAF markings; the naval BGH has the same airframe with radar and operator differences. / PLAAF single-seat J-11B; the naval BGH AESA variant is not shown, so it is a family photo.
+plaaf_j-11bg	red2_j11b	same_family	Wikimedia Commons, reviewed 27 Dec 2026
+plaaf_j-11bgh	red2_j11b	same_family	Wikimedia Commons, reviewed 27 Dec 2026
 plaaf_j-11bh	j11	same_type	Single-seat J-11B in PLAAF markings; the naval BH has the same airframe, operated by a different service. / J-11B airframe; the J-11BH is the same aircraft in naval service, so only the operator differs.
 plaaf_j-11bs	j11	same_family	Single-seat J-11B, while the J-11BS is the tandem two-seat trainer with a longer canopy. / Single-seat J-11B, while the J-11BS is the tandem two-seat version, so it is visibly a different variant.
 plaaf_j-16	j16	same_type	PLAAF two-seat J-16 Flanker in dark grey, in flight. / PLAAF J-16 two-seat Flanker banking in flight.
 plaaf_j-16d	j16d	same_type	J-16D electronic-warfare jet with wingtip jamming pods on static display at Zhuhai. / PLAAF J-16D on static display at Zhuhai with wingtip EW pods; the placard identifies it as J-16D.
 plaaf_j-20a	j20	same_family	Early-production J-20 at an airshow in top-down banked view; the J-20A differs only in engines and spine detail. / PLAAF J-20 stealth fighter in a banking pass. It is an early production airframe; differences from the J-20A are minor.
 plaaf_j-7e	j7	same_family	Early-model J-7 (M603) on outdoor display; lacks the J-7E double-delta wing. / Preserved early J-7 with a plain delta wing, not the double-delta J-7E.
-plaaf_j-7ii	j7	same_family	Early-model J-7 (M603) on outdoor display, broadly similar to the J-7II. / Preserved early-generation J-7 close to the J-7II, but the exact J-7I/II sub-variant can't be confirmed from the photo.
-plaaf_j-7iiia	j7	same_family	Early-model J-7 (M603) on outdoor display; lacks the J-7III's enlarged spine. / Preserved early J-7 without the J-7III/IIIA's enlarged dorsal spine and later canopy; family match only.
+plaaf_j-7ii	red2_j7ii	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plaaf_j-7iiia	red2_j7iii	same_family	Wikimedia Commons, reviewed 27 Dec 2026
 plaaf_j-8b	j8	wrong_subject	Early nose-intake J-8; the J-8B is a J-8II with side intakes and a solid radar nose. / Early nose-intake J-8 (Finback-A), not the side-intake, solid-nose J-8II/B Finback-B.
 plaaf_j-8e	j8	same_family	Early nose-intake J-8 museum aircraft; the J-8E is an avionics upgrade of the same basic J-8 airframe. / Early nose-intake J-8 museum aircraft; the J-8E is the final upgrade of this same nose-intake airframe.
 plaaf_j-8f	j8	wrong_subject	Early nose-intake J-8; the J-8F is a J-8II derivative with side intakes and a solid radar nose. / Early nose-intake J-8 (Finback-A), not the side-intake, radar-nosed J-8F Finback-B.
@@ -319,18 +319,18 @@ plaaf_su-27ubk	su27	same_family	Single-seat Russian Su-27 taking off; the UBK is
 plaaf_y-20a	y20	same_type	PLAAF Y-20 transport in flight with the early slim engine nacelles (Y-20A). / PLAAF Y-20 in flight with slim D-30-style nacelles, consistent with the Y-20A.
 plaaf_y-20b	y20	same_family	PLAAF Y-20A in flight; same airframe as the Y-20B but with the earlier slimmer engines rather than the B's WS-20. / Y-20 with slim D-30-style nacelles (Y-20A), not the WS-20-engined Y-20B; same airframe family.
 plaaf_y-20b_albm	y20	same_family	PLAAF Y-20A transport in flight; related airframe, not the experimental Y-20B configuration. / Standard Y-20 transport with D-30-style engines; neither the Y-20B engines nor any experimental missile fit is shown.
-plaaf_y-9dz	y9	same_family	Plain PLAAF Y-9 transport (10156) on approach, without the DZ's ELINT fairings. / Plain PLAAF Y-9 transport (10156) in flight; lacks the Y-9DZ ELINT fairings and antennas.
+plaaf_y-9dz	red2_y9dz	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plaaf_y-9jz	y9	same_family	Plain PLAAF Y-9 transport (10156) on approach, without the JZ's side antenna fairings. / Plain PLAAF Y-9 transport; Y-9JZ's large side ELINT fairings are absent.
 plaaf_y-9lg	y9	same_family	Plain PLAAF Y-9 transport (10156) on approach, without the LG's large side arrays. / Plain PLAAF Y-9 transport; Y-9LG EW antenna fit is absent.
 plaaf_yy-20a	yy20	same_type	YY-20 tanker trailing a hose to refuel a J-16, with a second J-16 nearby. / PLAAF YY-20 tanker with hose deployed refuelling a J-16, second J-16 alongside; tanker clearly recognisable.
 plaf_j16a	j16	same_type	PLAAF J-16 two-seat Flanker in flight, clear planform view. / PLAAF J-16 two-seat Flanker in flight; block standard not visible.
 plaf_j16a block3	j16	same_type	PLAAF J-16 two-seat Flanker in flight, clear planform view; the block designation can't be verified from the photo. / PLAAF J-16 two-seat Flanker in flight; block standard not visible.
 plaf_j16d	j16d	same_type	J-16D electronic-warfare jet with wingtip pods on static display at Zhuhai. / J-16D electronic-warfare aircraft with wingtip jamming pods at the Zhuhai Airshow.
-plan_j-15	j15	unusable	Magazine 3D-render infographic of the J-15T with callouts, not a photograph. / Scanned magazine spread of labelled 3D renders (J-15 catapult variant), not a photograph.
-plan_j-15a	j15	unusable	Magazine 3D-render infographic of the J-15T with callouts, not a photograph. / Scanned magazine spread of labelled 3D renders (J-15 catapult variant), not a photograph.
+plan_j-15	red2_j15_pair	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_j-15a	red2_j15_pair	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_j-15d	j15d	same_family	Wikimedia Commons, reviewed 15 Oct 2026
-plan_j-15dt	j15	unusable	Chinese magazine infographic of 3D renders of a catapult J-15 with callouts, not a photograph. / Labelled magazine 3D-render spread of a J-15T fighter, not a photograph (and not the EW J-15DT).
-plan_j-15t	j15	unusable	Chinese magazine infographic of 3D renders of a J-15T with text callouts, not a photograph. / Labelled magazine 3D-render spread of the catapult J-15T with Chinese callouts, not a photograph.
+plan_j-15dt	red2_j15_six	same_family	J-15T and J-15D photo for the catapult J-15DT
+plan_j-15t	red2_j15_six	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_j-35	j35	same_type	PLA Navy J-35 stealth fighter (serial 93, shark tail art) landing on a runway, clear side view. / PLA Navy J-35 (bort 93, shark tail art) landing on a runway, side view.
 plan_j7k	j7	same_family	Early-model J-7 (M603) on outdoor display, a related but earlier variant. / Preserved early-model J-7 fighter; same MiG-21-derived family, but this exact variant can't be confirmed as the J-7K.
 plan_j_15	j15	unusable	Magazine 3D-render infographic of J-15T catapult variant with Chinese labels, not a photograph. / Scanned Chinese magazine spread of labelled 3D renders (J-15 catapult variant), not a photograph.
@@ -341,7 +341,7 @@ plan_ka_28	ka27	same_type	Ka-27 Helix (Ukrainian Navy) front view on a ship's fl
 plan_ka_28_mod	ka27	same_family	Ka-27 Helix front view on a flight deck; the improved Ka-28F variant cannot be confirmed from this photo. / Base Ukrainian Ka-27 on a ship deck; the modified Ka-28F (extra ESM/IR/laser sensors) is not shown.
 plan_kj-600	kj600	same_type	KJ-600 AEW aircraft head-on on a carrier deck with a J-15 behind; low-res video frame but clear. / KJ-600 AEW aircraft parked on a carrier deck with a J-15 behind (video still).
 plan_kj-600a	kj600	same_family	Video still of a standard KJ-600 on a carrier deck; the fictional KJ-600A upgrade is not shown. / Baseline KJ-600 on Fujian's deck; the fictional KJ-600A upgrade cannot be confirmed from the photo.
-plan_kj500a	kj500	same_family	KJ-500 in flight with dorsal rotodome; no refuelling probe visible, so baseline KJ-500 rather than KJ-500A. / Baseline KJ-500 (Y-9 with fixed rotodome) without the refuelling probe that marks the KJ-500A.
+plan_kj500a	red2_kj500a	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_kj600	kj600	same_type	Video still of a KJ-600 parked on a carrier deck, head-on with its rotodome, J-15 alongside. / KJ-600 carrier AEW aircraft parked on Fujian's deck next to a J-15.
 plan_ss_kilo	kilo	same_type	Kilo-class submarine running surfaced at speed; same class as the PLAN Kilos. / Kilo-class diesel submarine under way (Russian boat), the same class the PLAN operates.
 plan_ss_ming	ming	same_type	Retired Type 035 Ming-class submarine moored as a museum ship, full profile. / Retired Type 035 Ming-class diesel submarine moored as a museum ship.
@@ -354,8 +354,8 @@ plan_y-8fq	red_kq200	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 plan_y-9fq	y9	same_family	Plain PLAAF Y-9 transport (10156), without the FQ's MAD tail boom and chin radome. / Plain PLAAF Y-9 transport; no MAD tail boom or chin radar of the ASW Y-9FQ/Y-9Q.
 plan_z-18f	z18	same_family	Two PLAN Z-18 ASW helicopters in flight, one trailing a dipping-sonar cable. / Two PLA Navy Z-18 helicopters with sponsons and a nose FLIR, but no clearly visible ASW chin radar or dipping-sonar fit, so the exact Z-18F variant isn't confirmed.
 plan_z-18fa	z18	same_family	Two PLA Navy Z-18 naval helicopters with sponsons in formation; the ASW equipment that identifies the FA variant cannot be confirmed. / Two PLAN Navy Z-18s in a utility/transport fit. No big ASW chin radar or dipping-sonar fit is visible, so this is a family photo for the ASW variant.
-plan_z-18j	z18	same_family	Two PLAN Z-18 ASW helicopters; same airframe without the AEW radar. / Naval Z-18 airframes with no AEW radar on the rear ramp, so this is the base family and not the Z-18J AEW configuration.
-plan_z-18ja	z18	same_family	Two PLA Navy Z-18 helicopters; the JA's AEW radar is not visible, but it is the same airframe family. / Two PLAN Navy Z-18s without the large retractable AEW radar pod, so the airframe is related but the variant visibly differs.
+plan_z-18j	red2_z18j	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_z-18ja	red2_z18j	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_z-18y	z18	same_family	Two PLA Navy Z-18 helicopters in formation; the Y variant's equipment is not identifiable, but it is the same airframe family. / Two PLAN Navy Z-18 transport-configuration helicopters in flight, which matches the Z-18Y personnel transport.
 plan_z-20f	red_z20f	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 plan_z-9c	z9	same_type	PLAN naval Z-9 with its large black nose radome, on a ship's flight deck at an open day. / Grey PLAN naval Z-9 with large black nose radome on a ship flight deck, matching the Z-9C ASW helicopter.
@@ -762,7 +762,7 @@ wp_su_47	su47	same_type	Black Su-47 Berkut forward-swept-wing demonstrator ('01'
 wp_td_2s25	sprut	same_family	Appears to be the 2S25M Sprut-SDM1 (BMD-4M-based hull, commander's panoramic sight) at an exhibition, not the original 2S25. / Sprut-type 125mm tank destroyer at a show; its panoramic-sight turret suggests the modernised 2S25M Sprut-SDM1, not the baseline 2S25.
 wp_tu-160	tu160	same_type	Head-on Tu-160 bomber, wings spread, flying over Moscow. / White Tu-160 bomber flying head-on over Moscow.
 wp_tu-16n	tu16	same_family	Soviet red-star Tu-16 glazed-nose bomber at low level with a US destroyer behind; the airframe matches but the Tu-16N tanker fit is not shown. / Soviet Tu-16 (red star) flying past a Spruance-class destroyer. The Tu-16N tanker's wingtip refuelling gear is not visible, so this is a Tu-16 family photo
-wp_tu-95_bearg	tu95	same_family	Russian Tu-95MS 'Dubna' bomber in flight; the Tu-95K-22 Bear-G has the same airframe but a large chin radar. / Russian Tu-95MS 'Dubna' (Bear-H) in flight; same Bear family as the Tu-95K-22 Bear-G, but a different nose and radar fit.
+wp_tu-95_bearg	red2_tu95k	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 wp_tu-95ma	tu95	same_family	Tu-95MS bomber in flight; the photo can't confirm the Tu-95MA fit, but the airframe is broadly the same. / Photo is a Tu-95MS (Bear-H, solid nose, no gun turrets); the mod's Tu-95MA is the older Bear-A style airframe with glazed nose and three AM-23 turrets.
 wp_tu-95ms	tu95	same_type	Russian Air Force Tu-95MS 'Dubna' (20) in flight, full side view. / Tu-95MS 'Dubna' (Bear-H) of the Russian Air Force in flight.
 wp_tu95ms	tu95	same_type	Russian Air Force Tu-95MS 'Dubna' (20) in flight, full side view. / Tu-95MS 'Dubna' (Bear-H) of the Russian Air Force in flight.
@@ -775,7 +775,7 @@ ran_aor_supply	supply_au	same_type	HMAS Supply (A195), Supply-class replenishmen
 ran_lsd_choules	choules	same_type	HMAS Choules (L100) Bay-class LSD at Garden Island, seen over a building and foliage but clearly shown. / HMAS Choules (L100), a Bay-class landing ship, alongside in Sydney; partly framed by a crane and foreground building but clearly visible.
 rn_aor_tide	tide	same_type	RFA Tidespring (A136), Tide-class tanker, replenishing a JMSDF destroyer (156) alongside. / RFA Tidespring (A136), a Tide-class tanker, replenishing JMSDF destroyer 156, which sits in the foreground.
 plan_aor_type901	type901	same_type	Type 901 fast combat support ship Hulunhu (965) underway, clear broadside aerial view. / Clear broadside aerial view of hull 965 Hulunhu, a Type 901 fast combat support ship.
-plan_aor_type903a	type903	same_family	Fuchi-class (Type 903) replenishment ship Qiandaohu (886) leading a formation; the 903A sub-variant looks nearly identical. / Shows hull 886 Qiandaohu, the original Type 903 lead ship, so it is the base Type 903 rather than the enlarged 903A, which looks almost the same.
+plan_aor_type903a	red2_903a_chaohu	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 usn_taoe_supply	supply_us	same_type	Supply-class fast combat support ship, hull number 6 (USS Supply, AOE-6), under way. / USNS Supply (T-AOE-6), the Supply-class fast combat support ship, hull number 6, under way.
 usn_tao_kaiser	kaiser	same_type	Stern-quarter view of USNS Henry J. Kaiser (T-AO-187) replenishment oiler under way; the name is on the stern. / USNS Henry J. Kaiser (T-AO-187), the class lead ship, seen from the stern quarter (name on the transom).
 usn_take_lewis_clark	lewis_clark	same_type	Lewis and Clark-class T-AKE dry cargo/ammunition ship at anchor, with a small patrol boat in the foreground. / Lewis and Clark-class T-AKE dry cargo and ammunition ship at anchor, with a small patrol boat in the foreground.
@@ -786,7 +786,7 @@ usn_ddg_arleigh_flt2_072_2027	ddg72_mahan	same_type	Wikimedia Commons, reviewed 
 usn_ddg_arleigh_flt2A_119_2027	arleigh_burke	same_family	Shows Flight I DDG-51, which lacks the Flight IIA's aft helicopter hangars; same class, earlier flight. / USS Arleigh Burke (DDG 51), a Flight I ship visibly without the Flight IIA helicopter hangars; same class family, different flight.
 rn_type23_refit	type23	same_type	Type 23 frigate HMS Richmond (F239) alongside, full broadside. / HMS Richmond (F239), a Type 23 frigate alongside in post-refit configuration with an Artisan radar on the mainmast.
 plan_em_sovremenny	sovremenny	same_type	Russian Project 956 Sovremenny destroyer, pennant 610 (Nastoychivy), under way; same class, but Russian rather than Chinese. / Russian Project 956 Sovremenny-class destroyer Nastoychivy (610) under way; same hull class as the Hangzhou class, different operator.
-plan_ddg_luda_typ_051d	type051	same_family	Grainy black-and-white photo of an early Type 051 Luda destroyer (pennant 223) with twin 130mm guns, two funnels and triple box launchers. / Black-and-white photo of an early-configuration Type 051 Luda destroyer (pennant 223) with twin 130 mm guns, two funnels and HY-2 box launchers; it is the base Luda, not specifically the 051D upgrade.
+plan_ddg_luda_typ_051d	red2_051d_zunyi	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_ddg_luda_typ_051dt	type051	same_family	Early Type 051 Luda in original fit (triple box launchers), not the upgraded 051DT missile fit; same hull class. / Original-fit Type 051 Luda with HY-2 box launchers; the 051DT's later YJ-83 and HQ-7 fit is not shown, so this is the same hull but a different configuration.
 ran_ffg_adelaide_shorthull	adelaide	same_type	Head-on view of Adelaide-class frigate HMAS Sydney (FFG 03); the class is clear but the hull length (short or long) cannot be seen. / Bow-on photo of HMAS Sydney (FFG 03), an Adelaide-class frigate and one of the original short-hull ships; the bow view hides the hull length, so it reads as the same class.
 plan_cv16_liaoning	red_liaoning	same_type	Wikimedia Commons, reviewed 22 Dec 2026
@@ -907,15 +907,15 @@ usn_cg_ticonderogaVLS_early	g24_ships_tomahawk_launch_operation_desert_strike_	s
 usn_cg_ticonderogaVLS	g24_ships_tomahawk_launch_operation_desert_strike_	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 plan_ptg_type037IIE	g24_ships_type_037ii_missile_boat_nanhai_772_hong_	same_type	Wikimedia Commons, reviewed 24 Nov 2026
 plan_ddg_type_052C_rsa	g24_ships_type_052c_destroyer_class_photo	same_type	Wikimedia Commons, reviewed 24 Nov 2026
-plan_ddg_type_052D_rsa	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_type_052d_p1	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_type_052d_p2_1	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_type_052d_p2_2	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_type_052d_p3	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ddg_type_052D_rsa	red2_052d_guiyang	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_type_052d_p1	red2_052d_guiyang	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_type_052d_p2_1	red2_052d_nanjing	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_type_052d_p2_2	red2_052d_taiyuan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_type_052d_p3	red2_052d_shaoxing	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_type_052d_p4	g24_ships_type_052d_destroyer_jiaozuo_163_class_ph	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_ffg_type_054_rsa	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ffg_type_054_rsa	red2_054_maanshan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_ffg_type_054_late_rsa	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_type_054_p1	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_type_054_p1	red2_054_maanshan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_type_054_p2	g24_ships_type_054_frigate_ma_anshan_525_class_pho	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 usn_ddg_arleigh_burke_flight2a_HELIOS	g24_ships_uss_preble_ddg_88_flight_iia_with_helios	same_type	Wikimedia Commons, reviewed 24 Nov 2026
 ch_ss_scorpene	g24_subs_air_chilean_type_209_thomson_ss_20_chilean_s_alt1	same_type	Wikimedia Commons, reviewed 24 Nov 2026
@@ -975,7 +975,7 @@ rn_wessex	g24_subs_air_sea_harrier_frs_1_harrier_gr_3_nimrod_r__alt3	same_family
 spa_f-18m	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 spa_f1c	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 spa_f1e	g24_subs_air_spanish_harrier_ii_2024_ef_18_2004_mirag_alt2	same_family	Wikimedia Commons, reviewed 24 Nov 2026
-plan_ss_type_039a	g24_subs_air_type_039g_song_class_class_photo_alt1	same_family	Wikimedia Commons, reviewed 24 Nov 2026
+plan_ss_type_039a	red2_039a_sail	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 ger_ssk_type_212a_batch1	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 ger_ssk_type_212a_batch1_upgraded	g24_subs_air_type_212a_class_photo_hull_and_batch_not	same_family	Wikimedia Commons, reviewed 24 Nov 2026
 idn_ss_tjakra_71	g24_subs_air_whiskey_class_soviet_navy_boat_shown_cla	same_family	Wikimedia Commons, reviewed 24 Nov 2026
@@ -1068,7 +1068,7 @@ plan_type_054a_p4	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
 plan_type_054a_p5	type054a	same_type	[1.1] PLAN Huangshan (570), Type 054A
 plan_type_055_2020	type055	same_type	[1.1] PLAN Nanchang (101), Type 055
 plan_type_055_2026	type055	same_type	[1.1] PLAN Nanchang (101), Type 055
-plan_type_056a	type056a	same_family	[1.1] Type 056 photo for the Type 056A (towed sonar not shown)
+plan_type_056a	red2_056a_huangshi	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 pns_type_054a_p	type054a	same_family	[1.1] PLAN Type 054A photo for Pakistan's Type 054A/P
 raaf_ap-3c	p3c	same_type	[1.1] P-3C Orion airframe
 raaf_e-7a	e7_raaf	same_type	[1.1] RAAF E-7A Wedgetail
@@ -1227,7 +1227,7 @@ usn_p8	p8a	same_type	[1.1] P-8A airframe (RAF Poseidon MRA1 ZP803)
 usn_phm_pegasus	pegasus	same_type	[1.1] Pegasus class hydrofoil
 usn_phm_pegasus_rsa	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
 usn_phm_pegasus_rsa_early	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
-usn_sh-60b_late	sh60b	same_type	[1.1] SH-60B Seahawk
+usn_sh-60b_y2k	sh60b	same_type	[1.1] SH-60B Seahawk
 usn_ssbn_james_madison	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssbn_james_madison_late	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssgn_virginia_blk5_ext	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)
@@ -1336,7 +1336,7 @@ wp_su_30mkk	red_su30mkk	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_su_30sm	red_su30sm	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_msc_t43	red_t43_alb	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_pt_turya	red_turya	same_type	Wikimedia Commons, reviewed 22 Dec 2026
-plan_ptg_type_021	red_type021	same_family	Wikimedia Commons, reviewed 22 Dec 2026
+plan_ptg_type_021	red2_type021	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_type_053h2g	red_type053h2g	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_ssn_victor3	red_victor3	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_ssn_victor3_imp	red_victor3	same_type	Wikimedia Commons, reviewed 22 Dec 2026
@@ -1350,17 +1350,17 @@ wp_su_35s	su35	same_type	Su-35S 07 red, the photo wp_su-35s already shows
 wp_su_27p	su27	same_type	Russian Knights Su-27, the photo wp_su-27 already shows
 wp_su_30m	su30	same_family	Su-30SM photo for the earlier Su-30M
 wp_ka-31	ka31	same_type	Russian Ka-31 at MAKS 2007
-plaaf_kj-500a	kj500	same_family	KJ-500 photo for the KJ-500A (refuelling probe not shown)
+plaaf_kj-500a	red2_kj500a	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 wp_mpk_grisha4	red_grisha3	same_family	Grisha III photo for the one-off Project 1124K
-wp_ptg_tarantul	tarantul	same_family	Tarantul III at Sevastopol for the earlier Tarantul
+wp_ptg_tarantul	red2_tarantul2	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 wp_ptg_tarantul_re	tarantul	same_family	Tarantul III at Sevastopol for the export Tarantul
-wp_takr_baku	red_kiev_minsk	same_family	Minsk of the Kiev class; Baku was the much altered fourth ship
-plan_dd_luda1	type051	same_family	later Type 051 photo for the Luda I
+wp_takr_baku	red2_baku	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_dd_luda1	red2_051_nanjing	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 plan_pt_shanghai2b	red_shanghai2	same_family	Type 062 boat 611 for the Shanghai IIB
 wp_ssgn_charlie2	red_charlie1	same_family	Charlie I photo for the longer Charlie II
 wp_msc_t43k	red_t43_alb	same_family	T43 photo for the T43K
 wp_pt_shershen	red_shershen_e	same_family	Egyptian export boat (no torpedo tubes) for the Soviet Shershen
-wp_ssn_victor1	red_victor3	same_family	Victor III photo for the Victor I
+wp_ssn_victor1	red2_victor1	same_type	Wikimedia Commons, reviewed 27 Dec 2026
 wp_pk_bykov	red_bykov_b	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 plan_ff_jianghu2	red_jianghu2	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_msc_kondor_ii	red_kondor2	same_type	Wikimedia Commons, reviewed 22 Dec 2026
@@ -1376,3 +1376,32 @@ wp_pb_zhuk	red_zhuk	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_pb_zhuk_me	red_zhuk	same_type	Wikimedia Commons, reviewed 22 Dec 2026
 wp_msc_kondor	red_kondor2	same_family	Kondor II photo for the shorter Kondor I
 plan_ff_jianghu3	red_jianghu2	same_family	Type 053H1 photo for the Type 053H2
+wp_ssbn_borei	red2_borei	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+rfn_cvt_21631	red2_buyanm3	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_k_type_037	red2_hainan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+planaf_j-15	red2_j15_pair	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_ffg_jiangdong	red2_jiangdong	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+ir_pt_kaivan	red2_kaivan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+ir_ptg_kaivan	red2_kaivan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+wp_mig-29ub_9-51	red2_mig29ub7	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+ir_pt_parvin	red2_parvin	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+wp_bdk_ivan_rogov90s	red2_rogov	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+wp_ss_romeo	red2_romeo_pzs50	same_family	Wikimedia Commons, reviewed 27 Dec 2026
+wp_tu95k	red2_tu95k	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_ss_romeo	red2_type033	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plaaf_wz-10	red2_wz10	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_lst_yukan	red2_yukan	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+plan_z-8j	red2_z8j	same_type	Wikimedia Commons, reviewed 27 Dec 2026
+# 27 Dec 2026 red force review: units paired with a photo the gallery holds already.
+alg_su-35	su35	same_type	Su-35S 07; Russian rather than Algerian markings
+ir_su-35	su35	same_type	Su-35S 07; Russian rather than Iranian markings
+vn_su-30mk2	red_su30mkk	same_family	Chinese Su-30MKK photo for the Vietnamese Su-30MK2, the same twin-fin Komsomolsk airframe
+plaaf_su-30mkk_blue	red_su30mkk	same_type	Su-30MKK, the photo wp_su-30mkk already shows
+plaaf_y-20b_rd	y20	same_family	Y-20A photo for the Y-20B missile carrier (MNO); no such aircraft has been photographed
+rf_il-76md_rd	il76	same_family	Il-76MD photo for the Il-76MD missile carrier (MNO)
+plan_ka-28_pg	ka27	same_type	Ka-27 photo, as plan_ka-28 shows; the plane guard is the same helicopter
+plan_z-18y_pg	z18	same_family	Z-18 photo, as plan_z-18y shows; the plane guard is the same helicopter
+plan_z-9d_pg	z9	same_family	naval Z-9 photo, as plan_z-9d shows; the plane guard is the same helicopter
+wp_mig-29_9-12	mig29	same_family	MiG-29SMT photo, as wp_mig-29a shows
+wp_skr_krivak4	krivak1_class	same_family	Krivak I photo for Project 11352, the same hull with Kh-35 added
+plan_ss_type_039b	red2_039a_sail	same_family	Sail of a Type 039A for the Type 039B

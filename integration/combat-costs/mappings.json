@@ -326,36 +326,6 @@
       ]
     },
     {
-      "target": "rn_stingray_ship",
-      "basis": "Current only: no Sting Ray price is published; Mod 0 stock was succeeded by Sting Ray Mod 1, modelled on the Mk 54 (FY2014 $839,320, CPI to 2026). Historical left unknown",
-      "category": "Torpedo",
-      "estimate": {
-        "historical": "",
-        "current": "1190000",
-        "current_year": "2014",
-        "current_method": "model estimate",
-        "note": "The Sting Ray Mod 1 value, itself modelled on the Mk 54 (839,320 x 334.4 / 236.7 (CPI-U 2014) = 1,185,757, rounded); low confidence"
-      },
-      "sources": [
-        {
-          "title": "Sting Ray (torpedo) - Wikipedia",
-          "url": "https://en.wikipedia.org/wiki/Sting_Ray_(torpedo)"
-        },
-        {
-          "title": "Sting Ray (torpedo) - Wikipedia (See also)",
-          "url": "https://en.wikipedia.org/wiki/Sting_Ray_(torpedo)"
-        },
-        {
-          "title": "Mark 54 lightweight torpedo - Wikipedia (infobox; Senate Report 113-44)",
-          "url": "https://en.wikipedia.org/wiki/Mark_54_lightweight_torpedo"
-        },
-        {
-          "title": "Federal Reserve Bank of Minneapolis: Consumer Price Index, 1913-",
-          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
-        }
-      ]
-    },
-    {
       "target": "b-2_gbu-57",
       "basis": "GBU-57 MOP: April 2011 Boeing order, USD 28.3M for eight bombs plus minor items and an aft-closure redesign (~USD 3.5M each, upper bound); CPI to 2026",
       "category": "Bomb",
@@ -584,6 +554,17 @@
       "source": "usn_rim-162d",
       "basis": "JMSDF Type 23 ship-to-air missile (A-SAM, ESSM class): catalog RIM-162D ESSM pair as comparator",
       "category": "SAM"
+    },
+    {
+      "target": "wp_geran-1",
+      "source": "Shahed_136_white",
+      "basis": "Geran-1 is the Russian-built Shahed 131, the smaller sibling of the Shahed 136: catalog Shahed 136 pair as comparator, not the anti-ship missile proxy",
+      "category": "ASM"
+    },
+    {
+      "target": "spa_cal_03in",
+      "source": "usa_cal_03in",
+      "basis": "7.62mm machine-gun round of the HA-200 and HA-220: same calibre as usa_cal_03in; author gun762 model estimate"
     }
   ],
   "aircraft": [
@@ -837,6 +818,231 @@
       "target": "usn_p8_2027",
       "source": "usn_p8",
       "basis": "Same P-8A Poseidon type; copies the author's P-8 estimate (reference 2021)"
+    },
+    {
+      "target": "ger_p-8a",
+      "source": "usn_p8",
+      "basis": "The same P-8A under the German Navy's flag (an alias of usn_p8); copies the author's P-8 estimate (reference 2021)"
+    },
+    {
+      "target": "ger_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under the Luftwaffe's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "ger_tornado_ids",
+      "source": "am_tornado_ids_95",
+      "basis": "The same Tornado IDS under the Luftwaffe's flag (an alias of am_tornado_ids_95); copies its estimate"
+    },
+    {
+      "target": "ger_tornado_ecr",
+      "source": "am_tornado_ecr",
+      "basis": "The same Tornado ECR under the Luftwaffe's flag (an alias of am_tornado_ecr); copies its estimate"
+    },
+    {
+      "target": "ita_ef2000_fgr4_late",
+      "source": "eu_ef2000_fgr4_late",
+      "basis": "The same late Eurofighter under Italy's flag (an alias of eu_ef2000_fgr4_late); copies its estimate"
+    },
+    {
+      "target": "raf_ef2000_fgr4_late_41",
+      "source": "raf_ef2000_fgr4_late",
+      "basis": "The same RAF Typhoon in 41 Test and Evaluation Squadron (an alias of raf_ef2000_fgr4_late); copies its estimate"
+    },
+    {
+      "target": "ger_ef2000_fgr4_late_ek",
+      "source": "eu_ef2000_fgr4_late",
+      "basis": "The same Eurofighter as the German EK (the cost of the conversion is not in it) (an alias of eu_ef2000_fgr4_late); copies its estimate"
+    },
+    {
+      "target": "nor_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Norway's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "nld_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under the Netherlands' flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "pol_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Poland's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "dnk_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Denmark's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "ita_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Italy's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "raf_f-35b",
+      "source": "ran_f-35b",
+      "basis": "The same F-35B under the UK's flag (an alias of ran_f-35b); copies its estimate"
+    },
+    {
+      "target": "ita_f-35b",
+      "source": "ran_f-35b",
+      "basis": "The same F-35B under Italy's flag (an alias of ran_f-35b); copies its estimate"
+    },
+    {
+      "target": "ger_a400m_rd",
+      "source": "ger_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of ger_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "spa_a400m_rd",
+      "source": "spa_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of spa_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "fr_a400m_rd",
+      "source": "fr_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of fr_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "uk_a400m_rd",
+      "source": "uk_a400m_airdroop-para",
+      "basis": "The same A400M with missile pallets (an alias of uk_a400m_airdroop-para); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "raaf_c-17a_rd",
+      "category": "Aircraft",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price",
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "rf_il-76md_rd",
+      "source": "wp_il-76md",
+      "basis": "The same Il-76MD with missile pallets (an alias of wp_il-76md); copies its estimate, the pallet fit adds no base price"
+    },
+    {
+      "target": "ind_su-30mki",
+      "source": "wp_su-30sm",
+      "basis": "The Su-30SM's older sister under India's flag (an alias of wp_su-30sm); copies its estimate"
+    },
+    {
+      "target": "ind_mig-29upg",
+      "source": "wp_mig-29smt_918",
+      "basis": "The same upgraded MiG-29 under India's flag (an alias of wp_mig-29smt_918); copies its estimate"
+    },
+    {
+      "target": "ind_mig-29k",
+      "source": "wp_mig-29k_941",
+      "basis": "The same MiG-29K under India's flag (an alias of wp_mig-29k_941); copies its estimate"
+    },
+    {
+      "target": "vn_su-30mk2",
+      "source": "wp_su-30m",
+      "basis": "The Su-30MKK's naval export sister under Vietnam's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "idn_su-30mk2",
+      "source": "wp_su-30m",
+      "basis": "The Su-30MKK's naval export sister under Indonesia's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "alg_su-35",
+      "source": "wp_su-35s",
+      "basis": "The same Su-35 under Algeria's flag (an alias of wp_su-35s); copies its estimate"
+    },
+    {
+      "target": "alg_su-30mka",
+      "source": "wp_su-30sm",
+      "basis": "The Su-30SM's sister under Algeria's flag (an alias of wp_su-30sm); copies its estimate"
+    },
+    {
+      "target": "alg_su-57e",
+      "source": "wp_su-57",
+      "basis": "The Su-57 under Algeria's flag (an alias of wp_su-57); copies its estimate"
+    },
+    {
+      "target": "ir_su-35",
+      "source": "wp_su-35s",
+      "basis": "The same Su-35 under Iran's flag (an alias of wp_su-35s); copies its estimate"
+    },
+    {
+      "target": "ir_p-3f",
+      "source": "usn_p-3c",
+      "basis": "The same P-3C airframe under Iran's flag (an alias of usn_p-3c); copies its estimate"
+    },
+    {
+      "target": "plaaf_su-30mkk_blue",
+      "source": "wp_su-30m",
+      "basis": "The same Su-30MKK under China's flag (an alias of wp_su-30m with its hull); copies its estimate"
+    },
+    {
+      "target": "jasdf_f-35a",
+      "source": "raaf_f-35a",
+      "basis": "The same F-35A under Japan's flag (an alias of raaf_f-35a); copies its estimate"
+    },
+    {
+      "target": "jasdf_f-15jsi",
+      "source": "jasdf_f-15j_peaceeagle",
+      "basis": "The F-15J with a new radar and JASSM-ER (an alias of jasdf_f-15j_peaceeagle); copies its estimate, the conversion adds no base price"
+    },
+    {
+      "target": "jp_f-2a_adtw",
+      "basis": "The same F-2A with a test missile (an alias of jp_f-2a_late), at its price. Mitsubishi F-2A: GAO's figure for the approved production programme, about USD 80M per aircraft in constant 1996 dollars at 110 yen/$ (GAO/NSIAD-97-76); a conservative lower anchor",
+      "estimate": {
+        "historical": "80000000",
+        "historical_year": "1996",
+        "historical_method": "published price",
+        "current": "171000000",
+        "current_year": "1996",
+        "current_method": "CPI conversion",
+        "note": "Current: 80M x 334.4 / 156.9 (CPI-U 1996) = 170.50M, rounded"
+      },
+      "sources": [
+        {
+          "title": "GAO/NSIAD-97-76, U.S.-Japan Fighter Aircraft: Agreement on F-2 Production (govinfo)",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "GAO/NSIAD-97-76 footnote 6",
+          "url": "https://www.govinfo.gov/content/pkg/GAOREPORTS-NSIAD-97-76/html/GAOREPORTS-NSIAD-97-76.htm"
+        },
+        {
+          "title": "F-2 (航空機), Japanese Wikipedia (cross-check only)",
+          "url": "https://ja.wikipedia.org/wiki/F-2_(航空機)"
+        },
+        {
+          "title": "Minneapolis Fed, Consumer Price Index 1913-",
+          "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
+        }
+      ]
+    },
+    {
+      "target": "rok_kf21_blk2",
+      "source": "rok_kf21",
+      "basis": "The same KF-21 with ground attack weapons (an alias of rok_kf21); copies its estimate"
+    },
+    {
+      "target": "rok_f15k_plus",
+      "source": "rok_f15k",
+      "basis": "The F-15K with a new radar and electronic warfare suite (an alias of rok_f15k); copies its estimate, the conversion adds no base price"
     },
     {
       "target": "usaf_b-21_raider",
@@ -4963,6 +5169,79 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "haf_rafale",
+      "source": "fr_rafale_c",
+      "basis": "Same airframe, single seat; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_rafale_dg",
+      "source": "fr_rafale_b",
+      "basis": "Same airframe, two seats; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_mirage_2000-5",
+      "source": "gre_m2k-5_mk2_late",
+      "basis": "The same Greek Mirage 2000-5 Mk2; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_mirage_2000-5bg",
+      "source": "gre_m2k-5_bg",
+      "basis": "The same Greek Mirage 2000-5BG; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "haf_f-16d_b52a",
+      "source": "haf_f-16c-bl52plus",
+      "basis": "Two-seat F-16D Block 52+ Advanced of the Hellenic Air Force: the author's own Block 52+ price; no invented premium for the second seat"
+    },
+    {
+      "target": "spa_ha-200",
+      "category": "Aircraft",
+      "basis": "Hispano HA-200D Saeta light jet trainer and attack aircraft. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+      "estimate": {
+        "historical": "166000",
+        "historical_year": "1960",
+        "historical_method": "comparable recent purchase",
+        "current": "1875351",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: T-37B unit cost, a secondary source, taken as 1960. Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 1.88M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Cessna T-37B (read as search excerpt, 27 Dec 2026)",
+          "url": "https://pilotfriend.com/photo_albums/timeline/postwar_mil/2/29.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "spa_ha-220",
+      "category": "Aircraft",
+      "basis": "Hispano HA-220 Super Saeta, the single-seat attack version of the HA-200; no invented premium. No published price found; compared with the T-37B, a two-seat jet trainer of the same class and years, at USD 166,000. A comparator, not a Spanish contract price",
+      "estimate": {
+        "historical": "166000",
+        "historical_year": "1960",
+        "historical_method": "comparable recent purchase",
+        "current": "1875351",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: T-37B unit cost, a secondary source, taken as 1960. Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 1.88M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Cessna T-37B (read as search excerpt, 27 Dec 2026)",
+          "url": "https://pilotfriend.com/photo_albums/timeline/postwar_mil/2/29.htm"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     }
   ],
   "vessel": [
@@ -6547,6 +6826,66 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "hn_ffg_kimon",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "Kimon is the Greek FDI, the same Naval Group design as Amiral Ronarc'h; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ffg_hydra_modern",
+      "source": "ran_ffh_anzac",
+      "basis": "Hydra is a MEKO 200 like Anzac; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "tcg_Istanbul",
+      "source": "ran_ffh_anzac",
+      "basis": "Istanbul (3,000 t, 16 VLS cells) compared with the MEKO 200 frigate Anzac by size and role; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_elli_f450_r49",
+      "source": "ch_ffg_jacob_van_heemskerck",
+      "basis": "Elli is a Kortenaer; Jacob van Heemskerck is the air defence version of the same hull; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_papanikolis_214",
+      "source": "ger_ssk_type_212a_batch1",
+      "basis": "Type 214 compared with the Type 212A of the same yard and years; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_okeanos_209",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Greek Type 209, same family; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_glavkos_209",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Greek Type 209, same family; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ss_poseidon_209",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Greek Type 209, same family; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_lst_jason",
+      "source": "usn_lst_newport",
+      "basis": "Tank landing ship compared with Newport by role; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_ptg_roussen",
+      "source": "knm_cor_skjold",
+      "basis": "Roussen (Exocet Block 3, RAM, 76 mm) compared with the modern missile corvette Skjold by role; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "hn_laskos_p20",
+      "source": "fgs_ptg_tiger",
+      "basis": "Combattante III compared with the Combattante II of the Tiger class; comparator copied from the tracker author's catalog, not a published price"
+    },
+    {
+      "target": "ger_ffg_MEKO_A-400_AMD",
+      "source": "ger_ffg_f127",
+      "basis": "The F127 as first designed (MEKO A-400 AMD), kept by its author beside the rebuilt F127: the author's F127 price"
     }
   ],
   "land": [

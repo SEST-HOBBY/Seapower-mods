@@ -81,7 +81,8 @@ OUT = Path(__file__).resolve().parent / "SEST_Replenishment"
 sys.path.insert(0, str(ROOT / "integration"))
 sys.path.insert(0, str(ROOT / "integration" / "mission-seeds"))
 from common.ras import (                                          # noqa: E402
-    CLONES, METER_CATEGORIES, METER_EXEMPT, METER_THRESHOLD,
+    CLONES, METER_CATEGORIES, METER_EXEMPT,
+    METER_LAND_IGNORED, METER_THRESHOLD,
     FREE_ROUND_ACCEPTED, RELOAD_LINE, RESTORE_ROUNDS, STORE_FIXES, SUPPLIERS,
     _WEAPON_BLOCK, apply_airgroup_fix, apply_hull_repair, apply_refit, apply_store_fix, insert_supply_block,
     make_reloadable, tag_ammunition)
@@ -143,7 +144,6 @@ MODERN_SOURCES = {
     "3630495619": "Euromod - Cold War Spanish Navy",
     "3789208859": "Euromod - South Korea Navy",
     "3456859157": "Mogami-class Frigate",
-    "3378409795": "Modern Royal Navy (Type 23)",
     "3417801942": "Chinese Navy (PLAN)",
     "3775128499": "PLAN Pack",
     "3597650470": "Russian Navy 21",
@@ -415,8 +415,14 @@ def ammo_layers(ammo_id):
 CODEC = dict(encoding="utf-8", errors="surrogateescape")
 
 
+FIRE_PLACE = ("FirePosition=0,0.0.064,", "FirePosition=0,0.064,")
+
+
 def read(path):
-    return path.read_text(**CODEC)
+    text = path.read_text(**CODEC)
+    # The base game's T2 tanker and every hull made from it give a fire's place
+    # as "0,0.0.064,-0.21". The Spanish Navy mod corrected its Teide on 27 Dec 2026.
+    return text.replace(*FIRE_PLACE)
 
 
 def write(rel, text):
@@ -554,7 +560,7 @@ def metered_rounds():
               them, so they are reported, not repaired.
     """
     on_aircraft = {a.lower() for a in aircraft_carried()}
-    on_land = {a.lower() for a in land_carried()}
+    on_land = {a.lower() for a in land_carried()} - METER_LAND_IGNORED
     carried = ship_referenced()
     tag, skip, orphans, unpriced = [], [], [], []
 
@@ -1021,12 +1027,11 @@ def stage_ammunition(owned):
 def restore_keys(current, vanilla, ammo_id):
     """Put the two stripped keys back WITHOUT reverting anything else.
 
-    Shipping the vanilla file wholesale would be a much bigger change than the
-    defect: 3395022688's wp_ss-n-19 differs from vanilla by 118 lines, and
-    reverting it would quietly undo that mod's whole point (Power 137 -> 82,
-    ImpactSize VeryLarge -> Large, the sea-skimming profile). The defect is
-    exactly two missing [General] keys, so exactly two lines go back, into the
-    copy the game actually loads.
+    Shipping the vanilla file wholesale is a bigger change than this defect,
+    which is exactly two missing [General] keys, so exactly two lines go back,
+    into the copy the game actually loads. Where the whole copy is out of date
+    (the P-500 and P-700 until 27 Dec 2026) SEST Collection Fixes ships the
+    game's file instead (STALE_VANILLA_FILES).
     """
     lines = []
     for key in ("AmmoPoints", "SupplyCategory"):

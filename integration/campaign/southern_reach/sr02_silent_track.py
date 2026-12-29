@@ -106,8 +106,10 @@ MISSION = dict(
         # squadrons file is New Zealand. A loan, not a grant - no JoinTaskForce.
         U("blue", "p-8-poseidon", "usn_p8", "kiwi", squadron="Squadron6",
           name="Kiwi 05", alt=12000, weapons="Tight", loadout="ASW"),
+        # Hold, not Tight: a Tight boat still fires her anti-ship missiles at
+        # a ship the rest of her side has classified. Nobody fires first here.
         U("red", "russian-submarines", "wp_ssn_akula", "red_sub", name="Contact VICTOR",
-          depth="belowlayer", weapons="Tight",
+          depth="belowlayer", weapons="Hold",
           route=[(-49.70, 163.60, "belowlayer"), (-49.40, 164.00, "belowlayer")],
           telegraph=2),
         U("red", "_vanilla", "wp_agi_okean", "shadow", name="Research trawler Nan Hai 27",

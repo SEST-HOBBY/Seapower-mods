@@ -418,12 +418,12 @@ static class MapCursorNotesTests
         Check(followers.SetEquals(new[] { "Sest.RuntimeFixes.MapCursorNotes", "Sest.RuntimeFixes.MapReadouts" }),
             "only the one box and the campaign map's placing follow the mouse: " + string.Join(", ", followers.OrderBy(n => n, StringComparer.Ordinal)));
 
-        // The three layers: a section each, no text of their own.
+        // The three layers of the battle and campaign maps: a section each, no text of their own.
         var users = types.Where(t => t.Fields.Any(f => f.FieldType.Name == "MapCursorNotes") && t.Name != "MapCursorNotes").ToList();
         var names = users.Select(t => t.DeclaringType == null ? t.FullName : t.DeclaringType.Name + "." + t.Name).OrderBy(n => n, StringComparer.Ordinal).ToArray();
-        Check(names.SequenceEqual(new[] { "MissionWeatherMap.Overlay", "SeaIceMap.Overlay", "WorldStorms.Overlay" }), "the layers with a section: " + string.Join(", ", names));
+        Check(names.SequenceEqual(new[] { "EditorWeatherMap.Overlay", "MissionWeatherMap.Overlay", "SeaIceMap.Overlay", "WorldStorms.Overlay" }), "the layers with a section: " + string.Join(", ", names));
         var slots = new Dictionary<string, int> { { "SeaIceMap.Overlay", MapCursorRules.Ice }, { "MissionWeatherMap.Overlay", MapCursorRules.Weather }, { "WorldStorms.Overlay", MapCursorRules.Storm } };
-        foreach (TypeDefinition layer in users)
+        foreach (TypeDefinition layer in users.Where(u => u.DeclaringType?.Name != "EditorWeatherMap"))
         {
             string name = layer.DeclaringType.Name + "." + layer.Name;
             Check(!layer.Fields.Any(f => f.Name == "hover" || f.FieldType.Name == "MouseEventHandler"), name + " keeps no cursor text or mouse handler of its own");
@@ -449,6 +449,14 @@ static class MapCursorNotesTests
             Check(Calls(note, "UIElement", "get_Visibility"), name + ".Note says nothing while the layer is off");
         }
 
+        // The mission editor's one layer has two sections, ice and weather.
+        TypeDefinition editor = users.Single(u => u.DeclaringType?.Name == "EditorWeatherMap");
+        Check(!editor.Fields.Any(f => f.Name == "hover" || f.FieldType.Name == "MouseEventHandler"), "the editor's layer keeps no cursor text or mouse handler of its own");
+        int Times(string method, string called) => M(editor, method).Body.Instructions.Count(i => i.Operand is MethodReference m && m.Name == called && m.DeclaringType.Name == "MapCursorNotes");
+        Check(Times("Attach", "Offer") == 2 && Times("Detach", "Withdraw") == 2 && Times("Show", "Refresh") > 0, "it offers its ice and its weather, withdraws both, and refreshes when a layer is switched");
+        foreach (string text in new[] { "IceNote", "WeatherNote" })
+            Check(M(editor, text).ReturnType.FullName == "System.String" && M(editor, text).Parameters.Count == 2, text + "(x, y) is its text at a point");
+
         // The box asks where Topographic Map's is, each time it is placed; so does the campaign map's placing.
         TypeDefinition notes = T(assembly.MainModule, "Sest.RuntimeFixes.MapCursorNotes");
         MethodDefinition place = M(notes, "Place");
@@ -467,5 +475,13 @@ static class MapCursorNotesTests
         MethodDefinition topo = M(readouts, "Topo");
         Check(Calls(topo, "Canvas", "GetTop") && Calls(topo, "UIElement", "get_Visibility"), "Topographic Map's box is read where it is, and only while it shows");
         Check(typeof(MulticastDelegate).IsAssignableFrom(rt.GetType("Sest.RuntimeFixes.MapCursorNotes+Source", true)), "a layer's section is a function of the point");
+        // The map's Layers menu: made smaller only when it runs past the window's edge, and never below half size.
+        MethodInfo scale = rt.GetType("Sest.RuntimeFixes.MenuFit", true).GetMethod("Scale", BindingFlags.Static | BindingFlags.NonPublic);
+        Func<float, float, float, float, float> fit = (now, top, bottom, window) => (float)scale.Invoke(null, new object[] { now, top, bottom, window });
+        Check(fit(1f, 40, 900, 1440) == 1f, "a menu that fits keeps its size");
+        float tall = fit(1f, 40, 1840, 1440);
+        Check(tall < 1f && 40 + 1800 * tall < 1440, "a menu past the edge is drawn to end inside the window");
+        Check(fit(tall, 40, 40 + 1800 * tall, 1440) == tall, "and is then left alone");
+        Check(fit(1f, 0, 9000, 1440) == 0.5f && fit(1f, float.NaN, 100, 1440) == 1f, "never below half size, and never changed on a size that is not known");
     }
 }

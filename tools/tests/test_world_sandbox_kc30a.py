@@ -3,11 +3,13 @@
 Since the 28 Oct 2026 Workshop refresh two mods ship aircraft/aus_a330_mrtt.ini:
 Euromod Modern RAN (3820759806), whose copy says Role=Airliner and wins in the
 SEST load order, and French Air Force (3758943352), whose copy says Role=AEW.
-build_dynamic_campaign values an aircraft by its first Role, so the KC-30A
+build_dynamic_campaign values an aircraft from its first Role, so the KC-30A
 would have fallen from an AEW's 242 to an airliner's 2; AIR_ROLE_OVERRIDE
 values it as a Tanker instead. These checks pin the override to that one
-unit, so every other value in the committed campaigns is still what its own
-Role gives. That the committed campaign is the builder's output is
+unit. Since the aircraft values of the update after MNO 1.2.4
+(aircraft_values.py) a tanker's figure moves with its catalogue price, and
+the other tankers take the Tanker role from their family
+(tools/tests/test_aircraft_values.py). That the committed campaign is the builder's output is
 tools/tests/test_world_sandbox_rebuild.py.
 """
 import json
@@ -63,10 +65,11 @@ class WorldKc30aValueTests(unittest.TestCase):
         unit = self.facts["units"][UNIT]
         self.assertIsNotNone(unit["file"], f"no installed mod defines {UNIT}")
         value, basis = unit["value"]
-        self.assertEqual(value, self.facts["role_values"]["Tanker"])
-        self.assertEqual(value, 60)
-        self.assertTrue(basis.startswith("Role Tanker, SEST choice"), basis)
-        self.assertIn(f"Role {unit['role']}", basis)
+        # The Tanker figure 60, moved by the KC-30A's catalogue price (USD 230M).
+        self.assertEqual(self.facts["role_values"]["Tanker"], 60)
+        self.assertEqual(value, 100)
+        self.assertTrue(basis.startswith("Role Tanker, "), basis)
+        self.assertIn(f"SEST choice (the winning file says Role {unit['role']})", basis)
 
     def test_the_cause_still_holds(self):
         # The winning copy does not call the aircraft a tanker; if an author
@@ -79,31 +82,32 @@ class WorldKc30aValueTests(unittest.TestCase):
         self.assertEqual(unit["shipped_by"][0], "3820759806",
                          "another mod now outranks Euromod Modern RAN's copy: re-read its Role")
 
-    def test_other_aircraft_are_still_valued_by_their_own_role(self):
-        for uid in ("uk_a330_mrtt", "usaf_stratotanker"):
+    def test_the_other_tankers_are_valued_as_tankers_by_their_family(self):
+        for uid, expected in (("uk_a330_mrtt", 100), ("usaf_stratotanker", 65)):
             unit = self.facts["units"][uid]
             if unit["file"] is None:
                 continue
             with self.subTest(unit=uid):
                 value, basis = unit["value"]
-                self.assertEqual(basis, f"Role {unit['role']}")
-                self.assertEqual(value, self.facts["role_values"][unit["role"]])
+                self.assertTrue(basis.startswith("Role Tanker, "), basis)
+                self.assertEqual(value, expected)
 
     def test_both_worlds_sell_the_kc30a_once_at_the_tanker_value(self):
         for variant, (source, shipped) in self.campaigns.items():
             with self.subTest(campaign=variant):
                 self.assertEqual(source, shipped)
-                self.assertEqual(source["values"][UNIT], 60)
+                self.assertEqual(source["values"][UNIT], 100)
                 entries = [e for e in source["catalogue"] if e["unit"] == UNIT]
                 self.assertEqual(len(entries), 1)
                 entry = entries[0]
-                # The builder's price bands: 60 is in the first (up to 120).
+                # An aircraft's band goes by its role's figure: 60 is in the first.
                 self.assertEqual((entry["side"], entry["nation"], entry["tier"], entry.get("aircraft")),
                                  ("blue", "Australia", 0, True))
 
     def test_the_conversion_report_records_the_choice(self):
         basis = self.report["values_basis"][UNIT]
-        self.assertTrue(basis.startswith("Role Tanker, SEST choice"), basis)
+        self.assertTrue(basis.startswith("Role Tanker, "), basis)
+        self.assertIn("SEST choice", basis)
 
 
 if __name__ == "__main__":

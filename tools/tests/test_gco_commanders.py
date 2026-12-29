@@ -29,6 +29,9 @@ spec_.loader.exec_module(build)
 tool_ = importlib.util.spec_from_file_location("make_gco_portrait", ROOT / "integration/world-sandbox/make_gco_portrait.py")
 tool = importlib.util.module_from_spec(tool_)
 tool_.loader.exec_module(tool)
+cutter_ = importlib.util.spec_from_file_location("cut_gco_sheet", ROOT / "integration/world-sandbox/cut_gco_sheet.py")
+cutter = importlib.util.module_from_spec(cutter_)
+cutter_.loader.exec_module(cutter)
 
 
 def source():
@@ -43,7 +46,7 @@ class GcoCommanders(unittest.TestCase):
         spec = source()
         self.assertEqual((SHIPPED / "manifest.json").read_text(encoding="utf-8"), build.manifest_text(spec))
         self.assertEqual((SHIPPED / "GCO-COMMANDERS-READ-ME.txt").read_text(encoding="utf-8"), build.readme_text(spec))
-        own = sorted(p.name for p in SHIPPED.glob("mno_*.png"))
+        own = sorted(p.name for p in SHIPPED.glob("mno_*"))
         self.assertEqual(own, sorted(p["file"] for p in spec["portraits"]))
 
     def test_owner_examples_are_hidden(self):
@@ -82,11 +85,27 @@ class GcoCommanders(unittest.TestCase):
         bad["navies"]["indian"] = {"name": "Indian Navy"}
         for h in bad["dcmPortraits"]["hide"]:
             h.pop("fallback", None)
+        bad["portraits"] = [p for p in bad["portraits"] if p["navy"] != "rcn"]
         bad["portraits"].append({"navy": "rn", "file": "rn_06.png"})
         problems = "\n".join(build.check(bad))
         for expected in ("usn_99.png is not in DCM's", "laser_ace is not a DCM trait", "aggressive gives ['weight']",
                          "indian is not a DCM navy id", "navy rcn would have no portrait left",
-                         "rn_06.png': name it mno_", "rn_06.png: no credit", "kind is not photograph"):
+                         "rn_06.png': name it mno_", "rn_06.png: no credit", "kind is not painting"):
+            self.assertIn(expected, problems)
+
+    def test_added_navies(self):
+        dcm = {n for navy in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"] for n in navy["nations"]}
+        campaign = json.loads((ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(encoding="utf-8"))
+        added = [n for navy in source()["addNavies"] for n in navy["nations"]]
+        missing = {n for side in campaign["sides"] for n in side["nations"]} - dcm
+        # Russia takes DCM's Soviet navy (WorldRussianNavy.cs).
+        self.assertEqual(sorted(added), sorted(missing - {"Russia"}))
+        bad = copy.deepcopy(source())
+        bad["addNavies"][0].update(id="usn", nations=["US"])
+        bad["addNavies"][1]["ranks"].pop("flag1")
+        bad["addNavies"][2]["first"] = ["Somchai"]
+        problems = "\n".join(build.check(bad))
+        for expected in ("'usn' is not a new id", "nation US is missing or has the navy usn", "ranks are captain", "first needs ten names"):
             self.assertIn(expected, problems)
 
     def test_own_photo_licence_and_provenance_refusals(self):
@@ -132,6 +151,7 @@ class GcoCommanders(unittest.TestCase):
                 tool.make(tmp / "original.jpg", [0, 0, 120, 150])
             spec = copy.deepcopy(source())
             spec["portraits"] = [entry]
+            spec["women"] = {}
             saved = build.SOURCE
             try:
                 build.SOURCE = tmp
@@ -142,6 +162,110 @@ class GcoCommanders(unittest.TestCase):
             self.assertIn("mno_rn_01.png: photograph of Vice Admiral Test by Test photographer, CC BY 4.0", readme)
             self.assertIn("https://commons.wikimedia.org/wiki/File:Test.jpg", readme)
             self.assertIn("cropped and scaled to 384 x 480", readme)
+
+    def test_paintings_are_the_sheets_faces(self):
+        # sheets.json is what cut_gco_sheet.py cuts by: the same faces, women and corrections as the entries.
+        spec, book = source(), json.loads((build.SOURCE / "sheets.json").read_text(encoding="utf-8"))
+        self.assertEqual((build.SOURCE / "sheets.json").read_text(encoding="utf-8"), cutter.sheets_text(book))
+        expected = {}
+        for sheet in book["sheets"]:
+            for row in filter(None, sheet["rows"]):
+                self.assertLessEqual(set(row), {"navy", "faces", "women", "skip", "crowns", "marks", "boards", "stars"})
+                self.assertEqual(("navy" in row) + ("faces" in row), 1)
+                edited = {at for edit in ("crowns", "marks", "boards", "stars") for at in row.get(edit, {})}
+                faces = row.get("faces") or [[row["navy"], place] for place in range(1, 8)]
+                self.assertEqual(len(faces), 7)
+                for at, (navy, place) in enumerate(faces, 1):
+                    if str(at) not in row.get("skip", {}):
+                        name = f"mno_{navy}_{place:02d}.jpg"
+                        self.assertNotIn(name, expected)
+                        expected[name] = (navy, sheet["name"], sheet["sha256"], at in row.get("women", [6, 7]), str(at) in edited)
+        painted = {p["file"]: (p["navy"], p["source"], p["sourceSha256"], p.get("sex") == "f", "edited" in p)
+                   for p in spec["portraits"] if p["kind"] == "painting"}
+        self.assertEqual(painted, expected)
+        campaign = json.loads((ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(encoding="utf-8"))
+        navy_of = {n: v["id"] for v in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"] + spec["addNavies"] for n in v["nations"]}
+        nations = {n for side in campaign["sides"] for n in side["nations"]}
+        # Every nation has its seven officers (Russia wears DCM's Soviet navy, soviet).
+        self.assertEqual({p[0] for p in painted.values()}, {navy_of.get(n, "soviet") for n in nations})
+        self.assertEqual({len([p for p in painted.values() if p[0] == navy]) for navy in {p[0] for p in painted.values()}}, {7})
+
+    def test_cutting_a_sheet(self):
+        from PIL import Image, ImageDraw
+        image = Image.new("RGB", (1500, 700), (30, 34, 44))
+        draw = ImageDraw.Draw(image)
+        for row in range(2):
+            for column in range(7):
+                x, y = 10 + column * 212, 10 + row * 345
+                draw.rectangle((x, y, x + 199, y + 330), fill=(120, 110, 100))
+        data = io.BytesIO()
+        image.save(data, "PNG")
+        sheet = {"name": "s.png", "sha256": "0" * 64, "rows": [None, {"navy": "plan", "women": [3], "skip": {"1": "x"}}]}
+        made = [entry for entry, _ in cutter.cut(data.getvalue(), sheet)]
+        self.assertEqual([p["file"] for p in made], [f"mno_plan_{n:02d}.jpg" for n in range(2, 8)])
+        self.assertEqual([p["file"] for p in made if p.get("sex") == "f"], ["mno_plan_03.jpg"])
+        self.assertEqual(made[0]["crop"][2] * 5, made[0]["crop"][3] * 4)
+        # A row of officers from several nations: each takes the place it is given in its own nation's row.
+        faces = [["uae", 1], ["plan", 5], ["uae", 6], ["rn", 2], ["rn", 3], ["rn", 4], ["rn", 5]]
+        mixed = [entry for entry, _ in cutter.cut(data.getvalue(), dict(sheet, rows=[None, {"faces": faces, "women": [3], "skip": {"7": "x"}}]))]
+        self.assertEqual([p["file"] for p in mixed], ["mno_uae_01.jpg", "mno_plan_05.jpg", "mno_uae_06.jpg", "mno_rn_02.jpg", "mno_rn_03.jpg", "mno_rn_04.jpg"])
+        self.assertEqual([p["navy"] for p in mixed if p.get("sex") == "f"], ["uae"])
+        self.assertEqual([p["crop"] for p in mixed[1:]], [p["crop"] for p in made[:5]])
+        with self.assertRaises(ValueError):
+            cutter.cut(data.getvalue(), dict(sheet, rows=[None, None, {"navy": "plan"}]))
+        text = '{\n  "portraits": [\n    {"file": "a"}\n  ],\n  "x": 1\n}\n'
+        self.assertEqual(json.loads(cutter.with_portraits(text, [{"file": "b"}, {"file": "c"}])), {"portraits": [{"file": "b"}, {"file": "c"}], "x": 1})
+
+    def test_painting_out_a_crown(self):
+        from PIL import Image, ImageDraw
+        face = Image.new("RGB", build.SIZE, (230, 225, 210))
+        draw = ImageDraw.Draw(face)
+        draw.rectangle((160, 40, 220, 110), fill=(20, 20, 22))  # the badge's cloth
+        draw.rectangle((180, 52, 200, 70), fill=(200, 160, 60))  # the crown
+        draw.rectangle((186, 76, 194, 100), fill=(200, 160, 60))  # the anchor
+        before = face.copy()
+        after = cutter.without_crown(face, [175, 46, 206, 73])
+        self.assertEqual(after.getpixel((190, 60)), (20, 20, 22))
+        self.assertEqual(after.crop((160, 73, 221, 111)).tobytes(), before.crop((160, 73, 221, 111)).tobytes())
+        self.assertEqual(after.crop((0, 0, 384, 46)).tobytes(), before.crop((0, 0, 384, 46)).tobytes())
+        with self.assertRaises(ValueError):
+            cutter.without_crown(after, [175, 46, 206, 73])
+
+    def test_painting_out_a_mark_in_a_star(self):
+        from PIL import Image, ImageDraw
+        face = Image.new("RGB", build.SIZE, (20, 20, 22))
+        draw = ImageDraw.Draw(face)
+        draw.rectangle((180, 110, 204, 134), fill=(160, 24, 18))  # the star
+        plain = face.copy()
+        draw.rectangle((188, 118, 194, 124), fill=(230, 150, 110))  # the mark
+        self.assertEqual(cutter.without_star_mark(face, [186, 116, 197, 127]).tobytes(), plain.tobytes())
+        for box in ([186, 116, 197, 127], [20, 20, 30, 30]):  # nothing left to paint out; no star there
+            with self.assertRaises(ValueError):
+                cutter.without_star_mark(face, box)
+
+    def test_painting_out_a_shoulder_board(self):
+        from PIL import Image, ImageDraw
+        cloth, flag = (18, 22, 32), (240, 190, 30)
+        face = Image.new("RGB", build.SIZE, flag)  # a yellow flag above the shoulder must stay
+        draw = ImageDraw.Draw(face)
+        draw.rectangle((0, 300, 383, 479), fill=cloth)
+        plain = face.copy()
+        draw.rectangle((320, 304, 340, 325), fill=(200, 150, 60))
+        self.assertEqual(cutter.without_board(face, [[300, 300], [383, 300]], 36).tobytes(), plain.tobytes())
+        with self.assertRaises(ValueError):
+            cutter.without_board(face, [[300, 300], [383, 300]], 36)
+
+    def test_women_refusals(self):
+        bad = copy.deepcopy(source())
+        bad["women"]["usn"] = {"first": ["Katherine", "Ann"]}
+        bad["women"]["soviet"]["last"]["Nobody"] = "Nobodya"
+        bad["women"]["klingon"] = {"first": ["a", "b", "c", "d"]}
+        bad["women"].pop("polish")
+        bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "rcn" and p.get("sex"))]
+        problems = "\n".join(build.check(bad))
+        for expected in ("women: usn gives first (four names or more)", "['Nobody'] are not among its surnames", "women: klingon is not",
+                         "navy polish has no women's names", "women: rcn has no woman's portrait"):
+            self.assertIn(expected, problems)
 
     def test_external_source_is_checked(self):
         spec = source()

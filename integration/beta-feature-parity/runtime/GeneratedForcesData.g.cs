@@ -11,7 +11,7 @@ internal static class GeneratedForcesData
 {
 	internal const string Format = "mno-force-rules/2";
 
-	internal const string RulesSha256 = "ed92a40f0ce28abf37cec028d6002e21bc4ed2a97b77f6ae5e9b5595902ff01f";
+	internal const string RulesSha256 = "2a886375e08a123dcd869109142c8d5aa48c783bc555bcd976ba9906e225aef6";
 
 	internal static ForceRules Rules()
 	{
@@ -66,7 +66,6 @@ internal static class GeneratedForcesData
 				new ForceHint("rn_nimrod_mr2", 1979, 2011),
 				new ForceHint("rn_nimrod_aew3", 1984, 1986),
 				new ForceHint("rn_nimrod_r1", 1974, 2011),
-				new ForceHint("rn_lynx", 1976, 2017),
 				new ForceHint("rn_sea_lynx", 1976, 2017),
 				new ForceHint("nl_sea_lynx*", 1976, 2012),
 				new ForceHint("fr_sea_lynx*", 1978, 2020),
@@ -163,7 +162,6 @@ internal static class GeneratedForcesData
 				new ForceHint("iriaa_bell-212", 1971, 0),
 				new ForceHint("irinavy_bell-212", 1971, 0),
 				new ForceHint("bra_sh-3d", 1970, 2012),
-				new ForceHint("rn_type23", 1990, 0),
 				new ForceHint("fr_ssn_rubis", 1983, 0),
 				new ForceHint("fr_ssbn_triomphant", 1997, 0),
 				new ForceHint("fr_ffg_lafayette*", 1996, 0),
@@ -241,7 +239,7 @@ internal static class GeneratedForcesData
 				new ForceSide("Denmark", new string[] { "Denmark" }),
 				new ForceSide("Sweden", new string[] { "Sweden" }),
 				new ForceSide("Greece", new string[] { "Greece", "Grecee" }),
-				new ForceSide("Turkey", new string[] { "Turkey" }),
+				new ForceSide("Turkey", new string[] { "Turkey", "Turkiye" }),
 				new ForceSide("Poland", new string[] { "Poland" }),
 				new ForceSide("Canada", new string[] { "Canada" }),
 				new ForceSide("South Korea", new string[] { "South_Korea", "South Korea" }),

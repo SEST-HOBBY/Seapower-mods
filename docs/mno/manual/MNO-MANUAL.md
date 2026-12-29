@@ -1,10 +1,10 @@
 # Modern Naval Operations: player manual
 
-**MNO 1.2.3 for Windows**
+**MNO for Windows**
 
 Start with sections 2 and 3 for installation and build differences. Older dated playtest notes elsewhere in this manual refer to the builds they name.
 
-[What changed in 1.2.3](../../releases/1.2.3/STEAM-CHANGE-NOTE.txt) · [Optional DCM Land setup](../../releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt)
+[Mod list: what each required mod is for and what changed](../../MOD-LIST.md) · [Release records](../../releases)
 
 Open the installed MNO folder from Mod Manager and double-click `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. Keep the Gallery folder and its neighbouring ui folder together.
 
@@ -41,7 +41,7 @@ Open the installed MNO folder from Mod Manager and double-click `Open MNO Encycl
 - **Modern Naval Operations** (3849057685) and its companion **MNO Loader** (3857664985) work together. The former SEST Integration Pack (3812461539) is retired.
 - **A world campaign.** *Global Command Operations (GCO)* is a persistent world campaign. It runs on Bungalow's Dynamic Campaign Mod.
 - **Six authored Task Force campaigns:** Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
-- **Integration fixes** for 227 Workshop mods, including aircraft loadouts, replenishment and compatibility with Dynamic Campaign Mod.
+- **Integration fixes** for the [Workshop mods MNO needs](../../MOD-LIST.md), including aircraft loadouts, replenishment and compatibility with Dynamic Campaign Mod.
 - **MNO features** including F11 World Operations, sea ice, local battle weather and debrief ribbons.
 
 ### What other mods supply
@@ -57,12 +57,12 @@ The collection provides the original creators' units and tools. Bungalow's Dynam
 
 ### First installation
 
-1. Open the [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) and choose **Subscribe to all**. Wait for Steam to finish downloading. Start Sea Power once to the main menu and quit.
-2. Open the [pinned profile](https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/) or the bottom of MNO's `LOAD-ORDER.txt`. Copy from `[LoadOrderProfile_MNO 1.2.2]` through `Mod229Directory=3817593145`.
-3. Press **Windows key + R**, paste `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power` and press Enter. Make a backup of `usersettings.ini` and open the original with Notepad.
-4. Paste the block on a new line at the end, save and close. If the file already has an MNO 1.2.2 section, replace just that section. Keep only one copy because the game reads the first section with that name.
-5. Start Sea Power. In **Mod Manager → Mod Profiles**, load **MNO 1.2.2**. Check that MNO Loader is first, Modern Naval Operations second and Keel enabled. Loading the profile disables unlisted mods. Tick any optional extras below the profile before choosing **Accept** and **Restart**.
-6. When Keel asks, choose **Trust** for MNO Loader. If you missed the prompt, open **Ctrl+Shift+K** at the main menu and check for a pending MNO Loader request. Trust it and restart.
+1. Open the [Required Mods collection](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) and choose **Subscribe to all**. Wait for Steam to finish downloading.
+2. Start Sea Power, open the **Mod Manager**, click **Keel**, then **Open Folder**. Close the game. In that folder run **KeelSetup.exe** and click **Install**.
+3. Start the game. When Keel asks, choose **Trust** for MNO Loader, then exit and start again. If you missed the prompt, open **Ctrl+Shift+K** at the main menu and check for a pending MNO Loader request. Trust it and restart.
+4. In **Mod Manager → Mod Profiles**, press **Load** next to **MNO recommended order**. Check that MNO Loader is first, Modern Naval Operations second and Keel enabled. Loading the profile disables unlisted mods. Tick any optional extras below the profile before choosing **Accept** and **Restart**.
+
+MNO puts **MNO recommended order** in that list itself, and it is always the list of the MNO you have installed. If it is missing, Keel is not running (step 2). `LOAD-ORDER.txt` in the installed MNO folder also has the list to paste into `usersettings.ini`.
 
 Leave the order as loaded. **Sort** and **Move dependencies** can place other mods above MNO and undo fixes. The red dependency markers beside MNO and Loader are expected.
 
@@ -72,13 +72,15 @@ Subscribe to the main [Pacific 2027 campaign (3820272150)](https://steamcommunit
 
 ### Updating
 
-From 1.1.1, subscribe to the collection again for the new items, load the 1.2.2 profile and renew Keel's trust when prompted. The four items removed from the profile are listed in `REQUIRED-MODS.txt`. Keep any that other profiles need.
+Steam updates MNO by itself. When mods have joined ([the mod list](../../MOD-LIST.md) says which, and which ones left), press **Subscribe to all** on the collection again, then **Load** next to **MNO recommended order**. Press **Trust** when Keel asks about MNO Loader.
+
+Do not load a profile an older MNO left behind, such as **MNO 1.2** or **MNO 1.2.11**: it switches off every mod that joined since. MNO marks such a profile as outdated and says how many mods it switches off. Press **Delete** next to it. MNO never changes or deletes a profile by itself.
 
 From R12–R16, disable item 3812461539. Keep **R.A.T.S. Sensor Views (3833019654)** enabled in slot 14. The five discontinued Sensor View items are separate. See `SEST-PROFILES.txt` for legacy loader cleanup. A GCO world from DCM 0.25 or earlier needs a new game.
 
 ## 3. Which game builds are supported
 
-Both supported Windows builds use Sea Power 0.9.3, Keel 0.9.0, MNO Loader 1.2 and Dynamic Campaign Mod 1.0.6.
+Both supported Windows builds use Sea Power 0.9.3, Keel 0.9.0 or later, the current MNO Loader and Dynamic Campaign Mod 1.0.7.
 
 | Feature | Default 261116 | Stable public beta 261216b |
 |---|---|---|
@@ -86,7 +88,7 @@ Both supported Windows builds use Sea Power 0.9.3, Keel 0.9.0, MNO Loader 1.2 an
 | Sensor weather | Weather at the camera | Weather along the line of sight |
 | R.A.T.S. topography on planning maps | Off | Available |
 | F11 campaign cost totals | Off | Available |
-| Replenishment | [CT] UNREP and TRAM when active | MNO replenishment |
+| Replenishment | [CT] UNREP and TRAM when active | [CT] UNREP when active |
 
 Steam labels the beta 261216. Keel reports 261216b. Check the selected build in Steam's game properties before troubleshooting.
 
@@ -102,31 +104,36 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 | Item | Number |
 |---|---|
-| Bases | 232 |
-| Force groups | 345 |
-| Patrol routes | 64 |
-| Recruitment (shipyard) entries | 1,754 |
+| Bases | 275 |
+| Force groups | 390 |
+| Patrol routes | 67 |
+| Recruitment (shipyard) entries | 1,831 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
-| Career starts | 59: 52 at sea (task force or submarine) and 7 at air bases, for 19 navies across every theatre |
+| Career starts | 63: 55 at sea (task force or submarine) and 8 at air bases, for 22 navies across every theatre |
 | Theatres | 6: European Waters; Middle East and Indian Ocean; African and Cape Routes; Americas and Southern Ocean; Allied Southern Flank; Pacific and East Asia |
 
 **The 2028 order of battle.** Beside the ships and squadrons the world began with, GCO fields what is in service in October 2028 and the collection now carries: USS Gerald R. Ford's carrier group in the Mediterranean and USS Makin Island's amphibious ready group off Okinawa; the JMSDF's carriers JS Kaga and JS Izumo with their escort flotillas, Mogami-class frigates and Taigei-class submarines; the RAN's Hobart-class destroyers, HMAS Canberra and a flotilla of Ghost Shark XL-AUVs; RAAF Super Hornets, Growlers, F-35As, Wedgetails, Poseidons and MQ-28A Ghost Bats, and an evaluation squadron of the mod's notional US Navy MQ-28N at Oceana. Red gains the PLA Navy's carrier Shandong (drawn by the Type 001 hull she copies, as the collection has no Type 002) with Type 055 and 054B escorts, an Eastern Theatre surface action group and amphibious group, J-35s and KJ-600s at Lingshui, H-6J and H-6N bombers, and the Russian Pacific Fleet's Yasen-M and Borei-A submarines. In England, the 48th Fighter Wing's two F-15E squadrons fly from Lakenheath and tankers from Mildenhall; Russia answers with MiG-31BMs at Monchegorsk, Tu-22M bombers at Shaykovka and a third Admiral Gorshkov-class frigate at Severomorsk. Red gains slightly more than Blue, narrowing Blue's head start. US Navy Super Hornets can fly a MALD-N decoy fit (ADM-160-N MALD-N, a required mod since 1.0): two decoys that, once launched, show enemy radar and ESM the aircraft you choose.
 
 **The two sides.**
 
-- **Blue: "United States and partners"** (31 nations, including Australia, Japan, the UK, France and others).
-- **Red: "China, Russia and their partners"** (China, Russia, Iran, North Korea, Vietnam, Indonesia and Pakistan).
+- **Blue: "United States and partners"** (35 nations, including Australia, Japan, the UK, France, Singapore and others; in Africa: Egypt, Morocco, Nigeria and Kenya).
+- **Red: "China, Russia and their partners"** (China, Russia, Iran, North Korea, Vietnam, Indonesia, Pakistan, Algeria and South Africa).
+
+**Africa and Antarctica.** Five African navies are in the world: Morocco, Nigeria and Kenya with the coalition, Algeria and South Africa with Red. The sides are a design choice, as all of GCO's are: the game has two sides and no neutrals, Algeria is armed almost wholly from Russia, and South Africa, which is non-aligned, exercises at sea with Russia and China. The collection has no ships or aircraft of these five nations, so each force uses the type the nation operates where another navy's copy exists (Algeria's Kilos, Morocco's FREMM, South Africa's Gripens and Type 209 boats, Nigeria's ex-US cutters and JF-17s) and the closest type where none does (an Anzac frigate for South Africa's Valour class). Around them are the real foreign bases: Ascension Island, the Canary Islands, Mayotte, Manda Bay, Agalega, Mogadishu and Berenice for the coalition, and Russia's detachments in Libya and the Sahel. Port Sudan as a Russian logistics point is an assumption: that agreement has not opened. Antarctica has the logistics airfields of nations already in the war (McMurdo, Rothera, Teniente Marsh, Troll, Novolazarevskaya, Zhongshan) and no forces: the Antarctic Treaty forbids military bases there, and on 1 October the sea ice is at its widest.
+
+**New to it?** Pick **Tutorial** on GCO's first page. Fourteen short lessons at Souda Bay in Crete teach the clock, sailing, weather, searching, battles, costs, intelligence, air strikes, landings, supply, the land war, the Shipyard and how the war is won. Each lesson opens only the orders it needs, and the enemy waits until you have finished. After that the whole war is yours, as Theatre Commander on Easy. The tutorial has its own saved games, so your careers are not touched. It takes about an hour and a half and needs Dynamic Campaign Mod 1.0.7 or later (`WorldTutorial=0` under `[Runtime]` removes the row).
 
 **How to start it.**
 
 1. Open **Campaigns**.
 2. Choose the entry marked **[Dynamic]**: *Global Command Operations (GCO)*.
 3. On the first page, under the flags, pick **COMMAND: BLUE** or **RED**. The page redraws for that coalition (flags, fleets and bases). Dynamic Campaign Mod itself has no side choice; SEST adds this one for GCO and its regional campaigns only (`WorldSideChoice=0` under `[Runtime]` removes it).
-4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 59 starts across both sides: a task force, a submarine or an air base, in every theatre each navy fights in (for example a US task force off Guam, a US submarine off Kamchatka, a Japanese air base at Naha, an Italian group in the Strait of Sicily, a Russian submarine off Norfolk, a Chinese group off Djibouti). The US has 10, Russia and China 8 each, and Japan, the UK, France, Australia, India, Iran, Italy, Germany, South Korea, Spain, the Netherlands, Norway, the Philippines, Thailand, Pakistan and Indonesia 1 to 4 each. The navy you pick sets your side.
+   - **Choose nations**, just below, lets you fill out Red and Blue yourself: click a nation to make it Blue, Red or neutral, then **Use these sides**. A neutral nation stays out of the war, with only its name on the map, unless one side wins it over (see Campaign score). Bases a nation keeps on the soil of a new enemy are closed and their forces go home to its nearest base. **Continue** and **Load** on the first page have the saved games of every line-up, each with its sides, and line-ups with saves are offered again on this page. Needs Dynamic Campaign Mod 1.0.7 or later (`WorldNationSides=0` under `[Runtime]` removes it).
+4. Choose **Theatre Commander** to command the whole coalition, or **Career** to start as one officer. A Career offers 63 starts across both sides: a task force, a submarine or an air base, in every theatre each navy fights in (for example a US task force off Guam, a US submarine off Kamchatka, a Japanese air base at Naha, an Italian group in the Strait of Sicily, a Russian submarine off Norfolk, a Chinese group off Djibouti). The US has 10, Russia and China 8 each, and Japan, the UK, France, Australia, India, Iran, Italy, Germany, South Korea, Spain, the Netherlands, Norway, the Philippines, Thailand, Pakistan and Indonesia 1 to 4 each. The navy you pick sets your side.
    - The chart beside the starts shows the bases nearest the chosen start. Where two bases lie so close that their names would print over each other, SEST keeps the nearer base's name and leaves the other as a square without a name (`WorldStartChart=0` under `[Runtime]` shows Dynamic Campaign Mod's chart unchanged).
-   - Officers' names, ranks, portraits, strengths and flaws on the Career pages are Dynamic Campaign Mod's own. Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no Indian, Spanish, Thai, Russian, Iranian or Pakistani navy: an Indian, Spanish or Thai officer gets US Navy names and ranks, an Iranian or Pakistani one the PLA Navy's. A Russian officer gets the Soviet Navy's instead (shown as the Russian Navy, below), as GCO's Russian fleets do, and serves under its flag in the organisation chart (`WorldRussianNavy=0` under `[Runtime]` gives new Russian officers the PLA Navy's again; a Career already started keeps its navy).
-   - For GCO, MNO leaves out 18 of Dynamic Campaign Mod's portraits that don't show a 2028 senior officer (ball caps, flight suits, working dress, the 1970s Canadian green), so the US Navy shows 14 faces instead of 19; no navy loses its last one. Strengths and flaws get 2028 names (Long-range striker, Risk-averse, Air battle manager and more) with the same effects, enemy dossiers say they/their, and GCO's Russian fleets are the Russian Navy. All of this is in memory, for GCO and its regional campaigns only; `WorldCommanders=0` under `[Runtime]` shows Dynamic Campaign Mod's book as shipped.
+   - Officers' ranks, strengths and flaws on the Career pages, and many of the names and portraits, are Dynamic Campaign Mod's own; MNO adds to them (below). Dynamic Campaign Mod only offers them to campaigns inside its own folder, so SEST points it at its own files for GCO; nothing of them is copied into MNO (`WorldCommanderBook=0` under `[Runtime]` turns this off, and GCO then shows one generic navy with no portraits or traits). Dynamic Campaign Mod has no navy for 21 of GCO's nations (India, Spain, Thailand, Iran, Pakistan and others); MNO gives each its own name, ranks and officers' names. A Russian officer gets the Soviet Navy's instead (shown as the Russian Navy, below), as GCO's Russian fleets do, and serves under its flag in the organisation chart (`WorldRussianNavy=0` under `[Runtime]` gives new Russian officers the PLA Navy's again; a Career already started keeps its navy).
+   - For GCO, MNO leaves out 18 of Dynamic Campaign Mod's portraits that don't show a 2028 senior officer (ball caps, flight suits, working dress, the 1970s Canadian green), so 14 of its 19 US faces stay. MNO adds painted portraits for all 43 nations in GCO, five men and two women in most, made with Google Gemini; the officers are invented. Dynamic Campaign Mod names men only, so MNO adds women's names too and keeps an officer's name and face together: on the Career page, picking a woman's portrait draws a woman's name, until you type your own. Officers in a saved game keep their names; their faces may change. Strengths and flaws get 2028 names (Long-range striker, Risk-averse, Air battle manager and more) with the same effects, enemy dossiers say they/their, and GCO's Russian fleets are the Russian Navy. All of this is in memory, for GCO and its regional campaigns only; `WorldCommanders=0` under `[Runtime]` shows Dynamic Campaign Mod's book as shipped.
 5. Read the opening brief. SEST shows a short brief first, then every Dynamic Campaign Mod section in full.
 6. Each battle the campaign generates opens on the briefing screen of the hand-built missions: a real photograph of one of your own ships or aircraft, with its creator and licence, above Dynamic Campaign Mod's order, and a chart of the area on the right with your groups, the reported enemy, a scale bar and a locator. Where MNO has no credited photograph for any unit in the battle, the card shows one from your navy, or the order alone. `WorldBattleBriefing=0` under `[Runtime]` turns this off; `WorldBattleBriefingChart=symbols` swaps the drawn chart for the game's own symbol map, and `=off` leaves the photo card only. If anything goes wrong the battle opens with Dynamic Campaign Mod's own briefing.
 
@@ -166,7 +173,7 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
   | 8 | Theatre Commander | 10,500 |
 
 - **Admiralty assignments.** Accept assignments in the Admiralty: escort, shadowing, area control and operations. They can reward renown and credits when their stated conditions are met. What is offered depends on the situation. Routine sailing and leaving a battle do not earn task rewards.
-- **Shipyard.** Ship cards show each class's service years. Amphibious lift ships appear under both *Ships* and *Amphibious*. You can sort the list by column. Costs, unlocks and limits are Dynamic Campaign Mod's own.
+- **Shipyard.** Ship cards show each class's service years. Amphibious lift ships appear under both *Ships* and *Amphibious*. You can sort the list by column. Unlocks and limits are Dynamic Campaign Mod's own, and so are costs, with one change: a ship without weapons costs at least a quarter of her standard weapons (Dynamic Campaign Mod leaves most modern hulls at 1 point). A Career that starts with ships gets 4,375 points for them instead of 3,500, so it can buy as many modern ships. Ships you own, orders already placed and points in hand stay as they are. `WorldHullPrices=0` in `sest_runtime.ini` leaves this out.
 - **Supply.** Fuel and ammunition are physical stocks. Depots produce them. Convoys move them. Airlift carries ammunition. Replenishment ships support forces at sea. Raise an exposed base's supply priority and escort its deliveries. A purchase gives you a hull; keeping it supplied is a separate job.
 - **Extra airfields.** 40 additional airfields start at quarter stock. They add no income, production depots or extra aircraft.
 - **Fly Out (Career).** A Career officer who commands a task force or an air base can move to another start zone after the campaign has begun. Press **Fly Out** beside *Economy* on the campaign map and choose a zone: your own navy's zones come first, then the allied navies' zones. You take command of a group of ours already in that zone (the nearest within 600 nm that fits: a surface group for a task force zone, a submarine group for a submarine zone) or of the air base itself. Your present ships stay where they are with their own commander, and nothing sails or is bought. Your rank and promotion points stay with you. Dynamic Campaign Mod files its own "New orders" paper and a *Reassigned* line in the Service Record, and HQ offers the zone's opening order. You can fly out once every 3 campaign days, not while a promotion waits and not in fast forward. From task group command up, your post changes only by promotion. Under `[Runtime]`: `WorldRestation=0` removes the button, `WorldRestationDays` sets the wait (0 = none) and `WorldRestationOrders=0` leaves out the opening order.
@@ -174,7 +181,9 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 - **F11 World Operations.** See 5.2.
 - **Sea ice and weather** on the campaign map. See 5.3 and 5.4.
 
-**Who is ashore.** Garrisons, air defence sites and troops use each nation's own equipment (33 of GCO's 38 nations change at least one list): the type in service where a Workshop unit exists for it, otherwise the closest type, and a stand-in only where neither exists. A new career gets them; a running career keeps the forces it started with.
+**Who is ashore.** Garrisons, air defence sites and troops use each nation's own equipment (35 of the 44 nations have a list of their own): the type in service where a Workshop unit exists for it, otherwise the closest type, and a stand-in only where neither exists. A new career gets them; a running career keeps the forces it started with.
+
+**Batteries for a base.** A base you command can buy missile batteries on its Defences page: Typhon, Dark Eagle, Patriot and IFPC for the United States and any partner without a list of its own; Patriot, KM-SAM and Chunmoo for South Korea; YJ-12, YJ-62, HQ-9 and HQ-16 for China; Bastion-P and S-400 for Russia. The anti-ship batteries have no radar of their own: a ship, an aircraft or a radar has to find the target.
 
 **Geography note.** 37 airfield positions or headings were reviewed against public airport data. Geographic checks cannot certify the game's own coastlines. Small reclaimed-island airfields are explicit exceptions.
 
@@ -283,6 +292,8 @@ Keep a copy of your changes, as a Steam update may replace this file.
 |---|---|---|
 | Paused battle preparation | On | Seen on the owner's PC on Build 261204b (15 December) |
 | F11 World Operations (Overview, Forces, Combat Costs, Service) | On | Opened on the owner's PC on Build 261204b (15 December: in a mission and on the GCO globe); a GCO battle's result in it awaits PC confirmation |
+| Satellite picture in the campaign weather panel and on the mission editor's globe | On | Built and tested in automated checks, awaiting PC confirmation |
+| Storms that cross a mission | On | Built and tested in automated checks, awaiting PC confirmation |
 | Placed storms and the battle Weather layer | On | Built and tested in automated checks, awaiting PC confirmation |
 | Local battle weather in every Dynamic Campaign Mod battle | On | Built and tested in automated checks, awaiting PC confirmation |
 | Sea ice on the campaign map and in battles | On | Drawn on the GCO globe on the owner's PC on Build 261204b (15 December); in battles awaiting PC confirmation (R15 drew it in a polar battle, on another build) |
@@ -293,7 +304,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | Contacts and Group Manager pop-out buttons | On | Checked on the owner's PC on Build 261204b (15-16 December). `ContactsPopOut=0` keeps Contacts on the main screen |
 | Debrief runtime ribbons (Red Line) | On | Built and tested in automated checks, awaiting PC confirmation |
 | GCO Fly Out (Career restationing) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.5, awaiting PC confirmation. `WorldRestation=0` removes it |
-| GCO start chart base names | On | Built and tested in automated checks (all 59 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
+| GCO start chart base names | On | Built and tested in automated checks (all 63 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
 ### 5.1 Battle preparation and the end of a battle
@@ -318,10 +329,16 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 | Tab | What it shows |
 |---|---|
-| Overview | Your command stage, the next renown milestone, and live Admiralty tasks: offered and active tasks, rewards, failure penalties, offer expiry and deadlines |
+| Overview | Your command stage, the next renown milestone, and live Admiralty tasks: offered and active tasks, rewards, failure penalties, offer expiry and deadlines. In GCO also the campaign score and the neutral countries' opinions |
 | Forces | Your forces |
 | Combat Costs | Estimated spending (in US dollars) by mission or across the campaign, from the manual engagements recorded in the loaded save |
 | Service | Your world service ribbons (see 5.9) |
+
+**Campaign score (GCO).** Blue and Red each have a running score: enemy shipping and warships destroyed and supplies delivered add to it; your own shipping lost and neutral ships you sink take from it. If you left countries neutral with **Choose nations**, each has an opinion from -100 to +100. Enemy supply ships are worth more afloat: once no enemy warship fit to help is within 20 nm, bring a warship within 2 nm of one and leave the battle, and she is taken over (60 points for a merchant instead of 20, and she joins your merchant fleet if it has gaps). One left crippled and stopped is abandoned (40 points). The enemy can do the same to yours. Battles resolved automatically have neither. Sinking neutral ships costs goodwill, above all with the countries nearby. Winning battles off a country's coast, or keeping warships within 60 nm of its bases while no enemy warship is there, wins it. From +40 it reports enemy ships off its coast and sends credits every day (no credits in a Career); the enemy gets the same from its own friends. The score is part of each saved game (`WorldScore=0` under `[Runtime]` removes it all). Tested in Dynamic Campaign Mod's own simulation, not yet played.
+
+**Neutral countries that join the war (GCO).** In a war with your own sides, a neutral country whose opinion of a side stays at 75 or more for three days joins the war on that side, with all its bases, ships and aircraft. A message tells you three days ahead, for the enemy's side too, so you can still win its goodwill back: show warships off its coast with no enemy there, spare neutral ships, and win battles near it. At most two countries join at a time. The campaign map loads once when they do, and an autosave is made just before. A country with American bases on its soil joins only the American side. F11 lists who is about to join and who has. `WorldNeutralsJoinAt` in `sest_runtime.ini` makes it easier or harder; `WorldNeutralsJoin=0` keeps everyone out.
+
+**Nuclear weapons (GCO).** Both sides start conventional, and all nuclear missiles are locked. A side's missiles are released when it is losing badly (war will down to 30 % of the start and below the enemy's) or when the other side has fired nuclear missiles at it. Yours are then ordered from the menu of a ballistic missile submarine at sea: **Nuclear strike on base**. A hit wrecks the base for about a month, with most aircraft on the ground and most ships in port. It costs you too: 300 points and most of the goodwill of every neutral country for using them first, 50 points for each missile, and the enemy answers in kind about three hours later. An enemy that is losing may fire first. You get an alert for every release, launch at you and impact; F11 shows whose weapons are released. Aircraft never carry nuclear weapons in GCO (`WorldNuclear=0` under `[Runtime]` removes these rules). In missions and the editor nuclear weapons can be used as the scenario allows; their blast now follows the yield of the real warhead and weakens with distance (`NuclearBlast=0` turns the weakening off). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
 A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the same report.
 
@@ -360,6 +377,14 @@ Everything after that is Dynamic Campaign Mod's own weather: its lows, gales, cy
 
 **Options.** `WorldClimate=0` gives GCO Dynamic Campaign Mod's own Pacific theatre again. A campaign without a `sest-climate.json` file is never changed.
 
+#### The Satellite picture
+
+**What it does.** Dynamic Campaign Mod's weather panel on the campaign map gets a seventh picture, **Satellite**: cloud as from a satellite, rain coloured by its rate from light blue to yellow, snow in pale cyan, the night side and the sea ice, in one image. It shows the same hour of the same weather as the panel's other pictures, and the panel's timeline, storm cards, isobars and wind streaks work with it.
+
+**How to use it.** Open the campaign map's weather panel. Satellite is the chosen picture the first time; after that your own choice counts. Point at a place to read its weather in words with the rain rate. The mission editor's globe shows the world's weather the same way, for an example day on the mission's date (stable Public Beta).
+
+**Options.** `WorldWeatherMap=0` leaves the panel with Dynamic Campaign Mod's own pictures.
+
 #### Placed storms
 
 **What it does.** A campaign author can place named storms with tracks. They appear inside Dynamic Campaign Mod's own weather: the weather layer, the storm list (past track, forecast points, cone), map hover, battle weather and Dynamic Campaign Mod's route and deck rules all see the same storm. Your saves and Dynamic Campaign Mod's files are not changed. A campaign without placed storms is untouched.
@@ -381,6 +406,12 @@ Hover inside a storm for a readout. The layer moves with the battle clock.
 **How to use it.** In a campaign battle, open the tactical map, open **Layers** and tick **Weather**.
 
 **Options.** `WorldStormsMapLayer=0` removes the menu entry.
+
+#### Storms that cross a mission
+
+**What it does.** In a mission with moving weather (not in Dynamic Campaign Mod battles, whose storms are the campaign's own), a storm that fits the place and the date can cross the map: a typhoon off Luzon in September, a deep low in the Norwegian Sea in January. It starts out of reach, then brings its cloud, wind, sea and rain, and moves on. The tactical map shows its gale ring, rain, core and track with its places in 3, 6 and 12 hours, and the forecast in the Intel screen says when it arrives. Missions with timed or clear weather of their own get none, and neither do saves made before this version.
+
+**Options.** `MissionStorms=0` adds no storms. A storm its author placed in the mission editor (`WX typhoon, 95 kn, moving 320 at 14 kn`) still crosses the map.
 
 #### Local battle weather
 
@@ -547,6 +578,8 @@ Some decks also take the exact aircraft one campaign flies from them, for exampl
 
 ### 5.8 Coordinated Strike Tool refinements
 
+**Not required since 1.2.14:** MNO has its own strike planner (Ctrl+F8). This section is for players who keep Coordinated Strike Tool.
+
 **What it does.** Coordinated Strike Tool's **F8** planner keeps its author's own controls and launch logic. SEST only changes how it looks and adds information:
 
 - shared SEST colours and easier-to-read sections;
@@ -621,6 +654,10 @@ A ribbon you already hold is not granted again. `MissionAwards=0` turns these of
 2. Double-click **Open MNO Encyclopedia.cmd** or open **Gallery/gallery.html** in your browser. The complete installation works offline. Leave the neighbouring image folders in place.
 3. Browse aircraft, ships, land units, sensors and weapons. The release includes 747 photographs and 1,141 portrait paths. A class photo can stand in for an exact unit. The Gallery credits list sources and licences.
 
+**From inside the game, before a battle.** The Encyclopedia entry in the left bar of a dynamic campaign (Global Command Operations and every other Dynamic Campaign Mod campaign) opens the Gallery in your browser. Shift+click on it opens the game's own encyclopedia. The main menu, Scenarios, Campaigns, Instant Action, the mission briefing, the mission editor and the Task Force campaigns have an **MNO Gallery** button, and Ctrl+F1 opens it on all of these screens and on the campaign start pages. With two or more screens the browser window goes to the screen the game is not on. In exclusive full screen the game minimises when the browser opens; choose a borderless window in the game's options to keep both in view. In `plugins\sest_runtime.ini`, `GalleryLink=0` turns all of this off, `GalleryKey` changes the key and `GalleryScreen=0` leaves the window where the browser opens it.
+
+This part is built and checked outside the game, awaiting PC confirmation.
+
 The Live .ini indicator means specifications were compiled from the release data. Changing a local mod will not update those values. Task Force and GCO prices use their respective campaign rules.
 
 ### 5.11 Keys and UI changes
@@ -628,11 +665,14 @@ The Live .ini indicator means specifications were compiled from the release data
 | Key | What it does | Comes from |
 |---|---|---|
 | **F11** | World Operations on the GCO map; cost windows in a mission | SEST (reviewed builds) |
-| **F8** | Coordinated Strike planner | Coordinated Strike Tool (a Required Item) |
+| **Ctrl+F6** | MNO's contacts window | MNO; waits while Contact Log runs |
+| **Ctrl+F8** | MNO's strike planner | MNO; waits while Coordinated Strike Tool runs |
+| **F8** | Coordinated Strike planner | Coordinated Strike Tool (not required since 1.2.14) |
 | **F6** | Topographic Map | Sea Power Topographic Map (a Required Item) |
 | **Ctrl+F9** | Quick Load, where SEST's UI companion is active and your Quick Load key was plain F9 | SEST moves the game's own key |
+| **Ctrl+F1** | Opens the MNO Gallery in your browser from the menus and the campaign map (section 5.10) | MNO |
 
-**Contact Log keys.** If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
+**Contact Log keys** (only if you keep that mod; MNO does not need it since 1.2.14). If F6 or F8 opens two tools, close the game and change Contact Log's bindings under `[Input]` in `BepInEx\config\com.seapower.contactlog.cfg`. Keep F6 for Topographic Map and F8 for Coordinated Strike.
 
 **Other UI changes.**
 
@@ -642,7 +682,7 @@ The Live .ini indicator means specifications were compiled from the release data
 
 R.A.T.S. Sensor Views uses `Ctrl+Insert` for the board, `Ctrl+PageUp` for the scope, `Ctrl+PageDown` for sonar, `Ctrl+Shift+PageUp` for sensor lines and `Ctrl+Shift+PageDown` for coverage; you can change them on its options page.
 
-**Group Manager: ground units and bases (stable Public Beta).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
+**Group Manager: ground units and bases (stable Public Beta, only if you keep Group Manager; MNO does not need it since 1.2.14).** Group Manager's filter row has two more buttons beside its four filters: **Ground units** (mobile units, anti-aircraft guns, missile sites, radars) and **Bases and installations** (air bases, ports, installations, bridges, oil rigs). Left-click hides or shows those rows; right-click works as on Group Manager's own filter buttons. The Layers entry "Group Manager - Ground units" and Ctrl+Alt+G switch all land rows together and follow the buttons. The shortcut was Ctrl+Shift+G until 1.2.2; it moved because Pop-Out Windows 2.1 uses that key. Your choice is kept between sessions.
 
 ### 5.12 Working with other code mods
 
@@ -674,7 +714,7 @@ A new mission in the editor starts on today's date at 10:00, not on 26 June 1985
 
 | Symptom | Check |
 |---|---|
-| Missing units, campaigns or profile | Let Steam finish, check that the 1.2 section appears once, then load it again. Verify the first two entries and Keel. |
+| Missing units, campaigns or profile | Let Steam finish, then load **MNO recommended order** again under Mod Profiles. Verify the first two entries and Keel. |
 | Keel is waiting for approval | Open Ctrl+Shift+K, trust MNO Loader and restart. |
 | A feature is missing | Check section 3 and the same session's Keel report. For an optional mod, confirm it is still ticked after loading the profile. |
 | A mission freezes or crashes | Save the logs before restarting. Repeat with the standard profile and record the mission and last action. |

@@ -37,7 +37,7 @@ MISSION = dict(
             "other and both want the same escort.\\n\\nLIAONING is two hundred miles south-east "
             "with a frigate, and the J-15s that flew over the Southern Ocean fishing fleet for "
             "the cameras on New Year's Eve are launching with anti-ship missiles: expect them "
-            "on the plot within about ten minutes, a hundred and thirty miles from group B "
+            "on the plot within about ten minutes, a hundred and fifty miles from group B "
             "and closing. WEDGETAIL 05 is up out of Williamtown "
             "and, for the first time this far out, so are fighters that can reach you: "
             "Williamtown's F-35As are available for fighter cover, and the Super Hornets and "
@@ -86,7 +86,8 @@ MISSION = dict(
         # The two groups 30 NM apart, abeam of the 060 track, the escort
         # between them; the fighters' cockpits on the Williamtown side; the
         # carrier 190 NM south-east with its strike flight routed low onto
-        # group B, the north-western group.
+        # group B, the north-western group. The flight forms up 120 NM from
+        # group A and 150 from group B, true distance.
         "group_a": S(-38.72, 158.66, "Group A", heading=60),
         "group_b": S(-38.28, 158.34, "Group B", heading=60),
         "escort": S(-38.50, 158.50, "Escort group", heading=60),
@@ -95,7 +96,7 @@ MISSION = dict(
         "cap": S(-38.30, 158.10, "Fighter cover", heading=120, alt=30000),
         "aew": S(-38.70, 157.90, "Wedgetail 05", heading=90, alt=32000),
         "red_cv": S(-41.00, 161.20, "Carrier group", heading=320),
-        "red_air": S(-40.00, 160.20, "Strike flight", heading=310, alt=25000),
+        "red_air": S(-40.18, 160.45, "Strike flight", heading=310, alt=25000),
         "red_helo": S(-40.80, 161.00, "Ka-31 orbit", heading=320, alt=9000),
         "airliner": S(-38.00, 158.00, "Sydney-Auckland", heading=80, alt=37000),
         "cruise": S(-38.90, 159.20, "Cruise ship", heading=240),

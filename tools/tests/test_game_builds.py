@@ -104,6 +104,24 @@ class GameBuilds(unittest.TestCase):
             self.assertRegex(i["sha256"], r"^[0-9a-f]{64}$")
             self.assertIn(i["status"], ("reviewed", "played"))
 
+    def test_every_gco_feature_has_a_contract(self):
+        # A feature that asks DcmAttach.Refusal needs an entry in
+        # data/dcm-contracts.json, or it stays off on every new DCM version;
+        # and none may go round that question to the list itself.
+        import re
+        sys.path.insert(0, str(ROOT / "tools"))
+        import sync_game_builds as sync
+        features, _ = sync.load_contracts(sync.load_dcm())
+        asked = set()
+        for f in sorted((ROOT / "integration/beta-feature-parity/runtime").glob("*.cs")):
+            code = "\n".join(line.split("//")[0] for line in f.read_text(encoding="utf-8").splitlines())
+            asked |= set(re.findall(r'DcmAttach\.Refusal\(a, "([^"]+)"\)', code))
+            if f.name not in ("DcmFit.cs", "DcmImages.cs"):
+                self.assertNotIn("DcmImages.Refusal(", code, f.name)
+        self.assertEqual(asked, set(features))
+        withheld = {k for i in sync.load_dcm() for k in i.get("withheld", {})}
+        self.assertLessEqual(withheld, set(features))
+
     def test_the_list_is_well_formed(self):
         sys.path.insert(0, str(ROOT / "tools"))
         import sync_game_builds as sync

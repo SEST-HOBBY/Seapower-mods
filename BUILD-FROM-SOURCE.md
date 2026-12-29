@@ -4,9 +4,9 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 22 December 2026: Modern Naval Operations 1.2.3
+State of 28 December 2026: Modern Naval Operations 1.2.16
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
-MNO Loader 1.2 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+MNO Loader 1.2.5 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
 
 ## What ships
@@ -29,8 +29,8 @@ the original plus exactly that line. Nothing else is generated.
 ## What you need
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
-  - MNO Loader 1.2 was built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 and 1.2.3 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
+  - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.16 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -57,6 +57,79 @@ builds from the same inputs give the same bytes.
 
 ## Expected results
 
+### MNO Loader 1.2.5 (published 27 December 2026)
+
+SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
+| `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
+
+### MNO 1.2.16 with hotfix 1 (28 December 2026)
+
+SDK 8.0.428. MNO Loader stays 1.2.5. Record: `docs/releases/1.2.16/build-receipt.json`.
+The first 1.2.16 upload, without the hotfix, was built from commit `4f8b3fe00`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `204b910c31c005cc8747d59f92059f1693bb0cc9347033f1b868af936b96bb52` |
+| `plugins/SEST.ContactsFix.dll` | `19542966920d9a73332eca83044319b4c8759c241148b0494102552b518da990` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `8c201f95b249dca7641f060fbb6b176fa083396d8e70f7e07d035677d292d4ba` |
+
+### MNO 1.2.15 (published 27 December 2026)
+
+SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.15/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `9317025620ebd8c3a67d4203eaf99e883856c1eb54d16ed4bd74f3793bf6d087` |
+| `plugins/SEST.ContactsFix.dll` | `7fea44bc7ce0a524343fdfc3ad48fca5c2868e03268a26d47cee50f9b1f7e337` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `a488d112a2da01b293c814662c66f1645f872ff80480542556238cd5cf1a9d20` |
+
+### MNO 1.2.14 (published 27 December 2026)
+
+SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.14/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `642683209ad9251cc8c95a2d90cdb3930c250d5d265c6d864adf3b98bf35c955` |
+| `plugins/SEST.ContactsFix.dll` | `30c4d526989d42094b03b2ec60563e8dff069cbde02c488c0b014ff2854739c9` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `5ae1c23d1f054a5e7d14dbfdae2232fe3a1d73888ec10512edac6f498def57e7` |
+
+### MNO 1.2.13 (published 27 December 2026)
+
+SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.13/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `c2291532e24c5e16ce7f15ced1f0405e9d62f97c9fb5a3e0dad0011743df3473` |
+| `plugins/SEST.ContactsFix.dll` | `8021c25e5d4de9a4d3e173172fd73c293039f54aec19872bb298301a29e7514a` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `2573de4544fd40605480e2da5521c9d2148bd3365bbea451615f0663d023f4b3` |
+
+### MNO 1.2.12 (published 27 December 2026)
+
+SDK 8.0.428. MNO Loader stays 1.2.4. Record: `docs/releases/1.2.12/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `2f59a55369eef72b7876235163ca7a650e69a1a8c9ce37fee0e397b9f2a7ace1` |
+| `plugins/SEST.ContactsFix.dll` | `8205b01bec07801b5e4aecf6cff180c4f115a80273394ad8f77385171ab839f9` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `e8ada63433c5b131ff0e43679ec68c34bcc6fa683f5fed377036632df2961025` |
+
+### MNO 1.2.11 and MNO Loader 1.2.4 (published 26 December 2026)
+
+SDK 8.0.428 for the three plugins, SDK 8.0.134 for the Loader. Record:
+`docs/releases/1.2.11/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
+| `MNO.Preparer.dll` | `64c2ff219e6e84f1124d81c479befad97151e82e96d80b8ed9a5964ec0939b0b` |
+| `plugins/SEST.RuntimeFixes.dll` | `0df5e3b29a5b03c4a3caa7340a7d725593a153b448e50f01b2aa035376cdfe49` |
+| `plugins/SEST.ContactsFix.dll` | `55e0d05a860bb159940f0543f2227a731387234e39cc630e0c646538e58ec8f8` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `d486eb0995cfe4a0ae0da5f9c0fddc2e9c83bbf06e020781fdb7070419d7b51c` |
+
 ### MNO Loader 1.2 (published 19 December 2026)
 
 Commit `8f4bbde9f4512559476cf40144d2950d989f112c`, SDK 8.0.134.
@@ -67,8 +140,7 @@ Commit `8f4bbde9f4512559476cf40144d2950d989f112c`, SDK 8.0.134.
 | `MNO.Preparer.dll` | `f6feaf494cca282787e2fd79427b5c3c907b720d37fe797db3c6bbaa27f21635` |
 
 Checked on 22 December 2026 in a clean machine: identical. The default branch after commit
-`b0d911f9` carries a later change to `AssemblyPolicy.cs` that is not in Loader 1.2, so the branch
-head gives another `MNO.Preparer.dll` until the next Loader release.
+`b0d911f9` carries later changes, so it gives the files of Loader 1.2.5 above.
 
 ### MNO 1.2.2 (published 20 December 2026, replaced by 1.2.3)
 
@@ -137,8 +209,6 @@ the one on Steam.
 
 - `SEST.MenuBackground.dll` on the Workshop is the committed `mcs` build described above. It is
   replaced by the deterministic build in a coming update.
-- MNO Loader on the Workshop is the build of commit `8f4bbde9`. The later change to
-  `AssemblyPolicy.cs` ships with the next MNO Loader release.
 
 ## Licence
 

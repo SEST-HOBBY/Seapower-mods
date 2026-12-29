@@ -38,6 +38,10 @@ namespace Sest.RuntimeFixes;
 // centre at the start, so the mission opens with the weather it was written
 // with; a mission that starts in rain gets thunder cells only.
 //
+// STORMS. On a day whose weather has a tropical cyclone or a deep low about, one
+// of them may cross the map while the mission is played, with its winds, seas
+// and rain (MissionStormRules.cs); an author can also place one.
+//
 // WHOLE-MAP CHANGES. A Set Weather trigger that is not time-only (a story
 // event: a unit reaches an area, a ship is lost) still changes the weather
 // everywhere at once, as the mission's author meant, and wins over every
@@ -55,6 +59,7 @@ namespace Sest.RuntimeFixes;
 internal struct MissionWeatherRegime
 {
     internal double Rain, Thunder, Fog;  // 0..1 of the area and hours sampled
+    internal MissionStorm.Found Storm;    // the storm nearest the mission that day; null when none is about
     internal string Source;               // "Dynamic Campaign Mod weather (GCO world climate)", null when none
     internal static MissionWeatherRegime None => new MissionWeatherRegime { Source = null };
     internal bool Known => Source != null;
@@ -85,6 +90,23 @@ internal sealed class MissionWeatherSpec
     // weather while the file is still there (null: none).
     internal string GridFile;
     internal double GridStepAtZero = double.NaN;
+    // Weather the mission's author placed in the editor (PlacedWeatherRules.cs):
+    // solid areas apply where they lie; areas of scattered cells let the
+    // field's drifting cells live inside them. With any placed weather the
+    // day's own random cells are left out (the author's picture is the
+    // weather) unless KeepDay (the author's "WX detailed" switch); DayAmount
+    // thins or thickens the day's cells (1: as the climate gives).
+    internal readonly List<PlacedWeather> Placed = new List<PlacedWeather>();
+    internal bool KeepDay;
+    internal double DayAmount = 1;
+    // Storms that cross the map (MissionStormRules.cs): the author's, or the
+    // one the day's weather gives this play.
+    internal readonly List<MissionStorm> Storms = new List<MissionStorm>();
+    internal bool AuthorsWeather => Placed.Count > 0 || Storms.Any(s => s.Placed);
+    // Whether the day may send one: the author wrote no weather over time, placed none (unless
+    // the day was asked to stay on), left no clear sky, and no data set is the weather.
+    internal bool TakesStorm => Backdrop == null && Storms.Count == 0 && !Changes.Any(c => c != null && c.Any) && (Placed.Count == 0 || KeepDay) &&
+                                LocalWeatherPolicy.CloudIndex(Baseline.Clouds) != 0;
 }
 
 internal struct MissionFront
@@ -188,6 +210,14 @@ internal sealed class MissionWeatherField
     internal readonly List<MissionCell> Cells = new List<MissionCell>();
     internal readonly double ShowerCover, ThunderShare, FogCover;
     private readonly double ux, uy;       // unit vector of the flow (east, north)
+    // Placed weather: the solid areas and the areas cells live in; masked:
+    // a cell counts only inside such an area (or as one of the day's kept share).
+    internal readonly PlacedWeather[] Solids, Scatters;
+    private readonly bool masked;
+    private readonly MissionStorm[] storms;
+    internal IReadOnlyList<MissionStorm> Storms => storms;
+    private readonly double dayKeepShower, dayKeepThunder, dayKeepFog;
+    internal const double ScatterCover = 0.30, ScatterFogCover = 0.25;
     private int cellWindows;              // windows of cells made so far
     // Read by sensors (perhaps off the main thread): replaced whole, never
     // changed in place, so a reader always sees one consistent picture.
@@ -200,7 +230,7 @@ internal sealed class MissionWeatherField
 
     // Cloud base, tops and rain rates (MissionWeatherRules header, SENSORS).
     internal const double CloudBaseM = 1066.8;          // the game's own: 15.874985 Unity units (3,500 ft)
-    internal const double ShowerTopM = 4500, ThunderTopM = 12000;
+    internal const double ShowerTopM = 4500, ThunderTopM = 12000, StormRainTopM = 8000;
     internal const double FrontRainTopM = 3000, LiquidTopM = 5000;
     internal const double HeavyRainMmH = 25;
 
@@ -239,6 +269,44 @@ internal sealed class MissionWeatherField
         if (!double.IsNaN(spec.ShowerCover)) ShowerCover = Clamp01(spec.ShowerCover);
         if (!double.IsNaN(spec.ThunderShare)) ThunderShare = Clamp01(spec.ThunderShare);
         if (!double.IsNaN(spec.FogCover)) FogCover = Clamp01(spec.FogCover);
+
+        // Placed weather: each area's drift, and the cells its scatter areas need.
+        foreach (var a in spec.Placed)
+        {
+            double toward = double.IsNaN(a.TowardDeg) ? TowardDeg : a.TowardDeg, speed = double.IsNaN(a.SpeedKn) ? SpeedKn : a.SpeedKn;
+            a.Vx = Math.Sin(toward * Math.PI / 180) * speed / 3600;
+            a.Vy = Math.Cos(toward * Math.PI / 180) * speed / 3600;
+        }
+        foreach (var s in spec.Storms)
+        {
+            if (double.IsNaN(s.TowardDeg)) s.TowardDeg = TowardDeg;
+            if (double.IsNaN(s.SpeedKn)) s.SpeedKn = SpeedKn;
+        }
+        storms = spec.Storms.Where(s => s.Placed || spec.Backdrop == null).ToArray();
+        Solids = spec.Placed.Where(a => !a.Scatter).ToArray();
+        Scatters = spec.Backdrop != null ? new PlacedWeather[0] : spec.Placed.Where(a => a.Scatter).ToArray();
+        if (spec.AuthorsWeather && spec.Backdrop == null)
+        {
+            bool keep = spec.KeepDay;
+            double dayShower = keep ? Math.Min(0.45, ShowerCover * Math.Max(0, spec.DayAmount)) : 0, dayShare = keep ? ThunderShare : 0, dayFog = keep ? Math.Min(0.3, FogCover * Math.Max(0, spec.DayAmount)) : 0;
+            bool areaShowers = Scatters.Any(a => a.Kind == PlacedKind.Showers || a.Kind == PlacedKind.Mixed), areaThunder = Scatters.Any(a => a.Kind == PlacedKind.Thunderstorms || a.Kind == PlacedKind.Mixed);
+            bool areaFog = Scatters.Any(a => a.Kind == PlacedKind.FogPatches);
+            bool needShowers = areaShowers || (dayShower > 1e-6 && dayShare < 1 - 1e-6), needThunder = areaThunder || (dayShower > 1e-6 && dayShare > 1e-6);
+            double sown = Math.Max(areaShowers || areaThunder ? ScatterCover : 0, dayShower);
+            double share = needShowers && needThunder ? (areaShowers || areaThunder ? 0.5 : dayShare) : needThunder ? 1 : 0;
+            double sownFog = Math.Max(areaFog ? ScatterFogCover : 0, dayFog);
+            // The day's share of what is sown, by kind.
+            dayKeepShower = sown * (1 - share) > 1e-9 ? Math.Min(1, dayShower * (1 - dayShare) / (sown * (1 - share))) : 0;
+            dayKeepThunder = sown * share > 1e-9 ? Math.Min(1, dayShower * dayShare / (sown * share)) : 0;
+            dayKeepFog = sownFog > 1e-9 ? Math.Min(1, dayFog / sownFog) : 0;
+            ShowerCover = sown; ThunderShare = share; FogCover = sownFog;
+            masked = Scatters.Length > 0 || !keep;
+        }
+        else if (spec.DayAmount != 1 && spec.Backdrop == null)
+        {
+            ShowerCover = Math.Min(0.45, ShowerCover * Math.Max(0, spec.DayAmount));
+            FogCover = Math.Min(0.3, FogCover * Math.Max(0, spec.DayAmount));
+        }
         RebuildTimeline();
         MakeCells(0);
     }
@@ -436,7 +504,7 @@ internal sealed class MissionWeatherField
             foreach (int i in ids)
             {
                 var c = cells[i];
-                if (!field.Covers(c, eastNm, northNm, t, out double d)) continue;
+                if (!field.Covers(c, eastNm, northNm, t, out double d) || !field.Allowed(c, t)) continue;
                 // Thunder before showers at the same depth: the storm is what matters.
                 if (!found || d > depth || (c.Kind == MissionCellKind.Thunder && cell.Kind != MissionCellKind.Thunder && d >= 0.4))
                 {
@@ -477,6 +545,142 @@ internal sealed class MissionWeatherField
         return true;
     }
 
+    // A number in [0, 1) that is a cell's own (the same in every runtime).
+    private static double Hash01(MissionCell c, ulong salt)
+    {
+        ulong z = (ulong)BitConverter.DoubleToInt64Bits(c.BornSeconds) ^ ((ulong)BitConverter.DoubleToInt64Bits(c.EastNm) * 0x9E3779B97F4A7C15UL) ^ (salt * 0xD1B54A32D192ED03UL);
+        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
+        z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
+        z ^= z >> 31;
+        return (z >> 11) / 9007199254740992.0;
+    }
+
+    private static bool Accepts(PlacedKind area, MissionCellKind cell) =>
+        cell == MissionCellKind.Fog ? area == PlacedKind.FogPatches :
+        cell == MissionCellKind.Thunder ? area == PlacedKind.Thunderstorms || area == PlacedKind.Mixed : area == PlacedKind.Showers || area == PlacedKind.Mixed;
+
+    // Whether a cell counts at t: always without placed weather; with it,
+    // while its centre lies in an area of scattered cells that takes its
+    // kind (thinned by the area's amount), or as one of the day's kept share
+    // (the author's "WX detailed" switch).
+    internal bool Allowed(MissionCell c, double t)
+    {
+        if (!masked) return true;
+        if (Scatters.Length > 0)
+        {
+            double h = Hash01(c, 1);
+            CellAt(c, t, out double e, out double n);
+            foreach (var a in Scatters)
+                if (Accepts(a.Kind, c.Kind) && h < a.Density && a.Depth(e, n, t) >= 0) return true;
+        }
+        double keep = c.Kind == MissionCellKind.Fog ? dayKeepFog : c.Kind == MissionCellKind.Thunder ? dayKeepThunder : dayKeepShower;
+        return keep > 0 && Hash01(c, 2) < keep;
+    }
+
+    // The deepest solid placed area over a point at t; null when none.
+    internal PlacedWeather PlacedOver(double eastNm, double northNm, double t, out double depth)
+    {
+        depth = -1;
+        PlacedWeather best = null;
+        foreach (var a in Solids)
+        {
+            double d = a.Depth(eastNm, northNm, t);
+            if (d < 0) continue;
+            bool storm = a.Kind == PlacedKind.Thunderstorm, bestStorm = best != null && best.Kind == PlacedKind.Thunderstorm;
+            if (best == null || (storm && !bestStorm) || (storm == bestStorm && d > depth)) { best = a; depth = d; }
+        }
+        return best;
+    }
+
+    // The placed solid areas over a point, on top of what the fronts and
+    // cells gave: rain areas 2.5 mm/h at the edge to 6 in the middle (light
+    // 0.5 to 2, heavy 10 to 30; a written rate holds throughout), a storm as
+    // a thunderstorm cell (8 to 55, or the written rate at its core), snow,
+    // fog where it is dry, and the area's own sea state and wind.
+    private void ApplyPlaced(ref ViewWeather s, ref ZonePoint p, double eastNm, double northNm, double t, ViewWeather baseline)
+    {
+        foreach (var a in Solids)
+        {
+            double d = a.Depth(eastNm, northNm, t);
+            if (d < 0) continue;
+            bool snowy = Spec.Baseline.Snow || s.Snow;
+            switch (a.Kind)
+            {
+                case PlacedKind.Rain:
+                case PlacedKind.Thunderstorm:
+                {
+                    bool storm = a.Kind == PlacedKind.Thunderstorm;
+                    if (snowy) { s.Snow = true; s.Rain = false; } else s.Rain = true;
+                    s.Fog = false;
+                    double rate = storm ? (double.IsNaN(a.RainMmH) ? 8 + 47 * d : a.RainMmH * (0.15 + 0.85 * Math.Min(1, d / 0.4)))
+                                        : !double.IsNaN(a.RainMmH) ? a.RainMmH : a.Intensity > 0 ? 10 + 20 * d : a.Intensity < 0 ? 0.5 + 1.5 * d : 2.5 + 3.5 * d;
+                    if (!snowy) p.RainMmH = Math.Max(p.RainMmH, rate);
+                    if (storm)
+                    {
+                        if (!(p.InCell && p.Cell == MissionCellKind.Thunder && p.CellDepth >= d)) { p.InCell = true; p.Cell = MissionCellKind.Thunder; p.CellDepth = d; p.CellTopM = ThunderTopM; }
+                        if (d >= 0.4)
+                        {
+                            s.Lightning = true;
+                            if (!a.SeaState.HasValue) s.SeaState = Math.Min(Math.Max(s.SeaState, baseline.SeaState) + 1, 8);
+                        }
+                    }
+                    else if (!(p.InCell && p.Cell != MissionCellKind.Fog)) { p.InCell = true; p.Cell = MissionCellKind.Shower; p.CellDepth = d; p.CellTopM = ShowerTopM; }
+                    break;
+                }
+                case PlacedKind.Snow:
+                    s.Snow = true; s.Rain = false; s.Fog = false;
+                    if (!(p.InCell && p.Cell == MissionCellKind.Thunder)) p.RainMmH = 0;
+                    if (!(p.InCell && p.Cell != MissionCellKind.Fog)) { p.InCell = true; p.Cell = MissionCellKind.Shower; p.CellDepth = d; p.CellTopM = ShowerTopM; }
+                    break;
+                case PlacedKind.Fog:
+                    if (!s.Rain && !s.Snow)
+                    {
+                        s.Fog = true;
+                        if (!p.InCell) { p.InCell = true; p.Cell = MissionCellKind.Fog; p.CellDepth = d; }
+                    }
+                    break;
+            }
+            if (a.SeaState.HasValue) s.SeaState = a.SeaState.Value;
+            if (a.Wind != null) s.Wind = a.Wind;
+        }
+    }
+
+    // The storm that matters at a point: the one with the stronger wind there.
+    internal MissionStormPoint StormAt(double eastNm, double northNm, double t)
+    {
+        MissionStormPoint best = default;
+        foreach (var storm in storms)
+        {
+            var p = storm.At(eastNm, northNm, t);
+            if (p.Inside && (!best.Inside || p.WindKn > best.WindKn)) best = p;
+        }
+        return best;
+    }
+
+    // A storm over a point: its wind and the sea it raises where they are more
+    // than the mission's own, its rain or snow, its cloud, and no fog in its wind.
+    private void ApplyStorm(ref ViewWeather s, ref ZonePoint p, MissionStormPoint at)
+    {
+        if (!at.Inside) return;
+        double own = MetocState.GameKnots[Math.Max(0, Math.Min(12, s.SeaState))];
+        if (at.WindKn > own) { s.SeaState = Math.Max(s.SeaState, at.SeaState); s.Wind = at.Wind; }
+        if (at.WindKn > 20) s.Fog = false;
+        if (at.RainMmH <= 0) return;
+        bool snowy = !at.Storm.Tropical && (at.Storm.Snow || Spec.Baseline.Snow || s.Snow);
+        if (snowy) { s.Snow = true; s.Rain = false; } else { s.Rain = true; s.Snow = false; }
+        s.Fog = false;
+        if (at.Thunder) s.Lightning = true;
+        if (!snowy) p.RainMmH = Math.Max(p.RainMmH, at.RainMmH);
+        if (p.InCell && p.Cell == MissionCellKind.Thunder && !at.Thunder) return;   // a thunderstorm of the day inside it
+        p.InCell = true;
+        p.Cell = at.Thunder ? MissionCellKind.Thunder : MissionCellKind.Shower;
+        p.CellDepth = at.Thunder ? 0.5 : 0.3;
+        p.CellTopM = at.Thunder ? ThunderTopM : StormRainTopM;
+    }
+
+    // The sea a storm puts on the game's one sea, from the mission's own there.
+    internal static int ViewSea(int own, int storm) => Math.Max(own, Math.Min(MissionStorm.ViewSeaMax, storm));
+
     // How far along the flow a point lies, nm (positive downwind of the centre).
     internal double Along(double eastNm, double northNm) => eastNm * ux + northNm * uy;
 
@@ -505,7 +709,11 @@ internal sealed class MissionWeatherField
         int made = Instants.Count(i => i.AtSeconds <= t + 1e-9);
         if (made > 0) parts.Add(made + " whole-map change" + (made == 1 ? "" : "s"));
         if (Spec.Backdrop != null) parts.Add("the data set's weather there");
-        if (p.InCell)
+        var over = cells ? PlacedOver(eastNm, northNm, t, out _) : null;
+        var storm = cells ? StormAt(eastNm, northNm, t) : default;
+        if (storm.Inside) parts.Add("in " + MissionStorm.PartWords(storm.Part) + " of " + storm.Storm.Title() + ", " + storm.DistanceNm.ToString("0", CultureInfo.InvariantCulture) + " nm from its centre");
+        else if (over != null) parts.Add("in the mission's placed " + over.Words().ToLowerInvariant());
+        else if (p.InCell)
             parts.Add(p.Cell == MissionCellKind.Fog ? "in a fog bank" : p.Cell == MissionCellKind.Thunder && p.CellDepth >= 0.4 ? "in a thunderstorm cell" : "in a shower");
         why = parts.Count == 0 ? (cells ? "ahead of every front, no cell" : "ahead of every front") : string.Join(", ", parts);
         return p.Weather;
@@ -568,6 +776,8 @@ internal sealed class MissionWeatherField
                 }
             }
         }
+        if (cells && storms.Length > 0) ApplyStorm(ref s, ref p, StormAt(eastNm, northNm, t));
+        if (cells && Solids.Length > 0) ApplyPlaced(ref s, ref p, eastNm, northNm, t, baseline);
         p.Weather = s;
         return p;
     }
@@ -623,6 +833,37 @@ internal sealed class MissionWeatherField
         return 2 * sum;
     }
 
+    // One-way loss (dB) for an infrared seeker at `micron` looking from one
+    // point to another at t (ZoneSensorRules: rain, snow and fog where the
+    // line runs through them), and the cloud of a shower or thunderstorm on
+    // the line (cloudFactor, as Optical gives it). Safe from any thread.
+    internal double InfraredLossDb(double e1, double n1, double h1, double e2, double n2, double h2, double t, ViewWeather baseline, double micron, out double cloudFactor)
+    {
+        cloudFactor = 1;
+        int n = Samples(e1, n1, e2, n2);
+        double dh = (h2 - h1) / 1000;
+        double flat = Math.Sqrt((e2 - e1) * (e2 - e1) + (n2 - n1) * (n2 - n1)) * 1.852;
+        double km = Math.Sqrt(flat * flat + dh * dh);
+        double seg = n > 1 ? km / (n - 1) : 0, sum = 0, last = 0;
+        double fogDb = ZoneSensorRules.FogDbPerKm(micron), snowDb = ZoneSensorRules.InfraredSnowDbPerKm(micron);
+        for (int i = 0; i < n; i++)
+        {
+            double a = n == 1 ? 0 : (double)i / (n - 1);
+            double h = h1 + (h2 - h1) * a;
+            var p = Probe(e1 + (e2 - e1) * a, n1 + (n2 - n1) * a, t, baseline);
+            bool cell = p.InCell && p.Cell != MissionCellKind.Fog;
+            double g = 0;
+            if (h < (cell ? LiquidTopM : FrontRainTopM))
+                g = p.Weather.Snow ? snowDb : ZoneSensorRules.InfraredRainDbPerKm(p.RainMmH);
+            if (p.Weather.Fog && h < ZoneSensorRules.FogTopM) g += fogDb;
+            if (cell && h >= CloudBaseM && h <= p.CellTopM)
+                cloudFactor = Math.Min(cloudFactor, p.Cell == MissionCellKind.Thunder ? 0.001 : 0.25);
+            if (i > 0) sum += (g + last) / 2 * seg;   // trapezoid
+            last = g;
+        }
+        return sum;
+    }
+
     private static int Samples(double e1, double n1, double e2, double n2)
     {
         double nm = Math.Sqrt((e2 - e1) * (e2 - e1) + (n2 - n1) * (n2 - n1));
@@ -660,6 +901,50 @@ internal sealed class MissionWeatherField
         return list;
     }
 
+    // A storm's coming and going at a point as METOC's timetable takes it: its
+    // gales and its rain begin, the worst of it, and each ends, with the
+    // weather it brings then. Keys stay the same wherever they are forecast.
+    internal const double StormLookHours = 24, StormStepSeconds = 600;
+
+    internal List<ScriptedWeather> StormArrivals(double eastNm, double northNm, double t)
+    {
+        var list = new List<ScriptedWeather>();
+        foreach (var storm in storms)
+        {
+            int Class(MissionStormPoint p) => !p.Inside ? 0 : (p.WindKn >= 64 ? 4 : p.WindKn >= 48 ? 3 : p.WindKn >= 34 ? 2 : p.WindKn >= 22 ? 1 : 0) * 2 + (p.Part == MissionStormPart.Shield || p.Part == MissionStormPart.EyeWall || p.Part == MissionStormPart.Front ? 1 : 0);
+            double closest = storm.ClosestSeconds(eastNm, northNm);
+            // From a whole step of the storm's own clock, so that a change keeps its time from one forecast to the next.
+            double first = Math.Floor(t / StormStepSeconds) * StormStepSeconds;
+            int held = Class(storm.At(eastNm, northNm, t));
+            for (double at = first + StormStepSeconds; at <= t + StormLookHours * 3600; at += StormStepSeconds)
+            {
+                var p = storm.At(eastNm, northNm, at);
+                int c = Class(p);
+                if (c == held || at <= t) continue;
+                // The eye is an hour of calm between two walls: not a change to plan by.
+                if (p.Part == MissionStormPart.Eye) continue;
+                held = c;
+                if (c == 0) p = default;
+                var w = Probe(eastNm, northNm, at, Spec.Baseline, false).Weather;
+                int own = w.SeaState;
+                var point = new ZonePoint { CellTopM = double.NaN };
+                if ((c & 1) == 0 && p.RainMmH > 0) { p.RainMmH = 0; p.Thunder = false; }   // a band is a shower, not the storm's rain
+                ApplyStorm(ref w, ref point, p);
+                w.SeaState = ViewSea(own, w.SeaState);
+                list.Add(new ScriptedWeather
+                {
+                    AtSeconds = at, Name = storm.Title(), Id = "storm " + storm.Title() + (at < closest ? " in " : " out ") + c.ToString(CultureInfo.InvariantCulture),
+                    SeaState = w.SeaState, Wind = w.Wind, Rain = w.Rain, Snow = w.Snow, Thunder = w.Lightning, Fog = w.Fog,
+                });
+            }
+        }
+        return list.OrderBy(c => c.AtSeconds).ToList();
+    }
+
+    // The storms in words for a point: METOC's outlook begins with them.
+    internal string StormOutlook(double eastNm, double northNm, double t) =>
+        string.Join(" ", storms.Select(s => s.Outlook(eastNm, northNm, t)).Where(s => s.Length > 0));
+
     // Eight compass words for a heading.
     internal static string Compass(double deg) => LocalWeatherPolicy.WindPoints[(int)Math.Round(Norm(deg) / 45) % 8];
 
@@ -669,6 +954,17 @@ internal sealed class MissionWeatherField
     {
         var parts = new List<string>();
         if (Spec.Backdrop != null) return "";
+        if (masked)
+        {
+            // Placed weather: the areas by name; the day's own share, when kept, in a word.
+            foreach (var g in Spec.Placed.GroupBy(a => a.Words()).Take(6))
+                parts.Add(g.Key + (g.Count() > 1 ? " (" + g.Count().ToString(CultureInfo.InvariantCulture) + " areas)" : "") + " in the area.");
+            if (dayKeepShower > 0 || dayKeepThunder > 0) parts.Add("Other showers about.");
+            if (dayKeepFog > 0) parts.Add("Fog banks drifting in the light winds.");
+            return string.Join(" ", parts);
+        }
+        foreach (var g in Solids.GroupBy(a => a.Words()).Take(6))
+            parts.Add(g.Key + (g.Count() > 1 ? " (" + g.Count().ToString(CultureInfo.InvariantCulture) + " areas)" : "") + " in the area.");
         if (ShowerCover > 0.005)
         {
             // The nearest of 1 in 2, 3, 4, 6 or 10.
@@ -687,6 +983,10 @@ internal sealed class MissionWeatherField
         Fronts.Count + " front" + (Fronts.Count == 1 ? "" : "s") + ", showers " + (ShowerCover * 100).ToString("0", CultureInfo.InvariantCulture) + " % cover (" +
         (ThunderShare * 100).ToString("0", CultureInfo.InvariantCulture) + " % thunder), fog " + (FogCover * 100).ToString("0", CultureInfo.InvariantCulture) + " %, " +
         Cells.Count + " cells so far, seed " + Spec.Seed.ToString(CultureInfo.InvariantCulture) +
+        string.Concat(storms.Select(s => ", " + s.Title() + " (winds to " + s.WindKn.ToString("0", CultureInfo.InvariantCulture) + " kn, gales out to " + s.GaleNm.ToString("0", CultureInfo.InvariantCulture) + " nm) " +
+            Math.Sqrt(s.East * s.East + s.North * s.North).ToString("0", CultureInfo.InvariantCulture) + " nm " + Compass(Math.Atan2(s.East, s.North) * 180 / Math.PI) + " of the map centre at first, moving " + Compass(s.TowardDeg) + " at " + s.SpeedKn.ToString("0", CultureInfo.InvariantCulture) + " kn")) +
+        (Spec.Placed.Count == 0 ? "" : ", " + Solids.Length + " placed area" + (Solids.Length == 1 ? "" : "s") + " and " + Scatters.Length + " of scattered cells from the mission's WX map symbols" +
+            (Spec.KeepDay ? " (the day's own cells kept)" : " (no other cells)")) +
         (Spec.Backdrop != null ? ", weather from the data set " + Spec.Backdrop.Grid.SourceLine + " (" + Spec.Backdrop.HoursLeft(0).ToString("0", CultureInfo.InvariantCulture) + " h from the start)" :
          Spec.Regime.Known ? ", day's weather from " + Spec.Regime.Source : ", no day's weather (fronts only)");
 
@@ -777,6 +1077,10 @@ internal static class MissionWeatherSave
         Add("Regime", s.Regime.Known ? N(s.Regime.Rain) + "|" + N(s.Regime.Thunder) + "|" + N(s.Regime.Fog) + "|" + s.Regime.Source.Replace("|", "/") : "");
         if (s.Backdrop != null && !string.IsNullOrEmpty(s.Backdrop.Grid.Path))
             Add("Grid", System.IO.Path.GetFileName(s.Backdrop.Grid.Path).Replace("|", "/") + "|" + N(s.Backdrop.StepAtZero));
+        // The storm the day sent (an author's is read from the mission's own symbols again).
+        var own = s.Storms.Where(x => !x.Placed).ToList();
+        if (own.Count > 0) Add("Storms", own.Count.ToString(CultureInfo.InvariantCulture));
+        for (int i = 0; i < own.Count; i++) Add("Storm" + (i + 1).ToString(CultureInfo.InvariantCulture), own[i].Write());
         Add("Fronts", f.Fronts.Count.ToString(CultureInfo.InvariantCulture));
         for (int i = 0; i < f.Fronts.Count; i++)
             Add("Front" + (i + 1).ToString(CultureInfo.InvariantCulture), Line(f.Fronts[i].Change, f.Fronts[i].AtSeconds));
@@ -861,6 +1165,10 @@ internal static class MissionWeatherSave
             double at = bar > 0 ? D(grid.Substring(bar + 1)) : double.NaN;
             if (!double.IsNaN(at)) { spec.GridFile = grid.Substring(0, bar); spec.GridStepAtZero = at; }
         }
+        // Saves from before 1.2.15 hold none.
+        if (int.TryParse(value("Storms"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int storms))
+            for (int i = 1; i <= Math.Min(storms, 8); i++)
+                if (MissionStorm.Read(value("Storm" + i.ToString(CultureInfo.InvariantCulture))) is MissionStorm storm) spec.Storms.Add(storm);
         if (!Changes(value, "Front", spec.Changes, out error)) return null;
         // Instants is optional: none when absent.
         if (!string.IsNullOrEmpty(value("Instants")) && !Changes(value, "Instant", spec.Instants, out error)) return null;

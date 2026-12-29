@@ -34,7 +34,11 @@ copied or edited. Four things go into a stub:
 3. Flight data corrected to public figures (review_data.FLIGHT_DATA).
 
 4. New loadouts built from loadouts the aircraft already has
-   (review_data.LOADOUTS), with English names and service-entry years.
+   (review_data.LOADOUTS), with English names and service-entry years, and the
+   stations, racks and guidance sensors some of them need
+   (review_data.UNIT_KEYS). For the F-47 Aurora (review_f47.py) these also
+   replace what the author's own loadouts carry, and DESCRIPTIONS the text
+   the encyclopedia shows.
 
 Everything is read from the collection as it is at build time (every layer
 but this pack's own output), so the next capture's author updates are carried
@@ -44,6 +48,7 @@ not answered.
 
 Usage (repo root):  python3 integration/modern-aircraft/build_pack.py
 """
+import copy
 import re
 import shutil
 import sys
@@ -56,7 +61,9 @@ sys.path.insert(0, str(ROOT / "integration"))
 sys.path.insert(0, str(HERE))
 from common.effective_ini import (_ci_files, effective, layer_roots, parse,  # noqa: E402
                                   provider_of, winning)
-from review_data import FLIGHT_DATA, LOADOUTS  # noqa: E402
+from review_data import DESCRIPTIONS, FILES, FLIGHT_DATA, LOADOUTS, UNIT_KEYS  # noqa: E402
+sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
+from own_aircraft import OWN, OWN_ROUNDS  # noqa: E402
 
 STUB_DIR = "aircraft_overwrite"
 STUB_SUFFIX = "_SEST_review"
@@ -70,7 +77,7 @@ RESERVED = ("Empty", "Ferry")   # a section NAME containing these adds the loado
 
 INFO_INI = """[Language_en]
 Name=SEST Modern Aircraft
-Description=Aircraft review for MNO. Restores loadouts another mod's patch hides (the SEST F/A-18E/F and F-35C sets after the 15 Dec U.S. Navy 2027 and F-35C Alt Loadouts updates), drops altitude steps above an aircraft's cruise altitude so the Cruise and Ceiling presets mean what they say, corrects the F-15E and F-15EX engines, weights and range basis to public figures, and adds modern loadouts (F-15E: AIM-120D-3, AIM-9X, StormBreaker, JASSM-ER; P-8A: Mk 54 and an armed patrol fit). One extend per aircraft; no author file is copied.
+Description=Aircraft review for MNO. Restores loadouts another mod's patch hides (the SEST F/A-18E/F and F-35C sets after the 15 Dec U.S. Navy 2027 and F-35C Alt Loadouts updates), drops altitude steps above an aircraft's cruise altitude so the Cruise and Ceiling presets mean what they say, corrects the F-15E and F-15EX engines, weights and range basis to public figures, and adds modern loadouts (F-15E: AIM-120D-3, AIM-9X, StormBreaker, JASSM-ER; P-8A: Mk 54 and an armed patrol fit), and brings the F-47 Aurora up to 2028 and hides the F-47A Talon and the F/A-38A Specter. One extend per aircraft; no author file is copied.
 
 [Compatibility]
 ApproximateVersion=0.9.3
@@ -89,7 +96,8 @@ def unit_files(kind):
             if not rel.startswith(kind + "/") or rel.count("/") != 1:
                 continue
             stem = rel[len(kind) + 1:-4]
-            if stem.endswith(SKIP_SUFFIXES):
+            # MNO's own-flag aliases take their base's patch (own_aircraft.py --patches).
+            if stem.endswith(SKIP_SUFFIXES) or kind == "aircraft" and stem in OWN:
                 continue
             out.add(rel)
     return sorted(out)
@@ -134,7 +142,9 @@ def ammo(aid):
     """(type, mass) of an ammunition id as the collection resolves it, or None."""
     key = aid.lower()
     if key not in _AMMO:
-        eff = effective(f"ammunition/{aid}.ini", exclude=EXCLUDE)
+        # MNO's own rounds (own_aircraft.py) may not be on disk yet: SEST_World_Campaign can build later.
+        own = OWN_ROUNDS.get(aid)
+        eff = effective(f"ammunition/{own['base'] if own else aid}.ini", exclude=EXCLUDE)
         if eff is None:
             _AMMO[key] = None
         else:
@@ -142,6 +152,7 @@ def ammo(aid):
             for sec in eff.order:
                 typ = typ or eff.get(sec, "Type")
                 mass = mass or eff.get(sec, "Mass")
+            mass = own and own["keys"].get("General", {}).get("Mass") or mass
             _AMMO[key] = ((typ or "").strip(), number(mass, 0.0))
     return _AMMO[key]
 
@@ -158,6 +169,7 @@ def build_loadout(eff, rec, problems):
     swap, setv = rec.get("swap", {}), dict(rec.get("set", {}))
     drop, keys = set(rec.get("drop", [])), rec.get("keys", {})
     out, swapped = [], 0
+    new_racks = rec.get("racks", {})
     if not any(eff.has_section(f"WeaponSystem{i}{base}") for i in range(1, n + 1)):
         problems.append(f"{where}: base loadout {base} has no sections")
         return []
@@ -170,6 +182,10 @@ def build_loadout(eff, rec, problems):
             continue
         nst = int(number(table.get("NumberOfStations"), 0))
         racks = {k[:-9].lower() for k in table if k.lower().endswith("positions")}
+        for w, rack in new_racks:
+            if w == i and rack.lower() in racks:
+                problems.append(f"{where}: WS{i} already has {rack}Positions")
+        racks |= {rack.lower() for w, rack in new_racks if w == i}
         pairs, seen = [], set()
         for k, v in (src or {}).items():
             m = re.fullmatch(r"Station(\d+)", k, re.I)
@@ -178,7 +194,10 @@ def build_loadout(eff, rec, problems):
                 if (i, st) in drop:
                     continue
                 if (i, st) in mine:
+                    swapped += mine[(i, st)] != v
                     v = mine.pop((i, st))
+                elif not v.strip():
+                    continue   # an author's empty station
                 else:
                     am, _, rack = v.partition("|")
                     new = swap.get(am.strip())
@@ -246,6 +265,18 @@ def rated_range_sections(eff, aid, spec, problems):
 
 
 # ---------------------------------------------------------------- per unit
+def with_unit_keys(eff, sections):
+    """The unit as it will be with our own keys, which win over every other file's."""
+    out = copy.copy(eff)
+    out.data = {name: dict(pairs) for name, pairs in eff.data.items()}
+    for name, keys in sections.items():
+        table = out.data.setdefault(name, {})
+        for k, v in keys.items():
+            table.pop(next((x for x in table if x.lower() == k.lower()), None), None)
+            table[k] = v
+    return out
+
+
 def review_unit(rel, recipes, problems):
     """(stub text, report entry) for one unit, or (None, None)."""
     eff = effective(rel, exclude=EXCLUDE)
@@ -256,6 +287,7 @@ def review_unit(rel, recipes, problems):
     aid = Path(eff.target).stem
     rel = f"{rel.split('/')[0]}/{Path(eff.target).name}"
     flight = FLIGHT_DATA.get(aid) if rel.startswith("aircraft/") else None
+    fitting = UNIT_KEYS.get(aid) if rel.startswith("aircraft/") else None
     notes, ws_keys, perf, extra = [], [], [], []
 
     # 1. hidden loadouts
@@ -308,6 +340,18 @@ def review_unit(rel, recipes, problems):
             problems.append(f"{aid}: fewer than two altitude steps below cruise: {alts}")
 
     # 4. new loadouts
+    racks = {}
+    for r in recipes:
+        for (w, rack), at in r.get("racks", {}).items():
+            racks.setdefault(f"WeaponSystem{w}", {})[f"{rack}Positions"] = at
+    extra += [(section, list(keys.items())) for section, keys in racks.items()]
+    if fitting:
+        reserved = {"WeaponSystems", "Performance"} & set(fitting["keys"])
+        if reserved:
+            problems.append(f"{aid}: UNIT_KEYS may not set {sorted(reserved)}, which this builder writes")
+        extra += [(sec, list(keys.items())) for sec, keys in fitting["keys"].items()]
+        notes.append("Fittings: " + fitting["why"])
+        eff = with_unit_keys(eff, fitting["keys"])
     for r in recipes:
         extra += build_loadout(eff, r, problems)
         notes.append(f"Loadout {r['key']} \"{r['name']}\": {r['why']}")
@@ -377,7 +421,7 @@ def write_review(reports):
                 if (title == "Altitude steps" and n.startswith("Altitudes")) or \
                         (title == "Loadouts restored" and n.startswith("AvailableLoadouts")) or \
                         (title == "Flight data" and n.startswith("Flight data")) or \
-                        (title == "New loadouts" and n.startswith("Loadout ")):
+                        (title == "New loadouts" and n.startswith(("Loadout ", "Fittings"))):
                     md.append(f"- {n}")
             md.append("")
     md += ["## Sources", ""]
@@ -404,9 +448,9 @@ def main():
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup:
         problems.append(f"duplicate loadout keys: {dup}")
-    for aid in FLIGHT_DATA:
+    for aid in {**FLIGHT_DATA, **UNIT_KEYS}:
         if f"aircraft/{aid}.ini".lower() not in unit_files("aircraft"):
-            problems.append(f"FLIGHT_DATA names {aid}, which no layer ships")
+            problems.append(f"FLIGHT_DATA or UNIT_KEYS names {aid}, which no layer ships")
 
     stubs, reports = {}, []
     for kind in ("aircraft", "vessels"):
@@ -419,6 +463,16 @@ def main():
                 reports.append(report)
     for rel in by_aircraft:
         problems.append(f"LOADOUTS names {rel}, which no layer ships")
+    for rel, (target, why, sections) in FILES.items():
+        theirs = effective(target, exclude=EXCLUDE)
+        gone = [s for s in sections if theirs is None or not theirs.has_section(s)]
+        if gone:
+            problems.append(f"{rel}: {target} has no section {gone} - re-check review_f47.FILES")
+        lines = [f"#!extend {target}"] + ["# " + w for w in wrap(why)]
+        lines.append("# Generated by integration/modern-aircraft/build_pack.py - edit review_f47.py.")
+        for sec, keys in sections.items():
+            lines += ["", f"[{sec}]"] + [f"{k}={v}" for k, v in keys.items()]
+        stubs[rel] = "\n".join(lines) + "\n"
     if problems:
         sys.exit("SEST Modern Aircraft: refusing to build:\n  " + "\n  ".join(problems))
 
@@ -432,9 +486,14 @@ def main():
     names += [f"{r['key']}={r['name']}" for r in LOADOUTS]
     (OUT / "language_en").mkdir(parents=True, exist_ok=True)
     (OUT / "language_en" / "loadout_names.ini").write_text("\n".join(names) + "\n", encoding="utf-8")
+    texts = ["# SEST Modern Aircraft - encyclopedia texts of the aircraft it brings up to date."]
+    for aid, (text, squadrons) in DESCRIPTIONS.items():
+        texts += [f"[{aid}]", f"DefaultDescription={text}"]
+        texts += [f"Squadron{i}Description={text}" for i in range(1, squadrons + 1)]
+    (OUT / "language_en" / "aircraft_names.ini").write_text("\n".join(texts) + "\n", encoding="utf-8")
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     write_review(reports)
-    print(f"SEST Modern Aircraft: {len(stubs)} stubs "
+    print(f"SEST Modern Aircraft: {len(reports)} stubs "
           f"({sum(1 for r in reports if r['restored'])} list repairs, "
           f"{sum(1 for r in reports if r['steps'])} altitude fixes, "
           f"{sum(1 for r in reports if r['flight'])} flight-data fixes, "

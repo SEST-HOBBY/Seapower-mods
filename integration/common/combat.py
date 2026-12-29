@@ -82,9 +82,6 @@ PROFILES = {
                          "Supply."),
     "SEST_OYQ_Integrated": (EUROMOD, "OYQ_Integrated", {},
                             "JMSDF OYQ-1: the Mogami."),
-    "SEST_CMS_SeaCeptor": (EUROMOD, "CMS_SeaCeptor", {},
-                           "a Sea Ceptor Type 23, which is the refit the old Duke-class "
-                           "mod models."),
     "SEST_CMS_Compact_Enhanced": (EUROMOD, "CMS_Compact_Enhanced", {},
                                   "a compact modern CMS: the modernised La Fayettes, Korea's "
                                   "Daegu."),

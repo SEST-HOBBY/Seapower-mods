@@ -101,6 +101,12 @@ ALLOW = {
         "dead data: the FQF-2500 magazines hold Ammunition1_Count=0 of a round "
         "no mod ships (plan_f3200a), and no weapon system references them - in "
         "the Fujian mod's file and in the PLAN Pack's Fujian alike",
+    ("ger_tornado_ids", "am_kb44"):
+        "only in the AntiArmor and AntiRunway fits, which the German Tornado does "
+        "not offer: own_aircraft.py leaves both out of its AvailableLoadouts",
+    ("ger_tornado_ids", "am_stabo"):
+        "only in the AntiArmor and AntiRunway fits, which the German Tornado does "
+        "not offer: own_aircraft.py leaves both out of its AvailableLoadouts",
     "plan_z-9d (3775128499/aircraft) loadout 'Transport'":
         "a transport fit carries no weapons by design",
 }
@@ -139,16 +145,32 @@ def unit_txt(f, depth=0):
     it, key by key (U.S. Navy 2027's usn_p8_2027 since the 29 Nov 2026
     export: three loadouts over US Naval Aviation's usn_p-8a). A key the
     file writes replaces the base's line; a new key or section is added.
-    Bases are followed four deep, as build_pack.chain_owners does."""
+    Bases are followed four deep, as build_pack.chain_owners does.
+    An own-flag aircraft (own_aircraft.py) gets its base's MNO patches written
+    again beside it. The game reads a patch before the file, so they are laid
+    over last."""
     t = txt(f)
     m = re.match(r"\s*#!alias[ \t]+(\S+)", t)
     base = winning_file(m.group(1)) if m and depth < 4 else None
     if not base:
         return t
-    head, merged = _sections(unit_txt(base, depth + 1).replace("\r\n", "\n"))
+    whole = laid_over(unit_txt(base, depth + 1), t)
+    if ROOT / "integration" in Path(f).parents:
+        for patch in sorted(Path(f).parents[1].glob(f"{Path(f).parent.name}_overwrite/{Path(f).stem}_SEST_*.ini")):
+            whole = laid_over(whole, txt(patch))
+    return whole
+
+
+def laid_over(base, t):
+    """The unit text `base` with the sections and keys of `t` over it."""
+    head, merged = _sections(base.replace("\r\n", "\n"))
     index = {name: i for i, (name, _h, _b) in enumerate(merged)}
     for name, header, body in _sections(t.replace("\r\n", "\n"))[1]:
         if name not in index:
+            # a base whose last line has no newline (am_tornado_ids_95) would
+            # otherwise run into this section's header and hide it
+            if merged and not merged[-1][2].endswith("\n"):
+                merged[-1] = (*merged[-1][:2], merged[-1][2] + "\n")
             index[name] = len(merged)
             merged.append((name, header, body if body.endswith("\n") else body + "\n"))
             continue
@@ -243,7 +265,7 @@ def channels(name):
 def weapon_blocks(text):
     """[WeaponSystem<name>] -> (name, body). Names carry hyphens: StrikeGBU-12."""
     return [(m.group(1), m.group(2)) for m in
-            re.finditer(r"^\[WeaponSystem([^\]]+)\][^\n]*\n(.*?)(?=^\[)", text, re.S | re.M)]
+            re.finditer(r"^\[WeaponSystem([^\]]+)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.S | re.M)]
 
 
 def base_of(name):
@@ -254,7 +276,7 @@ def base_of(name):
 
 def unit_sensors(text):
     out = {}
-    for m in re.finditer(r"^\[SensorSystem(\d+)\][^\n]*\n(.*?)(?=^\[)", text, re.S | re.M):
+    for m in re.finditer(r"^\[SensorSystem(\d+)\][^\n]*\n(.*?)(?=^\[|\Z)", text, re.S | re.M):
         sn = re.search(r"^SystemName=(.+)$", m.group(2), re.M)
         if sn:
             out[int(m.group(1))] = sn.group(1).strip()

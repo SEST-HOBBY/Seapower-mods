@@ -7,7 +7,7 @@
 [quote]When making your own S-400/S-300PMU battery you need to place FCR radars within its datalink range.92H6E FCR Radar for s-400 with 5nm datalink range and 30N6E2 FCR radar for S-300PMU with 1nm datalink range[/quote]  
 [b]Unit list:[/b]
 [list]
-    [*]Tu-16N air tanker [*]Mig-29A&UB (9.12)
+    [*]Tu-16N air tanker 
     [*]TU-95MA strategic bomber
     [*]1L269 jammer
     [*]S-300PMU2 complex 
@@ -17,7 +17,7 @@
     [*]D-20 howitzer 
     [*]NEWA-SC sam
     [*]Tochka SRBM
-    [*]Big Bird family radar 
+    [*]Big Bird family radars 
     [*]Kilo-887V class submarine
     [*]Projekt61 destroyer class Smetlivy variant
     [*]Igla MANPADS
@@ -49,6 +49,12 @@
     [*]Project 23130 replenishment oiler
     [*]Vishnya-class intelligence ship
     [*]Baku Cruiser
+    [*]Mig-29A&UB (9.12)
+    [*]Projekt 1174 (Mitrofan Moskalenko) 
+    [*]Geran-1 drone
+    [*]BM-30 Smerch 
+    [*]9K512 Uragan-1M
+    [*]Russian Infantry Squad (2014)
 [/list] 
 [h3]S-400[/h3]
 [img]https://i.imgur.com/ALjyWzq.jpeg[/img]
@@ -68,8 +74,8 @@
 [h3]Buk-M3[/h3]
 [img]https://i.imgur.com/pmEitff.jpeg[/img]
 
-[b]UPDATE 0.1 "TOP PLATING"[/b] [b]UPDATE 0.9 "Fulcrum"[/b]
-[b]UPDATE 0.2 "COASTLINE SENTINEL"[/b]
+[b]UPDATE 0.1 "TOP PLATING"[/b]            [b]UPDATE 0.9 "Fulcrum"[/b]
+[b]UPDATE 0.2 "COASTLINE SENTINEL"[/b]     [b]UPDATE 1.0 "Ground Forces"[/b]
 [b]UPDATE 0.3 "APEX PREDATOR"[/b]
 [b]UPDATE 0.4 "SHTURMOVIK"[/b]
 [b]UPDATE 0.5 "PROTOTYPE UBOATS"[/b]
@@ -82,3 +88,6 @@
 [b]Big thanks to RU NAVY21 team @Veronica Anatolia and @Pointinthevoid  for allowing me to use some of their assets![/b]
 [b]Big thanks to @Cellinia_Texas for allowing me to use Flanker Family![/b]
 [b]Big thanks to @xXlRelaxoO for his Anchar and Plavnik submarines![/b]
+[b]MIG-29[/b]
+[b]Author: Bohmerang MiG-29 - Fighter Jet - Free License: CC Attribution-NonCommercial-ShareAlike from Sketchfab[/b]
+[b]Changes made: Edited model to make landing gear working,removed refueling probe,added another cockpit in UB variant, converted to SEA POWER format (moving control surfaces)[/b] 

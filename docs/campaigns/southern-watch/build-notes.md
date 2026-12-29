@@ -4510,5 +4510,69 @@ PC: `MapColor.OnMapAreaActive`, not the mission's to choose), so the brief no
 longer calls it blue. Still to see: fuel given and the 21 t stop, the win in
 the circle, an F-15EX on the hose, and the default build.
 
+**The bomber that never joined** (25 December 2026, 55-minute run by the
+next-update build, beta 261216b, no orders given): RAIDER 21 flew round TEXACO
+at 620 to 695 kt for about 45 minutes and was lost, and the Hornets showed
+"Waiting to refuel (1 in line)" for more than 25 minutes. Two causes, both
+read from the game's code and the installed files:
+
+| Cause | Change |
+| --- | --- |
+| The B-21's own file (3821992229) makes it supersonic: Mach 1.25, cruise at Mach 1.21 on dry thrust. The game works out drag from those keys, so the bomber loses 0.10 m/s2 at idle at 380 kt (P-8A 0.63, Super Hornet 1.4), and the game keeps the speed brake shut while an aircraft joins (`FixedWingFlightPhysics.UpdateSpeedbrake`). It cannot slow down behind a tanker. | `integration/modern-aircraft/review_data.py` gives it the B-2's published speeds as a stand-in (550 kt, Mach 0.95, cruise Mach 0.85): 0.59 m/s2. The aircraft is the only one of MNO's 107 receivers with this fault; a test now stops the next one. |
+| The KC-30A works one system at a time, and the game gives the turn to whoever asked first, still inbound or not (`SupplySystem.UpdateActiveAerialRefuelReceiver`). The bomber on the boom held up every jet on the hoses. | RAIDER 21 starts at 30,000 ft, not 38,000, so it settles in about as long as the Hornets need. The brief says that the boom and the hoses take turns. |
+
+RAIDER 21 now starts on 12 per cent, not 10: subsonic, it burns more on the
+way home (3,070 kg and 3,670 reserve against 5,400 on board). A replica of the
+game's join rules, run on the game's own drag, thrust and speed functions,
+repeats the play test with the old figures (never behind the tanker in 60
+minutes from this mission's start) and joins with the new ones from all 18
+starting points tried round this one, in 13 to 17 minutes.
+
+**Second PC run** (25 December 2026, 1.2.7 build, beta 261216b): the bomber
+now slows down and settles beside TEXACO in 14 minutes, but it never takes
+fuel. For 13 minutes its status read "Pre-contact" while it moved between 0.13
+and 0.35 NM from her at 354 to 385 kt against her 357, then it left her by
+5 NM. The three Navy jets waited all that time behind it. The cause is not
+found. What was ruled out:
+
+| Checked | Result |
+| --- | --- |
+| The same replica, taken on through wing, astern, pre-contact and contact with the game's roll, path, throttle and control-power rules | The B-21 takes fuel from every one of 48 random starts, on anchors with 20, 40 and 60 km legs, from every holding slot, at 30 and 60 steps a second, and with its thrust setting at 0.325, 0.4, 1 and its own 3.25. The replica does not show the fault. |
+| The game's fuel and bingo rules | They do not take an aircraft off a tanker it relies on. |
+| The eleven installed code files that name the game's flight or refuelling classes, or ship with the B-21 | By their code, none changes a B-21 behind a KC-30A: the V-22's and the MQ-28's act on their own aircraft, the AC-130's on an orbit the player has ordered, J-15 Systems leaves the station to the game on this build, and the B-21's own three act on formations, lights and ejection. |
+
+So the mission no longer depends on it:
+
+- **TEXACO flies a route.** Without one a tanker with receivers booked flies
+  the game's anchor (40 km legs), and turns for nearly half of the time. She
+  now goes 12 NM north to meet the package, turns in front of it, and flies
+  about 180 NM straight and level to the middle of the recovery circle. If
+  the turns are what keeps the bomber off the boom, there are none left.
+- **RAIDER 21 joins at minute 3** (`enter=3`, now allowed for a blue aircraft
+  that relies on a tanker), so the Navy jets ask first and it can no longer
+  hold them up. The win needs TEXACO and two Navy jets, not the bomber.
+- RAIDER 21 starts on 14 per cent: 380 kg short of Darwin with its reserve,
+  and enough to wait about 20 minutes for its turn without going below it.
+
+**Third PC run** (25 December 2026, same build with this change, no orders
+given, mostly at 3x): every receiver got fuel.
+
+| Minute | Seen |
+| --- | --- |
+| 3 | RAIDER 21 on the map |
+| 10 to 11 | Two Navy jets receiving |
+| 13 | The third receiving |
+| 17 to 18 | RAIDER 21 behind the boom at 355 kt, then connected at 60 kg/s |
+| 21 | RAIDER 21 off the boom |
+| 37 | TEXACO at the circle, untouched |
+
+So the bomber takes fuel from a tanker that flies straight, and the turns of
+the anchor are the likely cause of the second run's fault. Two loose ends
+after the fuel, both corrected here and not flown yet: the Navy jets had no
+route, loitered 105 NM north of the circle and left the mission waiting for an
+order (they now fly on to the middle of the circle and wait there), and RAIDER
+21 went back north-east to its first waypoint for eight minutes (it now has one
+leg, to Tindal).
+
 Tests: `integration/campaign/test_tanker_fuel.py` (the builder's rules and
 the mission as built).

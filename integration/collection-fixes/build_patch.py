@@ -19,7 +19,7 @@ Fury's) is given SEST's own flight model and model block by an Anchor Chain
 #!extend in ammunition_overwrite/, read from integration/common/aim424.py at
 build time (build_aim424, the player's decision of 14 Oct 2026).
 
-Sixteen enemy missiles that a mod left on another weapon's model (Red Storm
+Fifteen enemy missiles that a mod left on another weapon's model (Red Storm
 Arsenal's Nasir on the game's AGM-84 Harpoon; the PLAN Submarines YJ-18, the
 Akula's Kalibr and the Tu-95's Kh-55s on the Tomahawk; and others) are drawn
 with a model of their own family that a mod or the game already ships, by one
@@ -1102,11 +1102,15 @@ def main():
     profiles, restored_profiles = build_combat_systems()
     restored, tuned, skipped, added_launchers = build_ciws()
     extended = build_extends()
+    dated = build_fit_dates()
     russian = build_russian_registrations()
+    built.extend(build_land_variants())
+    navies = build_navy_stubs()
     retargeted = build_stale_overwrites()
     clean_ammunition_overwrite()
     malice = build_aim424()
     missiles = build_missile_models()
+    dark_eagle = build_dark_eagle()
     flags = build_nation_flags()
     returned = build_stale_vanilla_files()
     built.extend(build_ford_wing_variants())
@@ -1120,6 +1124,7 @@ def main():
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     print(f"built {OUT.relative_to(ROOT)}: {len(built)} overrides - {', '.join(built)}")
     print(f"  + {len(added)} sensor definitions no mod supplied: {', '.join(added)}")
+    print(f"  + {dark_eagle}: Dark Eagle fires at land targets without a datalink")
     print(f"  + {len(radars)} radar(s) with a Role or Type the game cannot read, corrected: {', '.join(radars)}")
     print(f"  + sensors.ini: {len(e7a_restored)} section(s) taken back from the E-7A item's pre-0.9.0 copy "
           f"({', '.join(f'{n} from {k}' for k, n in sorted(e7a_sources.items()))})")
@@ -1139,11 +1144,13 @@ def main():
     for line in ciws_ladder_notice():
         print("  ! " + line)
     print(f"  + {len(extended)} hulls given a combat system by #!extend")
+    print(f"  + {len(dated)} fit(s) dated before their ship, moved to its year: {', '.join(dated)}")
     ships = [u for kind, u in russian if kind == "vessels"]
     planes = [u for kind, u in russian if kind == "aircraft"]
     print(f"  + {len(ships)} hulls and {len(planes)} aircraft registered to the Russian "
           f"Federation by #!extend Nation stubs (sections): {', '.join(ships)}; "
           f"{', '.join(planes)}")
+    print(f"  + {len(navies)} Turkish and Singapore file(s) corrected key by key: {', '.join(navies)}")
     print(f"  + nation flags: {', '.join(flags)}")
     print(f"  + {len(retargeted)} stale Euromod overwrite(s) pointed off a unit no mod ships: "
           f"{', '.join(retargeted)}")
@@ -1250,6 +1257,72 @@ STALE_VANILLA_FILES = {
         "2432 kt. It loads since the Shenyang J-11 mod (3436170138), whose copy\n"
         "outranked it, left the Workshop on 12 Nov 2026. Every R-27 carrier\n"
         "reads it."),
+    # The Soviet heavy weapons (27 Dec 2026). The Tu-95MS mod carries copies of
+    # eleven conventional game weapons from before the supply system, changed for
+    # the damage model of that time: "all munitions with VeryLarge impact size more
+    # power but Large impact size" (its own description). The game has since given
+    # them a power on the scale of their published warhead, the VeryLarge impact,
+    # armour, a measured radar size, seeker and warhead reliability and a price.
+    # The 18 Dec stat fixes cut the copies' Power to the published warhead and left
+    # the smaller impact, so these rounds hit weaker than the game means them to.
+    # The mod's own weapons (wp_as-15*, damage.ini) are not touched.
+    "ammunition/wp_as-2.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The K-10S: Power 92 with a VeryLarge impact for 153 and Large, jammed more\n"
+        "easily than later missiles as in the game, and a price."),
+    "ammunition/wp_as-4.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The Kh-22: 2,400 kn for 2,160, Power 93 with a VeryLarge impact, armour,\n"
+        "seeker and warhead reliability, and a price. Every Tu-22M and Tu-22K in the\n"
+        "game and most of the modded ones fire it."),
+    "ammunition/wp_as-4b.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The Kh-22 anti-ship variant, as wp_as-4."),
+    "ammunition/wp_as-6.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The KSR-5, as wp_as-4: armour, the slower turn and the game's price."),
+    "ammunition/wp_65-76.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The 650 mm wake homer: the game's two speed settings (35 kn to 54 nm, 50 kn\n"
+        "to 27 nm) for one, Power 94 with a VeryLarge impact, and a price."),
+    "ammunition/wp_rbk-250.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The cluster bomb: Power 16 per hit for 53, and a price."),
+    "ammunition/wp_ss-n-3.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-5/P-6/P-35 family: Power 95 with a VeryLarge impact, armour and a price."),
+    "ammunition/wp_ss-n-7.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-70 Ametist: as wp_ss-n-3."),
+    "ammunition/wp_ss-n-9.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-120 Malakhit: as wp_ss-n-3."),
+    "ammunition/wp_ss-n-12.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-500 Bazalt: groups of 16, home-on-jam, armour, evasion and the low\n"
+        "last leg the copy lacks, Power 95 with a VeryLarge impact, price and supply\n"
+        "category (SEST Replenishment put only those two back until 27 Dec 2026)."),
+    "ammunition/wp_ss-n-19.ini": (
+        ("3395022688",), "AmmoPoints",
+        "The P-700 Granit: 1,100 kn for 970, groups of 24, a 35 nm seeker with\n"
+        "home-on-jam, armour and evasion, Power 82 with a VeryLarge impact, price and\n"
+        "supply category (as wp_ss-n-12)."),
+    # Three more Russian rounds whose loaded copy is older than the game's own.
+    "ammunition/wp_aa-10a.ini": (
+        ("3416372890", "3672072359"), "ApplyKinematics",
+        "The R-27R of MIG-29A & F-16A is from before the kinematics model: 27 nm for\n"
+        "the game's 43 and no typical launch figures. The R-27ER and ET above are\n"
+        "the game's since November, so the long and the basic missile now follow\n"
+        "the same rules."),
+    "ammunition/wp_aa-11.ini": (
+        ("3416372890", "3672072359"), "TypicalFiringAlt",
+        "The R-73 of MIG-29A & F-16A is headed 'REQUIRES STATS REVISION': 10.8 nm for\n"
+        "the game's 16.2 (the published 30 km), 20 s of flight for 30, no limit on\n"
+        "turn load. Every Fulcrum and Flanker reads it."),
+    "ammunition/wp_as-14a.ini": (
+        ("3451166840",), "AmmoPoints",
+        "The SU-25 mod's Kh-29L has no AmmoPoints, Power 75 with a SemiSmall impact\n"
+        "for the game's 54 and Large (317 kg warhead)."),
     # Not a round: the game's mini-map settings. The copy is the 0.8.7 file
     # byte for byte, so it carries nothing of the mod's own and hid nothing
     # until 0.9.0 added a key to the game's.
@@ -1939,7 +2012,7 @@ def build_carried_vessel_names():
 #                         mod hull that declares no combat system.
 
 # Four aircraft mods (Tu-95MS, MORE SU24M VARIANTS, KC-135 Stratotanker,
-# Su-30SM2) each ship a 213-section copy of the game's systems/weapons.ini
+# Su-30SM2; the second and the last have left MNO since) each ship a 213-section copy of the game's systems/weapons.ini
 # whose only addition is [SA-26]; the four copies are byte-identical on every
 # shared section. The copy predates 0.8.3, so 67 of its sections differed from
 # the 0.8.3 game by keys the game ADDED (the CIWS model on AK630, MK15 and
@@ -1957,7 +2030,7 @@ def build_carried_vessel_names():
 # 13 Nov 2026 two definitions are compared by their keys, not their comments
 # (keyed): three sections the copies word differently in a comment only are
 # no longer restated.
-STALE_VANILLA_COPIES = ("3715323261", "3716049886", "3722749887", "3762023575")
+STALE_VANILLA_COPIES = ("3715323261", "3722749887", "3762023575")
 
 # The same in systems/combatsystems.ini, which 0.9.0 (11 Nov 2026) made
 # matter. Euromod's Modern Royal Australian Navy mod and Royal Australian
@@ -2149,7 +2222,6 @@ EXTENDS = {
     # profile until someone makes that call.
     "usn_cvn_nimitz_2000s": "SEST_SSDS_Carrier", "usn_cvn_nimitz_2000s_adou": "SEST_SSDS_Carrier",
     "ko_ddg-991": "SEST_AEGIS_BL9", "ko_ffg-818": "SEST_CMS_Compact_Enhanced",
-    "rn_type23_refit": "SEST_CMS_SeaCeptor",
 }
 # Mod copies of vanilla hulls that dropped vanilla's block: they get vanilla's
 # own profile, read from vanilla's file.
@@ -2188,7 +2260,17 @@ FLAG_ADDITIONS = {
     # company flag drawn for SEST (integration/common/flags.py says which
     # units fly it). nations.ini names it below the table.
     flags.MERIDIAN[0]: flags.MERIDIAN[2],
+    # Kenya joins Global Command Operations with the African navies
+    # (integration/world-sandbox/africa_antarctica.py); no mod has its flag.
+    "Kenya": "kenya",
 }
+# Flags the kept table names by path whose picture no mod in the collection
+# ships: path in the table -> gallery flag file written there. Nigeria (GCO,
+# africa_antarctica.py) has Nigeria=ui/bottom/flag_nigeria.png in the table
+# and no such file anywhere in the order, so its bases showed "flag missing".
+FLAG_PICTURES_MISSING = {"ui/bottom/flag_nigeria.png": "nigeria"}
+# Display names for nation keys the game's nations.ini does not name.
+NATION_NAMES = {"Nigeria": "Nigeria", "Kenya": "Kenya"}
 FLAG_DIR = "ui/flag/sest"
 # Operation STEADFAST LANTERN left MNO's Required Items in the update after
 # 1.2.3 (optional campaign), but its table stays the one SEST builds on: it is
@@ -2245,6 +2327,16 @@ def build_nation_flags():
                 im.convert("RGBA").resize((FLAG_SIZE_W, h), Image.LANCZOS).save(out)
             lines.append(f"{key}={FLAG_DIR}/{val}.png")
         added.append(key)
+    for rel_png, flag in FLAG_PICTURES_MISSING.items():
+        if rel_png.lower() not in {v.lower() for v in have.values()}:
+            sys.exit(f"{rel_png}: the flag table no longer names this picture - drop it from FLAG_PICTURES_MISSING")
+        if any(MODS.glob(f"*/{rel_png}")):
+            continue                    # a mod ships the picture now: theirs stands
+        out = OUT / rel_png
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(gallery / f"{flag}.png") as im:
+            h = round(im.height * FLAG_SIZE_W / im.width)
+            im.convert("RGBA").resize((FLAG_SIZE_W, h), Image.LANCZOS).save(out)
     body = m.group(1).rstrip("\n") + "\n; SEST Collection Fixes: nations used by units in the collection that had no flag,\n" \
         "; and four misspelt nation keys pointed at the flag they mean.\n" + "\n".join(lines) + "\n\n"
     header = (f"; SEST Collection Fixes: {FLAG_TABLE_KEPT if src == FLAG_TABLE_KEPT_FILE else src.parts[-4]}'s copy (the load-order winner) with\n"
@@ -2259,7 +2351,9 @@ def build_nation_flags():
         "# flags for that the game's nations.ini does not name: the Russian Federation\n"
         "# (the flag table carries Russia=; the game names only Soviet=USSR) and the\n"
         "# campaigns' antagonist (integration/common/flags.py).\n"
-        f"[Nations]\nRussia=Russian Federation\n{flags.MERIDIAN[0]}={flags.MERIDIAN[1]}\n",
+        f"[Nations]\nRussia=Russian Federation\n{flags.MERIDIAN[0]}={flags.MERIDIAN[1]}\n"
+        "# Nations of Global Command Operations the game does not name.\n"
+        + "".join(f"{key}={name}\n" for key, name in NATION_NAMES.items()),
         encoding="utf-8")
     return added
 
@@ -2650,15 +2744,16 @@ def build_airbases():
 #   unit id -> (mod, [(old line, new line, count, why)])
 BUK_LAUNCHER = "SA-26_BukM3"
 LAND_UNIT_REPAIRS = {
-    # BUK-M3 (3564792549): its TELAR and its 9A316M launcher name the shared
+    # Buk-M3 (THE REDFOR MOD, 3732654992; the BUK-M3 mod it was merged from left
+    # the Required Items on 26 Dec 2026): its TELAR and its 9A316M launcher name the shared
     # [SA-26], which KC-135 Stratotanker and MORE SU-24M VARIANTS define above
     # it with ReloadTime=0 (stale copies of the game's weapons.ini), so the
     # battery reloaded at once. Under its own name it keeps the author's 120 s
     # (ADDED_LAUNCHERS); REDFOR's 3K60 Bal keeps the shared section as it was.
-    "wp_buk-m3": ("3564792549", [
+    "wp_buk-m3": ("3732654992", [
         ("SystemName=SA-26", f"SystemName={BUK_LAUNCHER}", 1,
          "the TELAR's launcher under the Buk-M3's own name (author's 120 s reload)")]),
-    "wp_bukslave": ("3564792549", [
+    "wp_bukslave": ("3732654992", [
         ("SystemName=SA-26", f"SystemName={BUK_LAUNCHER}", 2,
          "both 9A316M launchers under the Buk-M3's own name (author's 120 s reload)")]),
     # Road Mobile ICBMs (3571718093): both trucks name ICBM_Launcher while the
@@ -2678,7 +2773,7 @@ LAND_UNIT_REPAIRS = {
 # it somebody else's copy. The build stops if the source section is gone.
 #   new section -> (mod, its section, why)
 ADDED_LAUNCHERS = {
-    BUK_LAUNCHER: ("3564792549", "SA-26",
+    BUK_LAUNCHER: ("3732654992", "SA-26",
                    "the Buk-M3's own [SA-26], ReloadTime=120, which the shared name "
                    "loses to the 0 s copies in two aircraft mods above it"),
 }
@@ -2993,8 +3088,8 @@ def aim424_laid(uid, spec, sest, nozzle, own):
 
 def clean_ammunition_overwrite():
     """Empty ammunition_overwrite/ once, before build_aim424 and
-    build_missile_models write into it. The folder is theirs alone, and each
-    leaves the other's files in place."""
+    build_missile_models write into it. The folder is theirs and
+    build_dark_eagle's alone, and each leaves the others' files in place."""
     out_dir = OUT / "ammunition_overwrite"
     if out_dir.is_dir():
         for stale in out_dir.glob("*.ini"):
@@ -3093,8 +3188,48 @@ def build_aim424():
     return done
 
 
+# ------------------------------------------ Dark Eagle: a land-attack round
+# US Army Long Range Fires (3854695894) flies its LRHW with no seeker
+# (GuidanceType=0) on radio command from the battery. The game holds such a
+# round to the launcher's radar horizon (WeaponSystemLauncher.CalculateHorizon:
+# GuidanceType None with RadioCommand), some 20 to 30 nm on the ground, and to
+# its fire control radar's view of a ship. The round's least range is 50 nm, so
+# "Target too far" is the answer for every target. Only CecMod (3835062590)
+# lifts that, and CecMod is not in MNO. Euromod's own Navy round of the same
+# glide body, usn_ircps, has no link and strikes land only: the same three keys
+# make Dark Eagle fire. Without a seeker or a link it cannot follow a ship.
+DARK_EAGLE = ("3854695894", "usa_lrhw", {
+    "General": {"CanNotAttackTypes": ("Submarine", "Vessel,Submarine")},
+    "Guidance": {"MidCourseCorrection": ("1", "0"), "LocalTerminalOnly": ("True", "False")}})
+
+
+def build_dark_eagle():
+    """ammunition_overwrite/usa_lrhw_SEST.ini. Stops the build when the author
+    changes one of the keys it sets."""
+    mod, uid, changes = DARK_EAGLE
+    rel = f"ammunition/{uid}.ini"
+    own = ini_values(read(mod, rel))
+    lines = [f"#!extend {rel}", "",
+             "# SEST Collection Fixes: Dark Eagle strikes land targets.",
+             "# Its round has no seeker and is steered by radio command, which the game",
+             "# holds to the launcher's radar horizon: below the round's 50 nm least range,",
+             "# so every launch was refused as 'Target too far'. These are the values of",
+             "# Euromod's Navy round of the same glide body (usn_ircps)."]
+    for sec, keys in changes.items():
+        lines += ["", f"[{sec}]"]
+        for key, (theirs, ours) in keys.items():
+            if own.get(key) != [theirs]:
+                sys.exit(f"{uid}: the author now has {key}={own.get(key)}, not {theirs} - "
+                         "re-check whether Dark Eagle still needs the stub")
+            lines.append(f"{key}={ours}")
+    out_dir = OUT / "ammunition_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{uid}_SEST.ini").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return uid
+
+
 # -------------------------- Enemy missiles drawn with another weapon's model
-# Sixteen enemy rounds that a mod cloned from another weapon and left on that
+# Fifteen enemy rounds that a mod cloned from another weapon and left on that
 # weapon's model: Red Storm Arsenal's Nasir flies as the game's AGM-84
 # Harpoon, the PLAN Submarines YJ-18, the Akula's Kalibr and the Tu-95's four
 # Kh-55s as the Tomahawk, the Type 004's HQ-10 as an SA-N-5 Grail, the PLAN's
@@ -3238,22 +3373,8 @@ MISSILE_MODELS = {
         why="The carrier mod drew the HQ-10, a 120 mm RAM-class point-defence SAM, as the "
             "stock SA-N-5 Grail, a shoulder-launched Strela-2M. Modern PLAN Systems' HQ-10 "
             "model is the missile's own. The Type 004 of Southern Watch D6 carries it."),
-    "wp_9m317ma": dict(
-        mod="3564792549",
-        was=dict(ResourcesFolder="weapons/wp_sa-n-7/", ResourcesRoot="wp_sa-n-7",
-                 ResourcesMesh="wp_sa-n-7", ResourcesMaterial="wp_sa-n-7_mat",
-                 BoosterEffectPosition="0,0,-0.043", InFlightEffectPosition="0,0,-0.04"),
-        donor=("3597650470", "ammunition/rfn_9m317m.ini"),
-        real="9M317MA (Buk-M3)",
-        models=dict(ResourcesFolder="assets/ammunition/9m317m/", ResourcesRoot="9m317m.obj",
-                    ResourcesMesh="9m317m", ResourcesMaterialFolder="assets/ammunition/9m317m/",
-                    ResourcesMaterial="9m317m_mat.ini", ResourcesMeshForLaunch="9m317mlaunch",
-                    ResourcesMeshSwitchTime="1.0"),
-        particles={},
-        why="The BUK-M3 mod drew its 9M317MA as the SA-N-7 (9M38), a missile two generations "
-            "older. Russian Navy 21's 9M317M model is of its own family. The Buk-M3 of "
-            "Southern Watch O7 fires it. Russian Navy 21's own rfn_9m317m never draws it in "
-            "this install (Euromod aliases and extends that id), so the mesh is unseen."),
+    # wp_9m317ma left this table on 26 Dec 2026 with the BUK-M3 mod: THE REDFOR
+    # MOD's Buk-M3 fires Euromod's wp_sa-27.
     # Carried only by enemy air groups.
     "wp_as-15": _KH55,
     "wp_as-15_antiship": _KH55,
@@ -3464,8 +3585,9 @@ def layer_index():
     # data, never a model or effect key this pack guards, and they refuse a key
     # another SEST stub sets. Reading their previous build here would make this
     # pack's guards depend on whether that output is on disk (build_all
-    # --from-scratch deletes it first, a plain run does not).
-    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling"}
+    # --from-scratch deletes it first, a plain run does not). SEST Nuclear
+    # Weapons is the same for the blast and explosion of nuclear rounds.
+    late = {"SEST_Stat_Fixes", "SEST_Aerial_Refuelling", "SEST_Nuclear_Weapons"}
     layers = [(rank.get("SEST_Integration", -1), "SEST_Integration", p)
               for p in sorted((ROOT / "integration").glob("*/SEST_*"))
               if p.is_dir() and p.parent.name != "dist" and p.name not in late]
@@ -3785,6 +3907,42 @@ def build_extends():
                 + combat.combat_block(profile, "SEST Collection Fixes"))
         (out_dir / f"{uid}_CombatSystems_SEST.ini").write_text(body, encoding="utf-8")
         built.append(uid)
+    return built
+
+
+# A fit dated decades before its ship. The Hypersonic Waverider Suite's Los
+# Angeles (Block 111E) enters service in 2028 (its variants file), and its
+# "Late" fit still carries the 1985 of the boat it was copied from, so Global
+# Command Operations lists a 2028 boat with a 1985 version (a player's report,
+# 26 Dec 2026). One key, by #!extend; nothing else of the author's changes.
+# {unit: (mod, fit, the author's year, the ship's year)}
+FIT_DATES = {
+    "usn_ssn_los_angeles_111e": ("3856830765", "Late", 1985, 2028),
+}
+
+
+def build_fit_dates():
+    """vessels_overwrite/<id>_fit_dates_SEST.ini for every ship in FIT_DATES."""
+    out_dir = OUT / "vessels_overwrite"
+    for stale in out_dir.glob("*_fit_dates_SEST.ini"):
+        stale.unlink()
+    built = []
+    for uid, (mod, fit, was, year) in sorted(FIT_DATES.items()):
+        folder = MODS / mod / "vessels"
+        dated = re.findall(rf"^LoadoutDate_{fit}\s*=\s*(\d{{4}})", read_file(folder / f"{uid}.ini"), re.M)
+        if dated != [str(was)]:
+            print(f"  {uid}: its author now dates the {fit} fit {', '.join(dated) or 'not at all'} - "
+                  "no patch written; drop it from FIT_DATES")
+            continue
+        service = {int(y) for y in re.findall(r"^ServiceDate\s*=\s*(\d{4})", read_file(folder / f"{uid}_variants.ini"), re.M)}
+        if service != {year}:
+            sys.exit(f"{uid}: {mod} now gives it service from {sorted(service)}, not {year} - re-check FIT_DATES")
+        (out_dir / f"{uid}_fit_dates_SEST.ini").write_text(
+            f"#!extend vessels/{uid}.ini\n\n"
+            f"# SEST Collection Fixes: {mod} dates this ship's {fit} fit {was}, but the ship\n"
+            f"# enters service in {year}. The fit's year only.\n"
+            f"[WeaponSystems]\nLoadoutDate_{fit}={year}\n", encoding="utf-8")
+        built.append(f"{uid} ({fit}, {was} to {year})")
     return built
 
 
@@ -4134,7 +4292,6 @@ RU_AIRCRAFT_LEFT_SOVIET = {
     "wp_p_42_rldn_98": "Red Storm Arsenal's '98 world: a fictional type",
     "wp_perun_satellite": "a fictional orbital weapon (ServiceDate 2030)",
     "wp_su-24mp": "the Su-24MP, a Cold War designation (1983)",
-    "wp_su-24sm3": "its own text: 'Fictional modern variant of Su-24M'",
     "wp_su-25": "the Su-25, a Cold War type",
     "wp_su-27": "the Su-27P, a Cold War designation (ServiceDate 1985)",
     "wp_su_27p": "the Su-27P, a Cold War designation (ServiceDate 1985)",
@@ -4322,6 +4479,111 @@ def ru_stub(kind, uid, wanted, why, rest, extended, rostered):
     return name, "\n".join(lines) + "\n", chosen
 
 
+# ------------------------------------------------ Turkiye and Singapore navies
+# Euromod - Turkiye Navy (3857585294) and Euromod - Singapore Navy (3855121987),
+# taken in on 26 Dec 2026. Their hulls work, but a few keys are slips the
+# files themselves show. Each is set by an #!extend stub, key by key: nothing of
+# the authors' is copied, and each stub is pinned to the text it corrects, so
+# an author's own fix makes the build leave that key to them (common/drift.py).
+#   target -> (mod, note, [(section, key, the author's value, SEST's value, why)])
+NAVY_KEYS = {
+    "vessels/tcg_Istanbul_variants.ini": (
+        "3857585294",
+        "The game, its flag and MNO's world campaign call the nation Turkey. The class's next two "
+        "ships, Izmir (F-516) and Izmit (F-517), were both on sea trials in 2026; 2027 is MNO's "
+        "assumption for their entry into service.",
+        [("General", "NumberOfVariants", "1", "3", "Izmir and Izmit beside Istanbul"),
+         ("Default", "Nation", "Turkiye", "Turkey", "the game's key"),
+         ("Variant1", "Nation", "Turkiye", "Turkey", "the game's key")]),
+    "vessels/rsn_independence.ini": (
+        "3855121987",
+        "The file is the Formidable frigate's with one radar fewer. The class's search radar is the "
+        "Thales NS100 (https://en.wikipedia.org/wiki/Independence-class_littoral_mission_vessel).",
+        [("General", "Name", "Istanbul Class", "Independence Class", "another ship's name"),
+         ("SensorSystem4", "SystemName", "Herakles", "eu_ns100", "the frigates' radar"),
+         ("WeaponSystem1", "AssociatedSensors", "SensorSystem2,SensorSystem3,SensorSystem8",
+          "SensorSystem4,SensorSystem5,SensorSystem6,SensorSystem12",
+          "the gun was tied to the two navigation radars and the sonar, not to its directors"),
+         ("WeaponSystem1", "FiringArcs", "40,-40", "-120,120",
+          "a stern mount's arc on a bow gun: it could not fire ahead"),
+         ("WeaponSystem1", "RestAngles", "180", "0", "the barrel rested over the bridge"),
+         ("WeaponSystem2", "AssociatedSensors", "SensorSystem5,SensorSystem6,SensorSystem8",
+          "SensorSystem4,SensorSystem5,SensorSystem6",
+          "the Formidable's list, one place out: it left out the main radar and named the sonar")]),
+    # Two units that borrowed a part of a Royal Navy mod its author has retired
+    # ([OLD], out of MNO's required list in 1.2.14).
+    "vessels/bra_type22b12.ini": (
+        "3678767059",
+        "Her search radar was defined only by the Workshop item Royal Navy Type 23 'Duke Class' "
+        "Frigate [OLD] (3378409795), which MNO no longer requires. The game's own Broadsword, the "
+        "class she was bought from, has the same radar under this name.",
+        [("SensorSystem2", "SystemName", "Type968", "Type967_968", "the game's name for the radar")]),
+    "aircraft/de_sea_lynx_mk88.ini": (
+        "3455931957",
+        "Its sonobuoy was defined only by the Workshop item Royal Navy Westland Lynx HAS.3 Kitbash "
+        "[OLD] (3373356293), which MNO no longer requires. The Euromod's SSQ-904 is the same kind of "
+        "passive buoy.",
+        [("WeaponSystem1Empty", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the Euromod's buoy"),
+         ("WeaponSystem1ASW", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same"),
+         ("WeaponSystem1AntiShip", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same")]),
+}
+# Variants a hull's file does not have, copied key for key from its [Variant1]
+# but for the year: target -> [(section, ServiceDate)].
+NAVY_VARIANTS = {"vessels/tcg_Istanbul_variants.ini": [("Variant2", "2027"), ("Variant3", "2027")]}
+NAVY_STUB_SUFFIX = "_navy_SEST.ini"
+
+
+def build_navy_stubs():
+    """<kind>_overwrite/<uid>_navy_SEST.ini for NAVY_KEYS."""
+    for kind in ("vessels", "aircraft"):
+        (OUT / f"{kind}_overwrite").mkdir(parents=True, exist_ok=True)
+        for stale in (OUT / f"{kind}_overwrite").glob(f"*{NAVY_STUB_SUFFIX}"):
+            stale.unlink()
+    made = []
+    for rel, (mod, note, rows) in NAVY_KEYS.items():
+        if top_provider(rel) != mod:
+            drift.skip("SEST_Collection_Fixes", rel, f"{mod} is no longer the mod the game reads it from")
+            continue
+        sections = ini_sections(read(mod, rel).replace("\r\n", "\n"))
+        bodies = {name: body for name, _head, body in sections}
+
+        def value(section, key):
+            m = re.search(rf"^[ \t]*{re.escape(key)}[ \t]*=([^\n]*)", bodies.get(section, ""), re.M)
+            return re.split(r"//|#|;", m.group(1), maxsplit=1)[0].strip() if m else None
+
+        keep, notes = {}, []
+        for section, key, theirs, ours, why in rows:
+            now = value(section, key)
+            if now != theirs:
+                drift.skip("SEST_Collection_Fixes", f"{rel} [{section}] {key}",
+                           f"the author now has {now!r}, not {theirs!r}")
+                continue
+            keep.setdefault(section, []).append(f"{key}={ours}")
+            notes.append(f"[{section}] {key}: {theirs} -> {ours}: {why}.")
+        for section, year in NAVY_VARIANTS.get(rel, ()):
+            if section in bodies or "General" not in keep:
+                continue                    # the author has that ship now
+            lines = [ln.split("//")[0].strip() for ln in bodies["Variant1"].splitlines()]
+            keep[section] = ["Nation=Turkey" if ln.startswith("Nation=") else
+                             f"ServiceDate={year}" if ln.startswith("ServiceDate=") else ln
+                             for ln in lines if "=" in ln]
+        if not keep:
+            continue
+        lines = [f"#!extend {rel}"]
+        uid = Path(rel).stem
+        for text in [f"SEST Collection Fixes - {uid}. {note}", *notes,
+                     f"Every other key, the file and its credit stay {mod_title(mod)}'s."]:
+            lines += textwrap.wrap(text, 76, initial_indent="# ", subsequent_indent="# ",
+                                   break_on_hyphens=False, break_long_words=False)
+        # In the file's order: the game lists variants as it first meets them.
+        order = [n for n in bodies if n in keep] + [n for n in keep if n not in bodies]
+        for section in order:
+            lines += ["", f"[{section}]"] + keep[section]
+        (OUT / f"{Path(rel).parts[0]}_overwrite" / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        made.append(uid)
+    return made
+
+
 def build_russian_registrations():
     """vessels_overwrite/<uid>_variants_RU_SEST.ini for every hull in
     RU_REREGISTER and RU_BY_SECTION, and aircraft_overwrite/<uid>_squadrons_
@@ -4356,6 +4618,49 @@ def build_russian_registrations():
         name, text, chosen = stub
         (OUT / RU_KINDS[kind][1] / name).write_text(text, encoding="utf-8")
         built.append((kind, f"{uid} ({len(chosen)})"))
+    return built
+
+
+# Land units whose variants file the game cannot use as its author wrote it.
+#   uid -> (the variants the file holds, the nation key it writes, the game's
+#           key, the year it enters service, why)
+LAND_VARIANTS = {
+    "ru_rs28_sarmat_silo": (1, "RU", "Russia", 2023,
+                            "it has no [General] NumberOfVariants and no [Default], so the game lists no "
+                            "variant (the after action report shows MISSING TEXT), and no game file has a "
+                            "nation RU"),
+}
+
+
+def build_land_variants():
+    """land_units_overwrite/<uid>_variants_RU_SEST.ini: the [General] and
+    [Default] the game needs, and one Nation= per variant; the author's file
+    is not copied."""
+    out_dir = OUT / "land_units_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob(f"*{RU_STUB_SUFFIX}"):
+        stale.unlink()
+    built = []
+    for uid, (count, wrong, right, year, why) in LAND_VARIANTS.items():
+        rel = f"land_units/{uid}_variants.ini"
+        mod = top_provider(rel)
+        if mod == "_vanilla/original":
+            drift.skip("SEST_Collection_Fixes", uid, f"no mod ships {rel} any more (variants)")
+            continue
+        text = read(mod, rel).replace("\r\n", "\n")
+        sections = [name for name, _head, _body in ini_sections(text)]
+        if sections != [f"Variant{n}" for n in range(1, count + 1)] or any(
+                section_nation(text, name) != wrong for name in sections):
+            sys.exit(f"{uid}: {mod}'s {rel} has changed (sections {', '.join(sections)}) - re-check LAND_VARIANTS")
+        note = (f"SEST Collection Fixes - {uid}: {mod_title(mod)} ({mod}). In its variants file {why}. "
+                "Only the missing keys and Nation are set; the file stays the author's.")
+        lines = [f"#!extend {rel}"] + textwrap.wrap(note, 76, initial_indent="# ", subsequent_indent="# ",
+                                                    break_on_hyphens=False)
+        lines += ["", "[General]", f"NumberOfVariants={count}"]
+        for name in ["Default", *sections]:
+            lines += ["", f"[{name}]", f"Nation={right}", f"ServiceDate={year}"]
+        (out_dir / f"{uid}{RU_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        built.append(uid)
     return built
 
 

@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "hangardoors",
+  "shader": "Marmoset/Bumped Specular IBL",
+  "ao_in_diffuse": true,
+  "source": "hangar_door_right_1, hangar_door_right_2, hangar_door_right_3, hangar_door_right_4, hangar_door_left_1, hangar_door_left_2, hangar_door_left_3, hangar_door_left_4",
+  "size": [
+    1024,
+    1024
+  ],
+  "texture_root": "assets/ships/ger_F127/",
+  "specular_alpha": "1 - roughness",
+  "normal": "tangent RGB, +Y, linear data",
+  "scope": "Opaque Principled materials; spec/gloss approximation"
+}
