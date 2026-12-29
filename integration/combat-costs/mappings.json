@@ -565,6 +565,21 @@
       "target": "spa_cal_03in",
       "source": "usa_cal_03in",
       "basis": "7.62mm machine-gun round of the HA-200 and HA-220: same calibre as usa_cal_03in; author gun762 model estimate"
+    },
+    {
+      "target": "wp_9m114_shturm-s",
+      "source": "wp_9m114",
+      "basis": "Shturm-S: the ground-launched 9M114 of the 9P149, the same missile"
+    },
+    {
+      "target": "wp_cal_762mm_pkt",
+      "source": "ger_cal_762",
+      "basis": "7.62 mm vehicle machine gun round (PKT): the 7.62 mm price"
+    },
+    {
+      "target": "ger_f127_hel",
+      "source": "ger_HEL",
+      "basis": "The F127's laser: its author's German laser price per shot"
     }
   ],
   "aircraft": [
@@ -6948,6 +6963,11 @@
       "target": "ger_ffg_MEKO_A-400_AMD",
       "source": "ger_ffg_f127",
       "basis": "The F127 as first designed (MEKO A-400 AMD), kept by its author beside the rebuilt F127: the author's F127 price"
+    },
+    {
+      "target": "wp_ssgn_oscar2_949am",
+      "source": "wp_ssgn_oscar2",
+      "basis": "Project 949AM, the Oscar II refitted with P-800: the Oscar II price; the refit itself is not priced"
     }
   ],
   "land": [
