@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2663 | 2663 | 2663 |
+| weapon | 2662 | 2662 | 2662 |
 | vessel | 1152 | 1152 | 1152 |
 | aircraft | 1070 | 1070 | 1070 |
-| land | 631 | 631 | 631 |
+| land | 629 | 629 | 629 |
 
-Preserved 7863 pre-existing usable price fields. Filled 3169 missing fields. No acquisition-point field was used as USD.
+Preserved 7863 pre-existing usable price fields. Filled 3163 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1147,7 +1147,6 @@ Preserved 7863 pre-existing usable price fields. Filled 3169 missing fields. No 
 | `rn_cal_20mm` | Gun | 3.6 | 31 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_cal_30mm` | Gun | 7.2 | 62 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_cal_30mm_gcm` | Gun | 7.2 | 62 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `rn_cal_76mm_l23a1` | Gun | 2500 | 2500 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `rn_cal_84mm` | Gun | 190 | 2100 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_cp123` | Bomb | 500 | 2400 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_dc_mk11` | ASW | 1800 | 9500 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -5226,11 +5225,9 @@ Preserved 7863 pre-existing usable price fields. Filled 3169 missing fields. No 
 | `ran_pt_boats_docks_small` | Port | 200000000 | 200000000 | historical: rough model (abstract port's fixed infrastructure replacement proxy, excluding ships and cargo); current: rough model (abstract port's fixed infrastructure replacement proxy, excluding ships and cargo) | counted |
 | `ran_small_base` | Airbase | 50000000 | 50000000 | historical: rough model (small airfield fixed infrastructure replacement proxy; inventory excluded); current: rough model (small airfield fixed infrastructure replacement proxy; inventory excluded) | counted |
 | `ran_small_base_late` | Airbase | 50000000 | 50000000 | historical: rough model (small airfield fixed infrastructure replacement proxy; inventory excluded); current: rough model (small airfield fixed infrastructure replacement proxy; inventory excluded) | counted |
-| `rn_lt_scorpion` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `rn_mbt_chieftain` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `rn_mbt_mk13` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
 | `rn_mbt_mk5-1` | Vehicle | 1000000 | 1000000 | historical: rough model (generic mobile military platform hardware proxy, excluding ammunition); current: rough model (generic mobile military platform hardware proxy, excluding ammunition) | counted |
-| `rn_sam_tracked_rapier` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
 | `ru_50n6` | Radar | 25000000 | 25000000 | historical: rough model (one radar installation/vehicle hardware proxy, not the whole defence system); current: rough model (one radar installation/vehicle hardware proxy, not the whole defence system) | counted |
 | `ru_rs28_sarmat_silo` | Missile site | 20000000 | 20000000 | historical: rough model (one missile launch platform/site, excluding separately costed missiles); current: rough model (one missile launch platform/site, excluding separately costed missiles) | counted |
 | `ru_spaa_mt-lb_sosna` | SAM platform | 12000000 | 12000000 | historical: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded); current: rough model (one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded) | counted |
