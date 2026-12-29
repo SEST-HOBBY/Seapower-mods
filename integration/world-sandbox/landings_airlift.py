@@ -115,11 +115,13 @@ TRANSPORTS = {
     "Spain": "spa_a400m_airdroop-para", "Belgium": "bel_a400m_airdroop-para",
     "Turkey": "tur_a400m_airdroop-para", "Indonesia": "ind_a400m_airdroop-para",
     "Iran": "ir_il-76md",
+    # Greece's own C-130H, of 356 Mira (Modern Hellenic Air Force, 27 Dec 2026).
+    "Greece": "haf_c-130h",
     # The Navy reserve's logistics squadrons fly it, and most allies a C-130.
     # Not the KC-130J: DCM takes every squadron of a transport type into the
     # airlift, and GCO's KC-130Js are tankers ("tankers" in campaign.json).
     **{n: "usmc_kc-130t" for n in (
-        "US", "Australia", "Brazil", "Canada", "Chile", "Denmark", "Egypt", "Greece", "India", "Israel", "Italy",
+        "US", "Australia", "Brazil", "Canada", "Chile", "Denmark", "Egypt", "India", "Israel", "Italy",
         "Japan", "Kuwait", "Netherlands", "NewZealand", "Norway", "Philippines", "Poland", "Qatar", "RoC", "Saudi",
         "Singapore", "South_Korea", "Sweden", "Thailand", "UAE")},
     # North Korea and Pakistan fly the Il-76 family. Vietnam's An-26s are not in

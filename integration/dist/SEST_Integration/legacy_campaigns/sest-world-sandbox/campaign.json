@@ -3579,6 +3579,24 @@
       ]
     },
     {
+      "name": "Tanagra Air Base EMB-145H Erieye (Hellenic Air Force)",
+      "side": "blue",
+      "base": "home_grc_tanagra",
+      "type": "Air",
+      "units": [
+        "haf_emb-145h x2"
+      ]
+    },
+    {
+      "name": "Tanagra Air Base AS 332C1 Super Puma (Hellenic Air Force)",
+      "side": "blue",
+      "base": "home_grc_tanagra",
+      "type": "Air",
+      "units": [
+        "haf_as-332c1 x2"
+      ]
+    },
+    {
       "name": "Araxos Air Base (116th Combat Wing) F-16 Viper (Hellenic Air Force)",
       "side": "blue",
       "base": "home_grc_araxos",
@@ -7115,6 +7133,8 @@
     "ger_ffg_f125_MLU": 173,
     "ger_fsg_k130_batch2": 79,
     "ger_ssk_type_212a_batch1": 79,
+    "haf_as-332c1": 37,
+    "haf_emb-145h": 389,
     "haf_f-16c_viper": 110,
     "haf_mirage_2000-5": 110,
     "haf_rafale": 125,
@@ -7448,6 +7468,8 @@
     "gre_m2kbg": 75,
     "gre_m2keg": 75,
     "gre_nh90_tth": 68,
+    "haf_c-130h": 46,
+    "haf_c-27j": 37,
     "haf_f-16c-bl50": 110,
     "haf_f-16c-bl52plus": 110,
     "haf_f-16c_b30": 110,
@@ -15773,6 +15795,27 @@
       "aircraft": true
     },
     {
+      "unit": "haf_as-332c1",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_c-130h",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_c-27j",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "haf_f-16c-bl50",
       "side": "blue",
       "nation": "Greece",
@@ -15875,6 +15918,13 @@
       "side": "blue",
       "nation": "Greece",
       "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "haf_emb-145h",
+      "side": "blue",
+      "nation": "Greece",
+      "tier": 1,
       "aircraft": true
     },
     {

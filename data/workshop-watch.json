@@ -11295,6 +11295,42 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/haf_as-332c1": {
+   "unit": "haf_as-332c1",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_c-130h": {
+   "unit": "haf_c-130h",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_c-27j": {
+   "unit": "haf_c-27j",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/haf_emb-145h": {
+   "unit": "haf_emb-145h",
+   "supplier": "3863050647",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/haf_mirage_2000-5": {
    "unit": "haf_mirage_2000-5",
    "supplier": "3863050647",
@@ -21250,8 +21286,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3728,
-  "units_from_required_items": 2112,
+  "units_named": 3732,
+  "units_from_required_items": 2116,
   "names_that_are_not_units": 211,
   "suppliers": 192
  },
