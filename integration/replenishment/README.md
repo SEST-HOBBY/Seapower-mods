@@ -111,6 +111,21 @@ ships. `tools/check_pack_fidelity.py` re-renders each fitting and requires the s
 the built files and that the handoff leaves each clone no supply section of this pack's. Not
 yet run in game: that needs [CT] UNREP running, which 0.2.20 does on 261116 only.
 
+### Which ammunition pool a mod's round comes from
+
+[CT] UNREP hands ammunition out of pools (`[UNREPAmmoPools]`) and only for a round whose pool
+it knows. The regular item (0.2.20, the default game version) knows the game's own rounds; the
+beta item works a pool out from a round's `Type`, `TargetType`, `Mass` and `AmmoPoints`, and
+has none where the file leaves one out. Both read `UNREPAmmoPool` from the round's `[General]`
+first, the key AGM-114's notes give mod authors. `common/unrep_rounds.py` picks the pool for
+every mod round a ship carries and writes one `#!extend` file per pool
+(`ammunition_overwrite/<pool>_UNREP_SEST.ini`) naming its rounds: that key, nothing else. The
+game ignores it.
+
+Ballistic missiles get a pool no ship carries, so a surfaced submarine is never handed one,
+and the four launchers of theirs that `reload-at-sea` reached are set to `False` in SEST
+Collection Fixes (`<hull>_NoReload_SEST.ini`), which the rule and MNO Runtime both respect.
+
 ## Why RE-power's ships still can't pass an anti-ship missile
 
 RE-power's own description says it: *"Most guns and AA missiles can be replenished without
@@ -193,7 +208,8 @@ reaches the player with the flag still on it, and MNO Runtime applies the same r
 time to hulls of mods this build has never seen.
 
 On the 22 Dec 2026 export: **3 035 launchers on 520 hulls** - 2 951 on 508 hulls by patch
-(52 mods and two MNO packs), 84 on the 12 hulls this pack still ships whole (its supply ships
+(52 mods and two MNO packs; 505 hulls since 29 Dec 2026, when three ballistic-missile
+submarines were taken out), 84 on the 12 hulls this pack still ships whole (its supply ships
 and the hulls with a broken store reference, below). The 508th, `usn_cg_steelfin`, takes its
 launchers from the game's Bunker Hill with a `#!copy` line and has been reached since the
 model reads that line. A hull is shipped whole only when it
