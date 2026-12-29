@@ -183,10 +183,13 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((len(faces), len(navies)), (308, 44))
         self.assertIn("gco_commanders/mno_rsn", navies)
 
-    def test_the_russian_airbase_has_its_new_aircraft(self):
+    def test_the_russian_airbase_is_mnos_own(self):
+        # 1.2.16 shipped the author's list with wp_il-20m and wp_a40, two aircraft
+        # no required mod has. Since 28 Dec 2026 the base is MNO's (integration/own-units).
         text = (ROOT / "integration/dist/SEST_Integration/land_units/wp_airbase_modern.ini").read_text(encoding="utf-8")
-        self.assertIn("wp_il-20m=Default,2", text)
-        self.assertIn("wp_a40=Default,4", text)
+        self.assertIn("#!alias land_units/wp_airbase_1.ini", text)
+        self.assertIn("wp_il-38=Squadron1,4", text)
+        self.assertNotIn("wp_il-20m", text)
 
     def test_every_file_but_the_plugins_rebuilds_from_this_checkout(self):
         for name, digest in self.files.items():

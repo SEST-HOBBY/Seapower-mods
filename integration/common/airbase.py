@@ -11,7 +11,8 @@ fly them from are byte-for-byte the game's own large-base geometry with new
       Airbase, 96 aircraft, 48 ground crews, 96 park slots) carrying 220
       aircraft on 40 crews and 80 slots: more than twice the aircraft,
       fewer crews to ready them, through the same seven plane pads and two
-      runway launch points.
+      runway launch points. Since 28 Dec 2026 it is MNO's own unit on the same
+      game base (integration/own-units), which runs through this rule too.
   plaaf_airlift_airbase (3782020901) = vanilla wp_large_pvo_airbase with the
       SpawnInterval, GroundCrewCount and DeckParkSlots lines deleted, so the
       game's defaults - whatever they are - pace a 192-aircraft base. The

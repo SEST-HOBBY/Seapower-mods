@@ -137,11 +137,22 @@ def firm_ground(lat, lon, avoid=(), spacing_nm=SPACING_NM):
 
 @functools.lru_cache(maxsize=None)
 def land_unit(ty):
-    """(LandUnitSubType, BottomArea in m2, unit file text) of a land unit type."""
-    f = winning_file(f"land_units/{ty}.ini")
-    if f is None:
+    """(LandUnitSubType, BottomArea in m2, unit file text) of a land unit type.
+
+    A file that starts with #!alias carries only what differs from its base, so
+    the base's text follows its own: the first value of a key wins, as in game."""
+    text, rel, seen = "", f"land_units/{ty}.ini", set()
+    while rel and rel not in seen:
+        seen.add(rel)
+        f = winning_file(rel)
+        if f is None:
+            break
+        part = f.read_text(encoding="utf-8", errors="replace")
+        text += part.rstrip("\n") + "\n"
+        base = re.search(r"^#!alias\s+(\S+)", part, re.M)
+        rel = base.group(1) if base else None
+    if not text:
         return "", 0, ""
-    text = f.read_text(encoding="utf-8", errors="replace")
     sub = re.search(r"^LandUnitSubType=(\w+)", text, re.M)
     area = re.search(r"^BottomArea=(\d+)", text, re.M)
     return (sub.group(1) if sub else ""), (int(area.group(1)) if area else 0), text

@@ -60,6 +60,7 @@ Global Command Operations has 275 bases, 392 forces and 67 patrols and land fron
 | Nuclear missiles ashore in GCO | F11 on the campaign map, Nuclear: the silos and mobile launchers of the United States, Russia and China, locked like the submarines' missiles until the war escalates; then choose site, target and number and press Launch twice; in a Career they come with the rank of admiral |
 | First nuclear use by rank | In a GCO Career, the rank that commands the theatre may release our nuclear missiles before the enemy uses his: F11, Nuclear, Release, two presses (`NuclearFirstUseRank`) |
 | Strikes on missile sites | Aircraft with a strike loadout, land-attack missiles and nuclear missiles can strike the enemy's silos and launchers from the same menus as a base: missiles there are destroyed and the rest cannot be fired for up to 48 hours. The enemy does the same to ours |
+| MNO's own modern air bases and S-500 | The modern American, Chinese and Russian air bases and the S-500 battery are MNO's own units on the game's models, with air groups of the 2020s and every loadout open. Missions and saved games keep them under the same names | Both, not yet played |
 | Learn GCO | Tutorial on GCO's first page: 14 lessons off Crete, one order at a time, then the whole war. It has its own saved games. Needs Dynamic Campaign Mod 1.0.7 |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |

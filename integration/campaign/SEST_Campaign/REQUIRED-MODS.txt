@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-163 mods. Each supplies a file a mission names directly - by
+159 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -115,10 +115,7 @@ Workshop id   supplies                         mod
 3659742367    a unit a mission places          MiG-35 Fulcrum-F (米格-35 支点-F)
 3513571010    a unit a mission places          Mil Mi-24 Hind
 3841089493    a unit a mission places          Mil Mi-26 Halo
-3631042692    a hull variant in use            Modern Chinese Airbase (Large)
 3775128499    a unit a mission places          Modern PLAN Systems
-3629269283    a hull variant in use            Modern Russian Airbase (Large)
-3592460366    a unit a mission places          Modern US Airbase
 3390330875    a unit a mission places          Modern US Navy
 3456859157    a hull variant in use            Mogami-class Frigate
 3485917612    a unit a mission places          Moloti's Armed Merchantmen
@@ -150,7 +147,6 @@ Workshop id   supplies                         mod
 3597650470    a unit a mission places          Russian Navy 21
 3468260539    a unit a mission places          Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
 3524446392    a unit a mission places          S-350 Vityaz
-3496055699    a unit a mission places          S-500
 3392434750    a unit a mission places          SA-21/S-400 SAM
 3673250557    a unit a mission places          SAAB AEW&C PACK
 3437105712    a unit a mission places          SAM Pack
@@ -201,7 +197,7 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (20), and left in the order
+Also enabled while this was built (24), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
@@ -215,10 +211,14 @@ by something above them. The campaign does not call for them.
 3847479552    library                          DCM: Expanded Ground Forces
 3813157776    library                          Dynamic Campaign Mod
 3790594162    library                          Identify Expanded
+3631042692    shadowed                         Modern Chinese Airbase (Large)
+3629269283    shadowed                         Modern Russian Airbase (Large)
+3592460366    shadowed                         Modern US Airbase
 3432592449    shadowed                         Nimitz Expanded
 3843688859    library                          R.A.T.S. Rigging
 3833019654    library                          R.A.T.S. Sensor Views
 3796706214    library                          Real photos of airplanes and helicopters
+3496055699    shadowed                         S-500
 3826396311    library                          Sea Power Pop-Out Windows
 3826122523    library                          Sea Power Topographic Map
 3822119548    library                          Sensor View
@@ -292,6 +292,7 @@ to; the repository also builds each of them on its own.
 (local)       library                          SEST Modern Aircraft
 (local)       library                          SEST Name Fixes
 (local)       library                          SEST Nuclear Weapons
+(local)       unit                             SEST Own Units
 (local)       unit                             SEST RAAF Bases
 (local)       unit                             SEST RAAF F-35A JATM
 (local)       unit                             SEST RAAF Wedgetail

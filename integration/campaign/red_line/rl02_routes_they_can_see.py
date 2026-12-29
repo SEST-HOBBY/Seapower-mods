@@ -104,7 +104,7 @@ MISSION = dict(
           weapons="Hold", route=[(-0.62, 136.00, 0)], telegraph=3),
         U("blue", "modern-plan-systems", "plan_y-9fq", "mpa", alt=8000, weapons="Tight",
           loadout="ASW", slot="Recon"),
-        U("blue", "modern-chinese-airbase", "pla_airbase_modern", "field",
+        U("blue", "SEST_Own_Units", "pla_airbase_modern", "field",
           name="Enclave field (PLAAF detachment)", weapons="Hold"),
         U("red", "modern-us-navy", "usn_ssn_virginia_block2", "red_sub", variant="Variant6",
           name="Contact GOLF", depth="belowlayer", weapons="Hold", radars="False",

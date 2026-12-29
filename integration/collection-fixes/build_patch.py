@@ -2669,10 +2669,9 @@ MOD_NAMES = {"3629144864": "Euromod Main Pack", "3606774881": "U.S. Navy 2027 Ca
 # no longer wins the file, so the retune is never applied to a copy the game
 # does not load.
 #   unit id -> the mod whose file is retuned
+# The modern Chinese and Russian bases are MNO's own (integration/own-units).
 AIRBASE_RETUNE = {
-    "pla_airbase_modern": "3631042692",     # Modern Chinese Airbase
     "plaaf_airlift_airbase": "3782020901",  # PLAAF airlift base (Y-20, KJ-3000)
-    "wp_airbase_modern": "3629269283",      # Modern Russian airbase (Biak)
     "china_large_airbase": "3413868677",    # Modern PLAN Systems' large base
     "usa_airbase": "3413868677",            # the US base the NF missions use
 }
@@ -4526,6 +4525,13 @@ NAVY_KEYS = {
         [("WeaponSystem1Empty", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the Euromod's buoy"),
          ("WeaponSystem1ASW", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same"),
          ("WeaponSystem1AntiShip", "Station5", "rn_jezebel|Sonobuoys", "rn_ssq-904|Sonobuoys", "the same")]),
+    # The J-16 of MNO's own Chinese air base (integration/own-units).
+    "aircraft/plaaf_j-16.ini": (
+        "3812111085",
+        "The file places the bomb under the belly by KAB-1500CPositions, with a capital C, and the "
+        "loadout asks for KAB-1500c, which nothing defines, so the bomb is not put where it belongs.",
+        [("WeaponSystem1StrikePrecisionHeavy", "Station11", "plaaf_kab-1500kr|KAB-1500c",
+          "plaaf_kab-1500kr|KAB-1500C", "the name the file defines")]),
 }
 # Variants a hull's file does not have, copied key for key from its [Variant1]
 # but for the year: target -> [(section, ServiceDate)].

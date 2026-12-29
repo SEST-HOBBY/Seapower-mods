@@ -106,7 +106,7 @@ MISSION = dict(
           loadout="AirToAir", alt=28000, weapons="Tight"),
         U("blue", "type-003-004-maneuverwarfare", "plan_j-15", "cap", name="Flying Shark 82",
           loadout="AirToAir", alt=28000, weapons="Tight"),
-        U("blue", "modern-chinese-airbase", "pla_airbase_modern", "field",
+        U("blue", "SEST_Own_Units", "pla_airbase_modern", "field",
           name="Enclave field (PLAAF detachment)", weapons="Hold"),
         U("red", "SEST_JMSDF_Mogami", "js_ffg_mogami", "jmsdf", name="JS Mogami",
           weapons="Hold", route=[(-2.85, 130.90, 0), (-3.60, 131.40, 0)], telegraph=3),
