@@ -4033,6 +4033,7 @@ RU_REREGISTER = {
                                       "batch's hulls, Chichagov to Spiridonov, building"),
     "wp_skr_admiral_grigorovich_rsa": "Project 11356R in Red Storm Arsenal's fit",
     "wp_ssgn_yasen": "Project 885/885M Yasen (Severodvinsk, in service 2014)",
+    "wp_ssgn_oscar2_949am": "Project 949AM, the Oscar II refit with P-800 (the file's ServiceDate 2022)",
     "wp_ssgn_belgorod": ("Project 09852 Belgorod (K-329, laid down at Sevmash 1992, "
                          "in service 2022)"),
     "wp_ssbn_borei": "Project 955/955A Borei (Yury Dolgorukiy, in service 2013)",
