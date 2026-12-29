@@ -66,7 +66,7 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 | `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
 | `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
 
-### MNO 1.2.16 with hotfix 2 (prepared 28 December 2026)
+### MNO 1.2.16 with hotfix 2 (published 29 December 2026)
 
 SDK 8.0.428. MNO Loader stays 1.2.5. Record: `docs/releases/1.2.16/build-receipt.json`.
 The first 1.2.16 upload was built from commit `4f8b3fe00`, hotfix 1 from `95ed04e9f`.
