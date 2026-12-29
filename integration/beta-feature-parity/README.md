@@ -992,6 +992,35 @@ should use what was built for strikes on airfields.
 - Off: `WorldMissileSiteStrikes=0`. The weights are MNO's own judgement.
   Tested in DCM's own simulation (`tests/LandMissilesTests.cs`), not in the game.
 
+### Silos built with the Construction Extension (`runtime/BuilderNuclear.cs`)
+
+The Construction Extension for Dynamic Campaign Mod (Workshop 3849094699) lets a side
+build silos and launchers. With its options "Strategic warfare" and "Nuclear
+warfare" both on, their missiles flew past the rules above: they are salvos of
+its own that carry a conventional round's name. In GCO they now follow them.
+
+| What | Rule |
+|---|---|
+| Lock | `Nuclear.Refusal`, which its windows, AI and battles ask before a launch, says "Nuclear weapons are locked (F11, Nuclear)" until the side is released |
+| The add-on's AI | Never fires nuclear missiles on its own account. MNO decides when an AI side strikes, and its strikes may come from these silos: after submarines on the map and MNO's own sites, before a submarine that is not on the map |
+| Release | A side that is losing is released if a silo is all it has; the rank that may order the first use counts it too |
+| Costs, answer | As above, each missile that arrives, shot down or not. One with several warheads is one use, counted with its first warhead. One fired in a battle counts when it goes off |
+| War will | The side hit loses the larger of the two mods' amounts (MNO's 40, or the add-on's 10 a base and 15 a city and tier), not both. The attacker pays MNO's price for the first use and not the add-on's 5 a warhead. Aimed at open sea or empty land it costs the other side nothing |
+| A base in the blast | Devastated as above. DCM's SAM sites no longer shoot the missile down after it has gone off: the add-on's own missile defence came before |
+| Left to the add-on | Building, uranium, reach, blast, cities, fallout, missile defence, its escalation, and conventional missiles |
+
+- The player fires from the add-on's own windows. F11, Nuclear has a line on it.
+- The add-on's window before a launch still names its own price for the attacker.
+- Its escalation meter reads MNO's 60 for the first use as a heavy blow, so a
+  first strike brings "Total war" there.
+- Hooks, once a GCO campaign is made: `Nuclear.Refusal`, `Detonate` and `Will`,
+  `Strategic.Arrive`, DCM's `BaseStrikes.Resolve`. Without the add-on, or if it no
+  longer has these members, nothing is patched and a log line says so. Other
+  campaigns keep the add-on's rules. Off: `WorldBuilderNuclear=0`.
+- Tested in DCM's own simulation (`tests/BuilderNuclearTests.cs`), with a stand-in
+  in the review and with the real add-on (`MNO_CONSTRUCTION=<its folder>`), its
+  hooks before and after MNO's. Not in the game.
+
 ## Nuclear blasts in battle (`runtime/NuclearBlast.cs`)
 
 The game gives every unit inside a warhead's radius its full Power and looks at

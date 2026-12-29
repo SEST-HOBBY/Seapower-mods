@@ -316,6 +316,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// ashore out of every strike menu, and out of the enemy's aim
 			// (MissileSiteStrikes.cs).
 			MissileSiteStrikes.Wanted = Policy.TextOption(lines, "WorldMissileSiteStrikes", "1") == "1";
+			// Default on: WorldBuilderNuclear=0 leaves the nuclear missiles of the
+			// Construction Extension's silos and launchers to that add-on's own
+			// rules, outside the lock and the costs (BuilderNuclear.cs).
+			BuilderNuclear.Wanted = Policy.TextOption(lines, "WorldBuilderNuclear", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
