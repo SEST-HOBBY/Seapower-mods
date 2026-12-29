@@ -2,15 +2,15 @@
 
 A small update of Workshop item 3849057685, over the published 1.2.15: 20 files are written, 0 of them new, and 0 are removed; the item then has 7,378 files. MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
-Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`). Hotfix 1 followed the same day at 08:27 UTC. This folder now holds the item with hotfix 2, which is not published yet.
+Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`). Hotfix 1 followed the same day at 08:27 UTC. Hotfix 2 followed on 29 December at 11:47 UTC. This folder holds the item with hotfix 2.
 
-## Hotfix 2 (prepared, not published)
+## Hotfix 2
 
 The owner's word of 28 December 2026: "games seemed to freeze loading into the encyclodedia", "hot fix asap". The PC's logs show the tactical map, left popped out with R.A.T.S. Pop-Out Windows 2.2.0, at 14445 x 14420 in a picture of 16384 x 16384, about 8.5 GB on an 8 GB graphics card; in a session that loaded normally the map had 2181 x 1162. A full-screen map takes the size of the picture Pop-Out draws it in, and Pop-Out makes the picture 960 larger than its windows, so each made the other larger.
 
 `PopOutSizeLimit.cs` gives every popped-out window a largest size before Pop-Out lays it out: its monitor's work area while it fills the picture, the whole desktop while it has a size of its own. `PopOutSizeLimit=0` in `sest_runtime.ini` turns it off. The Runtime is 1.28.2.
 
-The owner, 28 December 2026: "Playtesting doesn't appear the updated formation manager is in". `SEST.ContactsFix.dll` started only with Contact Log loaded, which left the Required Items in 1.2.14; the PC's log of that morning says "inactive ... MissingMemberException: ContactLog.ContactLogBehaviour". The plugin (1.6.1, from pull request 154) now starts without it: MNO's Formation Manager layout, the camera compass, the preparation checklist of GCO battles, terrain cleanup and the price cache. Without Contact Log, F9 stays the game's quick load. Publishing this part waits for the owner's word.
+The owner, 28 December 2026: "Playtesting doesn't appear the updated formation manager is in". `SEST.ContactsFix.dll` started only with Contact Log loaded, which left the Required Items in 1.2.14; the PC's log of that morning says "inactive ... MissingMemberException: ContactLog.ContactLogBehaviour". The plugin (1.6.1, from pull request 154) now starts without it: MNO's Formation Manager layout, the camera compass, the preparation checklist of GCO battles, terrain cleanup and the price cache. Without Contact Log, F9 stays the game's quick load. The owner's word for the publication, 29 December 2026: "Just implement push, please."
 
 Reviewed on 29 December against both game versions (0.9.3-261216 and 261116): every game, interface and loader member the UI plugin names is in both. Put right in the review:
 
@@ -21,7 +21,19 @@ Reviewed on 29 December against both game versions (0.9.3-261216 and 261116): ev
 
 Six files of the item differ from hotfix 1, all in `plugins/`: the three SEST plugins, `README.txt`, `SEST_RUNTIME_README.txt` and `sest_runtime.ini`.
 
-Checked: the review tests (89 passed, 0 failed), and outside the game Pop-Out's arithmetic round a window drawn by the interface engine (NoesisGUI 4.0.1): 16384 x 16384 without the limit, 4096 x 3072 with it on a 2560 x 1440 monitor. NOT run in the game, and not yet confirmed there as the cause of the freeze.
+Checked: the review tests (89 passed, 0 failed), and outside the game Pop-Out's arithmetic round a window drawn by the interface engine (NoesisGUI 4.0.1): 16384 x 16384 without the limit, 4096 x 3072 with it on a 2560 x 1440 monitor. Then one start on the public beta 261216b with Keel 0.10.0 and the two monitors of the freeze, 29 December 2026 (112 code mods run, none failed):
+
+| Step | Seen |
+|---|---|
+| Encyclopedia, map docked | loads in under 35 seconds |
+| Map popped out at full size | "SceneMapViewModel fills its picture; held to its monitor, 2560 x 1392"; Pop-Out's picture stops at 5120 x 3072 (it reached 16384 x 16384 in the freeze) |
+| Encyclopedia opened again with the map popped out, the case that froze | loads in under 30 seconds, same picture size |
+| Northern Watch 01 | the preparation checklist shows and closes; MNO's Formation Manager layout, "Stock UI" and back; popped out and docked again |
+| Camera compass | shows over the 3D view in the Encyclopedia. In the battle the log says it moved to the 3D monitor, but it could not be made out against a white sky |
+
+Not played: a GCO battle, more than a few seconds of any battle, and the default version 261116.
+
+The uploader could not measure `ger_ffg_f126_ffbnw` and `rnn_ddg_zeven`, as before. The upload left the publishing copy unchanged. Fifty unit files of the published item carry other measured values (`BakeVersion`, areas, gyration) than this repository's: the game wrote them at earlier uploads.
 
 ## Hotfix 1
 
