@@ -87329,9 +87329,9 @@
       "eligible": 2668,
       "historical_known": 2668,
       "current_known": 2668,
-      "sest_eligible": 189,
-      "sest_historical_known": 189,
-      "sest_current_known": 189,
+      "sest_eligible": 190,
+      "sest_historical_known": 190,
+      "sest_current_known": 190,
       "unknown": []
     },
     "vessel": {
@@ -137176,8 +137176,8 @@
       {
         "kind": "weapon",
         "id": "usn_agm-88",
-        "owner": "3430135740",
-        "path": "mods-source/3430135740/ammunition/usn_agm-88.ini",
+        "owner": "SEST_Collection_Fixes",
+        "path": "integration/collection-fixes/SEST_Collection_Fixes/ammunition/usn_agm-88.ini",
         "category": "ARM",
         "type": "Missile",
         "historical": "245000",
