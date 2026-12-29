@@ -2169,6 +2169,13 @@ absent; needs `SeaIce=1`); `SeaIceMapFill=0` draws the lines only;
 `SeaIceMapOpacity=<0.1-1>` scales the fill (default 0.70); `SeaIceMapUnderUnits=0`
 puts the canvas over the map in its parent panel (as the Weather layer)
 instead of under the unit symbols; `SeaIceMapLandMask=0` skips the land mask.
+The fill is drawn as the mission editor's map draws it (`EditorIce.Fill`,
+`EditorIce.Paths`): the outline of the ice in blocks of 20 x 30 cells, with no
+sides inside a block, as paths of about 24,000 characters of text at most.
+Up to 1.2.16 each band was one path with a ring for every run of cells, and
+the heaviest band was not drawn in heavy pack at 81.5N (seen 24 December
+2026); its text was about 330,000 characters there, now about 22,000. That
+the length was the cause is not proven.
 More than 60,000 fill vertices in view (never seen in the tests; the whole
 northern disk is under 10,000) draws the lines only, with one line. Lines:
 "sea ice map layer installed: ..." once per launch; "sea ice map: layer "Sea
@@ -2180,7 +2187,8 @@ without it. With `SeaIceDiagnostics=1` also "sea ice map bind: ...", "sea ice
 map: drawing on the tactical map (in the map, after its globe layer ...)",
 "sea ice map: geometry for <r> x <c> cells in <ms> ms (...)" and every 10 s
 "sea ice map: <date>; grid ...; <n> grid(s), <k> redraw(s), last <ms> ms, max
-<ms> ms; land cache <n> (hits, misses)". Not proven off
+<ms> ms; land cache <n> (hits, misses)", with "fill patches drawn of made by band <drawn>/<made> (<n>
+chars, <p> paths)" for each of the five bands. Not proven off
 the PC: that a canvas inside the MapBase after the globe layer draws under
 the unit symbols (else `SeaIceMapUnderUnits=0`), and the land mask far from
 the battle's terrain (unloaded DEM reads as water). `SeaIceTests` group 9
