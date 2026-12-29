@@ -8727,7 +8727,7 @@
     "aircraft": 117
    },
    "red Russia": {
-    "ships": 125,
+    "ships": 126,
     "aircraft": 113
    },
    "red Iran": {
@@ -10574,6 +10574,7 @@
   "wp_ssgn_charlie2": "Displacement 5500 t",
   "wp_ssgn_echo2": "Displacement 5760 t",
   "wp_ssgn_oscar1": "Displacement 22500 t",
+  "wp_ssgn_oscar2_949am": "Displacement 22500 t",
   "wp_ssgn_papa": "Displacement 7100 t",
   "wp_ssgn_yasen_m": "Displacement 13800 t",
   "wp_ssn_akula1_971": "Displacement 12770 t",

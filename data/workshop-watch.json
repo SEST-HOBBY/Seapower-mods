@@ -20541,6 +20541,16 @@
     "vessels_overwrite/wp_ssgn_oscar2_Reload_SEST.ini"
    ]
   },
+  "vessels/wp_ssgn_oscar2_949am": {
+   "unit": "wp_ssgn_oscar2_949am",
+   "supplier": "3468260539",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/wp_ssgn_oscar2_949am_Reload_SEST.ini"
+   ]
+  },
   "vessels/wp_ssgn_papa": {
    "unit": "wp_ssgn_papa",
    "supplier": "3732654992",

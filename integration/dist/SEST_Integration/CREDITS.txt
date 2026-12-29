@@ -443,6 +443,7 @@ listed whatever the percentage: they are still that author's.
   Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)  (workshop 3468260539)
       100%  ammunition/wp_3m14k_mw.ini
       100%  ammunition/wp_3m22_mw.ini
+      100%  ammunition/wp_as-26a.ini
 
   Thailand: The Siam Shield  (workshop 3711297532)
        98%  vessels/tha_aor_chula.ini
