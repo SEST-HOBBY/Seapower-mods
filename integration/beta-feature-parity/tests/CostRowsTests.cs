@@ -252,6 +252,25 @@ static class CostRowsTests
         stateType.GetMethod("Fit", All).Invoke(fresh, new object[] { area, false });
         Check(num(fresh, "X") == 12f && num(fresh, "Y") == 170f && num(fresh, "Width") == 570f && num(fresh, "Height") == 560f, "The full window's first place and size are unchanged");
     }
+    // Without Combat Cost Tracker the merged lists are empty: MNO's second file
+    // prices what its first leaves open, by section and by single field.
+    static void OwnList(Assembly runtime)
+    {
+        Type type = runtime.GetType("Sest.RuntimeFixes.CombatPrices", true);
+        var first = Ini(Section("sest_agr-30", "WeaponCosts", "70000", "Category", "ATGM"), Section("half", "CurrentYearCost", "9", "Category", "SAM"));
+        var second = Ini(Section("SEST_AGR-30", "WeaponCosts", "1"), Section(" half ", "WeaponCosts", "5"), Section("usn_agm-114l", "WeaponCosts", "150000", "CurrentYearCost", "185000", "Category", "ATGM"));
+        object filled = type.GetMethod("Filled", All).Invoke(null, new object[] { first, second, "sest_weapon_own_costs.ini" });
+        Check(first.Count == 2 && first["half"].Count == 2 && second["usn_agm-114l"].Count == 3, "The game's own dictionaries are left as they were");
+        var lists = new Dictionary<string, Dictionary<string, Dictionary<string, string>>> { ["weapon"] = Ini(), ["vessel"] = Ini(), ["aircraft"] = Ini(), ["land"] = Ini() };
+        var own = new Dictionary<string, Dictionary<string, Dictionary<string, string>>> { ["weapon"] = (Dictionary<string, Dictionary<string, string>>)filled, ["vessel"] = Ini(), ["aircraft"] = Ini() };
+        Func<string, string, Dictionary<string, string>> unit = (folder, reference) => new Dictionary<string, string> { ["Type"] = "Missile", ["TargetType"] = "ASuW" };
+        object prices = type.GetConstructors(All).Single(c => c.GetParameters().Length == 4).Invoke(new object[] { lists, Ini(), unit, own });
+        object hellfire = Read(prices, "usn_agm-114l"), half = Read(prices, "half"), agr = Read(prices, "sest_agr-30");
+        Check(Get<decimal?>(hellfire, "Amount") == 150000m && Get<string>(hellfire, "Source") == "sest_weapon_own_costs.ini [usn_agm-114l]" && Get<string>(hellfire, "Category") == "ATGM",
+            "A round only the tracker priced has MNO's own price, and the row names the file: " + Get<string>(hellfire, "Source"));
+        Check(Get<decimal?>(half, "Amount") == 5m && Get<string>(half, "Category") == "SAM", "A field the first file leaves out comes from the second");
+        Check(Get<decimal?>(agr, "Amount") == 70000m && Get<string>(agr, "Source") == "sest_weapon_costs.ini [sest_agr-30]", "The first file keeps its own price");
+    }
     static void Main(string[] args)
     {
         string refs = Path.GetFullPath(args[0]);
@@ -302,6 +321,7 @@ static class CostRowsTests
             .Cast<object>().Select(r => Get<string>(r, "Text").Trim()).ToList();
         Check(deckRows.Count == 3 && deckRows[1] == "usn_agm-114l (deck stock, est.) ×2 @ $100,000 = $200,000 | weaponcosts.ini [usn_agm-114l]", "A deck stock row prices the round itself and says it is deck stock: " + string.Join(" / ", deckRows));
         Check(deckRows[2] == "usn_agm-114l ×1 @ $100,000 = $100,000 | weaponcosts.ini [usn_agm-114l]", "The same round carried aboard stays its own row: " + string.Join(" / ", deckRows));
+        OwnList(runtime);
         CompactPanel(runtime, ledgerType, reference);
         SoFar(runtime, ledgerType, reference);
         LossRows(runtime, ledgerType);

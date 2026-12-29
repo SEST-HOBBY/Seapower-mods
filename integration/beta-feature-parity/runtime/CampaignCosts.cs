@@ -696,7 +696,7 @@ internal static class CampaignCosts
 		CostView costView = new CostView();
 		if (combatPrices == null)
 		{
-			costView.AddSummary(CostLineKind.Body, "Enable Combat Cost Tracker and restart to load prices.");
+			costView.AddSummary(CostLineKind.Body, "The price lists could not be read. Restart the game to load them.");
 			return costView;
 		}
 		if (games.Count == 0)
@@ -897,7 +897,7 @@ internal static class CampaignCosts
 		CostView costView = new CostView();
 		if (combatPrices == null)
 		{
-			costView.AddSummary(CostLineKind.Body, "Enable Combat Cost Tracker and restart to load prices.");
+			costView.AddSummary(CostLineKind.Body, "The price lists could not be read. Restart the game to load them.");
 			return costView;
 		}
 		costView.Sheets = new List<CostSheet> { Sheet(game, combatPrices, "live", "", CostNames.Of) };
@@ -990,8 +990,8 @@ internal static class CampaignCosts
 		return Data(openVirtual.Invoke(null, new object[4] { folder, name, name, false }));
 	}
 
-	// Without Combat Cost Tracker's lists: MNO's own, which price only what the
-	// tracker does not. What they lack counts as "?".
+	// Without Combat Cost Tracker's lists: MNO's own. sest_<kind>_costs.ini
+	// prices what the tracker does not, sest_<kind>_own_costs.ini the rest.
     internal static CombatPrices Catalogue()
 	{
 		ownWillDo = true;
@@ -1003,7 +1003,7 @@ internal static class CampaignCosts
 	// UI Follow-up's CostCatalogueCache rewrites that method. Game thread only.
 	private static bool ownWillDo;
 
-	private static string Lead(CombatPrices prices) => (prices.OwnOnly ? "Only MNO's own prices: switch on Combat Cost Tracker and restart for the full lists (? = no price). " : "") + Basis(prices);
+	private static string Lead(CombatPrices prices) => (prices.OwnOnly ? "MNO's own price list, partly estimates. " : "") + Basis(prices);
 
 	private static CombatPrices Prices()
 	{
@@ -1025,7 +1025,7 @@ internal static class CampaignCosts
 		Dictionary<string, Dictionary<string, Dictionary<string, string>>> ownLists = new Dictionary<string, Dictionary<string, Dictionary<string, string>>>();
 		foreach (string text2 in array)
 		{
-			ownLists[text2] = Catalog("sest_" + text2 + "_costs");
+			ownLists[text2] = CombatPrices.Filled(Catalog("sest_" + text2 + "_costs"), Catalog("sest_" + text2 + "_own_costs"), "sest_" + text2 + "_own_costs.ini");
 		}
 		return new CombatPrices(dictionary, Catalog("config", "systems/combatcosts"), delegate(string folder, string reference)
 		{
@@ -1250,7 +1250,7 @@ internal static class CampaignCosts
 			{
 				return;
 			}
-			CombatPrices combatPrices = Prices();
+			CombatPrices combatPrices = Catalogue();
 			if (combatPrices == null)
 			{
 				if (!missingListsReported)

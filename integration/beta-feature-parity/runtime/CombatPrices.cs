@@ -47,6 +47,37 @@ internal sealed class CombatPrices
 		Basis = ((!Current) ? "reference-year" : ((!string.IsNullOrWhiteSpace(text)) ? text : "current"));
 	}
 
+	// Which file a filled-in section came from, for the row's source.
+	private const string ListKey = "SestList";
+
+	// first with what only second has: whole sections, and single fields a
+	// section of first leaves out. New dictionaries; the game keeps its own.
+	internal static Dictionary<string, Dictionary<string, string>> Filled(Dictionary<string, Dictionary<string, string>> first, Dictionary<string, Dictionary<string, string>> second, string name)
+	{
+		Dictionary<string, Dictionary<string, string>> all = new Dictionary<string, Dictionary<string, string>>(StringComparer.OrdinalIgnoreCase);
+		foreach (KeyValuePair<string, Dictionary<string, string>> section in first)
+		{
+			all[section.Key.Trim()] = section.Value;
+		}
+		foreach (KeyValuePair<string, Dictionary<string, string>> section in second)
+		{
+			string id = section.Key.Trim();
+			bool known = all.TryGetValue(id, out var have);
+			Dictionary<string, string> joined = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+			if (known)
+			{
+				foreach (KeyValuePair<string, string> field in have) joined[field.Key.Trim()] = field.Value;
+			}
+			foreach (KeyValuePair<string, string> field in section.Value)
+			{
+				if (!joined.ContainsKey(field.Key.Trim())) joined[field.Key.Trim()] = field.Value;
+			}
+			if (!known) joined[ListKey] = name;
+			all[id] = joined;
+		}
+		return all;
+	}
+
 	internal static Dictionary<string, string> Section(Dictionary<string, Dictionary<string, string>> data, string key)
 	{
 		foreach (KeyValuePair<string, Dictionary<string, string>> datum in data)
@@ -175,7 +206,7 @@ internal sealed class CombatPrices
 		if (entry.Count == 0 && own.TryGetValue(kind, out var ownData))
 		{
 			entry = Section(ownData, reference);
-			catalog = "sest_" + kind + "_costs.ini";
+			catalog = Get(entry, ListKey) ?? ("sest_" + kind + "_costs.ini");
 		}
 		string text = kind switch
 		{

@@ -6,6 +6,8 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'integration'))
+sys.path.insert(0,str(ROOT/'integration/combat-costs'))
+import own_prices
 from common.cost_completion import build_complete,render_complete,render_config,reports
 
 
@@ -15,6 +17,8 @@ def main():
     generated=ROOT/'integration/combat-costs/SEST_Combat_Costs/systems'
     expected={generated/f'sest_{kind}_costs.ini':render_complete(kind,result) for kind in result['extensions']}
     expected[generated/'sest_cost_visibility.ini']=render_config(ROOT,result)
+    policy=json.loads((ROOT/'integration/combat-costs/coverage-policy.json').read_text())
+    expected.update({generated/own_prices.filename(kind):own_prices.render(kind,groups) for kind,groups in own_prices.build(ROOT,result,policy).items()})
     md,table=reports(result)
     expected[ROOT/'docs/combat-costs/cost-list.md']=md
     expected[ROOT/'docs/combat-costs/cost-list.csv']=table

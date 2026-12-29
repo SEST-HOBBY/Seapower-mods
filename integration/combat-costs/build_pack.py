@@ -23,6 +23,8 @@ from common.costs import (_build, cost_list, render_catalog, CAMPAIGN, KINDS)  #
 from common.cost_completion import build_complete, render_complete, render_config, reports  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import own_prices  # noqa: E402
 OUT = HERE / "SEST_Combat_Costs"
 REPORT = ROOT / "docs/combat-costs"
 
@@ -79,6 +81,7 @@ def compatibility_text(result):
                  "Ranges are sensitivity bands, not statistical confidence intervals.",
                  "Pods/tanks price hardware; their rounds, fuel and host platform are separate.",
                  "Personnel, visual helpers, transfers and simulated processes have explicit included/non-procured dispositions.",
+                 "Without Combat Cost Tracker, sest_*_own_costs.ini give MNO's own prices, marked public figure or estimate.",
                  "Land prices are for SEST's own debrief accounting; Combat Cost Tracker itself does not capture land losses.",
                  "Ammunition, aircraft, ground losses and remaining inventories have separate accounting boundaries.",
                  "See docs/combat-costs/README.md for runtime support and PC acceptance; a data audit is not a gameplay test.", ""]
@@ -146,6 +149,10 @@ def main():
     (OUT / "systems").mkdir(parents=True)
     for kind in result["extensions"]:
         write(OUT / "systems" / f"sest_{kind}_costs.ini", render_complete(kind, result))
+    policy = json.loads((HERE / "coverage-policy.json").read_text(encoding="utf-8"))
+    for kind, groups in own_prices.build(ROOT, result, policy).items():
+        write(OUT / "systems" / own_prices.filename(kind), own_prices.render(kind, groups))
+        print(kind, sum(len(items) for _, items in groups), "own prices for a game without the tracker")
     write(OUT / "systems" / "sest_cost_visibility.ini", render_config(ROOT, result))
     write(OUT / "_info.ini",
           "[Language_en]\nName=SEST Combat Cost Compatibility\n"

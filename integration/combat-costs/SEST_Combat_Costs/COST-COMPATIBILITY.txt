@@ -9,6 +9,7 @@ the catalog explicitly uses a 2026 replacement proxy. The 2026 CPI is a Q2-based
 Ranges are sensitivity bands, not statistical confidence intervals.
 Pods/tanks price hardware; their rounds, fuel and host platform are separate.
 Personnel, visual helpers, transfers and simulated processes have explicit included/non-procured dispositions.
+Without Combat Cost Tracker, sest_*_own_costs.ini give MNO's own prices, marked public figure or estimate.
 Land prices are for SEST's own debrief accounting; Combat Cost Tracker itself does not capture land losses.
 Ammunition, aircraft, ground losses and remaining inventories have separate accounting boundaries.
 See docs/combat-costs/README.md for runtime support and PC acceptance; a data audit is not a gameplay test.
