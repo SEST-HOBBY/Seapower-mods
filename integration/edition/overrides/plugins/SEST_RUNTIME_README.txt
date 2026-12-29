@@ -7,7 +7,13 @@ MNO has its own modern US, Chinese and Russian air bases and its own S-500, on t
 models. The ids are the old ones, so campaigns and saves go on.
 Modern Hellenic Air Force: C-130H, C-27J, Erieye and Super Puma in Global Command Operations,
 with F11 prices. The squadrons at Tanagra come with a new campaign.
-F11 prices for the Scorpion and Tracked Rapier of Royal Navy Expansion 1.2.0.
+F11 prices for the new units of Royal Navy Expansion, THE REDFOR MOD, Russian Submarines and
+German Navy; Russia can buy the Oscar II refit 949AM in Global Command Operations.
+On the default game version supply ships can hand over the mods' own weapons, SM-6 and ESSM
+among them. Ballistic missiles are no longer handed over at sea.
+F11 in a campaign mission also shows the campaign's costs so far on each side's card, and its
+title now says that the rest is this mission.
+Eighteen Spanish and German warships have their measured hull sizes back on the beta.
 The battle's tactical map fills in the heaviest sea ice, which stayed dark in the far north.
 Nuclear weapons show one of the game's large explosions if Euromod's Anchorchain Expansion
 Pack is not installed.
