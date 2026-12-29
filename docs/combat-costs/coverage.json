@@ -5903,6 +5903,22 @@
         "AircraftCosts": "18000000",
         "CurrentYearCost": "55000000"
       },
+      "haf_as-332c1": {
+        "AircraftCosts": "8400000",
+        "CurrentYearCost": "30900000"
+      },
+      "haf_c-130h": {
+        "AircraftCosts": "30100000",
+        "CurrentYearCost": "75500000"
+      },
+      "haf_c-27j": {
+        "AircraftCosts": "31700000",
+        "CurrentYearCost": "47000000"
+      },
+      "haf_emb-145h": {
+        "AircraftCosts": "117500000",
+        "CurrentYearCost": "234000000"
+      },
       "haf_f-16d_b52a": {
         "AircraftCosts": "18800000",
         "CurrentYearCost": "60000000"
@@ -15362,6 +15378,92 @@
         "AircraftCosts": "18000000",
         "CurrentYearCost": "55000000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "haf_as-332c1",
+      "source": "fr_as_532l",
+      "origin": "mapping",
+      "basis": "AS 332C1 Super Puma, the same family as the AS 532; comparator copied from the tracker author's catalog, not a published price",
+      "fields": {
+        "AircraftCosts": "8400000",
+        "CurrentYearCost": "30900000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "haf_c-130h",
+      "source": "usaf_c-130",
+      "origin": "mapping",
+      "basis": "The same C-130H; comparator copied from the tracker author's catalog, not a price Greece paid",
+      "fields": {
+        "AircraftCosts": "30100000",
+        "CurrentYearCost": "75500000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "haf_c-27j",
+      "source": null,
+      "origin": "estimate",
+      "basis": "C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia)",
+      "fields": {
+        "AircraftCosts": "31700000",
+        "CurrentYearCost": "47000000"
+      },
+      "estimate": {
+        "historical": "31700000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "47000000",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Current: 31.7M x 334.4 / 225.7 (policy CPI anchors, 2012 interpolated) = 46.97M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Alenia C-27J Spartan (read 28 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Alenia_C-27J_Spartan"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "haf_emb-145h",
+      "source": null,
+      "origin": "estimate",
+      "basis": "EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M",
+      "fields": {
+        "AircraftCosts": "117500000",
+        "CurrentYearCost": "234000000"
+      },
+      "estimate": {
+        "historical": "117500000",
+        "historical_year": "1999",
+        "historical_method": "published price",
+        "current": "234000000",
+        "current_year": "1999",
+        "current_method": "CPI conversion",
+        "note": "Historical: 470M / 4. Current: 117.5M x 334.4 / 168.1 (policy CPI anchors, 1999 interpolated) = 233.8M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Aviation Week, The Greek Ministry of Defense has signed a contract (search summary, page not opened)",
+          "url": "https://ngstage.aviationweek.com/greek-ministry-defense-has-signed-contract"
+        },
+        {
+          "title": "Emerald, Ericsson signs contract with Greek government (search summary, page not opened)",
+          "url": "https://www.emerald.com/aeat/article/doi/10.1108/aeat.1999.12771fab.035/41802/Ericsson-signs-contract-with-Greek-government"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -86759,9 +86861,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1066,
-      "historical_known": 1066,
-      "current_known": 1066,
+      "eligible": 1070,
+      "historical_known": 1070,
+      "current_known": 1070,
       "sest_eligible": 80,
       "sest_historical_known": 80,
       "sest_current_known": 80,
@@ -198378,6 +198480,102 @@
       },
       {
         "kind": "aircraft",
+        "id": "haf_as-332c1",
+        "owner": "3863050647",
+        "path": "mods-source/3863050647/aircraft/haf_as-332c1.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "8400000",
+        "current": "30900000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_as_532l",
+          "current": "reviewed catalog mapping: fr_as_532l"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_as_532l; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "haf_c-130h",
+        "owner": "3863050647",
+        "path": "mods-source/3863050647/aircraft/haf_c-130h.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "30100000",
+        "current": "75500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usaf_c-130",
+          "current": "reviewed catalog mapping: usaf_c-130"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usaf_c-130; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "haf_c-27j",
+        "owner": "3863050647",
+        "path": "mods-source/3863050647/aircraft/haf_c-27j.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "31700000",
+        "current": "47000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia)",
+          "current": "SEST checked research: C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia)"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia); original reference-year basis retained",
+        "historical_reference_year": "2012",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "haf_emb-145h",
+        "owner": "3863050647",
+        "path": "mods-source/3863050647/aircraft/haf_emb-145h.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "117500000",
+        "current": "234000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M",
+          "current": "SEST checked research: EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M; original reference-year basis retained",
+        "historical_reference_year": "1999",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "haf_f-16c-bl50",
         "owner": "3758320372",
         "path": "mods-source/3758320372/aircraft/haf_f-16c-bl50.ini",
@@ -241181,7 +241379,7 @@
       "aircraft": 252,
       "land": 1231
     },
-    "known_fields_preserved": 7855,
+    "known_fields_preserved": 7863,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
@@ -241272,7 +241470,7 @@
       "SSGN": 12,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1064,
+      "Aircraft": 1068,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,

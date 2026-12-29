@@ -4655,7 +4655,9 @@
    "anchor_moved_nm": null,
    "forces": [
     "Tanagra Air Base Mirage 2000-5EG (Hellenic Air Force)",
-    "Tanagra Air Base Rafale EG (Hellenic Air Force)"
+    "Tanagra Air Base Rafale EG (Hellenic Air Force)",
+    "Tanagra Air Base EMB-145H Erieye (Hellenic Air Force)",
+    "Tanagra Air Base AS 332C1 Super Puma (Hellenic Air Force)"
    ],
    "shipyard": false,
    "depot": false,
@@ -8638,7 +8640,7 @@
    },
    "blue Greece": {
     "ships": 19,
-    "aircraft": 21
+    "aircraft": 25
    },
    "blue Poland": {
     "ships": 1,
@@ -8808,6 +8810,8 @@
   "ger_ffg_f125_MLU": "Displacement 5800 t",
   "ger_fsg_k130_batch2": "Displacement 1840 t",
   "ger_ssk_type_212a_batch1": "Displacement 1830 t",
+  "haf_as-332c1": "Role SAR, catalogue price USD 30.9M (x0.91)",
+  "haf_emb-145h": "Role AEW, catalogue price USD 234.0M (x1.61)",
   "haf_f-16c_viper": "Role Fighter, upgraded fourth generation",
   "haf_mirage_2000-5": "Role Fighter, upgraded fourth generation",
   "haf_rafale": "Role Fighter, generation 4.5",
@@ -9141,6 +9145,8 @@
   "gre_m2kbg": "Role Fighter, light fourth generation",
   "gre_m2keg": "Role Fighter, light fourth generation",
   "gre_nh90_tth": "Role ASW, catalogue price USD 56.2M (x1.74)",
+  "haf_c-130h": "Role Transport, catalogue price USD 75.5M (x1.99)",
+  "haf_c-27j": "Role Transport, catalogue price USD 47.0M (x1.60)",
   "haf_f-16c-bl50": "Role Fighter, upgraded fourth generation",
   "haf_f-16c-bl52plus": "Role Fighter, upgraded fourth generation",
   "haf_f-16c_b30": "Role Fighter, upgraded fourth generation",
@@ -10609,14 +10615,14 @@
    "AirBase": 72,
    "NavalBase": 72
   },
-  "forces": 275,
+  "forces": 277,
   "forces_by_type": {
    "Surface": 165,
-   "Air": 110
+   "Air": 112
   },
   "patrols": 50,
-  "catalogue": 1829,
-  "values": 1835,
+  "catalogue": 1833,
+  "values": 1839,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

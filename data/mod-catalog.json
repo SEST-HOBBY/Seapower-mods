@@ -3711,7 +3711,7 @@
         "euromod-main (3629144864)"
       ],
       "load_order": "Bottom of the list with the other late additions, so every mod above keeps any same-named file. No shared file with any other mod.",
-      "notes": "F-4E AUP, F-16C Block 30, 50, 52+, 52+ Advanced and Viper, Mirage 2000-5EG and -5BG, Rafale EG and DG (haf_ ids). Data only. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
+      "notes": "F-4E AUP, F-16C Block 30, 50, 52+, 52+ Advanced and Viper, Mirage 2000-5EG and -5BG, Rafale EG and DG, C-130H, C-27J, EMB-145H Erieye and AS 332C1 Super Puma (haf_ ids). One small plugin since 27 Dec 2026, HafLights.dll: light buttons on five aircraft and the search light; it needs Keel or Anchor Chain, and Keel is a Required Item. R0.44 of 28 Dec 2026 taken in. Added for the update after MNO 1.2.9 at the owner's request (26 Dec 2026: 'incorporate them'). Read from the files, not yet run in the game with MNO."
     },
     {
       "id": "modern-hellenic-navy",

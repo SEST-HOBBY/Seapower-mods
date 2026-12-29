@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2662 | 2662 | 2662 |
 | vessel | 1152 | 1152 | 1152 |
-| aircraft | 1066 | 1066 | 1066 |
+| aircraft | 1070 | 1070 | 1070 |
 | land | 629 | 629 | 629 |
 
-Preserved 7855 pre-existing usable price fields. Filled 3163 missing fields. No acquisition-point field was used as USD.
+Preserved 7863 pre-existing usable price fields. Filled 3163 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4180,6 +4180,10 @@ Preserved 7855 pre-existing usable price fields. Filled 3163 missing fields. No 
 | `gre_m2kbg` | Aircraft | 23000000 | 40000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `gre_m2keg` | Aircraft | 23000000 | 40000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `gre_nh90_tth` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `haf_as-332c1` | Aircraft | 8400000 | 30900000 | historical: existing usable value preserved (reviewed catalog mapping: fr_as_532l); current: existing usable value preserved (reviewed catalog mapping: fr_as_532l) | counted |
+| `haf_c-130h` | Aircraft | 30100000 | 75500000 | historical: existing usable value preserved (reviewed catalog mapping: usaf_c-130); current: existing usable value preserved (reviewed catalog mapping: usaf_c-130) | counted |
+| `haf_c-27j` | Aircraft | 31700000 | 47000000 | historical: existing usable value preserved (SEST checked research: C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia)); current: existing usable value preserved (SEST checked research: C-27J: the US Air Force's flyaway cost, USD 31.7M in 2012 (FY2013 budget justification book, as quoted by Wikipedia)) | counted |
+| `haf_emb-145h` | Aircraft | 117500000 | 234000000 | historical: existing usable value preserved (SEST checked research: EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M); current: existing usable value preserved (SEST checked research: EMB-145H Erieye: a quarter of Greece's contract for four aircraft and their systems, SEK 4 billion or about USD 470M (1999); other reports say more than USD 500M) | counted |
 | `haf_f-16c-bl50` | Aircraft | 18800000 | 60000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `haf_f-16c-bl52plus` | Aircraft | 18800000 | 60000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `haf_f-16c_b30` | Aircraft | 18800000 | 60000000 | historical: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote) | counted |

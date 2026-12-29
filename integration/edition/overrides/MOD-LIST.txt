@@ -47,7 +47,8 @@ MNO 1.2.10
   - Joined: Modern Hellenic Navy. The modern Greek navy: frigates, fast
     attack craft, submarines, landing ships and its aircraft.
   - Joined: Modern Hellenic Air Force. The modern Greek air force: F-4E,
-    F-16, Mirage 2000 and Rafale.
+    F-16, Mirage 2000, Rafale, the Erieye radar aircraft, transports and the
+    Super Puma.
   - Joined: Euromod - Turkiye Navy. The Turkish Istanbul-class frigate.
   - Joined: Euromod - Singapore Navy. Singapore's Formidable-class frigates
     and Independence-class mission vessels.
@@ -374,8 +375,9 @@ EUROPE (27)
  168. JAS-39 Gripen (3520352434), by Steam user "2154545636"
       The Gripen with a wide choice of loadouts.
  200. Modern Hellenic Air Force (3863050647), by savvas
-      The modern Greek air force: F-4E, F-16, Mirage 2000 and Rafale. Joined
-      in 1.2.10.
+      The modern Greek air force: F-4E, F-16, Mirage 2000, Rafale, the
+      Erieye radar aircraft, transports and the Super Puma. Joined in
+      1.2.10.
  199. Modern Hellenic Navy (3842577610), by savvas
       The modern Greek navy: frigates, fast attack craft, submarines,
       landing ships and its aircraft. Joined in 1.2.10.

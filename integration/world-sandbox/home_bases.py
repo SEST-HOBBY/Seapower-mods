@@ -104,7 +104,11 @@ HOME_BASES = [
     air("Netherlands", "home_nld_eindhoven", "Eindhoven Air Base", 51.45, 5.375, 220, [
         ("otan_a330_mrtt", 2, "A330 MRTT (NATO fleet)")]),
     air("Greece", "home_grc_tanagra", "Tanagra Air Base", 38.34, 23.565, 270, [
-        ("haf_mirage_2000-5", 12), ("haf_rafale", 12)]),
+        ("haf_mirage_2000-5", 12), ("haf_rafale", 12), ("haf_emb-145h", 2), ("haf_as-332c1", 2)]),
+    # The Erieyes of 380 Mira and the Super Pumas of 384 Mira (Modern Hellenic Air
+    # Force R0.44, 28 Dec 2026) really stand at Elefsina, 30 km south of Tanagra.
+    # They share Tanagra's field here: one more base would need DCM's land grid
+    # baked again. The C-130H of 356 Mira flies Greece's airlift (landings_airlift.py).
     # Hellenic Air Force and Navy (Modern Hellenic Air Force and Modern Hellenic
     # Navy, 26 Dec 2026): the Mirages and Rafales are Tanagra's own, the F-16V
     # squadron here is Araxos's (Souda's runway is the US base's in GCO).
