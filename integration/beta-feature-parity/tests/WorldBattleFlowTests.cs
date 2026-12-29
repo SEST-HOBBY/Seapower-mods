@@ -106,7 +106,16 @@ static class WorldBattleFlowTests
         Call(flow, "Relabel", button, true);
         Check((string)buttonType.GetProperty("ButtonContent").GetValue(button, null) == "Restart", "Other pause-menu actions retain their wording and commands");
 
+        // A checklist that went away without its button may not hold the clock for ever.
+        var hold = Activator.CreateInstance(ui.GetType("Sest.UiFixes.WorldBattleHold", true), true);
+        for (int i = 0; i < 4; i++) Check((bool)Call(hold, "Take"), "The checklist holds the pause");
+        Check(!(bool)Call(hold, "Take"), "The fifth start of the clock is let go");
+        hold.GetType().GetMethod("Reset", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(hold, null);
+        Check((bool)Call(hold, "Take"), "The next battle holds again");
+
         var text = ui.GetType("Sest.UiFixes.UiText", true);
+        string briefing = (string)text.GetField("WorldPreparationMessage", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+        Check(!briefing.Contains("Group Manager") && briefing.Contains("Formation Manager"), "The briefing names the game's own window, not an optional mod");
         const string warning = "Unresolved combat will be assessed by the campaign.";
         string clarified = (string)Call(text, "WorldExitQuestion", warning, false);
         Check(clarified == warning, "DCM's one-line leave question reaches the game's one-line Confirm Exit box unchanged");

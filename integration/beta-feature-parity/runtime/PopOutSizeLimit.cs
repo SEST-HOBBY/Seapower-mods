@@ -49,7 +49,9 @@ internal static class PopOutSizeLimit
 
 	private static readonly HashSet<string> told = new HashSet<string>();
 
-	private static FieldInfo windows, scale, window, zoom, place, kind;
+	private static FieldInfo windows, scale, window, zoom, place, kind, texture;
+
+	private static int pictureWidth, pictureHeight;
 
 	private static PropertyInfo maximized;
 
@@ -120,6 +122,7 @@ internal static class PopOutSizeLimit
 		zoom = Field(floating, "Zoom", typeof(float));
 		place = Field(floating, "Place", typeof(Vector2Int));
 		kind = Field(floating, "Kind", typeof(string));
+		texture = board.GetField("texture", Api.All); // Only told in the log: may be missing.
 		maximized = floating.GetProperty("Maximized", Api.All);
 		if (maximized == null || maximized.PropertyType != typeof(bool)) throw new MissingMemberException(floating.FullName, "Maximized");
 		Api.Hooks(Api.Method(board, "LayOut", typeof(void)), typeof(PopOutSizeLimit), nameof(Before), null, HarmonyId);
@@ -152,8 +155,21 @@ internal static class PopOutSizeLimit
 		{
 			float boardScale = (float)scale.GetValue(__instance);
 			foreach (object floating in (IEnumerable)windows.GetValue(__instance)) Hold(floating, boardScale);
+			TellPicture(texture?.GetValue(__instance) as RenderTexture);
 		}
 		catch (Exception error) { Fail(error); }
+	}
+
+	// One line each time the picture gets another size: its size is what filled
+	// the graphics card on 28 December 2026.
+	private static void TellPicture(RenderTexture picture)
+	{
+		if (ReferenceEquals(picture, null) || picture == null) return;
+		int width = picture.width, height = picture.height;
+		if (width == pictureWidth && height == pictureHeight) return;
+		pictureWidth = width;
+		pictureHeight = height;
+		Api.Log("pop-out size limit: Pop-Out's picture is " + width + " x " + height);
 	}
 
 	private static void Hold(object floating, float boardScale)
