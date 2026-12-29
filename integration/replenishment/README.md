@@ -664,8 +664,9 @@ not gate depth and the restriction cannot be provided from data.
 
 ## Known gaps
 
-- **A hull copy in the published item also carries measured sizes; 139 copies stay in the item
-  until the fill-in files below have run in the game (found 22 Dec 2026).** When a mod is
+- **A hull copy in the published item also carries measured sizes; 118 copies are still in the
+  item (MNO 1.2.16), and 18 hulls whose copies left it have no sizes until the fill-in files
+  below ship (found 22 Dec 2026, checked again 29 Dec 2026).** When a mod is
   uploaded from the game's Workshop page, the game measures the 3D model of every unit file in
   the folders `vessels`, `aircraft`, `land_units`, `biologic` and `ammunition` and writes
   `FrontalArea`, `SideArea`, `BottomArea` and `Volume` into the file. The two game builds do
@@ -696,9 +697,15 @@ not gate depth and the restriction cannot be provided from data.
     only where the author gives no size, it stops counting by itself the day the author uploads
     with measured sizes, and it never beats a size in the author's `[General]`.
     `vessels_overwrite` is not among the folders the upload measures, so the files reach the
-    Workshop as written. This is read from the game's code and tested against a model of it; it
-    has not run in the game. The default build does not read `[Measured]`, so there a fill-in
+    Workshop as written. The default build does not read `[Measured]`, so there a fill-in
     does nothing: the 91 hulls have no size on that build, with MNO's copy or without it.
+  - **Checked 29 Dec 2026 with the game's own compiled reader of both builds, run outside the
+    game** on the mods as captured and MNO 1.2.16, for all 138 hulls of the two lists. Beta:
+    120 hulls have all four sizes with 1.2.16 as published and 18 have none; with the fill-ins
+    all 138 have them, with the copies in the item or without them; without copies and without
+    fill-ins 91 have none. Default build: 1 of 138 has sizes today and 27 once the copies are
+    gone. No size is lost and no reload flag changes in either build. What has not been seen is
+    the same thing inside the running game; a Sonar Test on `ger_ffg_f124` shows it.
   - **For the 45 hulls with sizes in `[General]`** the game reads the author's numbers again
     once the copy is gone. On the beta they take the place of the newer measurement in MNO's
     copy: the frontal area differs by 5 % at the median and the side area by 6 %, five hulls by
@@ -712,10 +719,13 @@ not gate depth and the restriction cannot be provided from data.
     the Wasp (replaced on purpose in 1.2.2), and two kept by a mistake of the model then in use
     (`ran_ffg_adelaide_ffg_upgrade`, `usn_ffg_oliver_hazard_perry_vls_refit`: their author
     names a chaff launcher's section twice, and the game ignores the second, with or without the
-    copy). Once the fill-in files have been seen to work on the PC, 93 more copies can leave the
-    item (the 91 and those two), and the 45 as well unless the owner prefers MNO's numbers for
-    them. Eight of the kept copies
-    hide an update their author has made since.
+    copy). Of the 138 without the Wasp, 118 are still in MNO 1.2.16. Eighteen Spanish and German
+    hulls left it without a fill-in and read as unmeasured since. `usn_cg_ticonderoga_vls_2027`
+    left with its author's sizes in place, and `rn_type23_refit` is now MNO's own stand-in for a
+    ship whose mod is gone, so it must stay. The 118 differ from their authors' files of today
+    in the sizes and the reload flag only, and hide any update those authors make next. They can
+    leave the item together with the fill-ins; adding the fill-ins first, with the copies still
+    there, changes nothing for those 118 and gives the eighteen their sizes back.
   The comparison with the installed item is not reproducible from the repository (it needs the
   installed files and the authors' current ones); its scripts and results were handed to the
   release with the 1.2.3 record.
