@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace Sest.RuntimeFixes;
 
-internal enum MapToolStyle { Air, Surface, Subsurface, Radar, Known, Track, Pass }
+internal enum MapToolStyle { Air, Surface, Subsurface, Radar, Known, Track, Pass, Sonar }
 
 // What MNO's tactical map layers draw, worked out without game types: points
 // are bearing and range (nm) from the unit a shape belongs to.
@@ -16,7 +16,7 @@ internal static class MapToolsRules
     internal sealed class Weapon
     {
         internal string Name;
-        internal int Target;                       // 0 air, 1 surface and land, 2 submarines
+        internal int Target;                       // 0 air, 1 surface and land, 2 submarines; 3 a radar, 4 a sonar
         internal double Nm;
         internal List<double[]> Arcs = new List<double[]>();
     }
@@ -40,14 +40,49 @@ internal static class MapToolsRules
         {
             var w = best[i];
             if (w == null) continue;
-            var ring = new Ring { Style = known ? MapToolStyle.Known : (MapToolStyle)i, Nm = w.Nm, Label = w.Name + " " + TacticalRules.Range(w.Nm) + " nm", LabelBearing = 20 * i };
-            var arcs = w.Arcs.Count == 0 ? new List<double[]> { new double[] { 0, 360 } } : TacticalRules.Union(w.Arcs);
-            bool whole = arcs.Count == 1 && arcs[0][1] - arcs[0][0] >= 359.5;
-            foreach (var a in arcs) ring.Parts.Add(TacticalRules.Sector(whole ? 0 : a[0] + heading, whole ? 360 : a[1] + heading, w.Nm));
-            if (!whole && arcs.Count > 0) ring.LabelBearing = TacticalRules.Norm(heading + (arcs[0][0] + arcs[0][1]) / 2);
+            var ring = One(w, heading, known, 20 * i);
             o.Add(ring);
         }
         return o;
+    }
+
+    internal static Ring One(Weapon w, double heading, bool known, double labelBearing)
+    {
+        var ring = new Ring { Style = w.Target == 3 ? MapToolStyle.Radar : w.Target == 4 ? MapToolStyle.Sonar : known ? MapToolStyle.Known : (MapToolStyle)w.Target, Nm = w.Nm, Label = Text(w), LabelBearing = labelBearing };
+        var arcs = w.Arcs.Count == 0 ? new List<double[]> { new double[] { 0, 360 } } : TacticalRules.Union(w.Arcs);
+        bool whole = arcs.Count == 1 && arcs[0][1] - arcs[0][0] >= 359.5;
+        foreach (var a in arcs) ring.Parts.Add(TacticalRules.Sector(whole ? 0 : a[0] + heading, whole ? 360 : a[1] + heading, w.Nm));
+        if (!whole && arcs.Count > 0) ring.LabelBearing = TacticalRules.Norm(heading + (arcs[0][0] + arcs[0][1]) / 2);
+        return ring;
+    }
+
+    internal static string Text(Weapon w) => w.Name + " " + TacticalRules.Range(w.Nm) + " nm";
+
+    // What the right-click menu lists: each name once, the farthest first. The
+    // mounts of one name share an entry, with all their arcs.
+    internal static List<Weapon> Entries(IEnumerable<Weapon> all)
+    {
+        var o = new List<Weapon>();
+        foreach (var w in all)
+        {
+            if (string.IsNullOrWhiteSpace(w.Name) || !(w.Nm > 0) || double.IsInfinity(w.Nm)) continue;
+            var had = o.Find(x => x.Name == w.Name);
+            if (had == null) { o.Add(new Weapon { Name = w.Name, Target = w.Target, Nm = w.Nm, Arcs = new List<double[]>(w.Arcs) }); continue; }
+            if (w.Nm > had.Nm) { had.Nm = w.Nm; had.Target = w.Target; }
+            // No arcs means all round.
+            if (w.Arcs.Count == 0 || had.Arcs.Count == 0) had.Arcs.Clear(); else had.Arcs.AddRange(w.Arcs);
+        }
+        o.Sort((a, b) => a.Nm != b.Nm ? b.Nm.CompareTo(a.Nm) : string.CompareOrdinal(a.Name, b.Name));
+        return o;
+    }
+
+    // A sensor's view, from one side to the other in degrees to starboard of
+    // its mount, as an arc (centre, width) from north; null when it is all round.
+    internal static double[] View(double from, double to, double mountBearing)
+    {
+        double width = to - from;
+        if (width <= 0) width += 360;
+        return width >= 359.5 ? null : new[] { TacticalRules.Norm(mountBearing + from + width / 2), width };
     }
 
     // The farthest a radar sees something at one height: its own range, or the horizon.
