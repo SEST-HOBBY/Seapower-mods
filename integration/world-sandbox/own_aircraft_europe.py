@@ -48,30 +48,93 @@ To see in the game: how the missiles sit on the pylons (the export has no
 meshes; the places are the authors' own stations for stores of the same class).
 """
 
-F35A_CLEAN = "pyl_l,pyl_r,wing_pyl_inner,wing_pyl_outer,wing_rail_inner,wing_rail_outer,bru-61a_left,bru-61a_right"
-# Two JASSM-ER on the inner wing pylons, where the author hangs the 2,000 lb
-# JDAM, four AIM-120C-7 in the bay and AIM-9X at the wing tips.
-F35A_JASSM = {
-    # The missile takes its midcourse updates from a sensor its launcher is tied
-    # to. The radar alone would hold it to 247 nm of its 538; the GPS channel is
-    # what the other F-35s of the collection launch it with.
-    "WeaponSystem2": {"AssociatedSensors": "SensorSystem2,SensorSystem12"},
-    "WeaponSystem1MNO_EU_F35A_JASSM": {
-        "SubmodelsToHide": "wing_pyl_outer,wing_rail_inner,wing_rail_outer,bru-61a_left,bru-61a_right",
-        **{f"Station{n}": "usaf_aim-120c7" for n in (1, 2, 3, 4)}},
-    "WeaponSystem2MNO_EU_F35A_JASSM": {"Station1": "usn_aim-9x", "Station2": "usn_aim-9x",
-                                       "Station3": "usn_agm-158b-2", "Station4": "usn_agm-158b-2"},
+# The partners' F-35As are aliases of the Block 4 F-35A of Euromod's Royal
+# Australian Navy mod (3820759806). Until MNO 1.2.16 they named raaf_f-35a. The
+# collection has two aircraft of that id, and the published MNO leaves out the one
+# the fits were written for (a retired mod's; integration/edition), so in the game
+# they met the other one: its stations and weapon systems are numbered differently,
+# and most fits loaded empty (a player's report, 28 December 2026). The Block 4 id
+# exists once, here and on Steam, and its file has places for every store below.
+#
+# Weapon system 1 is the bay: stations 1 and 3 on the doors, 2 and 4 inside.
+# Weapon system 4 is outside: 1 and 2 the wing tips, 3 and 4 the outer pylons,
+# 5 and 6 the inner ones. The names after a "|" are the author's places. Each fit
+# names every station it uses, because an author's section of the same name fills
+# in the ones we leave out. The keys are the ones a saved campaign already holds.
+F35A_BASE = "raaf_f-35a_blk4"
+# The model's own paint; the texture is the one its material file names.
+F35A_LIVERY = ("assets/models/aircraft/usaf_f-35a/textures/", "Main_Tex.png")
+_MIDDLE = "middel_wing_pylon_left,middel_wing_pylon_right"
+_PYLONS = "inner_wing_pylon_left,inner_wing_pylon_right," + _MIDDLE
+_AMRAAM = "usn_aim-120c7"
+_JATM = "usn_aim-260"
+_DOOR_PLACE = {_AMRAAM: "BayAIM120", _JATM: "BayAIM260"}
+
+
+def f35a_fit(name, doors, inside, hide=None, tips=False, inner=None, outer=None):
+    """One fit: `doors` on the bay doors, `inside` a store for both bays or a (left, right) pair."""
+    left, right = (inside, inside) if isinstance(inside, str) else inside
+    bay = {"SubModelsToHide": hide} if hide else {}
+    bay.update({"ReadyUpTime": "15", "CoolDownTime": "60",
+                "Station1": f"{doors}|{_DOOR_PLACE[doors]}_1", "Station2": left,
+                "Station3": f"{doors}|{_DOOR_PLACE[doors]}", "Station4": right})
+    out = {f"WeaponSystem1{name}": bay}
+    wing = {}
+    if tips:
+        wing.update({"Station1": "usn_aim-9x", "Station2": "usn_aim-9x"})
+    if outer:
+        wing.update({"Station3": outer, "Station4": outer})
+    if inner:
+        wing.update({"Station5": inner, "Station6": inner})
+    if wing:
+        out[f"WeaponSystem4{name}"] = wing
+    return out
+
+
+_ALL = _PYLONS + ",pyl_l,pyl_r"
+_JDAM = ("usn_gbu-31v1|GBU31", "usn_gbu-31v1|GBU31_1")
+_JSM = ("usn_jsm|JSM", "usn_jsm|JSM_1")
+_JATM_IN = (f"{_JATM}|Sidekick260", f"{_JATM}|Sidekick260_1")
+F35A_FITS = {
+    **f35a_fit("AirToAirStealth", _AMRAAM, _AMRAAM, _ALL),
+    **f35a_fit("AirToAir", _AMRAAM, _AMRAAM, _PYLONS, tips=True),
+    **f35a_fit("StrikeStealth", _AMRAAM, _JDAM, _ALL),
+    **f35a_fit("Strike", _AMRAAM, _JDAM, _MIDDLE, tips=True, inner="usn_gbu-31v1|JDAMext"),
+    **f35a_fit("StrikeLongRangeStealth", _AMRAAM, _JSM, _ALL),
+    **f35a_fit("StrikeLongRange", _AMRAAM, _JSM, _MIDDLE, tips=True, inner="usn_jsm"),
+    **f35a_fit("AntiShip", _AMRAAM, _JSM, _ALL),
+    **f35a_fit("AntiShipHeavy", _AMRAAM, _JSM, tips=True, inner="usn_jsm", outer="usn_jsm"),
+    # Two JASSM-ER on the inner pylons, four AIM-120C-7 in the bay, AIM-9X at the tips.
+    **f35a_fit("MNO_EU_F35A_JASSM", _AMRAAM, _AMRAAM, _MIDDLE, tips=True, inner="usn_agm-158b-2|LRASM"),
+    **f35a_fit("MNO_PAC_F35A_JASSM", _AMRAAM, _JSM, _MIDDLE, tips=True, inner="usn_agm-158b-2|LRASM"),
+    **f35a_fit("MNO_EU_F35A_Meteor", _AMRAAM, "mbda_meteor", _ALL),
+    **f35a_fit("Intercept260Stealth", _JATM, _JATM_IN, _ALL),
+    **f35a_fit("Intercept260", _JATM, _JATM_IN, _PYLONS, tips=True),
+    **f35a_fit("Intercept260Beast", _JATM, _JATM_IN, tips=True, inner="usn_aim-260_w", outer="usn_aim-260_w"),
+    # The AIM-424 is drawn with the AARGM-ER's mesh, so it takes that missile's place.
+    **f35a_fit("Malice424", _JATM, "sest_aim-424|AARGM", _ALL),
 }
+
+
+def f35a_keys(loadouts):
+    """The keys of an F-35A that offers `loadouts`, a comma-separated list."""
+    fits = {}
+    for name in loadouts.split(","):
+        for system in ("WeaponSystem1", "WeaponSystem4"):
+            if system + name in F35A_FITS:
+                fits[system + name] = F35A_FITS[system + name]
+    # The service ceiling SEST Stat Fixes gives the other F-35As.
+    return {"Performance": {"Ceiling": "50000"}, "WeaponSystems": {"AvailableLoadouts": loadouts}, **fits}
+
+
 F35A_BASIC = "AirToAirStealth,AirToAir,StrikeStealth,Strike"
 
 
-def _f35a(nation, since, people, text, squadron, callsign, loadouts, keys=None):
-    return {"base": "raaf_f-35a", "nation": nation, "since": since, "type": "Fighter",
+def _f35a(nation, since, people, text, squadron, callsign, loadouts):
+    return {"base": F35A_BASE, "nation": nation, "since": since, "type": "Fighter",
             "name": f"F-35A Lightning II ({nation}),F-35A", "description": f"{people} F-35A. {text}",
             "squadron": f"F-35A {squadron},F-35A", "callsign": callsign,
-            # The model's own plain grey, without a roundel, as on the German one.
-            "livery": ("assets/models/vehicle/aircraft/f-35/textures/", "f-35a_tex.png"),
-            "keys": {"WeaponSystems": {"AvailableLoadouts": loadouts}, **(keys or {})}}
+            "livery": F35A_LIVERY, "keys": f35a_keys(loadouts)}
 
 
 def _f35b_fit(name, bay, wing):
@@ -151,24 +214,21 @@ EUROPE = {
     "nld_f-35a": _f35a(
         "Netherlands", 2019, "The Royal Netherlands Air and Space Force's",
         "The Netherlands ordered the JASSM-ER cruise missile for it in 2024, with deliveries expected from 2027.",
-        "322 Squadron", "Polly", F35A_BASIC + ",MNO_EU_F35A_JASSM", F35A_JASSM),
+        "322 Squadron", "Polly", F35A_BASIC + ",MNO_EU_F35A_JASSM"),
     "pol_f-35a": _f35a(
         "Poland", 2026, "The Polish Air Force's",
         "Poland calls it Husarz and ordered 32. The JASSM-ER, on order since 2024 in the hundreds, is shared with its "
         "F-16s.",
-        "32 Baza Lask", "Husarz", F35A_BASIC + ",MNO_EU_F35A_JASSM", F35A_JASSM),
+        "32 Baza Lask", "Husarz", F35A_BASIC + ",MNO_EU_F35A_JASSM"),
     "dnk_f-35a": _f35a(
         "Denmark", 2023, "The Royal Danish Air Force's",
         "Its JASSM-ER fit is a what-if for 2028: the United States approved a sale in June 2026.",
-        "Eskadrille 727", "Skrydstrup", F35A_BASIC + ",MNO_EU_F35A_JASSM", F35A_JASSM),
+        "Eskadrille 727", "Skrydstrup", F35A_BASIC + ",MNO_EU_F35A_JASSM"),
     "ita_f-35a": _f35a(
         "Italy", 2018, "The Italian Air Force's",
         "Two fits are what-ifs for 2028: the JASSM-ER, which the United States cleared for Italy in December 2025, and "
         "the Meteor, whose integration on the F-35A Italy leads and which was still in tests.",
-        "32 Stormo", "Amendola", F35A_BASIC + ",MNO_EU_F35A_JASSM,MNO_EU_F35A_Meteor",
-        {**F35A_JASSM, "WeaponSystem1MNO_EU_F35A_Meteor": {
-            "SubmodelsToHide": F35A_CLEAN, "Station1": "usaf_aim-120c7", "Station2": "usaf_aim-120c7",
-            "Station5": "mbda_meteor", "Station6": "mbda_meteor"}}),
+        "32 Stormo", "Amendola", F35A_BASIC + ",MNO_EU_F35A_JASSM,MNO_EU_F35A_Meteor"),
     "raf_f-35b": {
         "base": "ran_f-35b", "nation": "UK", "since": 2018,
         "type": "Fighter", "name": "F-35B Lightning (UK),F-35B",

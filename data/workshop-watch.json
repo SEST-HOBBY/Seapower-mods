@@ -7982,10 +7982,10 @@
    "unit": "usaf_aim-120c7",
    "supplier": "3672072359",
    "mno_copy": true,
-   "uses": 15,
+   "uses": 2,
    "examples": [
-    "aircraft/dnk_f-35a.ini",
-    "aircraft/ger_f-35a.ini"
+    "aircraft/raaf_f-35a.ini",
+    "ammunition_overwrite/usaf_aim-120c7_SEST_stat.ini"
    ]
   },
   "ammunition/usaf_aim-120c7_lqs": {
@@ -8203,7 +8203,7 @@
    "unit": "usn_agm-158b-2",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 17,
+   "uses": 10,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8213,10 +8213,10 @@
    "unit": "usn_agm-158c-3",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 13,
+   "uses": 5,
    "examples": [
-    "aircraft_overwrite/dnk_f-35a_SEST_review.ini",
-    "aircraft_overwrite/ger_f-35a_SEST_review.ini"
+    "aircraft_overwrite/raaf_fa-18f_SEST_review.ini",
+    "aircraft_overwrite/raaf_p8_SEST_review.ini"
    ]
   },
   "ammunition/usn_agm-176": {
@@ -8433,9 +8433,10 @@
    "unit": "usn_aim-120c7",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 8,
    "examples": [
-    "ammunition_overwrite/usn_aim-120c7_SEST_stat.ini"
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
    ]
   },
   "ammunition/usn_aim-120d": {
@@ -8491,20 +8492,20 @@
    "unit": "usn_aim-260",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 9,
+   "uses": 17,
    "examples": [
-    "aircraft/usn_f-35c.ini",
-    "aircraft/usn_fa-18e.ini"
+    "aircraft/ger_f-35a.ini",
+    "aircraft/usn_f-35c.ini"
    ]
   },
   "ammunition/usn_aim-260_w": {
    "unit": "usn_aim-260_w",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
-    "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/ger_f-35a.ini",
+    "aircraft/usn_fa-18e.ini"
    ]
   },
   "ammunition/usn_aim-424": {
@@ -8540,7 +8541,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 22,
+   "uses": 24,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8674,10 +8675,10 @@
    "unit": "usn_gbu-31v1",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 10,
    "examples": [
-    "aircraft/raaf_fa-18a_2011.ini",
-    "aircraft/usn_f-35c.ini"
+    "aircraft/dnk_f-35a.ini",
+    "aircraft/ger_f-35a.ini"
    ]
   },
   "ammunition/usn_gbu-31v2": {
@@ -8800,10 +8801,10 @@
    "unit": "usn_jsm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 7,
+   "uses": 17,
    "examples": [
-    "aircraft/usn_f-35c.ini",
-    "aircraft/usn_fa-18e.ini"
+    "aircraft/ger_f-35a.ini",
+    "aircraft/jasdf_f-35a.ini"
    ]
   },
   "ammunition/usn_jsm_land": {
