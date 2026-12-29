@@ -2,13 +2,25 @@
 
 A small update of Workshop item 3849057685, over the published 1.2.15: 20 files are written, 0 of them new, and 0 are removed; the item then has 7,378 files. MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
-Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`). Hotfix 1 followed the same day at 08:27 UTC; this folder now holds the item with the hotfix.
+Published on Steam on 28 December 2026, 02:07 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`). Hotfix 1 followed the same day at 08:27 UTC. This folder now holds the item with hotfix 2, which is not published yet.
+
+## Hotfix 2 (prepared, not published)
+
+The owner's word of 28 December 2026: "games seemed to freeze loading into the encyclodedia", "hot fix asap". The PC's logs show the tactical map, left popped out with R.A.T.S. Pop-Out Windows 2.2.0, at 14445 x 14420 in a picture of 16384 x 16384, about 8.5 GB on an 8 GB graphics card; in a session that loaded normally the map had 2181 x 1162. A full-screen map takes the size of the picture Pop-Out draws it in, and Pop-Out makes the picture 960 larger than its windows, so each made the other larger.
+
+`PopOutSizeLimit.cs` gives every popped-out window a largest size before Pop-Out lays it out: its monitor's work area while it fills the picture, the whole desktop while it has a size of its own. `PopOutSizeLimit=0` in `sest_runtime.ini` turns it off. The Runtime is 1.28.2.
+
+The owner, 28 December 2026: "Playtesting doesn't appear the updated formation manager is in". `SEST.ContactsFix.dll` started only with Contact Log loaded, which left the Required Items in 1.2.14; the PC's log of that morning says "inactive ... MissingMemberException: ContactLog.ContactLogBehaviour". The plugin (1.6.1, from pull request 154) now starts without it: MNO's Formation Manager layout, the camera compass, the preparation checklist of GCO battles, terrain cleanup and the price cache. Without Contact Log, F9 stays the game's quick load. Publishing this part waits for the owner's word.
+
+Six files of the item differ from hotfix 1, all in `plugins/`: the three SEST plugins, `README.txt`, `SEST_RUNTIME_README.txt` and `sest_runtime.ini`.
+
+Checked: the review tests (89 passed, 0 failed), and outside the game Pop-Out's arithmetic round a window drawn by the interface engine (NoesisGUI 4.0.1): 16384 x 16384 without the limit, 4096 x 3072 with it on a 2560 x 1440 monitor. NOT run in the game, and not yet confirmed there as the cause of the freeze.
 
 ## Hotfix 1
 
 R.A.T.S. Pop-Out Windows 2.2.0 came out on 28 December. MNO accepts Pop-Out by the SHA-256 of its DLL, so with the new version MNO's pop-out support stayed off: the F11 cost window and MNO's other windows could not be popped out. The hotfix adds the reviewed DLLs of Pop-Out Windows 2.2.0 and Rigging 1.1.1 to `data/author-images.json`. Sensor Views 0.7.0 needs no change. The Runtime is 1.28.1.
 
-Five files of the item differ from the first 1.2.16 upload, all in `plugins/`: the three SEST plugins, `README.txt` and `SEST_RUNTIME_README.txt`. The owner's word of 28 December 2026, 07:04 UTC: "For all of these updates and required work, please push a hotfix if necessary."
+Five files of the item differed from the first 1.2.16 upload, all in `plugins/`: the three SEST plugins, `README.txt` and `SEST_RUNTIME_README.txt`. The owner's word of 28 December 2026, 07:04 UTC: "For all of these updates and required work, please push a hotfix if necessary."
 
 Checked: the review tests with the new DLLs (86 passed, 0 failed); one start on the public beta 261216b with Keel 0.10.0 (112 code mods run, none failed, no Trust question). In Northern Watch 01 the log says "native window bridge attached to the inspected Pop-Out Windows image", and F11 opens, closes and opens again. The hotfix was not started on the default version 261116, and the step that moves F11 into a window of its own was not completed: a message of the mission lay over it.
 

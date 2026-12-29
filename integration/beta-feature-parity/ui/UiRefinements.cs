@@ -30,6 +30,13 @@ namespace Sest.UiFixes
                 ContactsFix.Log("Preparation instructions: complete paused setup steps and Start preparation button installed.");
             }
             catch (Exception e) { preparation.UnpatchSelf(); ContactsFix.Log("Preparation text patch inactive: " + e.Message); }
+            if (ContactsFix.HasContactLog) InstallContacts();
+            CameraCompass.Install();
+            FormationPerformance.Install();
+        }
+        // Only with Contact Log: its F9 key and its header button.
+        static void InstallContacts()
+        {
             var input = new Harmony("io.github.sest-hobby.contacts-f9-quickload");
             try
             {
@@ -50,8 +57,6 @@ namespace Sest.UiFixes
                 ContactsFix.Log("Contacts pop-out button: automatic height/width, explicit padding and centered text installed.");
             }
             catch (Exception e) { spacing.UnpatchSelf(); ContactsFix.Log("Contacts spacing patch inactive: " + e.Message); }
-            CameraCompass.Install();
-            FormationPerformance.Install();
         }
         internal static bool Ready => ready != null && (bool)ready.GetValue(null, null);
         public static void BeforePopup(ref string __0)

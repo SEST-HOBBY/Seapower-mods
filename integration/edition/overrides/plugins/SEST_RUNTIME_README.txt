@@ -1,4 +1,10 @@
-MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.1)
+MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.2)
+Hotfix 2: a window moved out with R.A.T.S. Pop-Out Windows gets no larger than its monitor.
+A tactical map left popped out could grow until the graphics card was full, and loading a
+battle or the Encyclopedia then stood still (PopOutSizeLimit=0 turns the limit off).
+MNO's Formation Manager layout, the camera compass and the preparation checklist of GCO battles
+start again without Contact Log. They had stayed off since 1.2.14, when that mod left the
+Required Items (SEST UI Follow-up 1.6.1).
 Hotfix 1: R.A.T.S. Pop-Out Windows 2.2.0 of 28 December is reviewed. With the new version
 MNO's own pop-out support stayed off, so the F11 cost window and MNO's other windows could not
 be popped out into windows of their own. The new R.A.T.S. Rigging 1.1.1 and Sensor Views 0.7.0
