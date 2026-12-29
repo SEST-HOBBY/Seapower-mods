@@ -1998,6 +1998,11 @@
         "CurrentYearCost": "3000",
         "Category": "Rocket"
       },
+      "rn_cal_76mm_l23a1": {
+        "WeaponCosts": "2500",
+        "CurrentYearCost": "2500",
+        "Category": "Gun"
+      },
       "rn_gp_1000": {
         "WeaponCosts": "5436",
         "CurrentYearCost": "5436",
@@ -8248,6 +8253,11 @@
         "CurrentYearCost": "50000000",
         "Category": "Airbase"
       },
+      "rn_lt_scorpion": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
       "rn_mbt_chieftain": {
         "LandCosts": "1000000",
         "CurrentYearCost": "1000000",
@@ -8262,6 +8272,11 @@
         "LandCosts": "1000000",
         "CurrentYearCost": "1000000",
         "Category": "Vehicle"
+      },
+      "rn_sam_tracked_rapier": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
+        "Category": "SAM platform"
       },
       "ru_50n6": {
         "LandCosts": "25000000",
@@ -34090,6 +34105,48 @@
     },
     {
       "kind": "land",
+      "target": "rn_lt_scorpion",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "rn_mbt_chieftain",
       "origin": "completion",
       "source": null,
@@ -34196,6 +34253,48 @@
         "confidence": "rough model",
         "current_low": "500000",
         "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "rn_sam_tracked_rapier",
+      "origin": "completion",
+      "source": null,
+      "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+      "fields": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
+        "Category": "SAM platform"
+      },
+      "completion": {
+        "model": "land_sam",
+        "historical": "12000000",
+        "current": "12000000",
+        "category": "SAM platform",
+        "source": null,
+        "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "6000000",
+        "current_high": "24000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -68857,6 +68956,48 @@
     },
     {
       "kind": "weapon",
+      "target": "rn_cal_76mm_l23a1",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "2500",
+        "CurrentYearCost": "2500",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "2500",
+        "current": "2500",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1250",
+        "current_high": "5000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "rn_gp_1000",
       "origin": "completion",
       "source": null,
@@ -86843,9 +86984,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2662,
-      "historical_known": 2662,
-      "current_known": 2662,
+      "eligible": 2663,
+      "historical_known": 2663,
+      "current_known": 2663,
       "sest_eligible": 190,
       "sest_historical_known": 190,
       "sest_current_known": 190,
@@ -86870,9 +87011,9 @@
       "unknown": []
     },
     "land": {
-      "eligible": 629,
-      "historical_known": 629,
-      "current_known": 629,
+      "eligible": 631,
+      "historical_known": 631,
+      "current_known": 631,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -118379,6 +118520,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "rn_cal_76mm_l23a1",
+        "owner": "3491248180",
+        "path": "mods-source/3491248180/ammunition/rn_cal_76mm_l23a1.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "2500",
+        "current": "2500",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "2500",
+          "current": "2500",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1250",
+          "current_high": "5000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1250",
+        "current_high": "5000"
       },
       {
         "kind": "weapon",
@@ -229180,6 +229359,44 @@
       },
       {
         "kind": "land",
+        "id": "rn_lt_scorpion",
+        "owner": "3491248180",
+        "path": "mods-source/3491248180/land_units/rn_lt_scorpion.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
         "id": "rn_mbt_chieftain",
         "owner": "3491248180",
         "path": "mods-source/3491248180/land_units/rn_mbt_chieftain.ini",
@@ -229291,6 +229508,44 @@
         "historical_reference_year": 2026,
         "current_low": "500000",
         "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "rn_sam_tracked_rapier",
+        "owner": "3491248180",
+        "path": "mods-source/3491248180/land_units/rn_sam_tracked_rapier.ini",
+        "category": "SAM platform",
+        "type": "SAM",
+        "historical": "12000000",
+        "current": "12000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "current": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded"
+        },
+        "completion": {
+          "model": "land_sam",
+          "historical": "12000000",
+          "current": "12000000",
+          "category": "SAM platform",
+          "source": null,
+          "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "6000000",
+          "current_high": "24000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "6000000",
+        "current_high": "24000000"
       },
       {
         "kind": "land",
@@ -241374,16 +241629,16 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1462,
+      "weapon": 1464,
       "vessel": 218,
       "aircraft": 252,
-      "land": 1231
+      "land": 1235
     },
     "known_fields_preserved": 7863,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
-      "Gun": 277,
+      "Gun": 278,
       "ASM": 439,
       "AAM": 283,
       "Rocket": 43,
@@ -241475,8 +241730,8 @@
       "AAA": 19,
       "Radar": 72,
       "Armour": 38,
-      "Vehicle": 139,
-      "SAM platform": 128,
+      "Vehicle": 140,
+      "SAM platform": 129,
       "Airbase": 54,
       "Missile site": 70,
       "Oil rig": 4,

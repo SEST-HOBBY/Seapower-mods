@@ -13,10 +13,10 @@ Land prices are for SEST's own debrief accounting; Combat Cost Tracker itself do
 Ammunition, aircraft, ground losses and remaining inventories have separate accounting boundaries.
 See docs/combat-costs/README.md for runtime support and PC acceptance; a data audit is not a gameplay test.
 
-weapon: 2662 references, 2662 historical and 2662 current prices
+weapon: 2663 references, 2663 historical and 2663 current prices
 vessel: 1152 references, 1152 historical and 1152 current prices
 aircraft: 1070 references, 1070 historical and 1070 current prices
-land: 629 references, 629 historical and 629 current prices
+land: 631 references, 631 historical and 631 current prices
 
 The generated cost-list.md, cost-list.csv and coverage.json give every reference, price and provenance.
 Source policy: integration/combat-costs/coverage-policy.json. Rebuild after new Workshop/vanilla exports.
