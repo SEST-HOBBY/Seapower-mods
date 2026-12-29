@@ -1,0 +1,728 @@
+{
+  "_comment": "MNO 1.2.17 as an update of the published MNO 1.2.16 Workshop item 3849057685. files: the 92 files 1.2.17 writes (14 of them new), with their SHA-256. delete: 7. baseline: the 1.2.16 bytes of the ones it replaces and removes.",
+  "format": 4,
+  "release": "1.2.17",
+  "item": "3849057685",
+  "over": "1.2.16",
+  "files": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "5ea0be2727f819315883dc8e671c58026771a8ef3ebaf4377ba05bf81bf48c95"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "fd63c19f7ea3b4fdca9aae6445ac76220ce79d10f1f07009c730c4c25cdb2fd6"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "7e06eab199ae85ce87cb11e7f055ed9ede428d40d718b09fb929047ebba704d8"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "741d85303e79e7fd2ebefaec8cbff0c6dd5b3482d7de05683a01b18f46c27cc0"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "8fc5f837a0fadf179907407f43e8f203f07bb4c10e3ebec29d083ca9753bbeaa"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "6625f834906a97e5d7ad54711ff16c8c6be4a39c53a73de2c01102ccfaf1db5f"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "07a0ac893bb67c7bb9efd6d186fe4729c8b4ccce313ae1824a5d5fcda9f9f16c"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "d329eb519d08fd8a6e1eca86980aec3ad8e5c00671ff17258e888d062c29d5b6"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "60f2af6aac5c9a8d069e4ed4b8afe2f3181a3bceac6a5a399722f35065c3a717"
+    },
+    {
+      "path": "aircraft/dnk_f-35a.ini",
+      "sha256": "c922782a4100c034dbc4fc58e461558688c4ecfaa098325130361f059e69a143"
+    },
+    {
+      "path": "aircraft/dnk_f-35a_squadrons.ini",
+      "sha256": "dd8f7a9f4e330a370616fd61ed1593ab6f7db2c94dc0772c9377f764aba98c70"
+    },
+    {
+      "path": "aircraft/ger_f-35a.ini",
+      "sha256": "84e7796ba52c531b25697a6de78edd93d78a538398d57b5d933f6477012cd5e7"
+    },
+    {
+      "path": "aircraft/ger_f-35a_squadrons.ini",
+      "sha256": "277bc513f54dc3870eee970f91df34a0dad072b2b1b6360436c9749cbad3eb01"
+    },
+    {
+      "path": "aircraft/ita_f-35a.ini",
+      "sha256": "4c50895cccd6d3343531fd21fb42b7070917ca2d8a7060bc1b70162bbb397e42"
+    },
+    {
+      "path": "aircraft/ita_f-35a_squadrons.ini",
+      "sha256": "45d6c08440cb75f53d1dfc2717ba70cc59bcc91595b92ca2caa22f3c0d6c8b6d"
+    },
+    {
+      "path": "aircraft/jasdf_f-35a.ini",
+      "sha256": "16ef8f7ca5eedbb14c743ba0062f7ad7e31c3c7c0aa2b75c51b9d935f9b6fa64"
+    },
+    {
+      "path": "aircraft/jasdf_f-35a_squadrons.ini",
+      "sha256": "87d796f63dd29836d140903c095ade28d487fb3896cfd70a0b7089876e47fe3b"
+    },
+    {
+      "path": "aircraft/nld_f-35a.ini",
+      "sha256": "c922782a4100c034dbc4fc58e461558688c4ecfaa098325130361f059e69a143"
+    },
+    {
+      "path": "aircraft/nld_f-35a_squadrons.ini",
+      "sha256": "7eba395b910c3e9f44c3c6fb011e8f568babb68339733bd339f839c0ce29ae42"
+    },
+    {
+      "path": "aircraft/nor_f-35a.ini",
+      "sha256": "4644427423e393a356f2d5bd3c00324061bd02189e2b1df9250e135f17aac93d"
+    },
+    {
+      "path": "aircraft/nor_f-35a_squadrons.ini",
+      "sha256": "e0336e0cc44e8711ad3d9bd60e228ba18fb913e92a1cb3b942a40ee24b770874"
+    },
+    {
+      "path": "aircraft/pol_f-35a.ini",
+      "sha256": "c922782a4100c034dbc4fc58e461558688c4ecfaa098325130361f059e69a143"
+    },
+    {
+      "path": "aircraft/pol_f-35a_squadrons.ini",
+      "sha256": "1f421a68bd79e302389432dfc1471e6e07966dedbae651181f1bcab472370cfc"
+    },
+    {
+      "path": "aircraft_overwrite/dnk_f-35a_SEST_aar.ini",
+      "sha256": "97a93db0993caad06d8a6c3b1191cabd57dc8a00f0b492e22dad06e618158700"
+    },
+    {
+      "path": "aircraft_overwrite/dnk_f-35a_SEST_review.ini",
+      "sha256": "d5a736a70c042ed515da58ba0f78a718bb7c1624f72c7c8683ca0d8d1c4896d5"
+    },
+    {
+      "path": "aircraft_overwrite/ger_f-35a_SEST_aar.ini",
+      "sha256": "41a7fda67912bbf98bdb4d546ff7ac02da9dc1126a41cd53432d25c5e120bbe1"
+    },
+    {
+      "path": "aircraft_overwrite/ger_f-35a_SEST_review.ini",
+      "sha256": "14b82787fbc49ea050d824cbbba64a6e86e59c17cb8f3bb9992ea0dbb770a7ae"
+    },
+    {
+      "path": "aircraft_overwrite/ita_f-35a_SEST_aar.ini",
+      "sha256": "3683638c3e8754b7749adb46373edf8f8f066069732d86ea602e7470b323ebc5"
+    },
+    {
+      "path": "aircraft_overwrite/ita_f-35a_SEST_review.ini",
+      "sha256": "928774bcff2a81092007748f0380411fa190eddd01824a0bcfa630d662731182"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-35a_SEST_aar.ini",
+      "sha256": "8aa625c6b14f9df8c30fbb6c6e62578639d4f3e2cfd304aaa678d951fb44c877"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-35a_SEST_review.ini",
+      "sha256": "ce58e55e84d728b89165384903be35c6cd260d69a195a4b4edcada0c422c127b"
+    },
+    {
+      "path": "aircraft_overwrite/nld_f-35a_SEST_aar.ini",
+      "sha256": "8889d91a53c07336f5cad8de135f2a209260f5dacbdc96e243fda38079e47c1f"
+    },
+    {
+      "path": "aircraft_overwrite/nld_f-35a_SEST_review.ini",
+      "sha256": "fe9be6a23cf392cd7ccb774a0a7cf76e7e1fea7a6169c695bfae74fdb9774f78"
+    },
+    {
+      "path": "aircraft_overwrite/nor_f-35a_SEST_aar.ini",
+      "sha256": "8c0868947acc57c8bc0899c96eee0a4f51fc5a7b8f366b00508eb41dc2a04bca"
+    },
+    {
+      "path": "aircraft_overwrite/nor_f-35a_SEST_review.ini",
+      "sha256": "5f5b3daa5cd2228a3897a2a423b703a2b2dd4223c7ced7f2bb8f59d8f434c164"
+    },
+    {
+      "path": "aircraft_overwrite/plaaf_j-16_navy_SEST.ini",
+      "sha256": "055b0169c201457b7a6f289b9ec1781a002ff85e0c1b3458c5b19577831627da"
+    },
+    {
+      "path": "aircraft_overwrite/pol_f-35a_SEST_aar.ini",
+      "sha256": "b42011f8d9f38eb2d5aa83f027f0d4f0eb9e40606de59102b225a459428c01d5"
+    },
+    {
+      "path": "aircraft_overwrite/pol_f-35a_SEST_review.ini",
+      "sha256": "2d18b826dd2af140e6a382438f0ff0bfd7993099b7a22974f490a94814994e5f"
+    },
+    {
+      "path": "aircraft_overwrite/raaf_f-35a_SEST_review.ini",
+      "sha256": "ed6b582a6752798c7f9b1889ffdb4a17d2a46fe0455355ca996523bc26bda6a8"
+    },
+    {
+      "path": "ammunition/wp_77n6.ini",
+      "sha256": "d32fb0517d3de2199d9bfefdf7df3dbed333b646835f262eba2477a2ed3a22e0"
+    },
+    {
+      "path": "ammunition_overwrite/dts_agm-183a(w62)_SEST_nuclear.ini",
+      "sha256": "d7789dbdcbb1935c7de59d6c7008c857e2b718ae436b6afb40f7638982f1dd63"
+    },
+    {
+      "path": "ammunition_overwrite/dts_b-61_SEST_nuclear.ini",
+      "sha256": "f8a83d7a343ce77fdb0f2dab406cf4e91ef4d574c491d1af8773d04601ca0f3b"
+    },
+    {
+      "path": "ammunition_overwrite/fr__m51_SEST_nuclear.ini",
+      "sha256": "873530a17ac343dce8820c8a7091ad874a1e6533839ca1a2c93df45792f5fa77"
+    },
+    {
+      "path": "ammunition_overwrite/fr_asmp-a_SEST_nuclear.ini",
+      "sha256": "1f08c59a1011d7f3f74e62a9e13662593ad6de0e854e50708a7b556b23860cc8"
+    },
+    {
+      "path": "ammunition_overwrite/mno_lgm-30g_SEST_nuclear.ini",
+      "sha256": "3a2d3d33a90f5b633c739c11686df7741117931d146085a1de8a5c59214e95d9"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-41_SEST_nuclear.ini",
+      "sha256": "e12c0481a001b325541c1c324f61efb9808ebcd92bdd088f4e4683489ee5bf03"
+    },
+    {
+      "path": "ammunition_overwrite/pla_jl-1_SEST_nuclear.ini",
+      "sha256": "b54efbcc63d2553e048d9dfe07a3563736a992f26ff8f57de05766538357b602"
+    },
+    {
+      "path": "ammunition_overwrite/pla_jl-2_mw_SEST_nuclear.ini",
+      "sha256": "ea734960342e985b03794d7df189c93fcfe85fcc110f1970559d3d41c75d9231"
+    },
+    {
+      "path": "ammunition_overwrite/pla_jl-3_mw_SEST_nuclear.ini",
+      "sha256": "200262b9b8cce369673f561d3c1bcd1f61d82b9cd672ce2d49783e9ffdcfd2ef"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_jl-1_SEST_nuclear.ini",
+      "sha256": "594c06e2f8d7f83cf3179cbf5ee443c499d105903badf3d60c458f1fa98179ee"
+    },
+    {
+      "path": "ammunition_overwrite/ru_rs28_sarmat_SEST_nuclear.ini",
+      "sha256": "9a85130d16a37852a1979568f3a3b65352b0bb3eb2413bc11c84086e9d746fcb"
+    },
+    {
+      "path": "ammunition_overwrite/usaf_agm-86b_SEST_nuclear.ini",
+      "sha256": "49c03acd6d523a0e41435f1ff9d9b179e0570b9c2790e39ee4bb1b09d33bdd59"
+    },
+    {
+      "path": "ammunition_overwrite/usaf_agm-86e_nuclear_SEST_nuclear.ini",
+      "sha256": "748b670286ad8065db9f67185abb94414332ec2660f8f7035ad485f4535b69ee"
+    },
+    {
+      "path": "ammunition_overwrite/usn_trident_mw_SEST_nuclear.ini",
+      "sha256": "8fe820715f1a5ff84c6e549e3a0b2ae14b5a22c256d34f22b91ee38c056f9ec5"
+    },
+    {
+      "path": "ammunition_overwrite/wp_3bv3_SEST_nuclear.ini",
+      "sha256": "fdc246e415fb2859ed35eeaa9cc04646518bf0ccd09c70bae8c886d92323c8fe"
+    },
+    {
+      "path": "ammunition_overwrite/wp_3m-25_SEST_nuclear.ini",
+      "sha256": "95251c3160b72b3dd4f096cd5e2f615cd1db91e70080a3d6b1a83ae376e72869"
+    },
+    {
+      "path": "ammunition_overwrite/wp_9k720_nuke_SEST_nuclear.ini",
+      "sha256": "a90085ab72a2eb76167f93dc4938d6c53d84ce5da599821a6a6ba49ae3b77c2a"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-15_antiship_nuclear_SEST_nuclear.ini",
+      "sha256": "e4c21f8fb78297b1e4ec763b7db590d216bce5c7d822c96d0b432702c1e92ce4"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-15_nuclear_SEST_nuclear.ini",
+      "sha256": "6aa138c5d331278b2267df8bcb2b7dd0e1deb3fb847ab258c536a36e38520be3"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r-29rmu_SEST_nuclear.ini",
+      "sha256": "0df04c3e690b4b790b2053e8fcb758e81f88c0929370f0fd387df5edc5b52503"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r-29rmu_mw_SEST_nuclear.ini",
+      "sha256": "d0dee677245668e64ab2262aef2e77514f83ac5f6dc556fbfedb7fb53e7c0379"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r-39_mw_SEST_nuclear.ini",
+      "sha256": "332b72fb2870ff9b282ad16d1feaf544341079c0fed5452dc07dcfcbd43f2f4c"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rk-55_SEST_nuclear.ini",
+      "sha256": "c3c2ec4ea2b159929f2efda83580526f18dc7b6ad46b6f5aa30aba14dac840c7"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rn-40_SEST_nuclear.ini",
+      "sha256": "15707706a402435faa83e630593953ae269c94b3eadbbd86db10d7b3ab6fc9fe"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rs26_SEST_nuclear.ini",
+      "sha256": "30ba3f402b31a4d07fe8b2e68ccf018ff3bb9da0cff331d8eca4dd4b6883f5a3"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rsm-56_mw_SEST_nuclear.ini",
+      "sha256": "b3b5b40154c436f454c7f42dfea536e46bab9145af04cf2a36a97efc7e094daa"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-27_SEST_nuclear.ini",
+      "sha256": "5395874c5c49d8d25dfc316a103f77a8b762dc0288e714f5d7d06ebdbf77b7be"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+      "sha256": "5bf1f76040c5fa9b75a215bcb54c8f4b4232c547809bc615dacd8ecaaf8bb845"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "40b7da92b79579b0920308c5c36a68ebc095393c684eaf068dbefa4d46827b95"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "72aacd41b00047a9dabe5ce51e40d1b8eb4e17c63a8c9014af97e4d89d61a4eb"
+    },
+    {
+      "path": "land_units/airbase_us.ini",
+      "sha256": "1e5684474bcbc43d4d8601ceedf18e434a84235b1ce074976210f90526b698a9"
+    },
+    {
+      "path": "land_units/airbase_us_variants.ini",
+      "sha256": "f1cf68281720372a6747cee332438e8ad0ec7ded08a130fb8145bca1724b44cc"
+    },
+    {
+      "path": "land_units/pla_airbase_modern.ini",
+      "sha256": "3d48a45759dcb62cc4559bee1bc58d702c04639e403fa2da58146aa1b9cba547"
+    },
+    {
+      "path": "land_units/pla_airbase_modern_variants.ini",
+      "sha256": "518ee86675171ebaca9c45340b57c4677c2eb7d0089498725082e10c48ffbe3d"
+    },
+    {
+      "path": "land_units/wp_91n6_bigbird.ini",
+      "sha256": "44c5dd680244a1f89bb210411548b2baaa23e51e08053ef7f8cc129c9f87bc14"
+    },
+    {
+      "path": "land_units/wp_91n6_bigbird_variants.ini",
+      "sha256": "e01e531bc4c7791d154172990ca5d1ff88763b00474c8dac0a7b5fda1f35d59a"
+    },
+    {
+      "path": "land_units/wp_96l6.ini",
+      "sha256": "575af21773b4c4a3b42b23bb8797236df23118b8d95c878025f029e7d888571b"
+    },
+    {
+      "path": "land_units/wp_96l6_variants.ini",
+      "sha256": "e01e531bc4c7791d154172990ca5d1ff88763b00474c8dac0a7b5fda1f35d59a"
+    },
+    {
+      "path": "land_units/wp_S-500_40n6_tel.ini",
+      "sha256": "316dfaffddfdd0e42059eda167fb86597aed6bda79c19c01bb5cfb20c13d1758"
+    },
+    {
+      "path": "land_units/wp_S-500_40n6_tel_variants.ini",
+      "sha256": "e01e531bc4c7791d154172990ca5d1ff88763b00474c8dac0a7b5fda1f35d59a"
+    },
+    {
+      "path": "land_units/wp_S-500_77n6_tel.ini",
+      "sha256": "974006f4461a1fad48cc1626deec8bb8e39dff510f0995ca5f1726d997bb5a63"
+    },
+    {
+      "path": "land_units/wp_S-500_77n6_tel_variants.ini",
+      "sha256": "e01e531bc4c7791d154172990ca5d1ff88763b00474c8dac0a7b5fda1f35d59a"
+    },
+    {
+      "path": "land_units/wp_airbase_modern.ini",
+      "sha256": "31129fa323308d57e434f3d5de1f3f10ae5cf4c20afba3c78202608eee27e5fd"
+    },
+    {
+      "path": "land_units/wp_airbase_modern_variants.ini",
+      "sha256": "e01e531bc4c7791d154172990ca5d1ff88763b00474c8dac0a7b5fda1f35d59a"
+    },
+    {
+      "path": "language_en/ammunition_names.ini",
+      "sha256": "8ddcdbfb5ac9facc71a37dccaeba3b4324c813fb2020a284ab19d12d3b44db10"
+    },
+    {
+      "path": "language_en/land_units_names.ini",
+      "sha256": "7fad361fbdf803b864d11655bc6d71f54b2acfd04f6fc2503809a46b8fce54dd"
+    },
+    {
+      "path": "language_en/loadout_names.ini",
+      "sha256": "4b8c777a67f55be7aa66ad2e37ddf6cfce42b1557243a6b7a435bd628592316f"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "7247157fdf29f9f73aa815edce8ffc314f2f3462db0343191c1aed51402dd837"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "8e7f3178ba3bc0e2225a315354642f7162f4c601836011d385c50eb2e7b02ab1"
+    },
+    {
+      "path": "systems/sensors.ini",
+      "sha256": "61113b2c588386d5348f2dc697847d20d2c1901c084e2218fba14fc12e9bc5ff"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "27823ebb71c3b09826e2d8b2b10a185b2bc0d4bacff3896d57cdffa1cd693ed5"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "5e0d5177e11503c8fb12a91e57cfb2d37b02c71262094f7512b669fb0fc92ef1"
+    }
+  ],
+  "delete": [
+    "aircraft_overwrite/dnk_f-35a_SEST_stat.ini",
+    "aircraft_overwrite/ger_f-35a_SEST_stat.ini",
+    "aircraft_overwrite/ita_f-35a_SEST_stat.ini",
+    "aircraft_overwrite/jasdf_f-35a_SEST_stat.ini",
+    "aircraft_overwrite/nld_f-35a_SEST_stat.ini",
+    "aircraft_overwrite/nor_f-35a_SEST_stat.ini",
+    "aircraft_overwrite/pol_f-35a_SEST_stat.ini"
+  ],
+  "baseline": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "327e45f50454f1fb59e4745dff13445f02c43623d9a958ff6bffd1ac357b4f5d"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "42d4bc1c9a24110fdaa9e824ce858a1a044080e68c05583248707994c73930f8"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "66d80c346ab0ac0156a2e11237255e6143ef1c383734fff00160a4790522912c"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "df1f2377770aa1588a1c2a572b3b25c4037cf4ceaad7e70fd2c65c8ae9434112"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "5ead7af5a530ad99dff62acfaddb2e8bc75a6bbe379076ef31ef2439e1eed3c2"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "b96ddd5454c3993bff0300733b956be1693c977036eaf82a7a29cdc82b68bce2"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "f74ee2c160839aec1e6fc2d2a2ed21df848da79fc0a4fc2a8d1bfc7540d48c9f"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "79f4db8a31c96b462e4b4d5562c2789f4d05b9ca2eccfc4d5f57729424922ee0"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "d7d60515f31fb201777932cfcb3b0caef78201023bca4b074b9bef9745e540d0"
+    },
+    {
+      "path": "aircraft/dnk_f-35a.ini",
+      "sha256": "af2da487ad6e09ba84e9554e3897dacc3d90e46e7ee051e843678f3ad6b68044"
+    },
+    {
+      "path": "aircraft/dnk_f-35a_squadrons.ini",
+      "sha256": "15307c5f08347ad711354fbf326fdbefc0ca600c10acaab64e8d27b99e821972"
+    },
+    {
+      "path": "aircraft/ger_f-35a.ini",
+      "sha256": "0231178c3a09e7496caad4e9fadf89c441877c1dc0a2c60288d8d6d4f91b8d9e"
+    },
+    {
+      "path": "aircraft/ger_f-35a_squadrons.ini",
+      "sha256": "73a499089dbfbb20291c0f019048fc67264b5b439df346ed11ff046d6534f594"
+    },
+    {
+      "path": "aircraft/ita_f-35a.ini",
+      "sha256": "9bbe4ad64ba3a43e26f7563e6491ed3364609c8a56653dd612d8bf1fdf62871e"
+    },
+    {
+      "path": "aircraft/ita_f-35a_squadrons.ini",
+      "sha256": "e8f8deb8089116ce63951714467eeeb04522ead5d19c526d8e7cf65f81e6e3dd"
+    },
+    {
+      "path": "aircraft/jasdf_f-35a.ini",
+      "sha256": "5b75e63fe608fae2e10bfd2f9782d512003b2cd2f70af7c574b24a3a64247ab4"
+    },
+    {
+      "path": "aircraft/jasdf_f-35a_squadrons.ini",
+      "sha256": "494d31b24be986431af7af46ca5e57647cc42f4b6422ed205f71b5a69da7ffd9"
+    },
+    {
+      "path": "aircraft/nld_f-35a.ini",
+      "sha256": "af2da487ad6e09ba84e9554e3897dacc3d90e46e7ee051e843678f3ad6b68044"
+    },
+    {
+      "path": "aircraft/nld_f-35a_squadrons.ini",
+      "sha256": "652658e99a56fc0ad850fc7c60f1af873ac4a4d7508b00121b8688019397398d"
+    },
+    {
+      "path": "aircraft/nor_f-35a.ini",
+      "sha256": "db09e88f6a1b0f08f695a3507a03a60711064536f1b63e8e5a99e18cbca4c451"
+    },
+    {
+      "path": "aircraft/nor_f-35a_squadrons.ini",
+      "sha256": "722e37ae384c5e876cb5f1ce5504a9f0a737c65bbc2ba3e777cfbac2e965b627"
+    },
+    {
+      "path": "aircraft/pol_f-35a.ini",
+      "sha256": "af2da487ad6e09ba84e9554e3897dacc3d90e46e7ee051e843678f3ad6b68044"
+    },
+    {
+      "path": "aircraft/pol_f-35a_squadrons.ini",
+      "sha256": "2dd6533ebfc0b2cb2bd1068a62d9f8fdac2e4a81453ad80d703a6df9adb91fa6"
+    },
+    {
+      "path": "aircraft_overwrite/dnk_f-35a_SEST_aar.ini",
+      "sha256": "a0568778a0df93e15e21cb2d6ea7cba33c9f56535ff46de6f0312484ae463f6f"
+    },
+    {
+      "path": "aircraft_overwrite/dnk_f-35a_SEST_review.ini",
+      "sha256": "50c0fd030598280b4abc8ee429e0cabf33a09f933864e6c4e9387a7b6320f226"
+    },
+    {
+      "path": "aircraft_overwrite/dnk_f-35a_SEST_stat.ini",
+      "sha256": "e706d6a2f373a3878fdb8a124da11b854273c0c92ac95abbde381eb218d881ea"
+    },
+    {
+      "path": "aircraft_overwrite/ger_f-35a_SEST_aar.ini",
+      "sha256": "8d0bc401a1049731df53d12c0dc3789b8b329e23d0d68c4f32bc09cb846994e3"
+    },
+    {
+      "path": "aircraft_overwrite/ger_f-35a_SEST_review.ini",
+      "sha256": "aa142217887316f19b8a51373192cc658772e31cbeee519e587f0a71bbd6e943"
+    },
+    {
+      "path": "aircraft_overwrite/ger_f-35a_SEST_stat.ini",
+      "sha256": "a42d6bb2310fb1a676225c723fef92d58af6ab9a311c698011baf64353645d2c"
+    },
+    {
+      "path": "aircraft_overwrite/ita_f-35a_SEST_aar.ini",
+      "sha256": "a503f15d0888b965e607d01230f82e82f0a58397f904b8f0c6c3079466e47b20"
+    },
+    {
+      "path": "aircraft_overwrite/ita_f-35a_SEST_review.ini",
+      "sha256": "6a6328a355df5c17915b858a6dd455e3e1c1ccf3c232b3980952aaeb05269b4d"
+    },
+    {
+      "path": "aircraft_overwrite/ita_f-35a_SEST_stat.ini",
+      "sha256": "84edf2bcd73fda3d31f81c3c072048a4d774e37f64353035ae3b0e99ee8069ab"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-35a_SEST_aar.ini",
+      "sha256": "f4d01d547f31b96e3fc4a2be0bbd3b462bd5847f55ddd56269022ef2458d9f57"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-35a_SEST_review.ini",
+      "sha256": "75ef4cfcba8eafe5d964adf26fb8b38ff44ddab23906e42f8c7e5b1f3a2f8595"
+    },
+    {
+      "path": "aircraft_overwrite/jasdf_f-35a_SEST_stat.ini",
+      "sha256": "dadbde2ba600e72b9239331072704370c8c7e6bb80497113a25b99c55cc79f9b"
+    },
+    {
+      "path": "aircraft_overwrite/nld_f-35a_SEST_aar.ini",
+      "sha256": "dec93a99b12dd856c29837b21849aee03eab7f464432644acdace5fb51fa1279"
+    },
+    {
+      "path": "aircraft_overwrite/nld_f-35a_SEST_review.ini",
+      "sha256": "04bd383b0b16a734ab3aa769db0ac59cb0d501ad26d4e4ae0c33253ca84f6c19"
+    },
+    {
+      "path": "aircraft_overwrite/nld_f-35a_SEST_stat.ini",
+      "sha256": "a19bd2724836838c172d4342662f0c13eb2e8ab2f6ed347b5a388916fb62f5e7"
+    },
+    {
+      "path": "aircraft_overwrite/nor_f-35a_SEST_aar.ini",
+      "sha256": "ce1ccd42c95c9d7f48319c60137027f347b4c2a78e26ae565ea1842138f24b7d"
+    },
+    {
+      "path": "aircraft_overwrite/nor_f-35a_SEST_review.ini",
+      "sha256": "0f66b5886c5b3c30eb7bc9565ea40d3d232021aa4a626fb77d17d125bb17b6f4"
+    },
+    {
+      "path": "aircraft_overwrite/nor_f-35a_SEST_stat.ini",
+      "sha256": "7ca3dbba90ac47545f9977638cd8a459e167f6eeea092ff39b4bf5e6ab2395aa"
+    },
+    {
+      "path": "aircraft_overwrite/pol_f-35a_SEST_aar.ini",
+      "sha256": "3e61691e365a04a312863f25c5ef42daf95c86bfd267ea08c04aff916c658e37"
+    },
+    {
+      "path": "aircraft_overwrite/pol_f-35a_SEST_review.ini",
+      "sha256": "e847454a8e15fa2f5e6f8e35f49232a8015f9dc821bf4bd9f1c589fa27eb44f1"
+    },
+    {
+      "path": "aircraft_overwrite/pol_f-35a_SEST_stat.ini",
+      "sha256": "ea7c98fab2bccb47ad7b0dfb01867bc0f70d594b9f5034d335a82ebb2fe53fce"
+    },
+    {
+      "path": "aircraft_overwrite/raaf_f-35a_SEST_review.ini",
+      "sha256": "33d7eace4bca37ad4d4a7afa35b658663634f8d0548e744fc6f2deae9f5fc60e"
+    },
+    {
+      "path": "ammunition_overwrite/dts_agm-183a(w62)_SEST_nuclear.ini",
+      "sha256": "115274a95e20fce1827c11768ff193a4d6088dd41f0b812cf672f0c7a223c76e"
+    },
+    {
+      "path": "ammunition_overwrite/dts_b-61_SEST_nuclear.ini",
+      "sha256": "e9548f4597ab5f847bf6ca26872e9f092c76fc101430ed85c1547a608fc9f87f"
+    },
+    {
+      "path": "ammunition_overwrite/fr__m51_SEST_nuclear.ini",
+      "sha256": "290488156bc5fab23c04aee83c78ebeb33d91d85542bd2a0d6c99a19ca702571"
+    },
+    {
+      "path": "ammunition_overwrite/fr_asmp-a_SEST_nuclear.ini",
+      "sha256": "06d710acde2778d3a666af802daada7034e4ef000cac88aed16dd519a39a530c"
+    },
+    {
+      "path": "ammunition_overwrite/mno_lgm-30g_SEST_nuclear.ini",
+      "sha256": "4724733e508fbab0a8372f5065916530a47bc2f5df971e0bc1e658df68c61523"
+    },
+    {
+      "path": "ammunition_overwrite/pla_df-41_SEST_nuclear.ini",
+      "sha256": "04507a2485f6b1d1b38136579a8d3dc3db0b4ade9f14119b03cae12c000d8975"
+    },
+    {
+      "path": "ammunition_overwrite/pla_jl-1_SEST_nuclear.ini",
+      "sha256": "67acca6fce7ea776e5debce3480c055fee859adcf13d19a15bb0946cee38dfb5"
+    },
+    {
+      "path": "ammunition_overwrite/pla_jl-2_mw_SEST_nuclear.ini",
+      "sha256": "e440c6e37917eef6ce6471df824a81d0f49d05c42ea95d331bfc5f9df8614c41"
+    },
+    {
+      "path": "ammunition_overwrite/pla_jl-3_mw_SEST_nuclear.ini",
+      "sha256": "09c1c964f379ca0bbb2dad0978269acac326ad187b3c1c6d7c7b96c79184eab7"
+    },
+    {
+      "path": "ammunition_overwrite/plaaf_jl-1_SEST_nuclear.ini",
+      "sha256": "d2cb5e1d3d3bf8599f1000f757cdaa45b687a5016e114e98dd2e72fd9c683914"
+    },
+    {
+      "path": "ammunition_overwrite/ru_rs28_sarmat_SEST_nuclear.ini",
+      "sha256": "ae3bd5e317d43e34eb57a88955bf3c120ba996607549ac03662bf6e84506b110"
+    },
+    {
+      "path": "ammunition_overwrite/usaf_agm-86b_SEST_nuclear.ini",
+      "sha256": "a2233ee575603e5e66e08d1a3a852264adcdcbcffe96564dd8ffcca0f792bf65"
+    },
+    {
+      "path": "ammunition_overwrite/usaf_agm-86e_nuclear_SEST_nuclear.ini",
+      "sha256": "731e8a411457b3e8ef7ed07a258f233f3e9f0e0944946d5c1016b4725801b790"
+    },
+    {
+      "path": "ammunition_overwrite/usn_trident_mw_SEST_nuclear.ini",
+      "sha256": "a263156c194dedc9547d298af98ffc14bcf885e42f76eb734e56883e60b77ab9"
+    },
+    {
+      "path": "ammunition_overwrite/wp_3bv3_SEST_nuclear.ini",
+      "sha256": "fbf4a452accb7713b6b2bc7558ca139fa6eded164bc04449fdc34cb6a9fbb00f"
+    },
+    {
+      "path": "ammunition_overwrite/wp_3m-25_SEST_nuclear.ini",
+      "sha256": "0e0b5242f651e019ddcfd7c4328ad41f222baf568ef49d98ea414c975494ab57"
+    },
+    {
+      "path": "ammunition_overwrite/wp_9k720_nuke_SEST_nuclear.ini",
+      "sha256": "cf3a4b767588fb8a5c6ca50c9b2eb8d34ad4db4269445f099767cb81c743cd92"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-15_antiship_nuclear_SEST_nuclear.ini",
+      "sha256": "529f847b1caf9256019ee9d75f61a1aabcd96758fd1f9b684b8327f69587cc65"
+    },
+    {
+      "path": "ammunition_overwrite/wp_as-15_nuclear_SEST_nuclear.ini",
+      "sha256": "06dd130123e02e7f514aebdaf2f0be0f1b73df61214d587e470f341fa9d56a88"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r-29rmu_SEST_nuclear.ini",
+      "sha256": "41a6bbf6c48bd67cbbffa8db174d2a5fed7c12e94e525a149e109ee3d868be0d"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r-29rmu_mw_SEST_nuclear.ini",
+      "sha256": "1994c6cbe64c9c1fa986f66a2fa3862884235fc67b569baaa25923117b6efc48"
+    },
+    {
+      "path": "ammunition_overwrite/wp_r-39_mw_SEST_nuclear.ini",
+      "sha256": "e0299fc197b9a45d99d65230fa4c460d15849f24487f427360e888636e649b68"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rk-55_SEST_nuclear.ini",
+      "sha256": "cd21856b344d548a56ca0a832b544e9bc73d9c31f1a5550d3b2183a706826826"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rn-40_SEST_nuclear.ini",
+      "sha256": "966db42084108765215048d119a1e63fefc11516aeb0858ae7d0fdc334e48b7e"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rs26_SEST_nuclear.ini",
+      "sha256": "72c2c3a4040a2c1f498a21dbc3f3cdc863a386a77003608779220477f33d1af9"
+    },
+    {
+      "path": "ammunition_overwrite/wp_rsm-56_mw_SEST_nuclear.ini",
+      "sha256": "53cfe4f4aff7368ff1b868e3e1365e431baf6d6cb8b586541621659aff870fde"
+    },
+    {
+      "path": "ammunition_overwrite/wp_ss-27_SEST_nuclear.ini",
+      "sha256": "e080de434054c25237114bd8f955f5bd68b944edeea2ae4e9a4bf904640a9711"
+    },
+    {
+      "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+      "sha256": "5f3dc90f79a04e2f5907d90c8b712013b61b70259cff7ce189ddac50d67b272d"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "460d08e3526aefdb4a356ce71f7faa1eb6cceecb3f53d0928b839a9ce032b4ed"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "52d154be03f7397181455ba71c7d5e03256d02ffdde1c20b362b2291e05097a0"
+    },
+    {
+      "path": "land_units/pla_airbase_modern.ini",
+      "sha256": "c43055caa6e0088e9716559095507463a03e6f8c3517abe604d0aeb0a62d1f8f"
+    },
+    {
+      "path": "land_units/wp_airbase_modern.ini",
+      "sha256": "eb7a1975eb6e8ccaa826fde51e0cee4cc62be5b294a07472dea37088a0523b86"
+    },
+    {
+      "path": "language_en/ammunition_names.ini",
+      "sha256": "e9d6ab084a20daf07030e5149f87212e5f623d6979e53d5e20a52c613dab3e41"
+    },
+    {
+      "path": "language_en/land_units_names.ini",
+      "sha256": "81361c42cdea17bc54997c6c43d9279c63632747a3fee1424f865d4940f0e1a2"
+    },
+    {
+      "path": "language_en/loadout_names.ini",
+      "sha256": "b9e8cb5cf9548eceb4a3d2f1d51861b90faea12db01f219667d54756a04d448a"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "ed236bd38dfede31c70924778f697e013741a704fd3eef53d7ae92d0403c63ff"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "254d232798cd856e87ecfe885e1e1e78235f81d20eaee08d90f05ef2e07ee7df"
+    },
+    {
+      "path": "systems/sensors.ini",
+      "sha256": "2589116fb62976523a9d4559a6129b357645fb8b3d3a7eb23ad8230b961c27a9"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "58f46646df52ead1182bdd380ea940daed0f587c5538b6aa7d5784be86bb47b6"
+    },
+    {
+      "path": "systems/sest_weapon_costs.ini",
+      "sha256": "96671c0fd73ae127f748979fdad99681f3cf6f1b96e5063f970db615f9d3e348"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.16 - mod list
+MODERN NAVAL OPERATIONS 1.2.17 - mod list
 
 The 213 Workshop mods that MNO needs besides MNO Loader, what each one is
 for and who made it. Steam offers them all when you subscribe to MNO.
@@ -10,7 +10,7 @@ the steps.
 
 WHAT CHANGED
 
-MNO 1.2.16
+MNO 1.2.17
   - No mod joined or left.
 
 MNO 1.2.15

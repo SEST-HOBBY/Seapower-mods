@@ -1,3 +1,15 @@
+MNO 1.2.17 | WHAT CHANGED (Runtime 1.28.2)
+The F-35As of Germany, Norway, the Netherlands, Poland, Denmark, Italy and Japan carry their
+missiles again. They stood on another F-35A on Steam than in our tests, so several loadouts
+came up empty. They now stand on the Block 4 F-35A of Euromod's Royal Australian Navy mod.
+MNO's own missiles show their names instead of file names.
+MNO has its own modern US, Chinese and Russian air bases and its own S-500, on the game's
+models. The ids are the old ones, so campaigns and saves go on.
+Modern Hellenic Air Force: C-130H, C-27J, Erieye and Super Puma in Global Command Operations,
+with F11 prices. The squadrons at Tanagra come with a new campaign.
+Nuclear weapons show one of the game's large explosions if Euromod's Anchorchain Expansion
+Pack is not installed.
+
 MNO 1.2.16 | WHAT CHANGED (Runtime 1.28.2)
 Hotfix 2: a window moved out with R.A.T.S. Pop-Out Windows gets no larger than its monitor.
 A tactical map left popped out could grow until the graphics card was full, and loading a
