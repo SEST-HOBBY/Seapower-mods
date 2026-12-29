@@ -104,6 +104,15 @@ class Probe {
    Check(pack!=alone && pack.GetName().Name=="CombatCosts.ACPack" && alone.GetName().Name=="CombatCosts","both trackers load side by side");
    costs.GetMethod("Bind",S).Invoke(null,new object[]{pack});
    Check(true,"F11CombatCosts.Bind on the pack's tracker");
+   // A mission still loading or closing: MNO's window is not ready, and the
+   // tracker's own panel must not show in the meantime, whichever one is bound.
+   var gui=costs.GetMethod("BeforeGUI",S);var stopped=costs.GetField("stopped",S);
+   bool Draws()=>(bool)gui.Invoke(null,null);
+   Check(!(bool)rt.GetType("Sest.RuntimeFixes.NativeCombatSurface",true).GetProperty("Ready",S).GetValue(null) && !Draws(),"the pack's panel stays hidden before MNO's window is ready");
+   costs.GetMethod("Bind",S).Invoke(null,new object[]{alone});
+   Check(!Draws(),"the standalone tracker's panel stays hidden before MNO's window is ready");
+   stopped.SetValue(null,true);Check(Draws(),"the tracker's panel is back when MNO's window has stopped");stopped.SetValue(null,false);
+   costs.GetMethod("Bind",S).Invoke(null,new object[]{pack});
    foreach(var a in new[]{alone,pack}) {
     var started=a.GetType("WeaponCostsMod.Plugin",true).GetField("started",S);
     Check(started!=null && started.FieldType==typeof(bool),a.GetName().Name+" says whether its plugin started");
