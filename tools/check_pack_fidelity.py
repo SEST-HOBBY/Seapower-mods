@@ -29,7 +29,7 @@ requires byte equality:
              own data from common/unrep_fittings.py) are generated from
              scratch, so they are re-rendered and compared whole
   pools      which [CT] UNREP pool each mod round is drawn from
-             (ammunition_overwrite/*_UNREP_SEST.ini, common/unrep_rounds.py),
+             (ammunition_overwrite/*_UNREPPool_SEST.ini, common/unrep_rounds.py),
              worked out again and compared whole
   patches    the reload rule's key-level patches
              (vessels_overwrite/*_Reload_SEST.ini) are worked out again from

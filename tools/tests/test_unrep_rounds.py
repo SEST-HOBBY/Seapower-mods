@@ -67,13 +67,13 @@ class RoundPools(unittest.TestCase):
                 self.assertFalse(U.evaluate(rule, {sec: view[sec]}), rel)
 
     def test_only_the_pool_key_is_added(self):
-        for f in (DIST / "ammunition_overwrite").glob("*_UNREP_SEST.ini"):
+        for f in (DIST / "ammunition_overwrite").glob("*_UNREPPool_SEST.ini"):
             parsed = U.parse(U.read(f))
             self.assertEqual([(s, list(kv)) for s, kv in parsed.items()], [("General", ["UNREPAmmoPool"])], f.name)
         for rid in ("usn_rim-174b", "usn_rgm-109e", "fr_canto"):
             with_mno = self.shipped.merged(f"ammunition/{rid}.ini")
             for f in self.shipped.patches_on(f"ammunition/{rid}.ini"):
-                if f.name.endswith("_UNREP_SEST.ini"):
+                if f.name.endswith("_UNREPPool_SEST.ini"):
                     break
             else:
                 self.fail(rid)

@@ -36,7 +36,7 @@ from common.unrep_fittings import POOLS
 
 (AREA, POINT, ASHM, HEAVY, LAND, LWT, HWT, ASW, GUN, CIWS, DECOY) = POOLS
 NO_POOL = "Not carried by supply ships"
-SUFFIX = "_UNREP_SEST"
+SUFFIX = "_UNREPPool_SEST"
 
 HEAVY_TORPEDO_KG = 800      # the lightest 533 mm torpedo here is well above, the heaviest 324 mm one below
 GUN_SHELL_KG = 3            # a 57 mm round weighs more, a 40 mm one less

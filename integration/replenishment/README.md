@@ -119,7 +119,7 @@ beta item works a pool out from a round's `Type`, `TargetType`, `Mass` and `Ammo
 has none where the file leaves one out. Both read `UNREPAmmoPool` from the round's `[General]`
 first, the key AGM-114's notes give mod authors. `common/unrep_rounds.py` picks the pool for
 every mod round a ship carries and writes one `#!extend` file per pool
-(`ammunition_overwrite/<pool>_UNREP_SEST.ini`) naming its rounds: that key, nothing else. The
+(`ammunition_overwrite/<pool>_UNREPPool_SEST.ini`) naming its rounds: that key, nothing else. The
 game ignores it.
 
 Ballistic missiles get a pool no ship carries, so a surfaced submarine is never handed one,
