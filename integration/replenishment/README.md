@@ -720,10 +720,10 @@ not gate depth and the restriction cannot be provided from data.
     120 hulls have all four sizes with 1.2.16 as published and 18 have none; with the fill-ins
     all 138 have them, with the copies in the item or without them; without copies and without
     fill-ins 91 have none. Default build: 1 of 138 has sizes today and 27 once the copies are
-    gone. No size is lost and no reload flag changes in either build. What has not been seen is
-    the same thing inside the running game. Mod Manager > Modding Tools > Sonar Test shows it:
-    target `F125 Baden-Wuerttemberg-class` at aspect 0 reads 18.6 dB with its size file and
-    12.5 dB without (the page prints hull areas for submarines only).
+    gone. No size is lost and no reload flag changes in either build. Seen in the running game on
+    29 December 2026 (beta, MNO 1.2.17): in Mod Manager > Modding Tools > Sonar Test, target
+    `F125 Baden-Wuerttemberg-class` at aspect 0 reads 18.6 dB, as with its size file; without
+    it, it would be 12.5 dB (the page prints hull areas for submarines only).
   - **For the 45 hulls with sizes in `[General]`** the game reads the author's numbers again
     once the copy is gone. On the beta they take the place of the newer measurement in MNO's
     copy: the frontal area differs by 5 % at the median and the side area by 6 %, five hulls by

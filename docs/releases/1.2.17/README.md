@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.16 with hotfix 2: 228 files are written, 142 of them new, and 10 are removed; the item then has 7,510 files. The three SEST plugins are built anew (Runtime 1.28.3), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
-Candidate of 29 December 2026. NOT published: publishing waits for the owner's word.
+Published on Steam on 29 December 2026, 13:26 UTC, through the game's own uploader; the page texts followed (`STEAM-PAGES.md`). This folder holds the changed files' list, not the item.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.16 item (hotfix 2) with these files laid over it and the removed ones taken out.
 
@@ -18,7 +18,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | Cargo pools for 512 mod weapons, which [CT] UNREP 0.2.20 lacked on the default game version; no ballistic missile is handed over or reloaded at sea | PR 159, `integration/common/unrep_rounds.py` |
 | "Show ranges" in the right-click menu of own units and identified contacts (owner, 29 December: "it doesn't seem to show the contact ranges for the unit's weapons or sensors"). The entries had left with Better TacMap in 1.2.14 | PR 161, `integration/beta-feature-parity/runtime/RangeMenu.cs` |
 | F11 in a mission: its own title, and the campaign's costs so far on each side's card. The original tracker's window no longer flashes while a mission loads or closes (owner, 29 December: "Combat Costs flashes with its old original mod UI. I don't like this.") | PR 160, `integration/beta-feature-parity/runtime/CampaignSoFar.cs` |
-| 109 small files with the measured hull sizes. In 1.2.16 eighteen Spanish and German hulls had lost theirs on the beta with their whole-file copies. The 118 copies still in the item stay until the sizes have been seen in the game | branch `claude/project-thread-y16x4u`, `integration/replenishment/measured-sizes.json` |
+| 109 small files with the measured hull sizes. In 1.2.16 eighteen Spanish and German hulls had lost theirs on the beta with their whole-file copies. The 118 copies still in the item stay in 1.2.17. The sizes have been seen in the game since (see Checks), so the copies can leave with the next update | branch `claude/project-thread-y16x4u`, `integration/replenishment/measured-sizes.json` |
 | Sea ice on the battle's tactical map: the fill is drawn as outlines in short paths, as on the mission editor's map. At 81.5N the heaviest band was not drawn; the length of its path is the likely cause, not a proven one | `integration/beta-feature-parity/runtime/SeaIceMap.cs`, `EditorMapRules.cs` |
 | 27 nuclear rounds name one of the game's own explosion classes. The game reads it only when the Expansion Pack's picture is missing | `integration/nuclear-weapons/build_pack.py` |
 
@@ -49,6 +49,14 @@ In the game, 29 December 2026, one start on the public beta (0.9.3-261216b) with
 - F11: new title; weapons fired, ships lost and stores lost aboard were counted. The original tracker's window was in none of the pictures taken while a mission loaded and closed.
 - German F-35As: Intercept260 shows six AIM-260 and two AIM-9X, Malice424 two AIM-260 and two AIM-424, with names.
 - [CT] UNREP takes over the USNS Henry J. Kaiser's supplies from MNO's own system (log).
+- Hull sizes, after publishing, in Mod Manager > Modding Tools > Sonar Test (beta): FFG F125 Baden-Wuerttemberg-class as target, aspect 0, reads 18.6 dB. Without the size files it is 12.5 dB.
 
-Not seen in the game: a finished supply transfer, the campaign's costs on the F11 cards, the hull sizes (Sonar Test was not in the main menu), the other partners' F-35As and the look of any F-35A, MNO's own air bases and S-500, the new Hellenic, British, Russian and German units, the stand-in explosions, and the default game version (0.9.3-261116).
+Not seen in the game: a finished supply transfer, the campaign's costs on the F11 cards, the other partners' F-35As and the look of any F-35A, MNO's own air bases and S-500, the new Hellenic, British, Russian and German units, the stand-in explosions, and the default game version (0.9.3-261116).
 
+## Publishing
+
+The publishing copy was hotfix 2's with these files laid over it and the removed ones taken out: 7,510 files, equal to `rebuild.py --item-list` except for the unit files that carry the uploader's own measured values from earlier uploads. The uploader could not measure `ger_ffg_f126_ffbnw` and `rnn_ddg_zeven`, as in earlier releases. It measured `ammunition/wp_as-26a.ini` and added a `[Measured]` section to it; nothing else in the publishing copy changed.
+
+Steam held the item back for its automated content check for some minutes and then showed it to everybody again.
+
+Read back from the public pages, signed out, 29 December 2026: the item's description, Known issues, READ FIRST, the mod list, MNO Loader's description and the collection's description, line by line, all equal to `STEAM-PAGES.md` (the video link in READ FIRST shows as a player). The Required Items show 213 and the collection 214, each one short of the lists: the Anchorchain Expansion Pack (3784474738), which is still gone from Steam.
