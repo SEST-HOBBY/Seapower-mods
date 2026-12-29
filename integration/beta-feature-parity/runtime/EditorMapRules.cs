@@ -106,16 +106,65 @@ internal static class EditorIce
             for (int c = 0; c < g.Cols; c++) g.Land[r * g.Cols + c] = EditorLand.At(g.LatOf(r) + g.CellLat / 2, g.LonOf(c) + g.CellLon / 2);
         p.Edge.AddRange(IceMapGeometry.Contour(g, edge));
         if (heavy > edge) p.Heavy.AddRange(IceMapGeometry.Contour(g, heavy));
+        Fill(p.Bands, g, edge);
+    }
+
+    // The whole fill of a grid by band, in patches; also what the battle's
+    // tactical map draws (SeaIceMap). Counts the grid's ice cells.
+    internal static List<EditorIceBlock>[] Fill(IceMapGrid g, double edge)
+    {
+        var bands = Enumerable.Range(0, IceMapStyle.BandFloors.Length).Select(_ => new List<EditorIceBlock>()).ToArray();
+        g.IceCells = Fill(bands, g, edge);
+        return bands;
+    }
+
+    private static int Fill(List<EditorIceBlock>[] bands, IceMapGrid g, double edge)
+    {
+        int ice = 0;
         for (int r = 0; r < g.Rows; r += BlockRows)
-            for (int c = 0; c < g.Cols; c += BlockCols) Fill(p, g, edge, r, Math.Min(g.Rows, r + BlockRows), c, Math.Min(g.Cols, c + BlockCols));
+            for (int c = 0; c < g.Cols; c += BlockCols) ice += Fill(bands, g, edge, r, Math.Min(g.Rows, r + BlockRows), c, Math.Min(g.Cols, c + BlockCols));
+        return ice;
+    }
+
+    // One patch as path text: its outline, or cell by cell where some of it is
+    // not on the map (the globe's limb). True when anything was written.
+    internal static bool Append(StringBuilder data, EditorIceBlock block, StormMapGeometry.Project project, double jump)
+    {
+        int before = data.Length;
+        if (block.Outline.All(ring => IceMapGeometry.AppendRing(data, ring, project, jump))) return data.Length > before;
+        data.Length = before;
+        foreach (var ring in block.Cells) IceMapGeometry.AppendRing(data, ring, project, jump);
+        return data.Length > before;
+    }
+
+    // Path text of at most about this many characters: a longer band goes on in another path.
+    internal const int PathChars = 24000;
+    internal static List<string> Paths(List<EditorIceBlock> blocks, StormMapGeometry.Project project, double jump, out int drawn)
+    {
+        var paths = new List<string>();
+        var data = new StringBuilder();
+        drawn = 0;
+        foreach (var block in blocks)
+        {
+            int before = data.Length;
+            if (!Append(data, block, project, jump)) continue;
+            drawn++;
+            if (before == 0 || data.Length <= PathChars) continue;
+            string next = data.ToString(before, data.Length - before).TrimStart();
+            paths.Add(data.ToString(0, before));
+            data.Clear().Append(next);
+        }
+        if (data.Length > 0) paths.Add(data.ToString());
+        return paths;
     }
 
     // The fill of one patch of cells, by band: the cells IceMapGeometry.Fill
     // draws, with the same clipping at the ice edge.
-    private static void Fill(EditorIcePicture p, IceMapGrid g, double edge, int r0, int r1, int c0, int c1)
+    private static int Fill(List<EditorIceBlock>[] bands, IceMapGrid g, double edge, int r0, int r1, int c0, int c1)
     {
-        var blocks = new EditorIceBlock[p.Bands.Length];
-        var sides = new Dictionary<(long, long), List<double[][]>>[p.Bands.Length];
+        int ice = 0;
+        var blocks = new EditorIceBlock[bands.Length];
+        var sides = new Dictionary<(long, long), List<double[][]>>[bands.Length];
         void Put(int band, List<double[]> ring)
         {
             if (sides[band] == null) { sides[band] = new Dictionary<(long, long), List<double[][]>>(); blocks[band] = new EditorIceBlock(); }
@@ -133,6 +182,7 @@ internal static class EditorIce
                     if (over == 4)
                     {
                         band = IceMapStyle.Band(g.CellMean(r, c), edge);
+                        ice++;
                         Put(band, new List<double[]> { Corner(g, r, c), Corner(g, r, c + 1), Corner(g, r + 1, c + 1), Corner(g, r + 1, c) });
                     }
                     else if (over > 0)
@@ -142,6 +192,7 @@ internal static class EditorIce
                         {
                             Put(0, poly[poly.Count - 1] == poly[0] ? poly.GetRange(0, poly.Count - 1) : poly);
                             blocks[0].Cells.Add(poly);
+                            ice++;
                         }
                     }
                 }
@@ -154,8 +205,9 @@ internal static class EditorIce
         {
             if (blocks[i] == null) continue;
             blocks[i].Outline = Rings(sides[i]);
-            p.Bands[i].Add(blocks[i]);
+            bands[i].Add(blocks[i]);
         }
+        return ice;
     }
 
     private static double[] Corner(IceMapGrid g, int r, int c) => new[] { g.LatOf(r), g.LonOf(c) };
