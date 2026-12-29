@@ -269,6 +269,9 @@ def select_model(kind, uid, sections):
             match = re.search(r"(?:cal[_-]?|^|_)(\d+(?:\.\d+)?)(?:mm|in)", name)
             calibre = number(match[1]) if match else 30
             if "in" in name and "mm" not in name: calibre *= 25.4
+            # hn_cal_05in is a .50 round of 0.13 kg, not a 5-inch shell: no
+            # shell of an inch calibre from 3 inches up weighs under a kilogram.
+            if calibre >= 70 and 0 < number(general.get("mass")) < 1: calibre /= 10
             bands = [(8,1),(13,5),(21,40),(26,65),(35,90),(45,250),(60,1700),(80,2500),(110,3000),(135,4000),(160,8000),(500,20000)]
             value = next((p for c,p in bands if calibre <= c), 20000)
             return "projectile", value
@@ -302,7 +305,7 @@ def select_model(kind, uid, sections):
         if name in ("shared_settings", "profile_"): return "none", None
         if "satellite" in name: return "satellite", None
         if re.search(r"balloon", name): return "small_uav", 200000
-        if re.search(r"f[-_]?47|fa[-_]?xx|j[-_]?36|j[-_]?50|yf[-_]?23|su[-_]?47|jh[-_]?[26]|j9$", name): return "future_fighter", None
+        if re.search(r"fa?[-_]?47|fa[-_]?xx|j[-_]?36|j[-_]?50|yf[-_]?23|su[-_]?47|jh[-_]?[26]|j9$", name): return "future_fighter", None
         # MQ-25 Stingray (carrier tanker UAV) and WZ-7 Soaring Dragon (HALE) are large UAVs, not fighters.
         if re.search(r"mq[-_]?4|mq[-_]?25|triton|global.?hawk|rq[-_]?4|rq[-_]?180|wz[-_]?7", name): return "large_uav", None
         if re.search(r"fury|loyal|wingman|mq[-_]?28|xq[-_]?", name): return "loyal_wingman", None
@@ -560,7 +563,7 @@ def render_complete(kind,result):
 
 def render_config(root,result):
     """Expose priced expendables; retain the captured mode/currency/position."""
-    path=Path(root)/"mods-source/3807187341/systems/combatcosts/config.ini"
+    path=Path(root)/"mods-source/3784474738/systems/combatcosts/config.ini"
     base=costs.read_ini(path).get("weaponcategories",{}).get("order","")
     categories=[x.strip() for x in base.split(",") if x.strip()]
     for category in ("Gun","Decoy","Sonobuoy","Fuel tank","Pod","Other"):

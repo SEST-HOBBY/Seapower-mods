@@ -309,6 +309,12 @@ def credits_text(staged):
     # nothing of theirs is shipped.
     if "gco_commanders/manifest.json" in staged:
         import json as _json
+        painted = [p for p in _json.loads(staged["gco_commanders/manifest.json"].decode("utf-8-sig"))["portraits"] if p["kind"] == "painting"]
+        if painted:
+            L += [""] + textwrap.wrap(
+                f"The {len(painted)} painted commander portraits in gco_commanders "
+                "were generated with Google Gemini by SocRefleX27 / SEST-DEV. The "
+                "officers are invented and show no real person.", 66)
         for x in _json.loads(staged["gco_commanders/manifest.json"].decode("utf-8-sig")).get("external", []):
             L += [""] + textwrap.wrap(
                 f"Commander portraits from {x['title']} by {x['author']} (workshop "

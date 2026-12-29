@@ -43,8 +43,8 @@ SEST's other plugins share this folder:
                            numbered steps with a Start preparation button.
                            Three parts need Pop-Out Windows and stay
                            off without it: the corrected Contacts pop-out;
-                           Group Manager's Stock UI / Enhanced UI
-                           switch; and the camera compass, which it moves
+                           Group Manager's Enhanced UI / MNO UI /
+                           Stock UI switch; and the camera compass, which it moves
                            with the 3D view - to the unit camera on another
                            monitor when that view is detached, or into the
                            3D picture-in-picture over the full-screen map.

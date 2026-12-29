@@ -54,6 +54,7 @@ from retarget_units import RETARGET           # noqa: E402  ids the collection r
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from home_bases import BLUE_ADDED, HOME_BASES, RED_ADDED   # noqa: E402  scenario additions
 import yard_choices                           # noqa: E402  where a purchase may be delivered
+import aircraft_values                        # noqa: E402  what an aircraft costs
 from submarines import (MAPPINGS, MISSING, PATROL_CENTRE, PATROL_FROM, SQUADRON_NAME,   # noqa: E402
                         SUB_ADD, SUB_BASES, UNUSABLE)                                  # scenario additions
 
@@ -64,24 +65,30 @@ except ImportError:                            # pragma: no cover
 
 CAMPAIGN_ID = "sest.world_sandbox_2028"
 
-# The Chilean Workshop update on 24 October 2026 renamed this class. Old
-# Dynamic Campaign Mod saves can still refer to its earlier unit id.
-# Keep the legacy definition loadable, but never sell both ids as two ships.
-LEGACY_HULL_ALIASES = {"ch_ffg_jvh": "ch_ffg_jacob_van_heemskerck"}
-# Euromod - Modern Indian Navy (3807164392) renamed all four of its hulls on
-# 17 Dec 2026 "to abide by base-game standards". Same ships, same variant
-# numbers (Variant1 is the lead ship in both), so GCO careers saved before the
-# rename keep their Indian destroyers and frigates through an alias.
-LEGACY_HULL_ALIASES |= {
-    "ins_d-63": "ins_ddg_kolkata",
-    "ins_d-66": "ins_ddg_visakhapatnam",
-    "ins_F-33": "ins_ffg_nilgiri",
-    "ins_F-47": "ins_ffg_shivalik",
-}
-# US Naval Aviation renamed its HH-60H on 25 October 2026. The same
-# treatment: new campaigns name the current id (RETARGET), and saves made
-# before the rename keep their helicopters through an alias.
-LEGACY_AIRCRAFT_ALIASES = {"usn_hh-60": "usn_hh-60h"}
+# The unit ids that only old saves name, and the units they are now.
+from legacy_units import (LEGACY_AIRCRAFT_ALIASES, LEGACY_HULL_ALIASES, LEGACY_HULL_SHIPS, SOLD_BEFORE,   # noqa: E402
+                          LEGACY_SQUADRONS)
+
+
+def renumbered(legacy, variants, names):
+    """The new hull's variants file and name section with the retired hull's ships
+    in the retired hull's order (LEGACY_HULL_SHIPS); unchanged for the others."""
+    ships = LEGACY_HULL_SHIPS.get(legacy)
+    if not ships:
+        return variants, names
+    blocks = dict(re.findall(r"(?ms)^\[(Variant\d+)\][^\n]*\n(.*?)(?=^\[|\Z)", variants))
+    called = dict(re.findall(r"(?m)^(Variant\d+)=(.*?)\s*$", names))
+    head = re.sub(r"(?m)^NumberOfVariants=\d+", f"NumberOfVariants={len(ships)}",
+                  variants[:re.search(r"(?m)^\[Variant", variants).start()]).rstrip("\n")
+    out, listed = [head], []
+    for n, ship in enumerate(ships, 1):
+        found = [key for key, name in called.items() if name.split(",")[-1].strip() == ship]
+        if len(found) != 1 or found[0] not in blocks:
+            sys.exit(f"legacy save compatibility: {legacy}'s {ship} is not one ship of the new hull")
+        out.append(f"[Variant{n}]\n{blocks[found[0]].rstrip()}")
+        listed.append(f"Variant{n}={called[found[0]]}")
+    kept = [line for line in names.rstrip("\n").split("\n") if not re.match(r"Variant\d+=", line)]
+    return "\n\n".join(out) + "\n", "\n".join(kept + listed) + "\n"
 
 
 def write_legacy_hull_compatibility():
@@ -125,8 +132,9 @@ def write_legacy_hull_compatibility():
         hull_out.write_text(alias, encoding="utf-8")
         # Copy the two named variants: variant files are not guaranteed to
         # follow #!alias in every engine path, unlike vessel definitions.
-        variants_out.write_text(bp.read(variant_source).replace("\r\n", "\n").rstrip() + "\n",
-                                encoding="utf-8")
+        variants, name_section = renumbered(
+            legacy, bp.read(variant_source).replace("\r\n", "\n").rstrip() + "\n", name_section)
+        variants_out.write_text(variants, encoding="utf-8")
         sections.append(f"[{legacy}]\n{name_section.rstrip()}\n")
     # One file for every alias: written per alias, the last one won and the
     # others' hulls lost their names.
@@ -135,6 +143,24 @@ def write_legacy_hull_compatibility():
         names_out.write_text("\n".join(sections), encoding="utf-8")
     else:
         names_out.unlink(missing_ok=True)
+
+
+def counted_round(legacy, squadrons, names):
+    """The new aircraft's squadrons file and name section with as many squadrons
+    as the retired one had (LEGACY_SQUADRONS); unchanged for the others."""
+    blocks = re.findall(r"(?ms)^\[Squadron\d+\][^\n]*\n(.*?)(?=^\[|\Z)", squadrons)
+    called = re.findall(r"(?m)^Squadron\d+=(.*?)\s*$", names)
+    want = LEGACY_SQUADRONS.get(legacy, 0)
+    if want <= len(blocks):
+        return squadrons, names
+    if len(called) != len(blocks):
+        sys.exit(f"legacy save compatibility: {legacy}'s squadrons and their names do not match")
+    squadrons = re.sub(r"(?m)^NumberOfSquadrons=\d+", f"NumberOfSquadrons={want}", squadrons).rstrip("\n") + "\n"
+    names = names.rstrip("\n") + "\n"
+    for n in range(len(blocks) + 1, want + 1):
+        squadrons += f"\n[Squadron{n}]\n{blocks[(n - 1) % len(blocks)].rstrip()}\n"
+        names += f"Squadron{n}={called[(n - 1) % len(blocks)]}\n"
+    return squadrons, names
 
 
 def write_legacy_aircraft_compatibility():
@@ -159,9 +185,10 @@ def write_legacy_aircraft_compatibility():
             sys.exit(f"legacy save compatibility: missing name for {current}")
         unit_out.parent.mkdir(parents=True, exist_ok=True)
         unit_out.write_text(f"#!alias aircraft/{current}.ini\n", encoding="utf-8")
-        squadrons_out.write_text(bp.read(squadron_source).replace("\r\n", "\n").rstrip() + "\n",
-                                 encoding="utf-8")
-        sections.append(f"[{legacy}]\n{match.group(1).rstrip()}\n")
+        squadrons, name = counted_round(legacy, bp.read(squadron_source).replace("\r\n", "\n").rstrip() + "\n",
+                                        match.group(1).rstrip() + "\n")
+        squadrons_out.write_text(squadrons, encoding="utf-8")
+        sections.append(f"[{legacy}]\n{name}")
     if sections:
         names_out.parent.mkdir(parents=True, exist_ok=True)
         names_out.write_text("\n".join(sections), encoding="utf-8")
@@ -446,7 +473,25 @@ def water_point(lat, lon, radii=(25, 40, 60, 90, 130, 180)):
 # Navy squadron. The register keeps the id its research named and every other
 # campaign keeps its own units: only this builder swaps, in resolve() and in
 # the buy list.
-WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027"}
+#
+# The F-47 (owner, 27 Dec 2026): the F-47 Aurora is brought up to 2028 and the
+# F-47A Talon, put together from base-game parts, makes way for it. MNO hides
+# the Talon from the encyclopedia and the mission editor as well
+# (integration/modern-aircraft/review_f47.py). The F/A-38A Specter, the same
+# author's Navy fighter, went the same way the same day; MNO's own F/A-47, the
+# Aurora for carriers (own_us_navy.py), flies in its place.
+WORLD_UNIT_SUBSTITUTIONS = {"usn_p_8a": "usn_p8_2027", "usaf_f_47": "usaf_f_47_aurora", "usn_fa_xx": "usn_fa_47"}
+SUBSTITUTION_REASON = {
+    "usn_p_8a": "2028 Poseidon model corrected from usn_p_8a (P-3 geometry)",
+    "usaf_f_47": "F-47 Aurora in place of usaf_f_47 (base-game parts)",
+    "usn_fa_xx": "F/A-47 Aurora in place of usn_fa_xx (base-game parts)",
+}
+
+# Replaced types a running career may own: earlier versions sold them. They keep
+# their line in "values", because without one Dynamic Campaign Mod falls back to
+# a role price (about 50 points for a 300-point fighter) for losses and repairs.
+# They are not in the catalogue, so nobody can buy another.
+STILL_PRICED = ("usaf_f_47", "usn_fa_xx")
 
 
 def substitute(uid):
@@ -482,7 +527,7 @@ def resolve(uid):
     never kept as registered, whatever file answers to it (renamed())."""
     replacement = substitute(uid)
     if replacement:
-        return replacement, f"2028 Poseidon model corrected from {uid} (P-3 geometry)"
+        return replacement, SUBSTITUTION_REASON[uid]
     current = renamed(uid)
     if current is None and bp.unit_file(uid)[1] is not None:
         return uid, "as registered"
@@ -543,6 +588,11 @@ def is_carrier(uid):
     return bool(cap and cap >= 20 and bp.unit_type(uid) == "Vessel")
 
 
+def role_value(uid):
+    """An aircraft's figure by role alone: what its purchase tier goes by."""
+    return AIR_ROLE_VALUE.get(AIR_ROLE_OVERRIDE.get(uid) or role(uid), AIR_DEFAULT_VALUE)
+
+
 def value_of(uid):
     ty = bp.unit_type(uid)
     if ty in ("Vessel", "Submarine"):
@@ -558,9 +608,11 @@ def value_of(uid):
         r = role(uid)
         if uid in AIR_ROLE_OVERRIDE:
             fixed = AIR_ROLE_OVERRIDE[uid]
-            return AIR_ROLE_VALUE[fixed], \
-                f"Role {fixed}, SEST choice (the winning file says Role {r or 'none'})"
-        return AIR_ROLE_VALUE.get(r, AIR_DEFAULT_VALUE), f"Role {r or 'none'}"
+            v, basis = aircraft_values.value(uid, fixed, AIR_ROLE_VALUE[fixed])
+            return v, f"{basis}, SEST choice (the winning file says Role {r or 'none'})"
+        fixed = aircraft_values.role_for(uid, r)
+        v, basis = aircraft_values.value(uid, fixed, AIR_ROLE_VALUE.get(fixed, AIR_DEFAULT_VALUE))
+        return v, basis if fixed == r else f"{basis}, SEST choice (the winning file says Role {r or 'none'})"
     return 10, "default"
 
 
@@ -1206,6 +1258,7 @@ ARSENAL_TYPES = {"Vessel", "Submarine", "Aircraft", "Helicopter", "VTOL"}
 # "germany"; the Eurofighter's Saudi squadron says KSA). Matched without case.
 NATION_KEY = {n.lower(): n for n in BLUE + RED} | {"soviet": "Russia", "ru": "Russia",
                                                     "ksa": "Saudi", "grecee": "Greece",
+                                                    "turkiye": "Turkey",
                                                     "taiwan": "RoC"}
 NOT_ARSENAL_ROLES = {"Merchant", "Spy", "SeaMine", "Deco"}
 NOT_ARSENAL_ID = re.compile(r"^civ_|satellite|balloon|septar|target|decoy|adm-160|raft|sea_mine|sampan|"
@@ -1332,16 +1385,28 @@ def compose():
         if u not in values:
             values[u], value_basis[u] = value_of(u)
     is_air = lambda u: bp.unit_type(u) in ("Aircraft", "Helicopter", "VTOL")   # noqa: E731
+    # An aircraft's tier stays the one its role gave it: aircraft_values.py spreads
+    # the prices, and no aircraft moves to another tier of the purchase list by it.
+    tier_value = lambda u: role_value(u) if is_air(u) else values[u]   # noqa: E731
     catalogue = []
     for u in sorted(buyable, key=lambda u: (buyable[u][0] != "blue", SIDE_ORDER[buyable[u][1]],
-                                            is_air(u), tier(values[u]), u)):
+                                            is_air(u), tier(tier_value(u)), u)):
         side, nat = buyable[u]
-        e = {"unit": u, "side": side, "nation": nat, "tier": tier(values[u])}
+        e = {"unit": u, "side": side, "nation": nat, "tier": tier(tier_value(u))}
         if is_air(u):
             e["aircraft"] = True
         elif values[u] > 800:
             e["days"] = 20
         catalogue.append(e)
+    for u in STILL_PRICED:
+        if bp.unit_file(u)[1] is not None:
+            values[u], value_basis[u] = value_of(u)
+            value_basis[u] += "; no longer for sale, priced for running careers"
+    for u in SOLD_BEFORE:
+        current = renamed(u)
+        if current:
+            values[u], value_basis[u] = value_of(current)
+            value_basis[u] += f"; {current} under the id older versions sold, priced for running careers"
     report["arsenal"] = dict(arsenal_report, catalogue_by_side_nation={
         f"{s} {n}": {"ships": sum(1 for u, sn in buyable.items() if sn == (s, n) and not is_air(u)),
                      "aircraft": sum(1 for u, sn in buyable.items() if sn == (s, n) and is_air(u))}
@@ -1491,9 +1556,16 @@ def report_text(report):
 
 
 def main():
+    # First, because the catalogue is read off the packs on disk: the aircraft
+    # GCO's nations fly under an id of MNO's own.
+    write_legacy_aircraft_compatibility()
+    import own_aircraft
+    own_aircraft.write()
+    bp._INDEX = None    # read the packs again, those files included
     campaign, report = compose()
     write_legacy_hull_compatibility()
-    write_legacy_aircraft_compatibility()
+    import coastal_batteries
+    coastal_batteries.write()
     CAMPAIGN_DIR.mkdir(parents=True, exist_ok=True)
     (CAMPAIGN_DIR / "campaign.json").write_text(campaign_text(campaign), encoding="utf-8")
     import shutil

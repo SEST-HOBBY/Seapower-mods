@@ -35,7 +35,7 @@ for legacy, current in (b.LEGACY_HULL_ALIASES | b.LEGACY_AIRCRAFT_ALIASES).items
     f = b.bp.unit_file(legacy)[1]
     aliases[legacy] = {"current": current, "file": str(f) if f else None,
                        "installed": b.bp.unit_file(current)[1] is not None,
-                       "resolved": b.resolve(legacy)[0]}
+                       "resolved": b.resolve(legacy)[0], "sold_before": legacy in b.SOLD_BEFORE}
 campaign, report = b.compose()
 (out / "campaign.json").write_text(b.campaign_text(campaign), encoding="utf-8")
 (out / "conversion.json").write_text(b.report_text(report), encoding="utf-8")
@@ -98,7 +98,10 @@ class WorldSandboxRebuildTests(unittest.TestCase):
             with self.subTest(legacy=legacy):
                 self.assertNotIn(legacy, placed)
                 self.assertNotIn(legacy, bought)
-                self.assertNotIn(legacy, data["values"])
+                # An id older versions sold keeps the value of the unit it is now,
+                # for a career that owns one (legacy_units.SOLD_BEFORE).
+                self.assertEqual(data["values"].get(legacy),
+                                 data["values"][a["current"]] if a["sold_before"] else None)
 
 
 if __name__ == "__main__":

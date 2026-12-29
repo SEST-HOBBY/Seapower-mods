@@ -23,11 +23,17 @@ import arctic_theatre  # noqa: E402
 ARCTIC_BASES, ARCTIC_FORCES, ARCTIC_PATROLS = (len(arctic_theatre.BASES), len(arctic_theatre.FORCES),
                                                len(arctic_theatre.PATROLS))
 ARCTIC_CARGO = sum(bool(f.get("cargo")) for f in arctic_theatre.FORCES)
+import africa_antarctica  # noqa: E402
+import own_aircraft  # noqa: E402
+AFRICA_BASES, AFRICA_FORCES, AFRICA_PATROLS = (len(africa_antarctica.BASES), len(africa_antarctica.FORCES),
+                                               len(africa_antarctica.PATROLS))
 DETAIL_CARGO = sum(bool(s.get("cargo")) for s in fleet_detail.NEW_FORCES)
 
 
 def without_detail(force):
-    """The force as the regional layer left it, before ADD_TO's tail."""
+    """The force as the regional layer left it, before ADD_TO's tail and the
+    nation of a group of borrowed hulls (force_nations.py)."""
+    force = {k: v for k, v in force.items() if k != "nation"}
     tail = fleet_detail.ADD_TO.get(force["name"], [])
     if tail and force["units"][-len(tail):] == tail:
         return dict(force, units=force["units"][:-len(tail)])
@@ -42,6 +48,11 @@ def load_builder():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def builder_world_before_122(case):
+    """The forces of the 1.2 world: the base the 1.2.2 changes were recorded against."""
+    return json.loads((ROOT / "docs/releases/1.2.2/base/dynamic_campaigns" / VARIANT).read_bytes())["forces"]
 
 
 class RegionalExpansionTest(unittest.TestCase):
@@ -62,39 +73,71 @@ class RegionalExpansionTest(unittest.TestCase):
         self.assertNotEqual(self.original["id"], self.variant["id"])
         self.assertEqual(self.original["id"], "sest.world_sandbox_2028")
         self.assertEqual(self.variant["id"], "sest.world_sandbox_2028.regional")
-        self.assertEqual(len(self.variant["bases"]), len(self.original["bases"]) + 55 + ARCTIC_BASES)
-        self.assertEqual(len(self.variant["forces"]), len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES)
-        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS)
-        self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]))
-        self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(self.original["forces"])]],
-                         self.original["forces"], "Combined campaign must retain every original forces entry")
+        # MNO 1.2.2 (southern_access.py): 22 southern bases; the base helicopter
+        # forces that left and one unit entry of a force that stays. MNO 1.2.3:
+        # no purchase-list unit the default public game build lacks.
+        import southern_access
+        south = southern_access.data()
+        left, lacks = set(south["forces_removed"]), set(south["default_build_lacks"])
+        # The land war's harbours (land-warfare/theatres.json); its section has one comment.
+        harbours = json.loads((ROOT / "integration/land-warfare/theatres.json").read_text(encoding="utf-8"))["harbours"]
+        self.assertEqual(len(self.variant["bases"]),
+                         len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]) + AFRICA_BASES + len(harbours) - 1)
+        self.assertEqual(len(self.variant["forces"]),
+                         len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES + AFRICA_FORCES - len(left))
+        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS
+                         + AFRICA_PATROLS)
+        # MNO's own aircraft for the nations that joined after the original's purchase list was made.
+        joined = {uid: a for uid, a in own_aircraft.OWN.items() if a["nation"] in africa_antarctica.NATION_SIDE}
+        self.assertEqual({r["unit"]: r["nation"] for r in self.variant["catalogue"] if r["unit"] in joined},
+                         {uid: a["nation"] for uid, a in joined.items()})
+        self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]) - len(lacks) + len(joined))
+        kept = []
+        for force in self.original["forces"]:
+            if force["name"] in left:
+                continue
+            gone = south["units_removed"].get(force["name"], [])
+            kept.append(dict(force, units=[u for u in force["units"] if u not in gone]))
+        # The names of its ships are in the game's own spelling since (hull_name_match.py).
+        import hull_name_match
+        kept = hull_name_match.apply(dict(self.original, forces=kept))[0]["forces"]
+        self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(kept)]], kept,
+                         "Combined campaign must retain every original forces entry but those 1.2.2 took out")
         self.assertEqual(self.variant["patrols"][:len(self.original["patrols"])], self.original["patrols"],
                          "Combined campaign must retain every original patrols entry")
         self.assertEqual({b["id"] for b in self.variant["bases"][:len(self.original["bases"])]},
                          {b["id"] for b in self.original["bases"]})
-        self.assertEqual([{k:v for k,v in r.items() if k != "tier"} for r in self.variant["catalogue"]],
-                         [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]])
-        self.assertEqual(self.variant["values"], self.original["values"])
+        self.assertEqual([{k:v for k,v in r.items() if k != "tier"} for r in self.variant["catalogue"]
+                          if r["unit"] not in joined],
+                         [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]
+                          if r["unit"] not in lacks])
+        self.assertEqual({unit: value for unit, value in self.variant["values"].items() if unit not in joined},
+                         {unit: value for unit, value in self.original["values"].items() if unit not in lacks})
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
         bases = {b["id"]: b for b in self.variant["bases"]}
         red_detail = sum(bases[s["base"]]["side"] == "red" for s in fleet_detail.NEW_FORCES)
         red_arctic = sum(f["side"] == "red" for f in arctic_theatre.FORCES)
-        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]), 123 + red_detail + red_arctic)
+        red_africa = sum(bases[f["base"]]["side"] == "red" for f in africa_antarctica.FORCES)
+        red_left = sum(f["side"] == "red" and f["name"] in left for f in builder_world_before_122(self))
+        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]),
+                         123 + red_detail + red_arctic + red_africa - red_left)
 
     def test_shipped_variant_is_exactly_the_spec_rebuilt(self):
         # The JSON is generated, never hand-patched: the same builder and
         # serialisation on the same inputs give the same bytes.
         builder = load_builder()
-        from modern_world import modernise
-        # The last layers: DCM's enemy feints and demonstrations and the
-        # cable-tap order (world_distractions.py, world_cable_taps.py).
-        import world_cable_taps
-        import world_distractions
-        # arctic_theatre.py: the Arctic bases and forces, after the fleet detail.
-        import arctic_theatre
-        text = builder.render(world_cable_taps.apply(world_distractions.apply(arctic_theatre.apply(
-            fleet_detail.apply(modernise(builder.build(self.original, self.cfg)))))))
-        self.assertEqual(text, (PACK / VARIANT).read_text(encoding="utf-8"))
+        # world() is every layer main() applies, in the order of the published
+        # file; campaign.json ends without a line break, as published.
+        shipped = (PACK / VARIANT).read_text(encoding="utf-8")
+        built = builder.world(self.original, self.cfg)
+        # The land war of 26 December 2026 comes in with the land grid baked for
+        # it (land-bake/README.md); until then its four keys are MNO 1.2.8's.
+        import land_map
+        old = json.loads(shipped)
+        if not land_map.own_countries(old):
+            for key in ("landGridOrigin", "landNations", "landWar", "divisionTemplates"):
+                built[key] = old[key]
+        self.assertEqual(builder.render(built).rstrip("\n"), shipped)
 
     def test_regional_supply_ships_replenish_without_changing_the_original(self):
         added = self.cfg["replenishment"]

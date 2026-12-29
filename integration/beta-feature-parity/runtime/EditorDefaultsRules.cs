@@ -127,7 +127,7 @@ internal static class EditorDefaultsRules
 
     // A line as the game's ini reader keeps it: cut at "//" and "#", and a
     // line that starts with ";" is a comment.
-    private static string Content(string raw)
+    internal static string Content(string raw)
     {
         string line = raw ?? string.Empty;
         int cut = line.IndexOf("//", StringComparison.Ordinal);

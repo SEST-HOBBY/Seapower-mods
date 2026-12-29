@@ -270,6 +270,8 @@ def YEARS(r):
 def tokens(r):
     """Designation-like tokens (with a digit) of the unit id and short name: p8, 054a, mh60r, f35c."""
     words = re.split(r"[_\s,/()]+", (r["unit_id"] + " " + r["name"]).lower())
+    # a designation split by an underscore: usn_p_8a is a P-8A like usn_p8
+    words += ["".join(m) for m in re.findall(r"(?<![a-z0-9])([a-z]{1,2})_(\d+[a-z]?)(?![a-z0-9])", r["unit_id"].lower())]
     return {w.replace("-", "").replace(".", "") for w in words if re.search(r"\d", w) and len(w) >= 2}
 
 

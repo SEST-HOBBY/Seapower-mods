@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
+using AnchorChain;
 using HarmonyLib;
 
 namespace Sest.UiFixes
@@ -29,12 +30,20 @@ namespace Sest.UiFixes
                 priceType = campaign.Assembly.GetType("Sest.RuntimeFixes.CombatPrices", true);
                 if (target == null || !target.IsStatic || target.ReturnType != priceType || target.GetMethodBody().ExceptionHandlingClauses.Count != 0)
                     throw new MissingMethodException("Inspected price-catalogue factory");
-                var overlay = ContactsFix.Find("WeaponCostsMod.Overlay");
-                ContactsFix.RequireAny(overlay.Assembly, AuthorImages.CombatCosts);
-                var reload = overlay.GetMethod("LoadConfig", ContactsFix.All, null, new[] { typeof(bool) }, null);
-                if (reload == null || reload.ReturnType != typeof(void)) throw new MissingMethodException("Inspected tracker config reload");
+                // The tracker can be loaded twice, on its own and inside the
+                // Anchorchain Expansion Pack; Runtime picks one of them, so a
+                // reload of either reviewed one clears the cache.
+                var reloads = new List<MethodInfo>();
+                foreach (var overlay in AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("WeaponCostsMod.Overlay", false)).Where(t => t != null))
+                {
+                    if (Array.IndexOf(AuthorImages.CombatCosts, ContactsFix.Sha256(BetaAssemblyPolicy.OriginalLocation(overlay.Assembly))) < 0) continue;
+                    var reload = overlay.GetMethod("LoadConfig", ContactsFix.All, null, new[] { typeof(bool) }, null);
+                    if (reload == null || reload.ReturnType != typeof(void)) throw new MissingMethodException("Inspected tracker config reload");
+                    reloads.Add(reload);
+                }
+                if (reloads.Count == 0) throw new InvalidOperationException("No reviewed Combat Cost Tracker is loaded");
                 hooks.Patch(target, transpiler: new HarmonyMethod(typeof(CostCatalogueCache), nameof(Reuse)));
-                hooks.Patch(reload, postfix: new HarmonyMethod(typeof(CostCatalogueCache), nameof(Clear)));
+                foreach (var reload in reloads) hooks.Patch(reload, postfix: new HarmonyMethod(typeof(CostCatalogueCache), nameof(Clear)));
                 installed = true;
                 ContactsFix.Log("Cost catalogues: reuse successful price factory results within each mission; clear on mission changes and tracker config reload. Live expenditure, losses, history and refresh cadence retained.");
             }

@@ -13,8 +13,8 @@ list 1: the mods a mission or the roster names a file of, then 4
 that such a mod says it cannot run without (its own _info.ini, or
 data/mod-catalog.json 'requires'), each marked 'required by'.
 
-https://steamcommunity.com/sharedfiles/filedetails/?id=3380210757    # Anchor Chain - required by PLA & PLAN & PLAAF AEP
 https://steamcommunity.com/sharedfiles/filedetails/?id=3789188689    # PLA & PLAN & PLAAF AEP
+https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by PLA & PLAN & PLAAF AEP
 https://steamcommunity.com/sharedfiles/filedetails/?id=3733719765    # PLA Land Unit Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864    # Euromod - Main Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3775128499    # Modern PLAN Systems

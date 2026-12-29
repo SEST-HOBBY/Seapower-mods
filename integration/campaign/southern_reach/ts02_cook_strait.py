@@ -124,8 +124,11 @@ MISSION = dict(
           weapons="Tight", loadout="ASW", slot="Recon"),
         U("blue", "p-8-poseidon", "usn_p8", "kiwi", squadron="Squadron6",
           name="Kiwi 05", alt=6000, weapons="Tight", loadout="ASW"),
+        # Hold, not Tight: a Tight boat still fires her anti-ship missiles at
+        # a ship the rest of her side has classified. Nobody fires first
+        # in this strait.
         U("red", "plan-submarines", "plan_ss_type_039c", "red_sub", name="Contact TANGO",
-          depth="periscope", weapons="Tight",
+          depth="periscope", weapons="Hold",
           route=[(-41.52, 174.45, "periscope"), (-41.48, 174.52, "periscope")],
           telegraph=1),
         U("red", "modern-plan-systems", "plan_type_056a", "red_056",

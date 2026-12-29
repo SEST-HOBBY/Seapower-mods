@@ -1,0 +1,72 @@
+{
+ "format": "mno-generated-scenarios/1",
+ "about": "Scenarios whose forces the game draws afresh at every start. A theatre is a point at sea, the bearing the enemy comes from and a scale; the layout below is laid over it, so every theatre plays the same four mission types. Distances are the game's miles: one minute of latitude or of longitude, whatever the latitude.",
+ "folder": "MNO Generated Forces",
+ "folder_text": "Four kinds of engagement in six sea areas, set in 2028. Nothing is fixed but the sea area and the task: every start draws both forces afresh from the ships, submarines and aircraft in service that year, from every mod you have installed.",
+ "year": 2028,
+ "cap": {"types": 24, "variants": 2},
+ "clear_of_land_nm": 12,
+ "layout_about": "Points are [along, across] from the theatre's centre: along is toward the enemy, across is to the right of that. Zones are [along, across, half length, half width].",
+ "layout": {
+  "points": {
+   "blue": [-40, 0], "core": [-46, 5], "convoy_from": [-42, -24], "convoy_mid": [-42, 0], "convoy_to": [-42, 22], "convoy_screen": [-37, -22], "barrier_blue": [-22, 0], "barrier_exit": [-46, 0], "launch_left": [45, -28], "launch_right": [45, 28], "egress": [170, 0], "patrol_left": [35, -30], "patrol_right": [35, 30], "traffic_to": [-5, 50]
+  },
+  "zones": {
+   "surface": [55, 0, 15, 25], "raiders": [18, 0, 10, 22], "air": [170, 0, 15, 30], "subs": [5, 0, 12, 22], "ambush": [-30, 8, 8, 10], "traffic": [-5, -50, 8, 8]
+  }
+ },
+ "sizes": ["patrol", "group", "fleet"],
+ "types_about": "A slot is one draw. count gives [fewest, most] units for each size, [0, 0] leaving the slot out; force names groups of force-rules.json; nations is blue, red or any. at is a point or a zone of the layout (a zone gives a new starting place every start), to the points it then steers for. optional slots are left out where a side has nothing for them; a mission is not built where a slot that is not optional has nothing to draw.",
+ "types": [
+  {
+   "name": "Surface action", "objective": "sink_ships", "hours": 4,
+   "slots": [
+    {"id": "screen", "side": "blue", "kind": "Vessel", "force": ["Escort"], "nations": "blue", "count": {"patrol": [2, 3], "group": [4, 5], "fleet": [6, 8]}, "at": "blue"},
+    {"id": "core", "side": "blue", "kind": "Vessel", "force": ["Carrier", "Amphibious", "HelicopterCarrier"], "nations": "blue", "count": {"patrol": [0, 0], "group": [1, 1], "fleet": [1, 2]}, "at": "core", "optional": true},
+    {"id": "main", "side": "red", "kind": "Vessel", "force": ["Escort"], "nations": "red", "count": {"patrol": [2, 4], "group": [4, 6], "fleet": [6, 8]}, "at": "surface", "to": ["blue"]},
+    {"id": "second", "side": "red", "kind": "Vessel", "force": ["Escort", "FastAttack"], "nations": "red", "count": {"patrol": [0, 0], "group": [2, 3], "fleet": [3, 4]}, "at": "surface", "to": ["convoy_from"], "optional": true},
+    {"id": "scout", "side": "red", "kind": "Aircraft", "force": ["MaritimePatrol"], "nations": "red", "count": {"patrol": [1, 1], "group": [1, 1], "fleet": [1, 1]}, "at": "air", "to": ["patrol_left", "patrol_right", "egress"], "height": 20000, "optional": true},
+    {"id": "traffic", "side": "neutral", "kind": "Vessel", "force": ["Merchant"], "nations": "any", "count": {"patrol": [2, 3], "group": [2, 3], "fleet": [2, 3]}, "at": "traffic", "to": ["traffic_to"]}
+   ]
+  },
+  {
+   "name": "Convoy escort", "objective": "convoy", "hours": 5,
+   "slots": [
+    {"id": "screen", "side": "blue", "kind": "Vessel", "force": ["Escort"], "nations": "blue", "count": {"patrol": [2, 3], "group": [3, 5], "fleet": [5, 7]}, "at": "convoy_screen"},
+    {"id": "convoy", "side": "blue", "kind": "Vessel", "force": ["Merchant"], "nations": "any", "count": {"patrol": [3, 3], "group": [3, 4], "fleet": [4, 6]}, "at": "convoy_from", "to": ["convoy_to"], "group": "Convoy", "hold_fire": true},
+    {"id": "raiders", "side": "red", "kind": "Vessel", "force": ["FastAttack", "Escort"], "nations": "red", "count": {"patrol": [2, 3], "group": [3, 4], "fleet": [4, 6]}, "at": "raiders", "to": ["convoy_mid"]},
+    {"id": "ambush", "side": "red", "kind": "Submarine", "force": ["AttackSubmarine"], "nations": "red", "count": {"patrol": [0, 0], "group": [1, 1], "fleet": [1, 2]}, "at": "ambush", "optional": true},
+    {"id": "traffic", "side": "neutral", "kind": "Vessel", "force": ["Merchant"], "nations": "any", "count": {"patrol": [2, 3], "group": [2, 3], "fleet": [2, 3]}, "at": "traffic", "to": ["traffic_to"]}
+   ]
+  },
+  {
+   "name": "Submarine barrier", "objective": "barrier", "hours": 5,
+   "slots": [
+    {"id": "screen", "side": "blue", "kind": "Vessel", "force": ["AntiSubmarineShip", "Escort"], "nations": "blue", "count": {"patrol": [2, 3], "group": [3, 4], "fleet": [4, 6]}, "at": "barrier_blue"},
+    {"id": "patrol", "side": "blue", "kind": "Aircraft", "force": ["MaritimePatrol"], "nations": "blue", "count": {"patrol": [0, 0], "group": [1, 1], "fleet": [1, 1]}, "at": "blue", "loadout": "ASW", "height": 3000, "optional": true},
+    {"id": "first", "side": "red", "kind": "Submarine", "force": ["AttackSubmarine"], "nations": "red", "count": {"patrol": [1, 2], "group": [1, 2], "fleet": [2, 2]}, "at": "subs", "to": ["barrier_exit"]},
+    {"id": "second", "side": "red", "kind": "Submarine", "force": ["AttackSubmarine"], "nations": "red", "count": {"patrol": [1, 1], "group": [2, 2], "fleet": [2, 3]}, "at": "subs", "to": ["barrier_exit"]},
+    {"id": "traffic", "side": "neutral", "kind": "Vessel", "force": ["Merchant"], "nations": "any", "count": {"patrol": [2, 3], "group": [2, 3], "fleet": [2, 3]}, "at": "traffic", "to": ["traffic_to"]}
+   ]
+  },
+  {
+   "name": "Air raid", "objective": "raid", "hours": 1.5,
+   "slots": [
+    {"id": "core", "side": "blue", "kind": "Vessel", "force": ["Carrier", "Amphibious", "HelicopterCarrier", "Supply"], "nations": "blue", "count": {"patrol": [1, 1], "group": [1, 1], "fleet": [1, 2]}, "at": "core", "group": "Core"},
+    {"id": "screen", "side": "blue", "kind": "Vessel", "force": ["AirDefenceShip", "Escort"], "nations": "blue", "count": {"patrol": [2, 3], "group": [3, 5], "fleet": [5, 7]}, "at": "blue"},
+    {"id": "left", "side": "red", "kind": "Aircraft", "force": ["StrikeAircraft", "HeavyBomber"], "nations": "red", "count": {"patrol": [2, 3], "group": [3, 4], "fleet": [4, 6]}, "at": "air", "to": ["launch_left", "egress"], "attack": "core", "loadout": "AntiShip", "height": 8000},
+    {"id": "right", "side": "red", "kind": "Aircraft", "force": ["StrikeAircraft", "HeavyBomber"], "nations": "red", "count": {"patrol": [2, 2], "group": [2, 4], "fleet": [4, 6]}, "at": "air", "to": ["launch_right", "egress"], "attack": "core", "loadout": "AntiShip", "height": 8000},
+    {"id": "cover", "side": "red", "kind": "Aircraft", "force": ["Fighter"], "nations": "red", "count": {"patrol": [0, 0], "group": [2, 2], "fleet": [2, 4]}, "at": "air", "to": ["patrol_left", "patrol_right", "egress"], "loadout": "AirToAir", "height": 25000, "optional": true}
+   ]
+  }
+ ],
+ "theatres_about": "centre is [latitude, longitude]; axis the compass bearing from your force to the enemy; scale shrinks the layout for narrow seas. blue and red are sides or nations of force-rules.json. sizes gives each mission type's size in the order of types. force replaces a slot's groups for this theatre.",
+ "theatres": [
+  {"name": "South China Sea", "place": "South China Sea, west of Luzon", "coast": "south_china_sea", "centre": [14.5, 115.5], "axis": 315, "scale": 1.0, "blue": ["United States"], "red": ["China"], "red_adjective": "Chinese", "date": [5, 14], "time": [6, 0], "sea_state": 3, "clouds": "Scattered_1", "wind": "NE", "sizes": ["group", "fleet", "patrol", "fleet"]},
+  {"name": "Luzon Strait", "place": "Luzon Strait approaches", "coast": "luzon_strait", "centre": [20.5, 118.5], "axis": 300, "scale": 1.0, "blue": ["Taiwan", "United States"], "red": ["China"], "red_adjective": "Chinese", "date": [9, 3], "time": [5, 30], "sea_state": 4, "clouds": "Broken", "wind": "E", "sizes": ["patrol", "group", "fleet", "group"]},
+  {"name": "Norwegian Sea", "place": "Norwegian Sea, off the Lofoten Islands", "coast": "norwegian_sea", "centre": [68.0, 4.0], "axis": 45, "scale": 1.0, "blue": ["United Kingdom", "Norway", "United States"], "red": ["Russia"], "red_adjective": "Russian", "date": [10, 21], "time": [9, 0], "sea_state": 5, "clouds": "Broken", "wind": "NW", "sizes": ["fleet", "patrol", "group", "group"]},
+  {"name": "Persian Gulf", "place": "Persian Gulf, north of Qatar", "coast": "persian_gulf", "centre": [25.8, 52.6], "axis": 30, "scale": 0.8, "blue": ["United States"], "red": ["Iran"], "red_adjective": "Iranian", "date": [3, 9], "time": [6, 30], "sea_state": 2, "clouds": "Scattered_1", "wind": "NW", "sizes": ["patrol", "group", "patrol", "group"], "force": {"Surface action/main": ["FastAttack", "Escort"]}},
+  {"name": "Coral Sea", "place": "Coral Sea, east of the Queensland coast", "coast": "coral_sea", "centre": [-15.0, 155.5], "axis": 45, "scale": 1.0, "blue": ["Australia", "United States"], "red": ["China"], "red_adjective": "Chinese", "date": [7, 2], "time": [6, 0], "sea_state": 3, "clouds": "Scattered_1", "wind": "SE", "sizes": ["group", "patrol", "group", "fleet"]},
+  {"name": "Eastern Mediterranean", "place": "Eastern Mediterranean, south of Crete", "coast": "eastern_mediterranean", "centre": [33.6, 25.5], "axis": 75, "scale": 1.0, "blue": ["France", "Italy", "Greece", "United States"], "red": ["Russia"], "red_adjective": "Russian", "date": [11, 6], "time": [7, 0], "sea_state": 3, "clouds": "Broken", "wind": "W", "sizes": ["group", "group", "patrol", "patrol"]}
+ ]
+}

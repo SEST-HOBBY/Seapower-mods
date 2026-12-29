@@ -92,6 +92,17 @@ static class UnrepHandoffTests
         Check(!UnrepHandoffRules.WorkshopItemEnabled(new[] { "[LoadOrder]", "LoadOrderProfile_MNO=" + id + ",True" }, id), "a profile line is not a mod entry");
         Check(!UnrepHandoffRules.WorkshopItemEnabled(null, id), "no usersettings");
 
+        // [CT] UNREP Beta (3864104394), used in place of the regular item.
+        string beta = UnrepHandoffRules.UnrepBetaWorkshopId;
+        Check(beta == "3864104394", "[CT] UNREP Beta's Workshop id");
+        string regularOn = "Mod1Directory=" + id + ",True," + id, regularOff = "Mod1Directory=" + id + ",False," + id;
+        string betaOn = "Mod2Directory=" + beta + ",True," + beta, betaOff = "Mod2Directory=" + beta + ",False," + beta;
+        Check(UnrepHandoffRules.UnrepFolders(new[] { "[LoadOrder]", regularOff, betaOn }).SequenceEqual(new[] { beta }), "the beta item alone hands over from its own folder");
+        Check(UnrepHandoffRules.UnrepFolders(new[] { "[LoadOrder]", regularOn, betaOff }).SequenceEqual(new[] { id }), "the regular item alone, as before");
+        Check(UnrepHandoffRules.UnrepFolders(new[] { "[LoadOrder]", regularOn, betaOn }).SequenceEqual(new[] { id, beta }), "both ticked: either folder counts");
+        Check(UnrepHandoffRules.UnrepFolders(new[] { "[LoadOrder]", regularOff, betaOff }).Count == 0 && UnrepHandoffRules.UnrepFolders(null).Count == 0, "neither ticked, no usersettings");
+        Check(UnrepHandoffRules.UnrepSide(@"C:\workshop\content\1286220\" + beta + @"\unit_extensions\usn_aoe_sacramento_unrep.ini", new[] { beta }, @"C:\workshop\content\1286220\3849057685"), "the beta item's own fitting is [CT] UNREP's side");
+
         Check(UnrepHandoffRules.ParseShips(null).Count == 0 && UnrepHandoffRules.ParseShips("  ").Count == 0, "blank list = no limit");
         var custom = UnrepHandoffRules.ParseShips(" usn_aoe_sacramento.ini , WP_VT_KAZBEK,,");
         Check(custom.Count == 2 && custom.Contains("usn_aoe_sacramento") && custom.Contains("wp_vt_kazbek"), "custom list: trimmed, .ini dropped, case folded");

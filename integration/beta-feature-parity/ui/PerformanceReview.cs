@@ -25,7 +25,8 @@ namespace Sest.UiFixes
         static readonly Sample[] samples = { new Sample("simulation"), new Sample("contact begin"),
             new Sample("contact step"), new Sample("cost capture"), new Sample("formation tick"),
             new Sample("formation layout"), new Sample("formation fit"), new Sample("formation discovery"),
-            new Sample("formation chrome"), new Sample("SEST formation controls"), new Sample("Noesis update") };
+            new Sample("formation chrome"), new Sample("SEST formation controls"), new Sample("Noesis update"),
+            new Sample("MNO formation layout") };
 
         sealed class Sample
         {
@@ -134,7 +135,8 @@ namespace Sest.UiFixes
                     ContactsFix.Find("SeaPowerSquadPanel.SquadBarController").GetMethod("DiscoverTrees", All),
                     ContactsFix.Find("Sest.RuntimeFixes.PopOutBridge").GetMethod("AfterFormation", All),
                     typeof(FormationUiMode).GetMethod("AfterPluginTick", All),
-                    typeof(NoesisView).GetMethod("LateUpdate", All) };
+                    typeof(NoesisView).GetMethod("LateUpdate", All),
+                    typeof(FormationBoard).GetMethod("AfterUpdate", All) };
                 for (int i = 0; i < methods.Length; i++)
                 {
                     if (methods[i] == null) throw new MissingMethodException(samples[i].Name);

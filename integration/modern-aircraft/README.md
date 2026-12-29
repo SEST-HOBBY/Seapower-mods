@@ -37,6 +37,42 @@ wins. This is `IniHandler.open` in the 261130 `Seapower-Scripts.dll`;
   shifts both, so the F-35s flew "Cruise" waypoints at 50,000 ft. The stub drops
   the steps above cruise, and the base game's own values are left alone.
 
+## Fits by region
+
+`review_pacific.py` holds the fits for Australia, Japan and South Korea, in the
+format of `review_data.py`, which imports it. Its `UNIT_KEYS` add what a fit needs
+and the author's file lacks: a station, a rack, a guidance sensor or a missing
+loadout section. Japan's and South Korea's own-flag aircraft are in
+`integration/world-sandbox/own_pacific.py`. `tools/tests/test_pacific_loadouts.py`
+reads all of them as the game does.
+
+## The F-47
+
+The owner chose the F-47 Aurora (`usaf_f_47_aurora`, Workshop 3862178424) as
+MNO's F-47 on 27 Dec 2026. `review_f47.py` holds everything about it:
+
+- the bay stations, weapons, sensors, stealth, weight, thrust, speed and range for
+  2028, with what is official and what is an estimate;
+- the encyclopedia text (`DESCRIPTIONS`);
+- the other F-47, Red Storm Arsenal's F-47A Talon (`usaf_f_47`): hidden from the
+  encyclopedia and the mission editor with `HideIn`, and replaced by the Aurora
+  on that mod's sixth-generation air base (`FILES`).
+
+The same author's Navy fighter, the F/A-38A Specter (`usn_fa_xx`), is hidden the
+same way at the owner's word. MNO's own F/A-47 (`usn_fa_47`) takes its place on
+that author's air base and late United States-class carrier: a what-if, the same
+Aurora fitted for carriers, in `integration/world-sandbox/own_us_navy.py`.
+
+The game's default version still offered both for the hangar of an air base or a
+carrier in the mission editor, because that menu does not ask `HideIn`. MNO
+Runtime takes them out (`EditorHangarList` in `plugins/sest_runtime.ini`,
+`integration/beta-feature-parity/runtime/EditorHangarList.cs`).
+
+The files of both are not changed and they still load, because careers and
+missions save their ids. The world campaign no longer sells them but keeps their prices
+(`STILL_PRICED` in `integration/world-sandbox/build_dynamic_campaign.py`).
+`tools/tests/test_f47.py` checks all of this.
+
 ## Step speeds are computed in 0.9.3
 
 The Loiter, Cruise and Max steps the flight deck shows are computed. The game

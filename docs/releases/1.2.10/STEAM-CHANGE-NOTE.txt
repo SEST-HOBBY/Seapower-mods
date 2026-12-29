@@ -1,0 +1,10 @@
+Modern Naval Operations 1.2.10 | Nine more mods, nuclear weapons, new commanders
+- Nine mods join the Required Items: Euromod Turkiye Navy and Singapore Navy, Modern Hellenic Navy and Air Force, US Army Long Range Fires, South Korean Land Unit Pack, F-47, Whales & Dolphins, RS-28 Sarmat. S-300PMU2, Modern Radars and BUK-M3 leave: THE REDFOR MOD has their units.
+- What to do: press Subscribe to all on the collection, press Trust when Keel asks about MNO Loader 1.2.3, then load "MNO recommended order" in the Mod Manager (221 entries).
+- Global Command Operations: Turkish, Singapore, Greek and South Korean forces with their own ships, aircraft and garrisons. Singapore is the 44th nation you can choose. Typhon, IFPC, KM-SAM, K239 and the F-47 are for sale.
+- Nuclear weapons: a blast weakens with distance from its centre. In GCO they are locked until a side is losing badly or is hit first; using them costs score and neutral goodwill, and the enemy answers. F11 shows both sides.
+- 294 painted commander portraits for 43 nations, women among them. Officers have names of their own navy.
+- Stable Public Beta, with MNO Loader 1.2.3: [CT] UNREP, Controls & Settings and six AlpineStatic parts run again.
+- Optional land add-ons (Expanded Ground Forces, Construction Extension): their windows and the Request button work with Dynamic Campaign Mod 1.0.7.
+- B-21: B21LightsOff=1 in plugins\sest_runtime.ini turns its position lights and beacons off.
+- Running campaigns continue. New bases and forces come with a new GCO campaign.

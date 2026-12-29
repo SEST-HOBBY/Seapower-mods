@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.7.0 - 2026-12-28 - firing arc on the map
+
+### For players
+
+- **New map layer: Firing arc**, in red from picking a weapon until you choose its target or cancel
+  - strong red where all of its launchers can fire, pale red where only some can; the game turns the ship to use them all
+  - why: the game shows only thin lines, and only while Alt is held over the weapon's button
+  - switch it in the map's Layers menu, the bottom-bar flyout or on the sensor board; on by default
+
+### Under the hood
+
+- **The built-in copy of R.A.T.S. Rigging is 1.1.1**
+
 ## 0.6.1 - 2026-11-22 - shorter R.A.T.S. Rigging notice
 
 - Changed: the built-in copy of R.A.T.S. Rigging is 1.0.1. Its notice about the Workshop item is one sentence and three bullets, and says what Rigging is: just a code library.

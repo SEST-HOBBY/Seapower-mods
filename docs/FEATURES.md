@@ -1,12 +1,12 @@
-# Modern Naval Operations 1.2.3
+# Modern Naval Operations: features
 
-[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release record](releases/1.2.3/README.md) · [Steam texts as published](releases/1.2.3/STEAM-PAGES.md) · [Player manual](mno/manual/MNO-MANUAL.md)
+[Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685) · [Release records](releases) · [Mod list](MOD-LIST.md) · [Player manual](mno/manual/MNO-MANUAL.md)
 
 ## Getting started
 
-Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 229 entries including both items (profile "MNO 1.2.2"). MNO Loader is 1.2.
+Place MNO Loader first and Modern Naval Operations second in the [standard load order](../integration/edition/overrides/LOAD-ORDER.txt). The standard profile has 215 entries including both items; press Load next to "MNO recommended order" in the Mod Manager to set it. The [mod list](MOD-LIST.md) says what each mod is for.
 
-To use land warfare, subscribe separately to [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699). Use the [231-entry land profile](releases/1.2.2/Optional-DCM-Land/DCM-LAND-PROFILES.ini) and follow the [setup instructions](releases/1.2.2/Optional-DCM-Land/DCM-ADDONS.txt). Back up your saves and start a new Theatre Commander career with new rules.
+Land warfare in Global Command Operations comes with two Required Items since 1.2.11: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) lets you buy divisions and send them to a front, and the [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) lets you build bases, power plants and defences. Back up your saves and start a new campaign with new rules. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow.
 
 ## New in 1.2.3
 
@@ -18,17 +18,23 @@ To use land warfare, subscribe separately to [Expanded Ground Forces](https://st
 | Red force accuracy | 54 sourced figures for Russian, Chinese and Iranian units; 49 new photographs, 76 more units pictured | All |
 | Weather data sets | Missions play gridded weather by place and time from a file; sensors read it along each line of sight on the beta. [Guide](mno/WEATHER-DATA-SETS.md) | All; sensors by sight line on Beta |
 | Weather by place in GCO battles | Sensors read Dynamic Campaign Mod's weather where each check happens | Beta |
-| Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default) |
+| Rearming at sea by rule | 506 key-level patches replace 187 whole-file copies; 174 more ships can reload; authors' updates come through | Beta ([CT] UNREP handles replenishment on Default, [CT] UNREP Beta on the beta) |
 | Mission editor | New missions start on today's date; years to 2040; 910 more places on the map | Both |
+| Sea ice and weather in the mission editor | The map shows the sea ice of the mission's date and the weather; a panel at its lower left adds and changes weather zones. [Guide](mno/WEATHER-IN-THE-EDITOR.md) | Beta |
+| Hidden aircraft in the mission editor | The menu that adds aircraft to an air base or carrier leaves out aircraft hidden from the editor (the F-47A Talon, the F/A-38A Specter and a few that other authors hide). A mission that has one aboard keeps it. | Both, not yet played |
 | Group Manager filters | Ground units and Bases and installations buttons beside its four filters; all land rows on Ctrl+Alt+G | Beta |
+| Formation Manager, MNO layout | The title-bar button goes Enhanced UI, MNO UI, Stock UI. MNO UI has compact cards and tiles in the game's style: drag and drop to join, split and merge formations, filters, Form up, Detach, Lead, weapon and EMCON buttons, and a see-through background in four steps. Works without Group Manager. | Both |
 | F11 compact panel | Compact MNO cost panel in missions with a Details switch; Combat Cost Tracker 0.8.1 accepted | Beta |
+| F11 without a known tracker | F11 opens MNO's own cost window also when no Combat Cost Tracker runs (the Euromod Anchorchain Expansion Pack brings one), or one MNO does not know yet. The full prices still come from the tracker author's lists; without that mod MNO's own lists price a part and the rest shows ?. | Both, not yet played |
+| F11 cost window to click on | A card for each side (click for only that side), buttons for weapons, ships, aircraft, land units and stores, columns to sort by, headings that open and close, the game's names instead of ids, and the mouse wheel anywhere over it. A campaign shows its battles one by one or added up. | Both, not yet played |
+| Aircraft groups on the map | Zoomed out, the aircraft of one formation share a symbol with a count, sooner than in the plain game. Select one of the wingmen and the flight opens again. | Both, not yet played |
 | GCO on the default game version | E-3C off the purchase list, which the default build lacks | Default |
 | Quieter weather reports | At most one METOC brief per game hour, only after a significant forecast change | All |
 | Contacts window | Leaves with the mission and reopens in the next one | Beta |
 
 ## Campaign play
 
-Global Command Operations has 232 bases, 345 forces and 64 patrols and a land front in Korea. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
+Global Command Operations has 275 bases, 390 forces and 67 patrols and land fronts in Korea, the High North, Karelia and the Baltic. The six Task Force campaigns are Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 
 | Action | Control |
 | --- | --- |
@@ -36,6 +42,25 @@ Global Command Operations has 232 bases, 345 forces and 64 patrols and a land fr
 | Set topographic lighting | Ctrl+Alt+D for day, N for night or A to follow stock |
 | Show mission weather | Open Layers and enable weather. Hover over a front for details. |
 | Filter land rows in Group Manager | Ground units and Bases and installations buttons (left-click toggles); Ctrl+Alt+G or Layers for all land rows |
+| MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
+| MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
+| MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
+| Destroyed bases in every mission | A line in the mission when an air base, port, bridge, oil rig or other fixed site is destroyed or a runway is out, with whose it was and its name. The report at the end and a campaign's debrief list them too |
+| Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time. Messages about strikes open their report |
+| Missile pallets in GCO | Rapid Dragon and MNO's own pallets cross the campaign map at the missiles' own speed, and every missile in a box counts |
+| Missiles in flight and battles | Missiles on the campaign map fly on by the time your battle took, instead of waiting where they were |
+| The world moves on while you fight | After a battle you fight, the campaign clock, ships, aircraft, repairs and the enemy have moved on by the time it took |
+| Decoys in settled battles | MALD decoys draw fire but do no damage in battles the campaign settles for you |
+| Ship prices in GCO | A ship without weapons costs at least a quarter of her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships gets a quarter more points for them. New ships and new Careers only |
+| Modern missiles on the network | SM-6, AIM-120D, Meteor, YJ-12, YJ-18, PL-15 and others follow their target in flight while a modern unit of their side has it on radar or in sight. Missiles on Euromod's satellite link (Tomahawk Block IV and V, LRASM C-3 and others) keep Euromod's way: a fixed point until you give them a new target. [Which ones, and why](network-guidance.md) |
+| Mouse wheel in menus | A list with nothing to scroll no longer stops the page around it, and a notch moves about three rows instead of one and a half |
+| MNO Gallery while planning | The campaign's Encyclopedia entry, the MNO Gallery buttons on the menus before a battle, or Ctrl+F1: opens in your browser, on the other screen if you have two. Shift+click on the campaign's entry opens the game's own encyclopedia |
+| Land war in GCO | F11 on the campaign map, Land war: each front's supply and what ships and aircraft can do for it, reinforcements with their dates, divisions at sea, and the nation, kind and front of your next free division (not in a Career). Named reinforcements come on their dates in new campaigns |
+| Nuclear missiles ashore in GCO | F11 on the campaign map, Nuclear: the silos and mobile launchers of the United States, Russia and China, locked like the submarines' missiles until the war escalates; then choose site, target and number and press Launch twice; in a Career they come with the rank of admiral |
+| First nuclear use by rank | In a GCO Career, the rank that commands the theatre may release our nuclear missiles before the enemy uses his: F11, Nuclear, Release, two presses (`NuclearFirstUseRank`) |
+| Strikes on missile sites | Aircraft with a strike loadout, land-attack missiles and nuclear missiles can strike the enemy's silos and launchers from the same menus as a base: missiles there are destroyed and the rest cannot be fired for up to 48 hours. The enemy does the same to ours |
+| Learn GCO | Tutorial on GCO's first page: 14 lessons off Crete, one order at a time, then the whole war. It has its own saved games. Needs Dynamic Campaign Mod 1.0.7 |
 | Combat costs in a mission | F11 opens the compact panel; Details opens the full window, Compact goes back |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 

@@ -1,7 +1,7 @@
 GLOBAL COMMAND OPERATIONS (GCO)
 
 One new-game entry combines the original World Sandbox and the complete
-regional expansion: 210 bases, 360 forces, 64 patrols and 1,733 buy entries.
+regional expansion: 275 bases, 390 forces, 67 patrols and 1,831 buy entries.
 This is a fictional scenario; deployments and alliances are design choices.
 Open Campaigns and choose the [Dynamic] entry. The world begins in October
 2028 and uses Bungalow's Dynamic Campaign Mod.
@@ -17,6 +17,21 @@ Tiksi, Kotelny Island, Pevek, Anadyr and Provideniya for Russia; Ramsund,
 Nome and Eielson for the coalition. The route is clear of ice until about
 the middle of October; then the pack closes it from the Vilkitsky Strait
 east, and a ship without an ice class can barely move in it.
+
+CANALS AND STRAITS
+Ships of both sides and the supply routes sail through the Suez, Panama,
+Kiel and Corinth canals, the Bosporus and the Dardanelles, the Oresund, the
+Little Belt, the Kanmon Strait and the Strait of Magellan. San Diego reaches
+Panama directly. A group with a ship too big for a canal goes round, and you
+are told why: Panama takes 370.33 x 51.25 m (no aircraft carrier), Kiel
+235.5 x 32.5 m, Corinth 17.6 m in width; Suez takes every warship. Kiel,
+Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and
+Japan. CanalLimits=0 in plugins\sest_runtime.ini lets every ship through.
+The canals are drawn as light blue lines on every map (WorldPlaces=0 takes
+them off).
+In a battle, send a ship to the other side of a canal or strait and the turns
+through it are set for you; its formation follows in single file and goes back
+to its stations behind it (CanalWaypoints=0 leaves the turns to you).
 
 GCO: NORTHERN FLANK 2028 AND GCO: NORTHERN SEA ROUTE 2028
 These two regional entries have been removed, and a career saved in either
@@ -68,6 +83,10 @@ leaving a battle do not grant task rewards.
 Fuel and ammunition are physical stocks. Depots produce them, convoys move
 them, airlift carries ammunition and replenishment ships support forces
 at sea. Raise an exposed base's supply priority and escort its deliveries.
+Every depot with an airfield in reach keeps four transports for airlifts
+(Supply window, Airlift tab; four more transports cost 80 points).
+An amphibious group lands troops: select it, right-click an enemy port or
+island airfield and choose Invade. Afterwards its ships embark again in port.
 The 40 additional airfields start at quarter stock and add no income,
 production depots or extra aircraft. Existing forces remain available.
 

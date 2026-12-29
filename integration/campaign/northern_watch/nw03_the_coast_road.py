@@ -37,7 +37,7 @@ MISSION = dict(
             "vehicles and ammunition of the brigade that is to hold Finnmark this winter. A "
             "mine was found in the inner lead on the twenty-sixth, so they have come north "
             "outside the islands, thirty miles off the coast, and are turning in now. They "
-            "make fourteen knots in this sea. The Hammerfest pilot station is twenty "
+            "make ten knots in this sea. The Hammerfest pilot station is twenty "
             "miles south, eight miles north of Soroya.\\n\\n"
             "A diesel-electric submarine was heard north of the island on the "
             "twenty-sixth and has not been heard since. She is assessed as a Lada-class "
@@ -135,7 +135,7 @@ MISSION = dict(
           # first minute from 14 miles, and two ships were lost by minute 16
           # whatever the player did. At minute 40 she is about five miles
           # off the track and fires from there.
-          route=[(71.10, 22.86, 0, [("SetWeaponStatus", "Free")]), (71.04, 22.98, 0)],
+          route=[(71.10, 22.86, 0), (71.04, 22.98, 0)],
           telegraph=2, arm=40),
         *[U("red", "_vanilla", "wp_su-24m", "strike", squadron="Squadron1",
             name=f"Su-24M {n}", alt=1500, loadout="AntiShip",

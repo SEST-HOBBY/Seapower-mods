@@ -33,7 +33,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "tools"))
 import build_pack as bp  # noqa: E402
 import check_campaign_coverage as coverage_check  # noqa: E402
-from campaign_data import F, S, U  # noqa: E402
+from campaign_data import MISSIONS, F, S, U  # noqa: E402
 try:
     import make_art  # noqa: E402
 except ImportError:          # Pillow missing: the art tests are skipped
@@ -641,7 +641,7 @@ class CampaignRegistry(unittest.TestCase):
             EXCUSES={"red-line-only-mod": ("library", "a reason")})
         merged = bp.pack_excuses(bp.campaign_specs())
         self.assertIn("red-line-only-mod", merged)
-        self.assertIn("anchor-chain", merged)     # Southern Watch's own
+        self.assertIn("automatic-sar", merged)     # Southern Watch's own
 
     def test_two_campaigns_may_not_share_a_report(self):
         reach = bp.ROOT / "docs" / "campaigns" / "southern-reach" / "coverage.md"
@@ -1662,9 +1662,9 @@ class StandoffAndClosure(unittest.TestCase):
     on the coastline extract, well south of the Bight."""
 
     STATIONS = {"tender": S(-47.50, 140.50, "Tender"),
-                "boat": S(-47.50, 140.70, "Boat"),          # 12 NM east
-                "far_boat": S(-47.50, 141.20, "Far boat"),  # 42 NM east
-                "decoy": S(-47.50, 142.00, "Decoy"),        # 90 NM east
+                "boat": S(-47.50, 140.70, "Boat"),          # 8 NM east
+                "far_boat": S(-47.50, 141.20, "Far boat"),  # 28 NM east
+                "decoy": S(-47.50, 142.00, "Decoy"),        # 61 NM east
                 "spoiler": S(-47.53, 140.50, "In company")}  # 1.8 NM south
 
     TENDER = dict(side="blue", mod="_vanilla", type="civ_ms_kommunist",
@@ -1765,7 +1765,8 @@ class OpeningRanges(StandoffAndClosure):
     """check_opening: a red unit weapons free at the start must not already
     be inside the fight - a boat or a ship inside 25 NM of the player's
     nearest hull, a ship in anti-ship reach with a drone over her target.
-    Tight, a contact= reason and range each clear it."""
+    A pinned Hold or Tight, a contact= reason and range each clear it, and
+    the status counted is the one the game gives the unit."""
 
     STATIONS = dict(StandoffAndClosure.STATIONS,
                     eye=S(-47.52, 140.52, "Drone", alt=10000))
@@ -1797,8 +1798,49 @@ class OpeningRanges(StandoffAndClosure):
         self.assertEqual(self.opening([dict(
             self.SUB, contact="the briefing puts her in the box")]), [])
 
-    def test_the_same_boat_42_nm_out_is_not(self):
+    def test_the_same_boat_28_nm_out_is_not(self):
         self.assertEqual(self.opening([dict(self.SUB, station="far_boat")]), [])
+
+    def test_the_distance_is_the_true_one(self):
+        # 33 arcminutes of longitude at 47.5 S are 33 miles in the file and
+        # 22 in the game.
+        self.STATIONS = dict(self.STATIONS, near=S(-47.50, 141.05, "Near boat"))
+        problems = self.opening([dict(self.SUB, station="near")])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("starts weapons free 22 NM from", problems[0])
+
+    def test_a_status_the_game_does_not_keep_is_free(self):
+        # WeaponStatus alone is overwritten as the mission loads; only the
+        # pin counts, or weapon systems that are off.
+        m, placed, _members = self.placed([self.TENDER, dict(self.SUB, weapons="Hold")])
+        (tag, keys, _n, _x), = placed["Taskforce2Submarine"]
+        bp.check_opening(m, placed)
+        self.assertEqual(bp.OPENING_PROBLEMS, [])
+        del keys["OverrideWeaponStatus"]
+        bp.check_opening(m, placed)
+        self.assertEqual(len(bp.OPENING_PROBLEMS), 1)
+        del bp.OPENING_PROBLEMS[:]
+        bp.check_opening(dict(m, _armed=[(tag, 20)]), placed)
+        self.assertEqual(bp.OPENING_PROBLEMS, [])
+
+    def test_a_tight_boats_missiles_need_a_quiet_track(self):
+        # The one thing a pinned Tight boat still does first in the game:
+        # fire anti-ship missiles at a ship her side has classified.
+        boat = dict(self.SUB, station="far_boat", weapons="Tight")
+        self.assertEqual(self.opening([boat]), [])
+        del bp.OPENING_PROBLEMS[:]
+        problems = self.opening([boat, dict(self.DRONE, weapons="Hold")])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("a boat on Tight still fires", problems[0])
+        del bp.OPENING_PROBLEMS[:]
+        self.assertEqual(self.opening([dict(boat, weapons="Hold"),
+                                       dict(self.DRONE, weapons="Hold")]), [])
+
+    def test_torpedoes_can_be_left_out_of_the_reach(self):
+        # A Kilo has torpedoes only: on Tight she has nothing to fire first.
+        self.assertGreater(bp.ship_reach("plan_ss_kilo", None), 0)
+        self.assertEqual(bp.ship_reach("plan_ss_kilo", None, torpedoes=False), 0)
+        self.assertGreater(bp.ship_reach("plan_ss_type_039c", None, torpedoes=False), 25)
 
     def test_a_ship_in_reach_with_a_drone_over_her_target_is_refused(self):
         self.assertEqual(self.opening([self.PEYKAAP]), [])
@@ -1848,9 +1890,9 @@ class QuietOpening(OpeningRanges):
     unit that joins later (enter=) is held to the raid rule where it joins."""
 
     STATIONS = dict(OpeningRanges.STATIONS,
-                    bomber=S(-47.50, 143.80, "Bomber", alt=30000),   # 198 NM east
-                    aew=S(-47.50, 142.20, "AEW", alt=26000),         # 102 NM east
-                    cap=S(-47.50, 142.10, "CAP", alt=30000),         # 96 NM east
+                    bomber=S(-47.50, 143.80, "Bomber", alt=30000),   # 134 NM east
+                    aew=S(-47.50, 142.20, "AEW", alt=26000),         # 69 NM east
+                    cap=S(-47.50, 142.10, "CAP", alt=30000),         # 65 NM east
                     patrol=S(-47.50, 140.40, "Patrol", alt=20000))   # over the tender
     BOMBER = dict(side="red", mod="plaaf-aircraft-pack", type="plaaf_h-6k_late",
                   station="bomber", loadout="AntiShip")
@@ -1890,6 +1932,37 @@ class QuietOpening(OpeningRanges):
         self.assertEqual(len(problems), 1)
         self.assertIn("air-to-air reach", problems[0])
         self.assertEqual(self.opening([self.DECOY, self.HELO, dict(self.J16, enter=5)]), [])
+        # On Tight she does not close to shoot, but shoots what is in range.
+        problems = self.opening([self.DECOY, self.HELO, dict(self.J16, weapons="Tight")])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("an aircraft on Tight still fires", problems[0])
+        self.assertEqual(self.opening([self.DECOY, self.HELO,
+                                       dict(self.J16, weapons="Hold")]), [])
+
+    def test_a_ships_missiles_are_measured_against_every_aircraft(self):
+        # A helicopter below her horizon is the nearest; the one behind it at
+        # 20,000 feet is the one in reach.
+        self.STATIONS = dict(self.STATIONS, low=S(-47.50, 140.60, "Low", alt=200))
+        ship = dict(side="red", mod="modern-plan-systems", type="plan_type_052d_p3",
+                    station="decoy")
+        escort = dict(self.DECOY, station="boat")
+        low = dict(self.HELO, station="low", alt=200)
+        self.assertEqual(self.opening([escort, low, ship]), [])
+        problems = self.opening([escort, low, self.HELO, ship])
+        self.assertEqual(len(problems), 1)
+        self.assertIn("NM SAM reach", problems[0])
+        self.assertEqual(self.opening([escort, low, self.HELO, dict(ship, arm=5)]), [])
+
+    def test_a_round_is_what_its_own_section_says(self):
+        # The PLA AEP's overlays open with a motor, [Launch_MainMotor]
+        # Type=StageExhaust, before the round's own [General] is read.
+        self.assertEqual(bp.round_kind("plan_hhq-9c"), ("Missile", "AAW"))
+        self.assertEqual(bp.round_kind("plan_hq-16c"), ("Missile", "AAW"))
+        self.assertEqual(bp.round_kind("plan_yj-83a"), ("Missile", "ASuW"))
+        self.assertEqual(bp.round_kind("plan_yu-7c_ship")[0], "Torpedo")
+        self.assertEqual(bp.round_kind("no_such_round"), (None, None))
+        self.assertGreater(bp.air_reach("plan_type_052d_p3", None), 200)
+        self.assertGreater(bp.air_reach("plan_type_054a_p5", None), 40)
 
     def test_enter_switches_the_unit_off_until_its_minute(self):
         m, placed, _members = self.placed([self.TENDER, dict(self.BOMBER, enter=7.5)])
@@ -1902,6 +1975,22 @@ class QuietOpening(OpeningRanges):
                     dict(self.BOMBER, enter=80), dict(self.BOMBER, enter=True)):
             with self.assertRaises(SystemExit, msg=repr(bad)):
                 self.placed([self.TENDER, bad] if bad["side"] == "red" else [bad])
+
+    def test_a_blue_receiver_that_relies_on_a_tanker_may_join_late(self):
+        # its minute is its place in the tanker's queue; any other blue
+        # aircraft may not (test above, and the small-UAV rule)
+        m = next(m for m in MISSIONS if m["num"] == "07" and m["key"] == "Long Way Home")
+        for reliant in (True, False):
+            mission = copy.deepcopy(m)
+            bomber = next(u for u in mission["units"] if u.get("name") == "Raider 21")
+            bomber["enter"], bomber["relies_on_tanker"] = 3, reliant
+            place = lambda: bp.place(mission, bp.CoastPlacer(bp.coast_data(mission), mission))
+            if reliant:
+                place()
+                self.assertIn(3, mission["_enter"].values())
+            else:
+                with self.assertRaisesRegex(SystemExit, "rely on a tanker"):
+                    place()
 
 
 class JoiningTrigger(unittest.TestCase):
@@ -3145,7 +3234,7 @@ class MakranLineReview(unittest.TestCase):
         # SSM-ER (the C-602 launcher's animation), from the catalog's
         # `requires`. Anchor Chain is not the pack's (its one #!alias the game
         # reads itself) but the PLA AEP's, which Hangor's S-26P reaches
-        # through its YJ-18E. The Y-8/Y-9 family, which alone defined the
+        # through its YJ-18E; Keel, its successor, is listed for it. The Y-8/Y-9 family, which alone defined the
         # ZDK-03's RWR, left the Workshop on 12 Nov 2026; SEST Collection
         # Fixes defines [Morden_RWR] since, so nothing requires it.
         self.assertEqual(set(bp.catalog_requires("pakistani-pack")) >=
@@ -3158,7 +3247,7 @@ class MakranLineReview(unittest.TestCase):
         body = text.read_text(encoding="utf-8")
         hard, _sep, rest = body.partition("\n2. ")
         for title in ("Red Storm Arsenal", "Type 12 SSM-ER Anti-Ship Missile System",
-                      "Anchor Chain"):
+                      "R.A.T.S. Keel"):
             with self.subTest(mod=title):
                 self.assertIn(title, hard)
                 self.assertNotIn(title, rest.partition("4. NOT USED")[2])
@@ -3172,10 +3261,11 @@ class CatalogRequires(unittest.TestCase):
 
     def test_a_guess_is_not_a_requirement(self):
         # "anchor-chain (presumed - ...)" and "(inferred ...)" are skipped;
-        # "anchor-chain (stated: ...)" and a bare slug are kept.
+        # "anchor-chain (stated: ...)" and a bare slug are kept. Anchor Chain
+        # is retired (MNO 1.2.14): Keel, its successor, is asked for instead.
         self.assertEqual(bp.catalog_requires("custom-loadout-editor"), [])
         self.assertEqual(bp.catalog_requires("contact-log"), [])
-        self.assertEqual(bp.catalog_requires("mv-22b-osprey"), ["3380210757"])
+        self.assertEqual(bp.catalog_requires("mv-22b-osprey"), ["3835527459"])
         self.assertEqual(bp.catalog_requires("euromod-dutch"), ["3629144864"])
         # A slug the catalog does not carry (SeaLifter) is not promoted.
         self.assertEqual(bp.catalog_requires("a-10a"), [])
@@ -3189,21 +3279,20 @@ class CatalogRequires(unittest.TestCase):
 
     def test_a_description_promoted_mod_is_followed_and_a_price_list_is_not_a_need(self):
         # MALD-N's description names the Anchorchain Expansion Pack, whose
-        # catalog entry needs Anchor Chain: the pack must still say so. The
-        # same description's "Combat Cost Tracker prices included" is not a
+        # catalog entry needs Anchor Chain: the pack must still say so, by the
+        # name of its successor, Keel. The same description's "Combat Cost Tracker prices included" is not a
         # need (17 Dec 2026).
         if not (bp.MODS / "3855256787" / "_info.ini").is_file():
             self.skipTest("MALD-N not exported")
         need = [("adm-160n-mald-n", "ADM-160-N MALD-N", "unit", "x", "m", "3855256787")]
         rest = [("euromod-anchorchain-expansion", "Euromod - Anchorchain Expansion Pack",
                  "library", "", "-", "3784474738"),
-                ("anchor-chain", "Anchor Chain", "library", "", "-", "3380210757"),
-                ("combat-cost-tracker", "Combat Cost Tracker", "library", "", "-", "3807187341")]
+                ("rats-keel", "R.A.T.S. Keel", "library", "", "-", "3835527459")]
         promoted, _elsewhere = bp.prerequisites(need, rest)
         askers = {row[5]: sorted(set(a)) for row, a in promoted.items()}
         self.assertIn("ADM-160-N MALD-N", askers["3784474738"])
-        self.assertIn("Euromod - Anchorchain Expansion Pack", askers["3380210757"])
-        self.assertNotIn("3807187341", askers)
+        self.assertIn("Euromod - Anchorchain Expansion Pack", askers["3835527459"])
+        self.assertNotIn("Combat Cost Tracker", [row[1] for row in promoted])
 
 
 class IniHeaderComments(unittest.TestCase):
@@ -3836,6 +3925,44 @@ class HomeBases(unittest.TestCase):
         self.assertEqual(placed["Taskforce2Helicopter"][0][1]["HomeBase"],
                          "Taskforce2Vessel1")
 
+    def test_a_mission_with_an_airfield_opens_on_the_lead_ship(self):
+        # The game selects its first player unit, and land units come first:
+        # Northern Watch opened on Banak's runway (play test, 27 Dec 2026).
+        placed = self.placed()
+        self.assertIsNone(bp.open_on_the_ships(placed))       # no airfield: already on the ships
+        self.assertNotIn("SetSelected", placed["Taskforce1Vessel"][0][1])
+        placed["Taskforce1LandUnit"] = [
+            ("Taskforce1LandUnit1", _keys("airfield_small_1", 70, 20), None, False)]
+        self.assertEqual(bp.open_on_the_ships(placed), "Taskforce1Vessel1")
+        chosen = [t for entries in placed.values() for t, keys, _n, _x in entries
+                  if keys.get("SetSelected") == "True"]
+        self.assertEqual(chosen, ["Taskforce1Vessel1"])
+
+    def test_a_mixed_group_is_counted_by_kind_on_the_chart(self):
+        import briefing_maps
+        # "FF TYPE23 x7" was three warships, three merchantmen and a helicopter.
+        unit = lambda kind, name: dict(kind=kind, name=name, type="civ_ms_roro_b", side="friend")
+        self.assertEqual(briefing_maps.cluster_label([unit("Vessel", "VIPER")] * 4), "VIPER x4")
+        self.assertEqual(briefing_maps.cluster_label([unit("Vessel", "VIPER")]), "VIPER")
+        self.assertEqual(briefing_maps.cluster_label(
+            [unit("Vessel", "RICHMOND"), unit("Vessel", "LONGSTONE"), unit("Aircraft", "MERLIN")]),
+            "2 SHIPS, 1 AIRCRAFT")
+
+        # Each unit is counted by one label only, the closest.
+        near = lambda a, b: abs(a["lat"] - b["lat"]) < 0.33
+        far, ship, helo = (dict(unit("Vessel", n), lat=lat, lon=0.0)
+                           for n, lat in (("FAR", 1.0), ("SHIP", 0.5), ("HELO", 0.7)))
+        self.assertEqual([(lead["name"], [u["name"] for u in members]) for lead, members
+                          in briefing_maps.clusters_of([ship, far, helo], near)],
+                         [("SHIP", ["SHIP", "HELO"]), ("FAR", ["FAR"])])
+
+    def test_a_ship_that_joins_later_is_not_the_one_selected(self):
+        placed = self.placed()
+        placed["Taskforce1LandUnit"] = [
+            ("Taskforce1LandUnit1", _keys("airfield_small_1", 70, 20), None, False)]
+        placed["Taskforce1Vessel"][0][1]["Disabled"] = "True"
+        self.assertEqual(bp.open_on_the_ships(placed), "Taskforce1Vessel2")
+
     def test_a_mission_launched_as_authored_keeps_the_deck(self):
         placed = self.placed()
         self.assertEqual(bp.assign_home_bases(placed, generated=False), [])
@@ -4333,6 +4460,12 @@ class StandalonePlay(unittest.TestCase):
             strike = [t for t, k in solo.items()
                       if k.get("TaskForceModeAirTaskingRole") == "Attack"]
             self.assertEqual(len(strike), 2)
+            # On Free the frigate empties her deck launchers by herself in
+            # the first seconds, and "with anti-ship rounds left" is lost
+            # before the player can act (play test, 25 Dec 2026).
+            for ini in (solo, camp):
+                self.assertEqual(ini["Taskforce1Vessel1"]["Type"], "ran_ffh_anzac")
+                self.assertEqual(ini["Taskforce1Vessel1"]["WeaponStatus"], "Tight")
             for t in strike:
                 self.assertEqual(solo[t]["LoadoutVariant"], "AntiShip", t)
                 self.assertEqual(camp[t]["LoadoutVariant"], "AirToAirStealth", t)
@@ -7364,13 +7497,54 @@ class DefectorEscortFeatures(unittest.TestCase):
         self.assertEqual(frigate["OverrideWeaponStatus"], "Tight")
 
     def test_telegraph_and_status_orders(self):
-        m = self.mission([self.ANZAC, self.CORVETTE, self.frigate(
-            [("SetTelegraph", 2), ("SetWeaponStatus", "Hold")])])
+        corvette = dict(self.CORVETTE, route=[
+            (-37.27, 150.36, 0, [("SetTelegraph", 2), ("SetWeaponStatus", "Tight")]),
+            (-37.18, 150.12, 0)])
+        m = self.mission([self.ANZAC, corvette, self.frigate([("SetTelegraph", 2)])])
         placed, _m, _c, _f = self.place(m)
-        frigate = self.sections(placed)["Taskforce2Vessel1"]
-        self.assertTrue(frigate["Waypoints"].startswith(
-            "19.80,0,-8.40/SetTelegraph,2/SetWeaponStatus,Hold|"))
-        self.assertNotIn("OverrideWeaponStatus", frigate)
+        sections = self.sections(placed)
+        self.assertIn("/SetTelegraph,2/SetWeaponStatus,Tight|",
+                      sections["Taskforce1Vessel2"]["Waypoints"])
+        self.assertTrue(sections["Taskforce2Vessel1"]["Waypoints"].startswith(
+            "19.80,0,-8.40/SetTelegraph,2|"))
+
+    def test_a_computer_run_units_status_is_pinned(self):
+        # The game sets every unit outside the player's task force Free as
+        # the mission loads; OverrideWeaponStatus is read after that. The
+        # player's own units keep theirs, and Free needs no pin.
+        trawler = dict(side="neutral", mod="_vanilla", type="civ_fv_okean",
+                       station="helo", weapons="Hold", alt=0)
+        m = self.mission([self.ANZAC, self.CORVETTE, self.Z9, trawler,
+                          self.frigate([("SetTelegraph", 2)], weapons="Hold"),
+                          self.frigate([("SetTelegraph", 2)], weapons="Free")])
+        placed, _m, _c, _f = self.place(m)
+        sections = self.sections(placed)
+        pinned = {tag: keys.get("OverrideWeaponStatus") for tag, keys in sections.items()}
+        self.assertEqual(pinned, {
+            "Taskforce1Vessel1": None, "Taskforce1Vessel2": None,
+            "Taskforce2Helicopter1": "Tight", "Taskforce2Vessel1": "Hold",
+            "Taskforce2Vessel2": None, "NeutralVessel1": "Hold"})
+        self.assertEqual(sections["Taskforce2Vessel1"]["WeaponStatus"], "Hold")
+
+    def test_the_pack_checker_wants_the_pin_or_the_weapons_off(self):
+        text = ("[Taskforce1Vessel1]\nType=a\nWeaponStatus=Hold\n"
+                "[Taskforce2Vessel1]\nType=b\nWeaponStatus=Hold\n"
+                "[Taskforce2Vessel2]\nType=c\nWeaponStatus=Tight\nOverrideWeaponStatus=Tight\n"
+                "[Taskforce2Vessel3]\nType=d\nWeaponStatus=Hold\n"
+                "[Taskforce2Vessel4]\nType=e\nWeaponStatus=Free\n"
+                "[NeutralVessel1]\nType=f\nWeaponStatus=Hold\n"
+                "[Trigger1]\nAction_Units=Taskforce1Vessel1,Taskforce2Vessel3\n"
+                "Action_EnableDisableWeaponSystems=Disable\n")
+        problems = coverage_check.weapon_status_holds("t.ini", coverage_check.blocks(text))
+        self.assertEqual([p.split("]")[0].split("[")[1] for p in problems],
+                         ["Taskforce2Vessel1", "NeutralVessel1"])
+
+    def test_a_status_waypoint_cannot_release_a_computer_run_unit(self):
+        for status in ("Free", "Tight", "Hold"):
+            m = self.mission([self.ANZAC, self.CORVETTE, self.Z9, self.frigate(
+                [("SetWeaponStatus", status)], weapons="Hold")])
+            with self.assertRaisesRegex(SystemExit, "arm=<minute> releases it by the clock"):
+                self.place(m)
 
     def test_a_route_without_orders_is_unchanged(self):
         plain = dict(self.frigate(), route=[(-37.42, 150.78, 0), (-37.50, 150.62, 0)])
@@ -7384,6 +7558,7 @@ class DefectorEscortFeatures(unittest.TestCase):
             [("Ram", "defector")],                                    # unknown
             [("SetTelegraph", 7)],                                    # out of range
             [("SetWeaponStatus", "Weapons free")],                   # not a status
+            [("SetWeaponStatus", "Free")],                           # not the player's
             [("AttackAtWaypoint", "usn_rgm-84d", "defector", 2)],     # not carried
             [("AttackAtWaypoint", "plan_yj-83a", "defector", 0)],     # no rounds
             [("AttackAtWaypoint", "plan_yj-83a", "helo", 2)],         # own side
@@ -7430,11 +7605,11 @@ class DefectorEscortFeatures(unittest.TestCase):
             self.place(m)
 
     def test_arm_emits_north_borneos_pair_of_triggers(self):
-        # Hold in the file does not hold a computer-run unit: on its first
-        # contact the game sets it Free. arm= keeps its weapons off until
-        # its minute with stock's own Disable / Enable pair (08 Defense of
-        # North Borneo, Trigger4 and Trigger5).
-        late = self.frigate(orders=[("SetWeaponStatus", "Free")], weapons="Hold", arm=20)
+        # A pinned Hold holds a computer-run unit for the whole mission.
+        # arm= keeps its weapons off until its minute instead, with stock's
+        # own Disable / Enable pair (08 Defense of North Borneo, Trigger4 and
+        # Trigger5).
+        late = self.frigate(orders=[("SetTelegraph", 5)], weapons="Hold", arm=20)
         m = self.mission([self.ANZAC, self.CORVETTE, self.Z9, late])
         placed, members, _c, _f = self.place(m)
         self.assertEqual(m["_armed"], [("Taskforce2Vessel1", 20)])
@@ -7450,18 +7625,21 @@ class DefectorEscortFeatures(unittest.TestCase):
             "ConditionsCompleted=<Condition1>",
             "Action_Units=Taskforce2Vessel1",
             "Action_EnableDisableWeaponSystems=Enable"])
-        # Her section is as it was: the pair is the whole of the feature.
+        # Her section differs from a held one by the pin alone: she must be
+        # Free once her weapons are on.
         plain = self.mission([self.ANZAC, self.CORVETTE, self.Z9,
-                              self.frigate(orders=[("SetWeaponStatus", "Free")],
-                                           weapons="Hold")])
+                              self.frigate(orders=[("SetTelegraph", 5)], weapons="Hold")])
         plain_placed, plain_members, _c, _f = self.place(plain)
-        self.assertEqual(self.sections(placed)["Taskforce2Vessel1"],
+        self.assertNotIn("OverrideWeaponStatus", self.sections(placed)["Taskforce2Vessel1"])
+        self.assertEqual(dict(self.sections(placed)["Taskforce2Vessel1"],
+                              OverrideWeaponStatus="Hold"),
                          self.sections(plain_placed)["Taskforce2Vessel1"])
         self.assertNotIn("Weapons off at start", rendered(plain, plain_placed, plain_members))
 
     def test_arm_is_refused_where_it_cannot_mean_anything(self):
-        free = [("SetWeaponStatus", "Free")]
+        free = [("SetTelegraph", 5)]
         for bad in (
+                self.frigate(arm=20),                        # her attack pins her status
                 self.frigate(orders=free, arm=2),            # inside the quiet opening
                 self.frigate(orders=free, arm=80),           # at the end of the window
                 self.frigate(orders=free, arm=True),

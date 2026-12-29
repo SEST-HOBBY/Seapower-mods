@@ -97,6 +97,28 @@ static class WorldRestationTests
         Check(declutter(new[] { 100.0, 150.0 }, new[] { 100.0, 100.0 }, new[] { "Karlskrona", "Ronneby" }, null).SequenceEqual(new[] { 0, 2 }), "A square on a nearer base's name is left out");
         Check(declutter(new[] { 100.0, 100.0, 400.0 }, new[] { 100.0, 130.0, 100.0 }, new[] { "Karlskrona", "", "Faslane" }, null).SequenceEqual(new[] { 0, 0, 0 }), "A base with no name crosses nothing");
 
+        // Dynamic Campaign Mod 1.0.7 rebuilt its start pages: the Start page
+        // draws its own map of the starts (StartChart, StartPainter) and the
+        // list this fix thinned (CareerSetupViewModel.ChartBases) is gone. The
+        // fix is withheld there by name (data/dcm-images.json), or on a version not
+        // listed by its contract (data/dcm-contracts.json), and must say so
+        // before it looks for any member.
+        if (dcm.GetType("DynamicCampaignMod.UI.Start.ChartBase", false) == null)
+        {
+            string refused = null;
+            try { Call(chart, "Bind", new[] { typeof(Assembly) }, dcm); }
+            catch (InvalidOperationException e) { refused = e.Message; }
+            Check(refused != null && (refused.StartsWith("the GCO start chart labels is not carried over to Dynamic Campaign Mod ") || refused.Contains(" and does not fit it: ")) &&
+                  dcm.GetType("DynamicCampaignMod.UI.Start.StartChart", false) != null,
+                  "On an image without ChartBase the start chart fix stands down by name and DCM's own StartChart is there: " + refused);
+            if (refused.Contains("not carried over"))
+            {
+                Call(chart, "Install", new[] { typeof(Assembly) }, dcm);
+                Check(Lines("GCO start chart labels: not needed there") == 1 && Lines("start chart labels unavailable") == 0, "The log says the fix is not needed there, not that it is missing");
+            }
+            return "8 declutter rules; start chart fix withheld on this image (DCM draws its own start map)";
+        }
+
         // The real postfix, on every GCO start as DCM charts it.
         Call(chart, "Bind", new[] { typeof(Assembly) }, dcm);
         var view = T("UI.Start.CareerSetupViewModel");
@@ -168,7 +190,7 @@ static class WorldRestationTests
                 dropped += was.Count - now.Count;
             }
         }
-        Check(charts == 59, "All 59 GCO starts were charted (" + charts + ")");
+        Check(charts == 63, "All 63 GCO starts were charted (" + charts + ")");
         Check(before > 0, "DCM's own charts have base names across each other (" + before + " crossings), as the owner's screenshot shows");
         Check(left == 0, "After the postfix no kept base name crosses another, a kept square or the chosen start's label (" + worst + ")");
 

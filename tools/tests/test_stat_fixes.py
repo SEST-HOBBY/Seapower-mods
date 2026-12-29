@@ -58,7 +58,7 @@ def left_out():
     """{(target, key)} the committed REVIEW.md lists under "Left out by the build"."""
     text = build_pack.REVIEW.read_text(encoding="utf-8")
     part = text.split("## Left out by the build", 1)[1] if "## Left out by the build" in text else ""
-    return {(m.group(1), m.group(2)) for m in re.finditer(r"^\| (\S+\.ini) \| (\w+) \|", part, re.M)}
+    return {(m.group(1), m.group(2)) for m in re.finditer(r"^\| (\S+\.ini) \| ([\w./-]+) \|", part, re.M)}
 
 
 class StatFixes(unittest.TestCase):
@@ -92,7 +92,8 @@ class StatFixes(unittest.TestCase):
         applied = set()
         for p in stubs():
             target = re.match(r"#!extend\s+(\S+)", p.read_text(encoding="utf-8")).group(1)
-            applied |= {(target, key) for _sec, key, _v in stub_values(p)}
+            for sec, key, _v in stub_values(p):
+                applied |= {(target, key), (target, f"{sec}/{key}")}
         twice = sorted({f"{r['target']} {r['key']}" for r in rows
                         if sum(1 for x in rows if (x["target"], x["key"]) == (r["target"], r["key"])) > 1})
         self.assertEqual(twice, [], "one value per key: curate.py must drop the proposal a reviewed value replaces")
@@ -106,7 +107,7 @@ class StatFixes(unittest.TestCase):
         for p in stubs():
             text = p.read_text(encoding="utf-8")
             keys = {k for _s, k, _v in stub_values(p)} - {"Altitudes"}
-            cited = set(re.findall(r"^# (\w+): .*-> .*Published", text, re.M))
+            cited = set(re.findall(r"^# (?:\S+/)?(\w+): .*-> .*Published", text, re.M))
             sources = len(re.findall(r"^#   Source: https://", text, re.M))
             if keys - cited or sources < len(cited):
                 bare.append(p.name)
@@ -127,6 +128,26 @@ class StatFixes(unittest.TestCase):
                 broken.append(f"{target}: ceiling {ceiling:g}, cruise {cruise[:1]}, highest step "
                               f"{max(steps) if steps else '-'}")
         self.assertEqual(broken, [], "Cruise and Ceiling presets would swap (Altitudes gets both appended)")
+
+    def test_infrared_lrasm_seekers_can_find_a_group_that_moved(self):
+        # 24 Dec 2026, owner's GCO battle: 48 dts_agm-158c-3 fired at 170 nmi all flew past a
+        # group that had reversed course. The game aims an unlinked missile at launch position
+        # plus launch velocity and switches an infrared seeker on TerminalApproachDist from that
+        # point, looking at most SeekerGimbalFOV/2 off the nose out to SeekerPassiveRange.
+        # The stubs set only those seeker keys; the authors' guidance type, link and
+        # TargetMemory (which keeps it off neutral ships) stay theirs.
+        for unit in ("dts_agm-158c-3", "f16_agm-158c-3", "usn_agm-158c-3", "usaf_b21_agm-158c"):
+            e = effective(f"ammunition/{unit}.ini")
+            self.assertIsNotNone(e, unit)
+            self.assertEqual(e.get("Guidance", "GuidanceType"), "1", unit)
+            reach = float(e.get("Guidance", "SeekerPassiveRange"))
+            self.assertGreaterEqual(reach, 25, unit)
+            self.assertGreaterEqual(float(e.get("Guidance", "TerminalApproachDist")), reach, unit)
+            self.assertGreaterEqual(float(e.get("Guidance", "SeekerGimbalFOV") or 90), 90, unit)
+            stub = OUT / "ammunition_overwrite" / f"{unit}_SEST_stat.ini"
+            keys = {k for _, k, _ in stub_values(stub)}
+            self.assertLessEqual(keys, {"SeekerPassiveRange", "SeekerFOV", "SeekerGimbalFOV",
+                                        "TerminalApproachDist", "Power"}, unit)
 
 
 if __name__ == "__main__":

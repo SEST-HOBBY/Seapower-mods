@@ -84,8 +84,11 @@ def modernise(expanded):
         world["ranks"][side["id"]] = [{"name": n, "renown": r} for n, r in STAGES]
     # Keep every platform, price and delivery time. Split the recruitment bands
     # into eight reachable stages, equally for both coalitions.
+    # An aircraft's stage goes by its role's figure, as before aircraft_values.py
+    # spread the aircraft prices: a dearer fighter costs more points, not more rank.
+    from build_dynamic_campaign import role_value
     for row in world["catalogue"]:
-        value = world["values"][row["unit"]]
+        value = role_value(row["unit"]) if row.get("aircraft") else world["values"][row["unit"]]
         row["tier"] = next(i for i, cap in enumerate(PRICE_CAPS) if value <= cap)
     # Original tier five already gave the AI its complete catalogue at opening.
     world["ai"]["startTier"] = len(STAGES) - 1

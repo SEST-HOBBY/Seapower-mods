@@ -13,9 +13,9 @@ list 1: the mods a mission or the roster names a file of, then 7
 that such a mod says it cannot run without (its own _info.ini, or
 data/mod-catalog.json 'requires'), each marked 'required by'.
 
-https://steamcommunity.com/sharedfiles/filedetails/?id=3380210757    # Anchor Chain - required by Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
 https://steamcommunity.com/sharedfiles/filedetails/?id=3784474738    # Euromod - Anchorchain Expansion Pack - required by Euromod - Modern Royal Australian Navy Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3789188689    # PLA & PLAN & PLAAF AEP
+https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
 https://steamcommunity.com/sharedfiles/filedetails/?id=3437105712    # SAM Pack - required by Euromod-HD Hyundai Export Ships Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3733719765    # PLA Land Unit Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864    # Euromod - Main Pack

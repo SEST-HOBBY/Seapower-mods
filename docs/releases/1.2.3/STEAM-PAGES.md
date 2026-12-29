@@ -419,3 +419,15 @@ Posted once on 23 December 2026 at 06:04 UTC in the same topic, with the owner's
 ```text
 One more thing, after fighting that first battle at the Luzon Strait ourselves: the weapon fits matter more than the number of ships. Four Flight IIA Burkes with 2000s weapons were sunk within four minutes by YJ-20s. Three Burkes with 2019 to 2025 weapons (SM-6, ESSM Block 2) were untouched after eight minutes of the same attack. So spend the 3,500 on the newest fits, or start at one of the quiet posts.
 ```
+
+## 15 Change note of the fourth small fix, 23 December 2026
+
+Posted with the fifth upload, 23 December 2026 at 11:24 UTC. See "Fourth small fix of 23 December 2026" in [README.md](README.md).
+
+```text
+1.2.3, fourth small fix of 23 December 2026
+
+F-35C: the Sidewinder is back on its loadouts. F-35C Lightning II Alt. Loadouts renamed its AIM-9X Block II+ on 20 December, and MNO's F-35C still asked for the old name, so 23 loadouts listed no Sidewinder. They now carry two AIM-9X-3 again.
+
+One file changes (aircraft/usn_f-35c.ini) and nothing else: same load order, same Required Items, MNO Loader stays 1.2.
+```

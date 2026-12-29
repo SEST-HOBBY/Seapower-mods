@@ -102,19 +102,19 @@ MISSION = dict(
         # reaches 260.
         "tanker": S(-34.85, 139.30, "Tanker track", heading=115, alt=26000),
         "red_cv": S(-40.00, 139.50, "Protection group", heading=40),
-        # Forming up 33 NM beyond its carrier, 125 NM from the convoy: it
+        # Forming up 35 NM beyond its carrier, 121 NM from the convoy: it
         # started 58-64 NM out, inside its own launch range of the convoy
         # within a minute or two of the start (first public report, Oct
-        # 2026). It joins there at minute 10 (13 Oct, option b): at 125 NM
+        # 2026). It joins there at minute 10 (13 Oct, option b): at that range
         # the J-15D's YJ-83s (156 NM) still reached the convoy from the
         # first second, and still do as it joins: the brief's "within about
         # ten" and the quiet minutes are the warning, not the form-up.
-        "red_air": S(-40.47, 139.21, "Strike flight", heading=40, alt=25000),
+        "red_air": S(-40.53, 139.17, "Strike flight", heading=40, alt=25000),
         "red_helo": S(-39.90, 139.60, "Ka-31 orbit", heading=40, alt=9000),
         "red_dip": S(-39.40, 140.00, "Z-18F dip", heading=40, alt=1500),
         # The flagship's Z-20, 5 NM ahead of the group on its track.
         "red_z20": S(-39.93, 139.57, "Z-20 screen", heading=30, alt=1500),
-        "red_romeo": S(-38.95, 139.90, "Contact ROMEO", heading=60),
+        "red_romeo": S(-38.98, 139.85, "Contact ROMEO", heading=60),
         "red_sierra": S(-38.30, 139.80, "Contact SIERRA-TWO", heading=120),
         "roro": S(-39.10, 141.30, "Coastal ro-ro", heading=90),
         "bulker": S(-38.20, 140.00, "Bulker", heading=300),
@@ -154,8 +154,12 @@ MISSION = dict(
           name="MV Coral Pioneer"),
         U("red", "liaoning-type-001", "plan_cv16_liaoning", "red_cv", name="Liaoning", variant="Variant3",
           route=[(-39.20, 140.10, 0)], telegraph=3),
+        # Her weapons come on at minute 5: her HHQ-9C reaches 265 NM, and from
+        # the first second she held the Poseidon, the Wedgetail and the
+        # fighters inside it.
         U("red", "modern-plan-systems", "plan_type_052d_p3", "red_cv",
-          name="Type 052D (the flagship)", route=[(-39.20, 140.10, 0)], telegraph=3),
+          name="Type 052D (the flagship)", arm=5,
+          route=[(-39.20, 140.10, 0)], telegraph=3),
         U("red", "modern-plan-systems", "plan_type_054a_p5", "red_cv",
           name="Type 054A frigate", route=[(-39.20, 140.10, 0)], telegraph=3),
         U("red", "modern-plan-systems", "plan_type_054a_p5", "red_cv",

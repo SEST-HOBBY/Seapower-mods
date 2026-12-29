@@ -156,11 +156,11 @@
       },
       {
         "id": "ships", "title": "Your ships",
-        "text": "Ships in port wait there until you send them to sea. Double-click Istanbul, or select it and press PORT in the bottom bar, to open its BASE window: the Fleet tab shows the groups in port. Sortie sends a group to sea; if the sea is too rough, the button reads Cancel sortie and she sails when it calms.",
+        "text": "Ships in port wait there until you send them to sea. Double-click Istanbul, or select it and press PORT in the bottom bar, to open its base window: the Ships tab shows the groups in port. Sortie sends a group to sea; if the sea is too rough, the button reads Cancel sortie and she sails when it calms.",
         "short": "open Istanbul and press Sortie on Surface Group Alpha",
         "tasks": [
           { "text": "Open Istanbul", "done": "note:base:istanbul" },
-          { "text": "On the Fleet tab, press Sortie on Surface Group Alpha", "done": "atSea:{alpha}" }
+          { "text": "On the Ships tab, press Sortie on Surface Group Alpha", "done": "atSea:{alpha}" }
         ],
         "opens": ["sortie:{alpha}"],
         "bases": ["istanbul"],
@@ -181,7 +181,7 @@
       },
       {
         "id": "search", "title": "Search",
-        "text": "Aircraft find the enemy long before ships can. Double-click the plane beside Sinop to open AIR OPS, pick the P-3C, the AntiShip loadout and How many 1, then press LAUNCH: it takes off once it is armed, so run the clock. Then select the flight, press MISSION, choose Search an area and a size, click inside the orange ring and press Order search.",
+        "text": "Aircraft find the enemy long before ships can. Double-click Sinop and press AIR OPS at the P-3C on the Aircraft tab, pick the AntiShip loadout and How many 1, then press LAUNCH: it takes off once it is armed, so run the clock. Then select the flight, press MISSION, choose Search an area and a size, click inside the orange ring and press Order search.",
         "short": "launch a P-3C from Sinop and search the orange ring",
         "tasks": [
           { "text": "Launch one P-3C from Sinop Airfield (AIR OPS, LAUNCH)", "done": "launched:{vp11}" },
@@ -248,15 +248,15 @@
       {
         "id": "intel", "title": "Intelligence",
         "text": "The Intelligence window shows what we know of the enemy, how sure we are and how old it is. Contacts fade as they age, satellites pass on a timetable, and each enemy base shows what was last seen there, and when.",
-        "short": "open Intelligence and pick Novorossiysk on ORDER OF BATTLE",
+        "short": "open Intelligence and pick Novorossiysk on Order of battle",
         "tasks": [
-          { "text": "Open Intelligence (the eye on the strip)", "done": "note:intel" },
-          { "text": "Look at SATELLITES: when the next pass comes", "done": "note:intel.satellites" },
-          { "text": "Open ORDER OF BATTLE and pick Novorossiysk", "done": "note:intel.base:novorossiysk" }
+          { "text": "Open Intelligence (the eye on the left bar)", "done": "note:intel" },
+          { "text": "Look at Satellites: when the next pass comes", "done": "note:intel.satellites" },
+          { "text": "Open Order of battle and pick Novorossiysk", "done": "note:intel.base:novorossiysk" }
         ],
         "opens": ["panel.intel"],
         "asides": {
-          "watching": "Your SEAL team is still watching: Novorossiysk's cards name the SEAL team ashore as their source, and the land under the dashed circle is out of the fog."
+          "watching": "Your SEAL team is still watching: point at a line of Novorossiysk and it names the SEAL team ashore, and the land under the dashed circle is out of the fog."
         }
       },
       {
@@ -299,10 +299,10 @@
       },
       {
         "id": "supply", "title": "Supply",
-        "text": "Your bases live on what merchant ships carry from the depot at Istanbul along the sea lanes, and Logistics shows the lanes and each base's stock. The MISSION Cover a lane sends warships up and down a stretch of a lane to keep the threat off it. The Sea lanes tab's escort level buys the same with points each day; it stays locked during the lessons, as do the sliders, Buy tonnage and Airlifts.",
+        "text": "Your bases live on what merchant ships carry from the depot at Istanbul along the sea lanes, and Logistics shows the lanes and each base's stock. The MISSION Cover a lane sends warships up and down a stretch of a lane to keep the threat off it. A base's escort level, on the Bases tab, buys the same with points each day; it stays locked during the lessons, as do the base's other settings, Buy merchant ships and airlifts.",
         "short": "open Logistics, then give Surface Group Bravo Cover a lane on the Istanbul–Sinop lane",
         "tasks": [
-          { "text": "Open Logistics (the crate on the strip) and read the Sea lanes tab", "done": "note:logistics" },
+          { "text": "Open Logistics (the crate on the left bar) and read the Overview tab", "done": "note:logistics" },
           { "text": "On the Bases tab, pick Istanbul and read its stock", "done": "note:logistics.base:istanbul" },
           { "text": "Open Sinop and press Sortie on Surface Group Bravo", "done": "atSea:{bravo}" },
           { "text": "Select Bravo and press MISSION, Escort and cover, Cover a lane, the Istanbul–Sinop lane, then Order", "done": "coverLane:{bravo}:{vp11}:istanbul:sinop" }
@@ -311,7 +311,8 @@
         "bases": ["sinop"],
         "names": ["{bravo}"],
         "asides": {
-          "patrol": "Surface Group Bravo is gone, so a P-3C of VP-11 covers the lane instead: launch one at Sinop Airfield and give it Cover a lane on the Istanbul–Sinop lane."
+          "patrol": "Surface Group Bravo is gone, so a P-3C of VP-11 covers the lane instead: launch one at Sinop Airfield and give it Cover a lane on the Istanbul–Sinop lane.",
+          "otherCover": "This lesson needs Surface Group Bravo on the Istanbul–Sinop lane. Another group or another lane does not count."
         }
       },
       {
@@ -319,7 +320,7 @@
         "text": "Turkish armies hold Thrace and the Caucasus, and the Fronts window shows each front: who holds how much, its supply and its divisions. Your aircraft can help a front: FRONT SUPPORT in AIR OPS puts a squadron on a front once, and it flies there by itself every day. The fronts stand still until the lessons end.",
         "short": "read the Fronts window, then put VMFA-314 on the Thrace front",
         "tasks": [
-          { "text": "Open Fronts (on the strip under WAR) and read Thrace and the Caucasus", "done": "note:fronts" },
+          { "text": "Open Fronts (on the left bar, under Victory) and read Thrace and the Caucasus", "done": "note:fronts" },
           { "text": "In AIR OPS at Sinop Airfield pick the F/A-18A, press FRONT SUPPORT, choose Thrace and press ASSIGN", "done": "frontSupport:{vmfa314}" }
         ],
         "opens": ["panel.fronts", "frontsupport:{vmfa314}"],
@@ -337,10 +338,10 @@
       {
         "id": "yard", "title": "The yard",
         "text": "The Shipyard builds new ships and aircraft for points, paid when you order, and they join at Istanbul. The cheapest ship you can order now is the {cheapest} at {price} points. A landing ship back in port takes its battalions aboard again: {reembark} hours at Istanbul or Sinop, {reembarkPort} at a port like Varna.",
-        "short": "open the Shipyard and ORDER a ship",
+        "short": "open the Shipyard and order a ship",
         "tasks": [
-          { "text": "Open the Shipyard (the factory on the strip)", "done": "note:shipyard" },
-          { "text": "On the Ships tab pick a class you can pay for, the {cheapest} if need be, and press ORDER", "done": "ordered" }
+          { "text": "Open the Shipyard (the factory on the left bar)", "done": "note:shipyard" },
+          { "text": "On the Ships tab pick a class you can pay for, the {cheapest} if need be, and press Order", "done": "ordered" }
         ],
         "opens": ["panel.shipyard", "yard.order:ships"],
         "released": "The staff releases {n} points for your first order.",

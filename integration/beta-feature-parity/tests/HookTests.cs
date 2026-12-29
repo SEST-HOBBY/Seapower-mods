@@ -215,15 +215,21 @@ static class HookTests
             "AssemblyLoad signals the update loop without executing game UI or tracker binding");
         var hostPoll = Body(runtime.GetType("Sest.RuntimeFixes.ContactWindowBridge", true).GetMethod("InstallHostPoll", All));
         var f11Install = Body(runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("Install", All));
+        Check(f11Install.Any(i => i.operand as string == "PollMenus") && f11Install.Any(i => i.operand as string == "SeapowerUI.ViewModels.MenuSystemViewModel"),
+            "F11 attaches from the main menu, so a campaign map has it before the first mission");
+        var menuPoll = Body(runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("PollMenus", All));
+        Check(Calls(menuPoll, "Poll") && Calls(menuPoll, "AttachTracker"), "The menus' update brings World Operations and the cost tracker");
         var startup = Body(runtime.GetType("Sest.RuntimeFixes.RuntimeFixesMod", true).GetMethod("TriggerEntryPoint", All));
         int hostAt = startup.FindIndex(i => (i.operand as MethodBase)?.Name == "InstallHostPoll");
         int f11At = startup.FindIndex(i => (i.operand as MethodBase)?.Name == "Install" && (i.operand as MethodBase).DeclaringType.Name == "F11CombatCosts");
         Check(Calls(hostPoll, "Postfix") && !f11Install.Any(i => i.operand as string == "PollHost") && hostAt >= 0 && f11At > hostAt,
             "Contacts' GameMain poll is its own hook, installed before (and apart from) the F11 features");
         var chord = runtime.GetType("Sest.RuntimeFixes.F11CombatCosts", true).GetMethod("DetailsChord", All);
-        Func<bool,bool,bool,bool> shortcut = (heldShift, ctrl, alt) => (bool)chord.Invoke(null, new object[] { heldShift, ctrl, alt });
-        Check(shortcut(true,false,false) && !shortcut(false,false,false) && !shortcut(true,true,false) && !shortcut(true,false,true),
-            "Only Shift+F11 opens the companion window");
+        Func<bool,bool,bool,bool,bool> shortcut = (heldShift, ctrl, alt, own) => (bool)chord.Invoke(null, new object[] { heldShift, ctrl, alt, own });
+        Check(shortcut(true,false,false,false) && !shortcut(false,false,false,false) && !shortcut(true,true,false,false) && !shortcut(true,false,true,false),
+            "Beside a known tracker only Shift+F11 opens the companion window");
+        Check(shortcut(false,false,false,true) && !shortcut(true,false,false,true) && !shortcut(false,true,false,true) && !shortcut(false,false,true,true),
+            "Without one, F11 alone opens MNO's own window");
         var covers = slot.GetMethod("Covers", All);
         Func<int,int,int,bool> occupied = (start, span, index) =>
             (bool)covers.Invoke(null, new object[] { start, span, index });

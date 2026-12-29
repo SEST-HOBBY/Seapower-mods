@@ -294,12 +294,13 @@ def main():
         return bp.unit_file(uid)[1] is not None
 
     for old, new in (adapter.LEGACY_HULL_ALIASES | adapter.LEGACY_AIRCRAFT_ALIASES).items():
-        if resolves(new) and (old in cat_units or old in values):
+        if resolves(new) and (old in cat_units or old in force_units
+                              or (old in values and old not in adapter.SOLD_BEFORE)):
             sest.append(f"retired {old} appears in a new campaign; use {new} (retain an alias for saves)")
     for old, new in adapter.WORLD_UNIT_SUBSTITUTIONS.items():
-        if old in force_units or old in cat_units or old in values:
+        if old in force_units or old in cat_units or (old in values and old not in adapter.STILL_PRICED):
             sest.append(f"{old} appears in the World Sandbox, which uses {new} in its place "
-                        "(WORLD_UNIT_SUBSTITUTIONS: the model it draws is wrong)")
+                        "(WORLD_UNIT_SUBSTITUTIONS)")
 
     for f in forces.values():
         want = {"Surface": ("Vessel", "Submarine"), "Air": ("Aircraft", "Helicopter", "VTOL")}[f["type"]]
@@ -375,6 +376,28 @@ def main():
     # Submarines added by submarines.py: every (nation, unit) says how well it
     # stands for the real class, and a boat named on an "exact" mapping must be
     # a hull the game has, or Dynamic Campaign Mod sails the class default.
+    # Every named ship is a hull the game has in service that year, spelled the
+    # game's way, or is declared in "standIns" (hull_name_match.py). Anything
+    # else Dynamic Campaign Mod logs at every start as a ship it has no hull of.
+    # The pass runs with the region layers (build_regions.world), so the
+    # source campaign they start from is not held to it.
+    import hull_name_match
+    for uid, n, force_name, _type in (hull_name_match.unmatched(d) if d.get("seaRegions") else []):
+        sest.append(f"{force_name}: {uid} '{n}' is neither a hull the game has in service "
+                    "nor declared in \"standIns\"")
+    surface_named = set()
+    for f in d.get("forces", []):
+        if f.get("type", "Surface") != "Surface":
+            continue
+        for u in f.get("units", []):
+            m = SPEC.match(u)
+            if m and m.group("names"):
+                surface_named.update(f"{m.group('uid')} named {n}".lower()
+                                     for n in m.group("names").split("; "))
+    for entry in d.get("standIns", []):
+        if entry.lower() not in surface_named:
+            sest.append(f"standIns: \"{entry}\" is not a ship a surface force names "
+                        "(Dynamic Campaign Mod refuses the campaign)")
     from submarines import MAPPINGS, SUB_ADD, SUB_BASES
     nation_of = {k: b.get("nation") for k, b in bases.items()}
     hulls = game_hull_names()

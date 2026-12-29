@@ -17,7 +17,7 @@ Category=Smoke
 MinimumFraction=0.6
 
 [Rule:KeepNuclear]
-Match=*nuclear_500kt*
+Match=*ac_terra*,*ac_pelagos*
 Enabled=False
 ```
 

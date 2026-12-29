@@ -1,0 +1,1475 @@
+{
+ "_comment": "Which land units stand for each nation's ground forces in MNO, and how close each is to what that nation fields. land_warfare.py writes these lists into a campaign's ground section. A nation not listed here keeps the lists the campaign already has. basis: 'in service' = the nation fields this system; 'closest type' = it fields a near relative and the pack has no closer unit; 'stand-in' = the pack has nothing of the kind for this nation. page and find name the English Wikipedia article and the words in it that support an 'in service' or 'closest type' entry; checked is the date land_warfare.py sources last found them there.",
+ "format": "mno-land-forces/1",
+ "nations": {
+  "South_Korea": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "K55 (M109A2 built under licence)",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "K55",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "Republic of Korea Air Force",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "ko_mbt_k2",
+     "stands_for": "K2 Black Panther",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "K2 Black Panther",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "K21 infantry fighting vehicle",
+     "basis": "stand-in"
+    },
+    {
+     "unit": "usa_aaa_vulcan",
+     "stands_for": "K263 (Vulcan on the K200 chassis)",
+     "basis": "closest type",
+     "page": "List of equipment of the Republic of Korea Army",
+     "find": "Vulcan",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Norway": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "K9 Thunder (replaced the M109A3GN)",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "nor_nasams_launcher",
+     "stands_for": "NASAMS launcher",
+     "basis": "in service",
+     "page": "List of equipment of the Norwegian Army",
+     "find": "NASAMS",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "nor_mpq64f1_sentinel",
+     "stands_for": "AN/MPQ-64 Sentinel radar of NASAMS",
+     "basis": "in service",
+     "page": "NASAMS",
+     "find": "MPQ-64",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4NO",
+     "basis": "in service",
+     "page": "List of equipment of the Norwegian Army",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "CV9030N",
+     "basis": "stand-in"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Norwegian Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Germany": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "Panzerhaubitze 2000",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "MIM-104 Patriot",
+     "find": "Germany",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2 (A5 to A7 in service; the pack has the A4)",
+     "basis": "closest type",
+     "page": "List of modern equipment of the German Army",
+     "find": "Leopard 2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "brd_ifv_marder_1a3",
+     "stands_for": "Marder 1A3",
+     "basis": "in service",
+     "page": "List of modern equipment of the German Army",
+     "find": "Marder",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "brd_spaa_gepard1a2",
+     "stands_for": "Gepard (withdrawn 2010; no successor in the pack)",
+     "basis": "stand-in"
+    }
+   ]
+  },
+  "Australia": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "AS9 Huntsman",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "adf_nasams_launcher",
+     "stands_for": "NASAMS launcher",
+     "basis": "in service",
+     "page": "List of equipment of the Australian Army",
+     "find": "NASAMS",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "adf_ceaops",
+     "stands_for": "CEA Operational radar of NASAMS",
+     "basis": "in service",
+     "page": "NASAMS",
+     "find": "CEA",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_m1a1hc",
+     "stands_for": "M1A1 Abrams",
+     "basis": "in service",
+     "page": "List of equipment of the Australian Army",
+     "find": "M1A1",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113AS4",
+     "basis": "in service",
+     "page": "List of equipment of the Australian Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Poland": {
+   "garrisons": [
+    {
+     "unit": "wp_mlrs_bm-21",
+     "stands_for": "BM-21 Grad",
+     "basis": "in service",
+     "page": "List of equipment of the Polish Land Forces",
+     "find": "Grad",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3 (Wisla)",
+     "basis": "in service",
+     "page": "List of equipment of the Polish Land Forces",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "ko_mbt_k2",
+     "stands_for": "K2 Black Panther",
+     "basis": "in service",
+     "page": "List of equipment of the Polish Land Forces",
+     "find": "K2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4",
+     "basis": "in service",
+     "page": "List of equipment of the Polish Land Forces",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_ifv_bmp-1",
+     "stands_for": "BWP-1",
+     "basis": "in service",
+     "page": "List of equipment of the Polish Land Forces",
+     "find": "BWP-1",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Turkey": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m110a1",
+     "stands_for": "M110A2",
+     "basis": "in service",
+     "page": "List of equipment of the Turkish Land Forces",
+     "find": "M110",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa-21",
+     "stands_for": "S-400",
+     "basis": "in service",
+     "page": "S-400 missile system",
+     "find": "Turkey",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4",
+     "basis": "in service",
+     "page": "List of equipment of the Turkish Land Forces",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_mbt_m60",
+     "stands_for": "M60",
+     "basis": "in service",
+     "page": "List of equipment of the Turkish Land Forces",
+     "find": "M60",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Turkish Land Forces",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Greece": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109",
+     "basis": "in service",
+     "page": "List of equipment of the Hellenic Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot",
+     "basis": "in service",
+     "page": "MIM-104 Patriot",
+     "find": "Greece",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4",
+     "basis": "in service",
+     "page": "List of equipment of the Hellenic Army",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Hellenic Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Spain": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A5",
+     "basis": "in service",
+     "page": "List of equipment of the Spanish Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-2_small",
+     "stands_for": "Patriot PAC-2",
+     "basis": "in service",
+     "page": "MIM-104 Patriot",
+     "find": "Spain",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4",
+     "basis": "in service",
+     "page": "List of equipment of the Spanish Army",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Spanish Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Sweden": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "Archer",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3 (Luftvarnssystem 103)",
+     "basis": "in service",
+     "page": "List of equipment of the Swedish Army",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Stridsvagn 122 (a Leopard 2A5 development)",
+     "basis": "closest type",
+     "page": "List of equipment of the Swedish Army",
+     "find": "Stridsvagn 122",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "Stridsfordon 90",
+     "basis": "stand-in"
+    }
+   ]
+  },
+  "Denmark": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "CAESAR / ATMOS",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "ground-based air defence on order",
+     "basis": "stand-in"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A7DK",
+     "basis": "closest type",
+     "page": "Royal Danish Army",
+     "find": "Leopard 2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "Royal Danish Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Canada": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M777 towed howitzer",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "no medium air defence in service",
+     "basis": "stand-in"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4",
+     "basis": "in service",
+     "page": "List of equipment of the Canadian Army",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113 (TLAV)",
+     "basis": "in service",
+     "page": "List of equipment of the Canadian Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Netherlands": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "Panzerhaubitze 2000",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Netherlands Army",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A6 (leased, in a German battalion)",
+     "basis": "closest type",
+     "page": "List of equipment of the Royal Netherlands Army",
+     "find": "Leopard 2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "CV9035NL",
+     "basis": "stand-in"
+    }
+   ]
+  },
+  "Belgium": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "CAESAR",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "no medium air defence in service",
+     "basis": "stand-in"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "fr_apc_griffon",
+     "stands_for": "Griffon",
+     "basis": "in service",
+     "page": "VBMR Griffon",
+     "find": "Belgi",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Italy": {
+   "garrisons": [
+    {
+     "unit": "it_spaa_sidam_25",
+     "stands_for": "SIDAM 25",
+     "basis": "closest type"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "fr_sam_site_samp-t_small",
+     "stands_for": "SAMP/T",
+     "basis": "in service",
+     "page": "List of equipment of the Italian Army",
+     "find": "SAMP/T",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_abrams",
+     "stands_for": "Ariete",
+     "basis": "stand-in"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "Dardo",
+     "basis": "stand-in"
+    },
+    {
+     "unit": "it_spaa_sidam_25",
+     "stands_for": "SIDAM 25",
+     "basis": "closest type"
+    }
+   ]
+  },
+  "Japan": {
+   "garrisons": [
+    {
+     "unit": "jsdf_mbt_type74",
+     "stands_for": "Type 74 (withdrawn 2024; stands for the Type 90 and Type 10)",
+     "basis": "closest type"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "Japan Air Self-Defense Force",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "jsdf_sam_type81",
+     "stands_for": "Type 81 Tan-SAM",
+     "basis": "in service",
+     "page": "Type 81 (missile)",
+     "find": "Japan",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "jsdf_mbt_type74",
+     "stands_for": "Type 74 (withdrawn 2024; stands for the Type 90 and Type 10)",
+     "basis": "closest type"
+    },
+    {
+     "unit": "jsdf_apc_type73",
+     "stands_for": "Type 73",
+     "basis": "in service",
+     "page": "Type 73 armored personnel carrier",
+     "find": "Japan",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "RoC": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A2",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of China Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "Republic of China Air Force",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_m60",
+     "stands_for": "M60A3 TTS",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of China Army",
+     "find": "M60A3",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_mbt_abrams",
+     "stands_for": "M1A2T Abrams",
+     "basis": "closest type",
+     "page": "List of equipment of the Republic of China Army",
+     "find": "M1A2T",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of China Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Thailand": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A5",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Thai Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "KS-1C",
+     "basis": "stand-in"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_m60",
+     "stands_for": "M60A3",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Thai Army",
+     "find": "M60A3",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Thai Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_aaa_vulcan",
+     "stands_for": "M163 Vulcan",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Thai Army",
+     "find": "M163",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Philippines": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "ATMOS 2000",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "SPYDER",
+     "basis": "stand-in"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Philippine Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Israel": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109 Doher",
+     "basis": "in service",
+     "page": "List of equipment of the Israel Defense Forces",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "idf_dsws",
+     "stands_for": "David's Sling launcher",
+     "basis": "in service",
+     "page": "David's Sling",
+     "find": "Israel",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "idf_dsws_radar",
+     "stands_for": "EL/M-2084 radar of David's Sling",
+     "basis": "in service",
+     "page": "David's Sling",
+     "find": "EL/M-2084",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_abrams",
+     "stands_for": "Merkava",
+     "basis": "stand-in"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Israel Defense Forces",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Saudi": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A5",
+     "basis": "in service",
+     "page": "M109 howitzer",
+     "find": "Saudi Arabia",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "MIM-104 Patriot",
+     "find": "Saudi Arabia",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_abrams",
+     "stands_for": "M1A2S Abrams",
+     "basis": "closest type",
+     "page": "Saudi Arabian Army",
+     "find": "M1A2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "M2A2 Bradley",
+     "basis": "in service",
+     "page": "M2 Bradley",
+     "find": "Saudi Arabia",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_aaa_vulcan",
+     "stands_for": "M163 Vulcan",
+     "basis": "in service",
+     "page": "M163 VADS",
+     "find": "Saudi Arabia",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Kuwait": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "PLZ-45",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "MIM-104 Patriot",
+     "find": "Kuwait",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_abrams",
+     "stands_for": "M1A2 Abrams",
+     "basis": "closest type",
+     "page": "M1 Abrams",
+     "find": "Kuwait",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "Desert Warrior / BMP-3",
+     "basis": "stand-in"
+    }
+   ]
+  },
+  "UAE": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A3",
+     "basis": "in service",
+     "page": "M109 howitzer",
+     "find": "United Arab Emirates",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "MIM-104 Patriot",
+     "find": "United Arab Emirates",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "fr_mbt_leclerc",
+     "stands_for": "Leclerc",
+     "basis": "in service",
+     "page": "Leclerc tank",
+     "find": "United Arab Emirates",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "BMP-3",
+     "basis": "stand-in"
+    }
+   ]
+  },
+  "Qatar": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "Panzerhaubitze 2000",
+     "basis": "stand-in"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "usa_sam_site_pac-3_small",
+     "stands_for": "Patriot PAC-3",
+     "basis": "in service",
+     "page": "Qatar Armed Forces",
+     "find": "Patriot",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A7+",
+     "basis": "closest type",
+     "page": "Qatar Armed Forces",
+     "find": "Leopard 2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_ifv_bradley",
+     "stands_for": "Boxer / VBCI class vehicles",
+     "basis": "stand-in"
+    }
+   ]
+  },
+  "Brazil": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A5",
+     "basis": "in service",
+     "page": "Brazilian Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "brd_spaa_gepard1a2",
+     "stands_for": "Gepard 1A2",
+     "basis": "in service",
+     "page": "Brazilian Army",
+     "find": "Gepard",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "adf_mbt_leopard1",
+     "stands_for": "Leopard 1A5BR (the pack's model is the Australian AS1)",
+     "basis": "closest type",
+     "page": "Brazilian Army",
+     "find": "Leopard 1",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_mbt_m60",
+     "stands_for": "M60A3 TTS",
+     "basis": "in service",
+     "page": "Brazilian Army",
+     "find": "M60",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "Brazilian Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "India": {
+   "garrisons": [
+    {
+     "unit": "wp_mlrs_bm-21",
+     "stands_for": "BM-21 Grad",
+     "basis": "in service",
+     "page": "List of equipment of the Indian Army",
+     "find": "BM-21",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa-21",
+     "stands_for": "S-400",
+     "basis": "in service",
+     "page": "S-400 missile system",
+     "find": "India",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "wp_mbt_t-72m1",
+     "stands_for": "T-72M1 Ajeya",
+     "basis": "in service",
+     "page": "List of equipment of the Indian Army",
+     "find": "T-72",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_ifv_bmp-2",
+     "stands_for": "BMP-2 Sarath",
+     "basis": "in service",
+     "page": "List of equipment of the Indian Army",
+     "find": "BMP-2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_spaa_sa-19",
+     "stands_for": "2K22 Tunguska",
+     "basis": "in service",
+     "page": "List of equipment of the Indian Army",
+     "find": "Tunguska",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Egypt": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A2",
+     "basis": "in service",
+     "page": "List of equipment of the Egyptian Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa-17",
+     "stands_for": "Buk-M2",
+     "basis": "in service",
+     "page": "Egyptian Air Defense Forces",
+     "find": "Buk",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "usa_mbt_m1a1hc",
+     "stands_for": "M1A1 Abrams",
+     "basis": "in service",
+     "page": "List of equipment of the Egyptian Army",
+     "find": "M1A1",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_mbt_m60",
+     "stands_for": "M60A3",
+     "basis": "in service",
+     "page": "List of equipment of the Egyptian Army",
+     "find": "M60",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Egyptian Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Chile": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109",
+     "basis": "in service",
+     "page": "List of current equipment of the Chilean Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "nor_nasams_launcher",
+     "stands_for": "NASAMS launcher",
+     "basis": "in service",
+     "page": "NASAMS",
+     "find": "Chile",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "nor_mpq64f1_sentinel",
+     "stands_for": "AN/MPQ-64 Sentinel radar of NASAMS",
+     "basis": "in service",
+     "page": "NASAMS",
+     "find": "MPQ-64",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4CHL",
+     "basis": "in service",
+     "page": "List of current equipment of the Chilean Army",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "brd_ifv_marder_1a3",
+     "stands_for": "Marder 1A3",
+     "basis": "in service",
+     "page": "List of current equipment of the Chilean Army",
+     "find": "Marder",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of current equipment of the Chilean Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "China": {
+   "garrisons": [
+    {
+     "unit": "pla_spa_plz-83",
+     "stands_for": "Type 83 (stands for the PLZ-05)",
+     "basis": "closest type"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "pla_sam_site_hq-9_morden",
+     "stands_for": "HQ-9B",
+     "basis": "in service",
+     "page": "HQ-9",
+     "find": "HQ-9B",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "pla_mbt_ztz-99a",
+     "stands_for": "ZTZ-99A",
+     "basis": "in service",
+     "page": "Type 99 tank",
+     "find": "99A",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "pla_ifv_zbd-04a",
+     "stands_for": "ZBD-04A",
+     "basis": "in service",
+     "page": "ZBD-04",
+     "find": "ZBD-04A",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "pla_spaa_pgz-09",
+     "stands_for": "PGZ-09",
+     "basis": "in service",
+     "page": "PGZ-09",
+     "find": "People's Liberation Army",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Russia": {
+   "garrisons": [
+    {
+     "unit": "wp_spa_2s3",
+     "stands_for": "2S3 Akatsiya",
+     "basis": "in service",
+     "page": "List of equipment of the Russian Ground Forces",
+     "find": "2S3",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa-21",
+     "stands_for": "S-400",
+     "basis": "in service",
+     "page": "S-400 missile system",
+     "find": "Russia",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "wp_mbt_t-72b-1989",
+     "stands_for": "T-72B3 (the pack has the 1989 T-72B)",
+     "basis": "closest type",
+     "page": "List of equipment of the Russian Ground Forces",
+     "find": "T-72B",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_ifv_bmp-2",
+     "stands_for": "BMP-2",
+     "basis": "in service",
+     "page": "List of equipment of the Russian Ground Forces",
+     "find": "BMP-2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "ru_spaa_mt-lb_sosna",
+     "stands_for": "Sosna",
+     "basis": "in service",
+     "page": "9M337 Sosna-R",
+     "find": "Russia",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "North_Korea": {
+   "garrisons": [
+    {
+     "unit": "wp_mlrs_bm-21",
+     "stands_for": "BM-21 Grad",
+     "basis": "in service",
+     "page": "List of equipment of the Korean People's Army Ground Force",
+     "find": "BM-21",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa-5",
+     "stands_for": "S-200",
+     "basis": "in service",
+     "page": "S-200 (missile)",
+     "find": "{{PRK}}",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_sam_site_sa-2",
+     "stands_for": "S-75",
+     "basis": "in service",
+     "page": "S-75 Dvina",
+     "find": "North Korea",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "wp_mbt_t-55",
+     "stands_for": "T-55",
+     "basis": "in service",
+     "page": "List of equipment of the Korean People's Army Ground Force",
+     "find": "T-55",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "pla_apc_type63",
+     "stands_for": "VTT-323 (a development of the Type 63)",
+     "basis": "closest type",
+     "page": "List of equipment of the Korean People's Army Ground Force",
+     "find": "VTT-323",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_aaa_ural_zu-23",
+     "stands_for": "ZU-23-2",
+     "basis": "in service",
+     "page": "List of equipment of the Korean People's Army Ground Force",
+     "find": "ZU-23",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Iran": {
+   "garrisons": [
+    {
+     "unit": "wp_mlrs_bm-21",
+     "stands_for": "BM-21 Grad",
+     "basis": "in service",
+     "page": "List of equipment of the Iranian Army",
+     "find": "BM-21",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa_20b",
+     "stands_for": "S-300PMU2",
+     "basis": "in service",
+     "page": "S-300 missile system",
+     "find": "Iran",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "wp_mbt_t-72m1",
+     "stands_for": "T-72M1",
+     "basis": "in service",
+     "page": "List of equipment of the Iranian Army",
+     "find": "T-72",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_ifv_bmp-2",
+     "stands_for": "BMP-2",
+     "basis": "in service",
+     "page": "List of equipment of the Iranian Army",
+     "find": "BMP-2",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_spaa_zsu-23-4",
+     "stands_for": "ZSU-23-4 Shilka",
+     "basis": "in service",
+     "page": "List of equipment of the Iranian Army",
+     "find": "ZSU-23",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Vietnam": {
+   "garrisons": [
+    {
+     "unit": "wp_mlrs_bm-21",
+     "stands_for": "BM-21 Grad",
+     "basis": "in service",
+     "page": "List of equipment of the Vietnam People's Ground Forces",
+     "find": "BM-21",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "wp_sam_site_sa_20a",
+     "stands_for": "S-300PMU1",
+     "basis": "in service",
+     "page": "S-300 missile system",
+     "find": "Vietnam",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "wp_mbt_t-55",
+     "stands_for": "T-55",
+     "basis": "in service",
+     "page": "List of equipment of the Vietnam People's Ground Forces",
+     "find": "T-55",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_ifv_bmp-1",
+     "stands_for": "BMP-1",
+     "basis": "in service",
+     "page": "List of equipment of the Vietnam People's Ground Forces",
+     "find": "BMP-1",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_spaa_zsu-23-4",
+     "stands_for": "ZSU-23-4 Shilka",
+     "basis": "in service",
+     "page": "List of equipment of the Vietnam People's Ground Forces",
+     "find": "ZSU-23",
+     "checked": "2026-12-22"
+    }
+   ]
+  },
+  "Pakistan": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A2",
+     "basis": "in service",
+     "page": "List of equipment of the Pakistan Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "pla_sam_site_hq-9be",
+     "stands_for": "HQ-9/P",
+     "basis": "in service",
+     "page": "List of equipment of the Pakistan Army",
+     "find": "HQ-9",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "pla_sam_site_hq-16ae",
+     "stands_for": "LY-80 (export HQ-16)",
+     "basis": "in service",
+     "page": "List of equipment of the Pakistan Army",
+     "find": "LY-80",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "pla_mbt_ztz-96",
+     "stands_for": "Type 85-IIAP / Al-Khalid family",
+     "basis": "closest type",
+     "page": "List of equipment of the Pakistan Army",
+     "find": "Type 85",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Pakistan Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "pla_aaa_type65",
+     "stands_for": "Type 65 twin 37 mm",
+     "basis": "closest type"
+    }
+   ]
+  },
+  "Indonesia": {
+   "garrisons": [
+    {
+     "unit": "usa_spa_m109a2",
+     "stands_for": "M109A4BE",
+     "basis": "in service",
+     "page": "List of equipment of the Indonesian Army",
+     "find": "M109",
+     "checked": "2026-12-22"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "nor_nasams_launcher",
+     "stands_for": "NASAMS 2 launcher",
+     "basis": "in service",
+     "page": "NASAMS",
+     "find": "Indonesia",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "nor_mpq64f1_sentinel",
+     "stands_for": "AN/MPQ-64 Sentinel radar of NASAMS",
+     "basis": "in service",
+     "page": "NASAMS",
+     "find": "MPQ-64",
+     "checked": "2026-12-22"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "brd_mbt_leo2a4",
+     "stands_for": "Leopard 2A4",
+     "basis": "in service",
+     "page": "List of equipment of the Indonesian Army",
+     "find": "Leopard 2A4",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "brd_ifv_marder_1a3",
+     "stands_for": "Marder 1A3",
+     "basis": "in service",
+     "page": "List of equipment of the Indonesian Army",
+     "find": "Marder",
+     "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_apc_m113",
+     "stands_for": "M113",
+     "basis": "in service",
+     "page": "List of equipment of the Indonesian Army",
+     "find": "M113",
+     "checked": "2026-12-22"
+    }
+   ]
+  }
+ }
+}

@@ -27,6 +27,8 @@ internal sealed class CombatPrices
 
 	internal readonly string Basis;
 
+	internal bool OwnOnly;
+
 	internal CombatPrices(Dictionary<string, Dictionary<string, Dictionary<string, string>>> lists, Dictionary<string, Dictionary<string, string>> config, Func<string, string, Dictionary<string, string>> unitReader)
 		: this(lists, config, unitReader, null)
 	{

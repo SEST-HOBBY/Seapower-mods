@@ -9,6 +9,14 @@ There is no `AnchorChain.dll` in the folder. Under Keel, Anchor Chain mods run a
 
 MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKeel.dll. Keel finds the preparer through assembly metadata and calls it by reflection with BCL types only. MNO Compat finds Keel's `SeaPowerKeel.Keel.SourceOf` by reflection.
 
+Published as item 3857664985; version 1.2.5 went up on 27 December 2026, 23:15 UTC (`docs/releases/1.2.15`) with 57 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
+
+New in 1.2.5: the same four parts of the pack of 27 December 2026 (21:40 UTC) on the beta. Their shared start guard now also looks for `CombatCosts.dll` beside the image, one more place that reads the file's own location; every site MNO rewrites is as before. Without it Enhanced Decoy, Missile Control and Test Range report an error at the start and Multi-Stage Missiles' chaff rounds have two members missing. The earlier hashes stay claimed.
+
+New in 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range of the Euromod Anchorchain Expansion Pack of 26 December 2026 on the beta. The earlier hashes stay claimed.
+
+New in 1.2.3: [CT] UNREP, [CT] Controls & Settings and six Alpine parts on the beta (below), and the Dynamic Campaign Construction Extension 0.9.2 (Workshop 3849094699) on Dynamic Campaign Mod 1.0.7 (`src/Preparer/KeelReview.Construction.cs`, bridges in `src/Compat/CampaignAddOns.cs`, `tests/ConstructionTests.cs`). It is the first adapter that runs on every game build (`AnyGameBuild`), because the fault is between two mods: it asks for a fitting `DynamicCampaignMod.dll` in the same mods folder at every start and leaves the add-on as published without one.
+
 Status: compiled and tested offline against the captured 0.9.3-261123 references. Keel's side of the hook is not released, so nothing here has run inside the game.
 
 ## What it keeps from R16
@@ -40,12 +48,12 @@ In the R16 fork the bridges lived in the fork's own `AnchorChain` assembly, so a
 | `Keel.Preparer` | `MNO.Loader.Preparer` |
 | `Keel.PreparerId` | `io.github.sest-hobby.mno-loader` |
 | `Keel.PreparerFailClosed` | `true` |
-| `Keel.Claim` (27 lines) | `<source SHA-256>\|native=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a\|fallback=hold` |
+| `Keel.Claim` (48 lines) | `<source SHA-256>\|native=ea653e49632dbaaad16d33b9c51d79b3eec420e7c41954dbcd09d19157beb65a\|fallback=hold` |
 
 The claims are generated at build time from the same tables the checks use (`src/Preparer/LoaderClaims.cs`, written out by `tools/ClaimGen.cs` into `generated/Claims.g.cs`). They are:
 
 - the 15 adapted hashes (one of them, 230f38f6 JiutianReferenceUnits, is also the adapted 965e6049 companion)
-- the 8 startup holds (the 3 R.A.T.S. Keel holds are dropped by design)
+- the 8 startup holds (the 3 R.A.T.S. Keel holds are dropped by design); 5 of them now have an adapter and are held no longer (26 Dec 2026, below)
 - the 4 BepInEx-only pins (BetterTacMap bdc41864 is also an adapter)
 - the nested loader entry 965e6049 (UAVWorkshopEntry)
 
@@ -71,6 +79,8 @@ IReadOnlyDictionary<string, object> Prepare(IReadOnlyDictionary<string, object> 
 | `ContractVersion` | int, long or string | must be 1 when present |
 | `GameVersion`, `Dlls`, `Reload` | | accepted and not needed |
 
+**Room for an answer in time.** Keel runs each `Prepare` as a thread-pool task and gives it 30 seconds; one late answer and it drops the whole pack for that start (three starts on 25 Dec 2026, every mod loaded as published). `mno-timing.txt` of the third shows why: MNO's work on that DLL took 0.7 s, but the call was let in some 39 s after the one before it. The game's load steps "Loading Unit Metadata" and "Caching Data Files" are Parallel loops over every unit and ini file, and such a loop takes every place the pool has or gets until all of it is done. `src/Preparer/WorkerRoom.cs` therefore holds four places of its own for the length of a pass, which Keel's calls go through; raising the pool's minimum alone gave the places to the loops. If the pool is already full, `BeginPass`, which has no time limit, waits for the places, 45 s at most. Everything is put back after the last DLL, or after 60 s without a call. A gap of 5 s or more between two calls goes to the game's log (`MNO Loader] Pass: ...`) with how full the pool was. MNO's Runtime Fixes says on the main menu when a pass did not finish (`LoaderCheck`).
+
 It throws when it cannot check the pass (no game file, MNO.Compat is not the copy this build made, an unknown contract version). Keel then stops the pass, because the preparer is FailClosed.
 
 **Prepare** reads `OriginalPath` (required), `Sha256OfOriginal` (when given, MNO's own hash must match it) and `Claimed` (bool, or the string "true"). `FolderPath`, `FolderLabel`, `AssemblyName`, `IsLibrary` and `Plugins` are accepted and not needed: MNO reads the image itself with Cecil. Calls are serialised, so Keel may call from a worker thread. Calls must come in the pass's offered order, because the duplicate gate admits the first copy it is asked about.
@@ -91,7 +101,7 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 ### The steps for one DLL
 
 1. A claimed hash on any build but ea653e49: `KeepOut` (Keel applies the fallback itself and should not ask; this is the same rule).
-2. One of the 8 holds: `KeepOut`, with the author's verdict.
+2. One of the 3 holds that have no adapter: `KeepOut`, with the author's verdict.
 3. A file Keel never starts as a plugin (`SeaPowerKeel*`, `AnchorChain.dll`, `AnchorChain.Preloader.dll`): `Unchanged`. Keel's scanner leaves these files out and never offers them to a preparer, so this step runs only on a direct call. MNO Loader does not check which `AnchorChain.dll` Keel binds; only the SETUP hash lock pins Anchor Chain 1.3.0 (c92dd936).
 4. MNO Loader's own two files: `Unchanged`.
 5. A native PE library: `Unchanged`.
@@ -103,7 +113,7 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 11. A DLL from which Keel would start a BepInEx entry: `KeepOut` unless its hash is a reviewed pin, and the pin's own metadata check (file name, Workshop folder, GUID, name, version, type, dependencies) passes. Keel starts a BepInEx entry (a non-abstract `[BepInPlugin]` class that derives from `BaseUnityPlugin`) unless the DLL also has an exported Anchor Chain entry: a public, non-abstract `[ACPlugin]` class that implements `IAnchorChainMod` and is not itself the BepInEx entry. So an Anchor Chain plugin with a BepInEx backup entry is not affected, but a DLL whose `[ACPlugin]` class is internal, does not implement `IAnchorChainMod`, or is the same class as the `[BepInPlugin]` one, goes through the allow-list.
 12. The native-field check (less any fields the adapter re-encodes): `KeepOut` on a finding.
 13. Adapted hashes: `KeepOut` when Keel did not grant the claim; otherwise the rewrite, or the cached image when its record still matches.
-14. The missing-member check on the image that would load: `KeepOut` on a finding.
+14. The missing-member check on the image that would load: `KeepOut` on a finding. A `DynamicCampaignMod` version MNO Loader does not name is no adapted image: it starts as published, and its warnings add that task groups may be missing from its campaign map until MNO Loader is updated.
 15. For entry 965e6049: every companion checked by hash and by the same rules; adapted ones become `LoadFirst` cache images. For MNO's own nested loader (LoadoutSelector e2ea6a7f), the same check runs only when the entry is adapted; if the companion is not the reviewed image or fails a check, the entry is `Unchanged` and says why, so the author's own files load as published. A companion of MNO's own nested loader is never adapted on its own.
 16. The duplicate gate, then names already loaded: `Skip` for a later copy of a name that loads ("another copy runs: ..."; bundled libraries such as R.A.T.S. Rigging come in every item that uses them, and the copy that loads serves all of them, so both items stay ticked). A copy whose name cannot be read stays `KeepOut`.
 17. `Use` with the cache path, or `Unchanged`.
@@ -118,7 +128,7 @@ An exception inside one DLL's check becomes `KeepOut` with the reason, never a t
 
 The first folder under `CacheRoot` is always the claimed source hash, so Keel can tell which claim a `Use` or `LoadFirst` path belongs to. Each written image is read back and checked again (native fields, game members, references) before it replaces the old one. `mno-cache.txt` is written last and names the source hash, the game build, the SHA-256 of MNO.Preparer.dll and MNO.Compat.dll, the image's SHA-256 and the audit. A later pass or session reuses the image without rewriting it only when all of those still match.
 
-From 1.2 each pass also rewrites `<CacheRoot>/mno-timing.txt` (PassTiming.cs): `begin-pass-ms`, the game build, then one line per Prepare in Keel's order with its milliseconds, the decision, the folder and the file. It is diagnostics for load-time work only: no decision, report line or cached image depends on it, and a failed write is ignored.
+From 1.2 each pass also rewrites `<CacheRoot>/mno-timing.txt` (PassTiming.cs): `begin-pass-ms`, the game build, then one line per Prepare in Keel's order with its milliseconds, the decision, the folder and the file, and from format 2 when the call came in (ms since the pass began) and how long after the end of the call before it. It is diagnostics for load-time work only: no decision, report line or cached image depends on it, and a failed write is ignored.
 
 ### MNO.Compat
 
@@ -153,6 +163,31 @@ Images first seen after R16 are reviewed for Keel only, in `src/Preparer/KeelRev
 | Image | Decision |
 |---|---|
 | Custom Loadout Editor u8.25 (3606134711): LoadoutSelector e2ea6a7f and LoadoutManagerBeta 694e86cf | Adapted together (an MNO Required Item; Keel showed it with errors and none of its patches applied). LoadoutSelector picks LoadoutManagerBeta on beta builds and loads it by path; its `PatchAll` throws because the `FlightDeck.LoadStateFromFile` transpiler takes local 10 (an int on 261216) as the save key and copies the instruction three after the `PendingLaunchTask` constructor (an `ldfld` on 261216) as the task. Mono rejects the method (`InvalidProgramException ... IL_08fb: ldfld`) and the editor removes all its own patches. LoadoutManagerBeta (`launch-task-arity=1, locations=1, pending-task-key=1, pending-task-load=1`): the key prefix becomes `"ldloc.s <K> ("`, with K read from the installed game build's own IL (the string local passed to `doesKeyExist`, 16 on 261216), the task becomes `new CodeInstruction(OpCodes.Ldloc_S, list[i + 1].operand)` (the local the game stores the new task in), and `LoadoutUI.LaunchAircraft` gets the game's default for 261216's new `missionPreparation` argument. LoadoutSelector (`companion-load=1, locations=2`) loads it through `MNO.Compat.Paths.LoadPreparedOrFile`. LoadoutManagerBeta is `Skip` (it runs through LoadoutSelector); LoadoutManager and LoadoutManager0_8_7 (other game versions) load as published. If either reviewed file changes, both load as published. |
+
+22 Dec 2026, on 0.9.3-261216 / 261216b (adc9a567), from the captured Workshop library and the game's IL (`src/Preparer/KeelReview.GhostShark.cs`; not yet run in the game):
+
+| Image | Decision |
+|---|---|
+| RAN Ghost Shark XL-AUV editor 0.6.12 (3843501029, GhostSharkEditor be708ae1, one of the fork's pins) | Adapted (`launch-depth-guard=1`). Its `KeepLaunchDepth` transpiler on `WeaponSystemLauncher.OnUpdate` looks for `isinst Submarine` directly followed by `brfalse` and the block that reads `_minDepthUnity` and `_maxDepthUnity`. 261216 keeps the cast in a local first (`isinst Submarine; stloc.2; ldloc.2; brfalse`), so the transpiler throws "Native submarine launch depth check has changed.", the plugin logs "Ghost Shark depth handling could not attach to WeaponSystemLauncher.OnUpdate" and its shallow-launch handling for the tube rounds is off (the rest of the plugin runs). The transpiler's look-ahead becomes `list[i + 3]`; its own swap of the cast for `DepthCheckedHost(host, launcher)` then lands in the same local, which the game reads only inside that block. The adapter first checks the installed game's method for exactly that one shape (one kept-cast site with both depth fields, no direct one, no read of the local outside the block) and otherwise leaves the image as published. On a build MNO has not reviewed (the default 0.9.3-261116) it loads as published; whether the transpiler finds its block there has not been read. |
+
+26 Dec 2026, on 0.9.3-261216 / 261216b (adc9a567), from the PC's Workshop files and Keel report of that day and the game's IL (`src/Preparer/KeelReview.Jmsdf.cs`; not yet run in the game). JMSDF Fleet v1.4.3 (3814016483), five plugins, all FAILED until now:
+
+| Image | Result |
+| --- | --- |
+| js_soryu_sonar_variant (d60ceb59) | Adapted (`museum-lookup=1`). Its lookup of `EncyclopedicDataManager.GetIndividualVesselFromMetadata` gets the third parameter 261216 added, `Action<MuseumObjectEntry>`. |
+| js_soryu_tcm (fe16f359), js_taigei_bow (88355f3c), js_taigei_fittings (ceeef709) | Adapted (`launch-lookup=1, launch-state-names=2`). Their lookup of `WeaponContainer.launch` gets the sixth parameter, `bool failedLaunch`, and the two torpedo launch-state conditions they find by compiler-made name (`<initStates>b__72_0`, `b__72_2`) get the names the installed game gives them, read from `Torpedo.initStates`. js_soryu_tcm also needs the Ghost Shark fix above. |
+| jmsdf_akizuki_faj (0625e871) | Not changed and not claimed: it failed only because the Ghost Shark editor's broken transpiler sits on the same method, `WeaponSystemLauncher.OnUpdate`. |
+
+26 Dec 2026, same build, second set (`src/Preparer/KeelReview.Unrep.cs`, `src/Preparer/KeelReview.Alpine.cs`; checked against the game's code with `tests/HookProbe.cs`, not yet run in the game):
+
+| Image | Result |
+| --- | --- |
+| Controls & Settings (3839698527, Controls 3d24a34a) | Adapted (`options-screen-lookup=2`). Two of its patch targets are bound by the game file's module ID and a token, so on another game build it throws as soon as any mod registers a settings page through it. They are found by name instead. |
+| [CT] UNREP (3817593145, UNREP a839a1c4) | Adapted. It needs the image above. 261216 keeps a chaff launcher's rounds per band (`_rounds`), not in `_chaff` and `_ammoInUse`; the counts, names and refills go through `MNO.Compat`. Limit: where an author gave a launcher a separate flare round beside its chaff round, only the chaff round is refilled. |
+| Exterior Cameras b34a7a1a, MV-75 Crew Escape c229173e, Drone Control ec430b67 | Adapted (`game-hash=1`). Each starts only on game files in its own list, which ends before 261216; the last entry becomes this build's hash. |
+| K5 Kraken 10d4e9fd, AlpineSeaPower 01b7d62b, MV-75 systems ec57f1dc | Adapted. Each reads the game files it was built for from an embedded list; this build's entry is added in memory. MV-75 systems also needs the airspeed lapse factor 261216 uses (`speed-lapse=2`, 0.9 to 0.7). |
+
+The last two rows are AlpineStatic's guarded parts. Five of the six were held until now. The adapters change them in the player's own memory and cache only, no Alpine file or code is in this item, and they apply to this one game file. SEST-DEV decided to ship them alongside asking (26 Dec 2026). To take one out, remove its hash from `KeelReview.Alpine.cs`: it is then held again (or, if it was not one of the holds, loads as published).
 
 A later upload of any of them has a new hash and loads as published, with MNO's "not reviewed" note, until it is reviewed again. `tests/KeelReviewTests.cs` checks all of them against the authors' images when the references folder has `workshop/keel-review/<Workshop id>/<file>` (taken from a PC capture; the repository never holds author DLLs).
 
@@ -197,7 +232,7 @@ The script builds the Keel flavour twice (the two must be byte-identical) and th
 - has the fork flavour's types, fields, attributes and IL in every method body, plus the shim, which calls only `MNO.Compat.Paths.OriginalLocation`, at every site where R16 calls the fork
 - is one public Anchor Chain entry that Keel finds, with R16's `[ACPlugin]` and the one `[ACDependency]` on MNO Compat, which MNO Compat 1.0.0 meets
 
-The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 13 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. `tests/KeelReviewTests.cs` checks MNO's Keel-only review (above) when the author images are in the references folder, and is reported as not run otherwise. With Custom Loadout Editor's images there, `tests/ClmTranspilerProbe.cs` runs the editor's own transpiler on the instructions HarmonyX reads from the captured `FlightDeck.LoadStateFromFile`: the published image must produce the patch the PC rejected (key local 10, an int; task a copied `ldfld`), MNO's image the intended one (key local 16, the string `doesKeyExist` checks; task the local just stored), with nothing else changed. Compiling the patched method needs Unity's runtime, so that last step is checked by shape. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
+The R16 images serve as a control: they must fail the resolve check. KeelModTests also checks that MNO.Compat and MNO.Preparer name no Anchor Chain assembly, that `SEST.MenuBackground.dll` resolves against both Anchor Chain releases, and, for the 14 images the preparer pass adapted, that every Anchor Chain type and member they name is in both releases and every bridge resolves in MNO.Compat. `tests/KeelReviewTests.cs` checks MNO's Keel-only review (above) when the author images are in the references folder, and is reported as not run otherwise. With Custom Loadout Editor's images there, `tests/ClmTranspilerProbe.cs` runs the editor's own transpiler on the instructions HarmonyX reads from the captured `FlightDeck.LoadStateFromFile`: the published image must produce the patch the PC rejected (key local 10, an int; task a copied `ldfld`), MNO's image the intended one (key local 16, the string `doesKeyExist` checks; task the local just stored), with nothing else changed. Compiling the patched method needs Unity's runtime, so that last step is checked by shape. `tests/GhostSharkTranspilerProbe.cs` does the same for the Ghost Shark editor's `KeepLaunchDepth` on the captured `WeaponSystemLauncher.OnUpdate`: the published image must throw as the game log shows, MNO's image must add one instruction (the cast becomes `ldarg.0; call DepthCheckedHost`), leave the result in the Submarine local the depth block reads, with no read of that local outside the block and nothing else changed. `tests/JmsdfLookupProbe.cs` runs each JMSDF plugin's own start against the captured game with `Harmony.Patch` recorded instead of applied: the published image stops where the game log shows, MNO's image reaches every hook, and every hook's parameters fit the game method it lands on. `tests/WorkerRoomTests.cs` hands Prepare calls over beside a 12 s Parallel loop like the game's: without a pass a new job waits for the loop's end, during a pass each call comes in at once. The script then runs the fork's own `assembly-preload-policy`, `beta-api-regressions` and `loader-source-contracts` groups.
 
 ## Licence
 

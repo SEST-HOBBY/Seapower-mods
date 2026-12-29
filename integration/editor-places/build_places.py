@@ -12,17 +12,19 @@ lists than the two a new mission names: the game's own lists for the rest of
 the world, found at run time, and the lists written here, which ship in
 plugins/editor-places beside the Runtime:
 
-    naval-bases.ini  the naval bases and ports of the published GCO campaigns
+    naval-bases.ini  the naval bases and ports of the GCO campaigns
     air-bases.ini    their air bases
     cities.ini       their key cities that no game list already shows
     points.ini       straits, canals, capes and other strategic points (places.json)
 
-The bases and cities are read from the newest release record under
-docs/releases, so the map follows the campaigns as published; --check fails
-when a release changes them and the lists were not rebuilt. Nothing here is
-copied from the game: its own lists are read on the player's PC.
+The bases and cities are read from GCO as built in this repository, which
+ships in the same item, and from the release records under docs/releases for
+the two regional campaigns that are no longer in it. --check fails when the
+campaign changed and the lists were not rebuilt. Nothing here is copied from
+the game: its own lists are read on the player's PC.
 """
 import argparse
+import hashlib
 import importlib.util
 import json
 import math
@@ -33,6 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = HERE / "editor-places"
+BUILT = ROOT / "integration/world-sandbox/SEST_World_Campaign"
 RELEASES = ROOT / "docs/releases"
 GAME_LISTS = ROOT / "mods-source/_vanilla/original/campaigns"
 CAMPAIGNS = (
@@ -60,9 +63,17 @@ def version(folder):
     return tuple(int(part) for part in folder.name.split("."))
 
 
+def campaign_file(name):
+    """A campaign file as the pack ships it, else as it was last published."""
+    built = BUILT / name
+    return built.read_bytes() if built.is_file() else published(name)[0]
+
+
 def published(name):
     """(bytes, release) of a campaign file as the newest release record has it."""
     records = sorted((v, f) for f in RELEASES.iterdir() for v in [version(f)] if v)
+    # A file the newest record does not change is still what that release publishes.
+    newest = records[-1][1].name
     for _, folder in reversed(records):
         recipe = folder / "campaigns.py"
         if recipe.is_file():
@@ -72,9 +83,16 @@ def published(name):
             module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(module)
             if name in module.recipe()["campaigns"]:
-                return module.build(name), folder.name
+                return module.build(name), newest
         if (folder / "update" / name).is_file():
-            return (folder / "update" / name).read_bytes(), folder.name
+            return (folder / "update" / name).read_bytes(), newest
+        # A record whose builders reproduce the file lists its bytes and where they are built.
+        manifest = json.loads((folder / "update.json").read_bytes())
+        digest = {entry["path"]: entry["sha256"] for entry in manifest.get("files", [])}.get(name)
+        for source in manifest.get("sources", []) if digest else []:
+            built = ROOT / source / name
+            if built.is_file() and hashlib.sha256(built.read_bytes()).hexdigest() == digest:
+                return built.read_bytes(), newest
     raise SystemExit(f"no release record under docs/releases has {name}")
 
 
@@ -153,12 +171,10 @@ def gather():
     if data["format"] != FORMAT:
         raise SystemExit(f"places.json is {data['format']}, this tool reads {FORMAT}")
     nation_names = data["nation_names"]
-    naval, air, cities, seen, releases = [], [], [], {}, set()
+    naval, air, cities, seen = [], [], [], {}
     key_cities = {}
     for campaign in CAMPAIGNS:
-        raw, release = published(campaign)
-        releases.add(release)
-        world = json.loads(raw)
+        world = json.loads(campaign_file(campaign))
         for base in world["bases"]:
             name = base["name"].strip()
             place = (name, round(base["lat"], 4), round(east(base["lon"]), 4), nation_names.get(base["nation"], base["nation"].replace("_", " ")), MARKER[base["kind"]])
@@ -178,11 +194,10 @@ def gather():
             raise SystemExit(f"key city {name}: add its nation to city_nations in places.json")
         cities.append((name, lat, lon, data["city_nations"][name], None))
     points = [(p["name"], round(p["lat"], 4), round(east(p["lon"]), 4), p.get("nation", "International"), None) for p in data["points"]]
-    release = ", ".join(sorted(releases))
     lists = {
-        "naval-bases": (f"Naval bases and ports of MNO's Global Command Operations campaigns (as published in MNO {release}).", naval),
-        "air-bases": (f"Air bases of MNO's Global Command Operations campaigns (as published in MNO {release}).", air),
-        "cities": (f"Key cities of MNO's Global Command Operations campaigns that no list of the game shows (MNO {release}).", cities),
+        "naval-bases": ("Naval bases and ports of MNO's Global Command Operations campaigns.", naval),
+        "air-bases": ("Air bases of MNO's Global Command Operations campaigns.", air),
+        "cities": ("Key cities of MNO's Global Command Operations campaigns that no list of the game shows.", cities),
         "points": ("Straits, canals, capes and other strategic points.", points),
     }
     lists.update(world_lists(lists, shown))

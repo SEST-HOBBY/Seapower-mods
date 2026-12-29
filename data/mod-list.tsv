@@ -1,0 +1,217 @@
+# MNO's mod list: one line for each required mod, in the order of LOAD-ORDER.txt. tools/make_mod_list.py turns it
+# into the list players see. Names come from LOAD-ORDER.txt. Columns, separated by tabs:
+#   Workshop id, group (tools/make_mod_list.py GROUPS), MNO version it joined in ('-' = since 1.0 or 1.1),
+#   author as shown on Steam, what it is for (one or two short sentences for a player)
+3784474738	shared	-	Chevron 9	Shared code of the Euromod packs: hull damage, missile stages, smoke and well decks.
+3789188689	china	-	misaka	Chinese missiles for the fleet and shore batteries: DF-15, DF-21, DF-26, YJ-18, YJ-20, HHQ-9C, HQ-19 and more.
+3606134711	tools	-	L963	Lets you build and save your own aircraft and ship loadouts.
+3843688859	tools	-	Kanalratte (R.A.T.S.)	The shared part that every R.A.T.S. mod needs.
+3835527459	tools	-	Kanalratte (R.A.T.S.)	The mod loader. It starts MNO's code and every other code mod; install it once with KeelSetup.exe.
+3826122523	tools	-	Kanalratte (R.A.T.S.)	Land heights and sea depths on the tactical map.
+3826396311	tools	-	Kanalratte (R.A.T.S.)	Moves the game's windows out onto a second monitor.
+3833019654	tools	-	Kanalratte (R.A.T.S.)	A sensor board and sensor pictures for your own units.
+3774105087	tools	-	AlbertKJ	Sends helicopters to pick up survivors on their own.
+3790594162	tools	-	Yoshi	Extra radio calls for identifying and challenging ships and aircraft.
+3813157776	campaign	-	Bungalow	The campaign engine. Global Command Operations (GCO) runs on it.
+3437105712	shared	-	misaka	Surface-to-air missile batteries of several nations, Patriot among them.
+3733719765	china	-	misaka	Chinese army air defence and other land units: HQ-17, HQ-6, HQ-7, PGZ-09, LD-2000.
+3760871384	shared	-	dingtools	Modern US air weapons used by many aircraft: AIM-9X, AIM-120, AIM-260A and guided bombs.
+3606774881	usa	-	Prof_CH4OS	Brings US Navy ships and aircraft from other mods to their late-2020s fit.
+3629144864	shared	-	Mitchell600	The weapons, sensors and models that all Euromod navies share.
+3775128499	china	-	八一of军魂	The modern Chinese navy: destroyers, frigates, carrier aircraft and their combat systems.
+3607989779	usa	-	Prof_CH4OS	More loadouts for the F-35C.
+3430135740	usa	-	Cropgun	Super Hornet loadouts with the long-range AIM-174B, plus AIM-9X, AIM-120D and guided bombs.
+3394781441	usa	-	aaaaaaaaaaaaaaaabcd	Cruise missile and nuclear loadouts for the game's B-52G.
+3395022688	russia	-	aaaaaaaaaaaaaaaabcd	Kh-55 cruise missile loadouts for the Tu-95.
+3373960386	usa	-	ossesek	Faster and more realistic carrier deck work: all lifts in use, launch and recovery together.
+3461091581	usa	-	sgtobliterator	Deck parking and handling for the Nimitz of the 2000s and her air wing.
+3508275114	shared	-	misaka	Refined mobile anti-aircraft guns and missiles for several armies.
+3438479626	russia	-	MyGo!!!!!鼓手椎名立希	The carrier Admiral Kuznetsov.
+3820759806	pacific	-	Peter Garrett	The modern Australian navy and air force: Hobart and Anzac classes, E-7A, MH-60R and more.
+3432668460	civil	-	c4be	Australian merchant and supply ships for convoys.
+3567256221	europe	-	LLinqs	The carrier Charles de Gaulle and modern French warships.
+3628201887	europe	-	BerdoSerra	The carriers Clemenceau and Foch from the 1960s to the 1990s.
+3695809489	pacific	-	Mitchell600	The modern Japanese fleet: Asahi, Atago, Maya and more.
+3575847216	europe	-	Chevron 9	German frigates (F123, F124, F125) and Type 212A submarines.
+3444379330	europe	-	Mitchell600	Dutch De Zeven Provinciën-class air defence frigates.
+3789208859	pacific	-	MackerelPurpura	The South Korean navy: Sejong the Great, Chungmugong Yi Sun-sin, Incheon, Daegu, Dokdo and patrol craft.
+3642656500	europe	-	Mitchell600	Danish, Swedish and Norwegian ships: Iver Huitfeldt, Visby and Skjold.
+3461044389	usa	-	ManeuverWarfare	The Gerald R. Ford-class carrier.
+3384079999	civil	-	Azethet	Humpback whales, heard on sonar.
+3505420313	europe	-	zzocalu	The Italian navy of the Cold War.
+3406985435	russia	-	ManeuverWarfare	The modernised battlecruiser Pyotr Velikiy.
+3430106996	civil	-	Steam user "Username"	More civilian merchant ships.
+3485917612	civil	-	Moloti	Merchant and fishing vessels with light guns.
+3417446309	russia	-	misaka	The MiG-29 family, and the Soviet carrier Orel.
+3599752717	europe	-	5_12	The modern Royal Navy, with Astute and Vanguard submarines.
+3488139470	europe	-	Mitchell600	The modern Italian navy: FREMM and PPX among them.
+3390330875	usa	-	Mitchell600	The modern US Navy: Arleigh Burke, Wasp, Freedom, Zumwalt, F-35C, Super Hornet and MH-60.
+3456859157	pacific	-	ManeuverWarfare	Japanese Mogami-class frigates.
+3802216383	pacific	-	Tanaka1224	The Japanese helicopter carriers Hyūga and Ise.
+3432592449	usa	-	Steam user "Username"	The last eight Nimitz-class carriers with their own numbers and emblems.
+3594891803	china	-	ManeuverWarfare	Chinese submarines: Song, Yuan and Shang classes.
+3774859959	china	-	Meltemi	The carrier Liaoning.
+3774572038	china	-	Meltemi	The Type 071 amphibious transport dock.
+3486502935	china	-	ManeuverWarfare	The carrier Fujian and a possible nuclear-powered Type 004.
+3417801942	china	-	ltjgbeam	More Chinese warships: Fujian, Hangzhou class and Luda class.
+3597650470	russia	-	Pointinthevoid	Modern Russian corvettes and frigates: projects 20380, 20385, 21631, 11356 and 22350.
+3399699218	russia	-	skyblazer	A freighter turned into a hidden Soviet assault ship.
+3468260539	russia	-	ManeuverWarfare	Russian submarines: Yasen, Akula, Borei, Oscar II, Sierra, Typhoon, Delta IV and Belgorod.
+3820576916	usa	-	Alpine	The Steelfin air defence interceptor for ships and aircraft.
+3766210676	usa	-	Alpine	Small uncrewed attack and patrol boats.
+3819522350	usa	-	Alpine	Uncrewed underwater vehicles for survey, mine clearing and attack.
+3843495110	pacific	-	Gobertron	An uncrewed Australian sensor submarine that listens for radars.
+3843501029	pacific	-	Gobertron	The Ghost Shark, a large uncrewed Australian submarine.
+3630495619	europe	-	zzocalu	The Spanish navy of the Cold War, with Moroccan fast attack craft.
+3731208477	europe	-	jabeitor	The modern Spanish navy.
+3678767059	world	-	BerdoSerra	The Brazilian navy and its aircraft, with São Paulo and Atlântico.
+3807164392	world	-	MackerelPurpura	The Indian navy: Kolkata and Visakhapatnam destroyers and more.
+3812454152	pacific	-	MackerelPurpura	South Korean-built frigates of the Philippine navy: Jose Rizal and Miguel Malvar.
+3590477166	usa	-	Steam user "2154545636"	The MH-60R Seahawk.
+3737267013	usa	-	misaka	US naval aircraft and helicopters: SH-60B, SH-60F, HH-60H, MH-60R and more.
+3433957933	usa	-	ManeuverWarfare	Virginia, Seawolf and Ohio-class submarines.
+3602046770	usa	-	Kirameki	The P-8 Poseidon for the US, India and Australia, with its full weapon set.
+3414146266	usa	-	misaka	The A-10A Thunderbolt II.
+3459682829	usa	-	misaka	The A-10C with guided bombs and pods.
+3425450153	usa	-	misaka	The AH-64 Apache.
+3804868806	usa	-	Alpine	Uncrewed FQ-44 Fury wingmen for carriers (fictional naval versions).
+3403993583	civil	-	plasm@n	Armed oil rigs with a helipad, often a mission objective.
+3652097318	usa	-	dingtools	The B-1B Lancer.
+3480965706	usa	-	Stroh Vogel	The B-2 Spirit.
+3821992229	usa	-	Alpine	The B-21 Raider.
+3741944366	usa	-	dingtools	The B-52H Stratofortress.
+3524112296	russia	-	Zero Two	The A-50 radar aircraft and the Il-76 transport.
+3744475027	usa	-	Zero Two	The KC-46A Pegasus tanker.
+3600788156	civil	-	Autiepup	Buildings, power plants, bunkers and other land targets.
+3801363152	usa	-	NNN38	The CH-53E for the US Marines and Japan.
+3746453639	civil	-	Zero Two	Airbus airliners for civilian traffic.
+3806197116	civil	-	plasm@n	The civilian AS350 helicopter.
+3781062859	usa	-	SKIBIDI_RIZZLER123	The E-3G radar aircraft.
+3595014060	europe	-	Ewok_Pilot	NATO's own E-3A radar aircraft.
+3808882954	usa	-	мако	The RC-135V/W Rivet Joint for the US and Britain.
+3813033771	pacific	-	Alpine	The Japanese EC-2, a stand-off jammer.
+3587877691	europe	-	misaka	The Eurofighter Typhoon.
+3448845252	usa	-	misaka	The F-117 Nighthawk.
+3636386513	usa	-	dingtools	The F-15EX Eagle II.
+3553116604	usa	-	dingtools	The F-15E Strike Eagle.
+3434693420	pacific	-	plasm@n	The Japanese F-15J.
+3758320372	usa	-	Zero Two	Modern blocks of the F-16C.
+3418252667	usa	-	misaka	The F-22 Raptor.
+3755769170	pacific	-	PhantomAmber	The Japanese F-2A.
+3736147136	europe	-	LLinqs	French army vehicles and air defence: Leclerc, Jaguar, CAESAR, SAMP/T NG and more.
+3567228449	europe	-	misaka	French helicopters for transport, submarine hunting and attack.
+3503670861	usa	-	MyGo!!!!!鼓手椎名立希	The MQ-9 Reaper drone.
+3717610332	russia	-	SKIBIDI_RIZZLER123	The Il-78 tanker.
+3506979898	china	-	kisa希罗	The J-16A strike fighter.
+3769142422	china	-	Meltemi	The J-16 and the J-16D jamming aircraft, with their own missiles.
+3591563716	china	-	Steam user "2154545636"	The J-20 stealth fighter.
+3801549552	china	-	Meltemi	The J-36 tailless fighter.
+3670643788	china	-	Steam user "2154545636"	The J-50 stealth fighter, as it might enter service.
+3481228992	china	-	东武藏境	The J-10C fighter.
+3526982088	china	-	东武藏境	The JH-7A fighter-bomber.
+3776340577	russia	-	Filip7370	The Ka-27RLD radar helicopter.
+3740293822	usa	-	Zero Two	The KC-10A Extender tanker.
+3722749887	usa	-	SKIBIDI_RIZZLER123	The KC-135 Stratotanker.
+3559495372	usa	-	MyGo!!!!!鼓手椎名立希	AC-130 gunships with working side guns.
+3458148344	russia	-	Bolter Bolti	The Mi-8 jamming helicopter.
+3465256032	russia	-	misaka	The Mi-8 transport helicopter.
+3410473695	shared	-	misaka	Tanks of several armies: M1A1, Leopard 2A4, Challenger 1, T-72, T-55.
+3416372890	shared	-	misaka	The Cold War MiG-29A and F-16A.
+3799742828	russia	-	ManeuverWarfare	The MiG-31, with the Kinzhal carrier MiG-31K.
+3659742367	russia	-	Steam user "2154545636"	The MiG-35.
+3513571010	russia	-	MyGo!!!!!鼓手椎名立希	The Mi-24 attack helicopter.
+3806466625	usa	-	NNN38	The V-22 Osprey for the US Marines and Japan, and a submarine-hunting prototype.
+3810611344	usa	-	Alpine	The MV-75 Cheyenne II tiltrotor.
+3681873198	shared	-	misaka	Pickup trucks, some armed.
+3412480633	shared	-	misaka	Infantry fighting vehicles: BMP-1, BMP-2, Warrior and Marder.
+3729578404	china	-	Not Allaaaan	The J-11BS two-seat fighter.
+3729579342	china	-	Not Allaaaan	The Chinese Su-27UBK two-seat fighter.
+3796113927	usa	-	NNN38	The RQ-180 stealth reconnaissance drone.
+3392434750	russia	-	misaka	S-400 air defence batteries.
+3496055699	russia	-	SKIBIDI_RIZZLER123	The S-500 air defence battery.
+3524446392	russia	-	Krasnopol	The S-350 Vityaz air defence battery.
+3673250557	europe	-	dingtools	Saab radar aircraft: GlobalEye and Erieye.
+3461519690	russia	-	MyGo!!!!!鼓手椎名立希	The SCUD-B ballistic missile launcher.
+3455931957	europe	-	petrouvis01	The Lynx helicopter for Britain, the Netherlands, Germany and France.
+3551676319	world	-	Zero Two	Iran's Sejjil ballistic missile.
+3497601759	world	-	Zero Two	The Shahed-136 attack drone and its launchers.
+3686449681	world	-	jndtoor	The jet-powered Shahed 238 attack drone.
+3493115616	world	-	Zero Two	Iran's Emad ballistic missile.
+3673703427	world	-	Obiwonkanblomi	Iran's Fattah-1 ballistic missile.
+3672497668	world	-	Obiwonkanblomi	Iran's Fattah-2 hypersonic glide missile.
+3549377308	world	-	Zero Two	Iranian Bell 212 helicopters.
+3451166840	russia	-	misaka	The Su-25 attack aircraft.
+3503594612	russia	-	Steam user "2154545636"	The Su-57 stealth fighter.
+3434072450	russia	-	MyGo!!!!!鼓手椎名立希	The Su-27 family of fighters.
+3683253079	usa	-	Obiwonkanblomi	The THAAD missile defence battery with its radar.
+3558173926	world	-	Zero Two	Israel's David's Sling air defence battery.
+3502273861	usa	-	kisa希罗	The AGM-183 hypersonic missile.
+3509329205	russia	-	Steam user "2154545636"	The Tu-160 bomber.
+3780118683	russia	-	鸣山	The Tu-214R family: reconnaissance, jamming, radar and patrol aircraft.
+3411341227	russia	-	plasm@n	The Tu-95K-22 with Kh-22 missiles.
+3715323261	russia	-	SKIBIDI_RIZZLER123	The Tu-95MS with Kh-101 stealth cruise missiles.
+3468959181	usa	-	ManeuverWarfare	The U-2, and a Chinese high-altitude balloon.
+3478767194	usa	-	plasm@n	The VH-3D presidential helicopter.
+3782020901	china	-	ManeuverWarfare	The Y-20 transport, its tanker version and the KJ-3000 radar aircraft.
+3796349767	usa	-	Alpine	The YF-23 as it might have entered service.
+3601891050	shared	-	FallschimJager705	Small reconnaissance drones: Orlan-10, Forpost-R, RQ-7 and quadcopters.
+3408662804	russia	-	misaka	The Iskander ballistic missile launcher.
+3470643173	pacific	-	FallschimJager705	Japan's Type 12 shore-based anti-ship missiles, with the 900 km version.
+3571718093	shared	-	ManeuverWarfare	Road-mobile ICBMs: Topol-M and DF-41.
+3603306548	russia	-	FallschimJager705	Russian self-propelled guns: Msta-S and Malva.
+3603367264	europe	-	FallschimJager705	Self-propelled guns: PzH 2000 and K9 for several NATO armies and South Korea.
+3631042692	china	-	flankymanga	A large Chinese airbase with its aircraft.
+3629269283	russia	-	flankymanga	A large Russian airbase with its aircraft.
+3592460366	usa	-	King_Achilles_Berlin	A US airbase with its aircraft.
+3732654992	russia	-	SKIBIDI_RIZZLER123	Russian and Soviet forces from Cold War ships to today's air defence batteries.
+3758943352	europe	-	LLinqs	The French air force: Rafale and Mirage 2000 families, tankers and more.
+3555361900	europe	-	BerdoSerra	The Etendard and Super Etendard for France, Argentina and Iraq.
+3591820675	shared	-	BerdoSerra	The F-8 Crusader for the US, France and the Philippines.
+3520352434	europe	-	Steam user "2154545636"	The Gripen with a wide choice of loadouts.
+3812111085	china	-	misaka	The Chinese air force: H-6 bombers, J-7, J-8, J-10, J-11 and J-16.
+3672072359	shared	-	Dart_Kotinator	Retuned ranges and speeds for many missiles.
+3413868677	shared	-	cent	A very large set of Cold War and modern ships, aircraft, weapons and land units.
+3812140001	world	-	misaka	Pakistan's navy, air force and army.
+3455404959	pacific	-	skyblazer	Australian, New Zealand and Indonesian forces of the Cold War.
+3491248180	europe	-	skyblazer	The Royal Navy of the 1960s to 1980s, with its aircraft.
+3628203171	europe	-	BerdoSerra	The Bréguet Alizé carrier aircraft.
+3628247436	europe	-	BerdoSerra	The French Aquilon carrier fighter.
+3776730617	world	-	JField	The modern Chilean navy.
+3752415457	pacific	-	YorT	The Philippine navy and air force.
+3711297532	pacific	-	YorT	The Royal Thai Navy and Air Force.
+3605013271	campaign	-	Müllermeier	Supply ships and resupply at sea.
+3836992660	europe	1.2.4	mrresident	Swedish forces in one mod: Gripen, Viggen, Draken and Lansen, uncrewed wingmen, air defence and coastal missiles.
+3836566168	china	-	Mt.KL	Chinese combat and reconnaissance drones (fictional versions).
+3840530663	russia	-	mrresident	The Mi-6 heavy helicopter.
+3841089493	russia	-	mrresident	The Mi-26 heavy helicopter.
+3841609974	russia	-	mrresident	The Be-12 flying boat.
+3842721832	civil	-	MayaVT	Marine wildlife.
+3796706214	tools	-	Doenjus	Real photos of aircraft and helicopters for the encyclopedia.
+3855033344	shared	-	小蓝熊我囸你仙人	The MQ-28 Ghost Bat, an uncrewed wingman from land bases and carriers.
+3855256787	usa	-	Berrecy	The MALD-N, a decoy that copies an aircraft's radar picture.
+3856830765	usa	1.1.1	小蓝熊我囸你仙人	Fictional hypersonic missiles of 2030 for US ships and submarines.
+3851166726	usa	1.1.1	小蓝熊我囸你仙人	The MQ-25A Stingray, an uncrewed carrier tanker.
+3854411880	russia	1.1.1	Bradass	The Ka-52K naval attack helicopter (alternative history, in service from 1985).
+3850035178	civil	1.1.1	MayaVT	22 cruise ships and three liners.
+3584490776	pacific	1.2	DerEkLeE, MayaVT, ManeuverWarfare, MackerelPurpura	The Taiwanese navy: eight ships and submarines and the MD 500 helicopter.
+3814016483	pacific	1.2	knee_mortar, TofuFallingFromSky	Japanese destroyers in several fits, from Kongo to the new frigates.
+3833955155	pacific	1.2	TofuFallingFromSky	Japanese submarines: Oyashio, Soryu and Taigei classes.
+3840865933	china	1.2	Meltemi	The carrier Shandong with her helicopters.
+3849836588	usa	1.2	Berrecy	Low-cost cruise missiles, container launchers and pallet drops from the C-17A and MC-130J.
+3842577610	europe	1.2.10	savvas	The modern Greek navy: frigates, fast attack craft, submarines, landing ships and its aircraft.
+3863050647	europe	1.2.10	savvas	The modern Greek air force: F-4E, F-16, Mirage 2000 and Rafale.
+3857585294	europe	1.2.10	MackerelPurpura, Mitchell600	The Turkish Istanbul-class frigate.
+3855121987	pacific	1.2.10	MackerelPurpura, Mitchell600	Singapore's Formidable-class frigates and Independence-class mission vessels.
+3854695894	usa	1.2.10	Berrecy	US Army launchers: Typhon, Dark Eagle and Enduring Shield.
+3862390939	pacific	1.2.10	FallschimJager705, misaka	South Korean army units: K2, K21, Chunmoo, KM-SAM and Chunma.
+3862178424	usa	1.2.10	伊芙蕾雅	The F-47 Aurora fighter with seven squadrons. MNO brings its figures and weapons to 2028.
+3862627016	civil	1.2.10	KOBRA	26 kinds of whales, dolphins and porpoises, with their sounds.
+3858095188	civil	1.2	MayaVT	22 government and royal aircraft.
+3858093696	civil	1.2	MayaVT	132 airliners and freighters for civilian traffic.
+3859980738	russia	1.2.10	小蓝熊我囸你仙人	The RS-28 Sarmat ICBM in its silo.
+3851022357	campaign	1.2	AGM-114	Reloads missile launchers at sea, with [CT] UNREP.
+3864104394	campaign	1.2.15	AGM-114	Resupply at sea for the game's public beta. Keep it above [CT] UNREP and keep both on: each game version uses its own.
+3839698527	tools	1.2	AGM-114	The windows and settings pages that [CT] UNREP needs.
+3817593145	campaign	1.2	AGM-114	Resupply at sea: what each ship has left, and transfers by hose and by helicopter.
+3847479552	campaign	1.2.11	FancyMelon	Buy divisions in the campaign and send them to a front of the land war.
+3849094699	campaign	1.2.11	Unborn	Buildings, installations and garrisons for the campaign.

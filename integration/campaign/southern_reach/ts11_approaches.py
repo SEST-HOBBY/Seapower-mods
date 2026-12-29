@@ -109,12 +109,13 @@ MISSION = dict(
         # drawn (an unarmed aircraft more than 120 NM from the ships).
         "rivet": S(-34.60, 151.60, "Rivet Joint", heading=270, alt=31000),
         "red_cv": S(-40.40, 152.30, "Protection group", heading=300),
-        # Forming up beyond its carrier, 125 NM from the escorts: it started
+        # Forming up 41 NM beyond its carrier, 122 NM from the escorts, true
+        # distance (105 until the opening check counted it): it once started
         # 75-81 NM out, inside its own launch range within a minute or two
         # (first public report, Oct 2026). It joins there at minute 10 (13
-        # Oct, option b): at 125 NM the J-15D's YJ-83s (156 NM) still
+        # Oct, option b): at 122 NM the J-15D's YJ-83s (156 NM) still
         # reached the escorts from the first second.
-        "red_air": S(-40.61, 152.67, "Strike flight", heading=300, alt=25000),
+        "red_air": S(-40.79, 153.02, "Strike flight", heading=300, alt=25000),
         "red_helo": S(-40.30, 152.20, "Ka-31 orbit", heading=300, alt=9000),
         "red_dip": S(-40.00, 151.60, "Z-18F dip", heading=300, alt=1500),
         # The flagship's Z-20, 5 NM ahead of the group on its track.
@@ -174,8 +175,11 @@ MISSION = dict(
           name="MV Tasman Relief III (transport)"),
         U("red", "liaoning-type-001", "plan_cv16_liaoning", "red_cv", name="Liaoning", variant="Variant3",
           route=[(-39.90, 151.30, 0)], telegraph=3),
+        # Her weapons come on at minute 5: her HHQ-9C reaches 265 NM, and from
+        # the first second she held every aircraft above her horizon inside it.
         U("red", "modern-plan-systems", "plan_type_052d_p3", "red_cv",
-          name="Type 052D (the flagship)", route=[(-39.90, 151.30, 0)], telegraph=3),
+          name="Type 052D (the flagship)", arm=5,
+          route=[(-39.90, 151.30, 0)], telegraph=3),
         U("red", "modern-plan-systems", "plan_type_054a_p5", "red_cv",
           name="Type 054A frigate", route=[(-39.90, 151.30, 0)], telegraph=3),
         # Liaoning's deck is still spotting the strike at the start (13 Oct,

@@ -132,8 +132,40 @@ def parse(path):
     time = re.search(r"^Time=(\d+),(\d+)", text, re.M)
     name = re.search(r"^Name=(.+)$", lang, re.M).group(1).strip()
     return {"name": name, "units": units,
+            "areas": named_areas(text, lang, clat, clon, player),
             "date": "{}-{:02d}-{:02d}".format(*map(int, date.groups())) if date else "",
             "time": "{:02d}{:02d}".format(*map(int, time.groups())) if time else ""}
+
+
+def named_areas(text, lang, clat, clon, player):
+    """The circles the mission names on the player's own map.
+
+    A trigger condition that carries an AreaLabel is drawn by the game with
+    that name beside it (SceneCreator.ReadCondition: the value is a key of
+    the mission's own [Language_en]), for the side AreaDisplaySide says. The
+    chart in the briefing shows the same circle under the same name, so the
+    player has seen where the recovery line is before the clock starts
+    (owner play test of Long Way Home, 23 Dec 2026: "the tankers recovery
+    line is not so clear")."""
+    words = dict(re.findall(r"^(\w+)=(.+)$", lang, re.M))
+    mine = {"both", "all", "", f"taskforce{player}", "blue" if player == "1" else "red"}
+    out = []
+    for chunk in re.split(r"(?=^\[)", text, flags=re.M):
+        if not chunk.startswith("[Trigger"):
+            continue
+        for cond, key in re.findall(r"^(Condition_Condition\d+_)AreaLabel=(\S+)\s*$", chunk, re.M):
+            pos = re.search(rf"^{cond}PositionNM=([-\d.]+),[^,\n]*,([-\d.]+)", chunk, re.M)
+            radius = re.search(rf"^{cond}AreaRadiusNM=([\d.]+)", chunk, re.M)
+            side = re.search(rf"^{cond}AreaDisplaySide=(\w*)", chunk, re.M)
+            label = words.get(key, "").strip()
+            if not (pos and radius and label):
+                continue
+            if (side.group(1) if side else "Both").lower() not in mine:
+                continue
+            out.append({"label": label, "radius_nm": float(radius.group(1)),
+                        "lat": clat + float(pos.group(2)) / 60.0,
+                        "lon": clon + float(pos.group(1)) / 60.0})
+    return out
 
 
 # --- geography ---------------------------------------------------------------
@@ -236,6 +268,45 @@ def unit_label(u):
     return " ".join(parts).upper()
 
 
+def cluster_label(members):
+    """What one label says about the friendly units drawn round it.
+
+    Alike units keep their name and number ('VIPER x4'). A mixed group is
+    counted by kind ('6 SHIPS, 1 AIRCRAFT'): the first unit's name with the
+    whole group's number called three frigates, a destroyer's convoy and a
+    helicopter 'FF TYPE23 x7'.
+    """
+    names = [unit_label(u) for u in members]
+    if len(set(names)) == 1:
+        return names[0] + (f" x{len(names)}" if len(names) > 1 else "")
+    words = (("Vessel", "SHIP", "SHIPS"), ("Submarine", "SUBMARINE", "SUBMARINES"),
+             ("Aircraft", "AIRCRAFT", "AIRCRAFT"), ("LandUnit", "SHORE UNIT", "SHORE UNITS"))
+    out = []
+    for kind, one, many in words:
+        n = sum(1 for u in members if u["kind"] == kind)
+        if n:
+            out.append(f"{n} {one if n == 1 else many}")
+    return ", ".join(out)
+
+
+def clusters_of(friends, near):
+    """[(the unit the label stands beside, the units it counts)], each unit counted once.
+
+    A unit near two labels belongs to the closer one: a patrol aircraft
+    twenty miles off the convoy was labelled with the convoy's ships as well.
+    """
+    leads = []
+    for u in friends:
+        if not any(near(u, v) for v in leads):
+            leads.append(u)
+    groups = [(lead, []) for lead in leads]
+    for u in friends:
+        _lead, members = min((g for g in groups if g[0] is u or near(u, g[0])),
+                             key=lambda g: _nm((u["lat"], u["lon"]), (g[0]["lat"], g[0]["lon"])))
+        members.append(u)
+    return groups
+
+
 def _nm(a, b):
     k = math.cos(math.radians((a[0] + b[0]) / 2))
     return math.hypot((a[0] - b[0]) * 60, (a[1] - b[1]) * 60 * k)
@@ -286,7 +357,10 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
         units, offmap, far = off_chart(units, focus_nm)
         clat, clon = far.centre
         kk = math.cos(math.radians(clat))
-    shown = (units or mission["units"]) + [{"lat": la, "lon": lo} for _, la, lo, _c in marks]
+    areas = mission.get("areas", [])
+    shown = ((units or mission["units"]) + [{"lat": la, "lon": lo} for _, la, lo, _c in marks]
+             + [{"lat": a["lat"] + dy * a["radius_nm"] / 60, "lon": a["lon"] + dx * a["radius_nm"] / 60}
+                for a in areas for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1))])
     w, s, e, n = box = extent(shown)
     k = math.cos(math.radians((s + n) / 2))
 
@@ -392,10 +466,24 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
         area_labels.append((lx, ly))
         _text(d, (lx, ly), text, label_f, HOSTILE, anchor=anchor)
 
-    # player forces: every unit, one label per cluster ("VIPER x4")
+    # the circles the mission names on the player's map, under the same name
+    # (positions are plain arcminutes on both axes, as the game reads them)
+    for a in areas:
+        x0, y0 = to_px(a["lon"] - a["radius_nm"] / 60, a["lat"] + a["radius_nm"] / 60)
+        x1, y1 = to_px(a["lon"] + a["radius_nm"] / 60, a["lat"] - a["radius_nm"] / 60)
+        d.ellipse([x0, y0, x1, y1], fill=FRIEND + (40,))
+        _dashed_ellipse(d, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2,
+                        FRIEND, int(2 * S))
+        half = d.textlength(a["label"], font=label_f) / 2 + 3
+        mid = min(max((x0 + x1) / 2, half + 8 * S), PW - half - 8 * S)
+        above = y0 - 6 * S > 14 * S
+        _text(d, (mid, y0 - 6 * S if above else y1 + 6 * S), a["label"], label_f, FRIEND,
+              anchor="ms" if above else "ma")
+
+    # player forces: every unit, one label per cluster (cluster_label)
     friends = [u for u in units if u["side"] == "friend"]
     near = lambda a, b: abs(a["lat"] - b["lat"]) < 0.33 and abs(a["lon"] - b["lon"]) < 0.33 / k
-    labelled = []
+    clusters = clusters_of(friends, near)
     for u in friends:
         x, y = to_px(u["lon"], u["lat"])
         r = 6 * S
@@ -408,12 +496,9 @@ def draw(mission, out_png, geo, series="SEST SOUTHERN WATCH", focus_nm=None,
         else:
             pts = [(x - r, y - r), (x + r, y - r), (x + r, y + r), (x - r, y + r)]
         d.polygon(pts, fill=FRIEND, outline=(255, 255, 255), width=2)
-        if any(near(u, v) for v in labelled):
-            continue
-        labelled.append(u)
-        count = sum(1 for v in friends if near(u, v))
-        label = unit_label(u) + (f" x{count}" if count > 1 else "")
-        _text(d, (x + 12 * S, y), label, label_f, FRIEND, anchor="lm")
+        for lead, members in clusters:
+            if lead is u:
+                _text(d, (x + 12 * S, y), cluster_label(members), label_f, FRIEND, anchor="lm")
 
     # a hidden submarine is still a threat the player should be told about
     if any(u["side"] == "hostile" and u["kind"] == "Submarine" for u in mission["units"]):

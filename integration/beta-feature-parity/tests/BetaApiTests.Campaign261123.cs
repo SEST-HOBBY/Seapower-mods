@@ -21,9 +21,10 @@ static partial class BetaApiTests
         string hash; using (var sha = System.Security.Cryptography.SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(original)).Replace("-", "").ToLowerInvariant();
         const BindingFlags Hidden = BindingFlags.NonPublic | BindingFlags.Static;
         var inspected = (string[])typeof(BetaAssemblyPolicy).GetField("CampaignHashes", Hidden).GetValue(null);
-        string version = hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign106Hash", Hidden).GetValue(null) ? "1.0.6" :
+        string version = hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign107Hash", Hidden).GetValue(null) ? "1.0.7" :
+            hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign106Hash", Hidden).GetValue(null) ? "1.0.6" :
             hash == (string)typeof(BetaAssemblyPolicy).GetField("Campaign105Hash", Hidden).GetValue(null) ? "1.0.5" : "1.0.4";
-        Check(inspected.Contains(hash) && inspected.Length == 3, "Campaign fixture is an inspected Dynamic Campaign Mod image (" + version + ", " + hash.Substring(0, 8) + ")");
+        Check(inspected.Contains(hash) && inspected.Length == 4, "Campaign fixture is an inspected Dynamic Campaign Mod image (" + version + ", " + hash.Substring(0, 8) + ")");
         var messages = new List<string>();
         string prepared = BetaAssemblyPolicy.Prepare(source, context.Native, context.Cache, messages.Add);
         Check(prepared != null && prepared != source && File.Exists(prepared), "Dynamic Campaign Mod " + version + " is admitted through its 261123 adapter");

@@ -43,6 +43,25 @@ class InventoryTests(unittest.TestCase):
         self.order.write_text("SEST_Integration\n200\n")
         self.assertTrue(any("order: missing=['100']; extra=['200']" in p for p in audit(self.root)[1]))
 
+    def catalogue(self, **extra):
+        mods = [dict(workshop_id="100", status="active"), dict(workshop_id="200", status="active", **extra)]
+        (self.root / "data/mod-catalog.json").write_text(json.dumps({"mods": mods}))
+
+    def test_a_mod_marked_as_not_captured_belongs_in_the_catalogue_and_the_order(self):
+        self.order.write_text("SEST_Integration\n100\n200\n")
+        self.catalogue()
+        self.assertEqual(len(audit(self.root)[1]), 2)
+        self.catalogue(captured=False)
+        self.assertEqual(audit(self.root)[1], [])
+        self.order.write_text("SEST_Integration\n100\n")
+        self.assertEqual(audit(self.root)[1], ["order: missing=['200']; extra=[]"])
+
+    def test_a_kept_copy_of_a_mod_marked_as_not_captured_fails(self):
+        self.order.write_text("SEST_Integration\n100\n200\n")
+        self.catalogue(captured=False)
+        (self.source / "200").mkdir()
+        self.assertTrue(any("mods-source has them: 200" in p for p in audit(self.root)[1]))
+
     def test_overlay_export_retains_an_obsolete_file(self):
         (self.source / "100/deleted-upstream.ini").write_bytes(b"old config")
         self.assertTrue(any("disk 2 files" in p for p in audit(self.root)[1]))

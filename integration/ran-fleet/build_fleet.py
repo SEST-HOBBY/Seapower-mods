@@ -606,6 +606,8 @@ def main():
     for ship_id, ship in FLEET.items():
         mod, donor = ship["donor"]
         text = (MODS / mod / "vessels" / f"{donor}.ini").read_text(encoding="utf-8-sig", errors="replace")
+        # A slip of the base game's T2 tanker, inherited by the Teide (see integration/replenishment).
+        text = text.replace("FirePosition=0,0.0.064,", "FirePosition=0,0.064,")
 
         text, n = re.subn(r"^DisplayClassName=.*$", f"DisplayClassName={ship['class_name']}",
                           text, count=1, flags=re.M)

@@ -50,6 +50,21 @@ namespace Sest.RuntimeFixes;
 // under that shading. Their materials get their own queue back when the
 // session ends, so battles draw exactly as Topographic Map ships.
 //
+// The mission editor (owner, 23 Dec 2026: "It's glitchy when zoomed out on
+// the globe. In mission editor"). Since 0.9.3-261216 the editor's map is a
+// globe too (MapInstance "Editor"), and Topographic Map 1.8.1 still draws
+// the editor with its code for a flat map: one picture over the rectangle
+// between two corners of the view, which a wide view of a globe does not
+// have (TopoCampaignRules.EditorMap). So the editor's globe is treated like
+// a planning map: the session starts on it, Topographic Map's own start of a
+// session takes its flat picture away (TopoHost.OnMissionReady, as it does
+// when a test mission starts from the editor), and its battle code draws the
+// globe as everywhere else. Only while Topographic Map's host keeps a flat
+// editor target (an instance field of its type FlatMapRef); a later version
+// that draws the editor's globe another way is left to do so, with one line
+// in the log. A test mission started from the editor is a battle like any
+// other; back in the editor the session starts again.
+//
 // Nothing of Topographic Map, Rigging or Dynamic Campaign Mod is replaced or
 // patched; their files stay as they ship. Every game, Rigging and Topographic
 // Map member is found by name and shape; anything missing leaves this off
@@ -64,7 +79,9 @@ internal static class TopoCampaignMap
     internal const string HarmonyId = "io.github.sest-hobby.topo-campaign-map";
     internal const string TopoGuid = "dev.sewerlabs.seapowertopo";
     internal const string QuadPrefix = "SeaPowerTopo ";
-    private const float CheckEvery = 0.5f, BindEvery = 5f, GoneAfter = 1.5f;
+    // Topographic Map looks for the editor's map once a second; checking more
+    // often than that keeps its flat picture from showing first.
+    private const float CheckEvery = 0.25f, BindEvery = 5f, GoneAfter = 1.5f;
     private const int LoggedSessions = 12;
 
     // The game.
@@ -79,6 +96,9 @@ internal static class TopoCampaignMap
     private static bool topoAbsent;
 
     private static bool installed, stopped, ours, game, raising, waitLogged;
+    // Topographic Map's own editor drawing: not looked at yet, flat (the
+    // editor's globe is ours to start a session on) or something else.
+    private static bool editorKnown, editorFlat;
     private static string plannerName;
     private static float nextCheck, nextBind, lastSeen;
     private static int sessionsLogged;
@@ -104,7 +124,7 @@ internal static class TopoCampaignMap
             host.AddComponent<TopoCampaignMapDriver>();
             installed = true;
             Api.Log("topo on planning maps installed: R.A.T.S. Topographic Map also on the campaign Task Force map, "
-                + "Dynamic Campaign Mod's campaign map and the Instant Action setup, as in battle");
+                + "Dynamic Campaign Mod's campaign map, the Instant Action setup and the mission editor's globe, as in battle");
         }
         catch (Exception error)
         {
@@ -217,11 +237,21 @@ internal static class TopoCampaignMap
                 Api.Log("topo on planning maps bound to R.A.T.S. Topographic Map's mission session");
             }
             if ((bool)modQuitting.GetValue(topoMod)) return;
-            if (modHost.GetValue(topoMod) == null)
+            object host = modHost.GetValue(topoMod);
+            if (host == null)
             {
                 if (ours) { ours = false; Restore(); }
                 return;
             }
+            if (!editorKnown)
+            {
+                editorKnown = true;
+                editorFlat = DrawsEditorFlat(host.GetType());
+                if (!editorFlat)
+                    Api.Log("topo on planning maps: this R.A.T.S. Topographic Map has no flat drawing for the mission editor ("
+                        + TopoCampaignRules.FlatEditorTarget + "), so the editor's map is left to it");
+            }
+            if (planner != null && !editorFlat && TopoCampaignRules.IsEditorMap(name)) planner = null;
             if (planner != null) lastSeen = now;
             bool planning = planner != null || (ours && now - lastSeen < GoneAfter);
             bool battle = BattleLoaded();
@@ -256,7 +286,7 @@ internal static class TopoCampaignMap
         {
             if (instance == null) continue;
             string n = instanceName.GetValue(instance) as string;
-            if (!TopoCampaignRules.IsPlanningMap(n) || !(bool)hasWorld.GetValue(instance)) continue;
+            if (!TopoCampaignRules.IsSessionMap(n, !editorKnown || editorFlat) || !(bool)hasWorld.GetValue(instance)) continue;
             object background = findBackground.Invoke(instance, null);
             MonoBehaviour mapCamera = background == null ? null : backgroundCamera.GetValue(background) as MonoBehaviour;
             if (mapCamera == null || !(bool)cameraRendering.GetValue(mapCamera)) continue;
@@ -266,6 +296,17 @@ internal static class TopoCampaignMap
             return instance;
         }
         return null;
+    }
+
+    // What Topographic Map's host (TopoHost) keeps for the editor, read from
+    // the types of its instance fields (TopoCampaignRules.TakesEditor).
+    internal static bool DrawsEditorFlat(Type hostType)
+    {
+        var names = new List<string>();
+        for (Type type = hostType; type != null && type != typeof(object); type = type.BaseType)
+            foreach (FieldInfo field in type.GetFields(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+                names.Add(field.FieldType.Name);
+        return TopoCampaignRules.TakesEditor(names);
     }
 
     // The game's own test for a battle (LinearCampaignMap.CampaignViewActive).

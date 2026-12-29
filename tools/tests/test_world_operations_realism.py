@@ -35,8 +35,13 @@ class WorldOperationsRealism(unittest.TestCase):
         # 293 forces before the 2028 order-of-battle layer, which adds its
         # own (fleet_detail.NEW_FORCES), and the Arctic layer its seventeen
         # (arctic_theatre.FORCES); the operations layer adds none.
-        import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre
-        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES))
+        # MNO 1.2.2 took fifteen base helicopter forces out (southern_access.py).
+        # Africa and Antarctica add theirs (africa_antarctica.FORCES).
+        import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre; import southern_access
+        import africa_antarctica
+        self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES)
+                         +len(africa_antarctica.FORCES)-len(southern_access.data()['forces_removed'])
+                         +8)  # Greece, Turkey and Singapore, 26 December 2026
         detail={s['name'] for s in fleet_detail.NEW_FORCES}
         for site in self.spec['sites']:
             b=self.bases[site['base']['id']];source=self.bases[b['supplyFrom']]
@@ -85,8 +90,14 @@ class WorldOperationsRealism(unittest.TestCase):
         self.assertNotIn('<LineBreak',self.world['description'])
         self.assertNotIn('SEST research',text);self.assertNotIn('This is a sandbox',text)
         original=json.loads((HERE/'SEST_World_Campaign/legacy_campaigns/sest-world-sandbox/campaign.json').read_text())
-        self.assertEqual([s['nations'] for s in self.world['sides']],[s['nations'] for s in original['sides']])
+        # The original coalitions, then the five African nations in the order africa_antarctica.py adds them.
+        import sys; sys.path.insert(0,str(HERE)); import africa_antarctica
+        added={s['id']:[n for n,side in africa_antarctica.NATION_SIDE.items() if side==s['id']] for s in original['sides']}
+        self.assertEqual([s['nations'] for s in self.world['sides']],[s['nations']+added[s['id']] for s in original['sides']])
         self.assertEqual(self.world['replenishment']['usn_tao_kaiser'],original['replenishment']['usn_tao_kaiser'])
-        self.assertEqual(self.world['convoys'],original['convoys'])
+        convoys={k:{n:v for n,v in table.items() if n not in africa_antarctica.NATION_SIDE} if isinstance(table,dict) else table
+                 for k,table in self.world['convoys'].items()}
+        import landings_airlift
+        self.assertEqual(convoys,{**original['convoys'],'airlifts':{**original['convoys']['airlifts'],**landings_airlift.TRANSPORTS}})
 
 if __name__=='__main__': unittest.main()

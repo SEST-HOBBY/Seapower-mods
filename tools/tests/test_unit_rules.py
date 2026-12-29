@@ -8,8 +8,10 @@ overriding authors' updates wholesale. A rule says what a unit should be able
 to do in terms of its own data and sets only keys the unit leaves unset, so
 these checks pin three things:
 
-  * the merge model follows IniHandler.open (patches first and top first,
-    first value of a key wins, an alias file reads its target as shipped);
+  * the merge model follows the game's IniHandler line by line (patches first
+    and top first, then the file, what it copies, its prepends and its alias
+    targets as shipped; first value of a key wins; a section named twice in
+    one file is read once);
   * a rule never overrides a key the author set, even to False, and leaves the
     game's own units and out-of-service hulls alone;
   * the reload-at-sea rule's patches carry every launcher SEST
@@ -106,6 +108,85 @@ class MergeModel(unittest.TestCase):
             self.assertEqual(m["WeaponSystem2"].get("Y"), "1", "a patch on the alias path does")
         finally:
             t.close()
+
+    def test_a_prepend_fills_in_before_the_alias_target(self):
+        t = Tree([
+            ("mod", {"vessels/child.ini": "#!alias vessels/parent.ini\n[Measured]\nSideArea=1\n",
+                     "vessels/parent.ini": "[Measured]\nSideArea=9\nFrontalArea=9\nVolume=9\n",
+                     "vessels_overwrite/child_sizes.ini":
+                         "#!prepend vessels/child.ini\n[Measured]\nSideArea=5\nFrontalArea=5\n"}),
+        ])
+        try:
+            m = t.layers.merged("vessels/child.ini")["Measured"]
+            self.assertEqual(dict(m), {"SideArea": "1", "FrontalArea": "5", "Volume": "9"},
+                             "the unit's own value, then the prepend's, then the alias target's")
+        finally:
+            t.close()
+
+    def test_a_copy_source_is_read_after_the_file_as_shipped(self):
+        t = Tree([
+            ("mod", {"vessels/new.ini": "#!copy vessels/base.ini\n[SensorSystem2]\nSystemName=new\n",
+                     "vessels/base.ini": "#!copy vessels/root.ini\n[SensorSystem2]\nSystemName=old\n"
+                                         "[WeaponSystem3]\nAmmunition=a\n",
+                     "vessels/root.ini": "[WeaponSystem9]\nAmmunition=r\n",
+                     "vessels_overwrite/base_fix.ini": "#!extend vessels/base.ini\n[WeaponSystem3]\nX=1\n",
+                     "vessels_overwrite/new_pre.ini":
+                         "#!prepend vessels/new.ini\n[WeaponSystem3]\nAmmunition=pre\nZ=1\n"}),
+        ])
+        try:
+            m = t.layers.merged("vessels/new.ini")
+            self.assertEqual(m["SensorSystem2"]["SystemName"], "new")
+            self.assertEqual(dict(m["WeaponSystem3"]), {"Ammunition": "a", "Z": "1"},
+                             "the copied file comes before a prepend, and a patch on it does not come along")
+            self.assertEqual(m["WeaponSystem9"]["Ammunition"], "r", "a copied file's own copy source is read too")
+            self.assertEqual(t.layers.builds_on("vessels/new.ini"), ["vessels/base.ini", "vessels/root.ini"])
+        finally:
+            t.close()
+
+    def test_a_section_named_twice_in_one_file_is_read_once(self):
+        hull = ("[WeaponSystem9]\nType=Noisemaker\nAssociatedMagazine=M\n"
+                "[WeaponSystem9]\nType=Chaff\nAmmunition=chaff\n")
+        t = Tree([
+            ("mod", {"vessels/twice.ini": hull, "vessels/patched.ini": hull,
+                     "vessels_overwrite/patched_x.ini": "#!extend vessels/patched.ini\n[WeaponSystem9]\nX=1\n"}),
+        ])
+        try:
+            self.assertEqual(dict(t.layers.merged("vessels/twice.ini")["WeaponSystem9"]),
+                             {"Type": "Noisemaker", "AssociatedMagazine": "M"},
+                             "the game ignores the second [WeaponSystem9] of a file")
+            self.assertEqual(dict(t.layers.merged("vessels/patched.ini")["WeaponSystem9"]),
+                             {"X": "1", "Type": "Noisemaker", "AssociatedMagazine": "M", "Ammunition": "chaff"},
+                             "unless a patch read earlier opened the section: then both are laid onto it")
+        finally:
+            t.close()
+
+    def test_headers_keys_and_patch_lines_as_the_game_takes_them(self):
+        parsed = U.parse("stray=1\n[ ---- Takeoff ---- ]\nLost=1\n[S] trailing\nA=1\na=2\nB = x = y \n"
+                         "[=====]\nLost=2\n[T]\nC=1 // note\n")
+        self.assertEqual({k: dict(v) for k, v in parsed.items()},
+                         {"S": {"A": "1", "B": "x=y"}, "T": {"C": "1"}},
+                         "keys under a decoration header or outside a section are dropped; "
+                         "a key is one key whatever its case")
+        self.assertEqual(U.header("\ufeff// note\n#!extend vessels/a.ini, vessels\\b.ini\n"
+                                  "#!prepend vessels/c.ini\n#!copy vessels/d.ini\n[S]\n#!extend vessels/late.ini\n"),
+                         (["vessels/a.ini", "vessels/b.ini"], ["vessels/c.ini"], ["vessels/d.ini"]),
+                         "patch lines count anywhere before the first section, and may name several files")
+        t = Tree([
+            ("mod", {"vessels/a.ini": "[S]\nA=file\n", "vessels/b.ini": "[S]\nA=file\n",
+                     "patches/deep/both.ini": "// one patch for two hulls\n#!extend vessels/a.ini, vessels/b.ini\n[S]\nA=patch\n"}),
+        ])
+        try:
+            for rel in ("vessels/a.ini", "vessels/b.ini"):
+                self.assertEqual(t.layers.merged(rel)["S"]["A"], "patch",
+                                 "a patch file is found in any folder of a mod")
+        finally:
+            t.close()
+
+    def test_repeat_blocks_are_stamped_out(self):
+        parsed = U.parse("[A]\n#!repeat n=1-3 side=L|R|L\nCell{n}={side}\n#!end\n"
+                         "#!repeat k=7\n[W{k}]\nAmmunition=x\n#!end\n")
+        self.assertEqual(dict(parsed["A"]), {"Cell1": "L", "Cell2": "R", "Cell3": "L"})
+        self.assertEqual(dict(parsed["W7"]), {"Ammunition": "x"})
 
 
 class RuleLimits(unittest.TestCase):
@@ -254,7 +335,7 @@ class ReloadParity(unittest.TestCase):
                 if fed is None:
                     continue            # another MNO pack ships this hull without that launcher
                 if any(k.lower() == "associatedmagazine" for k in fed):
-                    continue            # magazine-fed once the game has merged a repeated section
+                    continue            # the text was a second section of that name, which the game does not read
                 dropped.setdefault(rel, []).append(sec)
         self.assertGreater(checked, 2000)
         self.assertEqual(dropped, {}, dropped)

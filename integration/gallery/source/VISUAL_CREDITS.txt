@@ -727,6 +727,20 @@ Source: integration/common/flags.py
 Licence: CC0 - an MNO original with no real-world flag as its source
 Changes: None. No generative AI.
 
+visuals/flags/source/kenya.svg
+File:Flag of Kenya.svg
+Creator: User:Pumbaa80
+Source: https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg#Licensing
+Changes: Conventional 512 px-wide PNG export from the source SVG or PNG; original aspect ratio and artwork preserved. No generative AI.
+
+visuals/flags/source/nigeria.svg
+File:Flag of Nigeria.svg
+Creator: Jon Harald Søby
+Source: https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg
+Licence: Public domain https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg#Licensing
+Changes: Conventional 512 px-wide PNG export from the source SVG or PNG; original aspect ratio and artwork preserved. No generative AI.
+
 horizon-1920.jpg (gallery.html masthead backdrop)
 Creator: MNO, drawn by integration/gallery/make_masthead.py (a planet limb, atmosphere glow, ocean, sun glint and star field computed from fixed numbers; no photograph or third-party artwork)
 Licence: CC0 - an MNO original

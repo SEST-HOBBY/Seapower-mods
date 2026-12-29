@@ -1,0 +1,706 @@
+id	kind	article
+mno-platform-0001	aircraft	AAI RQ-7 Shadow
+mno-platform-0002	aircraft	Aeritalia F-104S Starfighter
+mno-platform-0003	aircraft	AgustaWestland AW101
+mno-platform-0004	aircraft	AgustaWestland AW159 Wildcat
+mno-platform-0005	aircraft	Airbus A400M Atlas
+mno-platform-0006	aircraft	Airbus Helicopters VSR700
+mno-platform-0007	aircraft	Avro Vulcan
+mno-platform-0008	aircraft	Aérospatiale Alouette III
+mno-platform-0009	aircraft	Aérospatiale Gazelle
+mno-platform-0010	aircraft	Aérospatiale SA 321 Super Frelon
+mno-platform-0011	aircraft	Bell 212
+mno-platform-0012	aircraft	Bell 47J Ranger
+mno-platform-0013	aircraft	Bell AH-1 Cobra
+mno-platform-0014	aircraft	Bell AH-1 SuperCobra
+mno-platform-0015	aircraft	Bell AH-1Z Viper
+mno-platform-0016	aircraft	Bell MV-75 Cheyenne II
+mno-platform-0017	aircraft	Bell UH-1Y Venom
+mno-platform-0018	aircraft	Bell–Boeing V-22 Osprey
+mno-platform-0019	aircraft	Beriev A-50
+mno-platform-0020	aircraft	Blackburn Buccaneer
+mno-platform-0021	aircraft	Boeing AH-64 Apache
+mno-platform-0022	aircraft	Boeing B-52 Stratofortress
+mno-platform-0023	aircraft	Boeing E-3 Sentry
+mno-platform-0024	aircraft	Boeing E-7 Wedgetail
+mno-platform-0025	aircraft	Boeing EA-18G Growler
+mno-platform-0026	aircraft	Boeing F-15EX Eagle II
+mno-platform-0027	aircraft	Boeing F/A-18E/F Super Hornet
+mno-platform-0028	aircraft	Boeing KC-135 Stratotanker
+mno-platform-0029	aircraft	Boeing KC-46 Pegasus
+mno-platform-0030	aircraft	Boeing MQ-28 Ghost Bat
+mno-platform-0031	aircraft	Boeing P-8 Poseidon
+mno-platform-0032	aircraft	Boeing RC-135
+mno-platform-0033	aircraft	Boeing Vertol CH-46 Sea Knight
+mno-platform-0034	aircraft	Breguet 1150 Atlantic
+mno-platform-0035	aircraft	CAC Winjeel
+mno-platform-0036	aircraft	CAC/PAC JF-17 Thunder
+mno-platform-0037	aircraft	CAIG Wing Loong II
+mno-platform-0038	aircraft	Changhe Z-18
+mno-platform-0039	aircraft	Chengdu J-10
+mno-platform-0040	aircraft	Chengdu J-20
+mno-platform-0041	aircraft	Chengdu J-36
+mno-platform-0042	aircraft	Chengdu J-7
+mno-platform-0043	aircraft	Dassault Mirage 2000
+mno-platform-0044	aircraft	Dassault Mirage F1
+mno-platform-0045	aircraft	Dassault Mirage III
+mno-platform-0046	aircraft	Dassault Rafale
+mno-platform-0047	aircraft	Dassault-Breguet Super Étendard
+mno-platform-0048	aircraft	De Havilland Sea Venom
+mno-platform-0049	aircraft	De Havilland Sea Vixen
+mno-platform-0050	aircraft	Douglas A-3 Skywarrior
+mno-platform-0051	aircraft	Douglas A-4 Skyhawk
+mno-platform-0052	aircraft	Eurocopter AS332 Super Puma
+mno-platform-0053	aircraft	Eurocopter AS350 Écureuil
+mno-platform-0054	aircraft	Eurocopter AS532 Cougar
+mno-platform-0055	aircraft	Eurocopter AS565 Panther
+mno-platform-0056	aircraft	Eurocopter EC725
+mno-platform-0057	aircraft	Eurocopter Tiger
+mno-platform-0058	aircraft	Eurofighter Typhoon
+mno-platform-0059	aircraft	Fairchild Republic A-10 Thunderbolt II
+mno-platform-0060	aircraft	Fairey Gannet
+mno-platform-0061	aircraft	Fairey Gannet AEW.3
+mno-platform-0062	aircraft	General Atomics MQ-9 Reaper
+mno-platform-0063	aircraft	General Dynamics F-111 Aardvark
+mno-platform-0064	aircraft	General Dynamics F-111C
+mno-platform-0065	aircraft	General Dynamics F-16 Fighting Falcon
+mno-platform-0066	aircraft	Grumman A-6 Intruder
+mno-platform-0067	aircraft	Grumman E-2 Hawkeye
+mno-platform-0068	aircraft	Grumman EA-6B Prowler
+mno-platform-0069	aircraft	Grumman F-14 Tomcat
+mno-platform-0070	aircraft	Grumman S-2 Tracker
+mno-platform-0071	aircraft	Guizhou WZ-7 Soaring Dragon
+mno-platform-0072	aircraft	Gyrodyne QH-50 DASH
+mno-platform-0073	aircraft	Handley Page Victor
+mno-platform-0074	aircraft	Harbin SH-5
+mno-platform-0075	aircraft	Harbin Z-20
+mno-platform-0076	aircraft	Harbin Z-9
+mno-platform-0077	aircraft	Ilyushin Il-38
+mno-platform-0078	aircraft	Ilyushin Il-76
+mno-platform-0079	aircraft	Ilyushin Il-78
+mno-platform-0080	aircraft	KAI KF-21 Boramae
+mno-platform-0081	aircraft	KAI KUH-1 Surion
+mno-platform-0082	aircraft	KAI T-50 Golden Eagle
+mno-platform-0083	aircraft	Kaman SH-2 Seasprite
+mno-platform-0084	aircraft	Kaman SH-2G Super Seasprite
+mno-platform-0085	aircraft	Kamov Ka-25
+mno-platform-0086	aircraft	Kamov Ka-27
+mno-platform-0087	aircraft	Kamov Ka-31
+mno-platform-0088	aircraft	Kawasaki C-2
+mno-platform-0089	aircraft	LTV A-7 Corsair II
+mno-platform-0090	aircraft	Lockheed AC-130
+mno-platform-0091	aircraft	Lockheed AP-3C Orion
+mno-platform-0092	aircraft	Lockheed C-130 Hercules
+mno-platform-0093	aircraft	Lockheed C-141 Starlifter
+mno-platform-0094	aircraft	Lockheed EP-3
+mno-platform-0095	aircraft	Lockheed F-104 Starfighter
+mno-platform-0096	aircraft	Lockheed F-117 Nighthawk
+mno-platform-0097	aircraft	Lockheed Martin F-22 Raptor
+mno-platform-0098	aircraft	Lockheed Martin F-35 Lightning II
+mno-platform-0099	aircraft	Lockheed Martin KC-130
+mno-platform-0100	aircraft	Lockheed P-2 Neptune
+mno-platform-0101	aircraft	Lockheed P-3 Orion
+mno-platform-0102	aircraft	Lockheed S-3 Viking
+mno-platform-0103	aircraft	Lockheed U-2
+mno-platform-0104	aircraft	MD Helicopters MD 500
+mno-platform-0105	aircraft	McDonnell Douglas A-4G Skyhawk
+mno-platform-0106	aircraft	McDonnell Douglas AV-8B Harrier II
+mno-platform-0107	aircraft	McDonnell Douglas F-15 Eagle
+mno-platform-0108	aircraft	McDonnell Douglas F-4 Phantom II
+mno-platform-0109	aircraft	McDonnell Douglas F/A-18 Hornet
+mno-platform-0110	aircraft	McDonnell Douglas KC-10 Extender
+mno-platform-0111	aircraft	Mikoyan MiG-27
+mno-platform-0112	aircraft	Mikoyan MiG-29
+mno-platform-0113	aircraft	Mikoyan MiG-29K
+mno-platform-0114	aircraft	Mikoyan MiG-31
+mno-platform-0115	aircraft	Mikoyan MiG-35
+mno-platform-0116	aircraft	Mikoyan-Gurevich MiG-17
+mno-platform-0117	aircraft	Mikoyan-Gurevich MiG-21
+mno-platform-0118	aircraft	Mikoyan-Gurevich MiG-23
+mno-platform-0119	aircraft	Mikoyan-Gurevich MiG-25
+mno-platform-0120	aircraft	Mil Mi-14
+mno-platform-0121	aircraft	Mil Mi-24
+mno-platform-0122	aircraft	Mil Mi-26
+mno-platform-0123	aircraft	Mil Mi-6
+mno-platform-0124	aircraft	Mil Mi-8
+mno-platform-0125	aircraft	Mitsubishi F-15J
+mno-platform-0126	aircraft	Mitsubishi F-2
+mno-platform-0127	aircraft	Mitsubishi H-60
+mno-platform-0128	aircraft	Mitsubishi T-2
+mno-platform-0129	aircraft	NHIndustries MRH-90 Taipan
+mno-platform-0130	aircraft	NHIndustries NH90
+mno-platform-0131	aircraft	Nanchang Q-5
+mno-platform-0132	aircraft	North American T-28 Trojan
+mno-platform-0133	aircraft	Northrop B-2 Spirit
+mno-platform-0134	aircraft	Northrop F-5
+mno-platform-0135	aircraft	Northrop Grumman B-21 Raider
+mno-platform-0136	aircraft	Northrop Grumman MQ-4C Triton
+mno-platform-0137	aircraft	Northrop Grumman RQ-180
+mno-platform-0138	aircraft	Northrop YF-23
+mno-platform-0139	aircraft	PZL-Mielec Lim-6
+mno-platform-0140	aircraft	Panavia Tornado
+mno-platform-0141	aircraft	Panavia Tornado ADV
+mno-platform-0142	aircraft	Rockwell B-1 Lancer
+mno-platform-0143	aircraft	Saab JAS 39 Gripen
+mno-platform-0144	aircraft	Schiebel Camcopter S-100
+mno-platform-0145	aircraft	Shaanxi KJ-2000
+mno-platform-0146	aircraft	Shaanxi Y-8
+mno-platform-0147	aircraft	Shaanxi Y-9
+mno-platform-0148	aircraft	Shenyang J-11
+mno-platform-0149	aircraft	Shenyang J-15
+mno-platform-0150	aircraft	Shenyang J-16
+mno-platform-0151	aircraft	Shenyang J-35
+mno-platform-0152	aircraft	Shenyang J-5
+mno-platform-0153	aircraft	Shenyang J-8
+mno-platform-0154	aircraft	Shin Meiwa US-1A
+mno-platform-0155	aircraft	Short SC.7 Skyvan
+mno-platform-0156	aircraft	Sikorsky CH-53 Sea Stallion
+mno-platform-0157	aircraft	Sikorsky CH-53E Super Stallion
+mno-platform-0158	aircraft	Sikorsky CH-53K King Stallion
+mno-platform-0159	aircraft	Sikorsky S-70
+mno-platform-0160	aircraft	Sikorsky S-76
+mno-platform-0161	aircraft	Sikorsky SH-3 Sea King
+mno-platform-0162	aircraft	Sikorsky SH-60 Seahawk
+mno-platform-0163	aircraft	Sikorsky UH-60 Black Hawk
+mno-platform-0164	aircraft	Sukhoi Su-15
+mno-platform-0165	aircraft	Sukhoi Su-24
+mno-platform-0166	aircraft	Sukhoi Su-25
+mno-platform-0167	aircraft	Sukhoi Su-27
+mno-platform-0168	aircraft	Sukhoi Su-30
+mno-platform-0169	aircraft	Sukhoi Su-30MKK
+mno-platform-0170	aircraft	Sukhoi Su-33
+mno-platform-0171	aircraft	Sukhoi Su-35
+mno-platform-0172	aircraft	Sukhoi Su-47
+mno-platform-0173	aircraft	Sukhoi Su-57
+mno-platform-0174	aircraft	Tupolev Tu-142
+mno-platform-0175	aircraft	Tupolev Tu-16
+mno-platform-0176	aircraft	Tupolev Tu-160
+mno-platform-0177	aircraft	Tupolev Tu-22M
+mno-platform-0178	aircraft	Tupolev Tu-95
+mno-platform-0179	aircraft	Vought F-8 Crusader
+mno-platform-0180	aircraft	Westland Lynx
+mno-platform-0181	aircraft	Westland Scout
+mno-platform-0182	aircraft	Westland Sea King
+mno-platform-0183	aircraft	Westland Wasp
+mno-platform-0184	aircraft	Westland Wessex
+mno-platform-0185	aircraft	Xi'an H-6
+mno-platform-0186	aircraft	Xi'an JH-7
+mno-platform-0187	aircraft	Xi'an KJ-600
+mno-platform-0188	aircraft	Xi'an Y-20
+mno-platform-0189	aircraft	Yakovlev Yak-38
+mno-platform-0190	missile	3M22 Zircon
+mno-platform-0191	missile	9K33 Osa
+mno-platform-0192	missile	9K333 Verba
+mno-platform-0193	missile	9K34 Strela-3
+mno-platform-0194	missile	9K38 Igla
+mno-platform-0195	missile	9M337 Sosna-R
+mno-platform-0196	missile	AAM-3
+mno-platform-0197	missile	AAM-4
+mno-platform-0198	missile	ADM-160 MALD
+mno-platform-0199	missile	AGM-114 Hellfire
+mno-platform-0200	missile	AGM-12 Bullpup
+mno-platform-0201	missile	AGM-122 Sidearm
+mno-platform-0202	missile	AGM-123 Skipper II
+mno-platform-0203	missile	AGM-154 Joint Standoff Weapon
+mno-platform-0204	missile	AGM-158 JASSM
+mno-platform-0205	missile	AGM-158C LRASM
+mno-platform-0206	missile	AGM-176 Griffin
+mno-platform-0207	missile	AGM-179 JAGM
+mno-platform-0208	missile	AGM-183 ARRW
+mno-platform-0209	missile	AGM-45 Shrike
+mno-platform-0210	missile	AGM-65 Maverick
+mno-platform-0211	missile	AGM-78 Standard ARM
+mno-platform-0212	missile	AGM-86 ALCM
+mno-platform-0213	missile	AGM-88 HARM
+mno-platform-0214	missile	AIM-120 AMRAAM
+mno-platform-0215	missile	AIM-260 JATM
+mno-platform-0216	missile	AIM-424 LRAAM
+mno-platform-0217	missile	AIM-54 Phoenix
+mno-platform-0218	missile	AIM-7 Sparrow
+mno-platform-0219	missile	AIM-9 Sidewinder
+mno-platform-0220	missile	AKF-98
+mno-platform-0221	missile	AS-30
+mno-platform-0222	missile	AS.34 Kormoran
+mno-platform-0223	missile	ASM-3
+mno-platform-0224	missile	ASRAAM
+mno-platform-0225	missile	Aspide
+mno-platform-0226	missile	Aster (missile family)
+mno-platform-0227	missile	BGM-71 TOW
+mno-platform-0228	missile	Barak 1
+mno-platform-0229	missile	Barak 8
+mno-platform-0230	missile	BrahMos
+mno-platform-0231	missile	Brimstone (missile)
+mno-platform-0232	missile	Buk missile system
+mno-platform-0233	missile	CAMM (missile family)
+mno-platform-0234	missile	CJ-10 (missile)
+mno-platform-0235	missile	CM-400
+mno-platform-0236	missile	Crotale (missile)
+mno-platform-0237	missile	De Havilland Firestreak
+mno-platform-0238	missile	Exocet
+mno-platform-0239	missile	GBU-24 Paveway III
+mno-platform-0240	missile	GBU-53/B StormBreaker
+mno-platform-0241	missile	HESA Shahed 136
+mno-platform-0242	missile	HQ-10
+mno-platform-0243	missile	HQ-16
+mno-platform-0244	missile	HQ-19
+mno-platform-0245	missile	HQ-7
+mno-platform-0246	missile	HQ-9
+mno-platform-0247	missile	Harpoon (missile)
+mno-platform-0248	missile	IRIS-T
+mno-platform-0249	missile	IRIS-T SL
+mno-platform-0250	missile	JL-1
+mno-platform-0251	missile	JL-2
+mno-platform-0252	missile	JL-3
+mno-platform-0253	missile	Joint Strike Missile
+mno-platform-0254	missile	K-13 (missile)
+mno-platform-0255	missile	K-SAAM
+mno-platform-0256	missile	KD-88
+mno-platform-0257	missile	KSR-5
+mno-platform-0258	missile	Kalibr (missile family)
+mno-platform-0259	missile	Kh-101
+mno-platform-0260	missile	Kh-22
+mno-platform-0261	missile	Kh-23 Grom
+mno-platform-0262	missile	Kh-25
+mno-platform-0263	missile	Kh-29
+mno-platform-0264	missile	Kh-31
+mno-platform-0265	missile	Kh-35
+mno-platform-0266	missile	Kh-38
+mno-platform-0267	missile	Kh-47M2 Kinzhal
+mno-platform-0268	missile	Kh-55
+mno-platform-0269	missile	Kh-58
+mno-platform-0270	missile	Kh-59
+mno-platform-0271	missile	M-11 Shtorm
+mno-platform-0272	missile	M51 (missile)
+mno-platform-0273	missile	MANSUP (missile family)
+mno-platform-0274	missile	MICA (missile)
+mno-platform-0275	missile	Martel (missile)
+mno-platform-0276	missile	MdCN
+mno-platform-0277	missile	Metel Anti-Ship Complex
+mno-platform-0278	missile	Meteor (missile)
+mno-platform-0279	missile	Mistral (missile)
+mno-platform-0280	missile	Naval Strike Missile
+mno-platform-0281	missile	Otomat
+mno-platform-0282	missile	P-120 Malakhit
+mno-platform-0283	missile	P-15 Termit
+mno-platform-0284	missile	P-270 Moskit
+mno-platform-0285	missile	P-500 Bazalt
+mno-platform-0286	missile	P-70 Ametist
+mno-platform-0287	missile	P-700 Granit
+mno-platform-0288	missile	P-800 Oniks
+mno-platform-0289	missile	PARS 3 LR
+mno-platform-0290	missile	PL-12
+mno-platform-0291	missile	PL-15
+mno-platform-0292	missile	PL-17
+mno-platform-0293	missile	PL-2
+mno-platform-0294	missile	PL-5
+mno-platform-0295	missile	PL-8 (missile)
+mno-platform-0296	missile	PL-9
+mno-platform-0297	missile	Penguin (missile)
+mno-platform-0298	missile	Popeye (missile)
+mno-platform-0299	missile	Python (missile)
+mno-platform-0300	missile	R-23 (missile)
+mno-platform-0301	missile	R-27 (air-to-air missile)
+mno-platform-0302	missile	R-29RMU Sineva
+mno-platform-0303	missile	R-33 (missile)
+mno-platform-0304	missile	R-37 (missile)
+mno-platform-0305	missile	R-39 (missile)
+mno-platform-0306	missile	R-40 (missile)
+mno-platform-0307	missile	R-60 (missile)
+mno-platform-0308	missile	R-73 (missile)
+mno-platform-0309	missile	R-77
+mno-platform-0310	missile	R.511
+mno-platform-0311	missile	R.530
+mno-platform-0312	missile	R.550 Magic
+mno-platform-0313	missile	RIM-116 Rolling Airframe Missile
+mno-platform-0314	missile	RIM-161 Standard Missile 3
+mno-platform-0315	missile	RIM-162 ESSM
+mno-platform-0316	missile	RIM-174 Standard ERAM
+mno-platform-0317	missile	RIM-2 Terrier
+mno-platform-0318	missile	RIM-24 Tartar
+mno-platform-0319	missile	RIM-66 Standard
+mno-platform-0320	missile	RIM-67 Standard
+mno-platform-0321	missile	RIM-8 Talos
+mno-platform-0322	missile	RSM-56 Bulava
+mno-platform-0323	missile	RUM-139 VL-ASROC
+mno-platform-0324	missile	SS-N-3 Shaddock
+mno-platform-0325	missile	SS.12/AS.12
+mno-platform-0326	missile	SSM-700K C-Star
+mno-platform-0327	missile	Sea Dart
+mno-platform-0328	missile	Sea Killer / Marte
+mno-platform-0329	missile	Sea Skua
+mno-platform-0330	missile	Sea Wolf (missile)
+mno-platform-0331	missile	Skyflash
+mno-platform-0332	missile	Starstreak
+mno-platform-0333	missile	Storm Shadow
+mno-platform-0334	missile	Super 530
+mno-platform-0335	missile	Super Sonic Strike Missile (3SM) Tyrfing
+mno-platform-0336	missile	TY-90
+mno-platform-0337	missile	Taurus KEPD 350
+mno-platform-0338	missile	Tomahawk missile
+mno-platform-0339	missile	Tor missile system
+mno-platform-0340	missile	Type 07 vertical-launch anti-submarine rocket
+mno-platform-0341	missile	Type 12 surface-to-ship missile
+mno-platform-0342	missile	Type 90 ship-to-ship missile
+mno-platform-0343	missile	UGM-133 Trident II
+mno-platform-0344	missile	UGM-96 Trident I
+mno-platform-0345	missile	UUM-125 Sea Lance
+mno-platform-0346	missile	YJ-12
+mno-platform-0347	missile	YJ-15
+mno-platform-0348	missile	YJ-18
+mno-platform-0349	missile	YJ-20
+mno-platform-0350	missile	YJ-21
+mno-platform-0351	missile	YJ-6
+mno-platform-0352	missile	YJ-62
+mno-platform-0353	missile	YJ-8
+mno-platform-0354	missile	YJ-83
+mno-platform-0355	missile	Yu-11 torpedo
+mno-platform-0356	torpedo	A244 torpedo
+mno-platform-0357	torpedo	APR-3 torpedo
+mno-platform-0358	torpedo	Copperhead (UUV)
+mno-platform-0359	torpedo	DM2A4
+mno-platform-0360	torpedo	F21 (torpedo)
+mno-platform-0361	torpedo	Futlyar
+mno-platform-0362	torpedo	MU90 Impact
+mno-platform-0363	torpedo	Mark 14 torpedo
+mno-platform-0364	torpedo	Mark 37 torpedo
+mno-platform-0365	torpedo	Mark 46 torpedo
+mno-platform-0366	torpedo	Mark 48 torpedo
+mno-platform-0367	torpedo	Mark 50 torpedo
+mno-platform-0368	torpedo	Mark 54 lightweight torpedo
+mno-platform-0369	torpedo	Spearfish torpedo
+mno-platform-0370	torpedo	Sting Ray (torpedo)
+mno-platform-0371	torpedo	Torped 47
+mno-platform-0372	torpedo	Type 89 torpedo
+mno-platform-0373	torpedo	Yu-1 torpedo
+mno-platform-0374	torpedo	Yu-11 torpedo
+mno-platform-0375	torpedo	Yu-6 torpedo
+mno-platform-0376	torpedo	Yu-7 torpedo
+mno-platform-0377	vessel	Adelaide-class frigate
+mno-platform-0378	vessel	Adjutant-class minesweeper
+mno-platform-0379	vessel	Admiral Gorshkov-class frigate
+mno-platform-0380	vessel	Admiral Grigorovich-class frigate
+mno-platform-0381	vessel	Aggressive-class minesweeper
+mno-platform-0382	vessel	Agosta-class submarine
+mno-platform-0383	vessel	Ahmad Yani-class frigate
+mno-platform-0384	vessel	Akizuki-class destroyer (2010)
+mno-platform-0385	vessel	Akula-class submarine
+mno-platform-0386	vessel	Alaska-class cruiser
+mno-platform-0387	vessel	Albacora-class submarine
+mno-platform-0388	vessel	Alfa-class submarine
+mno-platform-0389	vessel	Algol-class vehicle cargo ship
+mno-platform-0390	vessel	Alpino-class frigate
+mno-platform-0391	vessel	Alvand-class frigate
+mno-platform-0392	vessel	Andrea Doria-class cruiser
+mno-platform-0393	vessel	Anzac-class frigate
+mno-platform-0394	vessel	Arafura-class patrol vessel
+mno-platform-0395	vessel	Arleigh Burke-class destroyer
+mno-platform-0396	vessel	Asashio-class submarine
+mno-platform-0397	vessel	Astute-class submarine
+mno-platform-0398	vessel	Atago-class destroyer
+mno-platform-0399	vessel	Audace-class destroyer (1971)
+mno-platform-0400	vessel	Austin-class amphibious transport dock
+mno-platform-0401	vessel	Baden-Württemberg-class frigate
+mno-platform-0402	vessel	Balao-class submarine
+mno-platform-0403	vessel	Baleares-class frigate
+mno-platform-0404	vessel	Barnegat-class seaplane tender
+mno-platform-0405	vessel	Battle-class destroyer
+mno-platform-0406	vessel	Bayandor-class corvette
+mno-platform-0407	vessel	Belknap-class cruiser
+mno-platform-0408	vessel	Benjamin Franklin-class submarine
+mno-platform-0409	vessel	Bergamini-class frigate
+mno-platform-0410	vessel	Bhumibol Adulyadej-class frigate
+mno-platform-0411	vessel	Blackwood-class frigate
+mno-platform-0412	vessel	Borei-class submarine
+mno-platform-0413	vessel	Boris Chilikin-class fleet oiler
+mno-platform-0414	vessel	Brandenburg-class frigate
+mno-platform-0415	vessel	Braunschweig-class corvette
+mno-platform-0416	vessel	Brazilian submarine Tupi
+mno-platform-0417	vessel	British Porpoise-class submarine
+mno-platform-0418	vessel	Brooke-class frigate
+mno-platform-0419	vessel	Brooklyn-class cruiser
+mno-platform-0420	vessel	Buyan-M-class corvette
+mno-platform-0421	vessel	CB90-class fast assault craft
+mno-platform-0422	vessel	California-class cruiser
+mno-platform-0423	vessel	Canberra-class landing helicopter dock
+mno-platform-0424	vessel	Cannon-class destroyer escort
+mno-platform-0425	vessel	Centaur-class aircraft carrier
+mno-platform-0426	vessel	Centauro-class frigate
+mno-platform-0427	vessel	Chamsuri-class patrol boat
+mno-platform-0428	vessel	Chao Phraya-class frigate
+mno-platform-0429	vessel	Charles F. Adams-class destroyer
+mno-platform-0430	vessel	Charleston-class amphibious cargo ship
+mno-platform-0431	vessel	Charlie-class submarine
+mno-platform-0432	vessel	Chilean frigate Almirante Williams
+mno-platform-0433	vessel	Chilean submarine O'Higgins
+mno-platform-0434	vessel	Chilean submarine Thomson (SS-20)
+mno-platform-0435	vessel	Chinese aircraft carrier Fujian
+mno-platform-0436	vessel	Chinese aircraft carrier Liaoning
+mno-platform-0437	vessel	Chinese aircraft carrier Shandong
+mno-platform-0438	vessel	Chungmugong Yi Sun-sin-class destroyer
+mno-platform-0439	vessel	Chungnam-class frigate
+mno-platform-0440	vessel	Churchill-class submarine
+mno-platform-0441	vessel	Churruca-class destroyer (1972)
+mno-platform-0442	vessel	Clemenceau-class aircraft carrier
+mno-platform-0443	vessel	Collins-class submarine
+mno-platform-0444	vessel	Columbia-class submarine
+mno-platform-0445	vessel	Constellation-class frigate
+mno-platform-0446	vessel	County-class destroyer
+mno-platform-0447	vessel	Daegu-class frigate
+mno-platform-0448	vessel	Daphné-class submarine
+mno-platform-0449	vessel	Daring-class destroyer (1949)
+mno-platform-0450	vessel	Del Pilar-class offshore patrol vessel
+mno-platform-0451	vessel	Delta-class submarine
+mno-platform-0452	vessel	Delvar-class vessel
+mno-platform-0453	vessel	Dokdo-class amphibious assault ship
+mno-platform-0454	vessel	Don-class submarine tender
+mno-platform-0455	vessel	Durand de la Penne-class destroyer
+mno-platform-0456	vessel	Echo-class submarine
+mno-platform-0457	vessel	FREMM multipurpose frigate
+mno-platform-0458	vessel	Fearless-class landing platform dock
+mno-platform-0459	vessel	Forrestal-class aircraft carrier
+mno-platform-0460	vessel	Foxtrot-class submarine
+mno-platform-0461	vessel	Freedom-class littoral combat ship
+mno-platform-0462	vessel	Fremantle-class patrol boat
+mno-platform-0463	vessel	French aircraft carrier Charles de Gaulle
+mno-platform-0464	vessel	French frigate Aquitaine
+mno-platform-0465	vessel	Galicia-class landing platform dock
+mno-platform-0466	vessel	Galveston-class cruiser
+mno-platform-0467	vessel	Garcia-class frigate
+mno-platform-0468	vessel	Gearing-class destroyer
+mno-platform-0469	vessel	George Washington-class submarine
+mno-platform-0470	vessel	Gerald R. Ford-class aircraft carrier
+mno-platform-0471	vessel	Gremyashchiy-class corvette
+mno-platform-0472	vessel	Grisha-class corvette
+mno-platform-0473	vessel	Gwanggaeto the Great-class destroyer
+mno-platform-0474	vessel	HMAS Choules
+mno-platform-0475	vessel	HMAS Tobruk (L 50)
+mno-platform-0476	vessel	HTMS Chakri Naruebet
+mno-platform-0477	vessel	Haruna-class destroyer
+mno-platform-0478	vessel	Hatsuyuki-class destroyer
+mno-platform-0479	vessel	Hauk-class patrol boat
+mno-platform-0480	vessel	Henry J. Kaiser-class replenishment oiler
+mno-platform-0481	vessel	Hobart-class destroyer
+mno-platform-0482	vessel	Horizon-class frigate
+mno-platform-0483	vessel	Hyūga-class helicopter destroyer
+mno-platform-0484	vessel	Incheon-class frigate
+mno-platform-0485	vessel	Invincible-class aircraft carrier
+mno-platform-0486	vessel	Iowa-class battleship
+mno-platform-0487	vessel	Italian aircraft carrier Giuseppe Garibaldi
+mno-platform-0488	vessel	Italian cruiser Luigi di Savoia Duca degli Abruzzi
+mno-platform-0489	vessel	Italian cruiser Vittorio Veneto
+mno-platform-0490	vessel	Italian landing helicopter dock Trieste
+mno-platform-0491	vessel	Italian submarine Primo Longobardo (S 524)
+mno-platform-0492	vessel	Ivan Rogov-class amphibious assault ship
+mno-platform-0493	vessel	Iver Huitfeldt-class frigate
+mno-platform-0494	vessel	Izumo-class destroyer
+mno-platform-0495	vessel	Jacinto-class patrol vessel
+mno-platform-0496	vessel	James Madison-class submarine
+mno-platform-0497	vessel	Jose Andrada-class patrol craft
+mno-platform-0498	vessel	Jose Rizal-class frigate
+mno-platform-0499	vessel	KDDX-class destroyer
+mno-platform-0500	vessel	Kagitingan-class patrol craft
+mno-platform-0501	vessel	Kaivan-class patrol craft
+mno-platform-0502	vessel	Kanin-class destroyer
+mno-platform-0503	vessel	Kara-class cruiser
+mno-platform-0504	vessel	Kashin-class destroyer
+mno-platform-0505	vessel	Khamronsin-class corvette
+mno-platform-0506	vessel	Kidd-class destroyer
+mno-platform-0507	vessel	Kiev-class aircraft carrier
+mno-platform-0508	vessel	Kilauea-class ammunition ship
+mno-platform-0509	vessel	Kilo-class submarine
+mno-platform-0510	vessel	Kitty Hawk-class aircraft carrier
+mno-platform-0511	vessel	Knox-class frigate
+mno-platform-0512	vessel	Kobben-class submarine
+mno-platform-0513	vessel	Komar-class missile boat
+mno-platform-0514	vessel	Kondor-class minesweeper
+mno-platform-0515	vessel	Kongō-class destroyer
+mno-platform-0516	vessel	Kresta II-class cruiser
+mno-platform-0517	vessel	Krivak-class frigate
+mno-platform-0518	vessel	Kuznetsov-class aircraft carrier
+mno-platform-0519	vessel	Kynda-class cruiser
+mno-platform-0520	vessel	La Combattante IIa-class fast attack craft
+mno-platform-0521	vessel	La Fayette-class frigate
+mno-platform-0522	vessel	Lada-class submarine
+mno-platform-0523	vessel	Lafayette-class submarine
+mno-platform-0524	vessel	Lazaga-class patrol vessel
+mno-platform-0525	vessel	Leahy-class cruiser
+mno-platform-0526	vessel	Leander-class frigate
+mno-platform-0527	vessel	Lewis and Clark-class dry cargo ship
+mno-platform-0528	vessel	Libelle-class torpedo boat
+mno-platform-0529	vessel	Los Angeles-class submarine
+mno-platform-0530	vessel	Lupo-class frigate
+mno-platform-0531	vessel	Lütjens-class destroyer
+mno-platform-0532	vessel	Maestrale-class frigate
+mno-platform-0533	vessel	Malvar-class corvette
+mno-platform-0534	vessel	Mashū-class replenishment ship
+mno-platform-0535	vessel	Maya-class destroyer
+mno-platform-0536	vessel	Meteoro-class patrol vessel
+mno-platform-0537	vessel	Miguel Malvar-class frigate
+mno-platform-0538	vessel	Minegumo-class destroyer
+mno-platform-0539	vessel	Mistral-class landing helicopter dock
+mno-platform-0540	vessel	Mogami-class frigate
+mno-platform-0541	vessel	Moskva-class helicopter carrier
+mno-platform-0542	vessel	Nanuchka-class corvette
+mno-platform-0543	vessel	Naresuan-class frigate
+mno-platform-0544	vessel	Newport-class tank landing ship
+mno-platform-0545	vessel	Niedersachsen-class frigate
+mno-platform-0546	vessel	Nilgiri-class frigate (2019)
+mno-platform-0547	vessel	Niterói-class frigate
+mno-platform-0548	vessel	November-class submarine
+mno-platform-0549	vessel	Oberon-class submarine
+mno-platform-0550	vessel	Ohio-class submarine
+mno-platform-0551	vessel	Oliver Hazard Perry-class frigate
+mno-platform-0552	vessel	Osa-class missile boat
+mno-platform-0553	vessel	Oscar-class submarine
+mno-platform-0554	vessel	Oslo-class frigate
+mno-platform-0555	vessel	Oyashio-class submarine
+mno-platform-0556	vessel	P 4-class torpedo boat
+mno-platform-0557	vessel	P 6-class torpedo boat
+mno-platform-0558	vessel	Parvin-class patrol craft
+mno-platform-0559	vessel	Pegasus-class hydrofoil
+mno-platform-0560	vessel	Permit-class submarine
+mno-platform-0561	vessel	Perth-class destroyer
+mno-platform-0562	vessel	Petya-class frigate
+mno-platform-0563	vessel	Peykaap II-class missile boat
+mno-platform-0564	vessel	Peykaap III-class missile boat
+mno-platform-0565	vessel	Phutthayotfa Chulalok-class frigate
+mno-platform-0566	vessel	Pohang-class corvette
+mno-platform-0567	vessel	Project 1153 Orel
+mno-platform-0568	vessel	Project 11780
+mno-platform-0569	vessel	Project 22160 patrol ship
+mno-platform-0570	vessel	Project 23130 replenishment oiler
+mno-platform-0571	vessel	Qiongsha-class cargo ship
+mno-platform-0572	vessel	ROKS Jeongjo the Great
+mno-platform-0573	vessel	Ratanakosin-class corvette
+mno-platform-0574	vessel	Riachuelo-class submarine
+mno-platform-0575	vessel	River-class patrol vessel
+mno-platform-0576	vessel	Romeo-class submarine
+mno-platform-0577	vessel	Ropucha-class landing ship
+mno-platform-0578	vessel	Rothesay-class frigate
+mno-platform-0579	vessel	Round Table-class landing ship logistics
+mno-platform-0580	vessel	Rubis-class submarine
+mno-platform-0581	vessel	Russian submarine Belgorod
+mno-platform-0582	vessel	S-80 Plus-class submarine
+mno-platform-0583	vessel	Sa'ar 2-class missile boat
+mno-platform-0584	vessel	Sa'ar 3-class missile boat
+mno-platform-0585	vessel	Sa'ar 4-class fast attack craft
+mno-platform-0586	vessel	Sachsen-class frigate
+mno-platform-0587	vessel	Sacramento-class fast combat support ship
+mno-platform-0588	vessel	Santa María-class frigate
+mno-platform-0589	vessel	Sauda-class mine countermeasures vessel
+mno-platform-0590	vessel	Sauro-class submarine
+mno-platform-0591	vessel	Seawolf-class submarine
+mno-platform-0592	vessel	Shershen-class torpedo boat
+mno-platform-0593	vessel	Shivalik-class frigate
+mno-platform-0594	vessel	Sierra-class submarine
+mno-platform-0595	vessel	Skipjack-class submarine
+mno-platform-0596	vessel	Skjold-class corvette
+mno-platform-0597	vessel	Slava-class cruiser
+mno-platform-0598	vessel	Sleipner-class corvette
+mno-platform-0599	vessel	Soviet aircraft carrier Baku
+mno-platform-0600	vessel	Soviet aircraft carrier Ulyanovsk
+mno-platform-0601	vessel	Soviet submarine K-222
+mno-platform-0602	vessel	Soviet submarine K-278 Komsomolets
+mno-platform-0603	vessel	Sovremenny-class destroyer
+mno-platform-0604	vessel	Spanish aircraft carrier Príncipe de Asturias
+mno-platform-0605	vessel	Spanish ship Juan Carlos I
+mno-platform-0606	vessel	Spanish submarine Delfín
+mno-platform-0607	vessel	Spanish submarine Galerna
+mno-platform-0608	vessel	Sparviero-class patrol boat
+mno-platform-0609	vessel	Stenka-class patrol boat
+mno-platform-0610	vessel	Steregushchiy-class corvette
+mno-platform-0611	vessel	Sturgeon-class submarine
+mno-platform-0612	vessel	Suffren-class submarine
+mno-platform-0613	vessel	Supply-class replenishment oiler
+mno-platform-0614	vessel	Sverdlov-class cruiser
+mno-platform-0615	vessel	Swiftsure-class submarine
+mno-platform-0616	vessel	Sōryū-class submarine
+mno-platform-0617	vessel	T43-class minesweeper
+mno-platform-0618	vessel	Tachikaze-class destroyer
+mno-platform-0619	vessel	Taigei-class submarine
+mno-platform-0620	vessel	Takatsuki-class destroyer
+mno-platform-0621	vessel	Tamandaré-class frigate
+mno-platform-0622	vessel	Tango-class submarine
+mno-platform-0623	vessel	Tapi-class corvette
+mno-platform-0624	vessel	Tapir-class landing ship
+mno-platform-0625	vessel	Tarantul-class corvette
+mno-platform-0626	vessel	Tarawa-class amphibious assault ship
+mno-platform-0627	vessel	Taregh-class speedboat
+mno-platform-0628	vessel	Tarlac-class landing platform dock
+mno-platform-0629	vessel	Thaon di Revel-class patrol vessel
+mno-platform-0630	vessel	Tide-class tanker
+mno-platform-0631	vessel	Tiger-class fast attack craft
+mno-platform-0632	vessel	Tomas Batilo-class patrol craft
+mno-platform-0633	vessel	Toti-class submarine
+mno-platform-0634	vessel	Trafalgar-class submarine
+mno-platform-0635	vessel	Triomphant-class submarine
+mno-platform-0636	vessel	Trump-class battleship
+mno-platform-0637	vessel	Tughril-class frigate
+mno-platform-0638	vessel	Turya-class torpedo boat
+mno-platform-0639	vessel	Type 004 aircraft carrier
+mno-platform-0640	vessel	Type 021 missile boat
+mno-platform-0641	vessel	Type 024 missile boat
+mno-platform-0642	vessel	Type 035 submarine
+mno-platform-0643	vessel	Type 037 corvette
+mno-platform-0644	vessel	Type 039 submarine
+mno-platform-0645	vessel	Type 039A/B/C submarine
+mno-platform-0646	vessel	Type 051 destroyer
+mno-platform-0647	vessel	Type 051C destroyer
+mno-platform-0648	vessel	Type 052 destroyer
+mno-platform-0649	vessel	Type 052B destroyer
+mno-platform-0650	vessel	Type 052C destroyer
+mno-platform-0651	vessel	Type 052D destroyer
+mno-platform-0652	vessel	Type 053 frigate
+mno-platform-0653	vessel	Type 053H2G frigate
+mno-platform-0654	vessel	Type 053H3 frigate
+mno-platform-0655	vessel	Type 054 frigate
+mno-platform-0656	vessel	Type 054A frigate
+mno-platform-0657	vessel	Type 054B frigate
+mno-platform-0658	vessel	Type 055 destroyer
+mno-platform-0659	vessel	Type 056 corvette
+mno-platform-0660	vessel	Type 062 gunboat
+mno-platform-0661	vessel	Type 071 amphibious transport dock
+mno-platform-0662	vessel	Type 072 landing ship
+mno-platform-0663	vessel	Type 091 submarine
+mno-platform-0664	vessel	Type 093 submarine
+mno-platform-0665	vessel	Type 094 submarine
+mno-platform-0666	vessel	Type 095 submarine
+mno-platform-0667	vessel	Type 096 submarine
+mno-platform-0668	vessel	Type 205 submarine
+mno-platform-0669	vessel	Type 206 submarine
+mno-platform-0670	vessel	Type 21 frigate
+mno-platform-0671	vessel	Type 212A submarine
+mno-platform-0672	vessel	Type 23 frigate
+mno-platform-0673	vessel	Type 42 destroyer
+mno-platform-0674	vessel	Type 45 destroyer
+mno-platform-0675	vessel	Type 82 destroyer
+mno-platform-0676	vessel	Type 901 fast combat support ship
+mno-platform-0677	vessel	Type 903 replenishment ship
+mno-platform-0678	vessel	Type F127 frigate
+mno-platform-0679	vessel	Typhoon-class submarine
+mno-platform-0680	vessel	USNS Supply
+mno-platform-0681	vessel	USS Coontz
+mno-platform-0682	vessel	USS Enterprise (CVN-65)
+mno-platform-0683	vessel	USS Long Beach (CGN-9)
+mno-platform-0684	vessel	Udaloy-class destroyer
+mno-platform-0685	vessel	Ulsan-class frigate
+mno-platform-0686	vessel	Uzushio-class submarine
+mno-platform-0687	vessel	Valiant-class submarine
+mno-platform-0688	vessel	Vanguard-class submarine
+mno-platform-0689	vessel	Victor-class submarine
+mno-platform-0690	vessel	Virginia-class cruiser
+mno-platform-0691	vessel	Virginia-class submarine
+mno-platform-0692	vessel	Visakhapatnam-class destroyer
+mno-platform-0693	vessel	Visby-class corvette
+mno-platform-0694	vessel	Vishnya-class intelligence ship
+mno-platform-0695	vessel	Wasp-class amphibious assault ship
+mno-platform-0696	vessel	Whiskey-class submarine
+mno-platform-0697	vessel	Yamagumo-class destroyer
+mno-platform-0698	vessel	Yankee-class submarine
+mno-platform-0699	vessel	Yasen-class submarine
+mno-platform-0700	vessel	Yoon Youngha-class patrol vessel
+mno-platform-0701	vessel	Yūshio-class submarine
+mno-platform-0702	vessel	Zhuk-class patrol boat
+mno-platform-0703	vessel	Zumwalt-class destroyer
+mno-platform-0704	vessel	Álvaro de Bazán-class frigate
+mno-platform-0705	vessel	Ōsumi-class tank landing ship

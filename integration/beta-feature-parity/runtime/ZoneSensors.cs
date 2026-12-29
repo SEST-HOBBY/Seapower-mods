@@ -45,7 +45,9 @@ namespace Sest.RuntimeFixes;
 // - RadarCalculator.GetFCRDetectionRange(Vector3, float, SensorSystemRadar,
 //   ObjectBase, options) (fire control radars): a postfix multiplies the
 //   range by the rain fade and clutter.
-// Sonar, ship motion, flight decks and guns still read the one weather.
+// Infrared missile seekers and sonars read the same provider through
+// SensorWeather.cs. Ship motion, flight decks and guns still read the one
+// weather.
 // Every hook is a no-op while Provider is null (Dynamic Campaign Mod battles
 // keep their own view weather, LocalWeatherView.cs). Any failure in a hook
 // stops the zoned sensors for the session with one log line; the game's own
@@ -59,6 +61,8 @@ internal interface IZoneWeather
     bool Point(Vector3 a, out ZonePoint point);
     // Two-way rain loss for a radar at freqGHz from a to b, the rain rate and sea state at b.
     bool Radar(Vector3 a, Vector3 b, double freqGHz, out double lossDb, out double targetRainMmH, out int targetSeaState);
+    // One-way loss for an infrared seeker at `micron` from a to b, and the storm cloud on the line.
+    bool Infrared(Vector3 a, Vector3 b, double micron, out double lossDb, out double cloudFactor);
     // The mission's whole-map weather (as the game would hold it without zones).
     bool Map(out ViewWeather weather);
 }

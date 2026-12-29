@@ -63,6 +63,18 @@ def ordered_packs():
 # packs that build after its owner, so the owner's own turn cannot write it on
 # a clean tree: there, those packs do not exist yet.
 AFTER_EVERY_PACK = (
+    # GCO's aircraft values (integration/world-sandbox/aircraft_values.py)
+    # read SEST_Combat_Costs' aircraft price list, and SEST_Combat_Costs builds
+    # after SEST_World_Campaign. On --from-scratch that list does not exist in
+    # the world pack's own turn (found 24 Dec 2026 by the gates job), so its
+    # builder runs again here, before the steps that read the built campaign.
+    ("aircraft values from the built price list (SEST_World_Campaign, built again)",
+     "integration/world-sandbox/build_dynamic_campaign.py"),
+    # GCO's own-flag aircraft are aliases, which the game reads without the
+    # patches to the unit they are made from. Those patches come from packs
+    # that build after SEST_World_Campaign (refuelling, stat fixes, loadouts).
+    ("base units' patches for GCO's own-flag aircraft",
+     "integration/world-sandbox/own_aircraft.py", "--patches"),
     # The unit rules (integration/unit-rules) reach every unit of every pack,
     # and SEST_Replenishment's builder writes their patches. Packs that build
     # after it ship units too. SEST_World_Campaign has to build after it,
@@ -75,6 +87,14 @@ AFTER_EVERY_PACK = (
     # spec sheet, which reads the patches.
     ("unit rules over every pack (SEST_Replenishment, built again)",
      "integration/replenishment/build_patch.py"),
+    # SEST_Campaign stops a mission whose aircraft counts on a tanker and
+    # cannot take fuel in the air. The receiver fittings of some aircraft come
+    # from SEST_Aerial_Refuelling, which builds after SEST_Campaign (it reads
+    # the built missions), so on --from-scratch that stop cannot hold in the
+    # campaign pack's own turn (found 23 Dec 2026: Southern Watch 07 and the
+    # B-21). Its builder runs again here, with the refuelling pack in place.
+    ("missions checked against every pack (SEST_Campaign, built again)",
+     "integration/campaign/build_pack.py"),
     # The combat cost list (docs/combat-costs/cost-list.md and .csv) reads
     # SEST_Campaign's built missions, and SEST_Campaign builds after
     # SEST_Combat_Costs (its build_after names the cost pack), so the list is

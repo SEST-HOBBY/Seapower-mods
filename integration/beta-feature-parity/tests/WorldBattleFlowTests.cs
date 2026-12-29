@@ -86,7 +86,7 @@ static class WorldBattleFlowTests
         var flow = ui.GetType("Sest.UiFixes.WorldBattleFlow", true);
         var campaign = Assembly.LoadFrom(Path.GetFullPath(args[2]));
         Check((bool)Call(flow, "Bind", campaign), "Current DCM, native pause-menu and game lifecycle bindings resolve");
-        Check(!(bool)Call(flow, "Bind", ui), "An uninspected optional mod cannot install world-battle hooks");
+        Check(!(bool)Call(flow, "Bind", ui), "A mod without DCM's battle session cannot install world-battle hooks");
         var native = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         var buttonType = native.GetType("SeapowerUI.ViewModels.PauseMenuButton", true);
         var original = new OriginalCommand();

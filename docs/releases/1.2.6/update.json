@@ -1,0 +1,75 @@
+{
+ "_comment": "MNO 1.2.6 as an update of the published MNO 1.2.5 Workshop item 3849057685. files: the eight files 1.2.6 replaces, with their SHA-256. baseline: their 1.2.5 bytes. No file is added or removed.",
+ "format": 3,
+ "release": "1.2.6",
+ "item": "3849057685",
+ "over": "1.2.5",
+ "files": [
+  {
+   "path": "_info.ini",
+   "sha256": "26b8c1df5c45d70eae5a0ec2b701da79e16267ca3fb4cf24702690c4b7c46beb"
+  },
+  {
+   "path": "gco_briefing/GCO-BRIEFING-CREDITS.txt",
+   "sha256": "3cae5df0217fb126aee3028f081cc425c82aa75f56d494f0548d1753a43cdbaa"
+  },
+  {
+   "path": "gco_briefing/banners.bin",
+   "sha256": "ed3c76b752de9777e8505717830c4ce18badcc038cae784dbb021c1f6ae90627"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "35be9236781373dba52642e650184a3c1bc7e92b264380d4a0f662bb3604c2a1"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "bae4f4382dab3eb1d19b40f1d502cda3beccb868ea9effa1f0061a3035964ed6"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "c3f2d5001b5d49549f01d29c1a4c8eafe8c17f8afc39b47d52b3a253d43a5416"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "19ce46aefb965d81965a78b17d4c3195143c32c2b24fbc5366ee9d8e1aad2d22"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "dd134eb8a5332e99e6273498341a5f66a8f254982b7595aaea41ce016a8ce06e"
+  }
+ ],
+ "baseline": [
+  {
+   "path": "_info.ini",
+   "sha256": "e0095b790b1c79a4b59dbcebcd42b4c3fe0835ef8e6a7dc19cb7b0de7ec73b77"
+  },
+  {
+   "path": "gco_briefing/GCO-BRIEFING-CREDITS.txt",
+   "sha256": "5b32d5ce5f369f7f86ca64181d01a1e1086927cba56b5593381c45297e18a7dd"
+  },
+  {
+   "path": "gco_briefing/banners.bin",
+   "sha256": "a41d121b7c53d0242c556b8a7230d6ad2ce9248fd605b2c4d3c32984f1fa2001"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "b84f35bdc1b2c4c0e275b24b9244780bc76ce9810262300450369c899b7e8f1f"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "5b832e65a987e0a3e90982bde3be15de216f1b619af84fc7bac77a823f75dee9"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "059e34ac59037a988a64bd78e2e3cb7785e1e98ce1fe32ecaacb7746f6f771ff"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "1df02203863b63d6e7cf367b6ea05c74988340d02c13199e67859f09f4413e16"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "394d6f357b25002cc425bbc6ff6513e0d4bdc3d1231fb4c1b035cbfcee6da885"
+  }
+ ]
+}

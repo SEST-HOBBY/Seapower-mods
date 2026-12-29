@@ -37,7 +37,7 @@ NEW_SECTIONS = """\
 [WeaponSystem1SEST_AntiShipLRASM6]
 ReadyUpTime=35               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,no_cft
 Station7=dts_aim-120d-3_w|120
 Station8=dts_aim-120d-3_w|120
 Station9=dts_aim-9x
@@ -56,7 +56,7 @@ Station14=dts_agm-158c-3|WW
 [WeaponSystem1Quicksink]
 ReadyUpTime=25               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,no_cft
 Station7=dts_aim-120d-3_w|120
 Station8=dts_aim-120d-3_w|120
 Station9=dts_aim-9x
@@ -75,7 +75,7 @@ Station27=dts_anaaq-13
 [WeaponSystem1Malice6]
 ReadyUpTime=30               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,Py13,Py33,33Glass
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,Py13,Py33,33Glass,no_cft
 # 6x AIM-424, plus AIM-260 on the inner rails where the pylon allows.
 Station1=dts_aim-260_w|120
 Station2=dts_aim-260_w|120
@@ -96,7 +96,7 @@ Station17=sest_aim-424|M424W
 [WeaponSystem1MaliceER]
 ReadyUpTime=30               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,Py13,Py33,33Glass
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,Py13,Py33,33Glass,no_cft
 # Long-range fit: 4x AIM-424 under, 3 tanks, AIM-260 on the
 # inner side rails (RAIL_EXEMPT keeps them; the outer pair is stripped).
 Station1=dts_aim-260_w|120
@@ -118,7 +118,7 @@ Station17=usaf_tank_610_f-15|WT
 [WeaponSystem1AAMT120Tanks]
 ReadyUpTime=35               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,no_cft
 # Upstream's AAMT120 missile truck with three tanks and the fuselage dual
 # racks FILLED. The AAMT rack mesh stays visible (its hide list matches the
 # upstream truck's) and all eight belly rounds sit in real rack slots via
@@ -152,7 +152,7 @@ Station17=usaf_tank_610_f-15|WT
 [WeaponSystem1AAMT260Tanks]
 ReadyUpTime=35               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,no_cft
 # The AIM-260 twin of the three-tank truck above - same 16x layout.
 Station1=dts_aim-260_w|120
 Station2=dts_aim-260_w|120
@@ -177,7 +177,7 @@ Station17=usaf_tank_610_f-15|WT
 [WeaponSystem1MaliceTruck]
 ReadyUpTime=35               // in minutes. Time that plane will spend refueling and rearming before takeoff.
 CoolDownTime=60              // in minutes. Time that plane will spend in maintenance after landing.
-SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,Py13,Py33,33Glass
+SubModelsToHide=TER_Rack_Left,TER_Rack_Right,LAU-88_L,LAU-88_R,AAMT,Py13,Py33,33Glass,no_cft
 # 8x AIM-424 truck, plus self-escort AAMs on the outer
 # wing pylons, centreline fuel only.
 Station1=dts_aim-260_w|120
@@ -486,6 +486,23 @@ def verify_rails_under_wing_station(text):
                          f"with Station16/17 (allowance: {allow})")
 
 
+CFT_PARTS = ("cft", "no_cft")
+
+
+def verify_cft_parts(text):
+    """Every loadout hides exactly one of the two alternative fuselage parts."""
+    if not all(re.search(rf"^\[{p}\]", text, re.M) for p in CFT_PARTS):
+        sys.exit("cft / no_cft parts not found - upstream layout changed, "
+                 "re-check the hide lists of the SEST loadouts")
+    bad = []
+    for m in re.finditer(r"^\[WeaponSystem1(\w+)\][^\[]*?^SubModelsToHide=([^\n]*)", text, re.M | re.S):
+        hidden = {x.strip() for x in m.group(2).split("//")[0].split(",")}
+        if len(hidden & set(CFT_PARTS)) != 1:
+            bad.append(m.group(1))
+    if bad:
+        sys.exit(f"loadouts that do not hide exactly one of cft / no_cft: {bad}")
+
+
 def build_squadrons():
     """Complete replacement usaf_f-15ex_SEII_squadrons.ini (whole-file override)."""
     src = UPSTREAM / "aircraft" / "usaf_f-15ex_SEII_squadrons.ini"
@@ -765,6 +782,17 @@ def main():
     #     room for, then refuse to ship if one survives.
     text = clear_rails_under_wing_station(text)
     verify_rails_under_wing_station(text)
+
+    # 5c. Upstream models the conformal tanks as two alternative fuselage
+    #     parts, cft and no_cft, and every upstream loadout hides one of
+    #     them. A loadout that hides neither draws both at once, and once the
+    #     game has measured the file (it does at upload) it adds the drag
+    #     area of BOTH parts to the loadout: +0.34 m2 on the Steam copy,
+    #     more than a third of the MALICE fits' store drag. Found from the
+    #     23 Dec Long Way Home play test (the F-15EX could not hold the
+    #     tanker's speed at 26,000 ft). Every loadout this pack adds hangs
+    #     stores on the tank stations, so it keeps the tanks: hide no_cft.
+    verify_cft_parts(text)
 
     # 5d. Nothing may reference a seat the file does not define. Step 4
     #     checked only the sections this pack writes; this checks the whole

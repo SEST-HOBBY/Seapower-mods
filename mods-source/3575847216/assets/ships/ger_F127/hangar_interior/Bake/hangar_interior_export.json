@@ -1,0 +1,15 @@
+{
+  "format": 1,
+  "name": "hangar_interior",
+  "shader": "Marmoset/Bumped Specular IBL",
+  "ao_in_diffuse": true,
+  "source": "hangar_interior",
+  "size": [
+    4096,
+    4096
+  ],
+  "texture_root": "assets/ships/ger_F127/",
+  "specular_alpha": "1 - roughness",
+  "normal": "tangent RGB, +Y, linear data",
+  "scope": "Opaque Principled materials; spec/gloss approximation"
+}

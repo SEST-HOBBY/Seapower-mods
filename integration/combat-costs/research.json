@@ -57,27 +57,6 @@
       ]
     },
     {
-      "target": "plaaf_j36",
-      "kind": "aircraft",
-      "decision": "mapping adds nothing",
-      "candidate": "none: maps to the author's plaaf_j-36, whose prices are blank",
-      "why": "The mapping would add nothing: the author leaves the J-36 explicitly unknown. Re-checked: J-36 prototype: the tracker author leaves plaaf_j-36 explicitly unknown, and no price exists for a prototype.",
-      "sources": [
-        {
-          "title": "Combat Cost Tracker aircraftcosts.ini [plaaf_j-36] (L2005-2008)",
-          "url": "mods-source/3807187341/systems/aircraftcosts.ini#L2005"
-        },
-        {
-          "title": "plaaf_j36 English description",
-          "url": "mods-source/3801549552/language_en/aircraft_names.ini#L4"
-        },
-        {
-          "title": "Tracker catalog aircraftcosts.ini [plaaf_j-36], lines 2005-2008",
-          "url": "file:mods-source/3807187341/systems/aircraftcosts.ini#L2005"
-        }
-      ]
-    },
-    {
       "target": "plaaf_jh7a",
       "kind": "aircraft",
       "decision": "left unknown",
@@ -384,28 +363,6 @@
       ]
     },
     {
-      "target": "ran_ffh_anzac",
-      "kind": "vessel",
-      "decision": "left unknown",
-      "candidate": "A$3.807bn for ten ships at 1988 prices (A$380.7m each)",
-      "why": "The page was blocked by the network policy (CONNECT 403). No MEKO 200ANZ catalog entry: ran_dd_anzac is the 1950s Battle-class destroyer, and the Type 23 hull is only a model stand-in. Re-checked: RAN Anzac-class (MEKO 200ANZ) frigates. There is no MEKO 200ANZ catalog entry: ran_dd_anzac is the Battle-class destroyer, and the Type 23 is a model stand-in. The 1988 contract figure could not be read. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Combat Cost Tracker vesselcosts.ini [ran_dd_anzac]",
-          "url": "mods-source/3807187341/systems/vesselcosts.ini (lines 4267-4272)"
-        },
-        {
-          "title": "SEST RAN Fleet names",
-          "url": "file:mods-source/_vanilla/SEST_RAN_Fleet/language_en/vessel_names.ini (line 14)"
-        },
-        {
-          "title": "Tracker catalog vesselcosts.ini [ran_dd_anzac] (not the same ship)",
-          "url": "file:mods-source/3807187341/systems/vesselcosts.ini (lines 4267-4272)"
-        }
-      ]
-    },
-    {
       "target": "ran_lsd_choules",
       "kind": "vessel",
       "decision": "left unknown",
@@ -438,24 +395,6 @@
         {
           "title": "SEST RAN Fleet names",
           "url": "file:mods-source/_vanilla/SEST_RAN_Fleet/language_en/vessel_names.ini (line 58)"
-        }
-      ]
-    },
-    {
-      "target": "ran_ssg_collins",
-      "kind": "vessel",
-      "decision": "left unknown",
-      "candidate": "A$3.9bn for six boats (A$650m each)",
-      "why": "The navy.gov.au page was blocked by the network policy, so the figure is unverified. SEST does not substitute an Oberon or the S-80 model donor. Re-checked: RAN Collins-class submarines (six boats, ASC). There is no Collins catalog entry, and the S-80 is a model stand-in only. The contract figure could not be read. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "SEST RAN Fleet names",
-          "url": "mods-source/_vanilla/SEST_RAN_Fleet/language_en (vessel names)"
-        },
-        {
-          "title": "SEST RAN Fleet names",
-          "url": "file:mods-source/_vanilla/SEST_RAN_Fleet/language_en/vessel_names.ini (line 47)"
         }
       ]
     },
@@ -612,24 +551,6 @@
       ]
     },
     {
-      "target": "071_726_4_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Type 726-4 ship chaff round (PLAN); no published unit price reachable; no tracker chaff entry to map. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "all_ship_chaff_late",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Stock generic late-era ship chaff round; no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "am_boz",
       "kind": "weapon",
       "decision": "left unknown",
@@ -637,42 +558,6 @@
       "why": "Not priced: BOZ-101 chaff/flare dispenser pod for Tornado; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-pod price; the chaff cartridges are a separate Decoy item. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
-    },
-    {
-      "target": "am_kb44",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "KB 44 MW-1 submunition (56 game rounds per dispenser load): no published MW-1 or KB 44 unit price was found, and a game round is an arbitrary slice of a dispenser load, so no per-round proxy holds up. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Euromod English ammunition names",
-          "url": "file:mods-source/3629144864/language_en/ammunition_names.ini#L357"
-        },
-        {
-          "title": "Tornado IDS anti-armour loadout (56 KB 44 stations)",
-          "url": "file:mods-source/3505420313/aircraft/am_tornado_ids.ini#L671-L737"
-        }
-      ]
-    },
-    {
-      "target": "am_stabo",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "STABO MW-1 runway submunition (dispenser load split into game rounds): no published MW-1 or STABO unit price was found; a game round is a slice of a dispenser load, so no per-round proxy holds up. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Euromod English ammunition names",
-          "url": "file:mods-source/3629144864/language_en/ammunition_names.ini#L358"
-        },
-        {
-          "title": "Tornado IDS anti-runway loadout (56 STABO stations)",
-          "url": "file:mods-source/3505420313/aircraft/am_tornado_ids.ini#L739-L805"
-        }
-      ]
     },
     {
       "target": "am_tornado_ids_tank",
@@ -684,29 +569,12 @@
       "sources": []
     },
     {
-      "target": "bel_hmp-250",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: FN Herstal HMP-250 12.7 mm gun pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-pod price; rounds priced per usn_cal_05in. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "cft_f-16",
       "kind": "weapon",
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: F-16 Block 52+ conformal fuel tanks; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "chaff_dircm",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none: proposes Category=Ignore with blank prices",
-      "why": "DIRCM laser jammer emulated as a 9999-round chaff magazine on the AH-64E; not an expendable store, so Category=Ignore with blank prices.",
       "sources": []
     },
     {
@@ -809,46 +677,11 @@
       "sources": []
     },
     {
-      "target": "fr_canto",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "UAE AED 407M for MU90 and CANTO together, no split or quantities",
-      "why": "CANTO anti-torpedo decoy: no unit price published; the only figure found (UAE, AED 407M) combines MU90 and CANTO with no split or quantities. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "fr_damoncles",
       "kind": "weapon",
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: Damocles targeting pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "fr_e15",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "E15 (1960 French 550 mm heavyweight): no documented unit price; no era-matched priced comparator.",
-      "sources": []
-    },
-    {
-      "target": "fr_ngds_sealem_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "NGDS launcher SEALEM/SEALIR decoy round (France); no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "fr_sylena_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "SYLENA launcher SEALEM/SEALIR decoy round (France); no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },
@@ -867,60 +700,6 @@
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: Rafale 1,200 l class external fuel tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "ger_MASS_ATD_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "MASS ATD expendable acoustic torpedo decoy; no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "ger_MASS_omnitrap",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Rheinmetall MASS OmniTrap multispectral 81 mm decoy round; no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "ir_107mm_rocket",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Haseb-1 107mm rocket: no rocket entry in the catalog to map, and no public price could be read this run (web search budget exhausted, all fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 381 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        },
-        {
-          "title": "Tracker config.ini [WeaponCategories]",
-          "url": "file:mods-source/3807187341/systems/combatcosts/config.ini"
-        }
-      ]
-    },
-    {
-      "target": "it_canto",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "UAE AED 407M for MU90 and CANTO together, no split or quantities",
-      "why": "CANTO anti-torpedo decoy (same as fr_canto): no unit price published; UAE AED 407M figure combines MU90 and CANTO. Re-run: this session's web search allowance ran out and the source hosts were blocked (priced with fr_canto).",
-      "sources": [],
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked"
-    },
-    {
-      "target": "ita_canto-v",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "UAE AED 407M for MU90 and CANTO together, no split or quantities",
-      "why": "CANTO-V torpedo decoy (CONTRALTO-V); no unit price; the only known figure (UAE MU90+CANTO total) has no split. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },
@@ -1001,20 +780,6 @@
       "why": "Not priced: Triple ejector rack with 3 x Mk 20 Rockeye; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); TER family with usn_ter_mk82_3; empty-rack price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
-    },
-    {
-      "target": "knm_terne_shell",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "An unguided ASW rocket (RBU): the catalog prices none of its 26 RBU ids, and no public per-round price was found. Re-checked: Terne III unguided ASW round: no per-round price could be read (no web access this run), and the catalog prices no RBU round. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "knm_terne_shell.ini (mod 3491248180)",
-          "url": "file:mods-source/3491248180/ammunition/knm_terne_shell.ini"
-        }
-      ]
     },
     {
       "target": "nl_tank_685",
@@ -1112,24 +877,6 @@
       "why": "Not priced: Shenyang J-8F 800 l external fuel tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); J-8F tank family with plaaf_1400l_fueltank_new. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
-    },
-    {
-      "target": "plaaf_90-Ⅰ_rocket",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "90-I 90mm HEAT FFAR (NORINCO): no rocket entry in the catalog to map, and no public price could be read this run (web search budget exhausted, all fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3436170138 ammunition_names.ini line 57 (identity, corrected quote)",
-          "url": "file:mods-source/3436170138/language_en/ammunition_names.ini"
-        },
-        {
-          "title": "3436170138 plaaf_90-Ⅰ_rocket.ini",
-          "url": "file:mods-source/3436170138/ammunition/plaaf_90-Ⅰ_rocket.ini"
-        }
-      ]
     },
     {
       "target": "plaaf_hf-6",
@@ -1231,24 +978,6 @@
       "sources": []
     },
     {
-      "target": "plan_726_4_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Type 726-4 ship chaff round (PLAN), same item as 071_726_4_chaff; no unit price reachable. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "plan_726_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "PLAN Type 726 launcher chaff round; no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "plan_fqf-2500",
       "kind": "weapon",
       "decision": "left unknown",
@@ -1267,135 +996,11 @@
       ]
     },
     {
-      "target": "plan_ksb-2_dc",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Fictional KSB-2 115 kg aerial depth charge: no published price for the Mk 54 depth bomb or any Chinese depth charge was found, and the catalog prices no depth charge; a GP-bomb comparison would not be the same family.",
-      "sources": [
-        {
-          "title": "3775128499 English ammunition names",
-          "url": "file:mods-source/3775128499/language_en/ammunition_names.ini#L95"
-        },
-        {
-          "title": "plan_ksb-2_dc config",
-          "url": "file:mods-source/3775128499/ammunition/plan_ksb-2_dc.ini"
-        }
-      ]
-    },
-    {
-      "target": "plan_mss-01",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "MSS-01 submarine acoustic decoy: the catalog prices no MOSS or submarine decoy, and no public unit price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3775128499 ammunition_names.ini line 133 (identity)",
-          "url": "file:mods-source/3775128499/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "plan_mss-02",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "MSS-02 324mm mobile acoustic decoy: the catalog prices no MOSS or acoustic decoy, and no public unit price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3775128499 ammunition_names.ini line 135 (identity)",
-          "url": "file:mods-source/3775128499/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "plan_rbu2000",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "FQF-2000 173mm rocket depth charge: the catalog prices no unguided RBU round, and no public per-round price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3775128499 ammunition_names.ini line 63 (identity)",
-          "url": "file:mods-source/3775128499/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "plan_rgb-81",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "FQF-3200 Type 81 rocket depth charge: the catalog prices no unguided RBU round, and no public per-round price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3775128499 ammunition_names.ini line 62 (identity)",
-          "url": "file:mods-source/3775128499/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "plan_yu-12_air",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "The MU90 pair as a model donor: about 1,990,000 historical (2010) / 3,050,000 current",
-      "why": "Yu-12 (324 mm lightweight, air-dropped): donor MU90 price could not be verified; no other verified lightweight-torpedo price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "plan_yu-12_ship",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "The MU90 pair as a model donor: about 1,990,000 historical (2010) / 3,050,000 current",
-      "why": "Yu-12 (324 mm lightweight, ship-launched): donor MU90 price could not be verified. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "plan_yu-12a",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "The MU90 pair as a model donor: about 1,990,000 historical (2010) / 3,050,000 current",
-      "why": "Yu-12A (Yu-12 ASW/ATT variant): donor MU90 price could not be verified. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "plan_yu-5",
       "kind": "weapon",
       "decision": "refuted",
       "candidate": "Proposed: 1,680,000 historical (1990, GAO ADCAP search excerpt) / 4,220,000 current (Mk 48 Mod 7 FY2025) as a heavyweight-class model",
       "why": "Yu-5 (older Chinese wire-guided ASW heavyweight, improved Yu-3): no published price and no defensible priced comparator of its generation.",
-      "sources": []
-    },
-    {
-      "target": "plan_yu-7_air",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Yu-7 (Mk 46 Mod 2 licence derivative): no published price; Mk 46 comparator unpriced in this batch.",
-      "sources": []
-    },
-    {
-      "target": "plan_yu-7_ship",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Yu-7 (Mk 46 Mod 2 licence derivative): no published price; Mk 46 comparator unpriced in this batch.",
-      "sources": []
-    },
-    {
-      "target": "plan_yu-7c_ship",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Yu-7C (improved Yu-7, ~Mk 46 Mod 5): no published price; Mk 46 comparator unpriced in this batch.",
       "sources": []
     },
     {
@@ -1419,47 +1024,6 @@
           "url": "file:mods-source/_vanilla/SEST_RAAF_F-35A_JATM/aircraft/raaf_f-35a.ini#L317"
         }
       ]
-    },
-    {
-      "target": "rfn_m15at",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Paket-NK M15 anti-torpedo: no published price; no in-service Western equivalent. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "rfn_pk10_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "PK-10 120 mm ship decoy round (Russia); no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "rn_squid_shell",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "A Squid mortar bomb (RBU): the catalog prices no RBU or depth-charge round, and no per-round price was found. Re-checked: Squid mortar bomb: no per-round price could be read (no web access this run), and the catalog prices no RBU or depth-charge round. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "rn_squid_shell.ini (mod 3491248180)",
-          "url": "file:mods-source/3491248180/ammunition/rn_squid_shell.ini"
-        }
-      ]
-    },
-    {
-      "target": "rn_stingray_air",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "Norway's GBP 99M Sting Ray Mod 1 contract (no quantity); a GBP 1,000m programme total",
-      "why": "Sting Ray Mod 0: no unit price published; Norway's GBP 99M Mod 1 contract gives no quantity and the GBP 1,000m figure is a programme total. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
     },
     {
       "target": "sest_agr-30_pod",
@@ -1490,43 +1054,6 @@
         {
           "title": "Vanilla usn_lau-3a.ini",
           "url": "file:mods-source/_vanilla/original/ammunition/usn_lau-3a.ini"
-        }
-      ]
-    },
-    {
-      "target": "sest_aim-424",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none: keeps the mapping to the author's blank usn_aim-424",
-      "why": "The Navy has disclosed no price; the author's entry is explicitly unknown. Re-checked: AIM-424 MALICE: keeps the tracker author's explicitly unknown usn_aim-424 prices; no unit price has been disclosed or could be read; matching the AIM-174B's flight model is not cost evidence. Keep the mapping to the tracker author's explicitly blank usn_aim-424 ('price unknown'); no unit cost could be traced to a source read in this check.",
-      "sources": [
-        {
-          "title": "Tracker catalog weaponcosts.ini [usn_aim-424], lines 5825-5829",
-          "url": "file:mods-source/3807187341/systems/weaponcosts.ini"
-        },
-        {
-          "title": "Daily Caller, 'Is The Navy's New Malice Missile Another Example Of The Pentagon Buying Too Many Expensive Toys?' (25 Aug 2026)",
-          "url": "https://dailycaller.com/2026/08/25/malice-missile-us-navy"
-        },
-        {
-          "title": "SEST combat-costs mappings.json, committed HEAD",
-          "url": "file:integration/combat-costs/mappings.json"
-        },
-        {
-          "title": "Tracker catalog weaponcosts.ini [usn_aim-424], lines 5825-5829",
-          "url": "file:mods-source/3807187341/systems/weaponcosts.ini#L5825"
-        },
-        {
-          "title": "SEST combat-costs README",
-          "url": "file:docs/combat-costs/README.md"
-        },
-        {
-          "title": "Tracker catalog weaponcosts.ini [usn_aim-424], line 5826",
-          "url": "file:mods-source/3807187341/systems/weaponcosts.ini#L5826"
-        },
-        {
-          "title": "SEST sest_aim-424.ini at git HEAD",
-          "url": "file:integration/f-15ex-revamp/SEST_F-15EX_Revamp/ammunition/sest_aim-424.ini (git HEAD)"
         }
       ]
     },
@@ -1583,24 +1110,6 @@
       "why": "Not priced: Russian ECM jamming pod named 'L-004'; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
-    },
-    {
-      "target": "su_rgb-12",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "RBU-12000 rocket (mod text: 'RBU-12000 Smerch-2', 300mm; RBU-6000 template): the catalog prices no unguided RBU round, and no public per-round price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "3438479626 ammunition_names.ini line 21 (identity, corrected quote)",
-          "url": "file:mods-source/3438479626/language_en/ammunition_names.ini"
-        },
-        {
-          "title": "Vanilla ammunition_names.ini line 240 (Smerch-2 naming)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
     },
     {
       "target": "uav_mq-9_pod",
@@ -1679,15 +1188,6 @@
       "sources": []
     },
     {
-      "target": "usaf_cbu-24",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "CBU-24 cluster bomb (SUU-30 dispenser, BLU-26 bomblets; vanilla FOCDate 1965): no unit price from an authoritative publisher, and the tracker catalog has no cluster-bomb entry. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "usaf_gbu-54_double",
       "kind": "weapon",
       "decision": "left unknown",
@@ -1702,24 +1202,6 @@
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: AN/AAQ-28 Litening targeting pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); Litening family. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usaf_pave_spike",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: AN/AVQ-23 Pave Spike laser designator pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usaf_tank_150_f-5",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: F-5 150 US gal drop tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },
@@ -1760,15 +1242,6 @@
       "sources": []
     },
     {
-      "target": "usaf_tank_610_f-15",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: F-15 610 US gal external tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "usmc_25mm_gunpod",
       "kind": "weapon",
       "decision": "left unknown",
@@ -1792,60 +1265,6 @@
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: AV-8B 871 l drop tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); AV-8B tank family. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_adc_mk1_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "ADC Mk 1 acoustic torpedo decoy (stock); no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_adc_mk2_mod3_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "ADC Mk 2 Mod 3 3-inch submarine torpedo decoy (2007); no unit price reachable this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_adc_mk2_mod4_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "ADC Mk 2 Mod 4 3-inch surface-ship hand-launched torpedo decoy; no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_adc_mk2_mod5_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "ADC Mk 2 Mod 5 3-inch submarine torpedo decoy (ICL-launched); no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_adc_mk2_mod7_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "ADC Mk 2 Mod 7 3-inch torpedo decoy (thermal lithium battery); no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_adc_mk2_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "ADC Mk 2 Mod 0 acoustic torpedo decoy; no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },
@@ -1877,23 +1296,6 @@
       "sources": []
     },
     {
-      "target": "usn_aim-424",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "The tracker author's own catalog entry is explicitly blank ('; AIM-424 | price unknown'); no unit cost could be traced to a source read in this check.",
-      "sources": [
-        {
-          "title": "Tracker catalog weaponcosts.ini [usn_aim-424], line 5826",
-          "url": "file:mods-source/3807187341/systems/weaponcosts.ini#L5826"
-        },
-        {
-          "title": "usn_aim-424 name (mod 3606774881)",
-          "url": "file:mods-source/3606774881/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
       "target": "usn_bru-61a",
       "kind": "weapon",
       "decision": "left unknown",
@@ -1908,15 +1310,6 @@
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: BRU-61/A four-place carriage with 4 x usn_gbu-39_10 SDB; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); BRU-61/A family; empty-rack price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_d-704",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: D-704 300 US gal buddy aerial-refuelling store; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },
@@ -1939,145 +1332,11 @@
       "sources": []
     },
     {
-      "target": "usn_gbu-16",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "4,225 historical / 24,830 current: the midpoint of the shipped GBU-12D pair and the refuted GBU-10 model",
-      "why": "GBU-16 Paveway II (Mk 83 + Paveway II kit, vanilla FOCDate 1977): no GBU-16 price found; the proposed midpoint rests on the refuted GBU-10 model.",
-      "sources": []
-    },
-    {
-      "target": "usn_hydra",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Hydra 70 2.75in rocket: no unguided rocket in the catalog (APKWS guidedrocket is a guided round, not a proxy), and the US Army budget unit price could not be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 373 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        },
-        {
-          "title": "WebFetch result in this check (network evidence)",
-          "url": "https://www.asafm.army.mil/Budget-Materials/"
-        }
-      ]
-    },
-    {
-      "target": "usn_lau-10a",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: LAU-10/A 4-tube 5 in Zuni rocket launcher; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-launcher price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_lau-3a",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: LAU-3/A 19-tube 2.75 in rocket launcher; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); 19-tube 2.75 in family (LAU-61 class). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "usn_lau-3a_APKWS",
       "kind": "weapon",
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: 19-tube 2.75 in launcher loaded with APKWS; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); 19-tube 2.75 in family. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_lau-68",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: LAU-68 7-tube 2.75 in rocket launcher; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); 7-tube 2.75 in family. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_LEAD_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "LEAD Mk 36-launched expendable acoustic torpedo decoy (1997); no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_mk-82_snakeye",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "The usn_mk-82 pair: 440 historical (1960) / 4,000 current",
-      "why": "Mk 82 Snakeye (Mk 82 with Mk 15 retarding fins, vanilla FOCDate 1960): depends entirely on the unverifiable Mk 82 donor price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_mk182_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "SRBOC Mk 182 chaff / Mk 186 TORCH IR round (combined); no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_mk214_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Sea Gnat Mk 214 chaff / Mk 245 GIANT IR round (combined); no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_mk216_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Sea Gnat Mk 216 distraction chaff round; no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_moss",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Mk 57 MOSS submarine simulator: the catalog prices no MOSS, and no Navy budget unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 466 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        },
-        {
-          "title": "Vanilla usn_moss.ini",
-          "url": "file:mods-source/_vanilla/original/ammunition/usn_moss.ini"
-        }
-      ]
-    },
-    {
-      "target": "usn_rockeye",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Mk 20 Rockeye II anti-armour cluster bomb (mod 3395022688 file; vanilla FOCDate 1968): no authoritative unit price found; no cluster-bomb entry in the tracker catalog. Re-run: this session's web search allowance ran out.",
-      "rerun": "this session's web search allowance ran out",
-      "sources": []
-    },
-    {
-      "target": "usn_rr144_chaff",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Stock generic chaff round (id usn_rr144, ship-carried in SEST); no per-round price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },
@@ -2089,20 +1348,6 @@
       "why": "Not priced: SH-60/MH-60 auxiliary external fuel tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
-    },
-    {
-      "target": "usn_ssq-47",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "A sonobuoy: the catalog prices none of its 64 Sonobuoy ids. Re-checked: AN/SSQ-47 sonobuoy: no per-unit price could be read (no web access this run); the catalog prices no sonobuoy. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "usn_ssq-47.ini (mod 3628203171)",
-          "url": "file:mods-source/3628203171/ammunition/usn_ssq-47.ini"
-        }
-      ]
     },
     {
       "target": "usn_tank_1200_f-18",
@@ -2123,24 +1368,6 @@
       ]
     },
     {
-      "target": "usn_tank_267_f-14",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: F-14 267 US gal (1,010 l) external tanks; this stock store is a PAIR of tanks drawn as one model (Fuel=1636, file comment 'model consists of 2 fueltanks, so fuel is doubled'), so any future price must be for two tanks; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_tank_60gal_sh-2",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: SH-2 60 US gal-class auxiliary tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "usn_tank_610_f-18",
       "kind": "weapon",
       "decision": "left unknown",
@@ -2151,355 +1378,6 @@
         {
           "title": "usn_tank_610_f-18.ini (US Naval Aviation 3737267013)",
           "url": "file:mods-source/3737267013/ammunition/usn_tank_610_f-18.ini"
-        }
-      ]
-    },
-    {
-      "target": "usn_ter_mk82_3",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: TER-9/A-type triple ejector rack with 3 x Mk 82; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); TER family with jp_ter_rockeye_3; empty-rack price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "usn_zuni",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Zuni 5in rocket: no unguided rocket in the catalog to map, and no public unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla usn_zuni.ini",
-          "url": "file:mods-source/_vanilla/original/ammunition/usn_zuni.ini"
-        },
-        {
-          "title": "Vanilla ammunition_names.ini line 372 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_65-76",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "No published unit or contract price found for the 65-76 or for any current 650 mm successor; the 533 mm UET-1 contract is not a defensible proxy for a 650 mm weapon. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_apk-9",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: APK-9 data-link pod for the Kh-59M; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_at-2",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "No published unit or contract price found for the AT-2 or a current Russian air-dropped successor; the submarine-launched UET-1 is not a defensible proxy. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_b8m-1",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: B-8M1 20-tube 80 mm S-8 rocket pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-pod price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_dc_shell",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "BB-1 depth charge: the catalog prices no depth charge or RBU round, and no public per-unit price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla wp_dc_shell.ini",
-          "url": "file:mods-source/_vanilla/original/ammunition/wp_dc_shell.ini"
-        },
-        {
-          "title": "Vanilla ammunition_names.ini line 490",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_fab-1500_m54",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "2,834 historical / 25,946 current: the usn_mk-84 pair scaled by mass",
-      "why": "FAB-1500 M-54 Soviet 1,500 kg HE bomb: the mass-scaled Mk 84 model rests on an unverifiable donor price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fab-250",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "411.6 historical / 3,768 current: the usn_mk-82 pair scaled by mass",
-      "why": "FAB-250 M-62 Soviet 250 kg HE bomb (game mass 227 kg): the mass-scaled Mk 82 model rests on an unverifiable donor price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fab-3000_m54",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "5,668.5 historical / 51,892 current: the usn_mk-84 pair scaled by mass",
-      "why": "FAB-3000 M-54 Soviet 3,000 kg HE bomb: the mass-scaled Mk 84 model rests on an unverifiable donor price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fab-500",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "906.5 historical / 8,299 current: the usn_mk-82 pair scaled by mass",
-      "why": "FAB-500 M-62 Soviet 500 kg HE bomb: the mass-scaled Mk 82 model rests on an unverifiable donor price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fantasmagoria",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: L-080 Fantasmagoria ARM targeting / ESM pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fueltank3000_w",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Soviet PTB-3000 wing drop tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fueltank400_w",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Soviet PTB-400 wing drop tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fueltank800_f",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Soviet PTB-800 fuselage drop tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); same family as wp_fueltank800_w. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_fueltank800_w",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Soviet PTB-800 wing drop tank; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); same family as wp_fueltank800_f. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_grad",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "122mm M-21OF Grad rocket: no rocket entry in the catalog to map, and no public unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 385 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_mg-44",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "MG-44 Korund submarine simulator: the catalog prices no MOSS (usn_moss also unpriced), and no public unit price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 468 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_noisemaker",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Stock Soviet-type submarine acoustic noisemaker; no unit price reachable this run. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_plab-100",
-      "kind": "weapon",
-      "decision": "refuted",
-      "candidate": "181.3 historical / 1,660 current: the usn_mk-82 pair scaled by mass",
-      "why": "PLAB-100 Soviet 100 kg anti-submarine depth bomb (Type=AirDepthCharge): the mass-scaled Mk 82 model rests on an unverifiable donor price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_pod_delta_fcr",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Delta-NG radio-command guidance pod for Kh-23; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_pod_rfk-t_vrecon",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: RFK-T visual reconnaissance camera pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_pod_tangazh_elint",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: Tangazh ELINT pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_rbk-250",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "RBK-250 Soviet cluster bomb (game mass 273 kg): no Soviet/Russian or comparable cluster-bomb unit price from an authoritative publisher; no cluster entry in the tracker catalog. Re-run: this session's web search allowance ran out.",
-      "rerun": "this session's web search allowance ran out",
-      "sources": []
-    },
-    {
-      "target": "wp_rgb-10",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "RGB-10 for RBU-1000: the catalog prices no unguided RBU round, and no public per-round price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 237 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_rgb-60",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "RGB-60 for RBU-6000: the catalog prices no unguided RBU round, and no public per-round price could be read this run. Re-run: the source hosts were blocked.",
-      "rerun": "the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 240 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_rn-40",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "RN-40 nuclear gravity bomb (Su-30SM2 mod 3762023575; file comment 'PLA KB-1 Nuke Bomb'): warhead cost unpublished; the tracker catalog has no nuclear gravity-bomb entry.",
-      "sources": []
-    },
-    {
-      "target": "wp_s-24",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "S-24 240mm rocket: no rocket entry in the catalog to map, and no public unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla ammunition_names.ini line 377 (identity)",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_s-25",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "S-25-O heavy rocket: no rocket entry in the catalog to map, and no public unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla wp_s-25.ini",
-          "url": "file:mods-source/_vanilla/original/ammunition/wp_s-25.ini"
-        },
-        {
-          "title": "Vanilla ammunition_names.ini line 378",
-          "url": "file:mods-source/_vanilla/original/language_en/ammunition_names.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_s-25_pod",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: O-25 single launch tube for the S-25 240 mm rocket; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); the tube is expended with the round in service; consider pricing with wp_s-25. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_s-5",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "S-5KO 57mm rocket: no rocket entry in the catalog to map, and no public unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla wp_s-5.ini",
-          "url": "file:mods-source/_vanilla/original/ammunition/wp_s-5.ini"
-        }
-      ]
-    },
-    {
-      "target": "wp_s-8",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "S-8KOM 80mm rocket: no rocket entry in the catalog to map, and no public unit price could be read this run (web search budget exhausted, fetches blocked). Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": [
-        {
-          "title": "Vanilla wp_s-8.ini",
-          "url": "file:mods-source/_vanilla/original/ammunition/wp_s-8.ini"
         }
       ]
     },
@@ -2531,54 +1409,11 @@
       "sources": []
     },
     {
-      "target": "wp_ua",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none: proposes Category=Ignore with no price",
-      "why": "Not a store: an empty BDZ-UMK2-B pylon adaptor used only to add station mass on the MiG-23; propose Category=Ignore with no price.",
-      "sources": []
-    },
-    {
-      "target": "wp_ub-16-57KV",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: UB-16-57KV 16-tube 57 mm S-5 rocket pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); same pod family as wp_ub-16-57UM. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_ub-16-57UM",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: UB-16-57UM 16-tube 57 mm S-5 rocket pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); same pod family as wp_ub-16-57KV. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
       "target": "wp_ub-32",
       "kind": "weapon",
       "decision": "left unknown",
       "candidate": "none",
       "why": "Not priced: UB-32 32-tube 57 mm S-5 rocket pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-pod price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
-      "rerun": "this session's web search allowance ran out and the source hosts were blocked",
-      "sources": []
-    },
-    {
-      "target": "wp_umgt-1",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "No published unit or export price found for the UMGT-1 or a comparable 400 mm air-dropped torpedo.",
-      "sources": []
-    },
-    {
-      "target": "wp_upk_23-250",
-      "kind": "weapon",
-      "decision": "left unknown",
-      "candidate": "none",
-      "why": "Not priced: UPK-23-250 23 mm GSh-23L gun pod; no tracker entry for it or its family, and no unit price could be read on 2026-10-23 (web search budget spent, fetch hosts blocked); empty-pod price. Re-run: this session's web search allowance ran out and the source hosts were blocked.",
       "rerun": "this session's web search allowance ran out and the source hosts were blocked",
       "sources": []
     },

@@ -84,7 +84,9 @@ MISSION = dict(
         # The charter and the Wedgetail 190 NM from the Heads on 320; the
         # Triton above; the force on the track; the fighters' cockpits and
         # the Poseidon's on the Williamtown side; the carrier 240 NM
-        # south-east with its flight 150 NM out routed onto the track;
+        # south-east with its J-15 pair 155 NM out routed onto the track and
+        # the J-15D, whose anti-ship missiles reach 156 NM, 180 NM out behind
+        # it;
         # the airliners on the real route, the ships under it.
         "relief": S(-36.60, 153.30, "Relief 21", heading=320, alt=35000),
         "aew": S(-36.35, 152.95, "Wedgetail 06", heading=320, alt=32000),
@@ -100,6 +102,7 @@ MISSION = dict(
         "tanker": S(-33.50, 152.50, "Tanker track", heading=135, alt=26000),
         "red_cv": S(-39.30, 155.60, "Carrier group", heading=320),
         "red_air": S(-38.00, 154.60, "Strike flight", heading=320, alt=25000),
+        "red_ew": S(-38.30, 154.92, "J-15D", heading=320, alt=25000),
         "red_helo": S(-39.10, 155.40, "Ka-31 orbit", heading=320, alt=9000),
         "airliner1": S(-35.20, 152.30, "Sydney-Auckland", heading=110, alt=37000),
         "airliner2": S(-36.30, 153.60, "Auckland-Sydney", heading=300, alt=36000),
@@ -146,7 +149,7 @@ MISSION = dict(
         U("red", "type-003-004-maneuverwarfare", "plan_j-15", "red_air",
           name="Flying Shark 42", loadout="AirToAir",
           route=[(-36.60, 153.30, 25000), (-34.60, 152.10, 25000)], telegraph=3),
-        U("red", "type-003-004-maneuverwarfare", "plan_j-15d", "red_air",
+        U("red", "type-003-004-maneuverwarfare", "plan_j-15d", "red_ew",
           name="Flying Shark 43", loadout="AntiShip",
           route=[(-36.00, 152.50, 20000)], telegraph=3),
         U("red", "modern-plan-systems", "plan_ka-31", "red_helo", name="Ka-31 eye",

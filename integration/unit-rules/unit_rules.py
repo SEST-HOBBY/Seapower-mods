@@ -33,20 +33,36 @@ rule is applied two ways:
 A rule never overrides an author's own choice: a key the author sets (even to
 False) is left alone, and a unit outside the rule's scope is left alone.
 
-THE GAME'S MERGE, AS MODELLED HERE (Seapower-Scripts 261216 IniHandler.open,
-read 19 Dec 2026 for the loadout merge; LoadoutMergeRules.cs says the same):
+THE GAME'S MERGE, AS MODELLED HERE (SeaPower.IniHandler, read in the game's
+own code for builds 261216 and 261116 on 22 Dec 2026; the two agree on
+everything below):
 
   * Layers are the Mod Manager list, top first, then the game's own files.
     A whole file comes from the top layer that has it.
-  * Every layer's "#!extend <path>" files are read first, top layer first,
-    then the winning whole file, then its "#!prepend" files. Each key keeps
-    the FIRST value it meets, so a patch sets only the keys it names.
-  * An "#!alias <target>" file is read on top of its target's winning whole
-    file as shipped: patches on the alias path apply, patches on the target
-    path do not reach it. So a patch must name the alias path itself, and is
-    worked out here on the alias file's merged view (its target's launchers
-    included).
-  * A line is cut at "//" or "#"; ";" starts a comment only at line start.
+  * Every .ini of every layer, in any folder, is scanned for patch lines in
+    its header (the lines before its first section): "#!extend a, b" and
+    "#!prepend a, b" each name one or more files, by their path inside a
+    layer.
+  * A unit is read in this order, and each key keeps the FIRST value it
+    meets: its "#!extend" files (top layer first), the winning whole file,
+    the files its header names with "#!copy" (and theirs), its "#!prepend"
+    files, then the target of every "#!alias" line met on the way (and that
+    target's own alias targets). So a patch sets only the keys it names, and
+    a prepend file only fills in what the unit's own files leave out, though
+    it still comes before an alias target.
+  * A copy source or alias target is read as shipped: the winning whole file
+    alone. Patches on the target's path do not reach the unit that builds on
+    it, so a patch must name the unit's own path, and is worked out here on
+    the unit's merged view (its target's launchers included).
+  * A section named twice in one file is read once: the second is ignored,
+    unless a file read earlier (a patch) already opened that section, in
+    which case both are laid onto it. A header whose name starts with a
+    space, "=", "-" or "*" is decoration, and the keys under it are dropped.
+  * A "#!repeat name=1-4 ... #!end" block is stamped out before reading.
+  * A line is cut at "//" or "#"; ";" starts a comment only at line start
+    (build 261116 also cuts at ";" inside a line).
+  * Not modelled: the container-grid and animation templates the game
+    expands after reading (they add Container and animation keys only).
 
 GSCO (owner's 30 Nov directive): the rule file is versioned, deterministic data
 (format mno-unit-rules/1) with no Sea Power code in it; only the merge model
@@ -70,8 +86,11 @@ RULES_FILE = Path(__file__).resolve().parent / "rules.json"
 FORMAT = "mno-unit-rules/1"
 CODEC = dict(encoding="utf-8", errors="surrogateescape")
 
-_DIRECTIVE = re.compile(r"^\ufeff?\s*#!(extend|alias|prepend|copy)\s+(\S.*?)\s*$", re.I)
-_SECTION = re.compile(r"^\[([^\]]+)\]")
+_GAME_SECTION = re.compile(r"^\[(.+)\]")      # the game's own pattern: up to the last "]"
+_DECORATION = re.compile(r"^[ =\-*]")
+_COMMENT = re.compile(r"^(//|#|;)")
+_RANGE = re.compile(r"^(\d+)-(\d+)$")
+_NEWLINE = re.compile(r"\r\n|\n|\r")
 
 
 # ---------------------------------------------------------------- ini reading
@@ -87,34 +106,154 @@ def strip_comment(line):
     return "" if s.startswith(";") else s
 
 
+def lines_of(text):
+    """A file's lines as the game gets them (no byte order mark)."""
+    return _NEWLINE.split(text.lstrip("\ufeff"))
+
+
+def _targets(rest):
+    return [t for t in (part.strip().replace("\\", "/") for part in rest.split(",")) if t]
+
+
+def header(text):
+    """(extend targets, prepend targets, copy sources) named in a file's
+    header, the lines before its first section, as the game scans them."""
+    extend, prepend, copy = [], [], []
+    for raw in lines_of(text):
+        t = raw.strip()
+        if t.startswith("["):
+            break
+        if t[:6].lower() == "#!copy" and (len(t) == 6 or t[6].isspace()):
+            copy += _targets(t[6:])
+        elif t.startswith("#!prepend"):
+            prepend += [x for x in _targets(t.replace("#!prepend", "")) if x not in prepend]
+        elif t.startswith("#!extend"):
+            extend += [x for x in _targets(t.replace("#!extend", "")) if x not in extend]
+    return extend, prepend, copy
+
+
+def aliases(text):
+    """The target of every "#!alias" line of a file, in file order. The game
+    takes them from any line, not only the header."""
+    out = []
+    for raw in lines_of(text):
+        t = raw.strip()
+        if t.startswith("#!alias"):
+            target = t.replace("#!alias", "").strip().replace("\\", "/")
+            if target and target not in out:
+                out.append(target)
+    return out
+
+
 def directive(text):
-    """("extend"|"alias"|"prepend"|"copy", target) from a file's first line, or (None, None)."""
-    first = text.split("\n", 1)[0]
-    m = _DIRECTIVE.match(first)
-    if not m:
-        return None, None
-    return m.group(1).lower(), m.group(2).strip().replace("\\", "/")
+    """("extend"|"prepend"|"alias"|"copy", first target) for a file, or (None, None)."""
+    extend, prepend, copy = header(text)
+    if extend:
+        return "extend", extend[0]
+    if prepend:
+        return "prepend", prepend[0]
+    alias = aliases(text)
+    if alias:
+        return "alias", alias[0]
+    if copy:
+        return "copy", copy[0]
+    return None, None
+
+
+def expand_repeats(lines):
+    """Stamp out "#!repeat name=from-to|name=a|b ... #!end" blocks as the game does."""
+    out, block, variables, count = [], None, None, 0
+    for raw in lines:
+        t = raw.strip()
+        if t.startswith("#!repeat"):
+            if block is not None:
+                continue                      # nested: the game logs it and goes on
+            block, variables, count = [], [], 1
+            for arg in t[len("#!repeat"):].replace("\t", " ").split(" "):
+                i = arg.find("=")
+                if i <= 0:
+                    continue
+                m = _RANGE.match(arg[i + 1:])
+                if m:
+                    lo, hi = int(m.group(1)), int(m.group(2))
+                    step = 1 if hi >= lo else -1
+                    values = [str(lo + k * step) for k in range((hi - lo) * step + 1)]
+                else:
+                    values = arg[i + 1:].split("|")
+                if len(values) > count:
+                    count = len(values)
+                variables.append(("{" + arg[:i] + "}", values))
+        elif t.startswith("#!end"):
+            if block is None:
+                continue
+            for n in range(count):
+                for line in block:
+                    for token, values in variables:
+                        line = line.replace(token, values[min(n, len(values) - 1)])
+                    out.append(line)
+            block = variables = None
+        elif block is not None:
+            block.append(raw)
+        else:
+            out.append(raw)
+    return out                                # a block without #!end is discarded
+
+
+def blocks(text):
+    """One file as the game reads it: [(section, [(key, value), ...]), ...] in
+    file order, a section once for each time the file names it. Keys outside
+    a section, or under a decoration header, are dropped."""
+    out, cur = [], None
+    for raw in expand_repeats(lines_of(text)):
+        t = raw.strip()
+        if _COMMENT.match(t):
+            continue
+        for mark in ("//", "#"):
+            i = t.find(mark)
+            if i >= 0:
+                t = t[:i]
+        t = t.strip()
+        m = _GAME_SECTION.match(t)
+        if m:
+            if _DECORATION.match(m.group(1)):
+                cur = None
+            else:
+                cur = []
+                out.append((m.group(1), cur))
+            continue
+        if cur is None:
+            continue
+        parts = t.split("=")
+        if len(parts) >= 2:
+            cur.append((parts[0].strip(), "=".join(x.strip() for x in parts[1:])))
+    return out
+
+
+def read_into(ini, file_blocks):
+    """Lay one file onto what was read before it: a key keeps its first value
+    (key names without regard to case), and a section this file opens is read
+    once, however often the file names it."""
+    opened = set()
+    for name, pairs in file_blocks:
+        if name in opened:
+            continue
+        if name in ini:
+            sec = ini[name]
+        else:
+            sec = ini[name] = OrderedDict()
+            opened.add(name)
+        have = {k.lower() for k in sec}
+        for k, v in pairs:
+            if k.lower() not in have:
+                have.add(k.lower())
+                sec[k] = v
+    return ini
 
 
 def parse(text):
-    """OrderedDict section -> OrderedDict key -> value. Within one file the
-    first value of a key is kept, as the game keeps it across files."""
-    out = OrderedDict()
-    cur = None
-    for raw in text.splitlines():
-        if raw.lstrip().startswith("#!"):
-            continue
-        line = strip_comment(raw)
-        if not line:
-            continue
-        m = _SECTION.match(line)
-        if m:
-            cur = out.setdefault(m.group(1).strip(), OrderedDict())
-            continue
-        if cur is not None and "=" in line:
-            k, v = line.split("=", 1)
-            cur.setdefault(k.strip(), v.strip())
-    return out
+    """OrderedDict section -> OrderedDict key -> value for one file read on
+    its own, by the game's rules (read_into)."""
+    return read_into(OrderedDict(), blocks(text))
 
 
 def read(path):
@@ -151,28 +290,53 @@ class Layers:
                 self.layers.append((tok, mods / tok))
         self.layers.append((VANILLA, mods / VANILLA / "original"))
         self._whole = {}      # rel.lower() -> (token, path, rel as spelt) of the top whole file
-        self._extends = {}    # rel.lower() -> [path, ...] top layer first
+        self._extends = {}    # target.lower() -> [path, ...] top layer first
         self._prepends = {}
+        self._text = {}
         self._parsed = {}
+        self._blocks = {}
         for token, base in self.layers:
-            for sub in self.UNIT_DIRS:
-                d = base / sub
-                if not d.is_dir():
-                    continue
-                for f in sorted(d.glob("*.ini")):
-                    text = read(f)
-                    kind, target = directive(text)
-                    if kind == "extend":
-                        self._extends.setdefault(target.lower(), []).append(f)
-                    elif kind == "prepend":
-                        self._prepends.setdefault(target.lower(), []).append(f)
-                    elif not sub.endswith("_overwrite"):
-                        rel = f"{sub}/{f.name}"
-                        self._whole.setdefault(rel.lower(), (token, f, rel))
+            if not base.is_dir():
+                continue
+            # The game scans every .ini of a layer for patch lines, in any folder.
+            for f in sorted(base.rglob("*.ini"), key=lambda q: q.relative_to(base).as_posix().lower()):
+                extend, prepend, _copy = header(self._head(f))
+                for registry, targets in ((self._extends, extend), (self._prepends, prepend)):
+                    for target in targets:
+                        files = registry.setdefault(target.lower(), [])
+                        if f not in files:
+                            files.append(f)
+                sub = f.parent.name
+                if f.parent.parent == base and sub in self.UNIT_DIRS and not sub.endswith("_overwrite") \
+                        and not extend and not prepend:
+                    rel = f"{sub}/{f.name}"
+                    self._whole.setdefault(rel.lower(), (token, f, rel))
+
+    @staticmethod
+    def _head(path):
+        """A file's header only: the lines up to its first section."""
+        out = []
+        with open(path, **CODEC) as fh:
+            for line in fh:
+                out.append(line)
+                if line.strip().startswith("["):
+                    break
+        return "".join(out)
+
+    def _t(self, path):
+        if path not in self._text:
+            self._text[path] = read(path)
+        return self._text[path]
+
+    def _b(self, path):
+        if path not in self._blocks:
+            self._blocks[path] = blocks(self._t(path))
+        return self._blocks[path]
 
     def _p(self, path):
+        """One file read on its own."""
         if path not in self._parsed:
-            self._parsed[path] = parse(read(path))
+            self._parsed[path] = read_into(OrderedDict(), self._b(path))
         return self._parsed[path]
 
     def whole(self, rel):
@@ -185,43 +349,76 @@ class Layers:
                       if fnmatch.fnmatch(rel.lower(), pattern.lower()))
 
     def patches_on(self, rel):
-        return list(self._extends.get(rel.lower(), ()))
-
-    def merged(self, rel, _depth=0):
-        """What the game reads for `rel`: patches, the winning file (an alias
-        file on top of its target as shipped), then prepends; first value wins."""
+        """The #!extend files on a unit's own path, top layer first."""
         hit = self.whole(rel)
-        if not hit or _depth > 8:
-            return None
-        sources = [self._p(p) for p in self._extends.get(rel.lower(), ())]
-        sources.append(self._p(hit[1]))
-        kind, target = directive(read(hit[1]))
-        if kind == "alias":
-            base = self.whole(target)
-            if base:
-                sources.append(self._as_shipped(target, _depth + 1))
-        sources += [self._p(p) for p in self._prepends.get(rel.lower(), ())]
-        return combine(sources)
+        return [f for f in self._extends.get(rel.lower(), ()) if not hit or f != hit[1]]
 
-    def _as_shipped(self, rel, depth):
+    def prepends_on(self, rel):
+        hit = self.whole(rel)
+        return [f for f in self._prepends.get(rel.lower(), ()) if not hit or f != hit[1]]
+
+    def copies_of(self, rel):
+        """The whole files a unit's header copies from (#!copy), and theirs, in the game's order."""
         hit = self.whole(rel)
         if not hit:
-            return OrderedDict()
-        own = self._p(hit[1])
-        kind, target = directive(read(hit[1]))
-        if kind == "alias" and depth <= 8:
-            return combine([own, self._as_shipped(target, depth + 1)])
-        return own
+            return []
+        names, out, seen, i = list(header(self._t(hit[1]))[2]), [], set(), 0
+        while i < len(names):
+            name = names[i]
+            i += 1
+            if name.lower() in seen:
+                continue
+            seen.add(name.lower())
+            source = self.whole(name)
+            if not source or source[1] == hit[1]:
+                continue
+            out.append(source[1])
+            names += header(self._t(source[1]))[2]
+        return out
 
+    def builds_on(self, rel):
+        """The units this one takes content from as shipped (#!copy sources and
+        #!alias targets, followed through), by their relative path."""
+        out, queue = [], [rel]
+        while queue:
+            hit = self.whole(queue.pop(0))
+            if not hit:
+                continue
+            for name in header(self._t(hit[1]))[2] + aliases(self._t(hit[1])):
+                target = self.whole(name)
+                if target and target[2].lower() != rel.lower() and target[2] not in out:
+                    out.append(target[2])
+                    queue.append(target[2])
+        return out
 
-def combine(sources):
-    out = OrderedDict()
-    for src in sources:
-        for sec, kv in src.items():
-            dst = out.setdefault(sec, OrderedDict())
-            for k, v in kv.items():
-                dst.setdefault(k, v)
-    return out
+    def merged(self, rel):
+        """What the game reads for `rel`: its patches, the winning file, the
+        files that one copies, its prepends, then every alias target met on
+        the way, each as shipped; first value wins."""
+        hit = self.whole(rel)
+        if not hit:
+            return None
+        ini, queue, queued = OrderedDict(), [], []
+
+        def feed(path):
+            read_into(ini, self._b(path))
+            for target in aliases(self._t(path)):
+                if target not in queued:
+                    queued.append(target)
+                    queue.append(target)
+
+        for f in self.patches_on(rel):
+            feed(f)
+        feed(hit[1])
+        for f in self.copies_of(rel):
+            feed(f)
+        for f in self.prepends_on(rel):
+            feed(f)
+        while queue:
+            target = self.whole(queue.pop(0))
+            if target:
+                feed(target[1])
+        return ini
 
 
 # ---------------------------------------------------------------- the rules
@@ -254,8 +451,8 @@ def service_end(layers, rel):
             if years:
                 return max(years)
         hit = layers.whole(rel)
-        kind, target = directive(read(hit[1])) if hit else (None, None)
-        rel = target if kind == "alias" else None
+        targets = aliases(read(hit[1])) if hit else []
+        rel = targets[0] if targets else None
     return None
 
 
@@ -307,7 +504,7 @@ def own_lists(layers, rel, section, key):
     hit = layers.whole(rel)
     if not hit:
         return []
-    files = layers.patches_on(rel) + [hit[1]] + list(layers._prepends.get(rel.lower(), ()))
+    files = layers.patches_on(rel) + [hit[1]] + layers.prepends_on(rel)
     out = []
     for f in files:
         for sec, kv in layers._p(f).items():

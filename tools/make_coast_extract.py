@@ -19,6 +19,7 @@ it would be remade.
 
     python3 tools/make_coast_extract.py            # the southern theatre
     python3 tools/make_coast_extract.py --box W S E N --name other --tol 0.006
+    python3 tools/make_coast_extract.py --box W S E N --name other --dir integration/generated-forces/geo
 """
 import argparse
 import json
@@ -99,6 +100,8 @@ def main():
     ap.add_argument("--name", default="southern_theatre_coast")
     ap.add_argument("--tol", type=float, default=0.006,
                     help="simplification tolerance in degrees (0.006 is ~0.35 NM)")
+    ap.add_argument("--dir", type=Path, default=OUT_DIR,
+                    help="folder to write to (default: the campaign builder's geo/)")
     args = ap.parse_args()
     box = tuple(args.box)
     geo = briefing_maps.layers(fetch=True)
@@ -130,8 +133,9 @@ def main():
         note="Outer rings clipped to the box and simplified; holes (lakes) dropped. "
              "Made by tools/make_coast_extract.py.",
         layers=source, rings=rings)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"{args.name}.json"
+    out_dir = args.dir.resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"{args.name}.json"
     out.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
     pts = sum(len(r) for r in rings)
     print(f"wrote {out.relative_to(ROOT)}: {len(rings)} rings, {pts} points, "

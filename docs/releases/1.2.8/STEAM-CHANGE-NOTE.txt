@@ -1,0 +1,11 @@
+Modern Naval Operations 1.2.8 | Side choice back, airfields ready before the mission, F-15EX wheels
+- Global Command Operations: a new campaign lets you choose Blue or Red again, as Theatre Commander or in a career. Dynamic Campaign Mod 1.0.7 had taken that away.
+- The start window's map moves (drag), zooms (mouse wheel) and goes back (right-click). Each strength and flaw of your officer has a line that says what it tells; they are for the story only.
+- Campaign missions: Air Ops on the mission's card lists the aircraft the mission gives your airfields. Choose loadouts and have flights ready when the mission starts. Ready nothing and it starts as before.
+- F-15EX, F-15E, F-104 and others: the main wheels no longer circle their legs while taxiing or stand out after take-off. The MQ-25 Stingray mod turned them by mistake; it now turns only its own.
+- Goes with MNO Loader 1.2.2, which brings five more code mods back on the stable Public Beta: Ghost Shark's editor and four of the JMSDF Fleet.
+- Keel asks you once to Trust the changed MNO Loader. If the question is not on the main menu, close the News window and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+- If MNO Loader does not finish during a start, the main menu says so. Start the game again then.
+- Four figures taken out that came from a source about another type: AV-8A wing span (two aircraft), Torped 45 and Korean HARM II warheads. The authors' own values are back.
+- Prices for the new units of THE REDFOR MOD (Smerch, Uragan-1M, Geran-1, infantry with RPG-7) and the Spanish F-104G's new drop tanks.
+- The load order and Required Items are unchanged.

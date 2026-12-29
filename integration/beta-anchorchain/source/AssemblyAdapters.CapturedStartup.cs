@@ -25,19 +25,28 @@ public static partial class BetaAssemblyPolicy
     // AC pack 15 Dec 2026 (Workshop 3784474738).
     internal const string Missile1215Hash = "3b1183208a9b6276e44b09b571393595f5521b2b4d1aadaa21fd203baddd3a52";
     internal const string TestRange1215Hash = "4bf019e53538f4a5a0fb0e24add81ce6ea9555c6201a3fdff5bc4a9876c277ab";
+    // AC pack 26 Dec 2026: rebuilt; every rewritten site and count is as before.
+    internal const string Missile1226Hash = "f35324b9e3858893cde1e08aff833468bb54f212d75a88125058fb728ae65ece";
+    internal const string TestRange1226Hash = "c1a992511d557811c8907a1e4fbfe7638373014b485951cdc20664df9df75052";
+    // AC pack 27 Dec 2026, 21:40 UTC: the pack's shared start guard also looks for CombatCosts.dll
+    // beside the image, one more Assembly.Location read; every other rewritten site is as before.
+    internal const string Missile1227Hash = "81f90ce73190a9cdaa1c02176de446861a60a2c393f83db1ebb9b657875b7219";
+    internal const string TestRange1227Hash = "ba525bd0d7fdd38ff598ff8acdd8c6c4fc56ae9a95d9cd62c13885407b3c1c18";
 
     private static ImageAdapter MissileControlCurrentAdapter() => new ImageAdapter {
-        Name = "MissileControlCurrent", Hashes = new[] { CurrentMissileHash, Missile1215Hash },
+        Name = "MissileControlCurrent", Hashes = new[] { CurrentMissileHash, Missile1215Hash, Missile1226Hash, Missile1227Hash },
         RequireNative = CurrentSteeringNative,
         RewriteMethod = CurrentSteeringRewrite,
         ExpectedAudit = "locations=2, steering-g-load=1",
+        AuditByHash = new() { [Missile1227Hash] = "locations=3, steering-g-load=1" },
     };
 
     private static ImageAdapter TestRangeCurrentAdapter() => new ImageAdapter {
-        Name = "TestRangeCurrent", Hashes = new[] { CurrentTestRangeHash, TestRange1215Hash },
+        Name = "TestRangeCurrent", Hashes = new[] { CurrentTestRangeHash, TestRange1215Hash, TestRange1226Hash, TestRange1227Hash },
         RequireNative = CurrentSensorNative,
         RewriteMethod = CurrentSensorRewrite,
         ExpectedAudit = "locations=2, sensor-range-argument=1",
+        AuditByHash = new() { [TestRange1227Hash] = "locations=3, sensor-range-argument=1" },
     };
 
     private static ImageAdapter OptimalTargetCurrentAdapter() => new ImageAdapter {

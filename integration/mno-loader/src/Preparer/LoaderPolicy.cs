@@ -45,8 +45,9 @@ public static partial class BetaAssemblyPolicy
 {
     // The startup holds MNO keeps under Keel: the author verdicts. The three
     // R.A.T.S. Keel holds were SEST decisions against a second loader; under
-    // Keel they are dropped by design.
-    internal static bool IsMnoHold(string hash) => StartupHolds.ContainsKey(hash) && !ByDesignHolds.Contains(hash);
+    // Keel they are dropped by design. An image MNO has an adapter for is no
+    // longer held (KeelReview.Alpine.cs).
+    internal static bool IsMnoHold(string hash) => StartupHolds.ContainsKey(hash) && !ByDesignHolds.Contains(hash) && AdapterFor(hash) == null;
 
     // The images MNO rewrites: every ImageAdapter hash, plus the Identify and
     // Coordinated Strike paths inside AdaptCapturedImage.
@@ -70,8 +71,10 @@ public static partial class BetaAssemblyPolicy
             return MnoDecision.Make(MnoDecision.KeepOut, "the file changed after Keel's scan (Keel read " + Short(keelSha) + ", MNO read " + Short(hash) + ")");
         bool claimed = MnoClaims().ContainsKey(hash);
         // The claims say native=*, so Keel asks on every game build: MNO
-        // adapts and holds only on a build it reviewed (data/game-builds.json).
-        if (claimed && !pass.BuildMatches)
+        // adapts and holds only on a build it reviewed (data/game-builds.json),
+        // except where the fault is between two mods (AnyGameBuild).
+        bool anyBuild = AdapterFor(hash)?.AnyGameBuild == true;
+        if (claimed && !pass.BuildMatches && !anyBuild)
             return MnoDecision.Make(MnoDecision.Unchanged, "MNO reviewed its adapter for this image on " + String.Join(", ", ReviewedGameBuildVersions)
                 + "; this game build is " + GameBuildName(pass.NativeSha256) + ", so it loads as published");
         if (IsMnoHold(hash))
@@ -139,7 +142,24 @@ public static partial class BetaAssemblyPolicy
             return MnoDecision.Make(MnoDecision.KeepOut, "native field layout: " + String.Join("; ", bad.Take(4)));
         if (bad.Count != 0) notes.Add("native field layout: " + String.Join("; ", bad.Take(4)));
 
-        adapt = adapt && pass.BuildMatches;
+        adapt = adapt && (pass.BuildMatches || anyBuild);
+        string otherFolder = null;
+        if (adapt && anyBuild) {
+            // The other mod first, on every pass: a cached image may be older
+            // than an update of it.
+            string refusal = null;
+            try {
+                otherFolder = adapter.RequireOthers?.Invoke(source);
+                if (otherFolder != null) resolver.AddSearchDirectory(otherFolder);
+            }
+            catch (Exception e) { refusal = e.Message; }
+            if (refusal == null && !pass.BuildMatches && (bad.Count != 0 || UnresolvedNativeMembers(module, pass.Native).Count != 0))
+                refusal = "it names game members this game build does not have";
+            if (refusal != null) {
+                adapt = false;
+                notes.Add("MNO's adapter was not used (" + refusal + "); it loads as published");
+            }
+        }
         string audit = null, cached = null;
         if (adapt) {
             if (!keelClaimed)
@@ -162,8 +182,13 @@ public static partial class BetaAssemblyPolicy
                     + String.Join("; ", missing.Take(4)) + ". Data retained");
             // Keel warns about these too and starts the DLL; the part that
             // uses them fails alone (Pop-Out 2.1.0 and IsPipSource, Dec 2026).
-            if (missing.Count != 0)
+            if (missing.Count != 0) {
                 notes.Add("names " + missing.Count + " game member(s) this build does not have: " + String.Join("; ", missing.Take(4)));
+                // Keel lets MNO change only the images MNO Loader names by
+                // hash, so a new Dynamic Campaign Mod version loads as its
+                // author ships it. Say what the player will see.
+                if (name == CampaignAssembly && !adapt) notes.Add(NewCampaignNote);
+            }
         }
         var companions = new List<CompanionImage>();
         try {
@@ -191,7 +216,7 @@ public static partial class BetaAssemblyPolicy
 
             MnoDecision decision;
             if (adapt) {
-                string path = cached ?? WriteCache(pass, module, source, hash, audit, hash == Topography181Hash);
+                string path = cached ?? WriteCache(pass, module, source, hash, audit, hash == Topography181Hash, otherFolder);
                 decision = new MnoDecision { Decision = MnoDecision.Use, Path = path, Audit = audit };
             }
             else decision = MnoDecision.Make(MnoDecision.Unchanged, null);
@@ -204,6 +229,10 @@ public static partial class BetaAssemblyPolicy
             foreach (var companion in companions) { companion.Module?.Dispose(); companion.Resolver?.Dispose(); }
         }
     }
+
+    private const string CampaignAssembly = "DynamicCampaignMod";
+    internal const string NewCampaignNote = "this Dynamic Campaign Mod version is newer than this MNO Loader, which prepares it for this game build: "
+        + "until MNO Loader is updated, task groups may be missing from its campaign map. The default game version is not affected";
 
     private static MnoDecision WithNotes(MnoDecision decision, List<string> notes)
     {

@@ -47,6 +47,7 @@ internal static class MapPreferences
     }
     internal static void Tick()
     {
+        MenuFit.Tick();
         if (failed || NoesisTeardown.InProgress) return;
         try
         {
@@ -85,6 +86,7 @@ internal static class MapPreferences
         {
             links=true;
             try { StoresLinks.Install(); } catch(Exception ex) { Api.LogFailure("Stores links unavailable",ex); }
+            try { MenuFit.Install(); } catch(Exception ex) { Api.LogFailure("menu fit unavailable",ex); }
         }
         if (groupAttached && topoAttached) return;
         foreach(var a in AppDomain.CurrentDomain.GetAssemblies())

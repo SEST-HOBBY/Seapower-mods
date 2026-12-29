@@ -111,8 +111,12 @@ MISSION = dict(
           weapons="Tight", slot="CAP"),
         U("blue", "euromod-ran", "E7A_Wedgetail", "aew", name="Wedgetail 05",
           alt=32000, weapons="Hold"),
+        # Her fighters stay on deck (stock's FlightDeckAIDisabled): what a
+        # computer-run carrier launches by herself is weapons Free whatever
+        # her own order, and she would put a patrol over the player at once.
         U("red", "liaoning-type-001", "plan_cv16_liaoning", "network", name="Liaoning", variant="Variant3",
-          weapons="Tight", route=[(-39.60, 152.90, 0)], telegraph=3),
+          weapons="Tight", route=[(-39.60, 152.90, 0)], telegraph=3,
+          extra={"FlightDeckAIDisabled": "True"}),
         U("red", "modern-plan-systems", "plan_type_054a_p5", "network",
           name="Type 054A frigate", weapons="Tight",
           route=[(-39.60, 152.90, 0)], telegraph=3),

@@ -66,7 +66,7 @@ internal static class WorldRestation
         if (first) Api.LogFailure("GCO restationing unavailable; " + Retained, ex);
     }
 
-    // Hash-locked; every member is checked before anything is patched.
+    // Reviewed or fitting image only (DcmAttach.Refusal); every member is checked before anything is patched.
     internal static void Bind(Assembly a)
     {
         if (DcmAttach.Refusal(a, "GCO restationing") is string refused) throw new InvalidOperationException(refused);

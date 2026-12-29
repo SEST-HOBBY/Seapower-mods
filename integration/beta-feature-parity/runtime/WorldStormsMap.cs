@@ -55,6 +55,7 @@ internal static partial class WorldStorms
     private static FieldInfo planEngagement, simState;
 
     private static object layer;
+    private static bool listed;     // whether the entry stands in the Layers menu now
     private static WeakReference mapRef, lastRejected;
     private static readonly HashSet<string> rejectedKinds = new HashSet<string>(StringComparer.Ordinal);
     private static object overlay;
@@ -382,10 +383,16 @@ internal static partial class WorldStorms
             object map = mapRef?.Target;
             var view = overlay as Overlay;
             bool battle = (bool)battleActive.Invoke(null, null);
-            // The menu entry once the game's tactical map exists (a battle, or
-            // a rendered tactical map): MapDisplayState.Tactical reads the
-            // game's options when it is first made, so not at start-up.
-            if (layer == null && (battle || map != null) && now >= nextRegister) { nextRegister = now + 2; TryEnsureLayer(); }
+            // The menu entry with the first campaign battle (MapDisplayState.
+            // Tactical reads the game's options when it is first made, so not
+            // at start-up), and only in campaign battles: other missions have
+            // "Mission weather" there.
+            if (layer == null && battle && now >= nextRegister) { nextRegister = now + 2; TryEnsureLayer(); }
+            if (layer != null && listed != battle)
+            {
+                TacticalMapHost.Listed((IList)layersList.Invoke(tactical.Invoke(null, null), null), layer, battle);
+                listed = battle;
+            }
             object plan = battle ? battlePlan.Invoke(null, null) : null;
             object engagement = plan == null ? null : planEngagement.GetValue(plan);
             if (engagement == null || map == null || layer == null)
@@ -452,8 +459,7 @@ internal static partial class WorldStorms
         private readonly Noesis.Path[] gale = new Noesis.Path[5];
         private Noesis.Path core, track, markers;
         private readonly List<Noesis.TextBlock> labels = new List<Noesis.TextBlock>();
-        private Noesis.TextBlock hover;
-        private Noesis.MouseEventHandler moved, left;
+        private MapCursorNotes notes;
         private double probeX = double.NaN, probeY, probeX2, probeY2, width, height;
         private bool empty;
         private double originX = double.NaN, originY = double.NaN;
@@ -482,14 +488,10 @@ internal static partial class WorldStorms
             o.core = o.Line(Noesis.Color.FromArgb(200, 255, 255, 255), 1.2f, "2 2");
             o.track = o.Line(Noesis.Color.FromArgb(230, 255, 255, 255), 1.6f, "4 3");
             o.markers = o.Line(Noesis.Color.FromArgb(255, 255, 255, 255), 1.5f, null);
-            o.hover = o.Text(Noesis.Color.FromArgb(255, 240, 240, 240), 12, true);
-            o.hover.Visibility = Noesis.Visibility.Collapsed;
             int at = parent.Children.IndexOf(fe);
             parent.Children.Insert(at < 0 ? parent.Children.Count : at + 1, o.canvas);
-            o.moved = o.OnMove;
-            o.left = (s, e) => o.hover.Visibility = Noesis.Visibility.Collapsed;
-            fe.PreviewMouseMove += o.moved;
-            fe.MouseLeave += o.left;
+            // the readout: a section of MNO's one box beside the cursor
+            o.notes = MapCursorNotes.Offer(fe, MapCursorRules.Storm, o.Note);
             return o;
         }
 
@@ -516,31 +518,22 @@ internal static partial class WorldStorms
         internal void Show(bool on)
         {
             var v = on ? Noesis.Visibility.Visible : Noesis.Visibility.Collapsed;
-            if (canvas.Visibility != v) canvas.Visibility = v;
-            if (!on && hover.Visibility != Noesis.Visibility.Collapsed) hover.Visibility = Noesis.Visibility.Collapsed;
+            if (canvas.Visibility != v) { canvas.Visibility = v; if (!on) notes?.Refresh(); }
         }
 
         internal void Detach()
         {
-            try { map.PreviewMouseMove -= moved; map.MouseLeave -= left; } catch { }
+            notes?.Withdraw(MapCursorRules.Storm);
+            notes = null;
             try { host.Children.Remove(canvas); } catch { }
         }
 
-        private void OnMove(object sender, Noesis.MouseEventArgs e)
+        // The readout at a point of the map (MapCursorNotes.Source): null
+        // while the layer is off or outside every storm.
+        private string Note(double x, double y)
         {
-            try
-            {
-                if (canvas.Visibility != Noesis.Visibility.Visible || Shown.Count == 0) { hover.Visibility = Noesis.Visibility.Collapsed; return; }
-                var p = e.GetPosition(map);
-                string text = ToGeo(Map, p.X, p.Y, out double lat, out double lon) ? StormMapGeometry.Hover(Shown, lat, lon) : null;
-                if (text == null) { hover.Visibility = Noesis.Visibility.Collapsed; return; }
-                var c = map.TranslatePoint(p, canvas);
-                hover.Text = text;
-                Noesis.Canvas.SetLeft(hover, c.X + 16);
-                Noesis.Canvas.SetTop(hover, c.Y + 12);
-                hover.Visibility = Noesis.Visibility.Visible;
-            }
-            catch { hover.Visibility = Noesis.Visibility.Collapsed; }
+            if (canvas.Visibility != Noesis.Visibility.Visible || Shown.Count == 0) return null;
+            return ToGeo(Map, x, y, out double lat, out double lon) ? StormMapGeometry.Hover(Shown, lat, lon) : null;
         }
 
         // Redraw when the storms changed or the map moved (two probe points
@@ -552,6 +545,7 @@ internal static partial class WorldStorms
                 if (empty) return false;
                 empty = true;
                 Clear();
+                notes?.Refresh();
                 return true;
             }
             empty = false;

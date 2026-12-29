@@ -76,6 +76,27 @@ class AltitudeSteps(unittest.TestCase):
         self.assertEqual(bad, [], "rebuild integration/modern-aircraft (build_all)")
 
 
+class SupersonicCruise(unittest.TestCase):
+    """The game works out an aircraft's drag from its cruise and top speeds. A
+    supersonic cruise on dry thrust leaves so little drag that the aircraft
+    cannot slow down behind a tanker: the B-21 overshot TEXACO for 45 minutes
+    in the 25 December 2026 play test and held up everyone behind it."""
+
+    def test_no_receiver_without_reheat_cruises_supersonic(self):
+        num = lambda eff, key: build_pack.number(  # noqa: E731
+            (eff.get("Performance", key) or "").split(",")[0], 0.0)
+        bad = []
+        for rel, eff in assembled().items():
+            if eff is None or (eff.get("AerialRefueling", "ReceiverSystems") or "None") == "None":
+                continue
+            dry, wet = num(eff, "PerEngineMaxThrust"), num(eff, "PerEngineMaxAfterburnerThrust")
+            cruise = num(eff, "SpeedAndRange_Cruise")
+            # above 5 the key is in knots, not a Mach number
+            if dry > 0 and wet <= 1.01 * dry and 1.0 < cruise < 5.0:
+                bad.append(f"{rel}: cruise Mach {cruise} on {dry:.0f} N dry")
+        self.assertEqual(bad, [], "correct it in review_data.FLIGHT_DATA")
+
+
 class ReviewInEffect(unittest.TestCase):
     def test_flight_data_is_what_the_game_reads(self):
         for aid, spec in FLIGHT_DATA.items():

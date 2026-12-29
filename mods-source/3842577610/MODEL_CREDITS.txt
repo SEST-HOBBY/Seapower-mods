@@ -1,0 +1,58 @@
+Type 214 SonWonil Submarine by 물범 북극, Blendkit, CC0 1.0.
+https://www.blendkit.com/asset-gallery-detail/c8a6cdbe-7317-4188-8ea9-018de8afa6c5/
+Adapted from the Korean Type 214 exterior to represent the Greek class visually.
+Greek flag texture from the local MEKO 200HN mod; native Sea Power flag mesh.
+Visual references: https://www.navalanalyses.com/2014/12/photo-gallery-3-papanikolis-submarine.html
+
+Poseidon class (Type 209/1200): Sea Power vanilla Type 209/1200 model, referenced by the game, not included.
+Sail hull numbers: own geometry and textures (Bahnschrift lettering rendered to PNG).
+Amfitriti and Pontos profile photographs and crests from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/submarines/hs-amfitriti-s-117/
+https://hellenicnavy.gr/en/fleet/submarines/hs-pontos-s-119
+
+Glavkos class (Type 209/1100): Sea Power vanilla Type 209/1200 model, referenced by the game, not included.
+Sail hull numbers: own geometry and textures (Bahnschrift lettering rendered to PNG).
+Nirefs profile photograph and crest from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/submarines/hs-nirefs-s-111/
+
+HS Aegean (F 460) profile photograph from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/frigates/hs-aegean-f-460/
+
+Okeanos (Poseidon class, NEPTUNE II): Sea Power vanilla Type 209/1200 model, referenced by the game, not included.
+Sail hull numbers: own geometry and textures (Bahnschrift lettering rendered to PNG).
+Okeanos profile photograph and crest from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/submarines/hs-okeanos-s-118/
+
+HS Mantouvalos (P-197), HS Galanis (P-198), HS Liaskos (P-288) and HS Gialopsos (P-289), Island class: own geometry and textures made for this mod. Propellers and flag: Sea Power models, referenced by the game, not included.
+Shape reference: public-domain US Coast Guard profile drawing (Wikimedia Commons) and photographs by the Hellenic Navy:
+https://hellenicnavy.gr/en/fleet/coastal-patrol-vessels/
+
+HS Machitis (P-266), HS Nikiforos (P-267), HS Aittitos (P-268) and HS Krataios (P-269), Machitis class: own geometry and textures made for this mod, with the 40 mm and 20 mm guns, the missile launcher and the missile.
+76 mm gun, propellers and flag: Sea Power models, referenced by the game, not included. Fire control radar and optical sight: Euromod models, referenced, not included.
+Crests and ship data from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/gunboats/
+
+HS Kasos (P-57) and HS Polemistis (P-61), type HSY 56, HS Armatolos (P-18) and HS Navmachos (P-19), type Osprey 55: own geometry and textures made for this mod, with the radars, the 40 mm and the 20 mm guns, the Stinger posts and missile and the decoy launchers.
+76 mm gun, propellers and flag: Sea Power models, referenced by the game, not included.
+Crests and ship data from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/gunboats/
+
+HS Tolmi (P-229), type Asheville: own geometry and textures made for this mod, with the 40 mm guns, the machine guns, the radars, the Stinger posts and the decoy launchers.
+Propellers and flag: Sea Power models, referenced by the game, not included.
+Crest and ship data from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/gunboats/tolmi-p-229/
+
+HS Antoniou (P-286) and HS Stamou (P-287), type Esterel: own geometry and textures made for this mod, with the 20 mm gun, the machine guns and the radar.
+Propellers and flag: Sea Power models, referenced by the game, not included.
+Crests and ship data from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/en/fleet/coastal-patrol-vessels/
+
+HS Chios (L-173), HS Samos (L-174), HS Ikaria (L-175), HS Lesvos (L-176) and HS Rodos (L-177), Jason class: own geometry and textures made for this mod, with the radars, the 40 mm and the 20 mm guns, the Stinger posts, the decoy launchers and the landing craft.
+76 mm gun, propellers, flag and the vehicles on the cargo deck: Sea Power models, referenced by the game, not included.
+Crests and ship data from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/o-stolos-mas/armatagoga/
+
+HS Ithaki (L-181), Zubr class: own geometry and textures made for this mod, with the guns, the rocket launchers, the radars, the propellers and the rudders.
+Flag and the rockets in flight: Sea Power models, referenced by the game, not included.
+Crest and ship data from the official Hellenic Navy fleet register:
+https://hellenicnavy.gr/o-stolos-mas/ploia-tacheias-metaforas/ptm-ithaki-l-181/
