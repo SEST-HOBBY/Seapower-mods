@@ -415,19 +415,19 @@
     },
     {
       "path": "plugins/SEST.ContactsFix.dll",
-      "sha256": "20b95e0a08763d68932906c27d87ece77bc0c9deb537a5f62876ed78c525439f"
+      "sha256": "2224c13df57e2857091281cf0b27c6b4933ed75e2e354a74232f6e84dcfd2388"
     },
     {
       "path": "plugins/SEST.IdentifyDataPaths.dll",
-      "sha256": "82ae5940e32724506a368af9245bc19f0252e11a1466bc1b43e4d5bfe1f7484d"
+      "sha256": "667a24fdafe6db58fde87b8e1db8e114d7be4afdaf32a1e0d7c9416d7ae2a66f"
     },
     {
       "path": "plugins/SEST.RuntimeFixes.dll",
-      "sha256": "087e40b55c4c79eef1072323841dd88490bb692f000f76dc4e96ab6a1a49a86a"
+      "sha256": "841b19270bb994bfffcf7946675a9f98de4e2dc97fe090b66d33a5407e68bc1e"
     },
     {
       "path": "plugins/SEST_RUNTIME_README.txt",
-      "sha256": "4135fbb10166bfeeab3b4a394f3b04230e3346a5f9a0fbec46e457c8f7412387"
+      "sha256": "bb233869e03607fa858fefdbb99ae6101656adaa5c948c635283e8b9cb18463b"
     },
     {
       "path": "systems/sensors.ini",

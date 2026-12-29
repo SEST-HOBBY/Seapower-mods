@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "087e40b55c4c79eef1072323841dd88490bb692f000f76dc4e96ab6a1a49a86a",
-    "SEST.ContactsFix.dll": "20b95e0a08763d68932906c27d87ece77bc0c9deb537a5f62876ed78c525439f",
-    "SEST.IdentifyDataPaths.dll": "82ae5940e32724506a368af9245bc19f0252e11a1466bc1b43e4d5bfe1f7484d"
+    "SEST.RuntimeFixes.dll": "841b19270bb994bfffcf7946675a9f98de4e2dc97fe090b66d33a5407e68bc1e",
+    "SEST.ContactsFix.dll": "2224c13df57e2857091281cf0b27c6b4933ed75e2e354a74232f6e84dcfd2388",
+    "SEST.IdentifyDataPaths.dll": "667a24fdafe6db58fde87b8e1db8e114d7be4afdaf32a1e0d7c9416d7ae2a66f"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -141,8 +141,8 @@
     "integration/beta-feature-parity/runtime/MapCursorRules.cs": "5c7a2a5730529be7a543f0fd5d06e5182c88b090dcc5e593919a35f53c5a1e70",
     "integration/beta-feature-parity/runtime/MapPreferences.cs": "0961352639284dc6e28884dc3f4e83aff619c6cb2a48ace1837a3f7aa921ddbf",
     "integration/beta-feature-parity/runtime/MapReadouts.cs": "c1e9c1beb5dd62ea952f305d8556983f81c99dd8cf1700044cf21b6ceda9d9bf",
-    "integration/beta-feature-parity/runtime/MapTools.cs": "d9c335b7992689bcfb22d6b7bcef49b2e422896300d7d74a5932082b6296d7f7",
-    "integration/beta-feature-parity/runtime/MapToolsRules.cs": "5a895a4c55566e96fdb27b2e4e3c1e9d836f1914e0eac483ffefb5d9a440e6fe",
+    "integration/beta-feature-parity/runtime/MapTools.cs": "6402d3c67c0bbcba3d848dd6d9ae4b1810a74310afe71e1749868578f0ead075",
+    "integration/beta-feature-parity/runtime/MapToolsRules.cs": "69658c656fa132ecc27c0e3418e2dee43305aeb4dd34e18a7e44a355bd86ad2e",
     "integration/beta-feature-parity/runtime/MenuFit.cs": "93213e63fb7bb8b56c998d9ff62285aa35b96ec23195c98c4b1c1dc966eed260",
     "integration/beta-feature-parity/runtime/MenuWheel.cs": "8b2baddfdcefe5d5d5ee9c9dd7284ce39f1691fc972bc7f04ff26eaa5aed023f",
     "integration/beta-feature-parity/runtime/MenuWheelRules.cs": "a68891f017c49122ea859e04cd1da1358c889758b2da44ca355e8377821d01d9",
@@ -183,6 +183,7 @@
     "integration/beta-feature-parity/runtime/RaiderLights.cs": "8e2dd365ab1daa86607fe9d4aed72703721b5e68b8d15474129749039f2b0989",
     "integration/beta-feature-parity/runtime/RangeMemo.cs": "eecec0cc0edcd286c54e637a8271811e40a567e0baac70eebb5d5618872e3951",
     "integration/beta-feature-parity/runtime/RangeMemoRules.cs": "24d1316fa22472ecf2cf4c58e3f5b7cfd29dac6b88c8ec8763a4a6ce87fbbb35",
+    "integration/beta-feature-parity/runtime/RangeMenu.cs": "7e1e308cd3958ed678aa22f66e9234c55f5e9af86b6502efac132df4692b15d5",
     "integration/beta-feature-parity/runtime/RegionalWatch.cs": "8be2f0ed3e9c2d2cf4e05775eb1f266b8d56da83800b4a0a080f6474a8a545b8",
     "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "701e2ea99a6cf7bc7fe9f0d26b0ea602882bdb1783821eb6a39d6de21433d209",
     "integration/beta-feature-parity/runtime/SalvosFlyOn.cs": "e187c7cb4125792e16d5db278247f77fba7e981f8283a55f1d0094a356eed0fb",

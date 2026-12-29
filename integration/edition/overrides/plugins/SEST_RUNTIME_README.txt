@@ -11,6 +11,8 @@ F11 prices for the new units of Royal Navy Expansion, THE REDFOR MOD, Russian Su
 German Navy; Russia can buy the Oscar II refit 949AM in Global Command Operations.
 On the default game version supply ships can hand over the mods' own weapons, SM-6 and ESSM
 among them. Ballistic missiles are no longer handed over at sea.
+Right-click a unit and choose Show ranges to put its weapon, radar and sonar ranges on the
+tactical map.
 F11 in a campaign mission also shows the campaign's costs so far on each side's card, and its
 title now says that the rest is this mission. The original Combat Cost Tracker window no longer
 flashes up while a mission loads or closes.
