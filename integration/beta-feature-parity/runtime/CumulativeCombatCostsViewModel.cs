@@ -12,7 +12,12 @@ public sealed class CumulativeCombatCostsViewModel : INotifyPropertyChanged
 
 	private string notes = string.Empty;
 
-	private string title = "CUMULATIVE COMBAT COSTS";
+	// A mission's window is that mission's; only the campaign's adds missions up.
+	internal const string MissionTitle = "COMBAT COSTS: THIS MISSION";
+
+	internal const string CampaignTitle = "CUMULATIVE COMBAT COSTS";
+
+	private string title = CampaignTitle;
 
     public string Title => title;
     internal bool World { get; private set; }
@@ -83,7 +88,7 @@ public sealed class CumulativeCombatCostsViewModel : INotifyPropertyChanged
 		shownLive = live;
 		shownSubtitle = report.Subtitle;
 		Change(ref subtitle, report.Subtitle ?? DefaultSubtitle(live), "Subtitle");
-		bool flag = Change(ref title, report.Title ?? "CUMULATIVE COMBAT COSTS", "Title");
+		bool flag = Change(ref title, report.Title ?? (live ? MissionTitle : CampaignTitle), "Title");
 		flag |= modeChanged;
 		modeChanged = false;
         flag |= World != report.World;

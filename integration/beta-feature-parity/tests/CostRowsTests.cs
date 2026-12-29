@@ -120,6 +120,57 @@ static class CostRowsTests
         Check(lostShips > 0 && campaignTexts[lostShips + 1].StartsWith("plan_type_052d ×1") && lostAir == lostShips + 3 && campaignTexts[lostAir + 1].StartsWith("plaaf_j-16 ×6") &&
               !campaignTexts.Contains("Enemy land units lost") && !campaignTexts.Contains("Player aircraft lost"), "Campaign report lists losses per mission: " + string.Join(" / ", campaignTexts));
     }
+    // "Campaign so far" in a mission: completed missions plus this one, a
+    // replay counted once, nothing outside a campaign, and read once a battle.
+    static void SoFar(Assembly runtime, Type ledgerType, object prices)
+    {
+        Type costs = runtime.GetType("Sest.RuntimeFixes.CampaignCosts", true), soFar = runtime.GetType("Sest.RuntimeFixes.CampaignSoFar", true);
+        Type gameType = runtime.GetType("Sest.RuntimeFixes.CombatGameRecord", true), sideType = runtime.GetType("Sest.RuntimeFixes.CombatSideRecord", true);
+        Func<int, long, long, object> battle = (index, player, enemy) => {
+            object game = Activator.CreateInstance(gameType, true);
+            gameType.GetField("MissionIndex", All).SetValue(game, index);
+            foreach (string name in new[] { "Player", "Enemy" })
+            {
+                object side = Activator.CreateInstance(sideType, true);
+                sideType.GetField("Name", All).SetValue(side, name);
+                ((Dictionary<string, long>)ledgerType.GetField("Ammo", All).GetValue(sideType.GetField("Spent", All).GetValue(side)))["usn_agm-114l"] = name == "Player" ? player : enemy;
+                ((IList)gameType.GetField("Sides", All).GetValue(game)).Add(side);
+            }
+            return game;
+        };
+        object live = battle(0, 4, 1), context = new object();
+        gameType.GetField("Context", All).SetValue(live, context);
+        Action<string, object> put = (name, value) => soFar.GetField(name, All).SetValue(null, value);
+        Func<object> added = () => soFar.GetMethod("Added", All).Invoke(null, new object[] { costs.GetMethod("PricedLiveView", All).Invoke(null, new object[] { live, prices }), live, prices });
+        Func<object, List<string>> summary = view => ((IEnumerable)view.GetType().GetField("SummaryRows", All).GetValue(view)).Cast<object>().Select(r => Get<string>(r, "Text")).ToList();
+        Func<object, string, string, string> card = (view, name, field) => {
+            object sheet = ((IList)view.GetType().GetField("Sheets", All).GetValue(view))[0];
+            object side = ((IList)sheet.GetType().GetField("Sides", All).GetValue(sheet)).Cast<object>().Single(x => Get<string>(x, "Side") == name);
+            return Get<string>(side, field);
+        };
+        Action<object[], int> campaign = (completed, index) => {
+            var games = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(gameType));
+            foreach (object g in completed) games.Add(g);
+            put("battle", context); put("dcmState", null); put("games", games); put("index", index); put("sums", null);
+        };
+        campaign(new[] { battle(1, 10, 2), battle(2, 6, 3) }, 3);
+        object shown = added();
+        Check(card(shown, "Player", "Campaign") == "Campaign  $2.00M" && card(shown, "Enemy", "Campaign") == "Campaign  $600K", "Two completed missions and this one: " + card(shown, "Player", "Campaign") + " / " + card(shown, "Enemy", "Campaign"));
+        Check(summary(shown).Last() == "Campaign so far  Player $2.00M  |  Enemy $600K  (this mission and 2 completed missions)", "The text report says what is in it: " + summary(shown).Last());
+        Check(summary(shown)[1] == "Player total  $400K", "This mission's own total is unchanged: " + summary(shown)[1]);
+        shown = added();
+        Check(card(shown, "Player", "Campaign") == "Campaign  $2.00M", "The next refresh does not count the mission twice");
+        campaign(new[] { battle(1, 10, 2), battle(3, 6, 3) }, 3);
+        shown = added();
+        Check(card(shown, "Player", "Campaign") == "Campaign  $1.60M" && card(shown, "Player", "CampaignHint").Contains("first completed"), "A mission the save already holds is not added again: " + card(shown, "Player", "CampaignHint"));
+        campaign(new object[0], 1);
+        Check(card(added(), "Player", "Campaign") == "Campaign  $400K", "The first mission is the campaign so far");
+        put("games", null);
+        shown = added();
+        Check(card(shown, "Player", "Campaign") == null && summary(shown).Count == 3, "No campaign, no line");
+        put("battle", null);
+        Check(card(added(), "Player", "Campaign") == null && !(bool)soFar.GetField("failed", All).GetValue(null), "A battle outside a campaign, read afresh, has no line either");
+    }
     static void CompactPanel(Assembly runtime, Type ledgerType, object prices)
     {
         Type costs = runtime.GetType("Sest.RuntimeFixes.CampaignCosts", true), rules = runtime.GetType("Sest.RuntimeFixes.CostCompactRules", true);
@@ -252,6 +303,7 @@ static class CostRowsTests
         Check(deckRows.Count == 3 && deckRows[1] == "usn_agm-114l (deck stock, est.) ×2 @ $100,000 = $200,000 | weaponcosts.ini [usn_agm-114l]", "A deck stock row prices the round itself and says it is deck stock: " + string.Join(" / ", deckRows));
         Check(deckRows[2] == "usn_agm-114l ×1 @ $100,000 = $100,000 | weaponcosts.ini [usn_agm-114l]", "The same round carried aboard stays its own row: " + string.Join(" / ", deckRows));
         CompactPanel(runtime, ledgerType, reference);
+        SoFar(runtime, ledgerType, reference);
         LossRows(runtime, ledgerType);
         Console.WriteLine("Cost row and SEST catalog fallback checks passed: " + checks + " assertions on in-memory catalogs; no game execution.");
     }

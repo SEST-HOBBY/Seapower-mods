@@ -25,6 +25,12 @@ class Probe {
     Console.WriteLine("FAIL "+entry+" "+e.GetType().Name+": "+e.Message);fails++;
    }
   }
+  // "Campaign so far" in a mission rests on the game's played mission; a
+  // missing one only drops that line, so check it bound on this game build.
+  try {
+   if(rt.GetType("Sest.RuntimeFixes.CampaignCosts",true).GetField("playedMission",BindingFlags.Static|BindingFlags.NonPublic).GetValue(null)==null) throw new Exception("LinearCampaign.PlayedMissionIfRunning not bound after CampaignCosts.BindMenu");
+   Console.WriteLine("PASS the played campaign mission");
+  } catch(Exception e) { while(e.InnerException!=null)e=e.InnerException;Console.WriteLine("FAIL played mission "+e.GetType().Name+": "+e.Message);fails++; }
   // 1.10.1: CampaignInventory.Bind binds the flight deck stock reader on its
   // own and swallows a failure, so check it bound, and that the aircraft-aboard
   // hook target exists, on this game build.

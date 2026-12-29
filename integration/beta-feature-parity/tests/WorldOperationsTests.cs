@@ -344,7 +344,9 @@ static class WorldOperationsTests
             Call(vm, "Set", report("WORLD CAMPAIGN OPERATIONS", "Campaign test | 1 Oct 2028 07:00", true), true);
             Check(revision() == shownRevision, "A rebuilt world report with unchanged rows does not rebuild the native panels");
             Call(vm, "Set", report(null, null, false), true);
-            Check((string)vm.GetType().GetProperty("Title").GetValue(vm, null) == "CUMULATIVE COMBAT COSTS" && revision() == shownRevision + 1, "Normal mission costs retain their title and a changed report renders once");
+            Check((string)vm.GetType().GetProperty("Title").GetValue(vm, null) == "COMBAT COSTS: THIS MISSION" && revision() == shownRevision + 1, "A mission's costs are titled as that mission's and a changed report renders once");
+            Call(vm, "Set", report(null, null, false), false);
+            Check((string)vm.GetType().GetProperty("Title").GetValue(vm, null) == "CUMULATIVE COMBAT COSTS", "The campaign's costs keep the cumulative title");
 
             string dcmPath = Path.Combine(workshop, "3813157776", "DynamicCampaignMod.dll");
             var dcm = Assembly.LoadFrom(dcmPath);
