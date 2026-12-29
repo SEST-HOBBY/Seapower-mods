@@ -91,6 +91,7 @@ static class PopOutSizeTests
         Check(!flag("waiting") && !flag("stopped"), "every member is there in the author's DLL");
 
         var board = pop.GetType("SeaPowerPopOut.FloatingBoard", true);
+        Check((limit.GetField("texture", All).GetValue(null) as FieldInfo)?.FieldType.Name == "RenderTexture", "Pop-Out's picture is found for the log");
         var layOut = board.GetMethod("LayOut", All);
         var patches = Harmony.GetPatchInfo(layOut);
         Check(patches != null && patches.Prefixes.Count == 1 && patches.Prefixes[0].PatchMethod.Name == "Before" && patches.Postfixes.Count == 0, "one prefix on LayOut");

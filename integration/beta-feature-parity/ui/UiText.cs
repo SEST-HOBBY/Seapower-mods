@@ -8,7 +8,7 @@ namespace Sest.UiFixes
         internal const string WorldPreparationMessage =
             "SETUP PHASE - SIMULATION PAUSED\n\n" +
             "Choose Start preparation to close this briefing and arrange your force while paused.\n\n" +
-            "1. Select a ship or airfield on the map or in Group Manager.\n" +
+            "1. Select a ship or airfield on the map or in the Formation Manager.\n" +
             "2. Open Flight Deck; choose aircraft, loadouts and preparation queues.\n" +
             "3. Set courses, formation, sensors and weapon status.\n" +
             "4. Review the force, then unpause to begin the battle.\n\n" +

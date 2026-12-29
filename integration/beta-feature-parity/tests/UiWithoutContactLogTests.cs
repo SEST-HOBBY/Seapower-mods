@@ -44,6 +44,10 @@ static class UiWithoutContactLogTests
         }
 
         var ui = Assembly.LoadFrom(plugin);
+        // With Group Manager loaded, a popped-out Formation Manager asks for the
+        // pop-out panel, which only the Contact Log part used to prepare.
+        Assembly.LoadFrom(Path.Combine(Path.GetDirectoryName(plugin), "SEST.RuntimeFixes.dll"));
+        Check(ui.GetType("Sest.UiFixes.ContactsSurfaceFix", true).GetMethod("Surface", All).Invoke(null, null) == null, "without Pop-Out's screen there is no panel, and nothing throws");
         var has = ui.GetType("Sest.UiFixes.ContactsFix", true).GetProperty("HasContactLog", All);
         var optional = ui.GetType("Sest.UiFixes.PerformanceReview", true).GetMethod("Optional", All);
         Check(!(bool)has.GetValue(null, null), "without the mod it is not found, and nothing throws");

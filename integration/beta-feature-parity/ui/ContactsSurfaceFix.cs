@@ -56,6 +56,9 @@ namespace Sest.UiFixes
 
         public static FrameworkElement Surface()
         {
+            // Install runs only with Contact Log; the Formation Manager asks here
+            // too when it is popped out with Group Manager loaded.
+            if (getRoot == null) getRoot = ContactsFix.Find("Sest.RuntimeFixes.PopOutBridge").GetProperty("Root", All).GetGetMethod(true);
             var root = getRoot.Invoke(null, null) as FrameworkElement;
             if (root == null) return null;
             // PopOutScreen.root is ScalableUserControl, NOT Panel. The inner Grid

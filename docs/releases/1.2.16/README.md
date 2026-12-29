@@ -12,6 +12,13 @@ The owner's word of 28 December 2026: "games seemed to freeze loading into the e
 
 The owner, 28 December 2026: "Playtesting doesn't appear the updated formation manager is in". `SEST.ContactsFix.dll` started only with Contact Log loaded, which left the Required Items in 1.2.14; the PC's log of that morning says "inactive ... MissingMemberException: ContactLog.ContactLogBehaviour". The plugin (1.6.1, from pull request 154) now starts without it: MNO's Formation Manager layout, the camera compass, the preparation checklist of GCO battles, terrain cleanup and the price cache. Without Contact Log, F9 stays the game's quick load. Publishing this part waits for the owner's word.
 
+Reviewed on 29 December against both game versions (0.9.3-261216 and 261116): every game, interface and loader member the UI plugin names is in both. Put right in the review:
+
+- With Group Manager loaded, no Contact Log and the Formation Manager popped out, switching its layout failed: the pop-out panel was prepared only by the Contact Log part.
+- The preparation checklist of GCO battles held the clock for as long as it counted as open. If it went away without its button, the battle could not start. It now holds four times, then lets the clock run.
+- The checklist named Group Manager, which is optional; it names the Formation Manager.
+- The log says how large Pop-Out's picture is. The `[SEST Pictures]` lines, which showed the freeze, stop once the UI plugin runs.
+
 Six files of the item differ from hotfix 1, all in `plugins/`: the three SEST plugins, `README.txt`, `SEST_RUNTIME_README.txt` and `sest_runtime.ini`.
 
 Checked: the review tests (89 passed, 0 failed), and outside the game Pop-Out's arithmetic round a window drawn by the interface engine (NoesisGUI 4.0.1): 16384 x 16384 without the limit, 4096 x 3072 with it on a 2560 x 1440 monitor. NOT run in the game, and not yet confirmed there as the cause of the freeze.
