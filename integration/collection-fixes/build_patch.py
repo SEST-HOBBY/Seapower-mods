@@ -45,6 +45,7 @@ from common.ras import LAND_ATTACK, LONG_RANGE_SAM, tag_ammunition  # noqa: E402
 from common import combat  # noqa: E402
 from common import quotes  # noqa: E402
 from common import airbase  # noqa: E402
+from common import unrep_rounds  # noqa: E402
 from common import drift  # noqa: E402
 from common import flags  # noqa: E402
 from common import aim424  # noqa: E402
@@ -1104,6 +1105,7 @@ def main():
     extended = build_extends()
     dated = build_fit_dates()
     russian = build_russian_registrations()
+    in_port = build_no_reload()
     built.extend(build_land_variants())
     navies = build_navy_stubs()
     retargeted = build_stale_overwrites()
@@ -1124,6 +1126,7 @@ def main():
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     print(f"built {OUT.relative_to(ROOT)}: {len(built)} overrides - {', '.join(built)}")
     print(f"  + {len(added)} sensor definitions no mod supplied: {', '.join(added)}")
+    print(f"  + {in_port} ship(s) whose ballistic missiles are loaded in port, not at sea")
     print(f"  + {dark_eagle}: Dark Eagle fires at land targets without a datalink")
     print(f"  + {len(radars)} radar(s) with a Role or Type the game cannot read, corrected: {', '.join(radars)}")
     print(f"  + sensors.ini: {len(e7a_restored)} section(s) taken back from the E-7A item's pre-0.9.0 copy "
@@ -3723,7 +3726,11 @@ def missile_stub(uid, spec):
              if not (t == "SEST_Integration" and p.parent.name == "ammunition_overwrite"
                      and p.name.lower() == name.lower())
              and not (kw == "alias" and (uid, p.relative_to(MODS).as_posix().lower())
-                      in ALIAS_READERS_DECIDED)]
+                      in ALIAS_READERS_DECIDED)
+             # MNO's [CT] UNREP pool files set one key of their own, never a model's.
+             and not (kw == "extend" and p.parent.name == "ammunition_overwrite"
+                      and p.name.endswith(f"{unrep_rounds.SUFFIX}.ini")
+                      and t in ("SEST_Integration", "SEST_Replenishment"))]
     if aimed:
         sys.exit(f"{uid}: " + "; ".join(f"{p.relative_to(ROOT).as_posix()} #!{kw}s it"
                                         for kw, p in aimed)
@@ -4589,6 +4596,21 @@ def build_navy_stubs():
         (OUT / f"{Path(rel).parts[0]}_overwrite" / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         made.append(uid)
     return made
+
+
+def build_no_reload():
+    """Ballistic-missile launchers a supply ship cannot reload: the key is set
+    to False, so MNO's reload-at-sea rule leaves them alone, here and in the
+    game (common/unrep_rounds.NO_RELOAD)."""
+    for rel, (sections, _what) in unrep_rounds.NO_RELOAD.items():
+        top = top_provider(rel)
+        for section in sections:
+            if not re.search(rf"^\[{section}\]", read(top, rel), re.M):
+                sys.exit(f"{rel}: no [{section}] in {top}'s copy - check unrep_rounds.NO_RELOAD")
+        path = OUT / unrep_rounds.no_reload_path(rel)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(unrep_rounds.render_no_reload(rel), encoding="utf-8")
+    return len(unrep_rounds.NO_RELOAD)
 
 
 def build_russian_registrations():

@@ -288,6 +288,8 @@ class ReloadParity(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "integration/replenishment"))
         import build_patch
         from common import ras
+        from common.unrep_rounds import NO_RELOAD
+        cls.no_reload = NO_RELOAD
         cls.builder, cls.ras = build_patch, ras
         cls.upstream = U.Layers()                                   # the mods and the game, no MNO
         cls.plain = U.Layers(tops=build_patch.sibling_packs())      # with MNO's other packs: what the builder patches
@@ -336,6 +338,10 @@ class ReloadParity(unittest.TestCase):
                     continue            # another MNO pack ships this hull without that launcher
                 if any(k.lower() == "associatedmagazine" for k in fed):
                     continue            # the text was a second section of that name, which the game does not read
+                if sec in self.no_reload.get(rel, ([], ""))[0]:
+                    # Ballistic missiles, loaded in port: MNO switches these off itself.
+                    self.assertEqual((self.flag(view, sec) or "").lower(), "false", f"{rel} [{sec}]")
+                    continue
                 dropped.setdefault(rel, []).append(sec)
         self.assertGreater(checked, 2000)
         self.assertEqual(dropped, {}, dropped)

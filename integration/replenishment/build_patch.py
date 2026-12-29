@@ -86,6 +86,7 @@ from common.ras import (                                          # noqa: E402
     _WEAPON_BLOCK, apply_airgroup_fix, apply_hull_repair, apply_refit, apply_store_fix, insert_supply_block,
     make_reloadable, tag_ammunition)
 from common import unrep_fittings                                 # noqa: E402
+from common import unrep_rounds                                   # noqa: E402
 from refine_civ_traffic import winning_file                       # noqa: E402
 
 # Stage 4's rule (integration/unit-rules): the launcher fix as a rule about
@@ -1217,6 +1218,22 @@ def stage_rule_patches(owned, whole):
     return hulls, launchers, by_mod, left[RELOAD_RULE]
 
 
+def stage_round_pools(owned):
+    """Which [CT] UNREP pool each mod round is drawn from (common/unrep_rounds.py).
+
+    Read on what this pack and its siblings ship over the mods, after the
+    hulls and rounds are written. Returns ({pool: rounds}, [rounds left])."""
+    layers = unit_rules.Layers(tops=[OUT, *sibling_packs()])
+    game = {f"ammunition/{f.name}".lower() for f in (VANILLA / "ammunition").glob("*.ini")}
+    pools, left = unrep_rounds.plan(layers, game)
+    for pool, rounds in pools.items():
+        rel = unrep_rounds.path(pool)
+        if rel.lower() in owned:
+            sys.exit(f"{rel} collides with another SEST pack")
+        write(rel, unrep_rounds.render(pool, rounds))
+    return {pool: len(rounds) for pool, rounds in pools.items()}, left
+
+
 def unused_rounds(ammo_ids):
     """Tagged rounds that no vessel anywhere references.
 
@@ -1278,6 +1295,8 @@ def main():
     hulls, launchers, by_mod, store_fixed, unfixable, foreign, by_rule = stage_launchers(owned, written)
     whole = written | {f.relative_to(OUT).as_posix() for f in OUT.glob("vessels/*.ini")}
     rule_hulls, rule_launchers, rule_by_mod, rule_left = stage_rule_patches(owned, whole)
+
+    round_pools, unpooled = stage_round_pools(owned)
 
     free = free_round_check()
     if free:
@@ -1366,6 +1385,10 @@ def main():
           "(its supply ships, and hulls with a repair)")
     for title, n in sorted(by_mod.items(), key=lambda kv: -kv[1])[:5]:
         print(f"            {n:>5} {title}")
+    print(f"  {sum(round_pools.values())} mod rounds given their [CT] UNREP pool: "
+          + ", ".join(f"{n} {pool}" for pool, n in round_pools.items()))
+    if unpooled:
+        print(f"      left without one: {', '.join(unpooled)}")
     # A hull the whole-copy stage used to flag and the rule's scope passes by
     # keeps its author's launchers as they are. Never silent.
     passed = sorted(rel for rel in by_rule if rel not in RULE_FLAGGED)

@@ -28,6 +28,9 @@ requires byte equality:
              [CT] UNREP fittings (vessels_overwrite/*_UNREP_SEST.ini, MNO's
              own data from common/unrep_fittings.py) are generated from
              scratch, so they are re-rendered and compared whole
+  pools      which [CT] UNREP pool each mod round is drawn from
+             (ammunition_overwrite/*_UNREPPool_SEST.ini, common/unrep_rounds.py),
+             worked out again and compared whole
   patches    the reload rule's key-level patches
              (vessels_overwrite/*_Reload_SEST.ini) are worked out again from
              integration/unit-rules/rules.json and compared whole; a hull
@@ -54,6 +57,7 @@ from common.ras import (CLONES, RESTORE_ROUNDS, SUPPLIERS,  # noqa: E402
                         apply_airgroup_fix, apply_hull_repair, apply_refit, apply_store_fix,
                         render_supply_block)
 from common import unrep_fittings  # noqa: E402
+from common import unrep_rounds  # noqa: E402
 
 # The emitted supply block is not matched by pattern, it is RE-RENDERED from
 # the tuning table and removed literally. A regex that ran "to the next line
@@ -91,6 +95,14 @@ def rule_patches():
     whole = {f"vessels/{f.name}" for f in (PACK / "vessels").glob("*.ini")}
     return {rules_tool.patch_name(rel, builder.RELOAD_PATCH_SUFFIX): rules_tool.patch_text(rules[0], rel, change)
             for rel, change in hits[builder.RELOAD_RULE].items() if rel not in whole}
+
+
+def round_pools():
+    """{pack path: text} of the [CT] UNREP pool files as a fresh build writes them."""
+    layers = builder.unit_rules.Layers(tops=[PACK, *builder.sibling_packs()])
+    game = {f"ammunition/{f.name}".lower() for f in (builder.VANILLA / "ammunition").glob("*.ini")}
+    pools, _ = unrep_rounds.plan(layers, game)
+    return {unrep_rounds.path(pool): unrep_rounds.render(pool, rounds) for pool, rounds in pools.items()}
 
 
 def upstream_for(rel):
@@ -199,7 +211,8 @@ def main():
     # The reload rule's patches: no upstream either, a pure function of the
     # rule and the mods, so each is worked out again and must match.
     patches = rule_patches()
-    problems, checked, clone_files, fitting_files, patch_files = [], 0, 0, 0, 0
+    pools = round_pools()
+    problems, checked, clone_files, fitting_files, patch_files, pool_files = [], 0, 0, 0, 0, 0
 
     for f in sorted(PACK.rglob("*.ini")):
         rel = f.relative_to(PACK).as_posix()
@@ -213,6 +226,11 @@ def main():
             unit = fittings[rel]
             if f.read_bytes() != unrep_fittings.render(unit, CLONES[unit]).encode("utf-8"):
                 problems.append(f"{rel}: differs from common/unrep_fittings.render({unit!r})")
+            continue
+        if rel in pools or rel.startswith("ammunition_overwrite/"):
+            pool_files += 1
+            if f.read_bytes() != pools.get(rel, "").encode("utf-8"):
+                problems.append(f"{rel}: differs from common/unrep_rounds.py - rebuild the pack")
             continue
         if rel in patches:
             patch_files += 1
@@ -269,6 +287,8 @@ def main():
     if fitting_files != len(CLONES):
         problems.append(f"{fitting_files} [CT] UNREP fitting(s) shipped, expected "
                         f"{len(CLONES)}")
+    for rel in sorted(rel for rel in pools if not (PACK / rel).is_file()):
+        problems.append(f"{rel}: a [CT] UNREP pool file the pack does not ship - rebuild the pack")
     for rel in sorted(set(patches) - {f.relative_to(PACK).as_posix() for f in PACK.rglob("*.ini")}):
         problems.append(f"{rel}: the reload rule reaches this hull and the pack ships no patch "
                         "for it - rebuild the pack")
@@ -276,6 +296,7 @@ def main():
     print(f"checked {checked} shipped files against their load-order-winning upstream "
           f"({clone_files} generated _variants file(s) have none by design; "
           f"{fitting_files} [CT] UNREP fitting(s) re-rendered and matched; "
+          f"{pool_files} [CT] UNREP pool file(s) likewise; "
           f"{patch_files} reload patch(es) worked out again from the unit rule and matched)")
     if problems:
         print(f"\n{len(problems)} FIDELITY problem(s):")
