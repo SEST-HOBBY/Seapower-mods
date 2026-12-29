@@ -22,7 +22,8 @@
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), the mission editor's own sea ice and weather and its hangar lists, gridded weather data sets and the sensors' weather in DCM
 # battles, weather for infrared seekers and sonars against the game, MNO's own
-# contacts window, strike planner and map tools, the mouse wheel in menus, and the
+# contacts window, strike planner and map tools, resupply at sea from the
+# right-click menu, the mouse wheel in menus, and the
 # MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
@@ -169,6 +170,7 @@ t EditorHangarListTests "$here/EditorHangarListTests.cs"
 t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
     "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
+t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
@@ -319,6 +321,9 @@ run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.R
 run map-cursor-boxes mono "$out/MapCursorNotesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 # MNO_OTHER_GAME: another build's Seapower-Scripts.dll, to check the same members there.
 run mno-own-tools mono "$out/MnoToolsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+# Every [CT] UNREP in the capture; MNO_UNREP adds others (paths with spaces between them).
+unreps=(); for f in "$ws/3817593145/UNREP.dll" "$ws/3864104394/UNREP.dll" ${MNO_UNREP:-}; do [ -f "$f" ] && unreps+=("$f"); done
+run resupply-menu mono "$out/ResupplyMenuTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "${MNO_OTHER_GAME:--}" "${unreps[@]}"
 run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini"
 run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
