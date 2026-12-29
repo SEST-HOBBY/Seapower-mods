@@ -114,6 +114,14 @@ t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t LandMissilesTests "$here/LandMissilesTests.cs"
+t BuilderNuclearTests "$here/BuilderNuclearTests.cs"
+# A stand-in for the Construction Extension, which may not be passed on. It is
+# written against DCM's internal types: a copy of DCM with everything public,
+# for the compiler only. -unsafe: Mono lets such a module at internal members.
+t Publicise "$here/Publicise.cs"
+MONO_PATH="$deps:$fork" mono "$out/Publicise.exe" "$dcm" "$out/generated/DynamicCampaignMod.public.dll" "$flat" 2>/dev/null
+mkdir -p "$out/builder"
+csc "${switches[@]}" -unsafe -target:library "-out:$out/builder/DCMBuildings.dll" "${refargs[@]}" "-r:$out/generated/DynamicCampaignMod.public.dll" "$here/BuilderStandIn.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
 t WorldTutorialTests "$here/WorldTutorialTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
@@ -264,6 +272,13 @@ run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFi
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run land-missiles mono "$out/LandMissilesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run builder-nuclear mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/builder"
+run builder-nuclear-loaded-later mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/builder" late
+# MNO_CONSTRUCTION: the installed folder of the Construction Extension itself (Workshop 3849094699).
+if [ -n "${MNO_CONSTRUCTION:-}" ]; then run builder-nuclear-real mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$MNO_CONSTRUCTION"; fi
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-tutorial mono "$out/WorldTutorialTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
