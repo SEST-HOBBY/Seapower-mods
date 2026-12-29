@@ -45,6 +45,7 @@ Global Command Operations has 275 bases, 390 forces and 67 patrols and land fron
 | MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
 | MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
+| Ranges from the right-click menu | Right-click your unit, or a contact whose class is reported: "Show ranges" puts its weapons, radars and sonars on the tactical map as rings, cut to the arcs they cover, until you untick them. Off while Better TacMap is on |
 | Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
 | Destroyed bases in every mission | A line in the mission when an air base, port, bridge, oil rig or other fixed site is destroyed or a runway is out, with whose it was and its name. The report at the end and a campaign's debrief list them too |
 | Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time. Messages about strikes open their report |

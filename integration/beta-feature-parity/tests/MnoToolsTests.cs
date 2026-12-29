@@ -19,7 +19,7 @@ using Sest.RuntimeFixes;
 static class MnoToolsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
+    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
     static void Near(double a, double b, double by, string why) => Check(Math.Abs(a - b) <= by, why + ": " + a + " is not " + b);
@@ -32,7 +32,7 @@ static class MnoToolsTests
             string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll");
             return File.Exists(p) ? Assembly.LoadFrom(p) : null;
         };
-        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); Groups(); Switches(File.ReadAllLines(args[2]));
+        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); MenuEntries(); Groups(); Switches(File.ReadAllLines(args[2]));
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         var game = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         Hooks(rt, game);
@@ -136,6 +136,28 @@ static class MnoToolsTests
         Check(MapToolsRules.Parse(MapToolsRules.Encode(new[] { true, false, true })).SequenceEqual(new[] { true, false, true }) && MapToolsRules.Parse("junk").All(x => !x), "layers kept, off at first");
     }
 
+    // The right-click menu's lists, and the rings of one entry.
+    static void MenuEntries()
+    {
+        MapToolsRules.Weapon W(string n, int target, double nm, params double[][] arcs) => new MapToolsRules.Weapon { Name = n, Target = target, Nm = nm, Arcs = arcs.ToList() };
+        var e = MapToolsRules.Entries(new[] { W("gun", 1, 13, new double[] { 0, 270 }), W("SAM", 0, 90), W("gun", 1, 13, new double[] { 180, 270 }), W("", 0, 5), W("none", 0, 0), W("far", 0, double.PositiveInfinity) });
+        Check(e.Count == 2 && e[0].Name == "SAM" && e[1].Name == "gun" && e[1].Arcs.Count == 2 && MapToolsRules.Text(e[1]) == "gun 13 nm", "one entry a name, the farthest first");
+        Check(MapToolsRules.One(e[1], 0, false, 0).Parts.Count == 1 && MapToolsRules.One(e[1], 0, false, 0).Parts[0].All(q => q[1] == 13), "a gun fore and one aft make a whole ring");
+        foreach (var pair in new[] { new[] { W("r", 3, 40, new double[] { 0, 90 }), W("r", 3, 60) }, new[] { W("r", 3, 60), W("r", 3, 40, new double[] { 0, 90 }) } })
+        {
+            var m = MapToolsRules.Entries(pair);
+            Check(m.Count == 1 && m[0].Nm == 60 && m[0].Arcs.Count == 0, "one that sees all round makes the entry all round");
+        }
+        var given = W("one", 0, 5, new double[] { 0, 90 });
+        MapToolsRules.Entries(new[] { given, W("one", 0, 5, new double[] { 90, 90 }) });
+        Check(given.Arcs.Count == 1, "the lists given stay as they were");
+        Check(MapToolsRules.View(-181, 181, 40) == null && MapToolsRules.View(-180, 180, 40) == null, "all round has no arc");
+        var v = MapToolsRules.View(-60, 60, 350); Check(v[0] == 350 && v[1] == 120, "a view ahead turns with its mount");
+        v = MapToolsRules.View(0, 90, 0); Check(v[0] == 45 && v[1] == 90, "a view to starboard");
+        v = MapToolsRules.View(120, -120, 0); Check(v[0] == 180 && v[1] == 120, "a view over the stern");
+        Check(MapToolsRules.One(W("r", 3, 9), 0, true, 0).Style == MapToolStyle.Radar && MapToolsRules.One(W("s", 4, 9), 0, true, 0).Style == MapToolStyle.Sonar && MapToolsRules.One(W("w", 1, 9), 0, true, 0).Style == MapToolStyle.Known && MapToolsRules.One(W("w", 1, 9), 0, false, 0).Style == MapToolStyle.Surface, "looks");
+    }
+
     static void Groups()
     {
         Check(AircraftGroupingRules.Wide(true, 4, true, false), "a flight groups");
@@ -175,7 +197,7 @@ static class MnoToolsTests
 
     static void Hooks(Assembly rt, Assembly game)
     {
-        foreach (string name in new[] { "MnoTools", "MapTools" })
+        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu" })
         {
             var type = rt.GetType("Sest.RuntimeFixes." + name, true);
             var plan = (Array)type.GetMethod("Plan", All).Invoke(null, new object[] { game });
