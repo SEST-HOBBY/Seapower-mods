@@ -20503,6 +20503,16 @@
     "vessels_overwrite/wp_ssgn_oscar2_Reload_SEST.ini"
    ]
   },
+  "vessels/wp_ssgn_oscar2_949am": {
+   "unit": "wp_ssgn_oscar2_949am",
+   "supplier": "3468260539",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/wp_ssgn_oscar2_949am_Reload_SEST.ini"
+   ]
+  },
   "vessels/wp_ssgn_papa": {
    "unit": "wp_ssgn_papa",
    "supplier": "3732654992",
@@ -21250,9 +21260,9 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3728,
-  "units_from_required_items": 2112,
-  "names_that_are_not_units": 211,
+  "units_named": 3731,
+  "units_from_required_items": 2113,
+  "names_that_are_not_units": 212,
   "suppliers": 192
  },
  "titles": {
