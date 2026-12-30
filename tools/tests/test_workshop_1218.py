@@ -82,8 +82,8 @@ class UpdateTests(unittest.TestCase):
         hulls = [name for name in self.manifest["delete"] if name.startswith("vessels/")]
         self.assertEqual(len(hulls), 118)
         measured = json.loads((ROOT / "integration/replenishment/measured-sizes.json").read_bytes())
-        # Two copies never carried a size the game lacked: their authors' files have them.
-        own = {"ran_ffg_adelaide_ffg_upgrade", "usn_ffg_oliver_hazard_perry_vls_refit"}
+        # Three copies carry no size the game lacks: their authors' files have them.
+        own = {"ran_ffg_adelaide_ffg_upgrade", "usn_ffg_oliver_hazard_perry_vls_refit", "ae_ffg_cristobal_colon"}
         known = json.dumps(measured)
         for name in hulls:
             self.assertFalse((pack / name).exists(), name)
