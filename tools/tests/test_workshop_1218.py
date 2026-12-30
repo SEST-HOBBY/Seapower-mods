@@ -81,14 +81,13 @@ class UpdateTests(unittest.TestCase):
         item, pack = rebuild.expected(), ROOT / "integration/dist/SEST_Integration"
         hulls = [name for name in self.manifest["delete"] if name.startswith("vessels/")]
         self.assertEqual(len(hulls), 118)
-        measured = json.loads((ROOT / "integration/replenishment/measured-sizes.json").read_bytes())
-        # Three copies carry no size the game lacks: their authors' files have them.
-        own = {"ran_ffg_adelaide_ffg_upgrade", "usn_ffg_oliver_hazard_perry_vls_refit", "ae_ffg_cristobal_colon"}
-        known = json.dumps(measured)
+        # The sizes come from MNO's small file, or from the author's own one.
         for name in hulls:
             self.assertFalse((pack / name).exists(), name)
             self.assertNotIn(name, item)
-            self.assertTrue(Path(name).stem in own or f'"{Path(name).stem}"' in known, name)
+            if f"vessels_overwrite/{Path(name).stem}_Sizes_SEST.ini" not in item:
+                own = [path.read_text(encoding="utf-8", errors="replace") for path in (ROOT / "mods-source").glob(f"*/{name}")]
+                self.assertTrue(any("FrontalArea=" in text for text in own), name)
         self.assertIn("vessels/rn_type23_refit.ini", item)       # MNO's own stand-in for a mod that is gone
 
     def test_f11_prices_everything_without_another_mod(self):
