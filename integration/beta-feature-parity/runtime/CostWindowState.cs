@@ -34,9 +34,9 @@ internal sealed class CostWindowState
 		{
 			Y = 96f,
 			Width = 320f,
-			Height = 290f,
+			Height = 310f,
 			DefaultWidth = 320f,
-			DefaultHeight = 290f,
+			DefaultHeight = 310f,
 			MinWidth = 260f,
 			MinHeight = 160f,
 			StartsRight = true

@@ -17,6 +17,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | Several missiles in flight retargeted at once from the tactical map (owner, 30 December: "is there a way to group select or highlight an area"). `SalvoSelect=0` turns it off | `integration/beta-feature-parity/runtime/SalvoSelect.cs`, `SalvoSelectRules.cs` |
 | Map and Formation Manager select together, in MNO's layout (owner, 30 December: "when selecting target on the map or a formation on the map, the formation manager should update and highlight", "and vice versa") | `integration/beta-feature-parity/ui/FormationBoard.cs`, `FormationBoardRules.cs`, `FormationBoardView.cs` |
 | F11's Compact and Details views in a mission are clearly different (owner, 30 December: "not different at all, really") | PR 168, `integration/beta-feature-parity/runtime/CostBoard.cs`, `CostBoardRules.cs`, `CostWindowState.cs`, `NativeCombatSurface.cs` |
+| F11 on the GCO map has the look of the mission's cost window on all six pages (asked for by the owner on 30 December, handed in by the combat costs thread) | PR 168, `integration/beta-feature-parity/runtime/PageBoard.cs`, `PageBoardRules.cs`, `WorldOperations.cs` |
 
 ## Files
 

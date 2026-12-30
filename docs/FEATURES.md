@@ -68,6 +68,7 @@ Global Command Operations has 275 bases, 392 forces and 67 patrols and land fron
 | Get to any base in one click | BASES in the bottom bar of the campaign map, in GCO and every other Dynamic Campaign Mod campaign: your side's bases with a search box, the nearest first. One click on a name opens the base. On the map, clicking a chosen base again opens it too |
 | Learn GCO | Tutorial on GCO's first page: 14 lessons off Crete, one order at a time, then the whole war. It has its own saved games. Needs Dynamic Campaign Mod 1.0.7 |
 | Combat costs in a mission | F11 opens the compact panel: each side's total over one amount for weapons, ships, aircraft, land units and stores. Details opens the full window with every item, its number and its price; Compact goes back |
+| Combat costs on the GCO map | F11 opens the same cost board for the whole campaign, with Compact and Details. Overview, Forces, Service, Land war and Nuclear have the same cards and headings that open and close |
 | Inspect a weapon | Select an underlined weapon name in supported ship stores |
 
 Open the offline encyclopedia from the Workshop folder with `Open MNO Encyclopedia.cmd` or open `Gallery/gallery.html` in a browser.

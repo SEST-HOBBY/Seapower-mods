@@ -32,6 +32,9 @@ internal static class CampaignCosts
 
 		internal string Lead;
 
+		// Cards over a page of the GCO map's window (PageBoardRules).
+		internal readonly List<PageCard> Cards = new List<PageCard>();
+
 		internal string[] Lines => Summary.Concat(Details).Concat(Notes).ToArray();
 
 		internal void AddSummary(CostLineKind kind, string text)
@@ -44,6 +47,18 @@ internal static class CampaignCosts
 		{
 			Details.Add(text);
 			DetailRows.Add(new CostReportLine(kind, text));
+		}
+
+		internal void AddCard(string name, string value, string note = null, int tone = 0)
+		{
+			Cards.Add(new PageCard { Name = name, Value = value, Note = note, Tone = tone });
+			AddSummary(CostLineKind.PlayerTotal, name + ": " + value + (string.IsNullOrEmpty(note) ? "" : " (" + note + ")"));
+		}
+
+		internal void AddRow(string text, string value, string hint = null)
+		{
+			Details.Add(text + " | " + value);
+			DetailRows.Add(new CostReportLine(CostLineKind.Item, text) { Value = value, Hint = hint });
 		}
 
 		// A value the player steps through with two arrows (Land war page).
@@ -703,6 +718,8 @@ internal static class CampaignCosts
 		{
 			costView.AddSummary(CostLineKind.Body, "No completed missions in this campaign yet.");
 			costView.AddDetail(CostLineKind.Body, "Totals appear after the first mission debrief.");
+			costView.Sheets = new List<CostSheet>();
+			costView.Lead = Lead(combatPrices);
 			return costView;
 		}
 		Dictionary<string, Side> dictionary = new Dictionary<string, Side>();
