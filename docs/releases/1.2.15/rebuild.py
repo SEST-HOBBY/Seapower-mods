@@ -23,6 +23,7 @@ build-receipt.json describes this checkout's sources. --item-list writes the
 whole 1.2.15 item as "sha256  path" lines, for checking a publishing copy.
 """
 import argparse
+import functools
 import hashlib
 import importlib.util
 import json
@@ -37,6 +38,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+@functools.cache  # each release reads the one before it: without this the reads double per release
 def published():
     """Every file of the published 1.2.14 item: path -> SHA-256, from that release's record."""
     spec = importlib.util.spec_from_file_location('mno_1214_rebuild', HERE.parent / '1.2.14' / 'rebuild.py')
