@@ -361,6 +361,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the map says nothing of a struck base (BaseDamage.cs). Any DCM
 			// campaign; view only; binds DCM on its own, never throws into it.
 			if (Policy.TextOption(lines, "BaseDamage", "1") == "1") BaseDamage.Start(assembly);
+			// Default on: BaseList=0 in [Runtime] leaves out the BASES button of
+			// Dynamic Campaign Mod's bottom bar with its list and search, and a
+			// base on the map opens only by a quick double-click (BaseList.cs).
+			// Any DCM campaign; view only; binds DCM on its own.
+			if (Policy.TextOption(lines, "BaseList", "1") == "1") BaseList.Start(assembly);
 			// Default on: PalletStrikes=0 in [Runtime] leaves Dynamic Campaign Mod
 			// reading a missile pallet (Rapid Dragon and MNO's own) as one missile
 			// at the 85 knots it sinks at. On, its strikes fly and count the

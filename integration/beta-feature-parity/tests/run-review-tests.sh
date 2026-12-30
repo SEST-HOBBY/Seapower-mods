@@ -8,7 +8,7 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
-# on the report's front page and on the campaign map; missiles dropped in pallets
+# on the report's front page and on the campaign map; the BASES list of the campaign's bottom bar; missiles dropped in pallets
 # in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
 # prices and the points for ships at the start of a Career; GCO's land war
@@ -143,6 +143,7 @@ csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dl
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t BaseDamageTests "$here/BaseDamageTests.cs"
+t BaseListTests "$here/BaseListTests.cs"
 t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
@@ -309,6 +310,8 @@ run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.Run
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
 run base-damage-in-reports mono "$out/BaseDamageTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run bases-list mono "$out/BaseListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json"
 run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
 run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

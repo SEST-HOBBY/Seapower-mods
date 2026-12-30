@@ -103,7 +103,7 @@
       {
         "id": "world",
         "title": "The world map",
-        "text": "This is the whole war on one globe, with ice at both ends. Everything drawn in blue answers to you. For now you stay in one corner of it, the sea between Crete and Libya. Hold the left mouse button and drag to move the map, and zoom with the wheel. The orange brackets mark Souda Bay, your harbour for these lessons.",
+        "text": "This is the whole war on one globe, with ice at both ends. Everything drawn in blue answers to you. For now you stay in one corner of it, the sea between Crete and Libya. Hold the left mouse button and drag to move the map, and zoom with the wheel. The orange brackets mark Souda Bay, your harbour for these lessons, and show you the way back.",
         "short": "look round the globe, then press UNDERSTOOD",
         "opens": ["panel.tools"],
         "tasks": [
@@ -127,11 +127,11 @@
       {
         "id": "sail",
         "title": "Put to sea",
-        "text": "Ships in port wait inside their base. Open Souda Bay, look at its Ships tab and send Surface Action Group Gravely out with Sortie. From then on the group is on the map. Click it, then right-click the place where it should go. It plots its own course round land, so for a point south of Crete it rounds the western cape. In a storm nobody leaves harbour, and the group sails as soon as the sea allows it.",
+        "text": "Ships in port wait inside their base. BASES in the bottom bar lists all bases of your side, and one click on a name opens the base, wherever it lies. On the map two clicks on a base do the same. In Souda Bay, look at the Ships tab and send Surface Action Group Gravely out with Sortie. From then on the group is on the map. Click it, then right-click the place where it should go. It plots its own course round land, so for a point south of Crete it rounds the western cape. In a storm nobody leaves harbour, and the group sails as soon as the sea allows it.",
         "short": "sail Surface Action Group Gravely to the orange ring",
         "opens": ["sortie:{gravely}", "group:{gravely}", "order:course", "map.waypoint"],
         "tasks": [
-          { "text": "Double-click Souda Bay to open its window", "done": "note:base:med_souda_bay_nsa" },
+          { "text": "Press BASES in the bottom bar and click Souda Bay", "done": "note:base:med_souda_bay_nsa" },
           { "text": "Send Surface Action Group Gravely to sea: Ships tab, Sortie", "done": "atSea:{gravely}" },
           { "text": "Click the group on the map, then right-click a point in the orange ring", "done": "course:{gravely}" },
           { "text": "Let time run until the group is there", "done": "inMark:{gravely}" }
@@ -154,7 +154,7 @@
       {
         "id": "search",
         "title": "Search",
-        "text": "Two Russian missile boats are out from Tobruk, too far off for your ships to see. A P-8A Poseidon can find them, because from its height it picks up a ship about 250 miles away. Double-click the airfield next to Souda Bay, and on its Aircraft tab press AIR OPS at the P-8A. Set the ASW loadout, set How many to 1 and confirm with LAUNCH. Arming takes a while. Once the aircraft is up, its search is ordered under MISSION.",
+        "text": "Two Russian missile boats are out from Tobruk, too far off for your ships to see. A P-8A Poseidon can find them, because from its height it picks up a ship about 250 miles away. Open Souda Bay from BASES again, and on its Aircraft tab press AIR OPS at the P-8A. Set the ASW loadout, set How many to 1 and confirm with LAUNCH. Arming takes a while. Once the aircraft is up, its search is ordered under MISSION.",
         "short": "search the orange ring with a P-8A",
         "opens": ["airops:med_souda_bay_nsa_air", "launch:{vp10}", "ready:{vp10}", "loadout:usn_p8_2027:ASW", "squadron:{vp10}", "bar.mission", "order:search", "order:keep"],
         "tasks": [
@@ -279,7 +279,7 @@
         "opens": ["panel.fronts", "airops:home_pol_lask", "frontsupport:{vipers}"],
         "tasks": [
           { "text": "Open Fronts on the left bar and find the Baltic front", "done": "note:fronts" },
-          { "text": "At Lask in Poland, open AIR OPS for the F-16CM, press FRONT SUPPORT, choose the Baltic front and confirm with ASSIGN", "done": "frontSupport:{vipers}" }
+          { "text": "Find Lask in Poland with BASES, open AIR OPS for the F-16CM, press FRONT SUPPORT, choose the Baltic front and confirm with ASSIGN", "done": "frontSupport:{vipers}" }
         ],
         "bases": ["home_pol_lask"],
         "names": ["{vipers}"],

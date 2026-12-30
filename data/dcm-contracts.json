@@ -164,6 +164,10 @@
    "does": "adds a runway put out in a battle to the front page of the battle report, a mark to struck bases on the campaign map and a report to the message; view only, nothing saved, and each part switches itself off on a fault",
    "unchanged": []
   },
+  "bases list and second click on the campaign map": {
+   "does": "adds a button with a list of the player's bases to the bottom bar and opens a base by DCM's own OpenBase; a click on a chosen base does the same, and a lesson's base keeps its marker when zoomed out; view only, nothing saved, and a fault switches it off",
+   "unchanged": []
+  },
   "decoys without a warhead": {
    "does": "takes the warhead off a missile whose own file says it has none, when DCM gave it the usual one",
    "unchanged": []
