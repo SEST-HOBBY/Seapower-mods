@@ -25,7 +25,7 @@ Never publish this folder, the update files or the development tree as a whole W
 
 ## Hotfix 1
 
-State on 30 December 2026: **prepared, not published**. It waits for the owner's word.
+State: **published 30 December 2026, 23:44 UTC**, through the game's uploader to item 3849057685, on the owner's word. GCO was opened to its start screen with these files on the public beta before the upload; the change note and a reply in the Bug reports topic were posted and read back from the public pages.
 
 A player's report on the item's page, 30 December 2026, 22:40 UTC (MattS, Bug reports): "I updated, and still having the same sh-60 y2k bug. Currently running public beta, all mods up to date including this one". Euromod - Modern US Navy (3390330875) published v.702 on 30 December at about 19:47 UTC, two hours after 1.2.19: its SH-60B of the year 2000 is a new model with a new name, `usn_sh-60b_musn`, and `usn_sh-60b_y2k` is gone (on 24 December the same helicopter went from `usn_sh-60b_late` to `usn_sh-60b_y2k`). Global Command Operations sells the helicopter by its name, so Dynamic Campaign Mod stopped loading the campaign for every player whose Steam had delivered v.702.
 
