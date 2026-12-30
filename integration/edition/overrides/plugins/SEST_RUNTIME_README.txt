@@ -11,6 +11,8 @@ The clock of a slow battle at normal speed keeps closer to real time: below 30 f
 the game may make two steps in a frame instead of one. Ships and missiles move as before, each
 frame takes a little longer. ClockCatchUp=0 turns it off.
 Formation Manager: the window can now be stretched sideways, not only up and down.
+In MNO UI it follows the map: the unit or formation you select there is highlighted in the
+list, and one click in the list selects it on the map (Ctrl+click still picks several).
 Every window with a title bar has the Formation Manager's see-through button: Solid, 75, 50 or
 25 % (right click goes back). Each kind of window remembers its setting.
 Tactical map: hold Shift and drag a box over your missiles in flight (Shift and a click adds

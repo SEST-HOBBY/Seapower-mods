@@ -7,7 +7,7 @@
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
     "SEST.RuntimeFixes.dll": "2ebbd708ab90bdba5631b00b59d4b50bea15986733e1ebb2431e70e34efc1e46",
-    "SEST.ContactsFix.dll": "ac0c472758666c5449f1e597e1b8bfe10ea16b0b5d721abc5dca8dee13cc8ef7",
+    "SEST.ContactsFix.dll": "56fe796733df5a73f5e8d004da1bc36888e970cdae78429bee6fc8b7e99ae3c3",
     "SEST.IdentifyDataPaths.dll": "9dfdaa9f6beebbb98d1c92f5ec4277dba179646c1070849bf47ef430d429d639"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
@@ -303,9 +303,9 @@
     "integration/beta-feature-parity/ui/DcmImages.cs": "385ed899245328726066d10478fb8bcd34a18283018ee185150af949f627cd88",
     "integration/beta-feature-parity/ui/DiagnosticModules.cs": "03166dede9c4e1a9553a145f8a331f2229fc8c3f1ae58b0d0dedb695a6874810",
     "integration/beta-feature-parity/ui/FlightFlagReader.cs": "576a7e2790487e3121bc0d1a755d8850f98c916523ff7f3e4c02727c39aeaf7e",
-    "integration/beta-feature-parity/ui/FormationBoard.cs": "ab259a3efd18c33409d21a20a5a43f0e8b849717ce790d94a1e1ff2356707a07",
-    "integration/beta-feature-parity/ui/FormationBoardRules.cs": "70e45f76359c86e536cf43aa84833d4733053321acf0a694926995b934dbc454",
-    "integration/beta-feature-parity/ui/FormationBoardView.cs": "16f5af9572769b5f048f67096cda92cf7eb6b45bf8b4644f15649c27151bb5ef",
+    "integration/beta-feature-parity/ui/FormationBoard.cs": "ed6d6a8dbc360139e5bce42dbb38b3e16985f543ef69fa81e13cb7d9deed1a92",
+    "integration/beta-feature-parity/ui/FormationBoardRules.cs": "4a8458b1e33979bf66d0651a775d1cb3641c575c752efb59cb33defbcc48c0e4",
+    "integration/beta-feature-parity/ui/FormationBoardView.cs": "2a68b3defc7ad1176a8dbb319818d5da0b1e39cc44fa2c12c5e6d675adc25ff5",
     "integration/beta-feature-parity/ui/FormationBoundsGate.cs": "951536df7b9019ae4c0822e5b489d03ea4c8a4b24ca627b5404404166c751486",
     "integration/beta-feature-parity/ui/FormationLandFilter.cs": "67a96a6e03f344356b8a8f61747bbd7a23e3cc7fe11bcb174777d7364846ae05",
     "integration/beta-feature-parity/ui/FormationLandFilterState.cs": "f803261a5b402fb67a0690d8ce6e538f479b0ead30b8e479ade6fd730f5ae4c2",
