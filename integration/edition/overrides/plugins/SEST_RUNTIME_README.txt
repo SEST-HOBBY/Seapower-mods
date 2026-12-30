@@ -13,6 +13,8 @@ make them, with every later update.
 Super Hornets and Growlers follow the 29 December update of U.S. Navy 2027: the Block III
 F/A-18E has all its MNO loadouts again, and the older E and F carry their author's older
 missiles. The new SR-71, A-12 and Absalon have F11 prices and are in GCO's buy list.
+Fixed: showing the range of a very long-range weapon, such as a ballistic missile submarine's,
+could nearly freeze the game when the map was zoomed in.
 
 MNO 1.2.17 | WHAT CHANGED (Runtime 1.28.3)
 The F-35As of Germany, Norway, the Netherlands, Poland, Denmark, Italy and Japan carry their
