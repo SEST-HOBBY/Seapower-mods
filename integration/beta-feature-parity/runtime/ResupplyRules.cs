@@ -20,6 +20,15 @@ internal static class ResupplyRules
     internal static bool IsRound(string key) => key != null && (key.StartsWith("ammo/", StringComparison.OrdinalIgnoreCase) || key.StartsWith("mounted/", StringComparison.OrdinalIgnoreCase));
     internal static double Rounds(IEnumerable<Offer> offers) => offers.Where(o => o != null && IsRound(o.Key) && o.Amount >= 1).Sum(o => Math.Floor(o.Amount));
 
+    // [CT] UNREP passes about seven rounds a minute, whatever they are, one kind after the
+    // other: the 2,000 rounds of a close-in gun take hours. Few rounds first, belts next,
+    // fuel and stores last.
+    internal const double Belt = 500;
+    internal static int Rank(string key, double amount) => !IsRound(key) ? 2 : amount > Belt ? 1 : 0;
+    internal static IEnumerable<object> Order(IEnumerable<object> supplies, Func<object, Offer> read) =>
+        supplies.Select(s => (s, o: read(s))).OrderBy(x => Rank(x.o.Key, x.o.Amount)).ThenBy(x => IsRound(x.o.Key) ? x.o.Amount : 0).Select(x => x.s);
+    internal static bool Few(Offer o) => o != null && Rank(o.Key, o.Amount) == 0;
+
     // What a supply ship can give now: fuel, a number of rounds, other stores.
     // Rounds that share one pool of points are counted for each kind, hence "up to".
     internal static string Gives(IEnumerable<Offer> offers)

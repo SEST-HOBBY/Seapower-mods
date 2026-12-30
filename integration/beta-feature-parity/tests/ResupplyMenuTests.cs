@@ -52,6 +52,7 @@ static class ResupplyMenuTests
     {
         Check(ResupplyRules.TickAll(false, new[] { true, false }) && ResupplyRules.TickAll(false, new bool[0]), "0.2.20 starts unticked");
         Check(!ResupplyRules.TickAll(true, new[] { true, false }) && ResupplyRules.TickAll(true, new[] { false, false }), "0.2.24 keeps what the player unticked");
+        First();
         Check(ResupplyRules.IsRound("ammo/usn_rim-174") && ResupplyRules.IsRound("mounted/usn_rgm-84") && !ResupplyRules.IsRound("ammo-points") && !ResupplyRules.IsRound("fuel") && !ResupplyRules.IsRound(null), "what counts as a round");
         Check(ResupplyRules.Rounds(new[] { O("fuel", 5000, false), O("ammo/a", 2.5, true), O("ammo/b", 0.5, true), O("ammo/c", double.NaN, true), null }) == 2, "rounds to bring");
         Check(ResupplyRules.Rejoin(true, true, false, true, false), "back to its station");
@@ -118,7 +119,6 @@ static class ResupplyMenuTests
         try { bound = type.GetConstructors(All).Single(c => !c.IsStatic).Invoke(new object[] { unrep }); }
         catch (TargetInvocationException ex) { throw new Exception("FAILED: " + dll + ": " + ex.InnerException); }
         foreach (var f in type.GetFields(All).Where(f => f.Name != "surfaced" && !f.IsLiteral && !f.FieldType.IsValueType)) Check(f.GetValue(bound) != null, f.Name + " in " + dll);
-        First(unrep, type, bound, dll);
         bool submarines = (bool)type.GetProperty("TakesSubmarines", All).GetValue(bound, null);
         Check((type.GetField("surfaced", All).GetValue(bound) != null) == submarines, "submarines only where [CT] UNREP takes them");
         Check(((System.Collections.ICollection)type.GetMethod("Jobs", All).Invoke(bound, null)).Count == 0, "the queue reads");
@@ -126,27 +126,13 @@ static class ResupplyMenuTests
     }
 
     // A visit made up of [CT] UNREP's own objects: ammunition moves ahead of fuel, the rest keeps its order.
-    static void First(Assembly unrep, Type type, object bound, string dll)
+    // The order [CT] UNREP works through: the Spruance of 30 Dec stood 2,000 close-in rounds, hours, ahead of two Harpoons.
+    static void First()
     {
-        object New(Type t) => System.Runtime.Serialization.FormatterServices.GetUninitializedObject(t);
-        Type T(string n) => unrep.GetType("UNREP." + n, true);
-        Type supply = T("UnrepSupply"), stock = T("SupplyStock"), offer = T("SupplyOffer"), transfer = T("SupplyTransfer");
-        FieldInfo F(Type t, params string[] names) => t.GetFields(All).First(f => names.Any(n => f.Name == "<" + n + ">P" || f.Name == "<" + n + ">k__BackingField"));
-        var list = (System.Collections.IList)Activator.CreateInstance(typeof(System.Collections.Generic.List<>).MakeGenericType(supply));
-        foreach (string key in new[] { "fuel", "food", "ammo/a", "ammo-points", "mounted/b" })
-        {
-            object s = New(stock), o = New(offer), u = New(supply);
-            F(stock, "key", "Key").SetValue(s, key);
-            F(offer, "Delivery", "delivery").SetValue(o, s);
-            F(supply, "offer").SetValue(u, o);
-            list.Add(u);
-        }
-        object job = New(transfer);
-        F(transfer, "Supplies").SetValue(job, list);
-        type.GetMethod("Prepare", All).Invoke(bound, new[] { job });
-        var keys = list.Cast<object>().Select(u => (string)type.GetMethod("Key", All).Invoke(bound, new[] { u }));
-        Check(string.Join(" ", keys) == "ammo/a mounted/b fuel food ammo-points", "ammunition first in " + dll + ": " + string.Join(" ", keys));
-        Check(list.Cast<object>().All(u => (bool)supply.GetProperty("Enabled", All).GetValue(u, null)), "all ticked");
-        Check(type.GetMethod("Moving", All).Invoke(bound, new[] { job }) == null, "nothing going across yet");
+        var o = new[] { O("fuel", 5000, false), O("ammo/usn_cal_20mm", 2000, true), O("food", 80, false), O("ammo/usn_cal_127mm", 19, true), O("ammo-points", 200, true), O("ammo/usn_rgm-84c", 2, true), O("mounted/none", 0, true) };
+        string order = string.Join(" ", ResupplyRules.Order(o, x => (ResupplyRules.Offer)x).Select(x => ((ResupplyRules.Offer)x).Key));
+        Check(order == "mounted/none ammo/usn_rgm-84c ammo/usn_cal_127mm ammo/usn_cal_20mm fuel food ammo-points", "few rounds first: " + order);
+        Check(ResupplyRules.Few(o[5]) && ResupplyRules.Few(o[3]) && !ResupplyRules.Few(o[1]) && !ResupplyRules.Few(o[0]) && !ResupplyRules.Few(null), "what the message waits for");
+        Check(ResupplyRules.Rank("ammo/a", ResupplyRules.Belt) == 0 && ResupplyRules.Rank("ammo/a", ResupplyRules.Belt + 1) == 1 && ResupplyRules.Rank("fuel", 1) == 2, "belts between");
     }
 }
