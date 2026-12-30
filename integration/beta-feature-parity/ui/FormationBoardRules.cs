@@ -21,7 +21,6 @@ namespace Sest.UiFixes
         public bool Compact { get; private set; }
         // Percent. Text, symbols and frames stay solid at every step.
         public int Background { get; private set; } = 100;
-        static readonly int[] steps = { 100, 75, 50, 25 };
 
         public bool Shows(BoardKind kind) { return kind == BoardKind.None || (Shown & kind) != 0; }
         public void Toggle(BoardKind kind) { Shown = (Shown ^ kind) & BoardKind.All; }
@@ -29,8 +28,7 @@ namespace Sest.UiFixes
         // The next step, more see-through or (right click) less, round and round.
         public void Fade(bool back = false)
         {
-            int at = Array.IndexOf(steps, Background);
-            Background = steps[(at + (back ? steps.Length - 1 : 1)) % steps.Length];
+            Background = WindowFadeRules.Next(Background, back);
         }
 
         // Right click on a filter: only this kind; the same again: all of them.
@@ -53,7 +51,7 @@ namespace Sest.UiFixes
                 if (key == "tiles") Compact = value == "compact";
                 else if (key == "shown" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int mask) && mask <= (int)BoardKind.All)
                     Shown = (BoardKind)mask;
-                else if (key == "back" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int solid) && Array.IndexOf(steps, solid) >= 0)
+                else if (key == "back" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int solid) && WindowFadeRules.IsStep(solid))
                     Background = solid;
             }
         }

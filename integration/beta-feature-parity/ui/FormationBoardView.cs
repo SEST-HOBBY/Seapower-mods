@@ -178,6 +178,7 @@ namespace Sest.UiFixes
         float noticeUntil, nextScroll;
         int budget;
 
+        internal GameWindow Window { get { return window; } }
         internal bool Holds(GameWindow other, MainGameViewModel model) { return ReferenceEquals(window, other) && ReferenceEquals(main, model) && ReferenceEquals(window.Content, frame) && ReferenceEquals(frame.Content, host); }
 
         internal static FormationBoardView Attach(GameWindow window, MainGameViewModel main)

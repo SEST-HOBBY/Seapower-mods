@@ -17,7 +17,7 @@
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
 # ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
-# wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
+# wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the see-through setting of every window, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), the mission editor's own sea ice and weather and its hangar lists, gridded weather data sets and the sensors' weather in DCM
@@ -96,7 +96,8 @@ t WorldOperationsTests "$here/WorldOperationsTests.cs"
 t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
 t LocalWeatherTests "$here/LocalWeatherTests.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t HookTests "$here/HookTests.cs"
-t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRules.cs" "$beta/ui/FormationModeState.cs"
+t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRules.cs" "$beta/ui/FormationModeState.cs" "$beta/ui/WindowFadeRules.cs"
+t WindowFadeTests "$here/WindowFadeTests.cs" "$beta/ui/WindowFadeRules.cs"
 t UiWithoutContactLogTests "$here/UiWithoutContactLogTests.cs"
 t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
@@ -381,6 +382,7 @@ echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPo
 run native-bindings mono "$out/NativeBindingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run native-plugin-transpilers mono "$out/HookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll" "$ws"
 run mno-formation-layout mono "$out/FormationBoardTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
+run windows-see-through mono "$out/WindowFadeTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run ui-without-contact-log mono "$out/UiWithoutContactLogTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws"
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
