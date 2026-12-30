@@ -227,6 +227,7 @@ namespace Sest.UiFixes
         static Func<ObjectBase, string> name, order;
         static Func<ObjectBase, float> heading;
         static Func<ObjectBase, bool> emcon, inFormation;
+        static Func<MainGameViewModel, ISelectableObject> onMap;
         static Func<ObjectBase, Order> current;
         static Func<Station, bool> apart;
         // Newer than the game's default version 0.9.3-261116, whose own rule for
@@ -243,6 +244,7 @@ namespace Sest.UiFixes
             emcon = Reactive<ObjectBase, bool>("Emcon");
             inFormation = Reactive<ObjectBase, bool>("InFormation");
             current = Reactive<ObjectBase, Order>("CurrentOrder");
+            onMap = Reactive<MainGameViewModel, ISelectableObject>("SelectedObject");
             apart = Reactive<Station, bool>("UnitActsIndependently");
             parked = Optional<Func<ObjectBase, bool>>(typeof(ObjectBase).GetProperty("IsParkedOnFlightDeck")?.GetGetMethod());
             transient = Optional<Func<Order.Type, bool>>(typeof(Order).GetMethod("IsTransientFlightDeckOrder", new[] { typeof(Order.Type) }));
@@ -272,6 +274,13 @@ namespace Sest.UiFixes
         internal static string OrderText(ObjectBase unit) { return order(unit) ?? ""; }
         internal static float Heading(ObjectBase unit) { return heading(unit); }
         internal static bool Emcon(ObjectBase unit) { return emcon(unit); }
+        // The unit selected in the game: on the map, by a key or by the camera.
+        internal static ObjectBase OnMap(MainGameViewModel main)
+        {
+            if (main.SelectedObject == null) return null;
+            var now = onMap(main);
+            return now as ObjectBase ?? (now as Vehicle)?.Object;
+        }
         internal static bool Apart(Station station) { return apart(station); }
 
         internal static BoardKind Kind(ObjectBase unit)
