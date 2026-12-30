@@ -17,7 +17,8 @@ namespace Sest.RuntimeFixes;
 // of them were missiles, bombs and torpedoes that nobody had fired yet. The
 // game's own OnFixedUpdate and OnUpdateEveryFrame of those return at once, but
 // some twenty mods hook these methods, and all their hooks ran for each unfired
-// weapon: 11 ms a step in the profile of that battle, ten steps a frame at 10x.
+// weapon: about 10 ms a step in the profile of that battle (with the profiler's
+// own time in it), ten steps a frame at 10x.
 //
 // MNO calls the two methods of an unfired weapon only once in 32 times, a
 // different 32nd part each time, so that a mod which gets its weapon ready

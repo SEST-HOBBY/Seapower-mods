@@ -10,7 +10,7 @@ For a large battle, best the saved "GCO battle 30 Dec 0214Z (lag)":
    launcher, fly and hit as before; multi-stage and cluster weapons still separate.
 4. A Z-20 taking off still shows its spinning rotor discs (at the latest 35 seconds after it appears).
 
-Expected from the profile of 30 Dec: 11 ms a fixed step less at most with the profiler on, about 4 ms a frame less, and
+Expected from the profile of 30 Dec: about 10 ms a fixed step less at most (measured with the profiler on, which adds to it), about 4 ms a frame less, and
 no pause of 46 to 184 ms every second. Not yet timed in the game.
 
 IdleWeapons=0 or ModRepeats=0 in sest_runtime.ini turn them off.
