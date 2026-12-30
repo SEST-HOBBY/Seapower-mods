@@ -45,6 +45,8 @@ static class ModRepeatsChecks
     }
     [HarmonyPriority(Priority.Last)]
     static bool Line(bool __runOriginal) { if (__runOriginal) ran++; return false; }
+    [HarmonyPriority(Priority.Last)]
+    static bool Scan(ref float ____nextScan, bool __runOriginal) { if (__runOriginal) { ran++; ____nextScan = (float)now + 1; } return false; }
     static Action<object, Transform[]> after;
 
     [MethodImpl(MethodImplOptions.NoInlining)]
@@ -57,7 +59,7 @@ static class ModRepeatsChecks
         type.GetMethod("Start", All).Invoke(null, new object[] { typeof(SeaPower.ObjectBase).Assembly, false });
         Check(waiting.Count == 0, "ModRepeats=0 looks for nothing");
         type.GetMethod("Start", All).Invoke(null, new object[] { typeof(SeaPower.ObjectBase).Assembly, true });
-        Check(waiting.Count == 4, "MNO waits for the four plugins");
+        Check(waiting.Count == 5, "MNO waits for the five plugins");
 
         var harmony = new Harmony("test");
         foreach (string file in files)
@@ -69,10 +71,11 @@ static class ModRepeatsChecks
             Check(target != null, name + " has the method MNO knows");
             Patches patches = Harmony.GetPatchInfo(target);
             Check(patches != null && patches.Prefixes.Count == 1 && patches.Prefixes[0].owner == "io.github.sest-hobby.mod-repeats", name + ": MNO's hook is on it");
-            harmony.Patch(target, new HarmonyMethod(typeof(ModRepeatsChecks).GetMethod(target.Name == "FindPetals" ? "Search" : "Line", All)));
-            if (target.Name == "FindPetals") Petals(target); else Lines(target);
+            harmony.Patch(target, new HarmonyMethod(typeof(ModRepeatsChecks).GetMethod(target.Name == "FindPetals" ? "Search" : target.Name == "Update" ? "Scan" : "Line", All)));
+            if (target.Name == "Update") Rotors(type, target);
+            else if (target.Name == "FindPetals") Petals(target); else Lines(target);
         }
-        Check(waiting.Count == 4 - files.Length, "only the plugins that are there were taken");
+        Check(waiting.Count == 5 - files.Length, "only the plugins that are there were taken");
         // An assembly without either method.
         Check(type.GetMethod("Target", All).Invoke(null, new object[] { typeof(Harmony).Assembly }) == null, "another assembly has nothing to hook");
         Console.WriteLine("ModRepeats: " + checks + " checks passed");
@@ -108,5 +111,35 @@ static class ModRepeatsChecks
         Func<string, int> line = what => { ran = 0; emit.Invoke(null, new object[] { what, null, "" }); return ran; };
         Check(line("SetVisible(false)") == 0, "the line for a hidden carrier is left out");
         foreach (string what in new[] { "setDestroyedFlag()", "destroyObject()", "Disable()", "Compartments.Sink()", null }) Check(line(what) == 1, "the line " + what + " stays");
+    }
+
+    static void Rotors(Type type, MethodInfo update)
+    {
+        object add = System.Runtime.Serialization.FormatterServices.GetUninitializedObject(update.DeclaringType);
+        System.Collections.Generic.List<SeaPower.ObjectBase> units = null;
+        SeaPower.ObjectBase z20 = null;
+        int looks = 0;
+        type.GetField("Frame", All).SetValue(null, (Func<float>)(() => (float)now));
+        type.GetField("Battle", All).SetValue(null, (Func<System.Collections.Generic.List<SeaPower.ObjectBase>>)(() => units));
+        type.GetField("HasRotors", All).SetValue(null, (Func<SeaPower.ObjectBase, bool>)(u => { looks++; return ReferenceEquals(u, z20); }));
+        Func<double, double, int> scans = (from, to) => { ran = 0; for (now = from; now < to; now += 0.05) update.Invoke(add, null); return ran; };
+        Func<Type, SeaPower.ObjectBase> unit = t => (SeaPower.ObjectBase)System.Runtime.Serialization.FormatterServices.GetUninitializedObject(t);
+        int n = scans(10, 20);
+        Check(n >= 9 && n <= 10, "outside a battle once a second as before, not " + n + " in ten");
+        units = new System.Collections.Generic.List<SeaPower.ObjectBase>();
+        for (int i = 0; i < 30; i++) units.Add(unit(i % 2 == 0 ? typeof(SeaPower.Helicopter) : typeof(SeaPower.Aircraft)));
+        Check(scans(20, 200) == 0 && looks == 45, "a battle without a Z-20: no search, each helicopter looked at three times");
+        units.Add(z20 = unit(typeof(SeaPower.Helicopter)));
+        Check(scans(200, 202) == 1, "one search when a Z-20 joins");
+        Check(scans(202, 300) == 0, "and no more for it");
+        SeaPower.ObjectBase late = unit(typeof(SeaPower.Helicopter)); units.Add(late);
+        Check(scans(300, 302) == 0, "a model that is not ready yet");
+        z20 = late;
+        Check(scans(302, 310) == 1, "is found at the next look");
+        n = scans(310, 1510);
+        Check(n == 3 || n == 4, "otherwise once in five minutes, not " + n + " in twenty");
+        units = null;
+        n = scans(1511, 1521);
+        Check(n >= 9 && n <= 11, "back to once a second after the battle, not " + n + " in ten");
     }
 }

@@ -647,8 +647,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
 			// Default on (owner, 30 Dec 2026: a battle at half speed): the J-15, J-16
 			// and CV16/CV17 mods no longer repeat a search that finds nothing and a
-			// log line every frame (ModRepeats.cs). ModRepeats=0 leaves them be.
+			// log line every frame, nor the Z-20 add-on its search of the whole
+			// scene every second (ModRepeats.cs). ModRepeats=0 leaves them be.
 			ModRepeats.Start(assembly, Policy.TextOption(lines, "ModRepeats", "1") == "1");
+			// Default on (the same battle): missiles, bombs and torpedoes that
+			// nobody has fired are called once in 32 steps (IdleWeapons.cs).
+			// IdleWeapons=0 = each on every step. Never throws.
+			IdleWeapons.Start(Policy.TextOption(lines, "IdleWeapons", "1") == "1");
 			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
 			// missiles with a link in flight follow the live contacts of their
 			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0

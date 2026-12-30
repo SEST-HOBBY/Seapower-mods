@@ -9,9 +9,9 @@ using UnityEngine;
 
 namespace Sest.RuntimeFixes;
 
-// Work that three Chinese naval aviation mods repeat for nothing (owner, 30 Dec
+// Work that some Chinese naval aviation mods repeat for nothing (owner, 30 Dec
 // 2026: a battle with over a hundred units ran at half speed). In the owner's
-// log of that session, about 13 lines a second came from these two:
+// log of that session, about 13 lines a second came from the first two:
 //
 //  - J-15 Systems (Workshop 3774859959) moves the nozzle petals of a J-15 with
 //    reheat. On a J-15 whose model has none it looks through every part of the
@@ -24,6 +24,12 @@ namespace Sest.RuntimeFixes;
 //    the call stack read for it, each time a carrier out of sight is hidden,
 //    which the game does every frame: 32,580 lines. The line is left out; the
 //    mod's other notes on damage to its carrier stay.
+//  - The Z-20's rotor add-on (3774572038) goes through every part of every model
+//    in the whole scene once a second, to find Z-20s that it has not fitted yet:
+//    a pause of 46 to 184 ms each time in that battle, with or without a Z-20.
+//    In a battle MNO lets it look when a helicopter with a Z-20's rotor parts
+//    has joined, and otherwise once in five minutes. Elsewhere (Encyclopedia,
+//    menus) it looks each second as before.
 //
 // Nothing that a unit does changes. The plugins are found by assembly name in
 // any version, their methods by name and shape; one that MNO does not know is
@@ -68,7 +74,7 @@ internal static class ModRepeats
 			Api.Log("repeated work of the J-15, J-16 and carrier mods: left as it is (ModRepeats=0)");
 			return;
 		}
-		waiting.UnionWith(new[] { "J15Systems", "J16Systems", "CV16", "CV17" });
+		waiting.UnionWith(new[] { "J15Systems", "J16Systems", "CV16", "CV17", "Z20RotorVisualSync" });
 		TryBind();
 		if (waiting.Count == 0) return;
 		AppDomain.CurrentDomain.AssemblyLoad += Loaded;
@@ -109,6 +115,7 @@ internal static class ModRepeats
 				if (target != null) Hook(target);
 				waiting.Remove(name);
 				Api.Log("repeated work of " + name + ": " + (target == null ? "not in this version, or not known to MNO; left as it is"
+					: IsScan(target) ? "its search of the whole scene is made in a battle only when a Z-20 joins"
 					: IsSearch(target) ? "a search for nozzle petals that found none is not made again at once" : "its line for a hidden carrier is left out"));
 			}
 			catch (Exception error)
@@ -122,21 +129,25 @@ internal static class ModRepeats
 
 	private static bool IsSearch(MethodInfo target) => target.Name == "FindPetals";
 
+	private static bool IsScan(MethodInfo target) => target.Name == "Update";
+
 	private static void Hook(MethodInfo target)
 	{
-		if (IsSearch(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforeSearch), nameof(AfterSearch), HarmonyId);
+		if (IsScan(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforeScan), null, HarmonyId);
+		else if (IsSearch(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforeSearch), nameof(AfterSearch), HarmonyId);
 		else Api.Hooks(target, typeof(ModRepeats), nameof(BeforeLine), null, HarmonyId);
 	}
 
-	// Transform[] FindPetals(object) or void DamageProbe.Emit(string, unit, string).
+	// Transform[] FindPetals(object), void DamageProbe.Emit(string, unit, string)
+	// or void Z20RotorVisualDiscovery.Update() with its float _nextScan.
 	internal static MethodInfo Target(Assembly plugin)
 	{
 		Type[] types;
 		try { types = plugin.GetTypes(); }
 		catch (ReflectionTypeLoadException error) { types = error.Types; }
 		return types.Where(t => t != null && !t.ContainsGenericParameters)
-			.SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-			.FirstOrDefault(m => IsPetals(m) || IsProbe(m));
+			.SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
+			.FirstOrDefault(m => m.IsStatic ? IsPetals(m) || IsProbe(m) : IsRotors(m));
 	}
 
 	private static bool IsPetals(MethodInfo method)
@@ -148,6 +159,12 @@ internal static class ModRepeats
 	{
 		return method.DeclaringType.Name == "DamageProbe" && method.Name == "Emit" && method.ReturnType == typeof(void)
 			&& Takes(method, typeof(string), typeof(SeaPower.ObjectBase), typeof(string));
+	}
+
+	private static bool IsRotors(MethodInfo method)
+	{
+		return method.DeclaringType.Name == "Z20RotorVisualDiscovery" && method.Name == "Update" && method.ReturnType == typeof(void) && Takes(method)
+			&& method.DeclaringType.GetField("_nextScan", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic)?.FieldType == typeof(float);
 	}
 
 	private static bool Takes(MethodInfo method, params Type[] types) => method.GetParameters().Select(p => p.ParameterType).SequenceEqual(types);
@@ -187,4 +204,82 @@ internal static class ModRepeats
 
 	// Prefix on the carriers' DamageProbe.Emit.
 	public static bool BeforeLine(string __0) => __0 != HiddenLine;
+
+	// Aircraft of the battle that is on, null outside one. The tests set their own.
+	internal static Func<List<SeaPower.ObjectBase>> Battle = () =>
+	{
+		if (!SeaPower.Singleton<SeaPower.ObjectsManager>.InstanceExists()) return null;
+		SeaPower.ObjectsManager all = SeaPower.Singleton<SeaPower.ObjectsManager>.Instance;
+		return all._listOfAllUnits.Count == 0 ? null : all._listOfAllAircraftObjects;
+	};
+
+	internal static Func<float> Frame = () => Time.unscaledTime;
+
+	// The parts by which the add-on itself knows a Z-20.
+	internal static Func<SeaPower.ObjectBase, bool> HasRotors = unit =>
+	{
+		if (unit == null) return false;
+		int parts = 0;
+		foreach (Transform part in unit.GetComponentsInChildren<Transform>(true))
+			switch (part.name)
+			{
+				case "Rotor_Disc": parts |= 1; break;
+				case "Rotor_Hub_Visual": parts |= 2; break;
+				case "Tail_Rotor_Disc": parts |= 4; break;
+				case "Blade_5": parts |= 8; break;
+			}
+		return parts == 15;
+	};
+
+	private sealed class Seen
+	{
+		internal int Looks;
+		internal float Next;
+	}
+
+	private static readonly ConditionalWeakTable<object, Seen> helicopters = new ConditionalWeakTable<object, Seen>();
+
+	private static float lastScan = float.MinValue;
+
+	// Prefix on Z20RotorVisualDiscovery.Update, which looks when _nextScan is past.
+	public static bool BeforeScan(ref float ____nextScan)
+	{
+		if (failed != 0) return true;
+		try
+		{
+			float now = Frame();
+			if (now < ____nextScan) return false;
+			List<SeaPower.ObjectBase> units = Battle();
+			if (units == null || now - lastScan >= 300 || Joined(units, now))
+			{
+				lastScan = now;
+				return true;
+			}
+			____nextScan = now + 1;
+			return false;
+		}
+		catch (Exception error)
+		{
+			Fail(error);
+			return true;
+		}
+	}
+
+	// A model can be put together after its unit joins: each helicopter is
+	// looked at when it is new, and again after 5 and 30 seconds more.
+	private static bool Joined(List<SeaPower.ObjectBase> units, float now)
+	{
+		bool found = false;
+		for (int i = 0; i < units.Count; i++)
+		{
+			if (!(units[i] is SeaPower.Helicopter unit)) continue;
+			Seen seen = helicopters.GetOrCreateValue(unit);
+			if (seen.Looks > 2 || now < seen.Next) continue;
+			seen.Next = now + (seen.Looks++ == 0 ? 5 : 30);
+			if (!HasRotors(unit)) continue;
+			seen.Looks = 3;
+			found = true;
+		}
+		return found;
+	}
 }
