@@ -1,0 +1,604 @@
+# MNO's own prices, for a game without Combat Cost Tracker's lists.
+#
+# own_prices.py turns this table into systems/sest_<kind>_own_costs.ini. The
+# plugin reads those files last: the tracker's price wins where there is one.
+# Never copy a figure from the tracker's lists into this table.
+#
+# kind | USD | year | S or E | category | what it is | Wikipedia article | id pattern
+#
+# The first line whose pattern is found in the id (lower case) gives the price.
+# S: the figure stands in the named article (read 29 Dec 2026), converted at the
+#    rate given where it is in another currency. Where the article names no year,
+#    the year is MNO's assumption. Relatives of the type use the same figure.
+# E: MNO's own rough estimate, not a quoted price.
+# USD takes k, M and B. The current price is the CPI-adjusted 2026 figure.
+
+# --- special cases that a family pattern below would mis-sort
+vessel|900M|2018|E||Kolkata- or Visakhapatnam-class destroyer, rough||ins_d-6
+vessel|700M|2018|E||Shivalik- or Nilgiri-class frigate, rough||ins_f-
+vessel|950M|2027|E||F110 frigate, rough||bonifaz
+vessel|900M|1990|E||Spruance-size missile destroyer design, rough||oldendorf|richard_morris
+vessel|35M|1961|E||missile destroyer of the late 1950s and 1960s, rough||ddg_mahan
+vessel|5M|1985|E||midget submarine, rough||tiburon|lwt_23
+vessel|15M|2015|E||swimmer delivery vehicle, rough||psm3g
+vessel|4B|2030|E||large Japanese carrier design, rough||ddh_fuso
+vessel|350M|2004|E||Type 045 cruiser design, rough||type045
+vessel|8M|1970|E||trawler rebuilt as an intelligence ship, rough||agi_okean
+vessel|120M|2018|E||Akademik Pashin-class tanker, rough||akademik_pashin
+vessel|70M|1962|E||fleet oiler of the 1950s and 1960s, rough||ran_oa_supply
+vessel|500k|1985|E||Boghammar speedboat, rough||boghammar
+# --- carriers
+vessel|12.998B|2018|S||Gerald R. Ford-class carrier, unit cost FY2018|Gerald R. Ford-class aircraft carrier|usn_cvn_(ford|gerald)
+vessel|1.98B|1975|S||Nimitz-class carrier, unit cost 1975|Nimitz-class aircraft carrier|usn_cvn_nimitz
+vessel|451.3M|1961|S||USS Enterprise (CVN-65), building cost|USS Enterprise (CVN-65)|usn_cvn_enterprise
+vessel|190M|1949|E||USS United States (CVA-58), cancelled 1949; planned building cost, rough||usn_cvn_united_states
+vessel|260M|1961|E||Kitty Hawk-class carrier, rough building cost||usn_cv_(america|kitty)
+vessel|220M|1955|E||Forrestal-class carrier, rough building cost||usn_cv_forrestal
+vessel|3B|2001|S||Charles de Gaulle, about EUR 3 billion in 2001 taken one to one|French aircraft carrier Charles de Gaulle|cvn_charles-de-gaulle
+vessel|110M|1961|E||Clemenceau-class carrier, rough building cost||cv_clemenceau|bra_cv_sao_paulo
+vessel|230M|1980|E||Invincible-class light carrier, rough building cost||invincible
+vessel|50M|1954|E||light fleet carrier of the 1940s and 1950s, rough building cost||centaur|majestic|ran_melbourne|veinticinco|cvl_dedalo
+vessel|3B|2012|E||Kuznetsov-class carrier (Liaoning, Kuznetsov, Varyag), rough replacement at 2012 prices||liaoning|cv_kuznetsov|cv_varyag|cv16
+vessel|2.5B|1991|E||Project 1143 and 1160 large carrier design, rough||wp_cv_orel|tavkr_ulyanovsk
+vessel|1.2B|1980|E||Kiev-class aviation cruiser, rough||wp_takr_|tavkr_leningrad|lha_type1143
+vessel|6B|2022|E||Type 003 carrier, rough||plan_cv_(fujian|type_003)
+vessel|11B|2030|E||large nuclear carrier design, rough||plan_cvn_|cvn_yamato
+vessel|90M|1941|E||wartime fleet carrier, rough||cv_shokaku
+# --- helicopter carriers, amphibious
+vessel|1.1B|2015|S||Izumo-class, 113.9 billion yen for the first ship at about 105 yen|Izumo-class destroyer|ddh_izumo|cvm_kaga
+vessel|1B|2009|E||Hyuga-class helicopter destroyer, rough||ddh_hyuuga
+vessel|120M|1973|E||Haruna-class helicopter destroyer, rough||ddh_haruna
+vessel|250M|1985|E||Principe de Asturias light carrier, rough||cvl_principe
+vessel|377M|1981|S||Giuseppe Garibaldi, 428 billion lire (1981) at about 1,136 lire|Italian aircraft carrier Giuseppe Garibaldi|lha_garibaldi|mm_cv.*garibaldi
+vessel|1.3B|2022|E||Trieste-class assault ship, rough||lhd_trieste
+vessel|600M|2010|S||Juan Carlos I, EUR 462 million at about USD 1.33|Spanish ship Juan Carlos I|lhd_juan_carlos
+vessel|1.3B|2007|S||Canberra-class, AUD 1.55 billion a ship (2007) at about USD 0.84|Canberra-class landing helicopter dock|ran_lhd
+vessel|3.4B|2015|S||America-class assault ship, FY2015 a ship|America-class amphibious assault ship|lha_tripoli|lha_america
+vessel|1.37B|2002|S||Wasp-class assault ship, 2002 dollars|Wasp-class amphibious assault ship|lhd_wasp
+vessel|230M|1976|E||Tarawa-class assault ship, rough||lha_tarawa
+vessel|580M|2012|S||Mistral-class, EUR 451.6 million (2012) at about USD 1.28|Mistral-class landing helicopter dock|lhd_mistral|lha_11780
+vessel|230M|1998|E||HMS Ocean, rough building cost||lph_ocean|lph_atlantico
+vessel|318M|2005|S||Dokdo-class, 325.8 billion won (2005) at about 1,024 won|Dokdo-class amphibious assault ship|ko_lph
+vessel|300M|2007|E||Type 071 landing platform dock, rough||lpd_type_071
+vessel|132M|1998|S||Galicia-class landing platform dock|Galicia-class landing platform dock|(lpd|lsd)_galicia|lpa_castilla
+vessel|235M|1965|S||Austin-class transport dock, low end of the quoted range|Austin-class amphibious transport dock|lpd_austin
+vessel|35M|1965|E||Fearless-class landing platform dock, rough||lpd_fearless
+vessel|250M|1998|E||Osumi-class tank landing ship, rough||lst_osumi
+vessel|150M|1978|E||Ivan Rogov-class landing ship, rough||ivan_rogov
+vessel|40M|1970|E||tank or dock landing ship of the 1960s and 1970s, rough||bdk_|lst_|lsl_|lsh_|lka_|_lst|ap_qiongsha
+vessel|2M|1944|E||wartime medium landing ship, rough||lsm_
+vessel|8M|2011|E||EDA-R fast landing craft, rough||fr_edar
+vessel|4M|2021|E||EDA-S landing craft, rough||fr_edas
+vessel|30M|1990|E||Project 2498 assault vessel, fictional; rough||zyetseth
+# --- battleships and cruisers
+vessel|100M|1943|S||Iowa-class battleship, building cost|Iowa-class battleship|usn_bb_
+vessel|12B|2030|E||large guided-missile battleship proposal, rough||usn_bbg
+vessel|2.5B|1985|E||Kirov-class nuclear cruiser, rough replacement||rkr_(kirov|admiral_nakhimov)
+vessel|650M|1983|E||Slava-class cruiser, rough replacement||rkr_(slava|varyag)|cg_type1164
+vessel|250M|1975|E||Soviet missile cruiser or large ASW ship of the 1960s and 1970s, rough||bpk_kara|bpk_kresta|rkr_|pkr_moskva
+vessel|60M|1953|E||gun cruiser of the 1930s to 1950s, rough||sverdlov|cl_belgrano|clg_oklahoma
+vessel|1B|1994|S||Ticonderoga-class cruiser, last ship, 1994|Ticonderoga-class cruiser|cg_(ticonderoga|bunker)|bunker_hill
+vessel|675M|1990|S||Virginia-class nuclear cruiser, 1990|Virginia-class cruiser|cgn_virginia
+vessel|332M|1961|E||USS Long Beach, rough building cost||cgn_long_beach
+vessel|200M|1974|E||California-class nuclear cruiser, rough||cgn_california|cg_kansas
+vessel|3B|1990|E||proposed nuclear strike cruiser, rough||cgn_alaska
+vessel|70M|1964|E||Leahy- and Belknap-class cruiser, rough||cg_(belknap|leahy)
+vessel|90M|1965|E||Italian or British helicopter cruiser or large missile destroyer of the 1960s, rough||mm_cg|ddg_bristol
+# --- destroyers and frigates, west
+vessel|4.24B|2016|S||Zumwalt-class destroyer, unit cost without research, 2016|Zumwalt-class destroyer|ddg-1000
+vessel|3.3B|2032|E||DDG(X) design, rough||ddgx
+vessel|2.2B|2024|S||Arleigh Burke-class destroyer, FY2024|Arleigh Burke-class destroyer|arleigh|burke_
+vessel|250M|1980|E||Spruance- or Kidd-class destroyer, rough||dd_spruance|ddg_kidd
+vessel|35M|1961|E||missile destroyer of the late 1950s and 1960s, rough||ddg_(adams|coontz|perth|lutjens)
+vessel|5M|1944|E||wartime destroyer, with or without later refits, rough||gearing|_pizarro|churruca|sumner|comodoro_py|dd_anzac|type15|quickmatch|dd_battle|z-class|c-class|skory|provorny|daring|dd_audaz
+vessel|122M|1980|S||Oliver Hazard Perry-class frigate|Oliver Hazard Perry-class frigate|oliver_hazard|ohp_|ran_ffg_adelaide|ch_ffg_adelaide|ffg_santa_maria
+vessel|1.05B|2022|S||Constellation-class frigate, second ship|Constellation-class frigate|ffg_constellation
+vessel|362M|2015|S||Freedom-class littoral combat ship|Freedom-class littoral combat ship|lcs_
+vessel|25M|1971|E||US ocean escort of the 1960s and 1970s, rough||ff_(garcia|knox)|ffg_(brooke|baleares)
+vessel|1B|2009|S||Type 45 destroyer, GBP 650 million a ship without research at about USD 1.57|Type 45 destroyer|type45
+vessel|200M|1980|E||Type 42 destroyer or Type 22 frigate, rough||sheffield|type42|broadsword|type22|ddg_hercules
+vessel|205M|1995|S||Type 23 frigate, GBP 130 million at about USD 1.58|Type 23 frigate|type23
+vessel|45M|1967|E||County-class destroyer, rough||ddg_county
+vessel|15M|1964|E||British-type frigate of the 1950s and 1960s, rough||leander|rothesay|vanspeijk|van_speijk|blackwood
+vessel|40M|1976|E||Type 21, Vosper Mk 5 or Mk 10 frigate, rough||ff_amazon|alvand|niteroi
+vessel|1.4B|2013|S||Horizon-class, EUR 1.08 billion a ship (France, 2013) at about USD 1.33|Horizon-class frigate|horizon|orizzonte
+vessel|890M|2014|S||FREMM, EUR 670 million (France, 2014) at about USD 1.33|FREMM multipurpose frigate|aquitaine|fremm
+vessel|570M|2017|E||FDI frigate, five ships for EUR 2.1 billion with weapons extra; rounded up||amiral_ronarc
+vessel|270M|1996|E||La Fayette-class frigate, rough||lafayette_|ffg_formidable|rsn_formidable
+vessel|120M|1992|E||Floreal-class frigate, rough||flor
+vessel|620M|2017|S||PPA patrol ship, EUR 557 million at about USD 1.12|Thaon di Revel-class patrol vessel|ffg_ppa
+vessel|1.8B|2030|E||DDX destroyer, rough||ddg_ddx
+vessel|450M|1993|E||Durand de la Penne-class destroyer, rough||durand
+vessel|90M|1978|E||Audace-class destroyer, Lupo or Maestrale frigate, rough||audace|lupo|maestrale
+vessel|12M|1965|E||Italian frigate of the 1950s and 1960s, rough||mm_ff_
+vessel|453M|2002|S||F100 frigate, EUR 453 million at about USD 1.0|Álvaro de Bazán-class frigate|alvaro_bazan
+vessel|1.1B|2012|S||F105 Cristobal Colon, EUR 834 million at about USD 1.3|Álvaro de Bazán-class frigate|cristobal_colon
+vessel|400M|1995|S||Brandenburg-class frigate (F123), EUR 303 million at about USD 1.3|Brandenburg-class frigate|f123
+vessel|750M|2004|E||Sachsen-class frigate (F124), about EUR 2 billion for three||f124
+vessel|1.06B|2007|S||Baden-Wurttemberg-class frigate (F125), EUR 775 million (2007) at about USD 1.37|Baden-Württemberg-class frigate|f125
+vessel|1.6B|2020|S||F126 frigate, EUR 1.39 billion (2020) at about USD 1.14|Niedersachsen-class frigate|f126
+vessel|2.8B|2030|E||F127 air defence frigate, rough||f127
+vessel|215M|2001|S||K130 corvette first batch, EUR 240 million (2001) at about USD 0.9|Braunschweig-class corvette|k130_batch1
+vessel|450M|2017|S||K130 corvette second batch, EUR 400 million (2017) at about USD 1.13|Braunschweig-class corvette|k130_batch2
+vessel|325M|2011|S||Iver Huitfeldt-class frigate|Iver Huitfeldt-class frigate|iver_huitfeldt
+vessel|520M|2002|E||De Zeven Provincien-class frigate, about EUR 1.9 billion for four||ddg_zeven
+vessel|240M|1991|S||Karel Doorman-class frigate, 445 million guilders at about 1.87|Karel Doorman-class frigate|karel|van_galen
+vessel|200M|1985|E||Kortenaer or Jacob van Heemskerck frigate, rough||heemskerck|rnn_ffg_hol
+vessel|2.1B|2020|S||Hobart-class destroyer, AUD 3.03 billion (2020) at about USD 0.69|Hobart-class destroyer|ddg_hobart
+vessel|300M|1996|E||Anzac-class frigate, rough||ffh_anzac
+vessel|30M|1966|E||Norwegian or Portuguese-built frigate of the 1960s and 1970s, rough||knm_ffg_oslo
+vessel|550M|2023|S||Tamandare-class frigate, 2023 estimate|Tamandaré-class frigate|tamandare
+vessel|450M|2017|S||Mogami-class frigate, 50 billion yen (2017)|Mogami-class frigate|mogami
+vessel|1.48B|2009|S||Atago-class destroyer, constant 2009 dollars|Atago-class destroyer|ddg_atago
+vessel|1.2B|1993|E||Kongo-class destroyer, rough||ddg_kongo
+vessel|1.5B|2015|S||Maya-class destroyer, 164.8 billion yen at about 110|Maya-class destroyer|ddg_maya
+vessel|2.6B|2024|E||Aegis system equipped vessel, rough||cg_asev
+vessel|893M|2009|S||Akizuki-class destroyer, constant 2009 dollars|Akizuki-class destroyer (2010)|dd_akizuki|dd_asahi
+vessel|60M|1976|E||Japanese destroyer of the 1960s to early 1980s, rough||jmsdf_dd
+vessel|923M|2008|S||Sejong the Great-class destroyer|Sejong the Great-class destroyer|ko_ddg
+vessel|400M|2003|E||Chungmugong Yi Sun-sin- or Gwanggaeto-class destroyer, rough||ko_ddh
+vessel|300M|2016|E||Incheon-, Daegu- or Chungnam-class frigate, rough||ko_ffg
+vessel|50M|1982|E||South Korean frigate or corvette of the 1980s, rough||ko_(ff|pcc)-
+# --- destroyers and frigates, China and Russia
+vessel|920M|2017|S||Type 055 destroyer, CNY 6 billion with research at about 6.5|Type 055 destroyer|type_?055
+vessel|500M|2014|E||Type 052C or 052D destroyer, rough||type_?052[cd]
+vessel|350M|2004|E||Type 051B, 051C, 052 or 052B destroyer, rough||type_?05(1[bc]|2)
+vessel|600M|2000|E||Sovremenny-class destroyer, export price of about USD 600 million, rough||956e|sovremenny
+vessel|450M|1985|E||Udaloy-class destroyer, rough||udaloy
+vessel|90M|1970|E||Kashin- or Kanin-class destroyer, rough||kashin|kanin|projekt61m
+vessel|80M|1980|E||Luda-class destroyer, rough||luda|type051m
+vessel|450M|2024|E||Type 054B frigate, rough||type_?054b
+vessel|348M|2015|S||Type 054A frigate, 2015 estimate|Type 054A frigate|type_?054
+vessel|150M|1999|E||Type 053H2G or 053H3 frigate, rough||type_053h
+vessel|35M|1978|E||Chinese frigate of the 1960s to 1980s, rough||jianghu|chengdu|jiangdong
+vessel|100M|2013|E||Type 056A corvette, rough||type_?056
+vessel|250M|2018|S||Admiral Gorshkov-class frigate|Admiral Gorshkov-class frigate|22350|admiral_gorshkov
+vessel|450M|2014|E||Admiral Grigorovich-class frigate, rough||11356|grigorovich
+vessel|135M|2010|S||Steregushchiy-class corvette, middle of the USD 120 to 150 million range|Steregushchiy-class corvette|2038[05]
+vessel|80M|2014|E||Buyan-M-class corvette or Project 22160 patrol ship, rough||21631|pk_bykov
+vessel|2B|2030|E||Project 21956 destroyer design, rough||21956
+vessel|100M|1975|E||Krivak-class frigate, rough||krivak
+vessel|25M|1968|E||Petya- or Riga-class escort, rough||petya|riga
+vessel|30M|1978|E||Grisha- or Nanuchka-class corvette, rough||grisha|nanuchka
+# --- submarines
+vessel|9.15B|2021|S||Columbia-class submarine, FY2021, average with programme|Columbia-class submarine|ssbn_columbia
+vessel|2B|1997|S||Ohio-class submarine, late 1990s dollars|Ohio-class submarine|ss[bg]n_ohio
+vessel|4.3B|2023|S||Virginia-class submarine with payload module, 2023|Virginia-class submarine|virginia_(blk|block)5|ssgn_virginia
+vessel|2.8B|2019|S||Virginia-class submarine, 2019|Virginia-class submarine|ssn_virginia
+vessel|3B|1997|S||Seawolf-class submarine|Seawolf-class submarine|seawolf
+vessel|900M|1990|S||Los Angeles-class submarine, 1990 dollars|Los Angeles-class submarine|ssn_los_angeles
+vessel|110M|1963|E||US ballistic missile submarine of the 1960s, rough||ssbn_(franklin|george|james|lafayette)|usn_aem_
+vessel|80M|1968|E||US attack submarine of the 1960s, rough||ssn_(permit|skipjack|sturgeon)
+vessel|4.8B|1995|S||Vanguard-class submarine, GBP 3.04 billion a boat (1995) at about USD 1.58|Vanguard-class submarine|vanguard
+vessel|2.5B|2015|S||Astute-class submarine, GBP 1.65 billion (2015) at about USD 1.53|Astute-class submarine|astute
+vessel|290M|1986|S||Trafalgar-class submarine, GBP 200 million (1986) at about USD 1.47|Trafalgar-class submarine|trafalgar
+vessel|75M|1971|E||British attack submarine of the 1960s and 1970s, rough||rn_ssn
+vessel|4.3B|2009|S||Triomphant-class submarine, EUR 3.1 billion (2009) at about USD 1.39|Triomphant-class submarine|triomphant
+vessel|2.3B|2014|S||Suffren-class submarine, EUR 1.73 billion (2014) at about USD 1.33|Suffren-class submarine|suffren
+vessel|350M|1983|E||Rubis-class submarine, rough||rubis
+vessel|450M|1967|E||Italian nuclear submarine proposal, rough||mm_ssb?n
+vessel|450M|2010|S||Scorpene-class submarine|Scorpène-class submarine|scorpene|riachuelo
+vessel|500M|2005|S||Type 212A submarine, EUR 280 to 560 million, middle at about USD 1.2|Type 212A submarine|212a|todaro
+vessel|1.15B|2018|S||S-80 Plus submarine, EUR 984 million (2018) at about USD 1.18|S-80 Plus-class submarine|s80
+vessel|550M|1999|S||Collins-class submarine, AUD 850 million (1999) at about USD 0.65|Collins-class submarine|collins
+vessel|640M|2020|S||Taigei-class submarine, 69.7 billion yen at about 108|Taigei-class submarine|taigei
+vessel|500M|2010|E||Soryu- or Oyashio-class submarine, rough||soryu|oryu|sekiryu|oyashio
+vessel|200M|1985|E||Japanese submarine of the 1960s to 1980s, rough||jmsdf_ss_
+vessel|2.5B|2030|E||Japanese nuclear attack submarine design, rough||jmsdf_ssn
+vessel|250M|1990|E||Type 209, Dolphin-size or Walrus-size export submarine, rough||type_209|thomson|tupi|tikuna|tjakra
+vessel|120M|1985|E||Agosta-class submarine, rough||sauro|agosta|galerna|hashmat
+vessel|20M|1965|E||small or older western submarine, rough||daphne|albacora|delfin|205|206|kobben|ss_gal|toti|oberon|porpoise
+vessel|4M|1944|E||wartime fleet submarine with later refit, rough||guppy|ae_ss_s3|santa_fe|longobardo|hai_shih
+vessel|400M|2022|E||Hangor-class submarine, rough||hangor
+vessel|750M|2010|S||Type 094 submarine|Type 094 submarine|ssbn_type_094
+vessel|2B|2032|E||Type 096, 100 or Type 83 nuclear submarine design, rough||ssbn_type_096|sshn|ssnh
+vessel|1.2B|2028|E||Type 095 or later attack submarine, rough||ssn_type_09(5|x)
+vessel|700M|2010|E||Type 093 submarine, rough||ssn_type_093
+vessel|200M|1985|E||Type 091 Han submarine, rough||ssn_han
+vessel|300M|2008|E||Type 039 family submarine, rough||ss_type_039
+vessel|20M|1965|E||Romeo-, Foxtrot-class or similar submarine, rough||romeo|foxtrot|ssg_wuhan
+vessel|60M|1973|E||Tango-class submarine, rough||ss_tango
+vessel|300M|1998|E||Kilo-class submarine, export price of about USD 300 million, rough||kilo
+vessel|400M|2010|E||Lada-class submarine, rough||lada
+vessel|713M|2010|S||Borei-class submarine|Borei-class submarine|borei
+vessel|2.5B|1981|E||Typhoon-class submarine, rough replacement||typhoon|redoctober
+vessel|700M|1980|E||Delta III- or Delta IV-class submarine, rough||delta
+vessel|250M|1968|E||Yankee-class submarine, rough||yankee
+vessel|1.6B|2011|S||Yasen-class submarine, RUB 47 billion (2011) at about 29.4|Yasen-class submarine|yasen
+vessel|1.55B|1995|S||Akula-class submarine, 1995 dollars, estimate|Akula-class submarine|akula
+vessel|1.2B|1986|E||Oscar-class submarine or Belgorod, rough||oscar|belgorod
+vessel|600M|1982|E||titanium-hulled Soviet submarine, rough||alfa|mike|sierra|papa
+vessel|200M|1972|E||Soviet nuclear submarine of the 1960s to 1980s, rough||charlie|echo2|november|victor
+vessel|5M|2018|E||narco submarine, rough||narcosub
+# --- small combatants, patrol, mine warfare
+vessel|184M|2009|S||Visby-class corvette|Visby-class corvette|visby
+vessel|120M|2010|E||Skjold-class corvette, rough||skjold
+vessel|95M|2010|E||Independence-class littoral mission vessel, rough||rsn_independence
+vessel|45M|1978|E||corvette of the 1970s, rough||descubierta|drummond|atrevida|sleipner|bayandor|garcia_|ita_fs_ppx
+vessel|60M|1980|E||Pegasus- or Sparviero-class missile hydrofoil, rough||phm
+vessel|35M|1985|E||Tarantul-class corvette, rough||tarantul
+vessel|40M|2004|E||Type 022-era or PKX-type missile boat, rough||ko_pk(g|mr)|type037iie|aliya
+vessel|20M|1973|E||missile boat of the 1960s to 1980s, rough||tiger|hetz|saar|combattante|kaivan|lazaga|barcelo|hauk|snogg|storm|ptg_osa|komar|type_02[14]|beir_grassa|ptm_|parvin
+vessel|4M|2005|E||small fast missile or torpedo boat, rough||peykaap|cb90
+vessel|3M|1965|E||torpedo or gun patrol boat, rough||pt_|_pb_|k_type_037|ko_pkm|pcg_|libelle|pgm-39
+vessel|209M|2020|S||Meteoro-class patrol ship, EUR 183 million (2020) at about USD 1.14|Meteoro-class patrol vessel|opv_meteoro
+vessel|160M|2018|E||River-class patrol ship, rough||opv_river
+vessel|15M|1962|E||minesweeper of the 1950s to 1980s, rough||_ms[co]_
+vessel|250M|2025|E||Dutch and Belgian mine countermeasures ship, rough||mcm_city
+vessel|2M|2024|E||12 m uncrewed boat, rough||usv_12m
+vessel|400k|1980|E||target boat, rough||septar
+vessel|25M|1960|E||River-class frigate, rough||ran_river
+# --- auxiliaries and merchant ships
+vessel|3M|1944|E||wartime seaplane tender or tanker, rough||avp_|ao_t2
+vessel|390M|2004|E||Mashu-class replenishment ship, rough||aoe_mashu
+vessel|70M|1968|E||replenishment or ammunition ship of the 1960s and 1970s, rough||aoe_|usn_ae_|ao_|aor_|chilikin|kazbek|_vt_
+vessel|200k|1980|E||sampan or dhow, rough||sampan|dhow
+vessel|60M|1980|E||intelligence ship, rough||vishnya|_ssv_
+vessel|500k|1985|E||small fishing boat, rough||fishingboat|speedboat|crabboat
+vessel|5M|1975|E||trawler, rough||trawler|okean|narwal|_fv_
+vessel|50M|1972|E||fast sealift or barge carrier ship, rough||seabee|takr_algol|sealift
+vessel|20M|1970|E||passenger ship or ferry, rough||franko|ferry
+vessel|30M|1980|E||bulk, container or vehicle ship of the 1970s and 1980s, rough||bulk|encounter|act_1|mairangi|c8|c7|car_carrier|roro|searunner|jeparit|super_p
+vessel|12M|1965|E||general cargo ship of the 1950s and 1960s, rough||_ms_|partizan
+vessel|5M|1980|E||harbour tug, rough||tug
+vessel|100k|2010|E||inflatable assault or special forces boat, rough||assault_raft|fr_raft
+vessel|20k|2010|E||life raft, rough||life_raft
+vessel|50k|1980|E||naval mine shown as a vessel, rough||sea_mine
+vessel|0|2026|E||escape pod, no price of its own||pod_president
+# --- special cases that a family pattern below would mis-sort
+aircraft|1M|1960|E||U-2 of 1960, rough||u-2_1960
+aircraft|20M|1965|E||VC-137C, rough||vc-137
+aircraft|50M|1995|E||Yak-44, rough||yak_44
+aircraft|12M|1985|E||Taifun tactical aircraft, rough||taifun
+aircraft|300k|1975|E||light piston or training aircraft, rough||c340|v35|queenair|winjeel
+aircraft|600k|1970|E||Alouette, Gazelle, Wasp, Scout, MD500 or similar light helicopter, rough||alouette|sa-319|sa_342|wasp|scout|md500|ab47
+# --- fighters and attack, west
+aircraft|206M|2010|S||F-22 Raptor, low end of the quoted restart price|Lockheed Martin F-22 Raptor|usaf_f-22
+aircraft|92M|2026|S||F-35A, average flyaway price of lots 18 and 19|Lockheed Martin F-35 Lightning II|f-?35a
+aircraft|121.4M|2026|S||F-35B, average flyaway price of lots 18 and 19|Lockheed Martin F-35 Lightning II|f-35b
+aircraft|110M|2026|E||F-35C, between the F-35A and F-35B; rough||f[-_]35c
+aircraft|42.6M|1990|E||F-117A, rough flyaway price||f-117
+aircraft|30M|1998|E||F-15A, F-15C or F-15J, rough||f[-_]15(a|c|j)|f_15c
+aircraft|50M|2002|E||F-15E or F-15K, rough||f-15e_|f15k
+aircraft|94M|2024|E||F-15EX, rough||f-15ex
+aircraft|18.8M|1998|S||F-16C, 1998|General Dynamics F-16 Fighting Falcon|f-16c|kf16|f-16_mlu
+aircraft|14.6M|1998|E||F-16A, rough||f-16|iaf_netz
+aircraft|52M|2013|S||F/A-18E or F-18F Super Hornet|Boeing F/A-18E/F Super Hornet|fa[-_]18[ef]
+aircraft|70M|2015|E||EA-18G Growler, rough||ea[-_]18g
+aircraft|29M|1998|E||F/A-18A to D Hornet, rough||f?a?-?_?18[acdm]
+aircraft|38M|1998|E||F-14 Tomcat, rough||f[-_]14
+aircraft|2.4M|1965|E||F-4 Phantom II, rough||f[-_]?4(c|d|e|j|ef|_)|4ej
+aircraft|2.1M|1975|E||F-5A or F-5E, rough||f-?5(a|e)
+aircraft|1.4M|1960|E||F-104 or F-8 class fighter of the 1950s and 1960s, rough||f-?104|f-8|rf-8
+aircraft|9.5M|1987|E||A-10 Thunderbolt II, rough||a-10
+aircraft|860k|1965|E||A-4 Skyhawk, rough||a-?4[a-z]
+aircraft|2.9M|1968|E||A-7 Corsair II, rough||a-7e
+aircraft|22M|1987|E||A-6 Intruder, rough||a[-_]6(e|f|g)
+aircraft|52M|1998|E||EA-6B Prowler, rough||ea[-_]6b
+aircraft|15M|1963|E||A-3 or A-5 carrier bomber, rough||(a|ka|eka|ra)-(3|5)[a-z]
+aircraft|11M|1970|E||F-111C, rough||f-111
+aircraft|30M|1996|E||AV-8B Harrier II, rough||av-8b
+aircraft|10M|1980|E||first-generation Harrier or Sea Harrier, rough||av-8a|raf_gr|rn_frs1
+aircraft|2.5M|1965|E||Buccaneer or Sea Vixen class carrier jet, rough||buccaneer|sea_vixen
+aircraft|80M|2010|E||Eurofighter Typhoon, EUR 57 million a German aircraft, plus UK equipment; rough||ef2000
+aircraft|90M|2010|E||Dassault Rafale, below the quoted EUR 101 million F3+ price that includes options; rough||rafale
+aircraft|23M|1995|E||Mirage 2000, rough||m2k
+aircraft|8M|1980|E||Mirage F1 or Super Etendard, rough||f1[ace]|super_etendard
+aircraft|1.5M|1965|E||Mirage III, Etendard IV, Alize or similar, rough||mirage_iii|etendard|dagger|aliz|br1050|aquilon|venom
+aircraft|35M|1985|E||Panavia Tornado, rough||tornado
+aircraft|30M|2002|S||JAS 39A or C Gripen, flyaway price|Saab JAS 39 Gripen|39[ac]$|jas-39
+aircraft|85M|2019|E||JAS 39E Gripen, rough||39e
+aircraft|30M|2012|E||FA-50 light fighter, rough||fa50
+aircraft|65M|2026|E||KF-21 Boramae, rough||kf21
+aircraft|12M|1978|E||Mitsubishi F-1 or T-2, rough||jasdf_(f-1|t-2)
+# --- bombers
+aircraft|737M|1997|E||B-2 Spirit, rough procurement price||_b-2_
+aircraft|283M|1998|E||B-1B Lancer, rough||b-1b
+aircraft|9M|1962|E||B-52 Stratofortress, rough||b-52
+aircraft|5M|1960|E||Vulcan, Victor or Canberra, rough||vulcan|victor|canberra
+# --- maritime patrol, early warning, transports, tankers
+aircraft|125M|2015|E||P-8A Poseidon, rough||p-?_?8a?$
+aircraft|60M|1998|E||EP-3E, rough||ep-3
+aircraft|36M|1987|E||P-3 Orion, rough||p-3|ec-3
+aircraft|27M|1974|E||S-3 Viking, rough||n_e?s-3
+aircraft|2M|1960|E||Tracker, Neptune, Gannet or similar patrol aircraft, rough||n_s-?2|p-2h|gannet|p-95
+aircraft|12M|1970|E||Atlantic, Nimrod or US-1 patrol aircraft, rough||br1150|nimrod|us-1|ps-1
+aircraft|60M|1990|E||Atlantique 2, rough||atl2
+aircraft|80M|1998|E||E-2C Hawkeye, rough||e[-_]?2c
+aircraft|180M|2015|E||E-2D Advanced Hawkeye, rough||e-?2d
+aircraft|270M|1998|E||E-3 Sentry, rough||e-?3[ad]
+aircraft|330M|2009|E||E-7A Wedgetail, rough||e-?7a|erieye
+aircraft|100M|2010|E||Saab GlobalEye or Erieye, rough||dts_saab
+aircraft|200M|2011|E||Airbus A330 MRTT, rough||a330
+aircraft|200M|2013|S||Airbus A400M, EUR 152.4 million (2013), about USD 200 million|Airbus A400M Atlas|a400m
+aircraft|89M|1998|E||KC-10 Extender, rough||kc-10|dc-10
+aircraft|40M|1998|E||KC-135, rough||kc-?135
+aircraft|100M|1998|E||RC-135 aircraft, rough||rc_135
+aircraft|132.4M|2001|S||AC-130H gunship, fiscal 2001 dollars|Lockheed AC-130|ac-130[hj]
+aircraft|62M|2008|S||C-130J, flyaway price 2008|Lockheed Martin C-130J Super Hercules|130j
+aircraft|30M|1998|E||C-130 Hercules, rough||130
+aircraft|42M|1992|E||C-141B Starlifter, rough||c-141
+aircraft|100M|1998|E||U-2, rough||usaf_u-2
+# --- Soviet and Russian aircraft
+aircraft|50M|2020|E||Su-57, rough||su[-_]?57|su_47
+aircraft|45M|2014|E||Su-35S, rough||su[-_]35
+aircraft|35M|2008|E||Su-30 or Su-33 family, rough||su[-_]3[03]
+aircraft|30M|1995|E||Su-27 family, rough||su[-_]27|p[-_]42
+aircraft|25M|1990|E||Su-24, rough||su-24
+aircraft|11M|1990|E||Su-25, rough||su-25
+aircraft|45M|2012|E||MiG-29K, MiG-29M or MiG-29SMT, rough||mig-29(k|m|smt)
+aircraft|22M|1990|E||MiG-29, rough||mig-29
+aircraft|18M|1980|E||MiG-25, rough||mig-25
+aircraft|6M|1980|E||MiG-23, MiG-27, Su-15 or fictional MiG-28, rough||mig[-_]2[378]|su-15
+aircraft|2M|1968|E||MiG-21, MiG-17 or similar, rough||mig-(17|21)|lim-6
+aircraft|12M|1980|E||Yak-38, rough||yak-38
+aircraft|250M|1987|E||Tu-160, rough||tu-160
+aircraft|80M|1985|E||Tu-22M, rough||tu-22m
+aircraft|50M|1985|E||Tu-95 or Tu-142, rough||tu-?(95|142)
+aircraft|6M|1960|E||Tu-16, rough||tu-16
+aircraft|250M|1990|E||A-50 early warning aircraft, rough||a[-_]50
+aircraft|50M|1995|E||Il-76, rough||il[-_]76
+aircraft|200M|2021|E||Il-38N or other modern special-mission turboprop, rough||il-38n
+aircraft|20M|1970|E||Il-38, rough||il-38
+# --- Chinese aircraft
+aircraft|300M|2005|E||KJ-2000 or other large early warning aircraft, rough||kj-?2000|kj1000
+aircraft|150M|2018|E||KJ-500 or KJ-600, rough||kj-?[561]00
+aircraft|100M|2022|S||J-20, 2022 estimate|Chengdu J-20|j-20
+aircraft|85M|2026|E||J-35, rough||j-35
+aircraft|250M|2030|E||sixth-generation Chinese fighter design, rough||j_36|j9
+aircraft|28M|2010|E||J-10, rough||j-?10
+aircraft|60M|2020|E||J-16, J-15T or J-15D, rough||j-?16|j[-_]15(d|t)
+aircraft|50M|2013|E||J-15, rough||j[-_]15
+aircraft|35M|2008|E||J-11, rough||j-11
+aircraft|12M|1995|E||J-8 or JH-7 family, rough||j-?8|jz-8|jh
+aircraft|4M|1985|E||J-7, Q-5 or older Chinese jet, rough||j-?7|q-5|j1f|j-?5|pla_f-5
+aircraft|45M|2015|E||H-6K, H-6J or H-6N, rough||_h-?6(k|j|n)
+aircraft|8M|1975|E||H-6A or H-6D, rough||_h-6
+aircraft|70M|2016|E||Y-8 or Y-9 special-mission aircraft, rough||y-?[89]|kq100|y10
+aircraft|20M|1986|E||SH-5 flying boat, rough||sh[-_][56]$
+# --- helicopters
+aircraft|43M|2020|E||MH-60R, rough||mh-?60r|z-20|mh60
+aircraft|28M|2015|E||SH-60 Seahawk or MH-60S family, rough||[hs]h-?_?60|mh-?60s|sh-16|s-70|uh-?60
+aircraft|6.4M|1986|E||SH-3 Sea King, rough||sh[-_]3|s-61|hss-2|hh-3|vh-3|sea_?king|sh-?3|aew$
+aircraft|2M|1960|E||Wessex, H-34, S-55 or similar, rough||wessex|h34|s-55|uh-?34|mch-?1$
+aircraft|40M|2010|E||NH90, a TTH was EUR 28.6 million after discount (2012); naval and other customers paid more||nh-?90|sh90|mrh90
+aircraft|45M|2002|E||AW101 Merlin, rough||merlin|101
+aircraft|35M|2012|E||AW159 Wildcat, rough||wildcat|ah11b
+aircraft|12M|1990|E||Lynx family, rough||lynx|ah11|mk99|ah_mk_1
+aircraft|52M|2010|E||EC665 Tiger, rough||ec_665
+aircraft|35M|2010|E||EC725 or H225M Caracal, rough||ec_725|[ua]h15
+aircraft|15M|1998|E||Super Puma or Cougar family, rough||as_[35]32|uh14
+aircraft|10M|2000|E||Panther, Dauphin or Harbin Z-9, rough||as-565|z-9
+aircraft|3M|2005|E||Ecureuil light helicopter, rough||as-?350|uh-12
+aircraft|12M|1975|E||Super Frelon or Z-8, rough||sa-321|z-8
+aircraft|40M|2018|E||Z-18, rough||z-18
+aircraft|20M|1985|E||CH-53D, rough||ch-53d
+aircraft|116M|2020|E||CH-53K, rough||ch-53k
+aircraft|84M|2015|E||MV-22B Osprey, rough||v-22b
+aircraft|6M|1968|E||CH-46 or KV-107, rough||ch-46|kv_107
+aircraft|52M|2018|E||AH-64E or naval Apache, rough||ah-64(e|na)
+aircraft|13.9M|1986|S||AH-64A, average unit cost 1986; the AH-64D uses the same base|Boeing AH-64 Apache|ah-64
+aircraft|31M|2012|E||AH-1Z, rough||ah-1z
+aircraft|11M|1995|E||AH-1W, rough||ah[-_]1w
+aircraft|4M|1975|E||AH-1G, AH-1J or AH-1T, rough||ah-1
+aircraft|26M|2012|E||UH-1Y, rough||uh-1y
+aircraft|5M|1980|E||AB 212 naval helicopter, rough||ab212
+aircraft|26M|2003|E||SH-2G Seasprite, rough||sh-2g
+aircraft|16M|1985|E||SH-2F Seasprite, rough||sh-2f
+aircraft|125k|1965|E||QH-50 drone helicopter, rough||qh-50
+aircraft|2M|2015|E||S-100 Camcopter, rough||camcopter
+aircraft|8M|2024|E||VSR700 drone, rough||vsr700
+aircraft|25M|2012|E||Ka-31, rough||ka-31
+aircraft|20M|2005|E||Ka-27, Ka-28 or Ka-29, rough||ka[-_]?2[789]
+aircraft|6M|1970|E||Ka-25, rough||ka[-_]25
+aircraft|12M|1990|E||Mi-24, rough||mi-24
+aircraft|10M|1995|E||Mi-8 or Mi-14, rough||mi-(8|14)
+aircraft|18M|2013|E||KUH-1 Surion, rough||kuh1
+# --- drones, civil, other
+aircraft|30M|2026|S||MQ-9, low end of the quoted range|General Atomics MQ-9 Reaper|mq-9
+aircraft|7M|2012|E||Forpost drone, rough||forpost
+aircraft|2M|2000|E||RQ-7 drone, rough||rq7
+aircraft|500k|2020|E||Aliaca drone, rough||aliaca
+aircraft|100k|2016|E||Orlan-10 drone, rough||orlan
+aircraft|10k|2022|E||Mugin-5 airframe, rough||mugin
+aircraft|300M|2015|E||military satellite, rough||satellite
+aircraft|20M|1965|E||Boeing 707, Il-62, Il-18 or Tu-154 airliner, rough||707|il-?(18|62)|tu-154
+aircraft|3M|2000|E||light civil or utility aircraft, rough||e100|c-95|n22|searchmaster|sc-7|c1a|pucara|h700
+aircraft|40M|1968|E||experimental tilt-wing V-19, fictional; rough||v-19
+# --- special cases that a family pattern below would mis-sort
+weapon|5M|1975|E|Ballistic|Alfa ballistic missile, rough||mm_alfa
+weapon|8M|2035|E|SAM|hypersonic interceptor design, rough||aquila
+weapon|130k|2012|E|ASM|Griffin missile, rough||agm-176
+weapon|40k|1988|E|ASM|Skipper missile, rough||agm-123
+weapon|22k|2020|E|Rocket|laser-guided 90 mm rocket, rough||hs-90a
+weapon|50k|2020|E|Bomb|small glide bomb, rough||tl-20
+weapon|150k|2010|E|SAM|Igla- or Verba-class missile, rough||wp_sa-n-10|9m336
+weapon|500k|2015|E|SAM|Buk-M3 missile, rough||sa-27
+weapon|350k|1985|S|ASW|ASROC; the year is a guess|RUR-5 ASROC|rur-5
+weapon|200k|1975|E|ASW|Ikara missile, rough||ikara
+weapon|200k|1985|E|Torpedo|L3 torpedo, rough||fr_l3
+weapon|3M|2015|E|Ballistic|medium-range ballistic missile, rough||sejjil|cm401
+weapon|20k|1980|E|Pod|heavy machine-gun mounting, rough||m2hb|hmp-250
+weapon|1k|1990|E|Rocket|small unguided aircraft rocket, rough||fr_sneb|wp_s-[58]$
+# --- not really a round
+weapon|0|2026|E|Ignore|laser or infrared jammer: no round is used up||chaff_dircm|ger_hel|usn_laser|ly1_laser
+weapon|100k|2010|E|Other|inflatable assault boat, rough||all_assault_raft
+# --- decoys, buoys, tanks, pods
+weapon|8k|2015|E|Decoy|expendable acoustic decoy, rough||noisemaker|sub_decoy|zlq-2b|adc_mk|_mk4_jammer
+weapon|150k|2010|E|Decoy|towed torpedo decoy, rough||slq_25|type_182
+weapon|60k|2010|E|Decoy|mobile submarine decoy, rough||mte$|jmsdf_mod$|mss-0|usn_moss|wp_mg-
+weapon|500k|2016|E|Decoy|Nulka active decoy, rough||nulka
+weapon|25k|2015|E|Decoy|anti-torpedo decoy, rough||canto
+weapon|10k|2015|E|Decoy|multi-spectral ship decoy, rough||ngds|sylena|3dds|omnitrap|sclarh
+weapon|2k|2010|E|Decoy|ship chaff rocket or cartridge, rough||(ship|_7[0-9]*|726|pk10|mk182|mk214|mk216|rr144|726_4)_?chaff|ship_chaff
+weapon|100|2010|E|Decoy|aircraft chaff or flare cartridge, rough||chaff
+weapon|13k|2020|E|Sonobuoy|multistatic buoy, rough||sonoflash|ssq-926|ssq[-_]101
+weapon|5k|2010|E|Sonobuoy|active sonobuoy, rough||skf-(15|20)|ssq-963|ssq-47|ssq[-_]62
+weapon|1500|2010|E|Sonobuoy|passive sonobuoy, rough||skf-|ssq|wp_rgb-(1|3|nm1)$|wp_rgb_
+weapon|25k|2000|E|Fuel tank|drop tank, rough||_tank|fueltank
+weapon|8M|2000|E|Pod|jamming pod, rough||alq-|siren_jammer
+weapon|1M|2000|E|Pod|sensor, guidance or datalink pod, rough||pave_spike|vrecon|aww-9|delta_fcr|tangazh|fantasmagoria|apk-9
+weapon|500k|1990|E|Pod|refuelling pod, rough||d-704
+weapon|200k|1990|E|Pod|gun pod, rough||suu-23|upk_23
+weapon|50k|2010|E|Pod|rocket pod, empty; rough||type155|lau-|b8m|ub-16|m260|s-25_pod|oro-57
+weapon|5k|1990|E|Pod|bomb or missile rack, rough||_mer_|_ter_|aku-58|at-6_rack|wp_ua$
+# --- naval mines, depth charges, rockets
+weapon|50k|1990|E|Torpedo|naval mine, rough||_mine$
+weapon|3k|1960|E|ASW|depth charge or hedgehog-type bomb, rough||depth_charge|_dc|dc_|dc$|limbo|squid|hedgehog|terne|mm_bas|mk_11|plab-100|sjunkbomb
+weapon|10k|1985|E|ASW|anti-submarine rocket, rough||rbu2000|rgb-(81|12|10|25|60)|375mm
+weapon|2799|2018|S|Rocket|2.75 inch Hydra 70 rocket; the article marks its own source as weak|Hydra 70|usn_hydra$|m70$|fz90
+weapon|22k|2016|S|Rocket|APKWS guided 2.75 inch rocket|Advanced Precision Kill Weapon System|apkws
+weapon|15k|1990|E|Rocket|heavy aircraft rocket, rough||s-2[45]$
+weapon|3k|2000|E|Rocket|unguided rocket, rough||sneb|-.*_rocket$|zuni|s-[58]$|107mm|grad|sclar
+weapon|80k|2010|E|Rocket|guided 300 mm rocket, rough||300mm.*gnss|bilyong
+weapon|30k|2010|E|Rocket|unguided heavy artillery rocket, rough||300mm|m26$
+# --- torpedoes
+weapon|2M|2020|E|ASW|anti-torpedo torpedo, rough||seaspider|yu-12a$|m15_?at
+weapon|2.1M|2012|S|Torpedo|MU90 torpedo, EUR 1.6 million (2012)|MU90 Impact|mu_?-?90
+weapon|839.3k|2014|S|Torpedo|Mark 54 torpedo, FY2014|Mark 54 lightweight torpedo|mk54|haawc
+weapon|400k|1990|E|Torpedo|Mark 46 torpedo, rough||mk46
+weapon|1.5M|1992|E|Torpedo|Mark 50 torpedo, rough||mk50
+weapon|1.2M|2000|E|Torpedo|Sting Ray or similar light torpedo, rough||stingray|torped_4|type80|a-?244|k-745|mk58|yu[-_]12|apr-?_?[23]|yu-7c|yu_7c|mtt$|mpt1|umgt|type07_asroc|type12_|type07$
+weapon|800k|2000|E|Torpedo|ASW rocket or missile with a light torpedo, rough||asroc|rum-?_?1|milas|yu-(8|11)|91r1|cy5|yu-15|ss-n-1[46](a|$)
+weapon|200k|1975|E|Torpedo|light torpedo of the 1960s and 1970s, rough||mk4[34]|mk32|wp_at-1$|yu-7|set-40|mk_?37|sst3
+weapon|5.39M|2022|S|Torpedo|Mark 48 torpedo, 2022|Mark 48 torpedo|mk48_([78]|mod8)
+weapon|3.5M|1988|S|Torpedo|Mark 48 ADCAP torpedo, 1988|Mark 48 torpedo|mk48_(5|6|.*adcap)
+weapon|894k|1978|S|Torpedo|Mark 48 torpedo, 1978|Mark 48 torpedo|mk48
+weapon|50k|1950|E|Torpedo|straight-running or wartime torpedo, rough||usn_mk1[346]|mk14|mark8|mark9|g7e|g6e|si270|53-3[89]|53-56|45-36|yu-1g?$|saet-50|type54|e15|mark2[03]
+weapon|500k|1980|E|Torpedo|heavy torpedo of the 1960s to 1980s, rough||f17|l5|dm[12]$|dm2a3|sst|sut|tp61|a18[24]|yu-?_?[34]|53-6|65-76|set-|at-2|saet|test|53-65|mark24|uset
+weapon|3M|2015|E|Torpedo|modern heavy torpedo, rough||f21|dm2a|blackshark|type18|type89|yu-?_?(6|9|10)|spearfish|k-731|fizik|ugst|va-111|ksb-2
+# --- air to air
+weapon|1.8M|2030|E|AAM|next-generation long-range air-to-air missile, rough||aim[-_](260|424)|pl-?1[67]|pl21|hq19
+weapon|4.32M|2021|S|AAM|AIM-174B, on the price of the SM-6 it is made from (FY2021)|RIM-174 Standard ERAM|aim[-_]174
+weapon|477.1k|1974|S|AAM|AIM-54 Phoenix, FY1974|AIM-54 Phoenix|aim[-_]54
+weapon|1.095M|2019|S|AAM|AIM-120D; the article gives no year in its price box|AIM-120 AMRAAM|aim[-_]120d|amraam_er
+weapon|400k|1998|E|AAM|AIM-120A, B or C, rough||aim[-_]?120|rb99
+weapon|125k|1980|S|AAM|AIM-7 Sparrow|AIM-7 Sparrow|aim[-_]7|skyflash|slyflash|rb71|aspide-1a|aspide_1_air
+weapon|2.2M|2019|S|AAM|Meteor, EUR 2 million (2019)|Meteor (missile)|meteor
+weapon|1.5M|2010|E|AAM|MICA, rough||mica
+weapon|70k|1965|E|AAM|French radar missile of the 1960s and 1970s, rough||r511|r530|aim-9c
+weapon|300k|1985|E|AAM|Super 530, rough||530[df]
+weapon|800k|2010|E|AAM|Derby, rough||derby
+weapon|1M|2015|E|AAM|PL-12, PL-15 or R-77M class missile, rough||pl-?1[25]|r-77m|aa-12_(m|pd)(_|$)|r37|aa-13
+weapon|500k|2000|E|AAM|R-77 class missile, rough||aa[-_]12|r-?77
+weapon|250k|1990|E|AAM|R-27, R-33, R-40 or similar missile, rough||aa[-_]10|r-?27|aa_9|aa-[67]
+weapon|250k|2010|S|AAM|ASRAAM, over GBP 200,000|ASRAAM|aim-132|starstreak_air
+weapon|430k|2010|S|AAM|IRIS-T, about EUR 400,000; the year is a guess|IRIS-T|spa_iris-t
+weapon|399.5k|2019|S|AAM|AIM-9X Block II Plus, 2019|AIM-9 Sidewinder|aim[-_]?9x|rb98
+weapon|90k|1990|S|AAM|R.550 Magic, high end of the quoted range|R.550 Magic|r_?550
+weapon|400k|2015|E|AAM|modern infrared missile (Python 5, PL-10), rough||python5|python_5|pl-10|python4
+weapon|20k|1973|S|AAM|Shafrir, on the Shafrir-1 price|Python (missile)|shafrir
+weapon|200k|1990|E|AAM|R-73, Python 3, PL-8 or PL-9, rough||aa[-_]11|python3|pl-?_?[89]|aa[-_]8
+weapon|20k|1970|E|AAM|early infrared missile, rough||aim-9([bdeghp]|j$)|aa-[23]|pl-[25]|rb24$|rb24j|firestreak|red_top
+weapon|85k|1990|E|AAM|AIM-9L, M or JULI Sidewinder, rough||aim[-_]9(?!2)|rb74|rb24l
+# --- short-range surface to air
+weapon|119.3k|2020|S|SAM|Stinger, 1980 price carried to 2020 by the article|FIM-92 Stinger|[af]im-92
+weapon|545.6k|2024|S|SAM|Mistral 3, 2024|Mistral (missile)|mistral
+weapon|150k|2010|E|SAM|Starstreak or Igla class missile, rough||starstreak|9k38|9m39|sa-n-5|sa-13|9m337|9m340
+weapon|905.3k|2021|S|SAM|Rolling Airframe Missile, FY2021 average|RIM-116 Rolling Airframe Missile|rim[-_]116
+weapon|1.795M|2021|S|SAM|Evolved Sea Sparrow, FY2021 average|RIM-162 ESSM|rim[-_]162
+weapon|165.4k|1985|S|SAM|Sea Sparrow; the article marks its own source as missing|RIM-7 Sea Sparrow|rim[-_]7(?!2)
+weapon|60k|1970|E|SAM|Chaparral, Sea Cat, Rapier or Sea Chaparral class missile, rough||mim-72|rim-72|seacat|rapier
+weapon|200k|1985|E|SAM|Crotale, Roland, Aspide, Sea Wolf or similar missile, rough||crotale|r440|roland|vt-?1|aspide|seawolf|hq-?_?7|hq-?6[14]|barak_1|ch_barak|hhq-7|mim-146
+weapon|500k|2015|E|SAM|modern short-range missile, rough||camm$|idas|hq-?1[017]|saam-400k$|iris-t|9m100|9m33|sa-n?-?(15|9)$
+weapon|100k|1990|E|SAM|Soviet short-range missile, rough||sa-(8|13|19|22|15)$|sa[-_]n[-_](4|9|11|22)|sa-n-4c|9m311|sa_n_4b|sa_n_9a|hq-10|9m331
+# --- medium and long-range surface to air
+weapon|4M|2022|S|SAM|Patriot PAC-3 MSE missile, FY2022 article price|MIM-104 Patriot|pac3|104f
+weapon|2M|2000|E|SAM|Patriot PAC-2 missile, rough||mim[-_]104
+weapon|250k|1985|E|SAM|HAWK missile, rough||mim-23
+weapon|400k|1960|E|SAM|Nike Hercules or Talos class missile, rough||mim-14|r[ig]m-8(h|$)|rim-2f|seaslug
+weapon|12.6M|2017|S|SAM|THAAD interceptor, FY2017|Terminal High Altitude Area Defense|thaad|hq-19
+weapon|18.4M|2018|S|SAM|SM-3, FY2018|RIM-161 Standard Missile 3|rim-161
+weapon|4.32M|2021|S|SAM|SM-6, FY2021 average|RIM-174 Standard ERAM|rim[-_]174
+weapon|409k|1990|S|SAM|SM-2ER or SM-1ER Standard; the year is a guess|RIM-67 Standard|rim-67
+weapon|2M|2015|E|SAM|SM-2 Block III or IV, rough||rim[-_](156|66(k|l|m|n|p))
+weapon|400k|1985|E|SAM|Tartar, SM-1 or early SM-2, rough||rim[-_](66|24)
+weapon|2M|2015|E|SAM|Aster 30, rough||aster_?-?30
+weapon|1.1M|2015|E|SAM|Aster 15 or CAMM-ER, rough||aster_?-?15|camm
+weapon|1.5M|2015|E|SAM|Barak 8 or David's Sling class missile, rough||barak_8|stunner
+weapon|500k|1980|E|SAM|Sea Dart, rough||seadart
+weapon|1M|2010|E|SAM|S-300 or HQ-9 class missile, rough||48n6|5v55|hh?q-?_?(9|15|22)|sa-10|sa-n-(6|20)|sa_n_20|sa[-_]20|9m96|l-sam|sa-n-1?2?0
+weapon|2M|2015|E|SAM|S-400 long-range missile, rough||40n6|40h6|sa[-_](n-)?21
+weapon|500k|2005|E|SAM|Buk, HQ-16 or Shtil class missile, rough||hq-?1[16]|9m317|9m38|sa-1[17]|sa[-_]n[-_](7|12)|sam-ii|sam1|type23_asam|saam-400k-er
+weapon|1M|2018|E|SAM|S-350 or Redut naval missile, rough||sa[-_](n[-_])?28
+weapon|100k|1970|E|SAM|Soviet missile of the 1960s and 1970s, rough||sa-|sa_n
+# --- land attack, ballistic, hypersonic
+weapon|30.9M|1987|S|ICBM|Trident II D5, 1987 dollars|UGM-133 Trident II|trident|ugm-133|ugm-96
+weapon|32.2M|2012|S|ICBM|Bulava, 2012|RSM-56 Bulava|bulava|rsm-56|ss_n_30
+weapon|30M|2010|E|ICBM|submarine or land ballistic missile, rough||m51|jl-[123]|r-29|r-39|rs26
+weapon|41M|2023|S|Land Attack|Long-Range Hypersonic Weapon and its naval form|Long-Range Hypersonic Weapon|lrhw|usn_cps|ircps
+weapon|15M|2020|S|Land Attack|AGM-183 ARRW, low end of the quoted range|AGM-183 ARRW|agm-183
+weapon|1.476M|2022|S|Ballistic|ATACMS M39, article figure for FY2022|ATACMS|mgm-1[46]
+weapon|3.5M|2023|S|Ballistic|Precision Strike Missile, upper limit quoted|Precision Strike Missile|prsm
+weapon|3M|2015|S|Ballistic|Iskander missile|9K720 Iskander|9k720|ss-26|wp_r-500
+weapon|500k|1980|E|Ballistic|Scud or Tochka class missile, rough||ss-1c|tochka
+weapon|15M|2015|E|Ballistic|DF-21D or DF-26 class missile, rough||df-2|yj-2[01]|yj_2[01]|yj21|hyunmoo
+weapon|3M|2015|E|Ballistic|short-range ballistic missile, rough||df-1[15]
+weapon|10M|2022|E|ASM|hypersonic missile, on the price quoted for the Kinzhal; rough||kinzhal|yj-1[79]|yj_17|hgv|hacm|hycore|yj-15
+weapon|10M|2022|S|ASM|Zircon, upper end of unofficial estimates|3M22 Zircon|3m22|ss-n-33
+weapon|2.5M|2026|S|Land Attack|Tomahawk, FY2026|Tomahawk missile|1[01]09e5|109m|109_?e?5
+weapon|1.87M|2017|S|Land Attack|Tomahawk Block IV, FY2017|Tomahawk missile|109e
+weapon|1.3M|1990|E|ASM|Tomahawk of the 1980s and 1990s, rough||gm[-_]1(09|10)
+weapon|1M|1990|S|Land Attack|AGM-86 ALCM|AGM-86 ALCM|agm-86
+weapon|2.2M|2025|S|Land Attack|Kh-101, middle of the quoted range|Kh-101|kh-?_?101|kh-55|as-15|rk-55
+weapon|980k|2015|S|Land Attack|Kalibr land-attack missile, domestic price|Kalibr (missile family)|3m14|ss_n_30
+weapon|6.5M|2015|S|ASM|Kalibr anti-ship missile, export price|Kalibr (missile family)|3m54|ss[-_]n[-_]27
+weapon|1.8M|2015|E|Land Attack|Chinese land-attack cruise missile, rough||cj-?_?[12]0|df-10|kd-63|akf-98
+# --- air to surface
+weapon|1.665M|2024|S|ASM|JASSM-ER, FY2024|AGM-158 JASSM|agm-158b
+weapon|698k|2017|S|ASM|JASSM, FY2017|AGM-158 JASSM|158a|jassm
+weapon|3.24M|2024|S|ASM|LRASM, FY2024|AGM-158C LRASM|158c|lrasm
+weapon|2.5M|2023|S|Land Attack|Storm Shadow or SCALP, GBP 2 million (FY2023)|Storm Shadow|scalp|shaheen|mdcn
+weapon|1.1M|2015|E|Land Attack|Taurus KEPD 350, rough||kepd
+weapon|719k|2005|S|Bomb|JSOW AGM-154C; the year is a guess|AGM-154 Joint Standoff Weapon|154c
+weapon|282k|2005|S|Bomb|JSOW AGM-154A; the year is a guess|AGM-154 Joint Standoff Weapon|154|jsow
+weapon|195k|2021|S|Bomb|StormBreaker, 2021|GBU-53/B StormBreaker|gbu-?53|agm-188
+weapon|40k|2021|S|Bomb|Small Diameter Bomb, FY2021|GBU-39 Small Diameter Bomb|gbu-?39
+weapon|38k|2021|S|Bomb|JDAM: a USD 22,000 kit (FY2021) and a Mark 84 bomb of USD 16,000|Joint Direct Attack Munition|gbu[-_]3[128]|sbu-[356]|gbu-75
+weapon|870k|2015|S|ARM|AGM-88E or G; the year is a guess|AGM-88 HARM|agm[-_]88[eg]|siaw
+weapon|284k|1990|S|ARM|AGM-88 HARM|AGM-88 HARM|agm[-_]88
+weapon|100k|1975|E|ARM|Shrike, Standard ARM or Sidearm, rough||agm-?_?(45|78|122)|as-37
+weapon|110k|1999|S|ASM|Maverick, high end of the quoted range|AGM-65 Maverick|agm[-_]65|rb75
+weapon|319k|2023|S|ATGM|JAGM, FY2023|AGM-179 JAGM|agm-179
+weapon|150k|2021|S|ATGM|Hellfire, FY2021|AGM-114 Hellfire|agm[-_]114
+weapon|230k|2010|S|ATGM|Brimstone, GBP 105,000 to 175,000 with development, middle; the year is a guess|Brimstone (missile)|brimstone|pars_3
+weapon|93.6k|2021|S|ATGM|TOW 2B Aero, FY2021|BGM-71 TOW|bgm[-_]71
+weapon|50k|2005|E|ATGM|anti-tank missile, rough||akeron|milan|hot_3|hj-|9m1|9m14|at-?1?[06]$|as11|as12$|as_?-?11$|ld-8
+weapon|1M|2010|E|ASM|US tactical standoff missile of the 1990s and later, rough||agm-(130|142|189)|pgm|adm-160b
+weapon|193k|2022|S|Land Attack|Shahed 136, export price|HESA Shahed 136|shahed
+weapon|50k|2022|E|ASM|small attack drone, rough||muginfpv|gp105|gp125|aps03
+weapon|2.194M|2021|S|ASM|Naval Strike Missile or JSM, FY2021|Naval Strike Missile|nsm|jsm|184a|tyrfing|som-j
+weapon|1.407M|2020|S|ASM|Harpoon Block II, 2020|Harpoon (missile)|gm[-_]84|harpoon
+weapon|800k|1990|E|ASM|Penguin, Sea Skua, Marte or similar light anti-ship missile, rough||penguin|sea_?_skua|marte|agm-119|sea_?killer|as_?34|as-?_?15tt|kowsar
+weapon|1.3M|2005|E|ASM|western anti-ship missile, rough||[ams]m-?_?[34][089]|otomat|gabriel_[23]|rbs?-?15|sea_eagle|asm-1|ssm|mto|mansup|antiship|type17|type07$|alfa|sm_?-?39
+weapon|3.5M|2015|S|ASM|BrahMos|BrahMos|brahmos-?$
+weapon|4.85M|2020|S|ASM|BrahMos-ER|BrahMos|brahmos-er
+weapon|1.25M|2010|S|ASM|P-800 Oniks|P-800 Oniks|3m55|ss[-_]n[-_]26
+weapon|550k|2010|S|ARM|Kh-31, 2010|Kh-31|kh-?31|as[-_]17|yj-91|yj_?-?91
+weapon|500k|2010|S|ASM|Kh-35, 2010|Kh-35|kh-?35|(su|wp)_as[-_]20|3m24|ss[-_]n[-_]25|neptune
+weapon|2M|2015|E|ASM|modern Chinese anti-ship missile, rough||yj-?_?(1[258]|98|62|9$|7$)|cm-400|yj12|yj18
+weapon|800k|2005|E|ASM|C-802 or YJ-8 family missile, rough||yj|c_802|80mbe|cm_90|nasir|cx-59|x-59
+weapon|300k|1980|E|ASM|Styx, Silkworm or similar early anti-ship missile, rough||hy-|sy-|ss-n-2c?$|_as-[12]b?$|ss-n-[79]$
+weapon|1.5M|1985|E|ASM|large Soviet anti-ship missile, rough||ss[-_]n[-_]|p-1000|as-[46]b?$|3m-25
+weapon|400k|1995|E|ASM|tactical air-to-surface missile, rough||as-?_?\d|kh-?_?\d|kd-88|ld[-_]10|bbm2|bullpup|agm-12b|harm-ii|asmp|as_\d|wz-8
+# --- bombs
+weapon|24M|2020|E|Bomb|nuclear bomb, rough||rn-40
+weapon|4k|2020|S|Bomb|Mark 82 bomb, 500 lb|Mark 82 bomb|mk-82|bsu-49
+weapon|16k|2020|S|Bomb|Mark 84 bomb, 2,000 lb|Mark 84 bomb|mk-84
+weapon|150k|1975|E|Bomb|Walleye or GBU-15 class guided bomb, rough||walleye|agm-62|gbu-15|gbu-2$
+weapon|35k|2015|E|Bomb|laser- or satellite-guided bomb, rough||gbu|gb-|ls-|cp123|kab|mk_18|mansup
+weapon|20k|1990|E|Bomb|cluster bomb, rough||cbu|rockeye|bl755|bk90|bme|rbk|stabo|kb44
+weapon|8k|2010|E|Bomb|unguided bomb, rough||bomb|1000lb|m11[78]|fab|mk-8|type-[23]|samp|spa_br|250-|500-
+# --- guns: price of one round
+weapon|30|2015|E|Gun|27 or 30 mm shell, one round, rough||30x1|27x145|apfsds_30|dtc10-30
+weapon|800|2015|E|Gun|40 mm shell, one round, rough||40mm_(apfsds|oflt)
+weapon|2|2015|E|Gun|machine-gun round, rough||127x99
+weapon|3k|2015|E|Gun|guided or hyper-velocity naval shell, one round, rough times ten||hvp|32mj
+weapon|25k|2018|E|Gun|guided large-calibre shell, one round, rough||vulcano|laser|clgp|sapomer
+weapon|40k|2015|E|Gun|guided 76 mm round, rough||dart
+weapon|10k|2005|E|Gun|battleship 406 mm shell, one round, rough||406mm
+weapon|5k|2015|E|Gun|tank or 105 to 155 mm shell, one round, rough||1[0-9]{2}(x\d+)?_?mm|-1(05|20|25|52)|155|152|125-i|dt[a-z]1|dtb-1|bm\d|of26|l26|l31|m829|m830|203|f1_he|occ|_oe_|ofl|2a33|pg-?15|og-?15|bv3|apfsds|heat|dm[26]3|1[0-9]{2}$
+weapon|2k|2010|E|Gun|5 inch, 100 mm or 76 mm shell, one round, rough||05in|5in|127|1[0-3]\dmm|76mm|85mm|84mm|75mm|3in|03in|3of|of412|m822
+weapon|800|2015|E|Gun|40 to 57 mm shell, one round, rough||40mm|57mm|37mm
+weapon|30|2015|E|Gun|20 to 35 mm shell, one round, rough||20mm|2[357]mm|27x145|3[05]mm|30x1|mk266|ubr|drozd|lionfish|seasnake|ahead|dty|dtc|gau12|pgu
+weapon|2|2015|E|Gun|machine-gun round, rough||12[.,]7|7[.,]?62|762|14mm|03cal|type-83

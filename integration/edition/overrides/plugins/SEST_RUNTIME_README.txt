@@ -1,3 +1,28 @@
+MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
+F11 and the task force debrief show a price for every ship, aircraft and weapon without any
+other mod. Common types have public figures, the rest are rough estimates of MNO's own. If
+Combat Cost Tracker runs, its prices still come first.
+Right-click a ship that is short of fuel or ammunition and choose Resupply at sea, then pick a
+supply ship. The rest follows by itself through [CT] UNREP, and the same menu shows how it goes
+and cancels it. Missiles and torpedoes come aboard first; belts for the close-in guns and fuel
+take hours, and you can cancel it then.
+ResupplyMenu=0 turns it off.
+Silos and launchers you build with the Construction Extension follow Global Command Operations'
+nuclear rules when that mod's Strategic warfare and Nuclear warfare options are on: locked until
+the war escalates, the same costs, and the enemy answers. WorldBuilderNuclear=0 turns it off.
+Large battles run smoother: weapons still on their launchers, and a few aircraft and carrier mods,
+no longer repeat work that changes nothing. In a battle with about 2,300 such weapons, ten times
+speed ran about 15 percent faster. IdleWeapons=0 and ModRepeats=0 turn it off.
+118 old copies of other authors' ships have left MNO, so those ships are again as their authors
+make them, with every later update.
+Super Hornets and Growlers follow the 29 December update of U.S. Navy 2027: the Block III
+F/A-18E has all its MNO loadouts again, and the older E and F carry their author's older
+missiles. The new SR-71, A-12 and Absalon have F11 prices and are in GCO's buy list.
+Fixed: a ship without a waypoint that had dodged another ship or a torpedo kept its rudder over
+and sailed in circles. It now sails straight on. SteadyHelm=0 turns this off.
+Fixed: showing the range of a very long-range weapon, such as a ballistic missile submarine's,
+could nearly freeze the game when the map was zoomed in.
+
 MNO 1.2.17 | WHAT CHANGED (Runtime 1.28.3)
 The F-35As of Germany, Norway, the Netherlands, Poland, Denmark, Italy and Japan carry their
 missiles again. They stood on another F-35A on Steam than in our tests, so several loadouts

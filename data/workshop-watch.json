@@ -3790,6 +3790,16 @@
     "aircraft_overwrite/usa_a-10c_SEST_review.ini"
    ]
   },
+  "aircraft/usaf_a-12": {
+   "unit": "usaf_a-12",
+   "supplier": "3468959181",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "aircraft_overwrite/usaf_a-12_SEST_aar.ini",
+    "aircraft_overwrite/usaf_a-12_SEST_review.ini"
+   ]
+  },
   "aircraft/usaf_ac-130j": {
    "unit": "usaf_ac-130j",
    "supplier": "3559495372",
@@ -4105,6 +4115,16 @@
    "examples": [
     "aircraft_overwrite/usaf_rc_135_SEST_aar.ini",
     "aircraft_overwrite/usaf_rc_135_SEST_stat.ini"
+   ]
+  },
+  "aircraft/usaf_sr-71": {
+   "unit": "usaf_sr-71",
+   "supplier": "3468959181",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/usaf_sr-71_SEST_review.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/usaf_stratotanker": {
@@ -4427,7 +4447,7 @@
   "aircraft/usn_fa-18e_blk3": {
    "unit": "usn_fa-18e_blk3",
    "supplier": "3606774881",
-   "mno_copy": false,
+   "mno_copy": true,
    "uses": 3,
    "examples": [
     "aircraft_overwrite/usn_fa-18e_blk3_SEST_aar.ini",
@@ -5501,17 +5521,17 @@
    "unit": "b-2_gbu_38",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/b-2_jassm": {
    "unit": "b-2_jassm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -5521,7 +5541,7 @@
    "unit": "b-2_jsow",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -5531,7 +5551,7 @@
    "unit": "b-2_jsow_clus",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -5550,17 +5570,17 @@
    "unit": "b-2_lrasm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/b-2_lrasm_er": {
    "unit": "b-2_lrasm_er",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -5694,7 +5714,7 @@
    "unit": "dts_aim-260",
    "supplier": "3760871384",
    "mno_copy": false,
-   "uses": 12,
+   "uses": 13,
    "examples": [
     "aircraft/fr_rafale_b_l.ini",
     "aircraft/fr_rafale_c_l.ini"
@@ -8132,10 +8152,10 @@
    "unit": "usaf_gbu-24",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usaf_gbu-54": {
@@ -8257,7 +8277,7 @@
    "unit": "usn_adm-160b",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/usn_ea-18g.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8317,17 +8337,17 @@
    "unit": "usn_agm-189a",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usn_agm-65d": {
    "unit": "usn_agm-65d",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 6,
+   "uses": 7,
    "examples": [
     "aircraft/usa_a-10a.ini",
     "aircraft/usa_a-10c.ini"
@@ -8376,7 +8396,7 @@
    "unit": "usn_agm-88e",
    "supplier": "3629144864",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 7,
    "examples": [
     "aircraft/ger_ef2000_fgr4_late_ek.ini",
     "aircraft/usn_ea-18g.ini"
@@ -8386,7 +8406,7 @@
    "unit": "usn_agm-88g",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 12,
+   "uses": 13,
    "examples": [
     "aircraft/usn_ea-18g.ini",
     "aircraft/usn_ea-18g_2020.ini"
@@ -8471,7 +8491,7 @@
    "unit": "usn_ahm_blackbeard",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8536,7 +8556,7 @@
    "unit": "usn_aim-120d-3",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 10,
+   "uses": 11,
    "examples": [
     "aircraft/usn_ea-18g.ini",
     "aircraft/usn_ea-18g_2020.ini"
@@ -8546,7 +8566,7 @@
    "unit": "usn_aim-120d3",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 11,
+   "uses": 12,
    "examples": [
     "aircraft/usn_ea-18g_2020.ini",
     "aircraft/usn_f-35c.ini"
@@ -8556,27 +8576,27 @@
    "unit": "usn_aim-120d3_w",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usn_aim-174b": {
    "unit": "usn_aim-174b",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usn_aim-260": {
    "unit": "usn_aim-260",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 17,
+   "uses": 18,
    "examples": [
     "aircraft/ger_f-35a.ini",
     "aircraft/usn_f-35c.ini"
@@ -8586,7 +8606,7 @@
    "unit": "usn_aim-260_w",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/ger_f-35a.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8596,7 +8616,7 @@
    "unit": "usn_aim-424",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8625,7 +8645,7 @@
    "unit": "usn_aim-9x",
    "supplier": "3606774881",
    "mno_copy": true,
-   "uses": 24,
+   "uses": 25,
    "examples": [
     "aircraft/dnk_f-35a.ini",
     "aircraft/ger_f-35a.ini"
@@ -8700,10 +8720,10 @@
    "unit": "usn_d-704",
    "supplier": "3606134711",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usn_f-35_gun_pod": {
@@ -8729,7 +8749,7 @@
    "unit": "usn_gbu-12d",
    "supplier": "3607989779",
    "mno_copy": true,
-   "uses": 6,
+   "uses": 7,
    "examples": [
     "aircraft/raf_f-35b.ini",
     "aircraft/rok_kf21_blk2.ini"
@@ -8749,7 +8769,7 @@
    "unit": "usn_gbu-31_qcsk",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8769,7 +8789,7 @@
    "unit": "usn_gbu-31v2",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8779,7 +8799,7 @@
    "unit": "usn_gbu-31v4",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8808,7 +8828,7 @@
    "unit": "usn_gbu-38_qcsk",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8818,10 +8838,10 @@
    "unit": "usn_gbu-38v5_jdam_er",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usn_gbu-39": {
@@ -8846,7 +8866,7 @@
    "unit": "usn_gbu-53",
    "supplier": "3607989779",
    "mno_copy": true,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_f-35c.ini",
     "aircraft/usn_fa-18e.ini"
@@ -8866,10 +8886,10 @@
    "unit": "usn_gbu-75_jdam_lr",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft/usn_fa-18e.ini",
-    "aircraft/usn_fa-18f.ini"
+    "aircraft/usn_fa-18e_blk3.ini"
    ]
   },
   "ammunition/usn_haawc_p8": {
@@ -8885,7 +8905,7 @@
    "unit": "usn_jsm",
    "supplier": "3607989779",
    "mno_copy": false,
-   "uses": 17,
+   "uses": 18,
    "examples": [
     "aircraft/ger_f-35a.ini",
     "aircraft/jasdf_f-35a.ini"
@@ -9207,7 +9227,7 @@
    "unit": "usn_tank_610_f-18",
    "supplier": "3737267013",
    "mno_copy": true,
-   "uses": 13,
+   "uses": 14,
    "examples": [
     "aircraft/raaf_fa-18f.ini",
     "aircraft/usn_ea-18g.ini"
@@ -11450,6 +11470,16 @@
    "uses": 1,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/hdms_absalon": {
+   "unit": "hdms_absalon",
+   "supplier": "3642656500",
+   "mno_copy": false,
+   "uses": 3,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/hdms_absalon_CrossDeck_SEST.ini"
    ]
   },
   "vessels/hdms_iver_huitfeldt": {
@@ -21381,8 +21411,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3744,
-  "units_from_required_items": 2126,
+  "units_named": 3750,
+  "units_from_required_items": 2129,
   "names_that_are_not_units": 212,
   "suppliers": 192
  },

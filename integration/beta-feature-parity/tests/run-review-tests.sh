@@ -16,13 +16,14 @@
 # Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
-# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
+# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), the mission editor's own sea ice and weather and its hangar lists, gridded weather data sets and the sensors' weather in DCM
 # battles, weather for infrared seekers and sonars against the game, MNO's own
-# contacts window, strike planner and map tools, the mouse wheel in menus, and the
+# contacts window, strike planner and map tools, resupply at sea from the
+# right-click menu, the mouse wheel in menus, and the
 # MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
@@ -114,6 +115,14 @@ t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t LandMissilesTests "$here/LandMissilesTests.cs"
+t BuilderNuclearTests "$here/BuilderNuclearTests.cs"
+# A stand-in for the Construction Extension, which may not be passed on. It is
+# written against DCM's internal types: a copy of DCM with everything public,
+# for the compiler only. -unsafe: Mono lets such a module at internal members.
+t Publicise "$here/Publicise.cs"
+MONO_PATH="$deps:$fork" mono "$out/Publicise.exe" "$dcm" "$out/generated/DynamicCampaignMod.public.dll" "$flat" 2>/dev/null
+mkdir -p "$out/builder"
+csc "${switches[@]}" -unsafe -target:library "-out:$out/builder/DCMBuildings.dll" "${refargs[@]}" "-r:$out/generated/DynamicCampaignMod.public.dll" "$here/BuilderStandIn.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
 t WorldTutorialTests "$here/WorldTutorialTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
@@ -144,6 +153,9 @@ t DeckStockGameTests "$here/DeckStockGameTests.cs"
 t UnrepHandoffTests "$here/UnrepHandoffTests.cs" "$beta/runtime/UnrepHandoffRules.cs"
 t IniSaveFixTests "$here/IniSaveFixTests.cs" "$beta/runtime/IniSaveRules.cs"
 t TerrainLookupTests "$here/TerrainLookupTests.cs"
+t BattleProfileTests "$here/BattleProfileTests.cs"
+t ModRepeatsTests "$here/ModRepeatsTests.cs"
+t IdleWeaponsTests "$here/IdleWeaponsTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t MissileNetworkTests "$here/MissileNetworkTests.cs" "$beta/runtime/MissileNetworkRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
@@ -168,7 +180,8 @@ t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlac
 t EditorHangarListTests "$here/EditorHangarListTests.cs"
 t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
     "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
-t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs"
+t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs"
+t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
@@ -264,6 +277,13 @@ run world-nuclear mono "$out/WorldNuclearTests.exe" "$flat" "$out/SEST.RuntimeFi
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run land-missiles mono "$out/LandMissilesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run builder-nuclear mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/builder"
+run builder-nuclear-loaded-later mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/builder" late
+# MNO_CONSTRUCTION: the installed folder of the Construction Extension itself (Workshop 3849094699).
+if [ -n "${MNO_CONSTRUCTION:-}" ]; then run builder-nuclear-real mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$MNO_CONSTRUCTION"; fi
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-tutorial mono "$out/WorldTutorialTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -299,6 +319,9 @@ run deck-stock-game-types mono "$out/DeckStockGameTests.exe" "$flat" "$out/SEST.
 run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/terrain-lookup"
+run battle-profile mono "$out/BattleProfileTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
+run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll 2>/dev/null)
+run idle-weapons mono "$out/IdleWeaponsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3784474738/SATCOM.dll" "$ws/3784474738/ExtendedGuidance.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
@@ -319,6 +342,9 @@ run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.R
 run map-cursor-boxes mono "$out/MapCursorNotesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 # MNO_OTHER_GAME: another build's Seapower-Scripts.dll, to check the same members there.
 run mno-own-tools mono "$out/MnoToolsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+# Every [CT] UNREP in the capture; MNO_UNREP adds others (paths with spaces between them).
+unreps=(); for f in "$ws/3817593145/UNREP.dll" "$ws/3864104394/UNREP.dll" ${MNO_UNREP:-}; do [ -f "$f" ] && unreps+=("$f"); done
+run resupply-menu mono "$out/ResupplyMenuTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "${MNO_OTHER_GAME:--}" "${unreps[@]}"
 run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini"
 run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}

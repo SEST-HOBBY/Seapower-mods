@@ -173,6 +173,48 @@ internal static class StormMapGeometry
         if (closeEach && open && !broken && drawn > 2) data.Append(" Z");
     }
 
+    // The same path cut to the rectangle left, top, right, bottom. A dashed line
+    // is broken into dashes over its whole length, in view or not: a ring
+    // thousands of miles wide on a map zoomed in took half a minute a frame. A
+    // point the map can't place, or that is no number, breaks the line.
+    internal static void AppendClipped(StringBuilder data, IList<double[]> points, Project project, double left, double top, double right, double bottom)
+    {
+        bool open = false, have = false;
+        double px = 0, py = 0;
+        void Put(string verb, double x, double y) =>
+            data.Append(data.Length > 0 ? " " : "").Append(verb).Append(' ').Append(x.ToString("0.#", CultureInfo.InvariantCulture)).Append(',').Append(y.ToString("0.#", CultureInfo.InvariantCulture));
+        foreach (var p in points)
+        {
+            if (!project(p[0], p[1], out double x, out double y) || !(Math.Abs(x) < 1e12) || !(Math.Abs(y) < 1e12))
+            {
+                have = open = false;
+                continue;
+            }
+            if (have)
+            {
+                double from = 0, to = 1, dx = x - px, dy = y - py;
+                if (Cut(-dx, px - left, ref from, ref to) && Cut(dx, right - px, ref from, ref to) && Cut(-dy, py - top, ref from, ref to) && Cut(dy, bottom - py, ref from, ref to))
+                {
+                    if (!open || from > 0) Put("M", px + from * dx, py + from * dy);
+                    Put("L", px + to * dx, py + to * dy);
+                    open = to >= 1;
+                }
+                else open = false;
+            }
+            have = true; px = x; py = y;
+        }
+    }
+
+    // One side of the rectangle: keeps the part of the segment inside it.
+    private static bool Cut(double along, double room, ref double from, ref double to)
+    {
+        if (along == 0) return room >= 0;
+        double at = room / along;
+        if (along < 0) { if (at > to) return false; if (at > from) from = at; }
+        else { if (at < from) return false; if (at < to) to = at; }
+        return true;
+    }
+
     // A small square marker of half-size h around a view point.
     internal static void AppendMarker(StringBuilder data, double x, double y, double h)
     {

@@ -56,6 +56,11 @@ internal static class MapToolsRules
         return ring;
     }
 
+    // Farther than this, or over a pole, a ring is drawn on the globe: the
+    // game's flat grid folds back at the pole.
+    internal const double FlatNm = 1500;
+    internal static bool OnGlobe(double latitude, double nm) => nm > FlatNm || Math.Abs(latitude) + nm / 60 > 88;
+
     internal static string Text(Weapon w) => w.Name + " " + TacticalRules.Range(w.Nm) + " nm";
 
     // What the right-click menu lists: each name once, the farthest first. The

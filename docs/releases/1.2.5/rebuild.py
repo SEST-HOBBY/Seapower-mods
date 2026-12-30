@@ -24,6 +24,7 @@ build-receipt.json describes this checkout's sources. --item-list writes the
 whole 1.2.5 item as "sha256  path" lines, for checking a publishing copy.
 """
 import argparse
+import functools
 import hashlib
 import json
 from pathlib import Path
@@ -42,6 +43,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+@functools.cache  # each release reads the one before it: without this the reads double per release
 def published():
     """Every file of the published 1.2.3 item: path -> SHA-256 (see MEASURED_AT_UPLOAD)."""
     listing = {}

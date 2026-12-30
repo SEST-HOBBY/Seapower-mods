@@ -24,7 +24,7 @@ Never publish this folder, the update files or the development tree as a whole W
 
 Removed: the seven `aircraft_overwrite/<nation>_f-35a_SEST_stat.ini`. They corrected the aircraft the partners stood on before.
 
-Euromod's Anchorchain Expansion Pack (3784474738) was gone from Steam on 29 December 2026. It stays in the lists; no mission, base or GCO unit of MNO needs a unit from it. It also carries Combat Cost Tracker, which draws F11: a player without the pack needs the standalone one (3807187341, retired from the Required Items in 1.2.14 because the pack has it).
+Euromod's Anchorchain Expansion Pack (3784474738) was gone from Steam on 29 December 2026. It stays in the lists; no mission, base or GCO unit of MNO needs a unit from it. It also carries Combat Cost Tracker's price lists. Without them F11 still opens MNO's own window, but in 1.2.17 most of the game's own units and weapons show "?" there and the task force debrief has no cost rows; the standalone tracker (3807187341, retired from the Required Items in 1.2.14 because the pack has it) brings both back. The next update has MNO's own prices for them (`docs/combat-costs/README.md`).
 
 The four Workshop items the own units stand in for (3592460366, 3631042692, 3629269283, 3496055699) stay Required Items until the units have been played.
 

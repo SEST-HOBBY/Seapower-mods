@@ -1,0 +1,957 @@
+{
+  "_comment": "MNO 1.2.18 as an update of the published MNO 1.2.17 Workshop item 3849057685. files: the 45 files 1.2.18 writes (9 of them new), with their SHA-256. delete: 124. baseline: the 1.2.17 bytes of the ones it replaces and removes.",
+  "format": 4,
+  "release": "1.2.18",
+  "item": "3849057685",
+  "over": "1.2.17",
+  "files": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "9b0390742bdf217e9bc0fbcaf41541c2a574be1ae8da369fb32d737710c97a1d"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "a206f8491c1eef43622dd39e03e044fd8097e7762811e93d692b5914b3f1b1e6"
+    },
+    {
+      "path": "CROSS-DECK.txt",
+      "sha256": "f35d91e14bbc5d69e3e7f64b3bcdbfd9387cd03e78af942120730cf0231b4db1"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "5109f9ab84627cb35cbe091da5b45ac5f0e3f7499afdb4f1b8e2c5ddc0231055"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "c735722a215cb309aac47e006615e3f7e8a6d9c3090d6b69bacc5cd44d25724b"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "efeab178a7b5823b4d90140eb8c3cb8febf4dba00d85a52100a89c45840a4e40"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "ac3c1c9cf94ff6b50dc2f10e8c03b588699610062f5edaad24f4c090101edc1b"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "17884e9cc3fbb7d9f1705e8f40173151f6d254b34e5854d8fa5b3116e87d497b"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "65be7910838aeb7c1a320197e409edd2560a148f57856062f9f364f12098cc66"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "cfb234acb4c56fe0c4ef6d66df48643f819d1764e8b8ecfa479485fc9ce8956c"
+    },
+    {
+      "path": "aircraft/usn_ea-18g.ini",
+      "sha256": "bfb77ae0c8e3859fb2a72f17c71228a3eadda0931a1b42b440a98be5fb64e604"
+    },
+    {
+      "path": "aircraft/usn_fa-18e.ini",
+      "sha256": "afc065030a2ec427e315cff8f077accd4dcc604867df86f00ab409f335924739"
+    },
+    {
+      "path": "aircraft/usn_fa-18e_blk3.ini",
+      "sha256": "6038203d2f608717075333ece77872d4131ef2d210be50d309324b1660ab49f0"
+    },
+    {
+      "path": "aircraft/usn_fa-18f.ini",
+      "sha256": "c0c9101dacd4d02abcfac4487b5496eede0c028ef0f3db2d687a8f5288037307"
+    },
+    {
+      "path": "aircraft/usn_fa-18f_blk3.ini",
+      "sha256": "4f0c151144368b9de94fc6eb841cd10cad9d750e5aaadf952b44f6df6b05e967"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_a-12_SEST_aar.ini",
+      "sha256": "702c8de14fbd04306a3d6745f9b228a3d02ba6c1ff723e1463c8b69a2a0abfad"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_a-12_SEST_review.ini",
+      "sha256": "fb360b8827c20ef2534a621790efdfe68824ea312448253473017d184b816d68"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_sr-71_SEST_review.ini",
+      "sha256": "8684542e8500de19a0747ad4ceb260081431089fab783eb9a7e327432c6a8c3e"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_u-2_SEST_stat.ini",
+      "sha256": "cce6da4930213820b8204404748f15d1ee2134698625c35642aab1b8487c1e9a"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa-18e_SEST_review.ini",
+      "sha256": "39564f91fa7bce8be78a179540a02469aa08145e651f5321358e4ec1833f0aa5"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa-18e_blk3_SEST_review.ini",
+      "sha256": "af05bb9dc79d58af6a8ffea9be244a90235b1e1a928e6e0d337a4a5d0dbc074b"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa-18f_SEST_review.ini",
+      "sha256": "2584f67893b1fcd75a96610c9d734c9fe913f8306e3219fa36e3c902080bc40e"
+    },
+    {
+      "path": "ammunition_overwrite/spa_aim-120b_SEST_stat.ini",
+      "sha256": "8848c919c73a9d26efdc3fcd1d91201edc1eef3bd9c8ecf525cdf93b68dbacfb"
+    },
+    {
+      "path": "ammunition_overwrite/spa_aim-120c_SEST_stat.ini",
+      "sha256": "6be1146a5d41858e506625e30f34da6ad8a360e6bcd74478c485ad9e59907b5f"
+    },
+    {
+      "path": "ammunition_overwrite/spa_jsm-sl_SEST_stat.ini",
+      "sha256": "ca45f1ae3605eeddbb2c97ab4979fc8a94c14b037265e995c1d65bef15c42eea"
+    },
+    {
+      "path": "ammunition_overwrite/spa_kepd-350_SEST_stat.ini",
+      "sha256": "d31002970174bac15450d2496dab9b84b99bf689f7d601771a4a6ea4898c32a5"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "0c35abe7a5d35b12d069e1729dbbcdbf4b17d4ffd5f11a30cf4a9e7eb5257065"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "6275c1ac1e0965a5a145acc4253058c92848a30f5641e864ce6e1857eb5089b6"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "5d9aa0ac95ca769e557b7ef30b34fd58886bdcab85d93a4bfb9653718ccf33b3"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "789be115b43220f9ace37cd54ff23eadf8e12a6bf4404dca9f42d8a8f83031f1"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "60c4b3108fa9c662965f3cb740091157483812203c0bcba779449a7bf11a435d"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "4544d381d748602fc94b2e5cc2306bf7beca7bb1555815e6ab91fc2ab22116d1"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "a61dde9f0f1f89b037c5c9f218ace66286e1600c81a37a753d397a498cbe4997"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "5783d10e45c73e095ffe192f614048e30b0f9bf7f6fadba56ac24dfd0e7d039f"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "28d40a9ae28c4657d8f49d58dd2510a538bc635b6abaf0fe90ef53414a35c61a"
+    },
+    {
+      "path": "systems/sensors.ini",
+      "sha256": "27a560bad8cb0272b08587062baeeefbca419414cd57fe79604fba0cf3718fa0"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "3f31984560dfff23f38a7b7837b9a6e760b5635a7ad4805bbf2afff403ece155"
+    },
+    {
+      "path": "systems/sest_aircraft_own_costs.ini",
+      "sha256": "1a6514bad102484d82be7d9e78870dc4775479a8a8795c1df8fc0d3922d0d5a8"
+    },
+    {
+      "path": "systems/sest_vessel_costs.ini",
+      "sha256": "eae1afe9121dae3d2d3574744f7268c1d949fb480f54d743859b08c0bff08bc0"
+    },
+    {
+      "path": "systems/sest_vessel_own_costs.ini",
+      "sha256": "3e80f49f71f5616877d57e4706217217f95142c66ac2fada47c198a389d01e94"
+    },
+    {
+      "path": "systems/sest_weapon_own_costs.ini",
+      "sha256": "2ddba1cfc4deea2fa415dc9694777a1ee01b49b16527dca02ee1d6263fe365b5"
+    },
+    {
+      "path": "vessels/ran_lsd_choules.ini",
+      "sha256": "68dacefe1f3f9997ccc4106a536a859a375df71aa1dd931da1548c0ffb2760d5"
+    },
+    {
+      "path": "vessels/ran_opv_arafura.ini",
+      "sha256": "55c77c8eea465ad08fc6993a4be1b39405533fa79babf2015161299ed3dff621"
+    },
+    {
+      "path": "vessels_overwrite/hdms_absalon_CrossDeck_SEST.ini",
+      "sha256": "74667651fa0ba6c9e449bc77365e33b549ffcddfa457fa41633eb291dd9397c5"
+    },
+    {
+      "path": "vessels_overwrite/hdms_absalon_Reload_SEST.ini",
+      "sha256": "718e4e4657347a6ee1bce57d7401bc266b43ef61fbe0e6eebcee1fa86e30ff70"
+    }
+  ],
+  "delete": [
+    "vessels/ae_ffg_cristobal_colon.ini",
+    "vessels/ger_ffg_f126.ini",
+    "vessels/ger_ffg_f126_ffbnw.ini",
+    "vessels/ger_fsg_k130_batch1_early.ini",
+    "vessels/ger_fsg_k130_batch1_late.ini",
+    "vessels/ger_fsg_k130_batch2.ini",
+    "vessels/ger_fsg_k130_batch2_late.ini",
+    "vessels/hdms_iver_huitfeldt.ini",
+    "vessels/hdms_iver_huitfeldt_mlu.ini",
+    "vessels/ita_ddg_ddx.ini",
+    "vessels/ita_ddg_orizzonte.ini",
+    "vessels/ita_ddg_orizzonte_18.ini",
+    "vessels/ita_ffg_fremm.ini",
+    "vessels/ita_ffg_fremm_asw.ini",
+    "vessels/ita_ffg_ppa.ini",
+    "vessels/ita_ffg_ppa_evo.ini",
+    "vessels/ita_lhd_trieste.ini",
+    "vessels/ita_lhd_trieste_saam16.ini",
+    "vessels/ita_lhd_trieste_saam32.ini",
+    "vessels/jmsdf_aoe_mashu.ini",
+    "vessels/jmsdf_cvm_kaga.ini",
+    "vessels/jmsdf_dd_akizuki.ini",
+    "vessels/jmsdf_ddg_kongo.ini",
+    "vessels/jmsdf_ddg_kongo_bmd.ini",
+    "vessels/jmsdf_ddh_hyuuga.ini",
+    "vessels/jmsdf_ddh_izumo.ini",
+    "vessels/js_ffg_mogami_improved.ini",
+    "vessels/knm_cor_skjold.ini",
+    "vessels/ko_ffg-471.ini",
+    "vessels/ko_ffx-batch-IV.ini",
+    "vessels/ko_hdf-3600.ini",
+    "vessels/ko_kddx.ini",
+    "vessels/ko_ocean-4300.ini",
+    "vessels/ko_ocean-4300_pn.ini",
+    "vessels/ko_opv.ini",
+    "vessels/ko_pcc-756_pn.ini",
+    "vessels/ko_pkg-711_scl.ini",
+    "vessels/phl_ff_hamilton.ini",
+    "vessels/phl_fs_pohang.ini",
+    "vessels/phl_pt_jacinto.ini",
+    "vessels/plan_956e_2000.ini",
+    "vessels/plan_956e_2019.ini",
+    "vessels/plan_956em_2005.ini",
+    "vessels/plan_956em_2026.ini",
+    "vessels/plan_cv_fujian.ini",
+    "vessels/plan_cvn_004.ini",
+    "vessels/plan_ddg_luda_typ_051d.ini",
+    "vessels/plan_ddg_luda_typ_051dt.ini",
+    "vessels/plan_em_sovremenny.ini",
+    "vessels/plan_lpd_type_071.ini",
+    "vessels/pn_ffg-06.ini",
+    "vessels/pn_ffg-150.ini",
+    "vessels/pn_ffg-150_2.ini",
+    "vessels/ran_ffg_adelaide_ffg_upgrade.ini",
+    "vessels/rfn_cvt_20380_3-6.ini",
+    "vessels/rfn_cvt_20380_531.ini",
+    "vessels/rfn_cvt_20380_550.ini",
+    "vessels/rfn_cvt_20380_7-12.ini",
+    "vessels/rfn_cvt_20385.ini",
+    "vessels/rfn_cvt_21631.ini",
+    "vessels/rfn_ddg_21956_early.ini",
+    "vessels/rfn_ddg_21956_late.ini",
+    "vessels/rfn_ddg_21956m.ini",
+    "vessels/rfn_ffg_11356.ini",
+    "vessels/rfn_ffg_22350_1-4.ini",
+    "vessels/rfn_ffg_22350_5-8.ini",
+    "vessels/rn_ddg_type45.ini",
+    "vessels/rn_ddg_type45_22.ini",
+    "vessels/rn_ddg_type45_26.ini",
+    "vessels/rn_ff_type23.ini",
+    "vessels/rn_ff_type23_early.ini",
+    "vessels/rn_ff_type23_mlu.ini",
+    "vessels/rn_lph_ocean_09.ini",
+    "vessels/rn_lph_ocean_asw.ini",
+    "vessels/rn_lph_ocean_asw_00.ini",
+    "vessels/rn_lph_ocean_asw_13.ini",
+    "vessels/rn_opv_river_batch2.ini",
+    "vessels/rnn_ddg_zeven_mlu.ini",
+    "vessels/rnn_ffg_Van_Galen.ini",
+    "vessels/rnn_ffg_karel.ini",
+    "vessels/rnn_ffg_karel_eol.ini",
+    "vessels/rnn_ffg_karel_mlu.ini",
+    "vessels/rnn_usv_12m.ini",
+    "vessels/ru_cv_kuznetsov.ini",
+    "vessels/ru_cv_varyag.ini",
+    "vessels/swe_fsg_visby_v5.ini",
+    "vessels/swe_fsg_visby_v6.ini",
+    "vessels/tha_cvl_chakri_naruebet.ini",
+    "vessels/tha_ff_053HT.ini",
+    "vessels/tha_ff_053HT_H.ini",
+    "vessels/tha_ff_knox_84.ini",
+    "vessels/tha_ff_makut_rajakumarn.ini",
+    "vessels/tha_ff_makut_rajakumarn_88.ini",
+    "vessels/tha_ffg_naresuan.ini",
+    "vessels/tha_fs_khamronsin.ini",
+    "vessels/tha_fs_ratanakosin.ini",
+    "vessels/tha_fs_tapi.ini",
+    "vessels/tha_pt_chonburi.ini",
+    "vessels/tha_pt_hua_hin.ini",
+    "vessels/tha_ptg_prabrarapak.ini",
+    "vessels/tha_ptg_ratcharit.ini",
+    "vessels/usn_cvn_ford_legacy.ini",
+    "vessels/usn_ffg_oliver_hazard_perry_vls_refit.ini",
+    "vessels/usn_ssgn_virginia_blk5_ext.ini",
+    "vessels/usn_ssn_virginia.ini",
+    "vessels/usn_ssn_virginia_blk2.ini",
+    "vessels/usn_ssn_virginia_blk3.ini",
+    "vessels/usn_ssn_virginia_blk4.ini",
+    "vessels/usn_ssn_virginia_blk5.ini",
+    "vessels/usn_ssn_virginia_seal.ini",
+    "vessels/usn_ssn_virginia_seal_2027.ini",
+    "vessels/wp_rkr_kirov_improved.ini",
+    "vessels/wp_ssbn_redoctober.ini",
+    "vessels/wp_ssbn_typhoon.ini",
+    "vessels/wp_ssgn_oscar2.ini",
+    "vessels/wp_ssgn_yasen.ini",
+    "vessels/wp_ssgn_yasen_m.ini",
+    "vessels/yns_cv_kuznetsov.ini",
+    "vessels_overwrite/ae_ffg_alvaro_bazan_Sizes_SEST.ini",
+    "vessels_overwrite/ae_ffg_bonifaz_Sizes_SEST.ini",
+    "vessels_overwrite/ae_ffg_cristobal_colon_Sizes_SEST.ini",
+    "vessels_overwrite/ae_lhd_juan_carlos_Sizes_SEST.ini",
+    "vessels_overwrite/ae_lpd_galicia_Sizes_SEST.ini",
+    "vessels_overwrite/ae_opv_meteoro_Sizes_SEST.ini"
+  ],
+  "baseline": [
+    {
+      "path": "COST-COMPATIBILITY.txt",
+      "sha256": "2245fc545e89458801c943a14ec9631539f49e07a471ed753e055d68a50ade99"
+    },
+    {
+      "path": "CREDITS.txt",
+      "sha256": "fd63c19f7ea3b4fdca9aae6445ac76220ce79d10f1f07009c730c4c25cdb2fd6"
+    },
+    {
+      "path": "CROSS-DECK.txt",
+      "sha256": "9179ef9348f7671e91b428616ea6de9cd414607d1169709863438a318d4b64db"
+    },
+    {
+      "path": "DISTRIBUTION-SCOPE.txt",
+      "sha256": "7e06eab199ae85ce87cb11e7f055ed9ede428d40d718b09fb929047ebba704d8"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "741d85303e79e7fd2ebefaec8cbff0c6dd5b3482d7de05683a01b18f46c27cc0"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "888cbc9280a111eb02facfe19160a77b1f1dcdca281d8833d8e7baf26f3fa05d"
+    },
+    {
+      "path": "LOAD-ORDER.txt",
+      "sha256": "6625f834906a97e5d7ad54711ff16c8c6be4a39c53a73de2c01102ccfaf1db5f"
+    },
+    {
+      "path": "MOD-LIST.txt",
+      "sha256": "07a0ac893bb67c7bb9efd6d186fe4729c8b4ccce313ae1824a5d5fcda9f9f16c"
+    },
+    {
+      "path": "WORLD-CAMPAIGN-READ-ME.txt",
+      "sha256": "49d343a4c44cf7cfa81b4eedaf8583bdc1fa7ad6840a6b64f07a9348aca1354d"
+    },
+    {
+      "path": "_info.ini",
+      "sha256": "60f2af6aac5c9a8d069e4ed4b8afe2f3181a3bceac6a5a399722f35065c3a717"
+    },
+    {
+      "path": "aircraft/usn_ea-18g.ini",
+      "sha256": "906c5dc97312683762f69decb960a3110109c9b38a3f26d63d33ac124a3571f7"
+    },
+    {
+      "path": "aircraft/usn_fa-18e.ini",
+      "sha256": "bb7e06a6266b8746aaae31b9ea221cfadb68ccdd3d6713db727ce33d94bb7bfc"
+    },
+    {
+      "path": "aircraft/usn_fa-18f.ini",
+      "sha256": "c2f5457f14f5fc65fcd491bb39da3340fb9925a8a249c110727594b7802e0977"
+    },
+    {
+      "path": "aircraft/usn_fa-18f_blk3.ini",
+      "sha256": "e5cfeea3b2fd635ccbbee044cc212b5296d168e13bb038012374df4bc48b27dc"
+    },
+    {
+      "path": "aircraft_overwrite/usaf_u-2_SEST_stat.ini",
+      "sha256": "99864403cbf753b91059a8d8c152c1b9a81fcdcb2238ffe9280efb15e1d4a1dd"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa-18e_SEST_review.ini",
+      "sha256": "915ca86756c9e7690333439fcb08ec359101de84de0f1298774b0f2c605decc3"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa-18e_blk3_SEST_review.ini",
+      "sha256": "82c1eadd523ee3da3a60647bba73061887d371f1e5ea28daa3be978eb2cabf0e"
+    },
+    {
+      "path": "aircraft_overwrite/usn_fa-18f_SEST_review.ini",
+      "sha256": "cbad4cc13b4f3af53e18161960e495ef559fdcdc9b95faec4333627ae41ec973"
+    },
+    {
+      "path": "ammunition_overwrite/spa_aim-120b_SEST_stat.ini",
+      "sha256": "63352d8c5882d7bc09aa31781803e5b5b9e4d2098c1ce97d964cb32f0d62474b"
+    },
+    {
+      "path": "ammunition_overwrite/spa_aim-120c_SEST_stat.ini",
+      "sha256": "083d0dbdfd913133cc332c8cdf7819311d97119d934c1fb6f15095be274d7dc2"
+    },
+    {
+      "path": "ammunition_overwrite/spa_jsm-sl_SEST_stat.ini",
+      "sha256": "6f171e5ac41a05782bd1f812d700bd772bae8f8b0f0bfb4e36f344a569a9a71b"
+    },
+    {
+      "path": "ammunition_overwrite/spa_kepd-350_SEST_stat.ini",
+      "sha256": "c41859ab740cc9ce94fb456de6bb97c1bb3e573a2fff7086a2162117c7a2cef2"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "08b47dc7c69fa8868e37e3eb20891291add815cf1a28c38fd04562cc125d2b7a"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+      "sha256": "a75dcb10e5ce8ded103dab5f7a46bd1f78186e76d9e6fc43dc569c8872c0350e"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "17e4bebb1592f619a54cde4f3cf1c7a76ffc5b942aca881d373039b29a5bdf97"
+    },
+    {
+      "path": "plugins/README.txt",
+      "sha256": "806f6c03bbd868f4a1305107590b1e558709a7be8c931423a9ab0c54722c72f7"
+    },
+    {
+      "path": "plugins/SEST.ContactsFix.dll",
+      "sha256": "2224c13df57e2857091281cf0b27c6b4933ed75e2e354a74232f6e84dcfd2388"
+    },
+    {
+      "path": "plugins/SEST.IdentifyDataPaths.dll",
+      "sha256": "667a24fdafe6db58fde87b8e1db8e114d7be4afdaf32a1e0d7c9416d7ae2a66f"
+    },
+    {
+      "path": "plugins/SEST.RuntimeFixes.dll",
+      "sha256": "841b19270bb994bfffcf7946675a9f98de4e2dc97fe090b66d33a5407e68bc1e"
+    },
+    {
+      "path": "plugins/SEST_RUNTIME_README.txt",
+      "sha256": "bb233869e03607fa858fefdbb99ae6101656adaa5c948c635283e8b9cb18463b"
+    },
+    {
+      "path": "plugins/sest_runtime.ini",
+      "sha256": "0fa539d18885fff3d716f1441551e16f9635647f65df6e8b201a00209c2dcadd"
+    },
+    {
+      "path": "systems/sensors.ini",
+      "sha256": "61113b2c588386d5348f2dc697847d20d2c1901c084e2218fba14fc12e9bc5ff"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "27823ebb71c3b09826e2d8b2b10a185b2bc0d4bacff3896d57cdffa1cd693ed5"
+    },
+    {
+      "path": "systems/sest_vessel_costs.ini",
+      "sha256": "53a14c2076b6af482501124ab3a03f75435b409d0685e7b81421b12475751fa5"
+    },
+    {
+      "path": "vessels/ae_ffg_cristobal_colon.ini",
+      "sha256": "3647ae62670a2bb8b7432a88b32cc72a7154db0c717c6a146f5c5545c3543666"
+    },
+    {
+      "path": "vessels/ger_ffg_f126.ini",
+      "sha256": "5ed82f29771a2035b49dac1ccd404169f97cc8741c1d2381c4ad9b69158ab223"
+    },
+    {
+      "path": "vessels/ger_ffg_f126_ffbnw.ini",
+      "sha256": "e6518ae523f40d23bfc8e20d4d6a867efa761577e26655500c05491b58c8ed16"
+    },
+    {
+      "path": "vessels/ger_fsg_k130_batch1_early.ini",
+      "sha256": "5bdb48f6c56b50213ae867679537b6fcbce4c29766fe3878edd25bbe11f0992d"
+    },
+    {
+      "path": "vessels/ger_fsg_k130_batch1_late.ini",
+      "sha256": "6415e50d7a2e177e07d3ef5c5649c86a896cbf4609db326f1f4936e83cf7fe9c"
+    },
+    {
+      "path": "vessels/ger_fsg_k130_batch2.ini",
+      "sha256": "baddba08b13ae1a1e807605f69c69877dd3da5d9ea9033366f2dd4d8ccb78595"
+    },
+    {
+      "path": "vessels/ger_fsg_k130_batch2_late.ini",
+      "sha256": "058370091fd3be99049d5e6c0dd35a2b6fcd5d6474c323fa3b088107997c9633"
+    },
+    {
+      "path": "vessels/hdms_iver_huitfeldt.ini",
+      "sha256": "f0a6b95aca10f5c74b0101a9bfa86d583faa8567047b0f8768cca26bffa15e2e"
+    },
+    {
+      "path": "vessels/hdms_iver_huitfeldt_mlu.ini",
+      "sha256": "39582f902b6f1ae905bc404f97763ce7e9c926204f1a8e2a7c8baf7335eecf8a"
+    },
+    {
+      "path": "vessels/ita_ddg_ddx.ini",
+      "sha256": "e0301790a7fa295aa700e2a8bab3f3071e0205ee5e70047e96361a08fea0fb89"
+    },
+    {
+      "path": "vessels/ita_ddg_orizzonte.ini",
+      "sha256": "943731d6ce0ec1639c24c33802040e3b104b9c1ea518800a0d53773bebb284eb"
+    },
+    {
+      "path": "vessels/ita_ddg_orizzonte_18.ini",
+      "sha256": "04e2d94634d316ea6b6ead8c47e491ee8a39f803390568f178680929143cab78"
+    },
+    {
+      "path": "vessels/ita_ffg_fremm.ini",
+      "sha256": "a73a396bc28636f70e021e5258005d004339486017bd0cf09ce6083071cf8b5e"
+    },
+    {
+      "path": "vessels/ita_ffg_fremm_asw.ini",
+      "sha256": "5baf707fdd442ef08adc557c31a70a1b89867654de5695da8152f053810f6360"
+    },
+    {
+      "path": "vessels/ita_ffg_ppa.ini",
+      "sha256": "e4b65123c9f2b4d7feede37dd6a0973dae2905d3fd58b2ca71f2d468c7781fc8"
+    },
+    {
+      "path": "vessels/ita_ffg_ppa_evo.ini",
+      "sha256": "6e86711069a9249b165c1cf55ed64f4b0794e136da2ff8b3b0de9a9a31f52ca1"
+    },
+    {
+      "path": "vessels/ita_lhd_trieste.ini",
+      "sha256": "5f9e9c716b7261c7b58a9e89c85ae7e60c9b5d3b8a8c87b0a73f8797897c9afc"
+    },
+    {
+      "path": "vessels/ita_lhd_trieste_saam16.ini",
+      "sha256": "9c58af6913ef4f157c379a5ca3cc73b5949a752d4ba97a3d8a53f90b26f0d1e4"
+    },
+    {
+      "path": "vessels/ita_lhd_trieste_saam32.ini",
+      "sha256": "7106983ec9cd8aa23742d695a95491b849f00759b2215ba09b2e5a620a472ceb"
+    },
+    {
+      "path": "vessels/jmsdf_aoe_mashu.ini",
+      "sha256": "ba1c3fed04dd1d5518eb526b95df2f46da6e78d93e71e030c535d63cb66e7212"
+    },
+    {
+      "path": "vessels/jmsdf_cvm_kaga.ini",
+      "sha256": "6a910eac061fabd55e444c5ab6f883df03d2ac482a74528ca6bf73cd67722c62"
+    },
+    {
+      "path": "vessels/jmsdf_dd_akizuki.ini",
+      "sha256": "2e4650a07c93f3ae687264fcee6229557463c4520662eb38d66ea7530b688d13"
+    },
+    {
+      "path": "vessels/jmsdf_ddg_kongo.ini",
+      "sha256": "cc767417fb1921bb1330bb87d1831ef2d3b798c459318f545f0da0f619f83c1c"
+    },
+    {
+      "path": "vessels/jmsdf_ddg_kongo_bmd.ini",
+      "sha256": "e3b3efcc149b79417a8405a1995f45a8733c7eae304ad9435ea317bbc8fbceca"
+    },
+    {
+      "path": "vessels/jmsdf_ddh_hyuuga.ini",
+      "sha256": "29d4e84eb9b450a0a158622f51ee599b8bb50d46d5d3581a7b6af03a1087c48c"
+    },
+    {
+      "path": "vessels/jmsdf_ddh_izumo.ini",
+      "sha256": "b18856b698ae2a31b1e45ebd5fd644f812ceba65356e8c8cfadfa1ad901b8cbf"
+    },
+    {
+      "path": "vessels/js_ffg_mogami_improved.ini",
+      "sha256": "1d42faa084b63edbed00b28bf81b3fb7a6db6b36f4dafd4182547180560234b7"
+    },
+    {
+      "path": "vessels/knm_cor_skjold.ini",
+      "sha256": "c5dc2e78f4f99dd389c38c972f66debf0825fcba5ea0de43de6fc5e7b9c74335"
+    },
+    {
+      "path": "vessels/ko_ffg-471.ini",
+      "sha256": "501794d09977aeb0dc65d74b646711022db2d135c147e8c507af82dcd03d5d6f"
+    },
+    {
+      "path": "vessels/ko_ffx-batch-IV.ini",
+      "sha256": "bd29353071985f24106a140129c78dc9929892d386b2634e0ac54da146a40344"
+    },
+    {
+      "path": "vessels/ko_hdf-3600.ini",
+      "sha256": "5eb6c52e92062f731ec3aff14ab45a11bd70bbc857a28cb8b97f0f0475074ad3"
+    },
+    {
+      "path": "vessels/ko_kddx.ini",
+      "sha256": "317fb9a86440fc77c718eae8f05819aed8789ab692eaf8582243da55dad81288"
+    },
+    {
+      "path": "vessels/ko_ocean-4300.ini",
+      "sha256": "e3a37c6054492dcca309976efb08af0abb6bac3906f732bcd61d718cbefb0e2c"
+    },
+    {
+      "path": "vessels/ko_ocean-4300_pn.ini",
+      "sha256": "bae9e5410b33534db8d5050268b22ef24ad0a0814110046d98b049821dcc1779"
+    },
+    {
+      "path": "vessels/ko_opv.ini",
+      "sha256": "394dfd41cc679371820721bc39903a54bee6bea18937605e29b326bd5ea6467c"
+    },
+    {
+      "path": "vessels/ko_pcc-756_pn.ini",
+      "sha256": "2e4063e50ae2333dc8ce66cbd60ade4344aa3b2d16ae0ee0b45a84c8361e75a8"
+    },
+    {
+      "path": "vessels/ko_pkg-711_scl.ini",
+      "sha256": "e7c8b6ad1613d44bf8940f4547765449eb111cce772bf2c98d455f12fec6d6b7"
+    },
+    {
+      "path": "vessels/phl_ff_hamilton.ini",
+      "sha256": "3028c99c924cb9dedf03d425c163d3fa0618c881292df72066231d9bcd2c2e84"
+    },
+    {
+      "path": "vessels/phl_fs_pohang.ini",
+      "sha256": "021bdc86d8f943daecc111d3b662902b36b780255499d4922d7e3a0672dfdcf8"
+    },
+    {
+      "path": "vessels/phl_pt_jacinto.ini",
+      "sha256": "e75d616cedc218026d0b0aef68a4096577800e63dfe3097e56858cc924cabcb2"
+    },
+    {
+      "path": "vessels/plan_956e_2000.ini",
+      "sha256": "a1762bf37f49aee51686d6919a495c21c9746d2345b0cebf70e1bec559a43ba3"
+    },
+    {
+      "path": "vessels/plan_956e_2019.ini",
+      "sha256": "829fff8069f08de238ab66709dbf74c8a0340015ff7dbad129f6b60e0118247b"
+    },
+    {
+      "path": "vessels/plan_956em_2005.ini",
+      "sha256": "e8805964fbc7ed51574f1162eebe4552c73c2df08ecf636437e6541c963dfda1"
+    },
+    {
+      "path": "vessels/plan_956em_2026.ini",
+      "sha256": "db655cec0e587e208873933f3ec75e91f5ddffe80d45539bd3966f71ca35b76e"
+    },
+    {
+      "path": "vessels/plan_cv_fujian.ini",
+      "sha256": "c87dc392fe696348015c0061f4ab254d374772d4e0b1ff68e81d9407d8cc9a20"
+    },
+    {
+      "path": "vessels/plan_cvn_004.ini",
+      "sha256": "b9f9005fea2713140ffb03369f6bc4c3943631c2220a8884b54e3104d474fc68"
+    },
+    {
+      "path": "vessels/plan_ddg_luda_typ_051d.ini",
+      "sha256": "ae2c7126b73f6bddd2745606760376b1de2b04e99d79fa447de36f5a1cfe6aea"
+    },
+    {
+      "path": "vessels/plan_ddg_luda_typ_051dt.ini",
+      "sha256": "5df0f90a7bbd72fae96e6b883749fe59838f42474d562aae200916a991b00709"
+    },
+    {
+      "path": "vessels/plan_em_sovremenny.ini",
+      "sha256": "9b72d8f80616067141fa02e65344a167c5ce60f545d166642bb3b4f736335580"
+    },
+    {
+      "path": "vessels/plan_lpd_type_071.ini",
+      "sha256": "64c57f005e0bd1622452b30ba0f9f1de0f99a8b8ff1a29f67b8f1cb31bf38fa9"
+    },
+    {
+      "path": "vessels/pn_ffg-06.ini",
+      "sha256": "5d623ffc6fd580d8a1a4aa4e9a34fcacf2f3422d4271661d29524cdd733f61c6"
+    },
+    {
+      "path": "vessels/pn_ffg-150.ini",
+      "sha256": "c0ea7cf65935a4db67a660186301ac60c2cf5c6552c0fd84b059d0f8bc50157b"
+    },
+    {
+      "path": "vessels/pn_ffg-150_2.ini",
+      "sha256": "d73ff6fe4b193dc27eed25b49d2ce66ca6ea373f9ff695ddfcad02badf783b90"
+    },
+    {
+      "path": "vessels/ran_ffg_adelaide_ffg_upgrade.ini",
+      "sha256": "a1bf90b8fd6430da0f9a08faaeac10bf2ead862ab9037bbe3231e5ffe0f96e21"
+    },
+    {
+      "path": "vessels/ran_lsd_choules.ini",
+      "sha256": "41ab5c0de49c4c55c6b89176ddd32f26ac4c4f5a04545bcc74c641f1b1d9495a"
+    },
+    {
+      "path": "vessels/ran_opv_arafura.ini",
+      "sha256": "4c4b1bbf504f834beed45ee6d3a4734714f7bfd3adf6d26622bcd8dea28819b4"
+    },
+    {
+      "path": "vessels/rfn_cvt_20380_3-6.ini",
+      "sha256": "e83af78ee290f9e22fc8b153de77f991965b08d0bfa7d18e5047322150416db1"
+    },
+    {
+      "path": "vessels/rfn_cvt_20380_531.ini",
+      "sha256": "39f82db69680fc65ddf8b38d469b201f5f189045a638e28783cd87d33ae659ce"
+    },
+    {
+      "path": "vessels/rfn_cvt_20380_550.ini",
+      "sha256": "105bc1b75a5405a61871f250724c0a92d2eb040ebffef240129d2d9d1d8e60c3"
+    },
+    {
+      "path": "vessels/rfn_cvt_20380_7-12.ini",
+      "sha256": "078d7a46a150d82b41405908a0cf89affd890cbdf4f13b393868c3c3ef0866a6"
+    },
+    {
+      "path": "vessels/rfn_cvt_20385.ini",
+      "sha256": "8899036ee18ba1e3584c76c43954a681bd9408e81894047f751b2370a44a2296"
+    },
+    {
+      "path": "vessels/rfn_cvt_21631.ini",
+      "sha256": "3156e0d5733ec45e3d619b7f98b916525d312c85999bfe7b6cdbdaf747623efa"
+    },
+    {
+      "path": "vessels/rfn_ddg_21956_early.ini",
+      "sha256": "ff9afb2ef74427a8f05671befe731556b3565a47f93f52066b0b7972e0d8d601"
+    },
+    {
+      "path": "vessels/rfn_ddg_21956_late.ini",
+      "sha256": "7d1fdfc1e2d56f5fc2a0abe68317084bd42f4f61803979627ccf4aee778e6536"
+    },
+    {
+      "path": "vessels/rfn_ddg_21956m.ini",
+      "sha256": "f81822cae6fd59e545414a9502bafbad02cf68a308dd2d66572c696f78faf466"
+    },
+    {
+      "path": "vessels/rfn_ffg_11356.ini",
+      "sha256": "f7f6adc913e1d2b5a62a26dcef03e2611cf885fbb1a000bee02fa920d3ee350a"
+    },
+    {
+      "path": "vessels/rfn_ffg_22350_1-4.ini",
+      "sha256": "f8d8b5b7fb3fd22b809c572f3b91362f902f2fffde5d0aaa80c98ea3a21aa0c0"
+    },
+    {
+      "path": "vessels/rfn_ffg_22350_5-8.ini",
+      "sha256": "06dc95346be75128e17f35f3e5a9429962e77e02ff52a5a979f7f9c9f9c5a243"
+    },
+    {
+      "path": "vessels/rn_ddg_type45.ini",
+      "sha256": "7d5a5c6cfba870f62ceede2acb3c49a4bb1237b0a4b67dfb5076a88e644cbfec"
+    },
+    {
+      "path": "vessels/rn_ddg_type45_22.ini",
+      "sha256": "72218a117faf4cef61c2e7a0286dcf8b9feb6781783410348c8332e3950574b2"
+    },
+    {
+      "path": "vessels/rn_ddg_type45_26.ini",
+      "sha256": "38bb8748353cc72f1eff4583ce68ea0a8e61ddbb2f67b161d0532e419ed24f60"
+    },
+    {
+      "path": "vessels/rn_ff_type23.ini",
+      "sha256": "c7fac2194f02f8ac256ebff4b8bdd1ee06a4e95c95cf94c5cad1d0f4ac49cc22"
+    },
+    {
+      "path": "vessels/rn_ff_type23_early.ini",
+      "sha256": "cd0bfb473f8ccefdf5046c60e0b5062298f027fdde8afe0a5f2389f5bfef1aab"
+    },
+    {
+      "path": "vessels/rn_ff_type23_mlu.ini",
+      "sha256": "5fadc13e7e0ad286d41c7c43d66cc365171c8d69acf1aea43813c8fe24e90543"
+    },
+    {
+      "path": "vessels/rn_lph_ocean_09.ini",
+      "sha256": "7a610a8bdce0decf428fd85b22a53ccf767bf8eaba8fe4a20b125c3ab3eae521"
+    },
+    {
+      "path": "vessels/rn_lph_ocean_asw.ini",
+      "sha256": "24b5faa6ddf17048865d44c0b2340323f6048c69a6bb69787a684baa07cd4dd5"
+    },
+    {
+      "path": "vessels/rn_lph_ocean_asw_00.ini",
+      "sha256": "666d1838d03ed0c7866a5a2dcb42928546bf534f624d45750fc6adf1d6d5cf4c"
+    },
+    {
+      "path": "vessels/rn_lph_ocean_asw_13.ini",
+      "sha256": "63c4be7a63fa54d9776d2aca729764513154943a26ee677c34fccf2aa7d95033"
+    },
+    {
+      "path": "vessels/rn_opv_river_batch2.ini",
+      "sha256": "e017b47b2572095c6c3b42f278910975d196682a70815f1ee04d9f6bb079276f"
+    },
+    {
+      "path": "vessels/rnn_ddg_zeven_mlu.ini",
+      "sha256": "0af8261b0d972f2b2fae2cc16244aae53af9f9490b41ba7c269c62eea8a0c098"
+    },
+    {
+      "path": "vessels/rnn_ffg_Van_Galen.ini",
+      "sha256": "0583a78fb4d341ba609ba90ac87b4935790a3aa007089a713c88b1a2bc360269"
+    },
+    {
+      "path": "vessels/rnn_ffg_karel.ini",
+      "sha256": "19ebcfabcd3b6495718702441e62cba7408ce099eb8a6a21deb47debbc0673f0"
+    },
+    {
+      "path": "vessels/rnn_ffg_karel_eol.ini",
+      "sha256": "1a7c51d1a87befb46be1de116714e8480d6bafe048edf065b21203526307893e"
+    },
+    {
+      "path": "vessels/rnn_ffg_karel_mlu.ini",
+      "sha256": "9fd97cc2b27356a867f14fb2e7f3143c3e4251901be28bfc361d8b0fe2536197"
+    },
+    {
+      "path": "vessels/rnn_usv_12m.ini",
+      "sha256": "333ceef6e22d70842090ead5ff0d1c8c77c6cf8be1c8eae95344dd3c4222ab37"
+    },
+    {
+      "path": "vessels/ru_cv_kuznetsov.ini",
+      "sha256": "407871ade09386e922284747ddd30a097400cb87eea9da230ced248fdccb0040"
+    },
+    {
+      "path": "vessels/ru_cv_varyag.ini",
+      "sha256": "d9d9dbb136074ea5a9e78fd84e88dd1c88c3e50a5d13e36bb85afa588505879a"
+    },
+    {
+      "path": "vessels/swe_fsg_visby_v5.ini",
+      "sha256": "411eef2181a6c6f3cacf15e46bd7ccad9db9278ab9e64c76847858049fa005aa"
+    },
+    {
+      "path": "vessels/swe_fsg_visby_v6.ini",
+      "sha256": "8f0068172b84387dcd615b94b200970a592efc89a669de44dd1dcaf6da9e5679"
+    },
+    {
+      "path": "vessels/tha_cvl_chakri_naruebet.ini",
+      "sha256": "93482dd9d89ebc340c78b21e930646d1990343082a89b856522335d3bd9ef010"
+    },
+    {
+      "path": "vessels/tha_ff_053HT.ini",
+      "sha256": "29d00dbd12c3c582239308d03b1ca7277d668722c0f3d40b30b90bff88830855"
+    },
+    {
+      "path": "vessels/tha_ff_053HT_H.ini",
+      "sha256": "6e4b262858ea39a4bf6d04e3f7125c773a58a4b9289d55a343bb8702bfa04d9d"
+    },
+    {
+      "path": "vessels/tha_ff_knox_84.ini",
+      "sha256": "23f6af9c10202e50c127ec83baff2be7771e3343c86e05f01f704f7e1cb342d9"
+    },
+    {
+      "path": "vessels/tha_ff_makut_rajakumarn.ini",
+      "sha256": "b30723243375744284bd4891619505838700baaba3b775ac8c1aa8c59026b8fc"
+    },
+    {
+      "path": "vessels/tha_ff_makut_rajakumarn_88.ini",
+      "sha256": "58852f1a0c551991daf2f8125be09fd84b5021fac0ef86a38c5d4a92b2708387"
+    },
+    {
+      "path": "vessels/tha_ffg_naresuan.ini",
+      "sha256": "ddebaed3d182dfc2c5b8b741cfac2dcb7820537b9b4c1a1ca269c2893f1f7564"
+    },
+    {
+      "path": "vessels/tha_fs_khamronsin.ini",
+      "sha256": "9beb3000f6266db4e8747965e9632b712e995bc48f3e0ccd1ccc82d875723f4a"
+    },
+    {
+      "path": "vessels/tha_fs_ratanakosin.ini",
+      "sha256": "ab62edc4b43aa6410210c78ec192e8d44ec75041bae4585026156435ced35117"
+    },
+    {
+      "path": "vessels/tha_fs_tapi.ini",
+      "sha256": "49db7abb0101ab84430fab19a3da2ffe979503e92df920047efc28cbe0340d30"
+    },
+    {
+      "path": "vessels/tha_pt_chonburi.ini",
+      "sha256": "c71d8825ac13c77b23188cb8df3ba5698e784ac86cd7cc764a9a12668256c931"
+    },
+    {
+      "path": "vessels/tha_pt_hua_hin.ini",
+      "sha256": "262f91970a1dfe026ec5bcc76539b720e15cc7af3c5e94d5f65b5467cfd38a27"
+    },
+    {
+      "path": "vessels/tha_ptg_prabrarapak.ini",
+      "sha256": "1c7d62b8cdf6dbd6d9f375a3478a043c0574ad5c212ae41c3c4920d656440292"
+    },
+    {
+      "path": "vessels/tha_ptg_ratcharit.ini",
+      "sha256": "c0203672c100dfc4f69c2e8ee79435a6fa4edfea1e7648a06ab457264faf36ca"
+    },
+    {
+      "path": "vessels/usn_cvn_ford_legacy.ini",
+      "sha256": "9fc1ff5034ecb214e069fc123ea6546e95d758b1f88afea7a13fa0fc3a456626"
+    },
+    {
+      "path": "vessels/usn_ffg_oliver_hazard_perry_vls_refit.ini",
+      "sha256": "30818635ba6757152340a7399da4ba2690f6454f9469520fe5093c2b0deff6f0"
+    },
+    {
+      "path": "vessels/usn_ssgn_virginia_blk5_ext.ini",
+      "sha256": "c92467687c277f715ca67c4f8cab06acdfc853e5cd6bd287c257200ed9c42ccd"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia.ini",
+      "sha256": "0070f130ccef378836ff30cc08eb8f5cd19a3e90a5bf63bc4cc431df4c244721"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia_blk2.ini",
+      "sha256": "304f7885877ef1bb49f3436e8c43431149864c66b38a4a06f649cfb61e566da5"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia_blk3.ini",
+      "sha256": "b933472276609608834a042a010b6179a27d792c26319e3f93be25f728465549"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia_blk4.ini",
+      "sha256": "78152239ed08b1682a09ac1ffa024ffc85c8518fe4fc015d4bdc1cb2d29b7a0b"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia_blk5.ini",
+      "sha256": "a5e5e215a04d57f0a04a1513992a5e280aa6b0548e5b20f697a91c9394a2b3c6"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia_seal.ini",
+      "sha256": "ed246527051376a15d91b46347651317027d6a27a72031dc21e37540545964fa"
+    },
+    {
+      "path": "vessels/usn_ssn_virginia_seal_2027.ini",
+      "sha256": "35d22405494b8a4fb355271942231a1958b43ccf70d1a79ac9d3dfec3facce2d"
+    },
+    {
+      "path": "vessels/wp_rkr_kirov_improved.ini",
+      "sha256": "d329597539aba4d5a9e68cad4841d2138fb52f7d66b6e67aec278e40a19c5a9f"
+    },
+    {
+      "path": "vessels/wp_ssbn_redoctober.ini",
+      "sha256": "ee4096beef826c165298f8091e4ab401e205b9e7b9b0ebb69acb299d71082421"
+    },
+    {
+      "path": "vessels/wp_ssbn_typhoon.ini",
+      "sha256": "9f90daed6bbc7517db42b489087bee29b4a8a2df65521fe19f5bcb78ce771788"
+    },
+    {
+      "path": "vessels/wp_ssgn_oscar2.ini",
+      "sha256": "007ce9eeeaeba0c178a4870dce347f2b86f01a8d5eaaaa8d66f42c45e67ae17b"
+    },
+    {
+      "path": "vessels/wp_ssgn_yasen.ini",
+      "sha256": "a9ddfc98bce6be95eeb09302ca72504fea781ad87f90c5d2e96a6ff361dbc986"
+    },
+    {
+      "path": "vessels/wp_ssgn_yasen_m.ini",
+      "sha256": "19d71a379b757e3d5b9b7b29e10fa66b9154687916e437979ee60747f1a938de"
+    },
+    {
+      "path": "vessels/yns_cv_kuznetsov.ini",
+      "sha256": "80dc9c9133c1384663ccdddbd9c4b9a718287e1dd4cdf63c016178db7a140c5a"
+    },
+    {
+      "path": "vessels_overwrite/ae_ffg_alvaro_bazan_Sizes_SEST.ini",
+      "sha256": "51df42387335a83dc3578352e2c0857b2876a12ce79a9e2765e8c17dafcd7fa2"
+    },
+    {
+      "path": "vessels_overwrite/ae_ffg_bonifaz_Sizes_SEST.ini",
+      "sha256": "8a8e12e75ccfa14a05efca73c5e09b4ffc55d5c48d1636b0b9025ec3e34ce8c8"
+    },
+    {
+      "path": "vessels_overwrite/ae_ffg_cristobal_colon_Sizes_SEST.ini",
+      "sha256": "ca46ebf7e04125ba5b1695bc6798b2dcc2cd01de1067c5bd7983dd06851c8dea"
+    },
+    {
+      "path": "vessels_overwrite/ae_lhd_juan_carlos_Sizes_SEST.ini",
+      "sha256": "acf0eea92ba1c0b1d07382f09f324f3e38166a8a59a95b6bc69d70501f65971a"
+    },
+    {
+      "path": "vessels_overwrite/ae_lpd_galicia_Sizes_SEST.ini",
+      "sha256": "84a03931386bd8243492154d44a6cd79190189d5a9a8472642766a022eebb629"
+    },
+    {
+      "path": "vessels_overwrite/ae_opv_meteoro_Sizes_SEST.ini",
+      "sha256": "bf0919dfb09b7524c20b75dd86e60b51fc0ed782cfe8dc600b5b48b523f07f96"
+    }
+  ]
+}

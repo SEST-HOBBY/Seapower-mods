@@ -31,6 +31,8 @@ internal static class MapTools
     private const string HarmonyId = "io.github.sest-hobby.map-tools";
     private const double Every = 1, MinGap = 0.05;
     private const int MaxLabels = 60;
+    // Lines are cut this far (view units) outside the map.
+    private const double Beyond = 20;
 
     private sealed class Shape { internal MapToolStyle Style; internal List<double[]> Points = new List<double[]>(); }
     private sealed class Label { internal MapToolStyle Style; internal string Text; internal double Lat, Lon; }
@@ -183,6 +185,11 @@ internal static class MapTools
     {
         double[] Point(double bearing, double nm)
         {
+            if (MapToolsRules.OnGlobe(centre._latitude, nm))
+            {
+                StormMapGeometry.Destination(centre._latitude, centre._longitude, bearing, nm, out double lat, out double lon);
+                return new[] { lat, lon };
+            }
             TacticalRules.Polar(bearing, nm, out double e, out double n);
             var g = At(centre, e, n);
             return new[] { g._latitude, g._longitude };
@@ -277,7 +284,10 @@ internal static class MapTools
         private Picture picture = new Picture();
         private bool dirty = true;
         private double x0 = double.NaN, y0, x1, y1, width, height, left, top, last = -1;
-        private readonly Dictionary<MapToolStyle, Noesis.Path> paths = new Dictionary<MapToolStyle, Noesis.Path>();
+        // One path a line, kept for the next picture: the time a dashed path takes
+        // grows with the square of its dashes, so many lines never share one.
+        private readonly Dictionary<MapToolStyle, List<Noesis.Path>> paths = new Dictionary<MapToolStyle, List<Noesis.Path>>();
+        private readonly Noesis.Canvas lines = new Noesis.Canvas { IsHitTestVisible = false };
         private readonly Dictionary<MapToolStyle, Noesis.Brush> inks = new Dictionary<MapToolStyle, Noesis.Brush>();
         private readonly List<Noesis.TextBlock> labels = new List<Noesis.TextBlock>();
 
@@ -295,13 +305,25 @@ internal static class MapTools
             {
                 var ink = new Noesis.SolidColorBrush(Noesis.Color.FromArgb(200, l.r, l.g, l.b));
                 o.inks[l.style] = ink;
-                var p = new Noesis.Path { IsHitTestVisible = false, Stroke = ink, StrokeThickness = 1.2f };
-                if (l.dashes != null) p.StrokeDashArray = l.dashes;
-                o.canvas.Children.Add(p);
-                o.paths[l.style] = p;
+                o.paths[l.style] = new List<Noesis.Path>();
             }
+            o.canvas.Children.Add(o.lines);
             o.host = TacticalMapHost.Attach(map, o.canvas, true, "map tools", out _);
             return o.host == null ? null : o;
+        }
+
+        private Noesis.Path Line(MapToolStyle style, int index)
+        {
+            var list = paths[style];
+            while (list.Count <= index)
+            {
+                var p = new Noesis.Path { IsHitTestVisible = false, Stroke = inks[style], StrokeThickness = 1.2f };
+                string dashes = Array.Find(Looks, l => l.style == style).dashes;
+                if (dashes != null) p.StrokeDashArray = dashes;
+                lines.Children.Add(p);
+                list.Add(p);
+            }
+            return list[index];
         }
 
         internal void Show(bool on)
@@ -336,13 +358,18 @@ internal static class MapTools
                 x += ox; y += oy;
                 return seen;
             };
-            var data = new Dictionary<MapToolStyle, StringBuilder>();
+            var used = new Dictionary<MapToolStyle, int>();
             foreach (var s in picture.Shapes)
             {
-                if (!data.TryGetValue(s.Style, out var sb)) data[s.Style] = sb = new StringBuilder();
-                StormMapGeometry.AppendPolyline(sb, s.Points, project, 4 * Math.Max(w, h));
+                var data = new StringBuilder();
+                StormMapGeometry.AppendClipped(data, s.Points, project, ox - Beyond, oy - Beyond, ox + w + Beyond, oy + h + Beyond);
+                if (data.Length == 0) continue;
+                used.TryGetValue(s.Style, out int n);
+                Line(s.Style, n).Data = new Noesis.StreamGeometry(data.ToString());
+                used[s.Style] = n + 1;
             }
-            foreach (var p in paths) p.Value.Data = data.TryGetValue(p.Key, out var sb) && sb.Length > 0 ? new Noesis.StreamGeometry(sb.ToString()) : null;
+            foreach (var p in paths)
+                for (int i = used.TryGetValue(p.Key, out int n) ? n : 0; i < p.Value.Count; i++) p.Value[i].Data = null;
             while (labels.Count < picture.Labels.Count)
             {
                 var t = new Noesis.TextBlock { FontSize = 11, IsHitTestVisible = false, StrokeThickness = 2.5f, Stroke = new Noesis.SolidColorBrush(Noesis.Color.FromArgb(220, 10, 14, 20)) };

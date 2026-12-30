@@ -15,7 +15,7 @@ namespace Sest.RuntimeFixes;
 internal static class MnoTools
 {
     private const string HarmonyId = "io.github.sest-hobby.mno-tools";
-    private static string contactsOption, strikeOption, mapOption, groupOption;
+    private static string contactsOption, strikeOption, mapOption, groupOption, resupplyOption;
     private static MnoToolsRules.Chord contactsKey, strikeKey;
     private static KeyCode contactsCode, strikeCode;
     private static bool looked, playing, hinted, stopped, contactsOn;
@@ -37,8 +37,8 @@ internal static class MnoTools
 
     internal static void Start(Assembly game, Func<string, string, string> option)
     {
-        contactsOption = option("ContactsWindow", "1"); strikeOption = option("StrikePlanner", "1"); mapOption = option("MapTools", "1"); groupOption = option("AircraftGrouping", "1");
-        if (contactsOption == "0" && strikeOption == "0" && mapOption == "0" && groupOption == "0") return;
+        contactsOption = option("ContactsWindow", "1"); strikeOption = option("StrikePlanner", "1"); mapOption = option("MapTools", "1"); groupOption = option("AircraftGrouping", "1"); resupplyOption = option("ResupplyMenu", "1");
+        if (contactsOption == "0" && strikeOption == "0" && mapOption == "0" && groupOption == "0" && resupplyOption == "0") return;
         try
         {
             contactsKey = Key(option("ContactsWindowKey", "Ctrl+F6"), "ContactsWindowKey", out contactsCode);
@@ -55,6 +55,11 @@ internal static class MnoTools
             {
                 try { AircraftGrouping.Bind(game, AircraftGroupingRules.Reach(option("AircraftGroupingPixels", ""))); }
                 catch (Exception ex) { groupOption = "0"; Api.LogFailure("aircraft groups on the map not installed", ex); }
+            }
+            if (resupplyOption != "0")
+            {
+                try { ResupplyMenu.Install(game); }
+                catch (Exception ex) { resupplyOption = "0"; Api.LogFailure("right-click resupply not installed", ex); }
             }
             Api.Log("contacts window, strike planner and map tools installed; each stands aside while the mod of the same kind runs");
         }
@@ -127,11 +132,12 @@ internal static class MnoTools
             }
             if (mapOption != "0") MapTools.Tick(t);
             if (groupOption != "0") AircraftGrouping.Tick(t);
+            if (resupplyOption != "0") ResupplyMenu.Tick(t);
         }
         catch (Exception ex)
         {
             stopped = true;
-            try { ContactsWindow.Reset(); StrikePlanner.Reset(); MapTools.Reset(); AircraftGrouping.Reset(); } catch { }
+            try { ContactsWindow.Reset(); StrikePlanner.Reset(); MapTools.Reset(); AircraftGrouping.Reset(); ResupplyMenu.Reset(); } catch { }
             Api.LogFailure("contacts window, strike planner and map tools stopped; the game goes on without them", ex);
         }
     }
@@ -154,6 +160,7 @@ internal static class MnoTools
         StrikePlanner.Reset();
         MapTools.Reset();
         AircraftGrouping.Reset();
+        ResupplyMenu.Reset();
         TacticalPicture.Forget();
     }
 

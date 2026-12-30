@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.28.3";
+	internal const string Version = "1.29.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -316,6 +316,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// ashore out of every strike menu, and out of the enemy's aim
 			// (MissileSiteStrikes.cs).
 			MissileSiteStrikes.Wanted = Policy.TextOption(lines, "WorldMissileSiteStrikes", "1") == "1";
+			// Default on: WorldBuilderNuclear=0 leaves the nuclear missiles of the
+			// Construction Extension's silos and launchers to that add-on's own
+			// rules, outside the lock and the costs (BuilderNuclear.cs).
+			BuilderNuclear.Wanted = Policy.TextOption(lines, "WorldBuilderNuclear", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
@@ -373,6 +377,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// On, its clock runs on by the time the battle took before the
 			// campaign map comes back (WorldMovesOn.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldMovesOn", "1") == "1") WorldMovesOn.Start(assembly);
+			// Default on: SteadyHelm=0 in [Runtime] leaves a ship without a waypoint
+			// circling with its rudder over after it dodged another ship, as in the
+			// game (SteadyHelm.cs).
+			if (Policy.TextOption(lines, "SteadyHelm", "1") == "1") SteadyHelm.Start(assembly);
 			// Default on: DecoyRounds=0 in [Runtime] leaves Dynamic Campaign Mod
 			// giving a decoy (MALD) the warhead of an ordinary missile in the
 			// battles it settles itself (DecoyRounds.cs).
@@ -641,6 +649,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the same target (RangeMemo.cs, RangeMemoRules.cs). RangeMemo=0 =
 			// every one worked out; the time it takes is logged either way.
 			RangeMemo.Start(Policy.TextOption(lines, "RangeMemo", "1") == "1");
+			// Default on (owner, 30 Dec 2026: a battle at half speed): the J-15, J-16
+			// and CV16/CV17 mods no longer repeat a search that finds nothing and a
+			// log line every frame, nor the Z-20 add-on its search of the whole
+			// scene every second (ModRepeats.cs). ModRepeats=0 leaves them be.
+			ModRepeats.Start(assembly, Policy.TextOption(lines, "ModRepeats", "1") == "1");
+			// Default on (the same battle): missiles, bombs and torpedoes that
+			// nobody has fired are called once in 32 steps (IdleWeapons.cs).
+			// IdleWeapons=0 = each on every step. Never throws.
+			IdleWeapons.Start(Policy.TextOption(lines, "IdleWeapons", "1") == "1");
 			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
 			// missiles with a link in flight follow the live contacts of their
 			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0

@@ -24,6 +24,7 @@ namespace Sest.UiFixes
             lastFrame = Time.frameCount;
             window.Add(Time.unscaledDeltaTime);
             StutterDiagnostics.Tick(Time.unscaledDeltaTime);
+            BattleProfile.Tick();
         }
         internal static void Report()
         {
@@ -52,6 +53,7 @@ namespace Sest.UiFixes
                 "; ids_saturated=" + (reportId == long.MaxValue || pacingEpoch == long.MaxValue || windowId == long.MaxValue) + ".");
             previousBoundary = boundary; hasBoundary = true;
             StutterDiagnostics.Report();
+            BattleProfile.Report();
             CostCatalogueCache.Report();
             window.Clear();
         }

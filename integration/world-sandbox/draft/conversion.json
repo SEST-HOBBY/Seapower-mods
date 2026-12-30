@@ -8600,7 +8600,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 263,
-    "aircraft": 185
+    "aircraft": 187
    },
    "blue Australia": {
     "ships": 48,
@@ -8659,7 +8659,7 @@
     "aircraft": 3
    },
    "blue Denmark": {
-    "ships": 2,
+    "ships": 3,
     "aircraft": 2
    },
    "blue Canada": {
@@ -9544,6 +9544,7 @@
   "usa_mv75_army": "Role Attack, catalogue price USD 85.0M (x2.00)",
   "usa_v280_systems_fixture": "Role Attack, catalogue price USD 85.0M (x2.00)",
   "usaf_a-10c_plus": "Role Fighter, late third generation",
+  "usaf_a-12": "Role Recon, catalogue price USD 90.9M (x2.00)",
   "usaf_ac-130a": "Role Attack, catalogue price USD 80.0M (x2.00)",
   "usaf_ac-130a_83": "Role Attack, catalogue price USD 80.0M (x2.00)",
   "usaf_ac-130h": "Role Attack, catalogue price USD 80.0M (x2.00)",
@@ -9586,6 +9587,7 @@
   "usaf_mq-9_er": "Role Recon, catalogue price USD 25.0M (x1.69), SEST choice (the winning file says Role AEW)",
   "usaf_rc_135": "Role AEW, catalogue price USD 220.0M (x1.56)",
   "usaf_rq-180": "Role SEAD, catalogue price USD 150.0M (x1.89)",
+  "usaf_sr-71": "Role Recon, catalogue price USD 90.9M (x2.00)",
   "usaf_u-2": "Role Bomber, catalogue price USD 50.0M (x1.09)",
   "usaf_u-2_1960": "Role Bomber, catalogue price USD 20.0M (x0.71)",
   "usaf_vc-137c": "Role Airliner, catalogue price USD 45.0M (x0.79)",
@@ -9890,6 +9892,7 @@
   "ger_fsg_k130_batch1_late": "Displacement 1840 t",
   "ger_fsg_k130_batch2_late": "Displacement 1840 t",
   "ger_ssk_type_212a_batch1_upgraded": "Displacement 1830 t",
+  "hdms_absalon": "Displacement 6600 t",
   "hdms_iver_huitfeldt_mlu": "Displacement 6645 t",
   "hn_acv_ithaki": "Displacement 555 t",
   "hn_elli_f450_r49": "Displacement 3630 t",
@@ -10622,8 +10625,8 @@
    "Air": 112
   },
   "patrols": 50,
-  "catalogue": 1834,
-  "values": 1840,
+  "catalogue": 1837,
+  "values": 1843,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
