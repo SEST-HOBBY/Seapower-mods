@@ -16,6 +16,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | See-through button on every window with a title bar (owner, 30 December: "implement the same transparency to solid percentage feature on the formation manager to all other windows") | `integration/beta-feature-parity/ui/WindowFade.cs`, `WindowFadePainter.cs`, `WindowFadeRules.cs` |
 | Several missiles in flight retargeted at once from the tactical map (owner, 30 December: "is there a way to group select or highlight an area"). `SalvoSelect=0` turns it off | `integration/beta-feature-parity/runtime/SalvoSelect.cs`, `SalvoSelectRules.cs` |
 | Map and Formation Manager select together, in MNO's layout (owner, 30 December: "when selecting target on the map or a formation on the map, the formation manager should update and highlight", "and vice versa") | `integration/beta-feature-parity/ui/FormationBoard.cs`, `FormationBoardRules.cs`, `FormationBoardView.cs` |
+| F11's Compact and Details views in a mission are clearly different (owner, 30 December: "not different at all, really") | PR 168, `integration/beta-feature-parity/runtime/CostBoard.cs`, `CostBoardRules.cs`, `CostWindowState.cs`, `NativeCombatSurface.cs` |
 
 ## Files
 

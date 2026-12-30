@@ -4,4 +4,5 @@ Modern Naval Operations 1.2.19 | A new strike planner, and slow battles keep bet
 - Formation Manager: the window can now be stretched sideways, not only up and down. In MNO UI, the unit or formation you select on the map is highlighted in the list, and one click in the list selects it on the map.
 - Every window with a title bar has the Formation Manager's see-through button: solid, 75, 50 or 25 %. Each kind of window remembers its setting.
 - Tactical map: hold Shift and drag a box over your missiles in flight, then right-click a target to retarget them all. Only missiles that can take a new target do. SalvoSelect=0 turns it off.
+- F11 in a mission: Compact is now a small panel with each side's total and one amount per group. Details is the full list with every item, number and price.
 - What to do: nothing. The mods, the load order and MNO Loader are the same.
