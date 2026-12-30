@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "44daf2a105e92db630cd6ebe682ac53f655567d5bb0946fd7aa5686c10b85445",
-    "SEST.ContactsFix.dll": "50781f66edba43c414930a8388ea1d06a893cc8db1da8df1748846fcd3b87e49",
-    "SEST.IdentifyDataPaths.dll": "df814c847b1cbac23b951f27f9f3c247c1fda9948bc6cf039994a4c53b6672ae"
+    "SEST.RuntimeFixes.dll": "72afa560a0d86af89619bba65674b29f7a6da415d10e31062198c23870b1e4b3",
+    "SEST.ContactsFix.dll": "b9b49ee8544d334ed86a4a016cd939049e15414a1072f5493a72f04f71b5d196",
+    "SEST.IdentifyDataPaths.dll": "25d77984257a23bb67f5bd07d5f150f51a8883bd6f19b5db0096f86378b2c12a"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -232,7 +232,7 @@
     "integration/beta-feature-parity/runtime/UnitRules.cs": "31082672642aaeba236644ec34cd137d8860ec92b710015c49fec1c45f0f63b8",
     "integration/beta-feature-parity/runtime/UnitRulesData.g.cs": "73c6880943a54c542509661d1e56b5ba28e0770f2ecfd7a997a8113e560b340b",
     "integration/beta-feature-parity/runtime/UnitRulesRules.cs": "0b9a1a084abfff9c1ce814ad65cc2272325f10c608489fe29eb5a2e80389ddc6",
-    "integration/beta-feature-parity/runtime/UnitYearsTable.cs": "a6f47c04b9177e1da5f006e51ce8fc7538ee8613b3fd945d0991459200ea2939",
+    "integration/beta-feature-parity/runtime/UnitYearsTable.cs": "3c42a8b21ab5443c5469934572ba3b0dc49602400b68b537f0cc910fd78047f5",
     "integration/beta-feature-parity/runtime/UnrepHandoff.cs": "ceb6b4aba1856ad2b391a5abb8ccd70d5ffbbe15db110c8ac0c65ddf81867deb",
     "integration/beta-feature-parity/runtime/UnrepHandoffRules.cs": "c10415999bdb0c5da5084d29bfe3d8e7632ef266b51841e6df7b84af1c8019fb",
     "integration/beta-feature-parity/runtime/VersionWatermark.cs": "7815a16963e6678fa22654c2de057b4c02039d1a85b22431ec499d36f83ef62e",
@@ -267,7 +267,7 @@
     "integration/beta-feature-parity/runtime/WorldSeas.g.cs": "ea14e3eb33c768260d6ddcbea22370bb8488b006a1c91dd94d78ef557d219f74",
     "integration/beta-feature-parity/runtime/WorldServiceLedger.cs": "ed3c93e155a6cfb4817267e64456ed42e62084b6fa4bd87167653305d5024955",
     "integration/beta-feature-parity/runtime/WorldShipyard.cs": "3b7a72f6e247b9c89e144a594e84c9ab828c770171275b278c675c2d1c744b91",
-    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "ebaab2779c9799866cb9ed53e66fe084e1e4c9c5e0e1927ec4d644f4dd32eaf0",
+    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "c2817050882ca93e1507f8fd15eff59353b2c5e6a2b4b9efdcceada7800f776a",
     "integration/beta-feature-parity/runtime/WorldSideChoice.cs": "537ec872c06ac9ae8c88ec0530f9fc892ecb42d9392df31941b2ddc1f95bf893",
     "integration/beta-feature-parity/runtime/WorldSidesJoin.cs": "c478d8f89cc563b98f3e15bde00fe54dd6a3bb9abe8a9b7cdbc465abdcfcb63e",
     "integration/beta-feature-parity/runtime/WorldSidesRules.cs": "fb0494a79721a4f7014b247d380fe9c7352201904128a179ea4182a4ae31c839",
