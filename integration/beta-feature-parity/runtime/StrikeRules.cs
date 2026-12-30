@@ -15,6 +15,7 @@ internal static class StrikeRules
     internal const double Lead = 5, MaxSpacing = 300;
     internal const double BeginAhead = 300, HitAhead = 900, HitSpare = 60, MostAhead = 86400 - 600;    // a set time shows as hours and minutes, so less than a day
     internal const double RangeGrace = 60;      // how long a round out of range waits before it is given up
+    internal const double FireGrace = 45;       // how long after its order has left the unit's list a round may still be counted off
 
     // When each round arrives after the first: 0 for all together, else in the
     // order of the list, `spacing` apart.

@@ -36,6 +36,7 @@ internal static partial class StrikePlanner
         internal Aim Aim;
         internal string AmmoId, Weapon, Class = "", Issue = "";
         internal int Shots = 1, Rounds, Before, Fired;
+        internal double GoneSince = double.NaN;
         // Flight: the weapon's. Need: all it takes from now, the way to the launch point too.
         internal double Flight = double.NaN, Need = double.NaN, Hit = double.NaN, HeldSince = double.NaN, NextLook, DoneAt = double.NaN, LateBy;
         internal EngageTask Task;
@@ -326,6 +327,7 @@ internal static partial class StrikePlanner
         l.Shots = Math.Min(l.Shots, l.Rounds);
         l.Before = l.Shooter.getAmmunitionAmountByName(l.AmmoId);
         l.Task = l.Shooter.InsertEngageTask(l.AmmoId, l.Aim.Object, UnityEngine.Vector3.zero, l.Shots, l.Shooter.GetEngagePriority(l.Aim.Object), false, false, false);
+        l.GoneSince = double.NaN;
         l.State = StrikeState.Ordered;
         dirty = true;
     }
@@ -335,7 +337,17 @@ internal static partial class StrikePlanner
         if (l.State != StrikeState.Ordered && l.State != StrikeState.Firing) return;
         if (!TacticalPicture.Alive(l.Shooter)) { l.State = l.Fired > 0 ? StrikeState.Away : StrikeState.NotFired; return; }
         l.Fired = Math.Max(l.Fired, l.Before - l.Shooter.getAmmunitionAmountByName(l.AmmoId));
-        l.State = StrikeRules.After(l.Shooter._currentEngageTasks.Contains(l.Task), l.Fired, l.Shots);
+        bool queued = l.Shooter._currentEngageTasks.Contains(l.Task);
+        // Seen in the game on 30 December 2026: the order leaves the unit's list
+        // when the launch begins, a moment before the round is counted off.
+        // "Not fired" is said only when no round has gone some time after that.
+        if (queued || l.Fired > 0) l.GoneSince = double.NaN;
+        else
+        {
+            if (double.IsNaN(l.GoneSince)) l.GoneSince = Mission;
+            if (Mission - l.GoneSince <= StrikeRules.FireGrace) return;
+        }
+        l.State = StrikeRules.After(queued, l.Fired, l.Shots);
     }
 
     private static void Schedule(double t)
@@ -358,7 +370,7 @@ internal static partial class StrikePlanner
         if (running) return;
         if (aims.Count == 0) { Say("Choose a target first."); return; }
         if (legs.Count == 0) { Say("Add at least one of your units."); return; }
-        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; }
+        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.GoneSince = double.NaN; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; }
         if (timing != StrikeStart.Now && setAt > Mission)
         {
             foreach (var l in legs) Look(l);
