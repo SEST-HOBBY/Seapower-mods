@@ -9,6 +9,12 @@ namespace Sest.UiFixes
     [Flags]
     public enum BoardKind { None = 0, Ships = 1, Submarines = 2, Aircraft = 4, Helicopters = 8, Ground = 16, Bases = 32, All = 63 }
 
+    // The order of the list: the game's own (which the player can drag), or by a reading.
+    public enum BoardSort { List, Name, Type, Fuel, Threat }
+
+    // What a row is sorted by. Fuel: the lowest of a formation, -1 without a tank.
+    public struct BoardRow { public string Name, Type; public int Kind; public float Fuel; public bool Threat; }
+
     public enum BoardZone { Middle, Before, After }
 
     public enum BoardAction { None, Join, TargetJoins, FormUp, Reorder, Detach }
@@ -26,6 +32,8 @@ namespace Sest.UiFixes
         // columns as fit, which is how a new player sees it.
         public float CardWidth { get; private set; }
         public float TileWidth { get; private set; }
+        public BoardSort Sort { get; private set; }
+        public void NextSort() { Sort = (BoardSort)(((int)Sort + 1) % 5); }
         public const float MinCard = 200, MaxCard = 900, MinTile = 80, MaxTile = 500;
         // Percent. Text, symbols and frames stay solid at every step.
         public int Background { get; private set; } = 100;
@@ -56,18 +64,20 @@ namespace Sest.UiFixes
             return "shown=" + ((int)Shown).ToString(CultureInfo.InvariantCulture) + ";tiles=" + (Lines == 1 ? "compact" : Lines == 3 ? "full" : "detail") +
                 ";back=" + Background.ToString(CultureInfo.InvariantCulture) +
                 (CardWidth > 0 ? ";card=" + CardWidth.ToString("0", CultureInfo.InvariantCulture) : "") +
-                (TileWidth > 0 ? ";tile=" + TileWidth.ToString("0", CultureInfo.InvariantCulture) : "");
+                (TileWidth > 0 ? ";tile=" + TileWidth.ToString("0", CultureInfo.InvariantCulture) : "") +
+                (Sort != BoardSort.List ? ";sort=" + Sort.ToString().ToLowerInvariant() : "");
         }
 
         public void Restore(string text)
         {
-            Shown = BoardKind.All; Lines = 2; Background = 100; CardWidth = TileWidth = 0;
+            Shown = BoardKind.All; Lines = 2; Background = 100; CardWidth = TileWidth = 0; Sort = BoardSort.List;
             foreach (string part in (text ?? "").Split(new[] { ';', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 int at = part.IndexOf('=');
                 if (at < 0) continue;
                 string key = part.Substring(0, at).Trim(), value = part.Substring(at + 1).Trim();
                 if (key == "tiles") Lines = value == "compact" ? 1 : value == "full" ? 3 : 2;
+                else if (key == "sort") Sort = value == "name" ? BoardSort.Name : value == "type" ? BoardSort.Type : value == "fuel" ? BoardSort.Fuel : value == "threat" ? BoardSort.Threat : BoardSort.List;
                 else if ((key == "card" || key == "tile") && float.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out float width))
                 { if (key == "card") SetCardWidth(width); else SetTileWidth(width); }
                 else if (key == "shown" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int mask) && mask <= (int)BoardKind.All)
@@ -190,6 +200,84 @@ namespace Sest.UiFixes
             if (!(available > 0) || float.IsInfinity(available)) return wanted;
             if (available <= wanted) return (float)Math.Floor(available);
             return (float)Math.Floor(available / Math.Floor(available / wanted));
+        }
+
+        // Which of two rows comes first. Threat: those under attack first. Fuel: the emptiest first, units without
+        // a tank last. Equal rows keep the order of the game's list.
+        public static int Compare(BoardRow a, BoardRow b, BoardSort sort)
+        {
+            int by = 0;
+            if (sort == BoardSort.Fuel) by = (a.Fuel < 0 ? 2f : a.Fuel).CompareTo(b.Fuel < 0 ? 2f : b.Fuel);
+            else if (sort == BoardSort.Threat) by = b.Threat.CompareTo(a.Threat);
+            else if (sort == BoardSort.Type)
+            {
+                by = a.Kind.CompareTo(b.Kind);
+                if (by == 0) by = string.Compare(a.Type ?? "", b.Type ?? "", StringComparison.OrdinalIgnoreCase);
+            }
+            if (by == 0 && sort != BoardSort.List) by = string.Compare(a.Name ?? "", b.Name ?? "", StringComparison.OrdinalIgnoreCase);
+            return by;
+        }
+
+        // Every word typed is in one of the texts, in any case.
+        public static bool Matches(string typed, params string[] texts)
+        {
+            foreach (string word in (typed ?? "").Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                bool found = false;
+                foreach (string text in texts) if (text != null && text.IndexOf(word, StringComparison.OrdinalIgnoreCase) >= 0) { found = true; break; }
+                if (!found) return false;
+            }
+            return true;
+        }
+
+        // The short word a weapon is counted under, by the game's own type and
+        // target names; null for what is not counted (guns, decoys, buoys, tanks).
+        public static string Store(string type, string target)
+        {
+            switch (type)
+            {
+                case "Missile": return target == "AAW" ? "AA" : target == "ASW" ? "ASW" : "AS";
+                case "ASROC": case "RBU": case "AirDepthCharge": return "ASW";
+                case "Torpedo": return "Torp";
+                case "Bomb": case "Cluster": return "Bomb";
+                case "AerialRocket": case "MLRS": return "Rkt";
+                default: return null;
+            }
+        }
+
+        static readonly string[] stores = { "AA", "AS", "ASW", "Torp", "Bomb", "Rkt" };
+
+        // "AA 12  AS 8", always in the same order; "" for a unit with nothing left.
+        public static string Stores(IDictionary<string, int> left)
+        {
+            var parts = new List<string>();
+            foreach (string word in stores)
+                if (left.TryGetValue(word, out int count) && count > 0) parts.Add(word + " " + count.ToString(CultureInfo.InvariantCulture));
+            return string.Join("  ", parts);
+        }
+
+        // From one place to another over the globe: true bearing and nautical miles.
+        public static float Bearing(double fromLat, double fromLon, double toLat, double toLon)
+        {
+            const double rad = Math.PI / 180;
+            double a = fromLat * rad, b = toLat * rad, d = (toLon - fromLon) * rad;
+            double degrees = Math.Atan2(Math.Sin(d) * Math.Cos(b), Math.Cos(a) * Math.Sin(b) - Math.Sin(a) * Math.Cos(b) * Math.Cos(d)) / rad;
+            return (float)((degrees + 360) % 360);
+        }
+
+        public static float Miles(double fromLat, double fromLon, double toLat, double toLon)
+        {
+            const double rad = Math.PI / 180;
+            double a = Math.Sin((toLat - fromLat) * rad / 2), b = Math.Sin((toLon - fromLon) * rad / 2);
+            double h = a * a + Math.Cos(fromLat * rad) * Math.Cos(toLat * rad) * b * b;
+            return (float)(2 * 3440.065 * Math.Asin(Math.Min(1, Math.Sqrt(h))));
+        }
+
+        // "045°  12 nm"; tenths below ten miles.
+        public static string Away(float bearing, float miles)
+        {
+            if (!Finite(bearing) || !Finite(miles)) return "";
+            return Course(bearing) + "  " + Number(miles, miles < 10 ? "0.0" : "#,0") + " nm";
         }
 
         // A column of the width the player dragged, never wider than its room;
