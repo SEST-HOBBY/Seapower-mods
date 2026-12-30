@@ -174,7 +174,7 @@ class GcoCommanders(unittest.TestCase):
                 self.assertEqual(("navy" in row) + ("faces" in row), 1)
                 edited = {at for edit in ("crowns", "marks", "boards", "stars") for at in row.get(edit, {})}
                 faces = row.get("faces") or [[row["navy"], place] for place in range(1, 8)]
-                self.assertEqual(len(faces), 7)
+                self.assertLessEqual(len(faces), 7)
                 for at, (navy, place) in enumerate(faces, 1):
                     if str(at) not in row.get("skip", {}):
                         name = f"mno_{navy}_{place:02d}.jpg"
@@ -213,6 +213,19 @@ class GcoCommanders(unittest.TestCase):
         self.assertEqual([p["crop"] for p in mixed[1:]], [p["crop"] for p in made[:5]])
         with self.assertRaises(ValueError):
             cutter.cut(data.getvalue(), dict(sheet, rows=[None, None, {"navy": "plan"}]))
+        # Four larger faces in two rows of two; the row says how many there are.
+        small = Image.new("RGB", (1000, 1240), (30, 34, 44))
+        for row in range(2):
+            for column in range(2):
+                x, y = 20 + column * 490, 20 + row * 610
+                ImageDraw.Draw(small).rectangle((x, y, x + 469, y + 589), fill=(120, 110, 100))
+        data = io.BytesIO()
+        small.save(data, "PNG")
+        rows = [{"faces": [["plan", 1], ["plan", 3]], "women": [2]}, {"faces": [["plan", 6], ["vpn", 7]], "women": [2]}]
+        four = [entry for entry, _ in cutter.cut(data.getvalue(), dict(sheet, rows=rows))]
+        self.assertEqual([(p["file"], p.get("sex")) for p in four], [("mno_plan_01.jpg", None), ("mno_plan_03.jpg", "f"), ("mno_plan_06.jpg", None), ("mno_vpn_07.jpg", "f")])
+        with self.assertRaises(ValueError):
+            cutter.cut(data.getvalue(), dict(sheet, rows=[rows[0], {"navy": "plan"}]))
         text = '{\n  "portraits": [\n    {"file": "a"}\n  ],\n  "x": 1\n}\n'
         self.assertEqual(json.loads(cutter.with_portraits(text, [{"file": "b"}, {"file": "c"}])), {"portraits": [{"file": "b"}, {"file": "c"}], "x": 1})
 
