@@ -1,3 +1,9 @@
+NEXT UPDATE | WHAT CHANGED
+Strike planner (Ctrl+F8): pick your ships and aircraft from a list, or right-click one and
+choose Add to strike. One plan can hold several targets and shows when each unit fires.
+Aircraft in the air that are too far away fly to a launch point, fire on time and go back to
+their route. Aircraft still on deck are listed, but you launch them yourself.
+
 MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
 F11 and the task force debrief show a price for every ship, aircraft and weapon without any
 other mod. Common types have public figures, the rest are rough estimates of MNO's own. If
