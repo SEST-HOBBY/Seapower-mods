@@ -288,6 +288,38 @@ namespace Sest.UiFixes
             var now = onMap(main);
             return now as ObjectBase ?? (now as Vehicle)?.Object;
         }
+        // Weapons left, counted by kind. Each kind the unit carries is in the
+        // answer, with 0 when it is spent.
+        internal static Dictionary<string, int> Stores(ObjectBase unit)
+        {
+            var left = new Dictionary<string, int>();
+            var systems = unit._obp?._weaponSystems;
+            if (systems == null) return left;
+            var seen = new HashSet<string>();
+            foreach (var system in systems)
+            {
+                if (system?._associatedAmmunitionNames == null) continue;
+                foreach (string name in system._associatedAmmunitionNames)
+                {
+                    if (string.IsNullOrEmpty(name) || !seen.Add(name)) continue;
+                    var kind = unit.getAmmunitionByName(name)?._ap;
+                    string word = kind == null ? null : FormationBoardRules.Store(kind._type.ToString(), kind._targetType.ToString());
+                    if (word == null) continue;
+                    left.TryGetValue(word, out int count);
+                    left[word] = count + Math.Max(0, unit.getAmmunitionAmountByName(name));
+                }
+            }
+            return left;
+        }
+
+        // Bearing and distance from one unit to another, as text.
+        internal static string Away(ObjectBase from, ObjectBase to)
+        {
+            if (!Alive(from) || !Alive(to) || ReferenceEquals(from, to)) return "";
+            var a = from.getGeoPosition(); var b = to.getGeoPosition();
+            return FormationBoardRules.Away(FormationBoardRules.Bearing(a._latitude, a._longitude, b._latitude, b._longitude),
+                FormationBoardRules.Miles(a._latitude, a._longitude, b._latitude, b._longitude));
+        }
         internal static bool Apart(Station station) { return apart(station); }
 
         internal static BoardKind Kind(ObjectBase unit)
