@@ -182,7 +182,7 @@ t EditorHangarListTests "$here/EditorHangarListTests.cs"
 t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
     "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
 t StrikePlanTests "$here/StrikePlanTests.cs" "$beta/runtime/StrikePlanner.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/TacticalRules.cs"
-t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs"
+t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/SalvoSelectRules.cs"
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"

@@ -19,7 +19,7 @@ using Sest.RuntimeFixes;
 static class MnoToolsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "StrikePanel", "StrikeMenu", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
+    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "StrikePanel", "StrikeMenu", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "SalvoSelect", "CostNames", "CostBoard" };
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
     static void Near(double a, double b, double by, string why) => Check(Math.Abs(a - b) <= by, why + ": " + a + " is not " + b);
@@ -32,7 +32,7 @@ static class MnoToolsTests
             string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll");
             return File.Exists(p) ? Assembly.LoadFrom(p) : null;
         };
-        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); MenuEntries(); FarRings(); Groups(); Switches(File.ReadAllLines(args[2]));
+        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); MenuEntries(); FarRings(); Groups(); Salvo(); Switches(File.ReadAllLines(args[2]));
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         var game = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         Hooks(rt, game);
@@ -239,6 +239,16 @@ static class MnoToolsTests
         }
     }
 
+    // Several weapons in flight, one new target.
+    static void Salvo()
+    {
+        Check(!SalvoSelectRules.IsBox(10, 10, 14, 7) && SalvoSelectRules.IsBox(10, 10, 10, 30) && SalvoSelectRules.IsBox(10, 10, 2, 10), "a click or a box");
+        Check(SalvoSelectRules.Inside(5, 5, 10, 10, 0, 0) && SalvoSelectRules.Inside(5, 5, 0, 10, 10, 0) && !SalvoSelectRules.Inside(11, 5, 10, 10, 0, 0), "a box drawn in any direction");
+        Check(SalvoSelectRules.Takes(true, true, false, false) && SalvoSelectRules.Takes(true, false, true, false) && SalvoSelectRules.Takes(true, false, false, true) && !SalvoSelectRules.Takes(true, false, false, false) && !SalvoSelectRules.Takes(false, true, true, true), "only weapons that can take a target");
+        Check(SalvoSelectRules.Picked(14, 0) == "14 weapons selected: right-click a target" && SalvoSelectRules.Picked(1, 3) == "1 weapon selected (3 more can't be retargeted): right-click a target" && SalvoSelectRules.Picked(0, 0) == "None of your weapons in flight there" && SalvoSelectRules.Picked(0, 4) == "Those 4 weapons can't take a new target", "what was selected");
+        Check(SalvoSelectRules.Ordered(14, 14, false) == "14 weapons sent to the new target" && SalvoSelectRules.Ordered(12, 14, true) == "12 of 14 sent to that point" && SalvoSelectRules.Ordered(0, 3, false) == "None of the 3 could be sent to the new target", "what became of the order");
+    }
+
     static void Groups()
     {
         Check(AircraftGroupingRules.Wide(true, 4, true, false), "a flight groups");
@@ -273,12 +283,12 @@ static class MnoToolsTests
         Check(c != null && c.Ctrl && !c.Shift && c.Key == "F6" && MnoToolsRules.Text(c) == "Ctrl+F6", "a key");
         foreach (string bad in new[] { "none", "", "Ctrl+", "F6+F7", null }) Check(MnoToolsRules.Parse(bad, Key) == null, "no key: " + bad);
         Check(MnoToolsRules.Hint(null, null) == null && MnoToolsRules.Hint("A", "B") == "MNO: A opens the contacts window, B the strike planner.", "hint");
-        foreach (string line in new[] { "ContactsWindow=1", "ContactsWindowKey=Ctrl+F6", "StrikePlanner=1", "StrikePlannerKey=Ctrl+F8", "MapTools=1", "AircraftGrouping=1", "AircraftGroupingPixels=110" }) Check(ini.Contains(line), "sest_runtime.ini holds " + line);
+        foreach (string line in new[] { "ContactsWindow=1", "ContactsWindowKey=Ctrl+F6", "StrikePlanner=1", "StrikePlannerKey=Ctrl+F8", "MapTools=1", "AircraftGrouping=1", "AircraftGroupingPixels=110", "SalvoSelect=1" }) Check(ini.Contains(line), "sest_runtime.ini holds " + line);
     }
 
     static void Hooks(Assembly rt, Assembly game)
     {
-        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu", "StrikeMenu" })
+        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu", "StrikeMenu", "SalvoSelect" })
         {
             var type = rt.GetType("Sest.RuntimeFixes." + name, true);
             var plan = (Array)type.GetMethod("Plan", All).Invoke(null, new object[] { game });
