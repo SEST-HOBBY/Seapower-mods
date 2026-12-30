@@ -579,8 +579,7 @@ namespace Sest.UiFixes
             if (fade != null)
             {
                 Label(fade, settings.Background == 100 ? "Solid" : "Solid " + settings.Background + " %");
-                fade.IsEnabled = !FormationBoard.Popped;
-                Background(FormationBoard.Popped ? 100 : settings.Background);
+                Background(settings.Background);
             }
             Label(fold, cards.Count > 0 && cards.Keys.All(closed.Contains) ? "Unfold all" : "Fold all");
             foreach (var pair in actions) { bool can = pair.Value(); if (pair.Key.IsEnabled != can) pair.Key.IsEnabled = can; }

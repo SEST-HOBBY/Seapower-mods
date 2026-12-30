@@ -16,6 +16,10 @@ namespace Sest.UiFixes
     // and 25 % and round again (right click: back). Text, symbols, pictures and
     // buttons stay solid. Each kind of window remembers its own step.
     //
+    // A window moved out with R.A.T.S. Pop-Out Windows is see-through as well:
+    // Pop-Out shows its picture with the alpha of every pixel, so the desktop,
+    // the game or a map in a window of its own shows through the same way.
+    //
     // The game, Dynamic Campaign Mod and MNO make all their windows from one
     // class, SeapowerUI.Window, which says when it is loaded and unloaded: that
     // is where a window comes in here, whoever opened it. Windows drawn another
@@ -42,7 +46,6 @@ namespace Sest.UiFixes
 
         static readonly List<Entry> open = new List<Entry>();
         static readonly WindowFadeLevels levels = new WindowFadeLevels();
-        static PropertyInfo popRoot;
         static bool loaded, stopped;
         static int frame = -1;
         static float nextLook;
@@ -62,11 +65,14 @@ namespace Sest.UiFixes
             var harmony = new Harmony("io.github.sest-hobby.window-see-through");
             try
             {
-                popRoot = ContactsFix.Find("Sest.RuntimeFixes.PopOutBridge").GetProperty("Root", All);
+                // The switch is with the Runtime's, in the file beside this plugin.
+                string switches = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(typeof(WindowFade).Assembly.Location), "sest_runtime.ini");
+                if (File.Exists(switches) && !WindowFadeRules.SwitchedOn(File.ReadAllLines(switches)))
+                { ContactsFix.Log("see-through setting switched off (WindowSeeThrough=0): no button, every window solid."); return; }
                 var arrives = typeof(GameWindow).GetMethod("OnInitialized", All, null, Type.EmptyTypes, null);
                 var leaves = typeof(GameWindow).GetMethod("OnUnload", All, null, Type.EmptyTypes, null);
                 var draw = typeof(NoesisView).GetMethod("LateUpdate", All, null, Type.EmptyTypes, null);
-                if (popRoot == null || arrives == null || leaves == null || draw == null)
+                if (arrives == null || leaves == null || draw == null)
                     throw new MissingMemberException("the game's window class");
                 harmony.Patch(arrives, postfix: new HarmonyMethod(typeof(WindowFade), nameof(Arrived)));
                 harmony.Patch(leaves, postfix: new HarmonyMethod(typeof(WindowFade), nameof(Left)));
@@ -149,17 +155,13 @@ namespace Sest.UiFixes
             if (model == null || !WindowFadeRules.Takes(model, window.Name)) return;
             // MNO's own Formation Manager layout has its button among its tools.
             bool board = IsFormation(window) && FormationBoard.Draws(window);
-            var pop = popRoot.GetValue(null, null) as FrameworkElement;
-            // In a desktop window of its own there is nothing of the game behind it.
-            bool popped = pop != null && window.IsDescendantOf(pop);
             if (!KeepButton(entry)) return;
             Load();
             int percent = IsFormation(window) ? FormationBoard.Background : levels.Of(Key(window));
             Show(entry.Button, !board);
-            if (entry.Button.IsEnabled == popped) entry.Button.IsEnabled = !popped;
             string label = WindowFadeRules.Label(percent);
             if (!Equals(entry.Button.Content, label)) entry.Button.Content = label;
-            if (board || popped) percent = 100;
+            if (board) percent = 100;
             if (percent == entry.Shown) return;
             entry.Shown = percent;
             if (entry.Painter == null) entry.Painter = new WindowFadePainter(window, c => c is GameWindow);
