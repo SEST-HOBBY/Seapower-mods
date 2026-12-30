@@ -19611,8 +19611,8 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usn_sh-60b_y2k": {
-   "unit": "usn_sh-60b_y2k",
+  "aircraft/usn_sh-60b_musn": {
+   "unit": "usn_sh-60b_musn",
    "supplier": "3390330875",
    "mno_copy": false,
    "uses": 1,

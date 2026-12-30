@@ -47,7 +47,7 @@ class UpdateTests(unittest.TestCase):
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
-                         (12, 0, 0, 7395, 7395))
+                         (18, 0, 0, 7395, 7395))          # 12 of 1.2.19 and 6 of hotfix 1
 
     def test_a_fire_has_a_place_of_three_numbers(self):
         # The game's T2 tanker has "0,0.0.064", which is no place; six hulls took it over.

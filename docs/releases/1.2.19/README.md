@@ -23,6 +23,18 @@ Never publish this folder, the update files or the development tree as a whole W
 | A patch of another mod that was made for another game version and cannot run is taken out (found in this release's own test on the public beta, 30 December: after its update of that day, PLA & PLAN & PLAAF AEP's Mod Bomb Physics threw an error in every frame of a battle). `BrokenPatches=0` leaves them in | `integration/beta-feature-parity/runtime/BrokenPatches.cs`, `BrokenPatchRules.cs` |
 | Strike planner: a unit whose weapon has left is no longer called "not fired" when the game drops its order before the planner has counted the shot (seen in this release's own test) | `integration/beta-feature-parity/runtime/StrikePlanner.cs`, `StrikeRules.cs` (`FireGrace`) |
 
+## Hotfix 1
+
+State on 30 December 2026: **prepared, not published**. It waits for the owner's word.
+
+A player's report on the item's page, 30 December 2026, 22:40 UTC (MattS, Bug reports): "I updated, and still having the same sh-60 y2k bug. Currently running public beta, all mods up to date including this one". Euromod - Modern US Navy (3390330875) published v.702 on 30 December at about 19:47 UTC, two hours after 1.2.19: its SH-60B of the year 2000 is a new model with a new name, `usn_sh-60b_musn`, and `usn_sh-60b_y2k` is gone (on 24 December the same helicopter went from `usn_sh-60b_late` to `usn_sh-60b_y2k`). Global Command Operations sells the helicopter by its name, so Dynamic Campaign Mod stopped loading the campaign for every player whose Steam had delivered v.702.
+
+Six files of the item are written, each the published 1.2.19 file with the new name in place of the old and nothing else changed: `dynamic_campaigns/sest-world-regions-2028/campaign.json`, `legacy_campaigns/sest-world-sandbox/campaign.json`, `gco_briefing/manifest.json`, `systems/sest_aircraft_costs.ini`, `Gallery/encyclopedia.js` and `Gallery/specs.js`. The plugins, the load order and the Required Items stay as they are. `update.json` lists the six with the twelve of 1.2.19.
+
+Checked outside the game: before the change the six published files on the owner's PC were byte for byte the repository's; after it, every unit the campaign names that a mod supplies has a unit file in the PC's Workshop folder (v.702 renamed or removed no other unit); the campaign builder gives the same file from the new capture. Not run in the game: the owner was playing.
+
+Left as it is: the Gallery's figures for this helicopter are those of the old model until the Gallery is built anew, and the helicopter has no year in GCO's unit lists, because the new squadrons file gives no `ServiceDate` and a row in `service-dates.tsv` needs a new Runtime (`test_unit_dates` says so until then). Modern US Navy's own `vessels/usn_ddg_burke_f2a_099_early_variants.ini` still names `usn_sh-60b_y2k` for seven hulls. Only the files of Modern US Navy that name the helicopter were taken into `mods-source`; the other 96 changed files of v.702 (the new America class among them) wait for the next full capture.
+
 ## Files
 
 `update.json` (format 4) names the files with their SHA-256 and the bytes they replace. `build-receipt.json` names the sources and references of the three plugins; two builds gave the same bytes, and the same tools rebuilt 1.2.18's published plugins byte for byte.

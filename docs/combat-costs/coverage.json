@@ -6707,7 +6707,7 @@
         "AircraftCosts": "15000000",
         "CurrentYearCost": "15000000"
       },
-      "usn_sh-60b_y2k": {
+      "usn_sh-60b_musn": {
         "AircraftCosts": "5000000",
         "CurrentYearCost": "40000000"
       },
@@ -20925,7 +20925,7 @@
     },
     {
       "kind": "aircraft",
-      "target": "usn_sh-60b_y2k",
+      "target": "usn_sh-60b_musn",
       "origin": "completion",
       "source": "pla_h-6a",
       "basis": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote",
@@ -215691,9 +215691,9 @@
       },
       {
         "kind": "aircraft",
-        "id": "usn_sh-60b_y2k",
+        "id": "usn_sh-60b_musn",
         "owner": "3390330875",
-        "path": "mods-source/3390330875/aircraft/usn_sh-60b_y2k.ini",
+        "path": "mods-source/3390330875/aircraft/usn_sh-60b_musn.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "5000000",

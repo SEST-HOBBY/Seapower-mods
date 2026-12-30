@@ -8019,7 +8019,7 @@
     "usn_sh-3h": 42,
     "usn_sh-3j": 42,
     "usn_sh-60b": 56,
-    "usn_sh-60b_y2k": 58,
+    "usn_sh-60b_musn": 58,
     "usn_sh-60f": 56,
     "usn_sh_3h": 42,
     "usn_v-19a": 71,
@@ -11693,7 +11693,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_sh-60b_y2k",
+      "unit": "usn_sh-60b_musn",
       "side": "blue",
       "nation": "US",
       "tier": 0,

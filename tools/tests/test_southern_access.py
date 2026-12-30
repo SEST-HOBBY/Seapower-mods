@@ -43,7 +43,8 @@ class SouthernAccess(unittest.TestCase):
         since then add units, which the builder puts on sale: those may be added
         to catalogue, values and yardChoices, and nothing else may differ. A unit
         may leave the list only when no captured mod ships it any more (Modern US
-        Navy renamed usn_sh-60b_late to usn_sh-60b_y2k on 24 December 2026).
+        Navy renamed usn_sh-60b_late to usn_sh-60b_y2k on 24 December 2026, and
+        again to usn_sh-60b_musn on 30 December 2026).
 
         The update after 1.2.4 reprices aircraft (aircraft_values.py): the value
         of a purchase-list aircraft may differ from the published one, and no
