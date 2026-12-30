@@ -4,7 +4,8 @@ other mod. Common types have public figures, the rest are rough estimates of MNO
 Combat Cost Tracker runs, its prices still come first.
 Right-click a ship that is short of fuel or ammunition and choose Resupply at sea, then pick a
 supply ship. The rest follows by itself through [CT] UNREP, and the same menu shows how it goes
-and cancels it. ResupplyMenu=0 turns it off.
+and cancels it. Ammunition comes aboard first; fuel takes hours, and you can cancel it then.
+ResupplyMenu=0 turns it off.
 Silos and launchers you build with the Construction Extension follow Global Command Operations'
 nuclear rules when that mod's Strategic warfare and Nuclear warfare options are on: locked until
 the war escalates, the same costs, and the enemy answers. WorldBuilderNuclear=0 turns it off.
@@ -13,6 +14,8 @@ make them, with every later update.
 Super Hornets and Growlers follow the 29 December update of U.S. Navy 2027: the Block III
 F/A-18E has all its MNO loadouts again, and the older E and F carry their author's older
 missiles. The new SR-71, A-12 and Absalon have F11 prices and are in GCO's buy list.
+Fixed: a ship without a waypoint that had dodged another ship or a torpedo kept its rudder over
+and sailed in circles. It now sails straight on. SteadyHelm=0 turns this off.
 Fixed: showing the range of a very long-range weapon, such as a ballistic missile submarine's,
 could nearly freeze the game when the map was zoomed in.
 

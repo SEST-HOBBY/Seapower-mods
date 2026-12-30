@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "e215ebc45b6a34d85460261022f90f089968b3ae106e6bedf77686582ad0b920",
-    "SEST.ContactsFix.dll": "304cd1749b2d86472497f6a8ebf7acf011676e58378da70d5e41076764e3d7e2",
-    "SEST.IdentifyDataPaths.dll": "3b0f5a18643e8f3f7b9d7c1c9dc4b016a4d95bf6303ed0bb901c4a8c7a761c00"
+    "SEST.RuntimeFixes.dll": "158221cb68f242cb29ac3addf0c1169f928ead995132b7e86196ed9d84ba8190",
+    "SEST.ContactsFix.dll": "b12e0a43a9bb8080caa2bf0d1acbf09ebfa678a8ccdb75f72b5dfbe8d3f7e350",
+    "SEST.IdentifyDataPaths.dll": "b67fca2e16648da53639f0056ed53941b6aef54694cb40cfd603a6a6c8180f49"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -186,9 +186,9 @@
     "integration/beta-feature-parity/runtime/RangeMemoRules.cs": "24d1316fa22472ecf2cf4c58e3f5b7cfd29dac6b88c8ec8763a4a6ce87fbbb35",
     "integration/beta-feature-parity/runtime/RangeMenu.cs": "7e1e308cd3958ed678aa22f66e9234c55f5e9af86b6502efac132df4692b15d5",
     "integration/beta-feature-parity/runtime/RegionalWatch.cs": "8be2f0ed3e9c2d2cf4e05775eb1f266b8d56da83800b4a0a080f6474a8a545b8",
-    "integration/beta-feature-parity/runtime/ResupplyMenu.cs": "1d8211cc4af78fab0dabe0898365424b62cdc7540612461f72df0320373320b9",
-    "integration/beta-feature-parity/runtime/ResupplyRules.cs": "9b9acb7ff558afd9c7a3ebaaeada85f4b4f9ac9c124fdbd8d5fa618ccf5e06d2",
-    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "66d000b1d51843bfcd0c729d0f375bde43791232de5a54535bd55856ee66e0e0",
+    "integration/beta-feature-parity/runtime/ResupplyMenu.cs": "97b4d85b20b1917d5810dc089f11267377340fa0403616f93c91dc711aabe575",
+    "integration/beta-feature-parity/runtime/ResupplyRules.cs": "45f921a7c7f12203ef29efc6ed8edbd8c57110a7e035cbefc5cc1e851f15f797",
+    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "67e8f0bab3fcac8bf494913867a4a635663a147852e68550dd48014852ea81e0",
     "integration/beta-feature-parity/runtime/SalvosFlyOn.cs": "e187c7cb4125792e16d5db278247f77fba7e981f8283a55f1d0094a356eed0fb",
     "integration/beta-feature-parity/runtime/SeaIceAntarcticData.g.cs": "3c09d8bed523e5f67cedf86acd9e179ef9379247e2532782c46dc412c0932d3a",
     "integration/beta-feature-parity/runtime/SeaIceArcticData.g.cs": "533e94bc4e1fff3631a306b5156039eb4aa5af031c7a183e26e792b6099446ab",
@@ -203,6 +203,7 @@
     "integration/beta-feature-parity/runtime/SeaIceWake.cs": "a24892820feefbfe284341185056e693b74f0a051985777b96cd3403f8ad62b4",
     "integration/beta-feature-parity/runtime/SensorWeather.cs": "19e8103a2dc3a3337da84203d081ba8c9ad09f6a08588b5f736901d3b5f8886e",
     "integration/beta-feature-parity/runtime/StartupClock.cs": "6a3fd4bdc5b6d348967795c788256180e51f0e1cd49d49496ce2bb5003a99b00",
+    "integration/beta-feature-parity/runtime/SteadyHelm.cs": "11586790474f840deeb50bcf028ddd91c8a0e3d9af5b7d154504de223714aecc",
     "integration/beta-feature-parity/runtime/StingrayWheels.cs": "8fbfd05168a8ff4375d9dc765036789250263839fd5add4819d2c03c1faeebed",
     "integration/beta-feature-parity/runtime/StoresLinks.cs": "04192947554e2c2c482d9c047b44e94427db56cba42da81149a68241cc06d761",
     "integration/beta-feature-parity/runtime/StormMapGeometry.cs": "c8cc4f553b798c92a6cb4e4ed04eb977441d9c1259edd93074fb542552c396b5",

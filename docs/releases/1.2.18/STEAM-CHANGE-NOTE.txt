@@ -1,8 +1,9 @@
 Modern Naval Operations 1.2.18 | Resupply at sea with one order, F11 prices without another mod
-- Resupply at sea: right-click a ship that is short of fuel or ammunition, choose Resupply at sea and pick a supply ship. The list says how far each one is and what it can give. Your ship goes alongside, takes on supplies and returns to its place; a supply ship that had to leave its formation goes back too. The same menu shows how it goes and cancels it. It works through [CT] UNREP.
+- Resupply at sea: right-click a ship that is short of fuel or ammunition, choose Resupply at sea and pick a supply ship. The list says how far each one is and what it can give. Your ship goes alongside, takes on ammunition first and then fuel and stores, and returns to its place; a supply ship that had to leave its formation goes back too. The same menu shows how it goes and cancels it. It works through [CT] UNREP.
 - F11 and the task force debrief show a price for every ship, aircraft and weapon without Combat Cost Tracker or Euromod's Anchorchain Expansion Pack. Common types have public figures, the rest are marked as rough estimates.
 - GCO with the Construction Extension: silos and launchers you build follow GCO's nuclear rules when that mod's Strategic warfare and Nuclear warfare options are on. They stay locked until the war escalates, cost the same, and the enemy answers.
 - Fixed: showing the range of a very long-range weapon, such as a ballistic missile submarine's, could nearly freeze the game when the map was zoomed in.
+- Fixed: a ship without a waypoint that had dodged another ship or a torpedo kept its rudder over and sailed in circles.
 - Super Hornets and Growlers follow the 29 December update of U.S. Navy 2027. The Block III F/A-18E has all its MNO loadouts again. The new SR-71, A-12 and Absalon have F11 prices and are in GCO's buy list.
 - 118 old copies of other authors' ships have left MNO, so later updates of those ships reach you.
 - What to do: nothing. The mods, the load order and MNO Loader are the same.

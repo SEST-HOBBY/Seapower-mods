@@ -17,6 +17,9 @@ internal static class ResupplyRules
         internal bool Whole;
     }
 
+    internal static bool IsRound(string key) => key != null && (key.StartsWith("ammo/", StringComparison.OrdinalIgnoreCase) || key.StartsWith("mounted/", StringComparison.OrdinalIgnoreCase));
+    internal static double Rounds(IEnumerable<Offer> offers) => offers.Where(o => o != null && IsRound(o.Key) && o.Amount >= 1).Sum(o => Math.Floor(o.Amount));
+
     // What a supply ship can give now: fuel, a number of rounds, other stores.
     // Rounds that share one pool of points are counted for each kind, hence "up to".
     internal static string Gives(IEnumerable<Offer> offers)
@@ -27,7 +30,7 @@ internal static class ResupplyRules
         {
             if (o == null || double.IsNaN(o.Amount) || o.Amount < (o.Whole ? 1 : 0.001)) continue;
             string key = o.Key ?? "";
-            if (key.StartsWith("ammo/", StringComparison.OrdinalIgnoreCase) || key.StartsWith("mounted/", StringComparison.OrdinalIgnoreCase)) rounds += Math.Floor(o.Amount);
+            if (IsRound(key)) rounds += Math.Floor(o.Amount);
             else if (key.Equals("fuel", StringComparison.OrdinalIgnoreCase)) fuel = true;
             else stores = true;
         }
