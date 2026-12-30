@@ -351,8 +351,8 @@ namespace Sest.UiFixes
                         tools.Children.Insert(index, entry.Button);
                     }
                 }
-                // The two ground-unit and base filters take 42 px of the same row.
-                bool compact = !mode.Stock && Valid(window.ActualWidth) && window.ActualWidth < (FormationLandFilter.Active ? 282 : 240);
+                // The two ground-unit and base filters take 42 px of the same row, the see-through button its own.
+                bool compact = !mode.Stock && Valid(window.ActualWidth) && window.ActualWidth < (FormationLandFilter.Active ? 282 : 240) + (WindowFade.InBar(tools) ? WindowFade.ButtonWidth : 0);
                 float buttonWidth = compact ? 32 : 88;
                 if (entry.Button.Width != buttonWidth) entry.Button.Width = buttonWidth;
                 string label = compact ? "UI" : FormationModeState.Label(NextLayout);

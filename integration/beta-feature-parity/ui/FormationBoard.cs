@@ -210,6 +210,13 @@ namespace Sest.UiFixes
             catch (Exception error) { ContactsFix.Log("Formation layout settings not read; defaults used: " + error.Message); }
         }
 
+        // The window is drawn by MNO's layout, which has a see-through button of its own.
+        internal static bool Draws(GameWindow window) { return view != null && ReferenceEquals(view.Window, window); }
+
+        // One setting for this window, whichever layout it shows (WindowFade.cs).
+        internal static int Background { get { LoadSettings(); return Settings.Background; } }
+        internal static void Fade(bool back) { LoadSettings(); Settings.Fade(back); SaveSettings(); }
+
         internal static void SaveSettings() { Save(SettingsPath, Settings.Encode()); }
 
         static void Save(string path, string text)
