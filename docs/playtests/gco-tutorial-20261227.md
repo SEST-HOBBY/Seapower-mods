@@ -22,6 +22,15 @@ Start it and do what the card at the bottom right says. Look at these on the way
 
 - Every task is ticked soon after you did it. A task that stays open although you
   did it is a fault: note its words.
+- Lesson 1, zoomed out to the globe: Souda Bay keeps its symbol, name and orange
+  brackets (new on 30 December, with the next three points).
+- Lesson 3: BASES in the bottom bar is orange. Press it, click Souda Bay at the top
+  of the list: its window opens, the task is ticked, and with the window closed the
+  map shows Crete from near enough to see the harbour.
+- BASES, type "lask", press Enter: Lask in Poland opens. While you type, the letters
+  do not move the map and Space does not start the clock.
+- Close it, click a base on the map once, wait, click it again: it opens. A quick
+  double-click still does too.
 - Lesson 4: the WEATHER window, then the Arctic on the map (60 degrees north).
 - Lesson 5: the P-8A finds two missile boats south-east of Crete.
 - Lesson 6: PLAY BATTLE. The two destroyers against two Tarantul boats should be a

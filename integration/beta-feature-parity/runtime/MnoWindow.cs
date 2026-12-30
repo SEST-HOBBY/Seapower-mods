@@ -83,7 +83,7 @@ internal sealed class MnoWindow
     // The markup of every tool window; the binding test reads it too.
     internal static string Markup()
     {
-        string both = string.Format(TemplateXaml, nameof(MnoContactsViewModel), "760", "520") + string.Format(TemplateXaml, nameof(MnoStrikeViewModel), "620", "520");
+        string both = string.Format(TemplateXaml, nameof(MnoContactsViewModel), "760", "520") + string.Format(TemplateXaml, nameof(MnoStrikeViewModel), "940", "600");
         return string.Format(Xaml, both);
     }
 

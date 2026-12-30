@@ -124,6 +124,8 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 
 **New to it?** Pick **Tutorial** on GCO's first page. Fourteen short lessons at Souda Bay in Crete teach the clock, sailing, weather, searching, battles, costs, intelligence, air strikes, landings, supply, the land war, the Shipyard and how the war is won. Each lesson opens only the orders it needs, and the enemy waits until you have finished. After that the whole war is yours, as Theatre Commander on Easy. The tutorial has its own saved games, so your careers are not touched. It takes about an hour and a half and needs Dynamic Campaign Mod 1.0.7 or later (`WorldTutorial=0` under `[Runtime]` removes the row).
 
+**Getting to a base.** Press **BASES** in the bottom bar of the campaign map. It lists the bases of your side, each with the ships and squadrons there: your own command first in a Career, then the ones nearest to the middle of the map. Type part of a name, a nation, or "port" or "airfield" to find one, and click its name to open it (Enter opens the first). The map goes to the base as well. On the map itself, click a base to choose it and click it again to open it. This works in every Dynamic Campaign Mod campaign (`BaseList=0` under `[Runtime]` removes it) and needs version 1.0.7 or later.
+
 **How to start it.**
 
 1. Open **Campaigns**.

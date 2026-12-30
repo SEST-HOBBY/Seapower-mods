@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.29.0";
+	internal const string Version = "1.30.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -361,6 +361,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the map says nothing of a struck base (BaseDamage.cs). Any DCM
 			// campaign; view only; binds DCM on its own, never throws into it.
 			if (Policy.TextOption(lines, "BaseDamage", "1") == "1") BaseDamage.Start(assembly);
+			// Default on: BaseList=0 in [Runtime] leaves out the BASES button of
+			// Dynamic Campaign Mod's bottom bar with its list and search, and a
+			// base on the map opens only by a quick double-click (BaseList.cs).
+			// Any DCM campaign; view only; binds DCM on its own.
+			if (Policy.TextOption(lines, "BaseList", "1") == "1") BaseList.Start(assembly);
 			// Default on: PalletStrikes=0 in [Runtime] leaves Dynamic Campaign Mod
 			// reading a missile pallet (Rapid Dragon and MNO's own) as one missile
 			// at the 85 knots it sinks at. On, its strikes fly and count the
@@ -658,6 +663,15 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// nobody has fired are called once in 32 steps (IdleWeapons.cs).
 			// IdleWeapons=0 = each on every step. Never throws.
 			IdleWeapons.Start(Policy.TextOption(lines, "IdleWeapons", "1") == "1");
+			// Default on (30 Dec 2026, play test of 1.2.19): a patch of another mod
+			// that names something this game version does not have, and so throws
+			// on every call, is taken out (BrokenPatches.cs). BrokenPatches=0 leaves
+			// every patch in. Never throws.
+			BrokenPatches.Start(assembly, Policy.TextOption(lines, "BrokenPatches", "1") == "1");
+			// Default on (the same battle, "each second is about 2 real seconds"): a slow frame at normal speed may make
+			// two steps, so that the clock keeps up (ClockCatchUp.cs).
+			// ClockCatchUp=0 = as the game has it. Never throws.
+			ClockCatchUp.Start(assembly, Policy.TextOption(lines, "ClockCatchUp", "2"));
 			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
 			// missiles with a link in flight follow the live contacts of their
 			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0

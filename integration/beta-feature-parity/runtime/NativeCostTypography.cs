@@ -65,7 +65,7 @@ internal static class NativeCostTypography
                 panel.Children.Add(new Border { Child = band, BorderBrush = Ink("#B0B8BC"), BorderThickness = new Thickness(1f), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0f, 10f, 0f, 4f) });
             }
 			TextBlock textBlock = new TextBlock();
-			textBlock.Text = row.Text.TrimStart();
+			textBlock.Text = row.Whole.TrimStart();
 			textBlock.TextWrapping = TextWrapping.Wrap;
 			textBlock.FontSize = 14f;
 			textBlock.FontWeight = FontWeight.Normal;
@@ -99,6 +99,7 @@ internal static class NativeCostTypography
 				textBlock2.Margin = new Thickness(10f, 0f, 0f, 2f);
 				break;
 			case CostLineKind.Section:
+			case CostLineKind.Help:
 				textBlock2.FontSize = 11f;
 				textBlock2.FontWeight = FontWeight.DemiBold;
 				textBlock2.Foreground = Ink("#B6C8D4");

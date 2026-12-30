@@ -33,6 +33,32 @@ static class FormationBoardTests
         { again.Restore(bad); Same(again.Encode(), "shown=63;tiles=detail;back=100", "unreadable settings fall back to the defaults (" + bad + ")"); }
     }
 
+    static void Width()
+    {
+        Same(FormationBoardRules.Widest(400, 400, 400, 2560), 2560f, "a window with a width may be stretched over the whole picture");
+        Same(FormationBoardRules.Widest(900, 2560, 400, 1920), 1920f, "and follows a smaller picture");
+        Same(FormationBoardRules.Widest(float.NaN, 400, 400, 2560), 400f, "a window sized by its contents keeps the game's limit");
+        Same(FormationBoardRules.Widest(400, float.PositiveInfinity, float.PositiveInfinity, 2560), float.PositiveInfinity, "no limit stays no limit");
+        foreach (float none in new[] { 0, 300, float.NaN, float.PositiveInfinity })
+            Same(FormationBoardRules.Widest(400, 400, 400, none), 400f, "a picture without a usable size never narrows it (" + none + ")");
+    }
+
+    static void Follows()
+    {
+        var f = new BoardFollow<string>();
+        Check(!f.Seen(null, false), "nothing selected on the map");
+        Check(f.Seen("Ship", true) && f.Current == "Ship", "a unit selected on the map is picked in the list");
+        Check(!f.Seen("Ship", true), "once, so that picks made after it stay");
+        Check(!f.Seen("Enemy", false) && f.Current == "Enemy", "a contact that is not in the list leaves the picks");
+        Check(f.Seen("Ship", true), "back to the unit");
+        f.Asked("Leader");
+        Check(!f.Seen("Leader", true) && f.Current == "Leader", "a click in the list keeps what it picked, a whole formation too");
+        Check(f.Seen("Wingman", true), "the next map selection is followed again");
+        f.Asked("Wingman");
+        Check(f.Seen("Ship", true) && f.Seen("Wingman", true), "a click on the unit already selected waits for nothing");
+        f.Clear(); Check(f.Current == null && f.Seen("Ship", true), "a new mission starts clean");
+    }
+
     static BoardDrag Drag(int units, Action<Box> change = null)
     {
         var box = new Box { D = new BoardDrag { Units = units, Name = "Alpha", Target = "Bravo" } };
@@ -195,6 +221,10 @@ static class FormationBoardTests
         Check(update != null && !update.IsStatic && update.ReturnType == typeof(void), "the update MNO follows");
         var hook = ui.GetType("Sest.UiFixes.FormationBoard", true).GetMethod("AfterUpdate", All);
         Check(hook.IsStatic && hook.GetParameters().Single().Name == "__instance" && hook.GetParameters()[0].ParameterType == main, "and the hook on it");
+        // The limit is lifted on MaxWidth; the edge drag gives the window its Width.
+        var window = game.GetType("SeapowerUI.Window", true);
+        Check(window.GetProperty("MaxWidth").CanWrite && window.GetProperty("Width").PropertyType == typeof(float), "the width and its limit");
+        Same(game.GetType("SeaPower.UI_Parameters", true).GetProperty("FM_WindowMaxSizeX", All)?.PropertyType, typeof(float), "the game's own limit for this window");
         Check(game.GetType("SeapowerUI.FormationManagerView", true).BaseType.FullName == "Noesis.UserControl", "the game's contents are held by a user control");
     }
 
@@ -207,7 +237,7 @@ static class FormationBoardTests
         };
         try
         {
-            Settings(); Drops(); Text(); Layouts();
+            Settings(); Width(); Follows(); Drops(); Text(); Layouts();
             var ui = Assembly.LoadFrom(args[1]);
             Controls(ui, Assembly.LoadFrom(Path.Combine(args[0], "Noesis.NoesisGUI.dll")));
             References(args[1], args[0]);

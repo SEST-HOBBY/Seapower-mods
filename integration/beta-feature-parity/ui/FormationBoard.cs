@@ -40,6 +40,8 @@ namespace Sest.UiFixes
         static Button ownButton;
         static float nextRefresh;
         static bool settingsLoaded;
+        static GameWindow widened; // The window with a wider limit, the game's limit and the one set here.
+        static float gameWidest, ownWidest;
         // In a desktop window of its own there is nothing of the game behind it.
         internal static bool Popped { get; private set; }
 
@@ -100,6 +102,7 @@ namespace Sest.UiFixes
                 LoadSettings();
                 var window = FindWindow(__instance);
                 if (window == null || !window.IsVisible) return;
+                Widen(window);
                 if (own != null)
                 {
                     if (own.Commit()) { Save(LayoutPath, own.Encode()); wanted = Wanted; if (!wanted) Detach(); }
@@ -136,10 +139,30 @@ namespace Sest.UiFixes
             catch (Exception error) { ContactsFix.Log("MNO Formation Manager layout could not be taken out cleanly: " + error.Message); }
         }
 
+        // MNO's layout and the stock one may be stretched sideways as far as the
+        // game's picture. Group Manager sizes its own layout, and Pop-Out lifts
+        // the limit of a window it has on the desktop: both are left alone.
+        internal static void Widen(GameWindow window)
+        {
+            if (Popped || FormationUiMode.EnhancedChosen || window.Maximized) return;
+            if (!ReferenceEquals(widened, window)) { widened = window; gameWidest = ownWidest = window.MaxWidth; }
+            float now = window.MaxWidth;
+            if (now != ownWidest) gameWidest = now; // Set by someone else since.
+            ownWidest = FormationBoardRules.Widest(window.Width, now, gameWidest, MainGameView.Instance.ActualWidth);
+            if (now != ownWidest) window.MaxWidth = ownWidest;
+        }
+
+        // Before Group Manager takes the window: the game's own limit again.
+        internal static void GameWidth()
+        {
+            var window = widened; widened = null;
+            if (window != null && window.MaxWidth == ownWidest) window.MaxWidth = gameWidest;
+        }
+
         // Mission change: the old view's controls may be gone, so only let go.
         internal static void Clear()
         {
-            view = null; ownButton = null; nextRefresh = 0; orders.Clear();
+            view = null; ownButton = null; widened = null; nextRefresh = 0; orders.Clear();
             FormationBoardView.ClearSession();
         }
 
@@ -187,6 +210,13 @@ namespace Sest.UiFixes
             catch (Exception error) { ContactsFix.Log("Formation layout settings not read; defaults used: " + error.Message); }
         }
 
+        // The window is drawn by MNO's layout, which has a see-through button of its own.
+        internal static bool Draws(GameWindow window) { return view != null && ReferenceEquals(view.Window, window); }
+
+        // One setting for this window, whichever layout it shows (WindowFade.cs).
+        internal static int Background { get { LoadSettings(); return Settings.Background; } }
+        internal static void Fade(bool back) { LoadSettings(); Settings.Fade(back); SaveSettings(); }
+
         internal static void SaveSettings() { Save(SettingsPath, Settings.Encode()); }
 
         static void Save(string path, string text)
@@ -204,6 +234,7 @@ namespace Sest.UiFixes
         static Func<ObjectBase, string> name, order;
         static Func<ObjectBase, float> heading;
         static Func<ObjectBase, bool> emcon, inFormation;
+        static Func<MainGameViewModel, ISelectableObject> onMap;
         static Func<ObjectBase, Order> current;
         static Func<Station, bool> apart;
         // Newer than the game's default version 0.9.3-261116, whose own rule for
@@ -220,6 +251,7 @@ namespace Sest.UiFixes
             emcon = Reactive<ObjectBase, bool>("Emcon");
             inFormation = Reactive<ObjectBase, bool>("InFormation");
             current = Reactive<ObjectBase, Order>("CurrentOrder");
+            onMap = Reactive<MainGameViewModel, ISelectableObject>("SelectedObject");
             apart = Reactive<Station, bool>("UnitActsIndependently");
             parked = Optional<Func<ObjectBase, bool>>(typeof(ObjectBase).GetProperty("IsParkedOnFlightDeck")?.GetGetMethod());
             transient = Optional<Func<Order.Type, bool>>(typeof(Order).GetMethod("IsTransientFlightDeckOrder", new[] { typeof(Order.Type) }));
@@ -249,6 +281,13 @@ namespace Sest.UiFixes
         internal static string OrderText(ObjectBase unit) { return order(unit) ?? ""; }
         internal static float Heading(ObjectBase unit) { return heading(unit); }
         internal static bool Emcon(ObjectBase unit) { return emcon(unit); }
+        // The unit selected in the game: on the map, by a key or by the camera.
+        internal static ObjectBase OnMap(MainGameViewModel main)
+        {
+            if (main.SelectedObject == null) return null;
+            var now = onMap(main);
+            return now as ObjectBase ?? (now as Vehicle)?.Object;
+        }
         internal static bool Apart(Station station) { return apart(station); }
 
         internal static BoardKind Kind(ObjectBase unit)

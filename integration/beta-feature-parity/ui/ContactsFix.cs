@@ -123,6 +123,7 @@ namespace Sest.UiFixes
                 else Log("Contact Log is not loaded: its own fixes are left out, every other part starts.");
                 Timed("formation UI", FormationUiMode.Install);
                 Timed("MNO formation layout", FormationBoard.Install);
+                Timed("see-through windows", WindowFade.Install);
                 Timed("performance", PerformanceReview.Install);
                 Timed("refinements", UiRefinements.Install);
                 Timed("terrain cleanup", TerrainCleanup.Install);

@@ -1,3 +1,36 @@
+MNO 1.2.19 | WHAT CHANGED (Runtime 1.30.0)
+Strike planner (Ctrl+F8): pick your ships and aircraft from a list, or right-click one and
+choose Add to strike. One plan can hold several targets and shows when each unit fires.
+Aircraft in the air that are too far away fly to a launch point, fire on time and go back to
+their route. Aircraft still on deck are listed, but you launch them yourself. A unit you add
+moves from the list to the plan, so the next one is ready to add; take it out and it comes
+back (Already added shows them all). Start begins at once, or choose First order at or Hit at
+and set a time: the plan then waits, and you can still change it. A waiting plan is not kept
+in a saved game.
+The clock of a slow battle at normal speed keeps closer to real time: below 30 frames a second
+the game may make two steps in a frame instead of one. Ships and missiles move as before, each
+frame takes a little longer. ClockCatchUp=0 turns it off.
+A patch of another mod that was made for another game version is taken out when it names
+something this game does not have: such a patch fails on every call. Found on 30 December in
+the new PLA & PLAN & PLAAF AEP, whose Mod Bomb Physics stopped work in every frame of a battle
+on the public beta. The log names each patch taken out. BrokenPatches=0 leaves them in.
+Formation Manager: the window can now be stretched sideways, not only up and down.
+In MNO UI it follows the map: the unit or formation you select there is highlighted in the
+list, and one click in the list selects it on the map (Ctrl+click still picks several).
+Every window with a title bar has the Formation Manager's see-through button: Solid, 75, 50 or
+25 % (right click goes back). Each kind of window remembers its setting.
+Tactical map: hold Shift and drag a box over your missiles in flight (Shift and a click adds
+one or takes it out), then right-click a target to retarget them all. Only missiles that can
+take a new target do. SalvoSelect=0 turns it off.
+F11 in a mission: Compact is now a small panel with each side's total and one amount per
+group. Details is the full list with every item, number and price. F11 on the GCO map has the
+same look on all six pages: cards, headings that open and close, and Compact and Details for
+Combat Costs.
+GCO and every Dynamic Campaign Mod campaign: BASES in the bottom bar lists the bases of your
+side, with a search box. One click on a name opens the base and brings the map to it. On the
+map, clicking a base you have chosen opens it too, without a quick double-click. The tutorial
+shows this way now. BaseList=0 turns it off; needs Dynamic Campaign Mod 1.0.7.
+
 MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
 F11 and the task force debrief show a price for every ship, aircraft and weapon without any
 other mod. Common types have public figures, the rest are rough estimates of MNO's own. If

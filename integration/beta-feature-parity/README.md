@@ -760,6 +760,26 @@ Stock and depots cannot be hit in a battle that is played. View only;
 before the UI library is up. `tests/BaseDamageTests.cs` opens DCM's own report
 window; a save as last argument lists every report, message and base it changes.
 
+`runtime/BaseList.cs` (order, search, words and place in `BaseListRules.cs`) gets the
+player to a base in one step. DCM opens one by a quick double-click on a symbol of
+16 to 21 pixels and takes the symbols off the map when it is zoomed out.
+
+- BASES in the bottom bar, in WEATHER's own style, opens a list of the side's bases
+  with a search box. One click on a name, or Enter for the first, calls DCM's own
+  `CampaignUI.OpenBase`, so what DCM refuses stays refused and a lesson's
+  `note:base:` task is ticked. From far out the map also goes to zoom 6.
+- The lesson's base comes first, then a career's own command, then the nearest to
+  the middle of the map. The list stands above its button, clear of the lesson card.
+- On the map a click on a base that is already chosen opens it. It waits 0.35 s,
+  since the second click of a quick double-click would land in the new window.
+- A lesson's base keeps symbol, name and brackets at every zoom, and BASES is
+  orange until the base was opened.
+- Hangs on `CampaignUI.Frame`, not on `BaseLayer` (see `BaseDamage`). Any DCM
+  campaign; view only; `BaseList=0` leaves it out. DCM 1.0.4 to 1.0.6 have no such
+  bar: it stands down with one log line.
+- `tests/BaseListTests.cs` gathers and searches the list in GCO for both sides. The
+  window and the clicks need the UI library and are only seen in the game.
+
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
 file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the

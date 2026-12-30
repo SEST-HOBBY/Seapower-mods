@@ -69,7 +69,8 @@ namespace Sest.UiFixes
         // Kept while a mission runs, whichever window shows them.
         static readonly HashSet<ObjectBase> selected = new HashSet<ObjectBase>();
         static readonly HashSet<UnitFormation> closed = new HashSet<UnitFormation>();
-        internal static void ClearSession() { selected.Clear(); closed.Clear(); }
+        static readonly BoardFollow<ObjectBase> follow = new BoardFollow<ObjectBase>();
+        internal static void ClearSession() { selected.Clear(); closed.Clear(); follow.Clear(); }
 
         // One entry a drag can start on or drop on.
         abstract class Entry
@@ -128,14 +129,14 @@ namespace Sest.UiFixes
             internal string Name, Types, Moves, States, Mode;
             internal float Width = -1;
             internal bool? Open;
-            internal bool Join, Chosen, SummaryShown = true;
+            internal bool Join, Chosen, OnMap, SummaryShown = true;
             internal BoardKind Kind;
             internal override IEnumerable<ObjectBase> Units { get { return Members; } }
             protected override void Border(FormationBoardView view, bool join) { Join = join; Paint(view); }
             internal void Paint(FormationBoardView view)
             {
-                Root.BorderBrush = Join ? view.drop : Chosen ? view.chosen : view.line;
-                Root.Background = view.card; Head.Background = view.heading;
+                Root.BorderBrush = Join ? view.drop : Chosen || OnMap ? view.chosen : view.line;
+                Root.Background = view.card; Head.Background = Chosen || OnMap ? view.picked : view.heading;
             }
         }
 
@@ -177,7 +178,9 @@ namespace Sest.UiFixes
         string statusText;
         float noticeUntil, nextScroll;
         int budget;
+        ObjectBase reveal; // Selected on the map, to be scrolled to.
 
+        internal GameWindow Window { get { return window; } }
         internal bool Holds(GameWindow other, MainGameViewModel model) { return ReferenceEquals(window, other) && ReferenceEquals(main, model) && ReferenceEquals(window.Content, frame) && ReferenceEquals(frame.Content, host); }
 
         internal static FormationBoardView Attach(GameWindow window, MainGameViewModel main)
@@ -232,7 +235,7 @@ namespace Sest.UiFixes
                 scroll.ScrollToVerticalOffset(Math.Max(0, Math.Min(scroll.VerticalOffset - e.Delta / 3f, scroll.ScrollableHeight)));
                 e.Handled = true; // At either end too, so that the camera does not zoom.
             };
-            list.MouseLeftButtonDown += (s, e) => { if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) return; selected.Clear(); FormationBoard.Ask(() => { }); };
+            list.MouseLeftButtonDown += (s, e) => { if (Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl)) return; FormationBoard.Ask(() => { selected.Clear(); if (follow.Current != null) selected.Add(follow.Current); }); };
             list.DragOver += (s, e) => Over(Near(e), e);
             list.Drop += (s, e) => Dropped(Near(e), e);
             list.DragLeave += (s, e) => Unmark();
@@ -419,6 +422,7 @@ namespace Sest.UiFixes
         internal bool Refresh()
         {
             budget = NewPerRefresh;
+            Follow();
             var settings = FormationBoard.Settings;
             float available = scroll.ViewportWidth > 0 ? scroll.ViewportWidth : scroll.ActualWidth;
             if (!(available > 0)) return false; // Laid out on the next frame.
@@ -480,9 +484,50 @@ namespace Sest.UiFixes
             foreach (var pair in inside) Put(pair.Key.Tiles, pair.Key.Shown, pair.Value);
             foreach (var gone in tiles.Keys.Where(u => !units.Contains(u)).ToList()) tiles.Remove(gone);
 
+            Reveal();
             ShowTools(settings);
             if (held == null && confirmed == null && Time.unscaledTime >= noticeUntil) Say(Idle(units.Count));
             return budget > 0;
+        }
+
+        // The unit selected on the map becomes the one picked here.
+        void Follow()
+        {
+            if (held != null) return;
+            var unit = BoardUnit.OnMap(main);
+            if (!follow.Seen(unit, Listed(unit))) return;
+            selected.Clear(); selected.Add(unit);
+            reveal = unit;
+        }
+
+        bool Listed(ObjectBase unit)
+        {
+            if (!BoardUnit.Alive(unit)) return false;
+            return unit.Formation != null ? main.FormationManager.AllUnits.Contains(unit.Formation)
+                : main.FormationManager.AllUnits.Contains(unit) && BoardUnit.StandsAlone(unit);
+        }
+
+        // Its tile, or the heading of a folded formation. A new control has no
+        // place before the next layout pass: tried again on the next refresh.
+        void Reveal()
+        {
+            if (reveal == null) return;
+            FrameworkElement at = null;
+            if (reveal.Formation != null && cards.TryGetValue(reveal.Formation, out var card) && (closed.Contains(reveal.Formation) || !tiles.ContainsKey(reveal)))
+            { if (shown.Contains(card.Root)) at = card.Head; }
+            else if (tiles.TryGetValue(reveal, out var tile)) at = tile.Root;
+            if (at == null) { if (budget > 0) reveal = null; return; } // Hidden by a filter, or gone.
+            if (!(at.ActualHeight > 0) || !at.IsDescendantOf(list)) return;
+            at.BringIntoView();
+            reveal = null;
+        }
+
+        // Selects a unit in the game, as a click on its map symbol does.
+        void Select(ObjectBase unit)
+        {
+            if (!BoardUnit.Alive(unit)) return;
+            follow.Asked(unit);
+            main.SelectUnitCommand.Execute(unit);
         }
 
         static void Take(WrapPanel panel, List<UIElement> now, List<UIElement> wanted)
@@ -559,7 +604,7 @@ namespace Sest.UiFixes
             };
             var shape = Glyph(tile.Kind, unit);
             if (shape != null) tile.Glyph.Data = shape;
-            Wire(tile, root, () => { if (tile.Unit != null) main.SelectUnitCommand.Execute(tile.Unit); }, () => main.OpenContextMenuCommand.Execute(tile.Unit));
+            Wire(tile, root, () => Select(tile.Unit), () => main.OpenContextMenuCommand.Execute(tile.Unit));
             // The full reading is written when the mouse comes over the tile.
             root.MouseEnter += (s, e) => { if (held == null) root.ToolTip = Reading(tile.Unit); };
             tiles[unit] = tile; tile.Paint(this);
@@ -642,7 +687,7 @@ namespace Sest.UiFixes
                 Title = Part<TextBlock>(root, "Title"), Summary = Part<TextBlock>(root, "Summary"), Motion = Part<TextBlock>(root, "Motion"),
                 State = Part<TextBlock>(root, "State"), Control = Part<Button>(root, "Control"), Tiles = Part<WrapPanel>(root, "Tiles"), Head = Part<Grid>(root, "Head")
             };
-            Wire(card, Part<Grid>(root, "Head"), () => { var leader = formation.LeaderStation?.UnitObject; if (leader != null) main.SelectUnitCommand.Execute(leader); },
+            Wire(card, Part<Grid>(root, "Head"), () => Select(formation.LeaderStation?.UnitObject),
                 () => { if (!formation._isDisbanded) main.OpenContextMenuCommand.Execute(formation); });
             Part<Border>(root, "Open").MouseLeftButtonDown += (s, e) => { FormationBoard.Ask(() => { if (!closed.Remove(formation)) closed.Add(formation); }); e.Handled = true; };
             card.Control.ToolTip = "How the aircraft of this formation act: on their own, following the leader's orders, or all together. Click for the next";
@@ -683,7 +728,8 @@ namespace Sest.UiFixes
                 card.Control.Content = mode;
             }
             bool picked = members.All(selected.Contains);
-            if (card.Chosen != picked) { card.Chosen = picked; card.Paint(this); }
+            bool onMap = follow.Current != null && members.Contains(follow.Current);
+            if (card.Chosen != picked || card.OnMap != onMap) { card.Chosen = picked; card.OnMap = onMap; card.Paint(this); }
         }
 
         // An unnamed formation is known by its leader.
@@ -722,7 +768,7 @@ namespace Sest.UiFixes
                 if (!ReferenceEquals(pressed, entry)) return;
                 pressed = null; e.Handled = true;
                 bool more = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
-                FormationBoard.Ask(() => Pick(entry, more));
+                FormationBoard.Ask(() => { Pick(entry, more); if (!more) go(); });
             };
             grip.MouseRightButtonDown += (s, e) => e.Handled = true;
             grip.MouseRightButtonUp += (s, e) => { FormationBoard.Ask(menu); e.Handled = true; };
@@ -733,9 +779,9 @@ namespace Sest.UiFixes
         static void Pick(Entry entry, bool more)
         {
             var units = entry.Units.ToList();
-            bool all = units.All(selected.Contains), only = all && selected.Count == units.Count;
+            bool off = more && units.All(selected.Contains);
             if (!more) selected.Clear();
-            if (more ? all : only) selected.ExceptWith(units); else selected.UnionWith(units);
+            if (off) selected.ExceptWith(units); else selected.UnionWith(units);
         }
 
         void Begin(Entry entry, FrameworkElement grip)

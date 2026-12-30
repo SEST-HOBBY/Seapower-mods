@@ -8,7 +8,7 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
-# on the report's front page and on the campaign map; missiles dropped in pallets
+# on the report's front page and on the campaign map; the BASES list of the campaign's bottom bar; missiles dropped in pallets
 # in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
 # prices and the points for ships at the start of a Career; GCO's land war
@@ -16,8 +16,8 @@
 # Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
-# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
-# wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
+# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
+# wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the see-through setting of every window, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
 # map symbols), the mission editor's own sea ice and weather and its hangar lists, gridded weather data sets and the sensors' weather in DCM
@@ -96,12 +96,13 @@ t WorldOperationsTests "$here/WorldOperationsTests.cs"
 t WorldBattleFlowTests "$here/WorldBattleFlowTests.cs"
 t LocalWeatherTests "$here/LocalWeatherTests.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t HookTests "$here/HookTests.cs"
-t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRules.cs" "$beta/ui/FormationModeState.cs"
+t FormationBoardTests "$here/FormationBoardTests.cs" "$beta/ui/FormationBoardRules.cs" "$beta/ui/FormationModeState.cs" "$beta/ui/WindowFadeRules.cs"
+t WindowFadeTests "$here/WindowFadeTests.cs" "$beta/ui/WindowFadeRules.cs"
 t UiWithoutContactLogTests "$here/UiWithoutContactLogTests.cs"
 t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
-t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs"
+t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs" "$beta/runtime/PageBoardRules.cs" "$beta/runtime/CostReportLine.cs" "$beta/runtime/CostLineKind.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
 t WorldAirStartTests "$here/WorldAirStartTests.cs"
@@ -142,6 +143,7 @@ csc "${switches[@]}" -target:library "-out:$out/p2027/DynamicCampaignMod.Fork.dl
 t WorldCableTapTests "$here/WorldCableTapTests.cs"
 t PilotRestTests "$here/PilotRestTests.cs"
 t BaseDamageTests "$here/BaseDamageTests.cs"
+t BaseListTests "$here/BaseListTests.cs"
 t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
@@ -156,6 +158,7 @@ t TerrainLookupTests "$here/TerrainLookupTests.cs"
 t BattleProfileTests "$here/BattleProfileTests.cs"
 t ModRepeatsTests "$here/ModRepeatsTests.cs"
 t IdleWeaponsTests "$here/IdleWeaponsTests.cs"
+t ClockCatchUpTests "$here/ClockCatchUpTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t MissileNetworkTests "$here/MissileNetworkTests.cs" "$beta/runtime/MissileNetworkRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
@@ -180,7 +183,8 @@ t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlac
 t EditorHangarListTests "$here/EditorHangarListTests.cs"
 t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
     "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
-t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs"
+t StrikePlanTests "$here/StrikePlanTests.cs" "$beta/runtime/StrikePlanner.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/TacticalRules.cs"
+t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/SalvoSelectRules.cs"
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
@@ -306,6 +310,8 @@ run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.Run
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source"
 run base-damage-in-reports mono "$out/BaseDamageTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run bases-list mono "$out/BaseListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json"
 run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
 run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -322,6 +328,7 @@ run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.Runtime
 run battle-profile mono "$out/BattleProfileTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll 2>/dev/null)
 run idle-weapons mono "$out/IdleWeaponsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run clock-catch-up mono "$out/ClockCatchUpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3784474738/SATCOM.dll" "$ws/3784474738/ExtendedGuidance.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
@@ -341,6 +348,7 @@ run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFi
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 run map-cursor-boxes mono "$out/MapCursorNotesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 # MNO_OTHER_GAME: another build's Seapower-Scripts.dll, to check the same members there.
+run strike-plan mono "$out/StrikePlanTests.exe"
 run mno-own-tools mono "$out/MnoToolsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 # Every [CT] UNREP in the capture; MNO_UNREP adds others (paths with spaces between them).
 unreps=(); for f in "$ws/3817593145/UNREP.dll" "$ws/3864104394/UNREP.dll" ${MNO_UNREP:-}; do [ -f "$f" ] && unreps+=("$f"); done
@@ -377,6 +385,7 @@ echo "Pop-Out Windows under review: $(sha256sum "$workshop/3826396311/SeaPowerPo
 run native-bindings mono "$out/NativeBindingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws"
 run native-plugin-transpilers mono "$out/HookTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll" "$ws"
 run mno-formation-layout mono "$out/FormationBoardTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
+run windows-see-through mono "$out/WindowFadeTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run ui-without-contact-log mono "$out/UiWithoutContactLogTests.exe" "$flat" "$out/SEST.ContactsFix.dll" "$ws"
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"

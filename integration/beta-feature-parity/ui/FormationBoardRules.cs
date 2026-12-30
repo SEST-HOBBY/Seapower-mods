@@ -21,7 +21,6 @@ namespace Sest.UiFixes
         public bool Compact { get; private set; }
         // Percent. Text, symbols and frames stay solid at every step.
         public int Background { get; private set; } = 100;
-        static readonly int[] steps = { 100, 75, 50, 25 };
 
         public bool Shows(BoardKind kind) { return kind == BoardKind.None || (Shown & kind) != 0; }
         public void Toggle(BoardKind kind) { Shown = (Shown ^ kind) & BoardKind.All; }
@@ -29,8 +28,7 @@ namespace Sest.UiFixes
         // The next step, more see-through or (right click) less, round and round.
         public void Fade(bool back = false)
         {
-            int at = Array.IndexOf(steps, Background);
-            Background = steps[(at + (back ? steps.Length - 1 : 1)) % steps.Length];
+            Background = WindowFadeRules.Next(Background, back);
         }
 
         // Right click on a filter: only this kind; the same again: all of them.
@@ -53,10 +51,36 @@ namespace Sest.UiFixes
                 if (key == "tiles") Compact = value == "compact";
                 else if (key == "shown" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int mask) && mask <= (int)BoardKind.All)
                     Shown = (BoardKind)mask;
-                else if (key == "back" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int solid) && Array.IndexOf(steps, solid) >= 0)
+                else if (key == "back" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int solid) && WindowFadeRules.IsStep(solid))
                     Background = solid;
             }
         }
+    }
+
+    // Keeps the layout's picks and the unit selected on the map together. The
+    // game selects one unit at a time: a click on a formation's symbol selects
+    // its leader. A map selection replaces the picks, except when it is only the
+    // answer to a click in this layout, which may have picked a whole formation.
+    public sealed class BoardFollow<T> where T : class
+    {
+        T asked;
+        public T Current { get; private set; }
+
+        // Before the layout selects a unit on the map.
+        public void Asked(T unit) { asked = ReferenceEquals(unit, Current) ? null : unit; }
+
+        // listed: the unit is one the layout shows. An enemy contact or nothing
+        // selected leaves the picks as they are. True: show this unit as picked.
+        public bool Seen(T unit, bool listed)
+        {
+            if (ReferenceEquals(unit, Current)) return false;
+            Current = unit;
+            bool own = unit != null && ReferenceEquals(unit, asked);
+            asked = null;
+            return listed && !own;
+        }
+
+        public void Clear() { asked = Current = null; }
     }
 
     // What is being dragged over what. Counts are of units the board shows.
@@ -128,6 +152,15 @@ namespace Sest.UiFixes
             if (drag.Blocked == null)
                 return BoardPlan.Say(BoardAction.FormUp, "New formation of " + drag.Name, drag.WholeFormations > 0);
             return drag.InFormations > 0 ? BoardPlan.Say(BoardAction.Detach, "Detach " + drag.Name) : BoardPlan.Say(BoardAction.None, drag.Blocked);
+        }
+
+        // The largest width to allow the window. The game stops it at 400
+        // (Settings_UI_Tactical.ini, MaxSize), so a player can only stretch it
+        // up and down. A window without a width of its own takes that of its
+        // contents and keeps the game's limit: dragging an edge gives it one.
+        public static float Widest(float width, float now, float game, float host)
+        {
+            return Finite(width) && width > 0 && Finite(host) && host > game ? host : now;
         }
 
         // As many equal columns of at least the wanted width as fit.
