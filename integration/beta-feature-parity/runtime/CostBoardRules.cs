@@ -151,6 +151,8 @@ internal static class CostBoardRules
         var lines = new List<CostBoardLine>();
         bool battles = sheets.Count > 0 && sheets[0].Key != "live" && !s.Together;
         IEnumerable<CostSheet> shown = s.Together && sheets.Count > 1 ? new[] { Add(sheets) } : sheets;
+        if (sheets.Count == 0)
+            lines.Add(new CostBoardLine { Kind = CostBoardLineKind.Note, Key = "n:none", Text = "No battle fought yet. After each battle, everything fired and lost on both sides is listed here with its price." });
         int at = 0;
         foreach (var sheet in shown)
         {

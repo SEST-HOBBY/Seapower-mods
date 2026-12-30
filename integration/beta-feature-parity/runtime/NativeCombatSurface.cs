@@ -27,7 +27,7 @@ internal static class NativeCombatSurface
 	private static StackPanel summaryPanel;
 
 	private static StackPanel detailPanel;
-    private static StackPanel worldTabs;
+    private static WrapPanel worldTabs;
 
 	private static int renderedRevision = -1;
 
@@ -78,6 +78,12 @@ internal static class NativeCombatSurface
 
 	private static bool boardFailed;
 
+	private static PageBoard page;
+
+	private static bool pageFailed;
+
+	private static readonly HashSet<string> pageTurned = new HashSet<string>(StringComparer.Ordinal);
+
 	private static Exception boardError;
 
 	private static CostBoardSettings boardSettings;
@@ -94,7 +100,7 @@ internal static class NativeCombatSurface
 
 	private static readonly UiStartupGate startup = new UiStartupGate();
 
-	private const string Xaml = "<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' xmlns:local='clr-namespace:SeapowerUI' xmlns:sest='clr-namespace:Sest.RuntimeFixes;assembly=SEST.RuntimeFixes'>\n<DataTemplate DataType='{x:Type sest:CumulativeCombatCostsViewModel}'>\n<local:Window x:Name='SestCostWindow' Header='{Binding Title}' Width='570' Height='560' MinWidth='100' MinHeight='100' X='12' Y='170' AnchorRight='False' AnchorBottom='False' Draggable='True' CanResize='True' HorizontalAlignment='Left' VerticalAlignment='Top' HorizontalContentAlignment='Stretch' VerticalContentAlignment='Stretch' Background='#ED151D24'>\n<Grid Margin='10' Background='#ED151D24'><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>\n<Grid Margin='0,0,0,8'><Grid.ColumnDefinitions><ColumnDefinition Width='Auto'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions><Button x:Name='SestCostMode' Content='{Binding ModeLabel}' ToolTip='{Binding ModeTip}' FontSize='11' Padding='8,2' Margin='0,0,8,0' Focusable='False' VerticalAlignment='Center' Visibility='Collapsed'/><TextBlock Grid.Column='1' Text='{Binding Subtitle}' Foreground='#9BAEBB' FontSize='11' TextWrapping='Wrap' VerticalAlignment='Center'/></Grid>\n<Grid x:Name='SestCostBoard' Grid.Row='2' Grid.RowSpan='2' Visibility='Collapsed'/>\n<StackPanel x:Name='SestWorldTabs' Grid.Row='1' Orientation='Horizontal' Margin='0,0,0,8' Visibility='Collapsed'/>\n<StackPanel x:Name='SestCostSummary' Grid.Row='2' Margin='0,0,0,10'/>\n<ScrollViewer x:Name='SestCostScroll' Grid.Row='3' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' Background='Transparent' CanContentScroll='False'>\n<StackPanel x:Name='SestCostDetails' Margin='0,0,10,0'/></ScrollViewer>\n<TextBlock x:Name='SestCostNotes' Grid.Row='4' Text='{Binding Notes}' Foreground='#A8B6C2' FontSize='11' TextWrapping='Wrap' Margin='0,10,0,0'/>\n</Grid></local:Window></DataTemplate></ResourceDictionary>";
+	private const string Xaml = "<ResourceDictionary xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' xmlns:local='clr-namespace:SeapowerUI' xmlns:sest='clr-namespace:Sest.RuntimeFixes;assembly=SEST.RuntimeFixes'>\n<DataTemplate DataType='{x:Type sest:CumulativeCombatCostsViewModel}'>\n<local:Window x:Name='SestCostWindow' Header='{Binding Title}' Width='570' Height='560' MinWidth='100' MinHeight='100' X='12' Y='170' AnchorRight='False' AnchorBottom='False' Draggable='True' CanResize='True' HorizontalAlignment='Left' VerticalAlignment='Top' HorizontalContentAlignment='Stretch' VerticalContentAlignment='Stretch' Background='#ED151D24'>\n<Border Margin='4' Padding='6' Background='#ED151D24'><Grid><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>\n<Grid Margin='0,0,0,8'><Grid.ColumnDefinitions><ColumnDefinition Width='Auto'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions><Button x:Name='SestCostMode' Content='{Binding ModeLabel}' ToolTip='{Binding ModeTip}' FontSize='11' Padding='8,2' Margin='0,0,8,0' Focusable='False' VerticalAlignment='Center' Visibility='Collapsed'/><TextBlock Grid.Column='1' Text='{Binding Subtitle}' Foreground='#9BAEBB' FontSize='11' TextWrapping='Wrap' VerticalAlignment='Center'/></Grid>\n<Grid x:Name='SestCostBoard' Grid.Row='2' Grid.RowSpan='2' Visibility='Collapsed'/>\n<WrapPanel x:Name='SestWorldTabs' Grid.Row='1' Margin='0,0,0,6' Visibility='Collapsed'/>\n<StackPanel x:Name='SestCostSummary' Grid.Row='2' Margin='0,0,0,10'/>\n<ScrollViewer x:Name='SestCostScroll' Grid.Row='3' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' Background='Transparent' CanContentScroll='False'>\n<StackPanel x:Name='SestCostDetails' Margin='0,0,10,0'/></ScrollViewer>\n<TextBlock x:Name='SestCostNotes' Grid.Row='4' Text='{Binding Notes}' Foreground='#A8B6C2' FontSize='11' TextWrapping='Wrap' Margin='0,10,0,0'/>\n</Grid></Border></local:Window></DataTemplate></ResourceDictionary>";
 
 	internal static bool Ready => startup.Ready && !NoesisTeardown.InProgress;
 
@@ -251,19 +257,24 @@ internal static class NativeCombatSurface
 				}
 				fullState = state;
 				fullPath = path;
-				compactPath = System.IO.Path.Combine(folder, "combat-window-mission-glance.txt");
-				modePath = System.IO.Path.Combine(folder, "combat-window-mission-mode.txt");
+				bool world = WorldOperations.StrategicActive;
+				compactPath = System.IO.Path.Combine(folder, world ? "combat-window-world-glance.txt" : "combat-window-mission-glance.txt");
+				modePath = System.IO.Path.Combine(folder, world ? "combat-window-world-mode.txt" : "combat-window-mission-mode.txt");
 				compactState = CostWindowState.Compact();
-				compactChosen = true;
+				// The GCO map opens the full window: its tabs are there.
+				compactChosen = !world;
 				compactApplied = false;
 				modePending = false;
-				if (live && !WorldOperations.StrategicActive)
+				if (live || world)
 				{
 					try
 					{
 						string olderPath = System.IO.Path.Combine(folder, "combat-window-mission-compact.txt");
-						compactState = CostWindowState.CompactFrom((!File.Exists(compactPath)) ? null : File.ReadAllText(compactPath), (!File.Exists(olderPath)) ? null : File.ReadAllText(olderPath));
-						compactChosen = CostCompactRules.ParseMode((!File.Exists(modePath)) ? null : File.ReadAllText(modePath));
+						compactState = CostWindowState.CompactFrom((!File.Exists(compactPath)) ? null : File.ReadAllText(compactPath), (world || !File.Exists(olderPath)) ? null : File.ReadAllText(olderPath));
+						if (!world || File.Exists(modePath))
+						{
+							compactChosen = CostCompactRules.ParseMode((!File.Exists(modePath)) ? null : File.ReadAllText(modePath));
+						}
 					}
 					catch (Exception error2)
 					{
@@ -291,9 +302,10 @@ internal static class NativeCombatSurface
 				{
 					scroll.ScrollToVerticalOffset(0f);
 					board?.Scroll.ScrollToVerticalOffset(0f);
+					page?.Scroll.ScrollToVerticalOffset(0f);
 				}
 			}
-			bool modeScope = compactScope && live && !WorldOperations.StrategicActive;
+			bool modeScope = WorldOperations.StrategicActive ? (report.World && report.Sheets != null && !boardFailed) : (compactScope && live);
 			if (modePending)
 			{
 				modePending = false;
@@ -345,6 +357,7 @@ internal static class NativeCombatSurface
 				modeButton = null;
 				notesBlock = null;
 				board = null;
+				page = null;
 				boardPlace = null;
 				renderedRevision = -1;
 				onClosed?.Invoke();
@@ -371,7 +384,7 @@ internal static class NativeCombatSurface
 				{
 					throw new MissingMemberException("native cost report text panels");
 				}
-                worldTabs = Walk(NativeCombatSurface.window).OfType<StackPanel>().FirstOrDefault(p => p.Name == "SestWorldTabs");
+                worldTabs = Walk(NativeCombatSurface.window).OfType<WrapPanel>().FirstOrDefault(p => p.Name == "SestWorldTabs");
                 if (worldTabs != null)
                 {
                     worldTabs.Children.Clear();
@@ -379,8 +392,10 @@ internal static class NativeCombatSurface
                     for (int i = 0; i < labels.Length; i++)
                     {
                         int index = i;
-                        var button = new Button { Content = labels[i], Padding = new Thickness(8f, 4f, 8f, 4f), Margin = new Thickness(0f, 0f, 5f, 0f) };
-                        button.Click += (sender, args) => { WorldOperations.SelectTab(index); args.Handled = true; };
+                        // A toggle, as the cost board's: the one that is on is the open page.
+                        var button = ToolUi.Toggle(labels[i], null, index == WorldOperations.Tab, on => { WorldOperations.SelectTab(index); MarkTab(); });
+                        button.Height = 24f;
+                        button.FontSize = 12f;
                         worldTabs.Children.Add(button);
                     }
                 }
@@ -392,6 +407,7 @@ internal static class NativeCombatSurface
 				}
 				boardPlace = Walk(NativeCombatSurface.window).OfType<Grid>().FirstOrDefault((Grid g) => g.Name == "SestCostBoard");
 				board = null;
+				page = null;
 				Bounded(NativeCombatSurface.window);
 				renderedRevision = -1;
 				NativeCombatSurface.window.PreviewMouseWheel += OnWheel;
@@ -424,9 +440,8 @@ internal static class NativeCombatSurface
 			{
 				if (worldTabs != null)
                 {
-                    worldTabs.Visibility = model.World ? Visibility.Visible : Visibility.Collapsed;
-                    for (int i = 0; i < worldTabs.Children.Count; i++)
-                        ((Button)worldTabs.Children[i]).FontWeight = i == WorldOperations.Tab ? FontWeight.Bold : FontWeight.Normal;
+                    worldTabs.Visibility = model.World && !model.Compact ? Visibility.Visible : Visibility.Collapsed;
+                    MarkTab();
                 }
 				if (modeButton != null)
 				{
@@ -460,14 +475,31 @@ internal static class NativeCombatSurface
 		}
 	}
 
-	// Draws the report as the board; false where it stays text.
+	private static void MarkTab()
+	{
+		if (worldTabs == null)
+		{
+			return;
+		}
+		for (int i = 0; i < worldTabs.Children.Count; i++)
+		{
+			((ToggleButton)worldTabs.Children[i]).IsChecked = i == WorldOperations.Tab;
+		}
+	}
+
+	// Draws the report as the board, or a page of the GCO map as its own
+	// (PageBoard); false where it stays text.
 	private static bool Board(CampaignCosts.CostView report, float inside)
 	{
 		if (boardPlace == null)
 		{
 			return false;
 		}
-		bool wanted = !boardFailed && report.Sheets != null && report.Sheets.Count > 0;
+		bool wanted = !boardFailed && report.Sheets != null;
+		if (!wanted && report.World && !pageFailed)
+		{
+			return Page(report, inside);
+		}
 		if (wanted)
 		{
 			try
@@ -480,9 +512,8 @@ internal static class NativeCombatSurface
 						boardSettings = CostBoardSettings.Parse((!File.Exists(file)) ? null : File.ReadAllText(file));
 					}
 					board = new CostBoard(window, boardSettings, SaveBoard, delegate(Exception error) { boardError = error; });
-					boardPlace.Children.Clear();
-					boardPlace.Children.Add(board.Root);
 				}
+				Place(board.Root);
 				if (inside > 60f)
 				{
 					board.Root.HorizontalAlignment = HorizontalAlignment.Left;
@@ -499,6 +530,45 @@ internal static class NativeCombatSurface
 		}
 		ToolUi.Show(boardPlace, wanted);
 		return wanted;
+	}
+
+	private static bool Page(CampaignCosts.CostView report, float inside)
+	{
+		bool drawn = false;
+		try
+		{
+			if (page == null)
+			{
+				page = new PageBoard(window, pageTurned, delegate { nextLayout = 0.0; });
+			}
+			Place(page.Root);
+			if (inside > 60f)
+			{
+				page.Root.HorizontalAlignment = HorizontalAlignment.Left;
+				page.Root.Width = inside;
+			}
+			page.Show(report, inside);
+			drawn = true;
+		}
+		catch (Exception error)
+		{
+			page = null;
+			pageFailed = true;
+			renderedRevision = -1;
+			Api.LogFailure("the campaign pages stopped being drawn as cards; the window shows their text", error);
+		}
+		ToolUi.Show(boardPlace, drawn);
+		return drawn;
+	}
+
+	private static void Place(FrameworkElement content)
+	{
+		if (boardPlace.Children.Count == 1 && object.ReferenceEquals(boardPlace.Children[0], content))
+		{
+			return;
+		}
+		boardPlace.Children.Clear();
+		boardPlace.Children.Add(content);
 	}
 
 	private static void DropBoard(Exception error)
@@ -567,7 +637,7 @@ internal static class NativeCombatSurface
 
 	private static void OnWheel(object sender, MouseWheelEventArgs e)
 	{
-		ScrollViewer area = (board != null && boardPlace != null && boardPlace.Visibility == Visibility.Visible) ? board.Scroll : scroll;
+		ScrollViewer area = (boardPlace == null || boardPlace.Visibility != Visibility.Visible || boardPlace.Children.Count == 0) ? scroll : (page != null && object.ReferenceEquals(boardPlace.Children[0], page.Root)) ? page.Scroll : (board != null) ? board.Scroll : scroll;
 		if (area != null)
 		{
 			ToolUi.Wheel(area, e);
@@ -728,6 +798,7 @@ internal static class NativeCombatSurface
 				modeButton = null;
 				notesBlock = null;
 				board = null;
+				page = null;
 				boardPlace = null;
 				renderedRevision = -1;
 			}
@@ -750,6 +821,7 @@ internal static class NativeCombatSurface
 		modeButton = null;
 		notesBlock = null;
 		board = null;
+		page = null;
 		boardPlace = null;
 		renderedRevision = -1;
 	}
