@@ -33,8 +33,9 @@ internal sealed class StrikeScreen
 {
     internal readonly List<StrikeCard> Cards = new List<StrikeCard>();
     internal readonly List<StrikeRow> Units = new List<StrikeRow>(), Plan = new List<StrikeRow>();
-    internal bool Ships = true, Subs = true, Air = true, Deck = true, ReachOnly, InTurn, AtOnce = true, Running, CanClear, Aimed;
-    internal string UnitsHint = "", PlanHint = "", Apart = "", Lead = "", Middle = "", End = "", Status = "", Note = "";
+    internal bool Ships = true, Subs = true, Air = true, Deck = true, ReachOnly, InTurn, AtOnce = true, Running, CanClear, Aimed, Added;
+    internal StrikeStart Timing;
+    internal string UnitsHint = "", PlanHint = "", Apart = "", When = "", Middle = "", End = "", Status = "", Note = "";
 }
 
 // The window's content: targets along the top, the player's units on the left,
@@ -51,7 +52,7 @@ internal sealed class StrikePanel
         "<StackPanel Margin='5,3,5,2'><TextBlock Text='Your units' FontSize='13'" + HighBrush + "/><WrapPanel Name='Filters' Margin='0,2,0,0'/></StackPanel>" +
         "<ScrollViewer Name='UnitScroll' Grid.Row='1' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'><StackPanel Margin='4,0,4,4'><StackPanel Name='Units'/><TextBlock Name='UnitsHint' FontSize='11' TextWrapping='Wrap' Margin='3,6'" + TextBrush + "/></StackPanel></ScrollViewer></Grid></Border>" +
         "<Grid Grid.Column='1'><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>" +
-        "<StackPanel Margin='5,3,5,2'><TextBlock Text='The plan' FontSize='13'" + HighBrush + "/><WrapPanel Name='Timing' Margin='0,2,0,0'/></StackPanel>" +
+        "<StackPanel Margin='5,3,5,2'><TextBlock Text='The plan' FontSize='13'" + HighBrush + "/><WrapPanel Name='Timing' Margin='0,2,0,0'/><WrapPanel Name='When' Margin='0,2,0,0'/></StackPanel>" +
         "<ScrollViewer Name='PlanScroll' Grid.Row='1' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'><StackPanel Margin='4,0,4,4'>" +
         "<StackPanel Name='Plan'/><TextBlock Name='PlanHint' FontSize='11' TextWrapping='Wrap' Margin='3,6'" + TextBrush + "/></StackPanel></ScrollViewer>" +
         "<StackPanel Name='Legend' Grid.Row='2' Margin='7,2,7,4'><Grid><TextBlock Text='now' FontSize='10' HorizontalAlignment='Left'" + TextBrush + "/><TextBlock Name='Middle' FontSize='10' HorizontalAlignment='Center'" + TextBrush + "/><TextBlock Name='End' FontSize='10' HorizontalAlignment='Right'" + TextBrush + "/></Grid><WrapPanel Name='Key'/></StackPanel></Grid></Grid>" +
@@ -91,9 +92,9 @@ internal sealed class StrikePanel
     internal readonly Grid Root;
     private readonly Action<string, object> ask;
     private readonly WrapPanel targets;
-    private readonly StackPanel unitPanel, planPanel, legend, apartKeys;
-    private readonly TextBlock unitsHint, planHint, middle, end, status, note, apart, lead;
-    private readonly ToggleButton ships, subs, air, deck, reachOnly, together, turn, atOnce;
+    private readonly StackPanel unitPanel, planPanel, legend, apartKeys, whenKeys;
+    private readonly TextBlock unitsHint, planHint, middle, end, status, note, apart, when;
+    private readonly ToggleButton ships, subs, air, deck, reachOnly, added, together, turn, atOnce, now, begin, hit;
     private readonly Button addTarget, clear, go;
     private readonly List<CardView> cards = new List<CardView>();
     private readonly List<RowView> units = new List<RowView>(), plan = new List<RowView>();
@@ -129,6 +130,7 @@ internal sealed class StrikePanel
         filters.Children.Add(air = Switch("Aircraft", "Aircraft and helicopters in the air", "air"));
         filters.Children.Add(deck = Switch("On deck", "What waits on your carriers, ships and airfields", "deck"));
         filters.Children.Add(reachOnly = Switch("Can take part", "Leave out units that cannot reach the target or have no weapon for it", "reach"));
+        filters.Children.Add(added = Switch("Already added", "Also list units that are in the plan for this target, to give them a second weapon", "added"));
         filters.Children.Add(Key("+ Selected unit", "Add your own unit that is selected on the map", "selected"));
 
         var timing = ToolUi.Find<WrapPanel>(Root, "Timing");
@@ -140,9 +142,15 @@ internal sealed class StrikePanel
         apartKeys.Children.Add(Key("-", "5 seconds less between arrivals", "apart-"));
         apartKeys.Children.Add(Key("+", "5 seconds more between arrivals", "apart+"));
         timing.Children.Add(apartKeys);
-        timing.Children.Add(lead = ToolUi.Parse<TextBlock>(LabelXaml));
-        timing.Children.Add(Key("-", "Start 5 seconds sooner", "lead-"));
-        timing.Children.Add(Key("+", "Start 5 seconds later", "lead+"));
+        var start = ToolUi.Find<WrapPanel>(Root, "When");
+        start.Children.Add(now = Switch("Start now", "The first order goes out when you press Start", "now"));
+        start.Children.Add(begin = Switch("First order at", "Press Start and the plan waits: its first order goes out at the time you set", "begin"));
+        start.Children.Add(hit = Switch("Hit at", "Press Start and the plan waits: the weapons arrive at the time you set", "hit"));
+        whenKeys = new StackPanel { Orientation = Orientation.Horizontal };
+        whenKeys.Children.Add(when = ToolUi.Parse<TextBlock>(LabelXaml));
+        foreach (int m in new[] { 60, 10, 1 }) whenKeys.Children.Add(Step("-", m, "earlier"));
+        foreach (int m in new[] { 1, 10, 60 }) whenKeys.Children.Add(Step("+", m, "later"));
+        start.Children.Add(whenKeys);
 
         var key = ToolUi.Find<WrapPanel>(Root, "Key");
         for (int i = 0; i < BarNames.Length; i++)
@@ -160,16 +168,18 @@ internal sealed class StrikePanel
     }
 
     private Button Key(string text, string tip, string verb) => ToolUi.Button(text, tip, () => ask(verb, null));
+    private Button Step(string sign, int minutes, string way) => ToolUi.Button(sign + (minutes == 60 ? "1 h" : minutes.ToString()), (minutes == 60 ? "One hour " : minutes == 1 ? "One minute " : minutes + " minutes ") + way, () => ask(way, minutes));
     private ToggleButton Switch(string text, string tip, string verb) => ToolUi.Toggle(text, tip, false, on => ask(verb, null));
     private static void Check(ToggleButton b, bool on) { if (b.IsChecked != on) b.IsChecked = on; }
 
     internal void Draw(StrikeScreen s)
     {
-        Check(ships, s.Ships); Check(subs, s.Subs); Check(air, s.Air); Check(deck, s.Deck); Check(reachOnly, s.ReachOnly);
+        Check(ships, s.Ships); Check(subs, s.Subs); Check(air, s.Air); Check(deck, s.Deck); Check(reachOnly, s.ReachOnly); Check(added, s.Added);
         Check(together, !s.InTurn); Check(turn, s.InTurn); Check(atOnce, s.AtOnce);
+        Check(now, s.Timing == StrikeStart.Now); Check(begin, s.Timing == StrikeStart.Begin); Check(hit, s.Timing == StrikeStart.Hit);
         ToolUi.Show(atOnce, s.Cards.Count > 1);
         ToolUi.Show(apartKeys, s.InTurn);
-        ToolUi.Set(apart, s.Apart); ToolUi.Set(lead, s.Lead);
+        ToolUi.Set(apart, s.Apart); ToolUi.Set(when, s.When); ToolUi.Show(whenKeys, s.When.Length > 0);
 
         while (cards.Count < s.Cards.Count) { var c = NewCard(); targets.Children.Insert(cards.Count, c.Root); cards.Add(c); }
         for (int i = 0; i < cards.Count; i++)
@@ -190,7 +200,7 @@ internal sealed class StrikePanel
         Rows(plan, planPanel, s.Plan, true);
         ToolUi.Set(unitsHint, s.UnitsHint); ToolUi.Show(unitsHint, s.UnitsHint.Length > 0);
         ToolUi.Set(planHint, s.PlanHint); ToolUi.Show(planHint, s.PlanHint.Length > 0);
-        ToolUi.Show(legend, s.Plan.Count > 0);
+        ToolUi.Show(legend, s.End.Length > 0);
         ToolUi.Set(middle, s.Middle); ToolUi.Set(end, s.End);
         ToolUi.Set(status, s.Status);
         ToolUi.Set(note, s.Note); ToolUi.Show(note, s.Note.Length > 0);

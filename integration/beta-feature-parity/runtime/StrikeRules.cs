@@ -3,13 +3,17 @@ using System.Collections.Generic;
 
 namespace Sest.RuntimeFixes;
 
+// When a plan begins: with Start, or with its first order or its hit at a set time.
+internal enum StrikeStart { Now, Begin, Hit }
+
 internal enum StrikeState { Planned, Waiting, Flying, Ordered, Firing, Away, NotFired, OutOfRange, LeftOut }
 
 // The timing of the strike planner (no game types). Times are the mission's own
 // seconds, so a pause or a faster clock changes nothing.
 internal static class StrikeRules
 {
-    internal const double DefaultLead = 5, MaxLead = 600, MaxSpacing = 300;
+    internal const double Lead = 5, MaxSpacing = 300;
+    internal const double BeginAhead = 300, HitAhead = 900, HitSpare = 60, MostAhead = 86400 - 600;    // a set time shows as hours and minutes, so less than a day
     internal const double RangeGrace = 60;      // how long a round out of range waits before it is given up
 
     // When each round arrives after the first: 0 for all together, else in the
@@ -28,6 +32,27 @@ internal static class StrikeRules
             if (double.IsNaN(t) || x > t) t = x;
         }
         return t;
+    }
+
+    // ---- A plan for later. `clock` is the time of day the game shows, in seconds.
+
+    // From now to the next whole minute of that clock at least `ahead` away.
+    internal static double WholeMinute(double clock, double ahead) => Math.Ceiling((clock + ahead) / 60 - 1e-6) * 60 - clock;
+
+    // The set time moved by some minutes: whole minutes, never in the past, less than a day ahead.
+    internal static double Moved(double at, int minutes, double now, double clock)
+    {
+        double x = at + minutes * 60;
+        return x <= now ? now + WholeMinute(clock, 1) : x > now + MostAhead ? at : x;
+    }
+
+    // "14:35", the time of day `ahead` seconds from now.
+    internal static string TimeOfDay(double clock, double ahead)
+    {
+        double m = Math.Floor((clock + ahead + 30) / 60) % 1440;
+        if (double.IsNaN(m) || double.IsInfinity(m)) return "?";
+        int n = (int)(m < 0 ? m + 1440 : m);
+        return (n / 60).ToString("00") + ":" + (n % 60).ToString("00");
     }
 
     internal static double OrderAt(double arrival, double offset, double flight) => arrival + offset - flight;

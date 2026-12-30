@@ -2,10 +2,15 @@ MNO 1.2.19 | WHAT CHANGED (Runtime 1.30.0)
 Strike planner (Ctrl+F8): pick your ships and aircraft from a list, or right-click one and
 choose Add to strike. One plan can hold several targets and shows when each unit fires.
 Aircraft in the air that are too far away fly to a launch point, fire on time and go back to
-their route. Aircraft still on deck are listed, but you launch them yourself.
+their route. Aircraft still on deck are listed, but you launch them yourself. A unit you add
+moves from the list to the plan, so the next one is ready to add; take it out and it comes
+back (Already added shows them all). Start begins at once, or choose First order at or Hit at
+and set a time: the plan then waits, and you can still change it. A waiting plan is not kept
+in a saved game.
 The clock of a slow battle at normal speed keeps closer to real time: below 30 frames a second
 the game may make two steps in a frame instead of one. Ships and missiles move as before, each
 frame takes a little longer. ClockCatchUp=0 turns it off.
+Formation Manager: the window can now be stretched sideways, not only up and down.
 
 MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
 F11 and the task force debrief show a price for every ship, aircraft and weapon without any

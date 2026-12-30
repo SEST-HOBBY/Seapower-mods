@@ -114,6 +114,13 @@ namespace Sest.RuntimeFixes
         internal static void Do(string what) => typeof(StrikePlanner).GetMethod(what, BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
         internal static void Rounds(ObjectBase u, int by) => Shots(legs.Where(l => l.Shooter == u).ToList(), by);
         internal static void Order(bool turn, bool once) { inTurn = turn; atOnce = once; }
+        internal static bool Armed => armed;
+        internal static double SetAt => setAt;
+        internal static double Arrival => aims[0].Arrival;
+        internal static void When(StrikeStart how, double at = double.NaN) { Timed(how, Mission % 86400); if (!double.IsNaN(at)) setAt = at; }
+        internal static void Move(int minutes) => Shift(minutes, Mission % 86400);
+        internal static bool Has(ObjectBase u) => Inside(u);
+        internal static void Out(ObjectBase u) => Remove(legs.Where(l => l.Shooter == u).ToList());
         internal static string States => string.Join(" ", legs.Select(l => l.State));
     }
 }
@@ -181,8 +188,8 @@ static class StrikePlanTests
 
     static void Main()
     {
-        ShipAndAircraft(); Wingman(); Flight(); TwoTargets(); InTurn(); Stopped(); TakenOver(); TargetGone(); Guided(); NoTargetYet(); Drifts(); Fast();
-        Console.WriteLine("Strike planner's plan: " + checks + " checks passed in a stand-in world (hits together, launch points, old routes and formations back, stop, player's own orders); not the game.");
+        ShipAndAircraft(); Wingman(); Flight(); TwoTargets(); InTurn(); Stopped(); TakenOver(); TargetGone(); Guided(); NoTargetYet(); Drifts(); Fast(); BeginLater(); HitLater(); TooSoon(); Armed(); Moving();
+        Console.WriteLine("Strike planner's plan: " + checks + " checks passed in a stand-in world (hits together, launch points, set times, old routes and formations back, stop, player's own orders); not the game.");
     }
 
     static void ShipAndAircraft()
@@ -312,6 +319,77 @@ static class StrikePlanTests
         var far = Unit("ship", 0, -90, 0, 0, false, "long"); var jet = Unit("jet", 0, 150, 180, 450, true, "short"); var enemy = Enemy("enemy", 0, 200);
         StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { far, jet }); Start(); Run(5000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
         Check(shots.Count == 2 && Math.Abs(First(far, enemy) - First(jet, enemy)) < 60, "came back in time, " + (First(jet, enemy) - First(far, enemy)) + " s apart");
+    }
+
+    static void Plan(ObjectBase enemy, params ObjectBase[] units) { StrikePlanner.Plan(enemy); StrikePlanner.Join(units); StrikePlanner.Tick(0); }
+
+    // The first order goes out at the set time, and all still arrive together.
+    static void BeginLater()
+    {
+        New();
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var other = Unit("other", 0, 100, 0, 0, false, "long"); var enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, ship, other); StrikePlanner.When(StrikeStart.Begin, 2800); Start();
+        Check(StrikePlanner.Armed && !StrikePlanner.Running, "waits for its time");
+        Run(1700); Check(shots.Count == 0 && ship._currentEngageTasks.Count == 0 && StrikePlanner.Armed, "nothing before its time");
+        Run(6000, () => !StrikePlanner.Running && !StrikePlanner.Armed);
+        Check(shots.Count == 2 && Math.Abs(shots.Min(s => s.Fired) - 2801) < 3, "first shot at the set time: " + shots.Min(s => s.Fired));
+        Check(Math.Abs(First(ship, enemy) - First(other, enemy)) < 5, "together");
+    }
+
+    // The hit comes at the set time, the aircraft leaves for it by itself.
+    static void HitLater()
+    {
+        foreach (double knots in new[] { 0.0, 25 }) foreach (double by in new[] { 0.5, 2 })
+        {
+            New(); step = by;
+            var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var jet = Unit("jet", -40, -60, 90, 450, true, "short");
+            jet.Route.Add(new WaypointData { _geoposition = new GeoPosition { _longitude = 2000, _latitude = -60 }, wpName = "patrol" });
+            var enemy = Enemy("enemy", 20, 180, 90, knots);
+            Plan(enemy, ship, jet); StrikePlanner.When(StrikeStart.Hit, 5000); Start();
+            Check(StrikePlanner.Armed, "waits"); Run(300); Check(StrikePlanner.Armed && jet.Route.Single().wpName == "patrol", "the aircraft flies on until it has to leave");
+            Run(9000, () => !StrikePlanner.Running && !StrikePlanner.Armed && StrikePlanner.Trips == 0);
+            Check(shots.Count == 2 && Math.Abs(First(ship, enemy) - 5000) < 12 && Math.Abs(First(jet, enemy) - 5000) < 30, "hits at the set time: ship " + First(ship, enemy) + ", aircraft " + First(jet, enemy) + ", target " + knots + " kt, step " + by);
+            Check(jet.Route.Single().wpName == "patrol", "and goes back to its route");
+        }
+    }
+
+    // A set time that cannot be met, or has passed: it begins at once.
+    static void TooSoon()
+    {
+        New();
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, ship); StrikePlanner.When(StrikeStart.Hit, 1300); Start(); Run(3); Check(shots.Count == 1 && shots[0].Fired < 1004, "begins at once");
+        New(); ship = Unit("ship", 0, 0, 0, 0, false, "long"); enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, ship); StrikePlanner.When(StrikeStart.Begin, 900); Start(); Check(StrikePlanner.Running && !StrikePlanner.Armed, "the time has passed");
+    }
+
+    // While it waits the plan can be changed: another unit, one out, stopped.
+    static void Armed()
+    {
+        New();
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var other = Unit("other", 0, 100, 0, 0, false, "long"); var far = Unit("far", 0, -110, 0, 40, false, "long"); var enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, ship); Check(StrikePlanner.Has(ship) && !StrikePlanner.Has(other), "in the plan, so off the list");
+        StrikePlanner.When(StrikeStart.Begin, 3000); Start(); Run(60);
+        StrikePlanner.Join(new[] { other, far }); Run(1); Check(StrikePlanner.Armed && StrikePlanner.Has(other) && StrikePlanner.States == "Planned Planned Planned", "added while it waits");
+        StrikePlanner.Out(ship); Check(!StrikePlanner.Has(ship) && StrikePlanner.Armed, "taken out, so back on the list");
+        Run(8000, () => !StrikePlanner.Running && !StrikePlanner.Armed);
+        Check(shots.Count == 2 && shots.All(s => s.From != ship) && !double.IsNaN(First(far, enemy)), "the one that came into range meanwhile fires too");
+        New(); ship = Unit("ship", 0, 0, 0, 0, false, "long"); enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, ship); StrikePlanner.When(StrikeStart.Begin, 2000); Start(); StrikePlanner.Do("Stop"); Run(3000); Check(shots.Count == 0 && StrikePlanner.States == "Planned" && !StrikePlanner.Armed, "stopped, plan kept");
+        Start(); Check(StrikePlanner.Running, "Start after the time goes at once");
+        New(); ship = Unit("ship", 0, 0, 0, 0, false, "long"); enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, ship); StrikePlanner.When(StrikeStart.Begin, 2000); Start(); enemy.Dead = true; Run(5); Check(!StrikePlanner.Armed && StrikePlanner.Message.Contains("gone") && StrikePlanner.Message.Contains("stopped"), "target gone while it waits");
+    }
+
+    // The proposed times lie on whole minutes and can be met.
+    static void Moving()
+    {
+        New(1007);
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.When(StrikeStart.Begin); Check(StrikePlanner.SetAt == 1320, "five minutes on, whole minute: " + StrikePlanner.SetAt);
+        StrikePlanner.Move(10); Check(StrikePlanner.SetAt == 1920, "ten later"); StrikePlanner.Move(-60); Check(StrikePlanner.SetAt == 1020, "not in the past");
+        Plan(enemy, ship); StrikePlanner.When(StrikeStart.Hit); Check(StrikePlanner.SetAt % 60 == 0 && StrikePlanner.Arrival == StrikePlanner.SetAt, "a hit that can be met");
+        StrikePlanner.When(StrikeStart.Now); Check(StrikePlanner.Arrival < 1007 + 5 + 1441, "back to now");
     }
 
     // Time warp: two seconds of the mission a frame.

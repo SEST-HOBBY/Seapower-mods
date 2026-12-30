@@ -66,7 +66,12 @@ internal static partial class StrikePlanner
     }
 
     private static bool open, running, inTurn, atOnce = true, dirty;
-    private static double lead = StrikeRules.DefaultLead, spacing = 10, nextCheck, nextOffer;
+    // Armed: Start was pressed for a later time. The plan can still be changed;
+    // it runs once the time of its first order has come.
+    private static bool armed;
+    private static StrikeStart timing;
+    private static double setAt;        // the set time of the first order or of the hit
+    private static double spacing = 10, nextCheck, nextOffer;
     private static readonly List<Aim> aims = new List<Aim>();
     private static Aim aim;             // the one the unit list answers for
     private static readonly List<Leg> legs = new List<Leg>();
@@ -86,7 +91,7 @@ internal static partial class StrikePlanner
 
     internal static void Reset()
     {
-        open = running = false; aim = null; aims.Clear(); legs.Clear(); trips.Clear(); wanted.Clear(); asked = null; message = ""; nextCheck = 0;
+        open = running = armed = false; timing = StrikeStart.Now; aim = null; aims.Clear(); legs.Clear(); trips.Clear(); wanted.Clear(); asked = null; message = ""; nextCheck = 0;
         Forget();
         window.Close();
     }
@@ -148,6 +153,11 @@ internal static partial class StrikePlanner
         u.getAmmunitionAmountByName(ammoId) - legs.Where(l => !ReferenceEquals(l, but) && ReferenceEquals(l.Shooter, u) && l.AmmoId == ammoId && !StrikeRules.Done(l.State)).Sum(l => l.Shots);
 
     private static bool Planned(ObjectBase u, string ammoId) => legs.Any(l => ReferenceEquals(l.Aim, aim) && ReferenceEquals(l.Shooter, u) && l.AmmoId == ammoId && !StrikeRules.Done(l.State));
+
+    // In the plan for the chosen target, with whatever weapon.
+    private static bool Inside(ObjectBase u) => aim == null ? wanted.Contains(u) : legs.Any(l => ReferenceEquals(l.Aim, aim) && ReferenceEquals(l.Shooter, u) && !StrikeRules.Done(l.State));
+
+    private static int Taken(ObjectBase u, string ammoId) => legs.Where(l => ReferenceEquals(l.Shooter, u) && l.AmmoId == ammoId && !StrikeRules.Done(l.State)).Sum(l => l.Shots);
 
     private static bool Add(ReachRow r)
     {
@@ -231,7 +241,7 @@ internal static partial class StrikePlanner
         asked = null;
         ask?.Invoke();
         // A running plan goes on with the window closed.
-        if ((aims.Count > 0 || trips.Count > 0) && (Mission >= nextCheck || Mission < nextCheck - 5))
+        if ((aims.Count > 0 || trips.Count > 0 || armed) && (Mission >= nextCheck || Mission < nextCheck - 5))
         {
             nextCheck = Mission + 0.5;
             Check();
@@ -273,12 +283,18 @@ internal static partial class StrikePlanner
             if (legs.All(l => StrikeRules.Done(l.State)))
             {
                 running = false;
+                timing = StrikeStart.Now;
                 foreach (var a in aims.Where(a => a.Gone).ToList()) aims.Remove(a);
                 if (aim != null && aim.Gone) { aim = null; Choose(aims.FirstOrDefault()); }
                 Say(legs.All(l => l.State == StrikeState.Away) ? "All orders carried out." : "Finished; some orders were not carried out.");
             }
         }
-        else Schedule(Mission);
+        else
+        {
+            Schedule(Mission);
+            if (armed && legs.Count == 0) { armed = false; Say((message.Length > 0 ? message + " " : "") + "Nothing is left in the plan, so it was stopped."); }
+            else if (armed && Due()) Launch();
+        }
         foreach (var t in trips.ToList()) if (Over(t)) { trips.Remove(t); GoHome(t); }
     }
 
@@ -328,7 +344,8 @@ internal static partial class StrikePlanner
         double Soonest(Func<Leg, bool> which)
         {
             var at = Enumerable.Range(0, legs.Count).Where(i => Counts(legs[i]) && which(legs[i])).ToList();
-            return StrikeRules.Arrival(t, at.Select(i => legs[i].Need).ToList(), at.Select(i => offsets[i]).ToList(), lead);
+            double x = StrikeRules.Arrival(timing == StrikeStart.Begin ? Math.Max(t, setAt) : t, at.Select(i => legs[i].Need).ToList(), at.Select(i => offsets[i]).ToList(), timing == StrikeStart.Now ? StrikeRules.Lead : 0);
+            return timing == StrikeStart.Hit ? Math.Max(x, setAt) : x;       // NaN stays NaN
         }
         double all = atOnce ? Soonest(l => true) : double.NaN;
         foreach (var a in aims) a.Arrival = atOnce ? all : Soonest(l => ReferenceEquals(l.Aim, a));
@@ -341,7 +358,27 @@ internal static partial class StrikePlanner
         if (running) return;
         if (aims.Count == 0) { Say("Choose a target first."); return; }
         if (legs.Count == 0) { Say("Add at least one of your units."); return; }
-        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; Look(l); }
+        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; }
+        if (timing != StrikeStart.Now && setAt > Mission)
+        {
+            foreach (var l in legs) Look(l);
+            Schedule(Mission);
+            armed = true;
+            nextCheck = 0;
+            Say("");
+            return;
+        }
+        Launch();
+    }
+
+    // The first of its orders is due. A set hit gets the usual few seconds more,
+    // as the last look at a unit may be that old.
+    private static bool Due() => Mission >= setAt || timing == StrikeStart.Hit && legs.Any(l => Counts(l) && l.Hit - l.Need <= Mission + StrikeRules.Lead);
+
+    private static void Launch()
+    {
+        armed = false;
+        foreach (var l in legs) Look(l);
         int ready = legs.Count(l => l.Ready && l.State == StrikeState.Planned);
         if (ready == 0) { Say("None of these units can take part now: " + (legs[0].Issue.Length > 0 ? legs[0].Issue : "out of range") + "."); return; }
         Schedule(Mission);
@@ -354,6 +391,7 @@ internal static partial class StrikePlanner
     // Stop gives no more orders and takes back those of which nothing has fired.
     private static void Stop()
     {
+        if (armed) { armed = false; Say("Stopped. The plan is still here."); return; }
         if (!running) return;
         foreach (var l in legs) Recall(l);
         running = false;
@@ -366,6 +404,32 @@ internal static partial class StrikePlanner
         if (l.State == StrikeState.Ordered && l.Task != null && TacticalPicture.Alive(l.Shooter)) l.Shooter.RemoveEngageTask(l.Task);
         if (l.Open || l.State == StrikeState.Ordered) { l.State = StrikeState.NotFired; l.Issue = "stopped"; }
         if (StrikeRules.Done(l.State) && double.IsNaN(l.DoneAt)) l.DoneAt = l.State == StrikeState.Away ? Mission : double.NegativeInfinity;
+    }
+
+    // ---- A plan for later.
+
+    // Another way of timing. A first proposal: orders in five minutes, or a hit
+    // a little after the soonest there can be; on a whole minute of the clock.
+    private static void Timed(StrikeStart how, double clock)
+    {
+        if (running || timing == how) return;
+        message = armed ? "Stopped. Press Start again for the new time." : "";
+        armed = false;
+        timing = StrikeStart.Now;
+        Schedule(Mission);
+        double soon = aims.Select(a => a.Arrival).Where(x => !double.IsNaN(x)).DefaultIfEmpty(double.NaN).Max();
+        timing = how;
+        setAt = Mission + StrikeRules.WholeMinute(clock, how == StrikeStart.Begin ? StrikeRules.BeginAhead : double.IsNaN(soon) ? StrikeRules.HitAhead : soon - Mission + StrikeRules.HitSpare);
+        Schedule(Mission);
+        dirty = true;
+    }
+
+    private static void Shift(int minutes, double clock)
+    {
+        if (running || timing == StrikeStart.Now) return;
+        setAt = StrikeRules.Moved(setAt, minutes, Mission, clock);
+        Schedule(Mission);
+        dirty = true;
     }
 
     private static void Remove(List<Leg> which)

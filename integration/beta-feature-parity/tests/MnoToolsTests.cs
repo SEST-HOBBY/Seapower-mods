@@ -122,6 +122,9 @@ static class MnoToolsTests
         Check(double.IsNaN(StrikeRules.Arrival(0, new double[0], new double[0], 5)) && double.IsNaN(StrikeRules.Arrival(0, new[] { double.NaN }, new double[1], 5)), "nothing to time");
         Check(StrikeRules.After(true, 0, 2) == StrikeState.Ordered && StrikeRules.After(true, 1, 2) == StrikeState.Firing && StrikeRules.After(false, 1, 2) == StrikeState.Away && StrikeRules.After(true, 2, 2) == StrikeState.Away && StrikeRules.After(false, 0, 2) == StrikeState.NotFired, "what became of an order");
         Check(StrikeRules.Text(StrikeState.Waiting, 65, 0, 2, 0) == "fires in 1:05" && StrikeRules.Text(StrikeState.Away, 0, 1, 2, 0) == "1 of 2 away" && StrikeRules.Text(StrikeState.Away, 0, 2, 2, 12) == "away, late by 0:12", "states in words");
+        Check(StrikeRules.TimeOfDay(86390, 40) == "00:01" && StrikeRules.TimeOfDay(50400, 125) == "14:02" && StrikeRules.TimeOfDay(-3600, 0) == "23:00" && StrikeRules.TimeOfDay(double.NaN, 0) == "?", "time of day");
+        Near(StrikeRules.WholeMinute(50407, 0), 53, 1e-9, "next whole minute"); Near(StrikeRules.WholeMinute(50400, 60), 60, 1e-9, "already whole");
+        Near(StrikeRules.Moved(500, 10, 400, 0), 1100, 1e-9, "later"); Check(StrikeRules.Moved(500, -10, 400, 50) > 400 && StrikeRules.Moved(86000, 60, 400, 0) == 86000, "never past, never a day");
         Check(StrikeRules.Step(3, -5, 60) == 0 && StrikeRules.Step(58, 5, 60) == 60, "steps stay in bounds");
         FlyIn();
     }

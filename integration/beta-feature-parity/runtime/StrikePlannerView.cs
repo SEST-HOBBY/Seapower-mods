@@ -38,7 +38,7 @@ internal static partial class StrikePlanner
         () => panel = null, () => open = false);
 
     private static StrikePanel panel;
-    private static bool showShips = true, showSubs = true, showAir = true, showDeck = true, reachOnly;
+    private static bool showShips = true, showSubs = true, showAir = true, showDeck = true, reachOnly, showAdded;
     private static double nextDraw;
     private static readonly Dictionary<ObjectBase, Known> known = new Dictionary<ObjectBase, Known>();
     private static readonly Dictionary<string, string> chosenWeapon = new Dictionary<string, string>();
@@ -68,24 +68,40 @@ internal static partial class StrikePlanner
             case "air": showAir = !showAir; break;
             case "deck": showDeck = !showDeck; break;
             case "reach": reachOnly = !reachOnly; break;
+            case "added": showAdded = !showAdded; break;
             case "together": Mode(false); break;
             case "turn": Mode(true); break;
             case "once": if (!running) { atOnce = !atOnce; Schedule(Mission); } break;
             case "apart-": Time(ref spacing, -5, StrikeRules.MaxSpacing); break;
             case "apart+": Time(ref spacing, 5, StrikeRules.MaxSpacing); break;
-            case "lead-": Time(ref lead, -5, StrikeRules.MaxLead); break;
-            case "lead+": Time(ref lead, 5, StrikeRules.MaxLead); break;
+            case "now": Timed(StrikeStart.Now, TimeOfDay); break;
+            case "begin": Timed(StrikeStart.Begin, TimeOfDay); break;
+            case "hit": Timed(StrikeStart.Hit, TimeOfDay); break;
+            case "earlier": if (item is int e) Shift(-e, TimeOfDay); break;
+            case "later": if (item is int f) Shift(f, TimeOfDay); break;
             case "one": if (item is UnitLine one) { if (one.Base != null) GoTo(one.Base); else AddFrom(one, 1); } break;
             case "all": if (item is UnitLine all) AddFrom(all, int.MaxValue); break;
             case "swap": if (item is UnitLine swap) Swap(swap); break;
             case "round-": if (item is List<Leg> less) Shots(less, -1); break;
             case "round+": if (item is List<Leg> more) Shots(more, 1); break;
             case "fewer": if (item is List<Leg> some && some.Count > 0) Remove(new List<Leg> { some[some.Count - 1] }); break;
-            case "out": if (item is List<Leg> line) Remove(line); break;
+            case "out": if (item is List<Leg> line) Remove(line); else if (item is List<ObjectBase> units) { wanted.RemoveAll(units.Contains); message = ""; } break;
             case "clear": if (!running) { legs.Clear(); wanted.Clear(); message = ""; } break;
-            case "go": if (running) Stop(); else Start(); break;
+            case "go": if (running || armed) Stop(); else Start(); break;
         }
     }
+
+    // The clock the player sees, which he can switch between Zulu and local time.
+    private static double TimeOfDay
+    {
+        get
+        {
+            var e = Singleton<SeaPower.Environment>.Instance;
+            return (e.DisplayLocal ? e.TimeZoneAdjustedHour : e.Hour) * 3600.0 + e.Minutes * 60.0 + e.Seconds;
+        }
+    }
+    private static string At(double mission) => StrikeRules.TimeOfDay(TimeOfDay, mission - Mission) + (Singleton<SeaPower.Environment>.Instance.DisplayLocal ? " local" : "Z");
+    private static string In(double mission) => mission > Mission ? " (in " + TacticalRules.Clock(mission - Mission) + ")" : "";
 
     private static void Mode(bool one) { if (!running) { inTurn = one; Schedule(Mission); } }
     private static void Time(ref double value, double by, double max) { if (!running) { value = StrikeRules.Step(value, by, max); Schedule(Mission); } }
@@ -186,10 +202,21 @@ internal static partial class StrikePlanner
     private static List<ReachRow> Suit(UnitLine l)
     {
         var rows = l.Units.Where(u => known.TryGetValue(u, out var k) && k.Rows != null).SelectMany(u => known[u].Rows).Where(r => r.Shooter != null).ToList();
-        var ranked = rows.GroupBy(r => r.AmmoId).OrderByDescending(g => g.Count(r => r.InRange)).ThenByDescending(g => g.Count(r => r.CanFly)).ThenByDescending(g => g.Max(r => r.MaxNm)).Select(g => g.Key).ToList();
+        var ranked = rows.GroupBy(r => r.AmmoId).OrderByDescending(g => legs.Count == 0 || running || g.Any(r => Spare(r) > 0)).ThenByDescending(g => g.Count(r => r.InRange)).ThenByDescending(g => g.Count(r => r.CanFly)).ThenByDescending(g => g.Max(r => r.MaxNm)).Select(g => g.Key).ToList();
         l.Weapons = ranked;
         l.AmmoId = chosenWeapon.TryGetValue(l.Key, out string id) && ranked.Contains(id) ? id : ranked.FirstOrDefault();
         return rows.Where(r => r.AmmoId == l.AmmoId).ToList();
+    }
+
+    // The rounds of a row that the plan does not hold yet.
+    private static int Spare(ReachRow r) => r.Rounds - Taken(r.Shooter, r.AmmoId);
+
+    // The line without the units that are in the plan for this target already:
+    // they show there, and the next one to add moves up under the mouse.
+    private static bool Rest(UnitLine l)
+    {
+        if (!showAdded) l.Units.RemoveAll(Inside);
+        return l.Units.Count > 0;
     }
 
     private static void Swap(UnitLine l)
@@ -221,9 +248,9 @@ internal static partial class StrikePlanner
         if (panel == null || !dirty && now < nextDraw) return;
         dirty = false;
         nextDraw = now + DrawEvery;
-        var s = new StrikeScreen { Ships = showShips, Subs = showSubs, Air = showAir, Deck = showDeck, ReachOnly = reachOnly, InTurn = inTurn, AtOnce = atOnce, Running = running, CanClear = !running && legs.Count > 0, Aimed = aim != null };
+        var s = new StrikeScreen { Ships = showShips, Subs = showSubs, Air = showAir, Deck = showDeck, ReachOnly = reachOnly, InTurn = inTurn, AtOnce = atOnce, Added = showAdded, Timing = timing, Running = running || armed, CanClear = !running && !armed && legs.Count + wanted.Count > 0, Aimed = aim != null };
         s.Apart = "Apart " + spacing.ToString("0") + " s";
-        s.Lead = "First order in " + lead.ToString("0") + " s";
+        if (timing != StrikeStart.Now) s.When = At(setAt) + (setAt > Mission ? ", in " + TacticalRules.Clock(setAt - Mission) : running ? "" : ", already past");
         for (int i = 0; i < aims.Count; i++)
         {
             int rounds = legs.Where(l => ReferenceEquals(l.Aim, aims[i])).Sum(l => l.Shots);
@@ -238,11 +265,12 @@ internal static partial class StrikePlanner
 
     private static void ShowUnits(StrikeScreen s)
     {
-        int hidden = 0;
+        int hidden = 0, inside = 0;
         string head = null;
         foreach (var l in Lines())
         {
             if (!(l.Part == 0 ? showShips : l.Part == 1 ? showSubs : l.Part == 2 ? showAir : showDeck)) continue;
+            if (l.Part <= 2) { int all = l.Units.Count; bool any = Rest(l); inside += all - l.Units.Count; if (!any) continue; }
             var row = new StrikeRow { Item = l };
             if (l.Part <= 2) ShowUnit(l, row);
             else if (l.Part == 3) { row.Name = (l.Units.Count > 1 ? l.Units.Count + " x " : "") + l.Name; row.Detail = Fit(l.Units[0], false).Weapons; row.State = "not in the air yet"; row.Faded = true; }
@@ -253,7 +281,7 @@ internal static partial class StrikePlanner
             if (title != head) s.Units.Add(new StrikeRow { Head = head = title });
             s.Units.Add(row);
         }
-        s.UnitsHint = s.Units.Count == 0 ? hidden > 0 ? "None of your units can take part against this target." : "None of your units shows with these switches."
+        s.UnitsHint = s.Units.Count == 0 ? hidden > 0 ? "None of your units can take part against this target." : inside > 0 ? "All of them are in the plan." : "None of your units shows with these switches."
             : hidden > 0 ? hidden + " more not shown." : "";
     }
 
@@ -280,18 +308,21 @@ internal static partial class StrikePlanner
             row.Faded = !asking;
             return;
         }
-        int least = rows.Min(r => r.Rounds), most = rows.Max(r => r.Rounds);
+        int least = rows.Min(Spare), most = rows.Max(Spare);
         row.Detail = rows[0].Weapon + ", " + (least == most ? least.ToString() : least + " to " + most) + (n > 1 ? " each" : " left");
         int inRange = rows.Count(r => r.InRange), canFly = rows.Count(r => r.CanFly), planned = l.Units.Count(u => Planned(u, l.AmmoId));
         var near = rows.OrderBy(r => r.RangeNm - r.MaxNm).First();
         row.State = StrikeRules.Reach(n, inRange, canFly, near.NoFuel ? "too little fuel to reach it" : near.Issue);
         row.Tone = inRange > 0 ? StrikeTone.Good : canFly > 0 ? StrikeTone.Warn : StrikeTone.Dim;
         row.Faded = inRange + canFly == 0;
+        int other = l.Units.Count(u => legs.Any(x => ReferenceEquals(x.Shooter, u) && !ReferenceEquals(x.Aim, aim) && !StrikeRules.Done(x.State)));
+        if (other > 0) row.Detail = (n == 1 ? "at another target too" : other + " at another target too") + "; " + row.Detail;
         if (planned > 0) row.Detail = (planned == n ? "in the plan" : planned + " in the plan") + "; " + row.Detail;
         row.Swap = edit && l.Weapons.Count > 1;
         if (!edit || planned >= n) return;
         bool fly = inRange == 0 && canFly > 0;
         if (row.Faded) return;
+        if (most <= 0) { row.State = "all its rounds are in the plan"; row.Tone = StrikeTone.Dim; row.Faded = true; return; }
         row.One = fly ? n == 1 ? "Fly there" : "Fly 1" : n == 1 ? "Add" : "Add 1";
         row.All = n == 1 ? null : fly ? "Fly all" : "Add all";
     }
@@ -301,6 +332,12 @@ internal static partial class StrikePlanner
         double now = Mission, last = now;
         foreach (var l in legs) if (!double.IsNaN(l.Hit)) last = Math.Max(last, l.Hit);
         double shown = Math.Max(last, now + 1);
+        if (wanted.Count > 0) s.Plan.Add(new StrikeRow { Head = "Waiting for a target" });
+        foreach (var g in wanted.GroupBy(u => u.IsAirUnit && !string.IsNullOrWhiteSpace(u.ClassNameShort) ? u.ClassNameShort : "|" + u.GetInstanceID()))
+        {
+            var units = g.ToList();
+            s.Plan.Add(new StrikeRow { Item = units, Name = units.Count > 1 ? units.Count + " x " + units[0].ClassNameShort : NameOf(units[0]), Tip = string.Join(", ", units.Take(12).Select(NameOf)), Detail = "gets its weapon once you choose a target", Out = true });
+        }
         foreach (var a in aims)
         {
             var of = legs.Where(l => ReferenceEquals(l.Aim, a)).ToList();
@@ -322,7 +359,7 @@ internal static partial class StrikePlanner
                 row.Name = g.Count > 1 ? g.Count + " x " + l.Class : NameOf(l.Shooter);
                 row.Tip = string.Join(", ", g.Take(12).Select(x => NameOf(x.Shooter)));
                 int fired = g.Sum(x => x.Fired), shots = g.Sum(x => x.Shots);
-                string state = l.State == StrikeState.Planned ? l.Ready ? l.InRange ? "flight " + TacticalRules.Clock(l.Flight) : "flies " + TacticalRules.Range(l.Way.Nm) + " nm nearer first" : l.Issue.Length > 0 ? l.Issue : "out of range"
+                string state = l.State == StrikeState.Planned ? l.Ready ? armed ? (l.InRange ? "fires in " : "leaves for its launch point in ") + TacticalRules.Clock(Math.Max(0, Next(l) - now)) : l.InRange ? "flight " + TacticalRules.Clock(l.Flight) : "flies " + TacticalRules.Range(l.Way.Nm) + " nm nearer first" : l.Issue.Length > 0 ? l.Issue : "out of range"
                     : (l.State == StrikeState.NotFired || l.State == StrikeState.OutOfRange || l.State == StrikeState.LeftOut) && l.Issue.Length > 0 ? StrikeRules.Text(l.State, 0, fired, shots, 0) + ", " + l.Issue
                     : StrikeRules.Text(l.State, l.OrderAt - now, fired, shots, g.Max(x => x.LateBy));
                 if (trips.Any(t => t.Theirs && ReferenceEquals(t.Unit, l.Shooter)) && l.Open) state += ", on your own course";
@@ -332,16 +369,24 @@ internal static partial class StrikePlanner
                 s.Plan.Add(row);
             }
         }
-        s.PlanHint = legs.Count > 0 ? "" : aims.Count == 0 ? "1. Select a contact and press + Add selected contact.\n2. Add your units from the list on the left.\n3. Press Start. Each unit fires at the right moment." : "Add your units from the list on the left. Right-click a unit on the map to add it from there.";
+        s.PlanHint = legs.Count > 0 ? "" : aims.Count == 0 ? "1. Select a contact and press + Add selected contact.\n2. Add your units from the list on the left.\n3. Press Start. Each unit fires at the right moment.\nFor a strike later on, choose First order at or Hit at before you press Start. Every target you add gets its own units." : "Add your units from the list on the left. Right-click a unit on the map to add it from there.";
         if (last > now) { s.Middle = "+" + TacticalRules.Clock((last - now) / 2); s.End = "+" + TacticalRules.Clock(last - now); }
 
         int able = legs.Count(l => l.Ready), total = legs.Sum(l => l.Shots), flying = legs.Count(l => l.Ready && !l.InRange);
-        if (message.Length > 0) s.Status = message;
-        else if (running) s.Status = "Running. " + (last > now ? "Last hit in " + TacticalRules.Clock(last - now) + "." : "");
+        // The first order still to come, and whether the set hit is too soon.
+        double first = legs.Where(l => l.Ready && (l.State == StrikeState.Planned || l.Open)).Select(Next).DefaultIfEmpty(double.NaN).Min();
+        double soonest = legs.Where(l => l.Ready && !running).Select(l => l.Aim.Arrival).DefaultIfEmpty(double.NaN).Max();
+        bool early = timing == StrikeStart.Hit && soonest > setAt + 30, timed = timing != StrikeStart.Now && setAt > now;
+        string told = message.Length > 0 ? message + " " : "";
+        if (armed) s.Status = told + (double.IsNaN(first) ? "Set for " + At(setAt) + ", but none of these units can take part now." : "Set. First order at " + At(first) + In(first) + ", hit at " + At(soonest) + ".");
+        else if (running) s.Status = told + "Running. " + (first > now ? "Next order in " + TacticalRules.Clock(first - now) + ". " : "") + (last > now ? "Last hit in " + TacticalRules.Clock(last - now) + "." : "");
+        else if (message.Length > 0) s.Status = message;
         else if (legs.Count == 0) s.Status = aim == null ? "Choose a target." : "Choose who fires at " + aim.Name + ".";
-        else s.Status = StrikeRules.Count(total, "round", "rounds") + " at " + StrikeRules.Count(legs.Select(l => l.Aim).Distinct().Count(), "target", "targets") + (last > now ? ", hit in " + TacticalRules.Clock(last - now) + " if started now" : "") + ". Cost " + Cost() + ".";
+        else s.Status = StrikeRules.Count(total, "round", "rounds") + " at " + StrikeRules.Count(legs.Select(l => l.Aim).Distinct().Count(), "target", "targets") + (!(last > now) ? "" : timed ? ", first order at " + At(first) + ", hit at " + At(soonest) : ", hit in " + TacticalRules.Clock(last - now) + " if started now") + ". Cost " + Cost() + ".";
         if (legs.Count > 0)
             s.Note = running ? "You can change or take out any line until its order is given."
+                : early ? At(setAt) + " is too soon for a hit: the soonest is " + At(soonest) + "."
+                : able < legs.Count && timed ? StrikeRules.Count(legs.Count - able, "unit", "units") + " cannot take part now, and will be left out if that is still so at the first order."
                 : able < legs.Count ? StrikeRules.Count(legs.Count - able, "unit", "units") + " cannot take part now and would be left out."
                 : flying > 0 ? StrikeRules.Count(flying, "aircraft flies", "aircraft fly") + " nearer first and back to the old route afterwards."
                 : "Only the first rounds are timed; the rest follow as fast as the unit can fire.";
