@@ -492,7 +492,7 @@ internal static class WorldOperations
     internal static List<CombatGameRecord> EarlierBattles(CombatGameRecord live) =>
         RecordedGames(CombatHistory.Games, liveReports, scope).Where(g => g.Source != live.Source || g.MissionIndex != live.MissionIndex).ToList();
 
-    private static string Subtitle() => campaignName + " | " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + " | F11 closes | Drag title bar to move";
+    private static string Subtitle() => campaignName + " | " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + " | F11 closes";
 
     // What the open tab shows, without building it. The campaign clock is
     // excluded: it is shown in the bound subtitle.
@@ -554,11 +554,9 @@ internal static class WorldOperations
 
     private static CampaignCosts.CostView View()
     {
-        var v = new CampaignCosts.CostView { Title = Tab == 2 ? "CUMULATIVE COMBAT COSTS" : "WORLD CAMPAIGN OPERATIONS", Subtitle = Subtitle(), World = true };
-        v.Notes[0] = "Campaign credits and USD catalogue estimates are separate. Orders and purchases stay in the native campaign panels.";
-        v.Notes[1] = "Service record belongs to this profile and coalition across saves. Native commander records and saves are unchanged.";
-        v.Notes[2] = "";
-        v.AddSummary(CostLineKind.Basis, "Coalition " + side + " | " + Tabs[Tab]);
+        var v = new CampaignCosts.CostView { Title = Tab == 2 ? "COMBAT COSTS: THIS CAMPAIGN" : "CAMPAIGN: " + Tabs[Tab].ToUpperInvariant(), Subtitle = Subtitle(), World = true };
+        v.Notes[0] = "Orders and purchases are made in the campaign's own windows.";
+        v.Notes[1] = v.Notes[2] = "";
         switch (Tab) {
             case 0: Overview(v); break;
             case 1: Forces(v); break;
@@ -572,49 +570,56 @@ internal static class WorldOperations
 
     private static void Overview(CampaignCosts.CostView v)
     {
-        v.AddSummary(CostLineKind.PlayerTotal, "Campaign budget: " + Dict(Get(state, "Points"), side) + " credits");
+        v.AddCard("Campaign budget", Dict(Get(state, "Points"), side) + " credits");
+        Progression(v, state, definition, side);
         foreach (string line in score)
             v.AddDetail(line[0] == '#' ? CostLineKind.Section : CostLineKind.Item, line.TrimStart('#'));
         if (IsRegional && dispatches.Length > 0)
         {
-            v.AddDetail(CostLineKind.Section, "REGIONAL WATCH  |  RECENT CONTACT AND SUPPLY REPORTS");
+            v.AddDetail(CostLineKind.Section, "CONTACT AND SUPPLY REPORTS  |  LAST 24 HOURS");
             foreach (string line in dispatches) v.AddDetail(CostLineKind.Item, line);
         }
-        Progression(v, state, definition, side);
         var owners = Get(state, "BaseOwner") as IDictionary;
         int ports = owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side);
-        v.AddDetail(CostLineKind.Section, "WORLD AND COMMAND");
-        v.AddDetail(CostLineKind.Body, ports + " controlled bases / " + Rows(Get(definition, "bases")).Count + " world bases");
-        v.AddDetail(CostLineKind.Body, Rows(Get(state, "TaskForces")).Count(x => S(x, "SideId") == side) + " task forces | " + Rows(Get(state, "Squadrons")).Count(x => S(x, "SideId") == side) + " shore squadrons");
-        v.AddDetail(CostLineKind.Section, "LOGISTICS AND OPERATIONS");
-        v.AddDetail(CostLineKind.Body, Rows(Get(state, "BuildOrders")).Count + " build orders | " + Rows(Get(state, "AdmiraltyOrders")).Count + " admiralty orders | " + Rows(Get(state, "Operations")).Count + " operations (all recorded sides)");
-        v.AddDetail(CostLineKind.Body, "Use the campaign's forces, base and supply panels for routing, replenishment, convoys and ground operations. Changing the displayed USD basis does not change campaign prices.");
-        v.AddDetail(CostLineKind.Section, "ENABLED INTEGRATIONS");
-        v.AddDetail(CostLineKind.Body, "Dynamic Campaign Mod: connected | Campaign map integration: active");
+        v.AddDetail(CostLineKind.Section, "OUR FORCES AND BASES");
+        v.AddRow("Bases we hold", ports + " of " + Rows(Get(definition, "bases")).Count);
+        v.AddRow("Task forces", N(Rows(Get(state, "TaskForces")).Count(x => S(x, "SideId") == side)));
+        v.AddRow("Squadrons ashore", N(Rows(Get(state, "Squadrons")).Count(x => S(x, "SideId") == side)));
+        v.AddDetail(CostLineKind.Section, "ORDERS ON BOTH SIDES");
+        v.AddRow("Ships and units being built", N(Rows(Get(state, "BuildOrders")).Count));
+        v.AddRow("Admiralty tasks", N(Rows(Get(state, "AdmiraltyOrders")).Count));
+        v.AddRow("Operations", N(Rows(Get(state, "Operations")).Count));
+        v.AddDetail(CostLineKind.Time, "Routes, supply, convoys and ground operations are ordered in the campaign's own force, base and supply windows.");
+        v.AddDetail(CostLineKind.Help, "HOW TO EARN AND SUPPLY");
+        v.AddDetail(CostLineKind.Body, "Renown and budget come from battle results and from Admiralty tasks you accept and complete. Escort, area control, shadowing and tasks in several phases are worth looking for. Read each task's conditions: moving about, or ending a battle, earns nothing by itself.");
+        v.AddDetail(CostLineKind.Body, "Supplies: depots feed convoys, airlift brings urgent ammunition, and loaded supply ships support forces at sea. Protect deliveries, and raise the supply priority of a base that runs short. Credits buy things; they are not supplies.");
         if (integrations == null)
         {
             string[] types = { "WeaponCostsMod.Overlay", "SeaPowerTopo.Plugin", "IdentifyExpanded.Plugin" };
-            string[] names = { "Combat Cost Tracker", "Topographic Map", "Identify Expanded" };
+            string[] names = { "Combat Cost Tracker (not needed)", "Topographic Map", "Identify Expanded" };
             var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            // A loaded assembly alone does not prove the author's entrypoint ran.
-            integrations = types.Select((t, i) => names[i] + ": " + (assemblies.Any(a => a.GetType(t, false) != null) ? "assembly detected; check its in-game controls" : "not detected by this panel")).ToArray();
+            // Loaded is all that can be told here: not that the author's entry point ran.
+            integrations = types.Select((t, i) => names[i] + " | " + (assemblies.Any(a => a.GetType(t, false) != null) ? "loaded" : "not loaded")).ToArray();
         }
+        v.AddDetail(CostLineKind.Help, "OTHER MODS IN USE");
         foreach (var line in integrations) v.AddDetail(CostLineKind.Item, line);
         if (IsRegional)
         {
-            v.AddDetail(CostLineKind.Section, "DCM LAND | OPTIONAL EXTENSIONS");
             var loaded = AppDomain.CurrentDomain.GetAssemblies();
             foreach (var item in new[]{"DCMGroundForces","DCMBuildings"})
             {
                 var found = loaded.FirstOrDefault(a=>!a.IsDynamic && a.GetName().Name==item);
-                string name=item=="DCMBuildings"?"Construction":"Expanded Ground Forces";
-                v.AddDetail(CostLineKind.Item, name + (found==null ? " | assembly absent" : " | assembly present " + found.GetName().Version + " | confirm RUNNING in Keel"));
+                v.AddDetail(CostLineKind.Item, (item=="DCMBuildings" ? "Construction Extension" : "Expanded Ground Forces") + " | " + (found==null ? "not loaded" : "loaded, " + found.GetName().Version));
             }
-            v.AddDetail(CostLineKind.Body,"Buildings appears at a base. Check divisions at an active land front. Both use separate Workshop subscriptions.");
+            v.AddDetail(CostLineKind.Time, "The last two are optional and subscribed to separately. Buildings appear at a base, divisions at a land front. Keel's window shows whether a loaded mod is also running.");
         }
-        v.AddDetail(CostLineKind.Section, "CAMPAIGN CONTENT");
-        v.AddDetail(CostLineKind.Body, WorldOpeningBriefing.CampaignTitle + " uses hypothetical coalition access, forces and stocks. Revised facilities and command stages apply to new campaigns. Dynamic Campaign Mod 1.0.4 refuses campaign saves made by its version 0.25 or older, so a new campaign is required after that update. A save made under 1.0.0 or 1.0.1 keeps its saved forces and stocks.");
+        v.AddDetail(CostLineKind.Help, "ABOUT THIS CAMPAIGN");
+        v.AddDetail(CostLineKind.Body, WorldOpeningBriefing.CampaignTitle + " is fiction: who fights with whom, the forces and the stocks are assumptions. New bases and command stages apply to campaigns started after they were added; an older save keeps its forces and stocks. Dynamic Campaign Mod does not open saves made with its version 0.25 or older.");
     }
+
+    private static string N(int number) => number.ToString("N0", CultureInfo.InvariantCulture);
+    // Dynamic Campaign Mod keeps damage and fuel as a share of one.
+    private static string Percent(object share) => Math.Round(Math.Max(0, Math.Min(1, Convert.ToDouble(share))) * 100).ToString("0", CultureInfo.InvariantCulture) + " %";
 
     // Read the author's live definitions and orders. No reward, stock or save
     // mutation here: DCM alone decides completion and applies its own rewards.
@@ -627,36 +632,36 @@ internal static class WorldOperations
         rank = Math.Min(Math.Max(0, stages.Count - 1), Math.Max(rank, Convert.ToInt32(Lookup(Get(gameState, "Ranks"), ours) ?? 0)));
         if (stages.Count > 0)
         {
-            v.AddSummary(CostLineKind.Breakdown, "Command stage " + (rank + 1) + "/" + stages.Count + ": " + Clean(Get(stages[rank], "name")) + " | Renown " + renown);
+            int more = rank + 1 < stages.Count ? Math.Max(0, Convert.ToInt32(Get(stages[rank + 1], "renown")) - renown) : 0;
+            v.AddCard("Command stage " + (rank + 1) + "/" + stages.Count, Clean(Get(stages[rank], "name")), null, 2);
+            v.AddCard("Renown", N(renown), rank + 1 < stages.Count ? N(more) + " to go" : null, 2);
             v.AddDetail(CostLineKind.Section, "COMMAND PROGRESS");
             if (rank + 1 < stages.Count)
             {
                 int target = Convert.ToInt32(Get(stages[rank + 1], "renown"));
                 int unlocks = Rows(Get(def, "catalogue")).Count(x => S(x, "side") == ours && Convert.ToInt32(Get(x, "tier")) == rank + 1);
-                v.AddDetail(CostLineKind.Body, "Next: " + Clean(Get(stages[rank + 1], "name")) + " at " + target + " renown | " + Math.Max(0, target - renown) + " to go | " + unlocks + " additional recruitment entries");
+                v.AddDetail(CostLineKind.Body, "Next: " + Clean(Get(stages[rank + 1], "name")) + " at " + N(target) + " renown, " + N(more) + " to go. It opens " + unlocks + " more units to buy.");
             }
-            else v.AddDetail(CostLineKind.Body, "Final command stage reached. Continue operations to build renown and sustain your force.");
+            else v.AddDetail(CostLineKind.Body, "Final command stage reached.");
         }
-        v.AddDetail(CostLineKind.Body, "RENOWN AND BUDGET: battle results and completed, accepted Admiralty tasks. Look for escort, area-control, shadowing and multi-phase assignments when offered. Read each task's conditions; routine movement or ending a battle alone earns no task reward. SEST's Admiralty service ribbons (Service tab) count each completed standalone order, and each whole operation once its final phase completes.");
-        v.AddDetail(CostLineKind.Body, "SUPPLIES: depot production feeds convoys; airlift moves urgent ammunition; loaded replenishment ships support forces at sea. Protect deliveries and raise a short base's supply priority. Credits fund purchases and are separate from physical stocks.");
-        v.AddDetail(CostLineKind.Section, "CURRENT ADMIRALTY TASKS");
+        v.AddDetail(CostLineKind.Section, "ADMIRALTY TASKS");
         var orders = Rows(Get(gameState, "AdmiraltyOrders")).Where(x => S(x, "SideId") == ours && (S(x, "Status") == "Offered" || S(x, "Status") == "Active")).OrderBy(x => (DateTime)Get(x, "Deadline")).ToList();
         if (GcoCampaigns.IsWorld(S(def, "id")))
         {
             var support = orders.Where(x => RegionalWatch.Priority(S(x, "Kind"))).ToList();
             foreach (var task in support.Where(x => !orders.Take(4).Contains(x)).Take(3))
-                v.AddDetail(CostLineKind.Item, "Admiralty | " + S(task,"Status") + " | " + Clean(Get(task,"Title")));
+                v.AddDetail(CostLineKind.Item, Clean(Get(task,"Title")) + " | " + S(task,"Status"));
         }
         foreach (var order in orders.Take(4))
         {
             bool offered = S(order, "Status") == "Offered";
-            v.AddDetail(CostLineKind.Mission, Clean(Get(order, "Title")) + (offered ? " | Offered - accept in Admiralty" : " | Active"));
+            v.AddDetail(CostLineKind.Mission, Clean(Get(order, "Title")) + (offered ? " | Offered" : " | Active"));
             v.AddDetail(CostLineKind.Item, "+" + Clean(Get(order, "RewardRenown")) + " renown | +" + Clean(Get(order, "RewardPoints")) + " credits on completion | Failure penalty: " + Clean(Get(order, "PenaltyRenown")) + " renown");
             var when = (DateTime)Get(order, offered ? "OfferLapses" : "Deadline");
-            v.AddDetail(CostLineKind.Time, (offered ? "Offer expires " : "Deadline ") + when.ToString("d MMM HH:mm", CultureInfo.InvariantCulture) + " | Open Admiralty for task conditions and progress.");
+            v.AddDetail(CostLineKind.Time, (offered ? "Offer expires " : "Deadline ") + when.ToString("d MMM HH:mm", CultureInfo.InvariantCulture) + ". " + (offered ? "Accept it" : "See its conditions and progress") + " in the Admiralty window.");
         }
-        if (orders.Count == 0) v.AddDetail(CostLineKind.Body, "No offered or active assignments recorded. Check Admiralty as campaign time advances; task availability follows the operational situation.");
-        if (orders.Count > 4) v.AddDetail(CostLineKind.Body, (orders.Count - 4) + " more assignments in Admiralty.");
+        if (orders.Count == 0) v.AddDetail(CostLineKind.Body, "None on offer now. New ones appear in the Admiralty window as the campaign goes on.");
+        if (orders.Count > 4) v.AddDetail(CostLineKind.Body, (orders.Count - 4) + " more in the Admiralty window.");
     }
 
     private static void Forces(CampaignCosts.CostView v)
@@ -664,8 +669,8 @@ internal static class WorldOperations
         var prices = MapPrices();
         var total = new CombatAmount();
         int ships = 0, airframes = 0;
-        v.AddDetail(CostLineKind.Basis, "Snapshot at " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + ". Select Forces again to refresh fuel, damage and readiness.");
-        v.AddDetail(CostLineKind.Section, "COALITION FLEET");
+        v.AddDetail(CostLineKind.Basis, "As of " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + ". Click Forces again for the latest fuel, damage and readiness.");
+        v.AddDetail(CostLineKind.Section, "OUR FLEET");
         foreach (var force in Rows(Get(state, "TaskForces")).Where(x => S(x, "SideId") == side).OrderBy(x => S(x, "Name")))
         {
             v.AddDetail(CostLineKind.Mission, Clean(Get(force, "Name")));
@@ -675,31 +680,36 @@ internal static class WorldOperations
                 string uid = S(hull, "UnitIni");
                 var price = prices?.Read("vessel", uid, "vessels") ?? new CombatPrice();
                 total.Add(price, 1);
-                v.AddDetail(CostLineKind.Item, Clean(Get(hull, "Name")) + " | " + Clean(uid) + " | " + (price.Amount.HasValue ? CombatAmount.Money(price.Amount.Value) : "Price unknown"));
-                v.AddDetail(CostLineKind.Time, "Damage " + Convert.ToDouble(Get(hull, "Damage")).ToString("0.##", CultureInfo.InvariantCulture) + " | Fuel " + Convert.ToDouble(Get(hull, "Fuel")).ToString("0.##", CultureInfo.InvariantCulture) + " (native units) | " + Clean(price.Source));
+                double damage = Convert.ToDouble(Get(hull, "Damage"));
+                v.AddRow(Clean(Get(hull, "Name")) + "  |  " + CostNames.Of("vessel", uid) + "  |  " + (damage > 0 ? "damage " + Percent(damage) + ", " : "") + "fuel " + Percent(Get(hull, "Fuel")),
+                    price.Amount.HasValue ? CombatAmount.Money(price.Amount.Value) : "no price", Clean(uid) + (price.Amount.HasValue ? ". Price from " + Clean(price.Source) : ""));
             }
         }
-        v.AddDetail(CostLineKind.Section, "SHORE AIR GROUPS");
+        v.AddDetail(CostLineKind.Section, "AIRCRAFT ASHORE");
+        var bases = Rows(Get(definition, "bases")).GroupBy(b => S(b, "id")).ToDictionary(g => g.Key, g => Clean(Get(g.First(), "name")), StringComparer.Ordinal);
         foreach (var squadron in Rows(Get(state, "Squadrons")).Where(x => S(x, "SideId") == side).OrderBy(x => S(x, "Name")))
         {
             var rows = Rows(Get(squadron, "Airframes"));
             airframes += rows.Count;
-            v.AddDetail(CostLineKind.Mission, Clean(Get(squadron, "Name")) + " | " + Clean(Get(squadron, "BaseId")));
+            v.AddDetail(CostLineKind.Mission, Clean(Get(squadron, "Name")) + " | " + BaseName(S(squadron, "BaseId"), bases));
             foreach (var g in rows.GroupBy(x => S(x, "UnitIni")))
             {
                 var price = prices?.Read("aircraft", g.Key, "aircraft") ?? new CombatPrice();
                 total.Add(price, g.Count());
-                v.AddDetail(CostLineKind.Item, g.Key + " x" + g.Count() + " | " + g.Count(x => S(x, "Status") == "Ready" || S(x, "Status") == "Armed") + " ready/armed | " + (price.Amount.HasValue ? CombatAmount.Money(price.Amount.Value * g.Count()) : "Price unknown"));
+                v.AddRow(g.Count() + " x " + CostNames.Of("aircraft", g.Key) + "  |  " + g.Count(x => S(x, "Status") == "Ready" || S(x, "Status") == "Armed") + " ready",
+                    price.Amount.HasValue ? CombatAmount.Money(price.Amount.Value * g.Count()) : "no price", Clean(g.Key) + (price.Amount.HasValue ? ". Price from " + Clean(price.Source) : ""));
             }
         }
-        v.AddSummary(CostLineKind.PlayerTotal, "Fleet and shore aircraft: " + total.Text + " estimated USD");
-        v.AddSummary(CostLineKind.Breakdown, ships + " hulls | " + airframes + " shore aircraft | " + total.Unknown + " unpriced platforms");
-        v.AddSummary(CostLineKind.Basis, prices == null ? "Price catalogue unavailable" : prices.Basis + " catalogue basis. Carrier aircraft, stores, cargo and ground units excluded from this roster subtotal.");
+        v.AddCard("Estimated worth", total.Text, "ships and aircraft ashore" + (total.Unknown > 0 ? ", " + total.Unknown + " without a price" : ""));
+        v.AddCard("Ships", N(ships), null, 2);
+        v.AddCard("Aircraft ashore", N(airframes), null, 2);
+        v.Notes[0] = "Prices are estimates in US dollars" + (prices == null ? ", and none could be read" : " (" + prices.Basis + ")") + ". Aircraft aboard ships, weapons, cargo and ground units are not counted.";
     }
+
+    private static string BaseName(string id, Dictionary<string, string> names) => names.TryGetValue(id, out var name) && name.Length > 0 ? name : Clean(id);
 
     private static void Costs(CampaignCosts.CostView v)
     {
-        v.AddDetail(CostLineKind.Basis, "Campaign budget: " + Dict(Get(state, "Points"), side) + " credits (separate from USD combat costs)");
         // The loaded save's own reports only. The profile record is keyed by
         // world and coalition, and Dynamic Campaign Mod keeps no run id, so it
         // also holds earlier campaigns' battles; those count towards Service,
@@ -708,14 +718,16 @@ internal static class WorldOperations
         var completed = liveReports.Where(e => e.Scope == scope)
             .GroupBy(e => e.Key, StringComparer.Ordinal).Select(g => g.First()).ToList();
         var games = RecordedGames(CombatHistory.Games, completed, scope);
-        if (ledger.ReadOnly) v.AddDetail(CostLineKind.Body, "The profile service record is read-only because its saved format could not be validated; the file is kept unchanged. Costs below use this save's battle reports.");
-        v.AddDetail(CostLineKind.Basis, completed.Count + " manual battle reports in this campaign save | " + games.Count + " with SEST itemised cost history. Dynamic Campaign Mod keeps a save's latest 100 battle reports; reloaded attempts use the latest record for the same engagement.");
         var costs = CampaignCosts.PricedCampaignView(games, MapPrices());
         v.Sheets = costs.Sheets;
-        v.Lead = v.DetailRows.Count == 0 ? costs.Lead : string.Join(" | ", v.DetailRows.Where(r => r.Kind == CostLineKind.Body || r.Text.StartsWith("Campaign budget", StringComparison.Ordinal)).Select(r => r.Text)) + "\n" + costs.Lead;
+        string lead = "Campaign budget: " + Dict(Get(state, "Points"), side) + " credits. Combat costs are in US dollars and are not taken from it.";
+        if (completed.Count > games.Count) lead += " Costs are known for " + games.Count + " of the " + completed.Count + " battles you fought.";
+        if (ledger.ReadOnly) lead += " Your service record could not be read and is left as it is; these costs come from the save itself.";
+        v.AddDetail(CostLineKind.Basis, lead);
+        v.Lead = lead + (costs.Lead == null ? "" : "\n" + costs.Lead);
         foreach (var row in costs.SummaryRows) v.AddSummary(row.Kind, row.Text);
         foreach (var row in costs.DetailRows) v.AddDetail(row.Kind, row.Text);
-        v.Notes[0] = "USD totals cover SEST-recorded manual battles in this campaign save. Earlier campaigns of this world and coalition count towards the profile Service record only. Older and auto-resolved battles may lack itemised USD evidence.";
+        v.Notes[0] = "Counted: the battles you fought yourself in this campaign, up to the latest 100. Battles resolved automatically have no costs. A battle fought again after loading a save counts once.";
         v.Notes[1] = costs.Notes[1]; v.Notes[2] = costs.Notes[2];
     }
 
@@ -742,6 +754,9 @@ internal static class WorldOperations
         v.Notes[1] = "What is said of the enemy is what our troops and reconnaissance see.";
         var war = WorldLandWar.Read(Prop(session, "Sim"), out string reason);
         if (war == null) { v.AddDetail(CostLineKind.Body, reason); return; }
+        v.AddCard("Divisions on land", N(war.Divisions));
+        v.AddCard("Divisions at sea", N(war.AtSea.Count));
+        v.AddCard("Fronts with fighting", N(war.Fronts.Count), null, 2);
         LandWarRules.Page(war, v.AddSummary, v.AddDetail, v.AddChoice, change =>
         {
             WorldScore.Change(state, s => change(s.Land));
@@ -754,6 +769,11 @@ internal static class WorldOperations
     {
         v.Notes[0] = "The enemy answers a nuclear strike in kind. The first use costs score, war will and the goodwill of neutral countries.";
         v.Notes[1] = "Missiles aboard submarines are fired from the submarine's own orders menu.";
+        if (WorldNuclear.Rules(state) is NuclearRules rules)
+        {
+            v.AddCard("Our nuclear missiles", rules.Open(side) ? "Released" : "Locked");
+            v.AddCard("The enemy's", rules.Open(CampaignScore.Other(side)) ? "Released" : "Locked", null, 1);
+        }
         if (!LandMissiles.Page(Prop(session, "Sim"), state, side, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
             v.AddDetail(CostLineKind.Body, reason);
     }
@@ -762,22 +782,25 @@ internal static class WorldOperations
     {
         var ribbons = ledger.Ribbons(scope);
         int earned = ribbons.Count(r => r.Earned);
-        v.AddSummary(CostLineKind.PlayerTotal, earned + " service ribbons earned");
         var tasks = ledger.AdmiraltyTasks(scope);
         int operations = tasks.Count(t => t.Operation);
-        v.AddSummary(CostLineKind.Basis, "Fictional SEST profile awards | " + ledger.Entries.Count(e => e.Scope == scope && e.Manual) + " manual battles | " + tasks.Count + " qualifying Admiralty tasks (" + (tasks.Count - operations) + " orders, " + operations + " operations)");
-        if (ledger.ReadOnly) v.AddDetail(CostLineKind.Body, "Service record is read-only because its saved format could not be validated. The existing file has been retained.");
+        v.AddCard("Service ribbons earned", earned + " of " + ribbons.Count());
+        v.AddCard("Battles you fought", N(ledger.Entries.Count(e => e.Scope == scope && e.Manual)), null, 2);
+        v.AddCard("Admiralty tasks completed", N(tasks.Count), (tasks.Count - operations) + (tasks.Count - operations == 1 ? " order, " : " orders, ") + operations + (operations == 1 ? " operation" : " operations"), 2);
+        v.Notes[0] = "These ribbons are MNO's own and fictional. They bring no renown, credits or supplies.";
+        v.Notes[1] = "The record belongs to this campaign and your side, across all its saves.";
+        if (ledger.ReadOnly) v.AddDetail(CostLineKind.Body, "The service record could not be read. The file is left as it is, and nothing new is added.");
         foreach (var r in ribbons.OrderByDescending(r => r.Earned))
         {
-            string name = r.Name + " | " + (r.Earned ? "AWARDED" : r.Progress + "/" + r.Required);
+            string name = r.Name + " | " + (r.Earned ? "Awarded" : r.Progress + "/" + r.Required);
             v.Details.Add(name);
             v.DetailRows.Add(new CostReportLine(r.Earned ? CostLineKind.Ribbon : CostLineKind.Mission, name, r.Earned ? r.Colours : null));
             v.AddDetail(CostLineKind.Breakdown, r.Citation);
         }
-        v.AddDetail(CostLineKind.Section, "CITATION AND EVIDENCE");
-        v.AddDetail(CostLineKind.Body, "Battle service counts completed manual reports; auto-resolved battles do not qualify. Theatre awards require observed battle coordinates. Watch ribbons count distinct campaign calendar days with a manual battle.");
-        v.AddDetail(CostLineKind.Body, "Admiralty ribbons count accepted tasks that Dynamic Campaign Mod reports as completed: each standalone order once, and each multi-phase operation once when its final phase completes (its phases are not counted separately). Convoy Protection counts convoy-escort orders and convoy-run operations; Route Security counts convoy-run operations, whose first phase clears the convoy's route; Maritime Surveillance counts shadowing orders and fleet-action operations, which open with a shadowing phase. Sea-control and amphibious operations count towards the Commendation and Versatility. So do the task types added in Dynamic Campaign Mod 1.0.0: lane-cover, beach-preparation, beach-landing, land-strike, rescue, cable-tap, air-support and SEAL-insertion orders, and counter-landing, blockade, barrier, lane-raid, anti-submarine-area, land-strike, cable-tap, front-support and SEAL-insertion operations. Failed, lapsed, declined and cancelled tasks do not count, nor does a task filed as carried out in part.");
-        v.AddDetail(CostLineKind.Body, "SEST records each result when Dynamic Campaign Mod files it, whether or not its paper has been read (Runtime 1.6.5 and later). Earlier results count only if their paper was still unread under a Runtime that recorded them (orders from 1.6.3, operations from 1.6.4). A completion replayed after reloading a save counts once.");
-        v.AddDetail(CostLineKind.Body, "Campaign, operation and real national award representations appear in Task Force Service Records. National awards use scenario qualifications and commander-nation filters. World service awards do not add renown, credits or supplies. Unrecorded bravery, logistics or ROE conditions are not inferred from spending. Dynamic Campaign Mod's own Service Record, medals and ribbons are a separate record; neither changes the other.");
+        v.AddDetail(CostLineKind.Help, "WHAT COUNTS");
+        v.AddDetail(CostLineKind.Body, "Battles: the ones you fought yourself, to their report. Battles resolved automatically do not count. Theatre ribbons need a battle in that theatre. Watch ribbons count the campaign days on which you fought.");
+        v.AddDetail(CostLineKind.Body, "Admiralty tasks: each completed order counts once, and each multi-phase operation once when its final phase completes. Failed, lapsed, declined and cancelled tasks do not count, nor do those carried out in part. A task completed again after loading a save counts once.");
+        v.AddDetail(CostLineKind.Body, "Convoy Protection counts convoy-escort orders and convoy-run operations. Route Security counts convoy-run operations, whose first phase clears the convoy's route. Maritime Surveillance counts shadowing orders and fleet-action operations, which open with shadowing. Every kind of task counts towards the Commendation and Versatility.");
+        v.AddDetail(CostLineKind.Body, "Results are recorded when Dynamic Campaign Mod files them, whether or not you read the paper. Campaign, operation and national awards are in the Service Records of the Task Force campaigns. Dynamic Campaign Mod's own service record, medals and ribbons are separate.");
     }
 }

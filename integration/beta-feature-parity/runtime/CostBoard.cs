@@ -292,6 +292,7 @@ internal sealed class CostBoard
             Write(line, l);
             order.Add(line);
         }
+        ToolUi.Show(fold, order.Any(l => l.Shown.Kind != CostBoardLineKind.Note));
         ToolUi.Set(fold, AnyOpen ? "Close all" : "Open all");
         bool same = list.Children.Count == order.Count;
         for (int i = 0; same && i < order.Count; i++) same = ReferenceEquals(list.Children[i], order[i].Root);

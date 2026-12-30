@@ -822,10 +822,24 @@ static class WorldOperationsTests
             Check((string)Call(world, "Signature") != costs, "A new battle report rebuilds Combat Costs");
             object servicePage = Activator.CreateInstance(viewType, true); Call(world, "Service", servicePage);
             string serviceText = string.Join("\n", ((IEnumerable)Field(servicePage, "Summary")).Cast<string>().Concat(((IEnumerable)Field(servicePage, "Details")).Cast<string>()));
-            Check(serviceText.Contains("7 qualifying Admiralty tasks (4 orders, 3 operations)") && serviceText.Contains("each multi-phase operation once when its final phase completes") &&
+            Check(serviceText.Contains("Admiralty tasks completed: 7 (4 orders, 3 operations)") && serviceText.Contains("each multi-phase operation once when its final phase completes") &&
                 serviceText.Contains("Route Security counts convoy-run operations") && !serviceText.Contains("non-moot"), "Service text states exactly which Admiralty results count");
-            Check(serviceText.Contains("SEST records each result when Dynamic Campaign Mod files it, whether or not its paper has been read (Runtime 1.6.5 and later).") &&
-                serviceText.Contains("orders from 1.6.3, operations from 1.6.4") && !serviceText.Contains("waits unread"), "Service text says results are recorded when filed, not only while their paper is unread");
+            Check(serviceText.Contains("Results are recorded when Dynamic Campaign Mod files them, whether or not you read the paper.") && !serviceText.Contains("waits unread"), "Service text says results are recorded when filed, not only while their paper is unread");
+            // Every page as the window shows it: cards over rows, no text meant for us.
+            world.GetField("definition", All).SetValue(null, revised);
+            var noList = new Dictionary<string, Dictionary<string, string>>();
+            var noLists = new[] { "weapon", "vessel", "aircraft", "land" }.ToDictionary(k => k, k => noList);
+            Func<string, string, Dictionary<string, string>> noUnit = (folder, id) => new Dictionary<string, string>();
+            world.GetField("mapPrices", All).SetValue(null, rt.GetType("Sest.RuntimeFixes.CombatPrices", true).GetConstructors(All).Single(c => c.GetParameters().Length == 4).Invoke(new object[] { noLists, noList, noUnit, noLists }));
+            foreach (int tab in new[] { 0, 1, 2, 3, 4, 5 })
+            {
+                Call(world, "SelectTab", tab); Call(world, "Signature");
+                object page = Call(world, "View");
+                string all = string.Join("\n", ((IEnumerable)viewType.GetProperty("Lines", All).GetValue(page, null)).Cast<string>());
+                int cards = ((ICollection)Field(page, "Cards")).Count;
+                Check(tab == 2 ? cards == 0 && Field(page, "Sheets") != null : cards >= (tab == 4 || tab == 5 ? 0 : 3), "Tab " + tab + " has its cards or the cost board: " + cards);
+                Check(!all.Contains("SEST") && !all.Contains("assembly") && !all.Contains("native"), "Tab " + tab + " speaks to the player: " + all);
+            }
             Call(world, "SelectTab", 2);
             sessionType.GetProperty("Active", All).GetSetMethod(true).Invoke(null, new object[] { false });
             battleType.GetProperty("Plan", All).GetSetMethod(true).Invoke(null, new[] { plan });

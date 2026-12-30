@@ -19,5 +19,7 @@ internal enum CostLineKind
 	PlayerSection,
 	EnemySection,
 	// A label and a value with an arrow on each side (Land war page).
-	Choice
+	Choice,
+	// A section of explanations: closed until it is clicked.
+	Help
 }

@@ -38,7 +38,7 @@ static class CostBoardTests
 
     static void Main(string[] args)
     {
-        Lines(); Campaign(); Choices(); Names(); Priced(args);
+        Lines(); Campaign(); Pages(); Choices(); Names(); Priced(args);
         Console.WriteLine("Cost board: " + checks + " checks passed (lines, order, folding, both sides, a campaign added up, choices, names; a priced battle against its text report); no Unity, nothing drawn, no PC gameplay claim.");
     }
 
@@ -99,6 +99,33 @@ static class CostBoardTests
         Check(CostBoardRules.Lines(all, s).All(l => !l.Open), "close all, battles too");
         CostBoardRules.Fold(all, s, true);
         Check(CostBoardRules.Lines(all, s).Count(l => l.Kind == CostBoardLineKind.Row) == 21, "open all, battles too");
+    }
+
+    // The GCO map's other pages: headings, rows with their value, choices.
+    static void Pages()
+    {
+        CostReportLine R(CostLineKind k, string t) => new CostReportLine(k, t);
+        int stepped = 0;
+        var rows = new List<CostReportLine> {
+            R(CostLineKind.Mission, "SAG 5 | attack holds"), R(CostLineKind.Item, "Ours: 3. Enemy: 5."),
+            R(CostLineKind.Section, "CAMPAIGN SCORE  |  BLUE 120  |  RED 90"), R(CostLineKind.Item, "Ships sunk  |  +120"), R(CostLineKind.Item, "Enemy supply ships are worth more afloat | and this is a sentence, not a value."),
+            R(CostLineKind.Mission, "Escort supply convoy | Offered"), R(CostLineKind.Item, "+125 renown | +60 credits on completion | Failure penalty: 20 renown"), R(CostLineKind.Time, "Offer expires 2 Oct."),
+            new CostReportLine("Front: Where it is needed most", step => stepped += step),
+            R(CostLineKind.Help, "HOW IT WORKS"), R(CostLineKind.Body, "Long words."),
+            new CostReportLine(CostLineKind.Section, "OUR FLEET"), new CostReportLine(CostLineKind.Item, "USS One  |  Burke") { Value = "$2.2B", Hint = "usn_ddg" } };
+        var turned = new HashSet<string>();
+        string Told() => string.Join(" / ", PageBoardRules.Lines(rows, turned).Select(l => l.Kind + (l.Kind == PageLineKind.Group || l.Kind == PageLineKind.Sub ? l.Open ? "[]" : "()" : "") + " " + l.Text + (l.Value.Length > 0 ? " = " + l.Value : "")));
+        Check(Told() == "Group[] SAG 5 = attack holds / Row Ours: 3. Enemy: 5. / Group[] Campaign score = Blue 120  |  Red 90 / Row Ships sunk = +120 / Row Enemy supply ships are worth more afloat  |  and this is a sentence, not a value." +
+            " / Sub[] Escort supply convoy = Offered / Row +125 renown  |  +60 credits on completion  |  Failure penalty: 20 renown / Note Offer expires 2 Oct. / Choice Front = Where it is needed most / Group() How it works / Group[] Our fleet / Row USS One  |  Burke = $2.2B", "a page: " + Told());
+        PageBoardRules.Lines(rows, turned).Single(l => l.Kind == PageLineKind.Choice).Step(-1);
+        Check(stepped == -1, "a choice keeps its arrows");
+        turned.Add("s:HOW IT WORKS"); turned.Add("s:CAMPAIGN SCORE"); turned.Add("m:SAG 5");
+        Check(Told() == "Group() SAG 5 = attack holds / Group() Campaign score = Blue 120  |  Red 90 / Group[] How it works / Text Long words. / Group[] Our fleet / Row USS One  |  Burke = $2.2B", "opened and closed: " + Told());
+        // Awards: a citation under each, nothing to open.
+        var awards = PageBoardRules.Lines(new[] { new CostReportLine(CostLineKind.Ribbon, "Sea Service | Awarded", new[] { "#255A72" }), R(CostLineKind.Breakdown, "Citation."), R(CostLineKind.Mission, "Convoy Protection | 1/3"), R(CostLineKind.Breakdown, "Citation.") }, turned);
+        Check(string.Join(" ", awards.Select(l => l.Kind)) == "Strong Note Strong Note" && awards[0].Value == "Awarded" && awards[0].Colours.Length == 1 && awards[2].Value == "1/3", "awards");
+        Check(PageBoardRules.Sentence("PRICES IN USD") == "Prices in USD" && PageBoardRules.Sentence("Korea") == "Korea" && PageBoardRules.Sentence("") == "", "capitals");
+        Check(CostBoardRules.Lines(new CostSheet[0], new CostBoardSettings()).Single().Text.StartsWith("No battle fought yet"), "a campaign before its first battle");
     }
 
     static void Choices()
