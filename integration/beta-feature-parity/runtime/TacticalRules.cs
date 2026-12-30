@@ -126,7 +126,8 @@ internal static class TacticalRules
     {
         var o = new List<double[]>();
         bool whole = to - from >= 359.5;
-        int steps = Math.Max(4, (int)Math.Ceiling((to - from) / 4));
+        // Corners every 4 degrees; every degree on a ring so wide that a straight side would lie miles inside it.
+        int steps = Math.Max(4, (int)Math.Ceiling((to - from) / (nm > 500 ? 1 : 4)));
         if (!whole) o.Add(new double[] { 0, 0 });
         for (int i = 0; i <= steps; i++) o.Add(new[] { Norm(from + (to - from) * i / steps), nm });
         if (!whole) o.Add(new double[] { 0, 0 });

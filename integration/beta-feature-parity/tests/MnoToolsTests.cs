@@ -32,7 +32,7 @@ static class MnoToolsTests
             string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll");
             return File.Exists(p) ? Assembly.LoadFrom(p) : null;
         };
-        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); MenuEntries(); Groups(); Switches(File.ReadAllLines(args[2]));
+        Arithmetic(); Words(); Arcs(); Lists(); Timing(); RingsAndRadar(); MenuEntries(); FarRings(); Groups(); Switches(File.ReadAllLines(args[2]));
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         var game = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         Hooks(rt, game);
@@ -156,6 +156,52 @@ static class MnoToolsTests
         v = MapToolsRules.View(0, 90, 0); Check(v[0] == 45 && v[1] == 90, "a view to starboard");
         v = MapToolsRules.View(120, -120, 0); Check(v[0] == 180 && v[1] == 120, "a view over the stern");
         Check(MapToolsRules.One(W("r", 3, 9), 0, true, 0).Style == MapToolStyle.Radar && MapToolsRules.One(W("s", 4, 9), 0, true, 0).Style == MapToolStyle.Sonar && MapToolsRules.One(W("w", 1, 9), 0, true, 0).Style == MapToolStyle.Known && MapToolsRules.One(W("w", 1, 9), 0, false, 0).Style == MapToolStyle.Surface, "looks");
+    }
+
+    // A ballistic missile's ring (3,900 nm) on a map zoomed in stopped the game
+    // for half a minute a frame (30 Dec 2026): lines are cut to the map's view.
+    static void FarRings()
+    {
+        const double W = 2560, H = 1440, Beyond = 20;
+        // The points written, and how long all lines together are.
+        (int Points, double Length) Draw(IList<double[]> ring, StormMapGeometry.Project project)
+        {
+            var sb = new System.Text.StringBuilder();
+            StormMapGeometry.AppendClipped(sb, ring, project, -Beyond, -Beyond, W + Beyond, H + Beyond);
+            double length = 0, px = 0, py = 0; int points = 0;
+            var words = sb.ToString().Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            for (int i = 0; i < words.Length; i += 2)
+            {
+                var xy = words[i + 1].Split(',').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                Check((words[i] == "M" || words[i] == "L" && points > 0) && xy[0] >= -Beyond - 0.1 && xy[0] <= W + Beyond + 0.1 && xy[1] >= -Beyond - 0.1 && xy[1] <= H + Beyond + 0.1, "every point is in the view: " + words[i] + " " + words[i + 1]);
+                if (words[i] == "L") length += Math.Sqrt((xy[0] - px) * (xy[0] - px) + (xy[1] - py) * (xy[1] - py));
+                px = xy[0]; py = xy[1]; points++;
+            }
+            return (points, length);
+        }
+        foreach (double nm in new double[] { 20, 250, 3900, 8100 })
+            foreach (double zoom in new[] { 0.1, 1, 7.8, 60, 2000 })
+                foreach (double off in new[] { 0, nm * zoom })
+                {
+                    var ring = TacticalRules.Sector(0, 360, nm).Select(q => { TacticalRules.Polar(q[0], q[1], out double e, out double n); return new[] { e, n }; }).ToList();
+                    var d = Draw(ring, (double e, double n, out double x, out double y) => { x = W / 2 + e * zoom - off; y = H / 2 - n * zoom; return true; });
+                    Check(d.Length <= 4 * (W + H), nm + " nm at " + zoom + " px a mile: " + d.Length + " px of line");
+                    if (off > 0) Check(d.Points >= 2, nm + " nm at " + zoom + " px a mile: its edge is drawn where it crosses the view");
+                    else if (nm * zoom > 1600) Check(d.Points == 0, nm + " nm at " + zoom + " px a mile: nothing to draw round the view");
+                    else if (nm * zoom < H / 2) Check(d.Points == ring.Count && Math.Abs(d.Length - 2 * Math.PI * nm * zoom) < 0.01 * d.Length + 2, nm + " nm at " + zoom + " px a mile: a whole ring in view stays whole");
+                }
+        var line = new[] { new double[] { 0, 0 }, new double[] { 100, 0 }, new double[] { 200, 0 }, new double[] { 300, 0 }, new double[] { 400, 0 } };
+        Check(Draw(line, (double a, double b, out double x, out double y) => { x = a == 200 ? double.NaN : a; y = b; return true; }).Length == 200, "a point that is no number breaks the line");
+        Check(Draw(line, (double a, double b, out double x, out double y) => { x = a == 200 ? double.PositiveInfinity : a; y = b; return true; }).Length == 200, "so does an endless one");
+        Check(Draw(line, (double a, double b, out double x, out double y) => { x = a; y = b; return a != 200; }).Length == 200, "so does one behind the globe");
+        Check(Draw(new[] { new double[] { -5000, 700 }, new double[] { 5000, 700 } }, (double a, double b, out double x, out double y) => { x = a; y = b; return true; }).Length == W + 2 * Beyond, "a line across the view is cut at both sides");
+
+        Check(!MapToolsRules.OnGlobe(18, 200) && !MapToolsRules.OnGlobe(-60, 1000) && MapToolsRules.OnGlobe(18, 3900) && MapToolsRules.OnGlobe(80, 600) && MapToolsRules.OnGlobe(-80, 600), "rings far out or over a pole are drawn on the globe");
+        for (double b = 0; b < 360; b += 15)
+        {
+            StormMapGeometry.Destination(18, 109, b, 8100, out double lat, out double lon);
+            Check(Math.Abs(lat) <= 90 && Math.Abs(lon) <= 180 && Math.Abs(StormMapGeometry.DistanceNm(18, 109, lat, lon) - 8100) < 1, "over the pole the ring keeps its distance");
+        }
     }
 
     static void Groups()
