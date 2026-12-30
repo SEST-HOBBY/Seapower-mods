@@ -28,3 +28,6 @@ from a submarine, Mk 54 from an MH-60R, LT-2 from a JH-7A, GBU-75 and GBU-24 fro
 Point 4 (Z-20 rotor discs) not looked at yet.
 
 At normal speed the game runs at most one step of 33 ms a frame, so it keeps real time only from 30 frames a second on.
+
+One error in the log of a loading mission, "Key already in the list" under `MissileSimulator.BuildFlyoutForTarget`, is not from this fix: it also came
+in the profiling run before the fix was built. Euromod's MultiStageMissiles hooks that method, and the game calls it from several threads at once.
