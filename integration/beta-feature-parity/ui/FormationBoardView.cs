@@ -22,7 +22,7 @@ namespace Sest.UiFixes
         const string Ns = " xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'";
         const string DragData = "sest-formation-board";
         const int NewPerRefresh = 24;
-        const float CardWidth = 330, TileWidth = 150, SmallTileWidth = 116, DragDistance = 5;
+        const float CardWidth = 330, TileWidth = 150, SmallTileWidth = 116, FullTileWidth = 190, DragDistance = 5;
 
         const string HostXaml = "<Grid" + Ns + " Name='SestFormationBoardHost'><Grid Name='Board'>" +
             "<Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>" +
@@ -49,7 +49,8 @@ namespace Sest.UiFixes
             "<TextBlock Name='Summary' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/></StackPanel>" +
             "<StackPanel Grid.Column='3' Margin='6,1,4,1' VerticalAlignment='Center'><TextBlock Name='Motion' FontSize='11' HorizontalAlignment='Right' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
             "<StackPanel Orientation='Horizontal' HorizontalAlignment='Right'><TextBlock Name='State' FontSize='10' VerticalAlignment='Center' Foreground='{DynamicResource Brush.Foreground.Emphasis}'/>" +
-            "<Button Name='Control' Height='15' Padding='4,0' Margin='5,0,0,0' FontSize='10' Focusable='False' Visibility='Collapsed'/></StackPanel></StackPanel></Grid>" +
+            "<Button Name='Control' Height='15' Padding='4,0' Margin='5,0,0,0' FontSize='10' Focusable='False' Visibility='Collapsed'/></StackPanel></StackPanel>" +
+            "<Border Name='Wide' Grid.ColumnSpan='4' Width='5' HorizontalAlignment='Right' Background='Transparent' Cursor='SizeWE'><Rectangle Name='WideLine' Width='2' HorizontalAlignment='Right' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Foreground.Normal}'/></Border></Grid>" +
             "<WrapPanel Name='Tiles' Margin='1'/></StackPanel>" +
             "<Rectangle Name='Line' Height='3' VerticalAlignment='Top' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Background.DropOver}'/></Grid></Border>";
 
@@ -63,7 +64,13 @@ namespace Sest.UiFixes
             "<TextBlock Name='Class' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
             "<TextBlock Name='Motion' Grid.Column='1' FontSize='10' Margin='4,0,0,0' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Grid>" +
             "<Grid Height='2' Margin='0,1,0,1'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='2'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions>" +
+            "<Grid Name='Extra' Visibility='Collapsed'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
+            "<TextBlock Name='Order' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
+            "<TextBlock Name='Now' Grid.Column='1' FontSize='10' Margin='4,0,0,0' Foreground='{DynamicResource Brush.Foreground.Emphasis}'/></Grid>" +
             "<Rectangle Name='Fuel' HorizontalAlignment='Left' Width='0'/><Rectangle Name='Hull' Grid.Column='2' HorizontalAlignment='Left' Width='0'/></Grid></StackPanel>" +
+            // Edges to drag, seen only under the mouse: the right one for the width, the lower one for the lines.
+            "<Border Name='Wide' Width='5' HorizontalAlignment='Right' Background='Transparent' Cursor='SizeWE'><Rectangle Name='WideLine' Width='2' HorizontalAlignment='Right' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Foreground.Normal}'/></Border>" +
+            "<Border Name='Tall' Height='4' Margin='0,0,5,0' VerticalAlignment='Bottom' Background='Transparent' Cursor='SizeNS'><Rectangle Name='TallLine' Height='2' VerticalAlignment='Bottom' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Foreground.Normal}'/></Border>" +
             "<Rectangle Name='Line' Width='3' HorizontalAlignment='Left' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Background.DropOver}'/></Grid></Border>";
 
         // Kept while a mission runs, whichever window shows them.
@@ -99,13 +106,14 @@ namespace Sest.UiFixes
         {
             internal ObjectBase Unit;
             internal Path Glyph, Leader;
-            internal TextBlock Title, Flag, Class, Motion;
-            internal Grid More;
+            internal TextBlock Title, Flag, Class, Motion, Order, Now;
+            internal Grid More, Extra;
             internal Shape Fuel, Hull;
             internal float Width = -1, FuelShare = -2, HullShare = -2;
             internal int Knots = int.MinValue, Height = int.MinValue, FuelLevel = -1, HullLevel = -1;
-            internal string Name, ClassName, Flags;
-            internal bool Leads, Small, Chosen, Threat, Join;
+            internal string Name, ClassName, Flags, OrderText, NowText;
+            internal int Lines = 2;
+            internal bool Leads, Chosen, Threat, Join;
             internal BoardKind Kind;
             internal override IEnumerable<ObjectBase> Units { get { yield return Unit; } }
             protected override void Border(FormationBoardView view, bool join) { Join = join; Paint(view); }
@@ -319,7 +327,7 @@ namespace Sest.UiFixes
             Filter(BoardKind.Ships, "Ships", "Surface"); Filter(BoardKind.Submarines, "Submarines", "Submarine");
             Filter(BoardKind.Aircraft, "Aircraft", "Air"); Filter(BoardKind.Helicopters, "Helicopters", "Helicopter");
             Filter(BoardKind.Ground, "Ground units", "MobileUnit"); Filter(BoardKind.Bases, "Bases", "Airbase");
-            size = Tool("Compact", "Small tiles with names only, or tiles with class, speed and height", null, () =>
+            size = Tool("Compact", "Tiles with the name only, with class, speed and height, or with order, fuel and weapons too. The lower edge of a tile can be dragged for the same", null, () =>
             {
                 FormationBoard.Settings.ToggleSize(); FormationBoard.SaveSettings();
             });
@@ -426,9 +434,9 @@ namespace Sest.UiFixes
             var settings = FormationBoard.Settings;
             float available = scroll.ViewportWidth > 0 ? scroll.ViewportWidth : scroll.ActualWidth;
             if (!(available > 0)) return false; // Laid out on the next frame.
-            float cardWidth = FormationBoardRules.Column(available, CardWidth) - 4;
-            float wanted = settings.Compact ? SmallTileWidth : TileWidth;
-            float inCard = FormationBoardRules.Column(cardWidth - 4, wanted) - 2, alone = FormationBoardRules.Column(available, wanted) - 2;
+            float cardWidth = FormationBoardRules.Sized(available, CardWidth, settings.CardWidth) - 4;
+            float wanted = settings.Lines == 1 ? SmallTileWidth : settings.Lines == 3 ? FullTileWidth : TileWidth;
+            float inCard = FormationBoardRules.Sized(cardWidth - 4, wanted, settings.TileWidth) - 2, alone = FormationBoardRules.Sized(available, wanted, settings.TileWidth) - 2;
 
             var rows = new List<UIElement>(); var inside = new List<KeyValuePair<Card, List<UIElement>>>();
             var units = new HashSet<ObjectBase>(); var formations = new HashSet<UnitFormation>();
@@ -575,7 +583,7 @@ namespace Sest.UiFixes
         {
             foreach (var pair in filters)
                 if (pair.Value.IsChecked != settings.Shows(pair.Key)) pair.Value.IsChecked = settings.Shows(pair.Key);
-            Label(size, settings.Compact ? "Detail" : "Compact");
+            Label(size, settings.Lines == 2 ? "Compact" : settings.Lines == 1 ? "Full" : "Detail");
             if (fade != null)
             {
                 Label(fade, settings.Background == 100 ? "Solid" : "Solid " + settings.Background + " %");
@@ -600,11 +608,22 @@ namespace Sest.UiFixes
             {
                 Unit = unit, Root = root, Sideways = true, Line = Part<Rectangle>(root, "Line"), Glyph = Part<Path>(root, "Glyph"), Leader = Part<Path>(root, "Leader"),
                 Title = Part<TextBlock>(root, "Title"), Flag = Part<TextBlock>(root, "Flag"), Class = Part<TextBlock>(root, "Class"), Motion = Part<TextBlock>(root, "Motion"),
-                More = Part<Grid>(root, "More"), Fuel = Part<Rectangle>(root, "Fuel"), Hull = Part<Rectangle>(root, "Hull"), Kind = BoardUnit.Kind(unit)
+                More = Part<Grid>(root, "More"), Extra = Part<Grid>(root, "Extra"), Order = Part<TextBlock>(root, "Order"), Now = Part<TextBlock>(root, "Now"), Fuel = Part<Rectangle>(root, "Fuel"), Hull = Part<Rectangle>(root, "Hull"), Kind = BoardUnit.Kind(unit)
             };
             var shape = Glyph(tile.Kind, unit);
             if (shape != null) tile.Glyph.Data = shape;
             Wire(tile, root, () => Select(tile.Unit), () => main.OpenContextMenuCommand.Execute(tile.Unit));
+            Edge(root, "Wide", false, () => tile.Width + 2, (from, by) =>
+            {
+                FormationBoard.Settings.SetTileWidth(from + by);
+                Notice("Unit tiles " + FormationBoard.Settings.TileWidth + " wide. Double-click the edge: as many as fit");
+            }, () => FormationBoard.Settings.SetTileWidth(0));
+            Edge(root, "Tall", true, () => FormationBoard.Settings.Lines, (from, by) =>
+            {
+                FormationBoard.Settings.SetLines(FormationBoardRules.Lines((int)from, by));
+                int lines = FormationBoard.Settings.Lines;
+                Notice(lines == 1 ? "Tiles with the name only" : lines == 2 ? "Tiles with class, speed and height" : "Tiles with order, fuel and weapons too");
+            }, () => FormationBoard.Settings.SetLines(2));
             // The full reading is written when the mouse comes over the tile.
             root.MouseEnter += (s, e) => { if (held == null) root.ToolTip = Reading(tile.Unit); };
             tiles[unit] = tile; tile.Paint(this);
@@ -613,9 +632,13 @@ namespace Sest.UiFixes
 
         void Show(Tile tile, float width, bool leads, bool apart)
         {
-            var unit = tile.Unit; bool small = FormationBoard.Settings.Compact;
+            var unit = tile.Unit; int lines = FormationBoard.Settings.Lines; bool small = lines == 1;
             if (tile.Width != width) { tile.Width = width; tile.Root.Width = width; tile.FuelShare = tile.HullShare = -2; }
-            if (tile.Small != small) { tile.Small = small; tile.More.Visibility = small ? Visibility.Collapsed : Visibility.Visible; }
+            if (tile.Lines != lines)
+            {
+                tile.Lines = lines; tile.More.Visibility = small ? Visibility.Collapsed : Visibility.Visible;
+                tile.Extra.Visibility = lines == 3 ? Visibility.Visible : Visibility.Collapsed;
+            }
             string name = BoardUnit.Name(unit);
             if (tile.Name != name) { tile.Name = name; tile.Title.Text = name; }
             if (tile.Leads != leads) { tile.Leads = leads; tile.Leader.Visibility = leads ? Visibility.Visible : Visibility.Collapsed; }
@@ -636,6 +659,14 @@ namespace Sest.UiFixes
                 }
             }
             float fuel = Step(BoardUnit.Fuel(unit)), hull = Step(BoardUnit.Integrity(unit));
+            if (lines == 3)
+            {
+                string order = BoardUnit.OrderText(unit);
+                if (tile.OrderText != order) { tile.OrderText = order; tile.Order.Text = order; }
+                string now = FormationBoardRules.Joined(fuel < 0 ? "" : "Fuel " + FormationBoardRules.Percent(fuel), hull < 0 || hull >= 1 ? "" : "Hull " + FormationBoardRules.Percent(hull),
+                    tile.Kind == BoardKind.Bases ? "" : Weapons(unit), BoardUnit.Emcon(unit) ? "EMCON" : "");
+                if (tile.NowText != now) { tile.NowText = now; tile.Now.Text = now; }
+            }
             float bar = Math.Max(0, (width - 10) / 2);
             if (tile.FuelShare != fuel) { tile.FuelShare = fuel; Bar(tile.Fuel, fuel, bar, ref tile.FuelLevel, plain); }
             // An undamaged unit shows no second bar.
@@ -687,6 +718,11 @@ namespace Sest.UiFixes
                 Title = Part<TextBlock>(root, "Title"), Summary = Part<TextBlock>(root, "Summary"), Motion = Part<TextBlock>(root, "Motion"),
                 State = Part<TextBlock>(root, "State"), Control = Part<Button>(root, "Control"), Tiles = Part<WrapPanel>(root, "Tiles"), Head = Part<Grid>(root, "Head")
             };
+            Edge(root, "Wide", false, () => card.Width + 4, (from, by) =>
+            {
+                FormationBoard.Settings.SetCardWidth(from + by);
+                Notice("Formations " + FormationBoard.Settings.CardWidth + " wide. Double-click the edge: as many as fit");
+            }, () => FormationBoard.Settings.SetCardWidth(0));
             Wire(card, Part<Grid>(root, "Head"), () => Select(formation.LeaderStation?.UnitObject),
                 () => { if (!formation._isDisbanded) main.OpenContextMenuCommand.Execute(formation); });
             Part<Border>(root, "Open").MouseLeftButtonDown += (s, e) => { FormationBoard.Ask(() => { if (!closed.Remove(formation)) closed.Add(formation); }); e.Handled = true; };
@@ -742,6 +778,39 @@ namespace Sest.UiFixes
         }
 
         // ---- Mouse -------------------------------------------------------
+
+        // An edge to drag. It takes the mouse before the tile or heading under
+        // it does, so a drag here never moves a unit. tall: up and down.
+        void Edge(FrameworkElement root, string name, bool tall, Func<float> now, Action<float, float> moved, Action usual)
+        {
+            var edge = Part<Border>(root, name); var line = Part<Rectangle>(root, name + "Line");
+            float from = 0; Point start = new Point(0, 0);
+            edge.MouseEnter += (s, e) => { if (held == null) line.Visibility = Visibility.Visible; };
+            edge.MouseLeave += (s, e) => { if (!edge.IsMouseCaptured) line.Visibility = Visibility.Collapsed; };
+            edge.MouseLeftButtonDown += (s, e) =>
+            {
+                e.Handled = true; pressed = null;
+                if (e.ClickCount == 2) { FormationBoard.Ask(() => { usual(); FormationBoard.SaveSettings(); noticeUntil = 0; }); return; }
+                from = now(); start = e.GetPosition(host);
+                edge.CaptureMouse();
+            };
+            edge.MouseMove += (s, e) =>
+            {
+                if (!edge.IsMouseCaptured) return;
+                e.Handled = true;
+                if (e.LeftButton != MouseButtonState.Pressed) { edge.ReleaseMouseCapture(); return; }
+                var at = e.GetPosition(host); float by = tall ? at.Y - start.Y : at.X - start.X, began = from;
+                FormationBoard.Ask(() => moved(began, by));
+            };
+            edge.MouseLeftButtonUp += (s, e) =>
+            {
+                e.Handled = true;
+                if (!edge.IsMouseCaptured) return;
+                edge.ReleaseMouseCapture();
+                if (!edge.IsMouseOver) line.Visibility = Visibility.Collapsed;
+                FormationBoard.Ask(FormationBoard.SaveSettings);
+            };
+        }
 
         void Wire(Entry entry, FrameworkElement grip, Action go, Action menu)
         {

@@ -13,18 +13,35 @@ namespace Sest.UiFixes
 
     public enum BoardAction { None, Join, TargetJoins, FormUp, Reorder, Detach }
 
-    // What the player saved: which kinds show, small or detailed tiles, and how
-    // solid the background is.
+    // What the player saved: which kinds show, how many lines a tile has, how
+    // wide the columns are and how solid the background is.
     public sealed class BoardSettings
     {
         public BoardKind Shown { get; private set; } = BoardKind.All;
-        public bool Compact { get; private set; }
+        // Lines of a unit's tile: 1 the name, 2 with class, speed and height,
+        // 3 with its order, fuel and weapons as well.
+        public int Lines { get; private set; } = 2;
+        public bool Compact { get { return Lines == 1; } }
+        // Widths the player dragged, in the window's units. 0: as many equal
+        // columns as fit, which is how a new player sees it.
+        public float CardWidth { get; private set; }
+        public float TileWidth { get; private set; }
+        public const float MinCard = 200, MaxCard = 900, MinTile = 80, MaxTile = 500;
         // Percent. Text, symbols and frames stay solid at every step.
         public int Background { get; private set; } = 100;
 
         public bool Shows(BoardKind kind) { return kind == BoardKind.None || (Shown & kind) != 0; }
         public void Toggle(BoardKind kind) { Shown = (Shown ^ kind) & BoardKind.All; }
-        public void ToggleSize() { Compact = !Compact; }
+        // Detail, compact, full and round.
+        public void ToggleSize() { Lines = Lines == 2 ? 1 : Lines == 1 ? 3 : 2; }
+        public void SetLines(int lines) { Lines = Math.Max(1, Math.Min(3, lines)); }
+        public void SetCardWidth(float width) { CardWidth = Kept(width, MinCard, MaxCard); }
+        public void SetTileWidth(float width) { TileWidth = Kept(width, MinTile, MaxTile); }
+        static float Kept(float width, float least, float most)
+        {
+            if (float.IsNaN(width) || width <= 0) return 0;
+            return (float)Math.Round(Math.Max(least, Math.Min(most, width)));
+        }
         // The next step, more see-through or (right click) less, round and round.
         public void Fade(bool back = false)
         {
@@ -36,19 +53,23 @@ namespace Sest.UiFixes
 
         public string Encode()
         {
-            return "shown=" + ((int)Shown).ToString(CultureInfo.InvariantCulture) + ";tiles=" + (Compact ? "compact" : "detail") +
-                ";back=" + Background.ToString(CultureInfo.InvariantCulture);
+            return "shown=" + ((int)Shown).ToString(CultureInfo.InvariantCulture) + ";tiles=" + (Lines == 1 ? "compact" : Lines == 3 ? "full" : "detail") +
+                ";back=" + Background.ToString(CultureInfo.InvariantCulture) +
+                (CardWidth > 0 ? ";card=" + CardWidth.ToString("0", CultureInfo.InvariantCulture) : "") +
+                (TileWidth > 0 ? ";tile=" + TileWidth.ToString("0", CultureInfo.InvariantCulture) : "");
         }
 
         public void Restore(string text)
         {
-            Shown = BoardKind.All; Compact = false; Background = 100;
+            Shown = BoardKind.All; Lines = 2; Background = 100; CardWidth = TileWidth = 0;
             foreach (string part in (text ?? "").Split(new[] { ';', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 int at = part.IndexOf('=');
                 if (at < 0) continue;
                 string key = part.Substring(0, at).Trim(), value = part.Substring(at + 1).Trim();
-                if (key == "tiles") Compact = value == "compact";
+                if (key == "tiles") Lines = value == "compact" ? 1 : value == "full" ? 3 : 2;
+                else if ((key == "card" || key == "tile") && float.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out float width))
+                { if (key == "card") SetCardWidth(width); else SetTileWidth(width); }
                 else if (key == "shown" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int mask) && mask <= (int)BoardKind.All)
                     Shown = (BoardKind)mask;
                 else if (key == "back" && int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int solid) && WindowFadeRules.IsStep(solid))
@@ -169,6 +190,23 @@ namespace Sest.UiFixes
             if (!(available > 0) || float.IsInfinity(available)) return wanted;
             if (available <= wanted) return (float)Math.Floor(available);
             return (float)Math.Floor(available / Math.Floor(available / wanted));
+        }
+
+        // A column of the width the player dragged, never wider than its room;
+        // without one, equal columns that fill the room.
+        public static float Sized(float available, float usual, float dragged)
+        {
+            if (!(dragged > 0)) return Column(available, usual);
+            if (!(available > 0) || float.IsInfinity(available)) return dragged;
+            return (float)Math.Floor(Math.Min(dragged, available));
+        }
+
+        // A tile's lines after its lower edge was dragged: one more or less for
+        // each 12 units.
+        public static int Lines(int from, float dragged)
+        {
+            if (float.IsNaN(dragged)) return from;
+            return Math.Max(1, Math.Min(3, from + (int)Math.Round(dragged / 12)));
         }
 
         static string Number(double value, string format) { return value.ToString(format, CultureInfo.InvariantCulture); }

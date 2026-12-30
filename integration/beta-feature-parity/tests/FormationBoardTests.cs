@@ -27,6 +27,15 @@ static class FormationBoardTests
         foreach (int step in new[] { 75, 50, 25, 100 }) { s.Fade(); Same(s.Background, step, "more see-through, then solid again"); }
         s.Fade(back: true); Same(s.Background, 25, "right click goes the other way");
         again.Restore(s.Encode()); Same(again.Background, 25, "the background is saved");
+        var sized = new BoardSettings();
+        sized.ToggleSize(); Same(sized.Lines, 1, "compact"); sized.ToggleSize(); Same(sized.Lines, 3, "full"); Same(sized.Encode(), "shown=63;tiles=full;back=100", "saved");
+        sized.ToggleSize(); Same(sized.Lines, 2, "and detail again");
+        sized.SetCardWidth(412.4f); sized.SetTileWidth(20); sized.SetLines(7);
+        Same(sized.Encode(), "shown=63;tiles=full;back=100;card=412;tile=80", "dragged widths are kept within what is usable");
+        again.Restore(sized.Encode()); Same(again.Encode(), sized.Encode(), "and read back");
+        sized.SetCardWidth(5000); Same(sized.CardWidth, 900f, "never wider than any screen needs");
+        sized.SetCardWidth(0); sized.SetTileWidth(float.NaN); Same(sized.Encode(), "shown=63;tiles=full;back=100", "a double click gives the usual columns back");
+        again.Restore("card=abc;tile=-5;tiles=full"); Same(again.Encode(), "shown=63;tiles=full;back=100", "unreadable widths are left out");
         s.Only(BoardKind.Aircraft); Same(s.Shown, BoardKind.Aircraft, "right click shows only that kind");
         s.Only(BoardKind.Aircraft); Same(s.Shown, BoardKind.All, "the same again shows all");
         foreach (string bad in new[] { null, "", "junk", "shown=64", "shown=-1", "shown=x;tiles=huge", "back=0", "back=60", "back=-25" })
@@ -127,6 +136,10 @@ static class FormationBoardTests
         Same(FormationBoardRules.Summary(new[] { "DDG", "FFG", "DDG", null }), "2 x DDG, 1 x FFG", "types in their order");
         Same(FormationBoardRules.Column(1000, 330), 333f, "three columns fill the width"); Same(FormationBoardRules.Column(200, 330), 200f, "a narrow window");
         Same(FormationBoardRules.Column(float.PositiveInfinity, 330), 330f, "not laid out yet");
+        Same(FormationBoardRules.Sized(1000, 330, 0), 333f, "no dragged width: columns fill"); Same(FormationBoardRules.Sized(1000, 330, 420), 420f, "a dragged width is kept as it is");
+        Same(FormationBoardRules.Sized(300, 330, 420), 300f, "but never wider than the room"); Same(FormationBoardRules.Sized(0, 330, 420), 420f, "not laid out yet");
+        Same(FormationBoardRules.Lines(2, 5), 2, "a small move changes nothing"); Same(FormationBoardRules.Lines(2, 13), 3, "down: one more line");
+        Same(FormationBoardRules.Lines(2, -30), 1, "up: fewer, never none"); Same(FormationBoardRules.Lines(1, 200), 3, "never more than three"); Same(FormationBoardRules.Lines(2, float.NaN), 2, "no reading");
     }
 
     static void Layouts()
@@ -171,7 +184,7 @@ static class FormationBoardTests
         }
         // The parts the code looks for, by the text they are looked for in.
         string source = string.Join("", texts.Values);
-        foreach (string name in new[] { "Tools", "Top", "Foot", "List", "Scroll", "Status", "Question", "Yes", "No", "Glyph", "Head", "Open", "Arrow", "Title", "Summary", "Motion", "State", "Control", "Tiles", "Line", "Flag", "Leader", "More", "Class", "Fuel", "Hull" })
+        foreach (string name in new[] { "Tools", "Top", "Foot", "List", "Scroll", "Status", "Question", "Yes", "No", "Glyph", "Head", "Open", "Arrow", "Title", "Summary", "Motion", "State", "Control", "Tiles", "Line", "Flag", "Leader", "More", "Class", "Fuel", "Hull", "Extra", "Order", "Now", "Wide", "WideLine", "Tall", "TallLine" })
             Check(source.Contains("Name='" + name + "'"), "part " + name);
     }
 
