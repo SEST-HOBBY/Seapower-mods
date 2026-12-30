@@ -40,6 +40,8 @@ namespace Sest.UiFixes
         static Button ownButton;
         static float nextRefresh;
         static bool settingsLoaded;
+        static GameWindow widened; // The window with a wider limit, the game's limit and the one set here.
+        static float gameWidest, ownWidest;
         // In a desktop window of its own there is nothing of the game behind it.
         internal static bool Popped { get; private set; }
 
@@ -100,6 +102,7 @@ namespace Sest.UiFixes
                 LoadSettings();
                 var window = FindWindow(__instance);
                 if (window == null || !window.IsVisible) return;
+                Widen(window);
                 if (own != null)
                 {
                     if (own.Commit()) { Save(LayoutPath, own.Encode()); wanted = Wanted; if (!wanted) Detach(); }
@@ -136,10 +139,30 @@ namespace Sest.UiFixes
             catch (Exception error) { ContactsFix.Log("MNO Formation Manager layout could not be taken out cleanly: " + error.Message); }
         }
 
+        // MNO's layout and the stock one may be stretched sideways as far as the
+        // game's picture. Group Manager sizes its own layout, and Pop-Out lifts
+        // the limit of a window it has on the desktop: both are left alone.
+        internal static void Widen(GameWindow window)
+        {
+            if (Popped || FormationUiMode.EnhancedChosen || window.Maximized) return;
+            if (!ReferenceEquals(widened, window)) { widened = window; gameWidest = ownWidest = window.MaxWidth; }
+            float now = window.MaxWidth;
+            if (now != ownWidest) gameWidest = now; // Set by someone else since.
+            ownWidest = FormationBoardRules.Widest(window.Width, now, gameWidest, MainGameView.Instance.ActualWidth);
+            if (now != ownWidest) window.MaxWidth = ownWidest;
+        }
+
+        // Before Group Manager takes the window: the game's own limit again.
+        internal static void GameWidth()
+        {
+            var window = widened; widened = null;
+            if (window != null && window.MaxWidth == ownWidest) window.MaxWidth = gameWidest;
+        }
+
         // Mission change: the old view's controls may be gone, so only let go.
         internal static void Clear()
         {
-            view = null; ownButton = null; nextRefresh = 0; orders.Clear();
+            view = null; ownButton = null; widened = null; nextRefresh = 0; orders.Clear();
             FormationBoardView.ClearSession();
         }
 

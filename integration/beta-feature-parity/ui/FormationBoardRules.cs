@@ -130,6 +130,15 @@ namespace Sest.UiFixes
             return drag.InFormations > 0 ? BoardPlan.Say(BoardAction.Detach, "Detach " + drag.Name) : BoardPlan.Say(BoardAction.None, drag.Blocked);
         }
 
+        // The largest width to allow the window. The game stops it at 400
+        // (Settings_UI_Tactical.ini, MaxSize), so a player can only stretch it
+        // up and down. A window without a width of its own takes that of its
+        // contents and keeps the game's limit: dragging an edge gives it one.
+        public static float Widest(float width, float now, float game, float host)
+        {
+            return Finite(width) && width > 0 && Finite(host) && host > game ? host : now;
+        }
+
         // As many equal columns of at least the wanted width as fit.
         public static float Column(float available, float wanted)
         {

@@ -36,6 +36,7 @@ namespace Sest.UiFixes
         // class has the button. BoardChosen: MNO's own layout (FormationBoard).
         internal static bool Installed { get; private set; }
         internal static bool BoardChosen { get { return loaded && mode.Mno; } }
+        internal static bool EnhancedChosen { get { return Installed && !mode.Stock; } }
 
         sealed class Entry
         {
@@ -223,6 +224,7 @@ namespace Sest.UiFixes
                 bool changed = mode.Commit();
                 // The game's own contents go back in before Group Manager reads them.
                 if (!mode.Mno) FormationBoard.Detach();
+                if (!mode.Stock) FormationBoard.GameWidth();
                 if (changed && !mode.Stock && window != null)
                 {
                     entry.Stock = Placement.Capture(window);
@@ -364,6 +366,7 @@ namespace Sest.UiFixes
                 if (entry.PendingPlacement != null && (mode.Stock || bar != null))
                 {
                     FrameworkElement bounds = IsPopped(main.FormationManager) ? ContactsSurfaceFix.Surface() : MainGameView.Instance;
+                    if (mode.Stock) FormationBoard.Widen(window); // A width stretched before comes back whole.
                     entry.PendingPlacement.Apply(window, bounds);
                     entry.PendingPlacement = null;
                 }
