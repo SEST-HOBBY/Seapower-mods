@@ -33,14 +33,34 @@ internal sealed class CostWindowState
 		return new CostWindowState
 		{
 			Y = 96f,
-			Width = 380f,
-			Height = 390f,
-			DefaultWidth = 380f,
-			DefaultHeight = 390f,
+			Width = 320f,
+			Height = 290f,
+			DefaultWidth = 320f,
+			DefaultHeight = 290f,
 			MinWidth = 260f,
 			MinHeight = 160f,
 			StartsRight = true
 		};
+	}
+
+	// The compact panel's saved place and size. Before it had one (up to 1.2.18
+	// it was a second, larger list with its own file) only the place is taken
+	// over: the upper right corner stays where the player put it.
+	internal static CostWindowState CompactFrom(string saved, string older)
+	{
+		CostWindowState now = Parse(saved, Compact());
+		if (now.Positioned)
+		{
+			return now;
+		}
+		CostWindowState was = Parse(older, Compact());
+		if (was.Positioned)
+		{
+			now.X = Math.Max(0f, was.X + was.Width - now.Width);
+			now.Y = was.Y;
+			now.Positioned = true;
+		}
+		return now;
 	}
 
 	internal void Fit(CostBounds area, bool menu)

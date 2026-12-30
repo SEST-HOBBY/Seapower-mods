@@ -239,12 +239,16 @@ static class CostRowsTests
         Func<object, string, float> num = (o, name) => (float)stateType.GetField(name, All).GetValue(o);
         object panel = stateType.GetMethod("Compact", All).Invoke(null, null);
         stateType.GetMethod("Fit", All).Invoke(panel, new object[] { area, false });
-        Check(num(panel, "Width") == 380f && num(panel, "Height") == 390f && num(panel, "X") == 1912f - 380f && num(panel, "Y") == 96f,
+        Check(num(panel, "Width") == 320f && num(panel, "Height") == 290f && num(panel, "X") == 1912f - 320f && num(panel, "Y") == 96f,
             "The compact panel starts at the right edge, small: " + stateType.GetMethod("Encode", All).Invoke(panel, null));
         object moved = stateType.GetMethod("Parse", All, null, new[] { typeof(string), stateType }, null).Invoke(null, new object[] { "1|40|50|300|200", stateType.GetMethod("Compact", All).Invoke(null, null) });
         stateType.GetMethod("Fit", All).Invoke(moved, new object[] { area, false });
         Check(num(moved, "X") == 40f && num(moved, "Y") == 50f && num(moved, "Width") == 300f && num(moved, "Height") == 200f,
             "A compact panel the player moved and made smaller stays where it was put");
+        Func<string, string, object> from = (saved, older) => stateType.GetMethod("CompactFrom", All).Invoke(null, new object[] { saved, older });
+        object kept = from(null, "1|1000|50|500|600");
+        Check(num(kept, "X") == 1180f && num(kept, "Y") == 50f && num(kept, "Width") == 320f && num(kept, "Height") == 290f, "The larger panel of 1.2.18 hands over its place, not its size");
+        Check(num(from("1|40|50|300|200", "1|1000|50|500|600"), "X") == 40f && num(from(null, null), "Width") == 320f, "Its own saved line comes first; without any, the defaults");
         object window = stateType.GetMethod("Parse", All, null, new[] { typeof(string) }, null).Invoke(null, new object[] { "1|40|50|300|200" });
         stateType.GetMethod("Fit", All).Invoke(window, new object[] { area, false });
         Check(num(window, "X") == 40f && num(window, "Width") == 360f && num(window, "Height") == 300f, "The full window keeps its own limits and its own saved line");
