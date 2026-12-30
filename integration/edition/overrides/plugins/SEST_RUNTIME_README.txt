@@ -19,7 +19,9 @@ Tactical map: hold Shift and drag a box over your missiles in flight (Shift and 
 one or takes it out), then right-click a target to retarget them all. Only missiles that can
 take a new target do. SalvoSelect=0 turns it off.
 F11 in a mission: Compact is now a small panel with each side's total and one amount per
-group. Details is the full list with every item, number and price.
+group. Details is the full list with every item, number and price. F11 on the GCO map has the
+same look on all six pages: cards, headings that open and close, and Compact and Details for
+Combat Costs.
 
 MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
 F11 and the task force debrief show a price for every ship, aircraft and weapon without any
