@@ -5,15 +5,17 @@ now the whole file and the older E and F are aliases of it. MNO's fits used to
 reach the Block III F/A-18E through MNO's own usn_fa-18e; without a file of its
 own the Block III lists five MNO fits it does not have.
 """
+import importlib.util
 import re
-import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "integration/dist/SEST_Integration"
-sys.path.insert(0, str(ROOT / "integration/growler-ngj-malice"))
-import build_patch  # noqa: E402
+# Under a name of its own: several packs have a build_patch.py, and other tests import theirs by that name.
+SPEC = importlib.util.spec_from_file_location("growler_build_patch", ROOT / "integration/growler-ngj-malice/build_patch.py")
+build_patch = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(build_patch)
 
 
 def lines(text, key):
