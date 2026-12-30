@@ -658,6 +658,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// nobody has fired are called once in 32 steps (IdleWeapons.cs).
 			// IdleWeapons=0 = each on every step. Never throws.
 			IdleWeapons.Start(Policy.TextOption(lines, "IdleWeapons", "1") == "1");
+			// Off until the owner decides: a slow frame at normal speed may make
+			// two steps, so that the clock keeps up (ClockCatchUp.cs). Never throws.
+			ClockCatchUp.Start(assembly, Policy.TextOption(lines, "ClockCatchUp", "0"));
 			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
 			// missiles with a link in flight follow the live contacts of their
 			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0
