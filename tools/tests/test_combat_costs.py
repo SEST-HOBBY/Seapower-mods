@@ -187,7 +187,8 @@ class CompatibilityBuild(unittest.TestCase):
         # 27 Dec 2026: + Japan's F-2A test wing (the F-2A figure again).
         # 27 Dec 2026: - the old Royal Navy Type 23 mod's Sting Ray, which left with it (1.2.14).
         # 28 Dec 2026: + the Greek C-27J and EMB-145H Erieye.
-        self.assertEqual(count, 235)
+        # 29 Dec 2026: + HDMS Absalon, the A-12 and the SR-71A.
+        self.assertEqual(count, 238)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

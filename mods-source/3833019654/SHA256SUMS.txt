@@ -1,0 +1,2 @@
+4cd413a78f2beefe8cad5e67518d661405c17b58176bca114beeb970e0026033 *SeaPowerRigging.dll
+aee4a63999d85291cdeb94153b7bc92e996972525d55bc4c2997ff7e7b90f002 *SeaPowerSensorViews.dll

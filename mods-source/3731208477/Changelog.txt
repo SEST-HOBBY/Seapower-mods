@@ -1,3 +1,19 @@
+v1.70 - 20261229
+
+	- Ammunitions: All Power values ​​within [WarheadData] have been revised according to the formula: (Sqrt explosive mass) * 3.
+	- C.15: New AN/APG-65 radar, comparable to the radar version used on the US Navy’s F/A-18+.
+	- C.15M: New AN/APG-65v3 radar with datalink capability.
+	- C.16: Increased MaxRangeJamChance in the DASS Praetorian ECM system.
+	- AIM-120B: Changed the MidCourseCorrection option from Radio Command to Datalink midcourse and updated PeakPower, SeekerGain values.
+	- AIM-120C: Changed the MidCourseCorrection option from Radio Command to Datalink midcourse and updated PeakPower, SeekerGain values.
+	- Meteor: Changed the MidCourseCorrection option from Radio Command to Datalink midcourse and updated PeakPower, SeekerGain values.
+	- Taurus KEPD-350: Maximum speed corrected to 627 knots. Thanks Brikan for the heads-up.
+	- F100: HIFR capability added.
+	- F110: HIFR capability added.
+	- L50: HIFR capability added.
+	- L61: HIFR capability added.
+	- Meteoro: HIFR capability added.
+
 v1.66 - 20261219
 
 	- The ';' character has been removed throughout the entire mod to avoid potential issues, regardless of where it might have appeared.
