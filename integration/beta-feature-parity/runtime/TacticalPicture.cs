@@ -13,8 +13,13 @@ internal sealed class ReachRow
     internal ObjectBase Shooter;
     internal string AmmoId, Weapon = "", Issue = "";
     internal int Rounds;
-    internal double RangeNm, MaxNm, Flight = double.NaN;
+    internal double RangeNm, Bearing, MaxNm, Flight = double.NaN;
     internal bool InRange;
+    // For an aircraft that could fly nearer: how far the weapon carries before
+    // land in the way is counted, its least range, and its time over that reach.
+    internal double FlyNm, LeastNm, FlyFlight = double.NaN;
+    internal bool CanFly, NoFuel;
+    internal StrikeRules.Leg Way;
 }
 
 // Everything MNO's contacts window, strike planner and map tools read from the
@@ -192,17 +197,18 @@ internal static class TacticalPicture
         }
     }
 
+    internal static bool Armed(ObjectBase u) => Ours(u) && u.isUnit() && u._obp != null && u.AcceptsOrdersFromPlayer && u._obp._weaponSystems.Count > 0;
+
     // The player's units that could shoot at all: armed, his to command.
     internal static List<ObjectBase> Shooters()
     {
         var o = new List<ObjectBase>();
-        foreach (var u in Side._taskforceUnits)
-            if (Ours(u) && u.isUnit() && u._obp != null && u.AcceptsOrdersFromPlayer && u._obp._weaponSystems.Count > 0 && Placed(u)) o.Add(u);
+        foreach (var u in Side._taskforceUnits) if (Armed(u) && Placed(u)) o.Add(u);
         return o;
     }
 
     // An aircraft on deck or in a hangar has no shot.
-    private static bool Placed(ObjectBase u) => u is Aircraft a ? a._isInFlight : !(u is Helicopter h) || h._isInFlight;
+    internal static bool Placed(ObjectBase u) => u is Aircraft a ? a._isInFlight : !(u is Helicopter h) || h._isInFlight;
 
     // Every weapon of one unit that fits the target, best first (in range,
     // then the longest reach). The game's own answers, as its attack menu asks.
@@ -238,6 +244,8 @@ internal static class TacticalPicture
         rangeArguments[2] = false; rangeArguments[3] = true; rangeArguments[4] = true;
         for (int i = 5; i < p.Length; i++) rangeArguments[i] = p[i].ParameterType == typeof(bool) ? (object)false : null;
         ranges = found[0];
+        route = typeof(ObjectBase).GetField("_userRoot", Api.All) ?? throw new MissingFieldException("ObjectBase", "_userRoot");
+        refuelling = typeof(Aircraft).GetProperty("ActiveRefuelTask", Api.All);
     }
 
     private static ObjectBase.EngagementRange Ranges(ObjectBase shooter, ObjectBase target, Ammunition ammo)
@@ -254,22 +262,65 @@ internal static class TacticalPicture
         var ap = ammo._ap;
         var e = Ranges(shooter, target.Object, ammo);
         double max = Math.Min(e.KinematicRange, Math.Min(e.SensorRange, e.TerrainRange)) * TacticalRules.NmPerUnit;
-        Relative(shooter._geoPosition, target.Position.Value, out _, out double nm, out double east, out double north);
+        Relative(shooter._geoPosition, target.Position.Value, out double bearing, out double nm, out double east, out double north);
         var r = new ReachRow
         {
             Shooter = shooter, AmmoId = ammoId, Weapon = ap._displayedName ?? ammoId, Rounds = shooter.getAmmunitionAmountByName(ammoId),
-            RangeNm = nm, MaxNm = max, InRange = nm <= max && nm >= ap._launchRangesInUnity.x * TacticalRules.NmPerUnit
+            RangeNm = nm, Bearing = bearing, MaxNm = max, InRange = nm <= max && nm >= ap._launchRangesInUnity.x * TacticalRules.NmPerUnit
         };
-        if (ap._type == Ammunition.Type.Missile && e.TimeOfFlight > 0 && e.TimeOfFlight < 36000) r.Flight = e.TimeOfFlight;
+        r.LeastNm = ap._launchRangesInUnity.x * TacticalRules.NmPerUnit;
+        r.FlyNm = Math.Min(e.KinematicRange, e.SensorRange) * TacticalRules.NmPerUnit;
+        double least = ap._maxVelocityInKnots > 0 ? r.FlyNm * StrikeRules.LaunchShare / ap._maxVelocityInKnots * 3600 : double.NaN;
+        if (ap._type == Ammunition.Type.Bomb && shooter.IsAirUnit)
+        {
+            // It falls ahead at the aircraft's own speed.
+            double kt = shooter.getVelocityInKnots();
+            r.Flight = r.FlyFlight = kt > 1 ? e.KinematicRange * TacticalRules.NmPerUnit / kt * 3600 : double.NaN;
+        }
+        else if (ap._type == Ammunition.Type.Missile && e.TimeOfFlight > 0 && e.TimeOfFlight < 36000) { r.Flight = e.TimeOfFlight; r.FlyFlight = Math.Max(least, r.Flight * StrikeRules.LaunchShare); }
         else
         {
             Motion(target.UnityVelocityVector, out double ve, out double vn);
             r.Flight = TacticalRules.Intercept(east, north, ve, vn, ap._maxVelocityInKnots);
+            r.FlyFlight = least;
+        }
+        if (!r.InRange && nm > r.LeastNm && Flyer(shooter))
+        {
+            Motion(target.UnityVelocityVector, out double te, out double tn);
+            r.CanFly = StrikeRules.FlyIn(east, north, te, tn, r.FlyNm, r.LeastNm, shooter.getVelocityInKnots(), shooter.Heading.Value, out r.Way) && !double.IsNaN(r.FlyFlight);
+            if (r.CanFly && !shooter._unlimitedFuel && !StrikeRules.FuelLasts(r.Way.Nm, FuelNm(shooter))) { r.CanFly = false; r.NoFuel = true; }
         }
         if (nm < ap._launchRangesInUnity.x * TacticalRules.NmPerUnit) r.Issue = "too close";
         else if (!r.InRange) r.Issue = e.TerrainRange < e.KinematicRange && nm > e.TerrainRange * TacticalRules.NmPerUnit ? "behind land"
             : nm <= e.KinematicRange * TacticalRules.NmPerUnit ? "no guidance there" : TacticalRules.Range(nm - max) + " nm short";
         return r;
+    }
+
+    // An aircraft the player can send somewhere now: flying, not landing, not taking fuel.
+    internal static bool Flyer(ObjectBase u) => u.IsAirUnit && Placed(u) && !u.isLanding && u.HasControl && Routes(u) && !Refuelling(u);
+    private static bool Refuelling(ObjectBase u) => u is Aircraft && (refuelling != null ? refuelling.GetValue(u, null) != null : u.CurrentOrder.Value?.OrderType == SeaPower.Order.Type.Refuel);
+
+    // It has the game's list of waypoints. Read by name: its type needs an
+    // assembly (ParadoxNotion) that the plugin is not built against.
+    private static System.Reflection.FieldInfo route;
+    private static System.Reflection.PropertyInfo refuelling;       // the public beta's; null on the default version
+    internal static bool Routes(ObjectBase u) => route.GetValue(u) != null;
+
+    private static double FuelNm(ObjectBase u) => (u is Aircraft a ? a.ActualRangeInKm.Value : u is Helicopter h ? h.ActualRangeInKm.Value : 0) / 1.852;
+
+    internal static ObjectBase SelectedOwn()
+    {
+        var o = Singleton<RenderPosition>.InstanceExists() ? Singleton<RenderPosition>.Instance.getSelectedObject() : null;
+        return Ours(o) && o.isUnit() ? o : null;
+    }
+
+    internal static void Motion(Vehicle v, out double nm, out double knots)
+    {
+        Motion(v.UnityVelocityVector, out double ve, out double vn);
+        knots = Math.Sqrt(ve * ve + vn * vn);
+        nm = double.NaN;
+        var from = Reference();
+        if (from != null && v.KnownUnityPosition.HasValue) Relative(from._geoPosition, v.Position.Value, out _, out nm, out _, out _);
     }
 
     // The contact the player has selected on the game's map, if any.

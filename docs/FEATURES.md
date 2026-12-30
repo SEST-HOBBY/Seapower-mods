@@ -43,7 +43,7 @@ Global Command Operations has 275 bases, 392 forces and 67 patrols and land fron
 | Show mission weather | Open Layers and enable weather. Hover over a front for details. |
 | Filter land rows in Group Manager | Ground units and Bases and installations buttons (left-click toggles); Ctrl+Alt+G or Layers for all land rows |
 | MNO's contacts window | Ctrl+F6: every contact, sorted by any column, with details and which of your units can reach it. Off while Contact Log is on |
-| MNO's strike planner | Ctrl+F8: weapons of several units arrive at one contact together or in turn. Off while Coordinated Strike Tool is on |
+| MNO's strike planner | Ctrl+F8, or right-click a unit (Add to strike) or a contact (Plan a strike): choose targets and your units from lists, and their weapons arrive together or in turn. An aircraft that is too far away flies to a launch point first and goes back to its route afterwards. Off while Coordinated Strike Tool is on |
 | MNO's map tools | Layers menu: weapon reach, radar reach, contact age and closest approach. Off while Better TacMap is on |
 | Ranges from the right-click menu | Right-click your unit, or a contact whose class is reported: "Show ranges" puts its weapons, radars and sonars on the tactical map as rings, cut to the arcs they cover, until you untick them. Off while Better TacMap is on |
 | Resupply at sea from the right-click menu | Right-click the ship that is short of fuel or ammunition, "Resupply at sea", and pick a supply ship; the list says how far it is and what it can give. The rest follows by itself: [CT] UNREP brings your ship alongside and back, and a supply ship that had to leave its formation returns to it. The same menu shows how it goes and cancels it. Needs [CT] UNREP |

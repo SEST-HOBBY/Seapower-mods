@@ -1,100 +1,229 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Noesis;
 using SeaPower;
 
 namespace Sest.RuntimeFixes;
 
 // MNO's strike planner: rounds from several of the player's units timed to
-// arrive at one contact together, or one after another. The player picks the
-// contact and the shooters; the planner works out each flight time, waits and
-// then gives each unit the game's ordinary engage order, the same one the
-// attack menu gives (ObjectBase.InsertEngageTask). Everything after that order
-// is the game's. Times are the mission's (StrikeRules.cs), so a pause or a
-// faster clock keeps the plan.
-internal static class StrikePlanner
+// arrive at one or more contacts together, or one after another. The player
+// picks the contacts and the shooters; the planner works out each flight time,
+// waits and then gives each unit the game's ordinary engage order, the same one
+// the attack menu gives (ObjectBase.InsertEngageTask). An aircraft that is too
+// far away gets an ordinary waypoint first (owner, 30 Dec 2026), and its old
+// route or formation back once its rounds are gone. Aircraft on deck are shown;
+// launching them stays with the player. Times are the mission's
+// (StrikeRules.cs), so a pause or a faster clock keeps the plan.
+// This file is the plan and its orders; StrikePlannerView.cs is the window.
+internal static partial class StrikePlanner
 {
-    private const double Every = 0.5, OfferPause = 5;
+    private const double OfferPause = 5, LookPause = 5, HomePause = 5;
+    private const int MaxAims = 6, LooksATime = 4;
 
+    // One contact of the plan.
+    private sealed class Aim
+    {
+        internal ObjectBase Object;
+        internal string Name = "", Motion = "";
+        internal double Arrival = double.NaN;
+        internal bool Gone;
+    }
+
+    // One unit's rounds of one weapon at one contact.
     private sealed class Leg
     {
         internal ObjectBase Shooter;
-        internal string AmmoId, Weapon, Issue = "";
+        internal Aim Aim;
+        internal string AmmoId, Weapon, Class = "", Issue = "";
         internal int Shots = 1, Rounds, Before, Fired;
-        internal double Flight = double.NaN, OrderAt = double.NaN, HeldSince = double.NaN, LateBy;
+        // Flight: the weapon's. Need: all it takes from now, the way to the launch point too.
+        internal double Flight = double.NaN, Need = double.NaN, Hit = double.NaN, HeldSince = double.NaN, NextLook, DoneAt = double.NaN, LateBy;
         internal EngageTask Task;
         internal StrikeState State;
-        internal bool InRange;
+        internal bool InRange, CanFly, Flies;           // Flies: it was too far away at the start
+        internal StrikeRules.Leg Way;
+        internal double Reach, Range, Bearing;
+        internal double OrderAt => Hit - Flight;
+        internal double DepartAt => InRange || !CanFly ? double.NaN : Hit - Need;
+        internal bool Ready => (InRange || CanFly) && Rounds > 0 && !double.IsNaN(Need);
+        internal bool Open => State == StrikeState.Waiting || State == StrikeState.Flying;
     }
 
-    private const string RootXaml = "<Grid" + ToolUi.Ns + "><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>" +
-        "<Border Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,0,0,1' Padding='5,3'><StackPanel>" +
-        "<Grid><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions><TextBlock Name='Target' FontSize='13' TextTrimming='CharacterEllipsis' VerticalAlignment='Center' Foreground='{DynamicResource Brush.Foreground.Highlight}'/><StackPanel Name='Pick' Grid.Column='1' Orientation='Horizontal'/></Grid>" +
-        "<WrapPanel Name='Timing' Margin='0,2,0,0'/></StackPanel></Border>" +
-        "<ScrollViewer Name='PlanScroll' Grid.Row='1' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'><StackPanel Name='Plan' Margin='4,2,4,2'/></ScrollViewer>" +
-        "<Border Grid.Row='2' Background='{DynamicResource Brush.Window.Header}' Padding='5,2'><TextBlock Name='OfferHead' FontSize='11' Foreground='{DynamicResource Brush.Foreground.Highlight}'/></Border>" +
-        "<ScrollViewer Name='OfferScroll' Grid.Row='3' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'><StackPanel Name='Offers' Margin='4,2,4,2'/></ScrollViewer>" +
-        "<Border Grid.Row='4' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,1,0,0' Padding='5,3'><Grid><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
-        "<TextBlock Name='Status' FontSize='11' TextWrapping='Wrap' VerticalAlignment='Center' Foreground='{DynamicResource Brush.Foreground.Normal}'/><StackPanel Name='Go' Grid.Column='1' Orientation='Horizontal'/></Grid></Border></Grid>";
-    private const string LineXaml = "<Grid" + ToolUi.Ns + " Height='22'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
-        "<TextBlock Name='Text' FontSize='11' VerticalAlignment='Center' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/><StackPanel Name='Keys' Grid.Column='1' Orientation='Horizontal'/></Grid>";
-    private const string LabelXaml = "<TextBlock" + ToolUi.Ns + " FontSize='11' VerticalAlignment='Center' Margin='6,0,4,0' Foreground='{DynamicResource Brush.Foreground.Normal}'/>";
+    private enum Course { In, Abeam, Nose }
 
-    private sealed class LineView
+    // An aircraft sent to a launch point, and what it did before.
+    private sealed class Trip
     {
-        internal Grid Root;
-        internal TextBlock Text;
-        internal Button Less, More, Act;
-        internal object Item;
+        internal ObjectBase Unit;
+        internal UnitFormation Formation;
+        internal GeoPosition Home;
+        internal List<WaypointData> Route;
+        internal GeoPosition Point;
+        internal bool Sent;
+        internal Course Course;
+        internal Leg For;
+        internal bool Theirs;           // the player gave it other orders since
     }
 
-    private static readonly MnoWindow window = new MnoWindow(new MnoStrikeViewModel(), "strike-window.txt",
-        () => new CostWindowState { X = 790, Y = 110, Width = 620, Height = 520, DefaultWidth = 620, DefaultHeight = 520, MinWidth = 460, MinHeight = 340 },
-        Build, Dropped, () => open = false);
-
-    private static bool open, running, inTurn, dirty;
-    private static double lead = StrikeRules.DefaultLead, spacing = 10, arrival = double.NaN, nextDraw, nextOffer, nextCheck;
-    private static ObjectBase target;
-    private static string targetName = "";
+    private static bool open, running, inTurn, atOnce = true, dirty;
+    private static double lead = StrikeRules.DefaultLead, spacing = 10, nextCheck, nextOffer;
+    private static readonly List<Aim> aims = new List<Aim>();
+    private static Aim aim;             // the one the unit list answers for
     private static readonly List<Leg> legs = new List<Leg>();
-    private static Queue<ObjectBase> offerLeft;
-    private static readonly List<ReachRow> found = new List<ReachRow>();
-    private static List<ReachRow> offers = new List<ReachRow>();
+    private static readonly List<Trip> trips = new List<Trip>();
+    private static readonly List<ObjectBase> wanted = new List<ObjectBase>();       // chosen before any contact was
     private static string message = "";
     private static Action asked;
 
-    private static StackPanel plan, offerPanel;
-    private static TextBlock targetText, offerHead, status, leadText, spacingText;
-    private static Button go, clear;
-    private static ToggleButton together, turn;
-    private static readonly List<LineView> planPool = new List<LineView>(), offerPool = new List<LineView>();
-
     internal static bool IsOpen => open;
-    internal static void Toggle() { open = !open; dirty = true; if (open && target == null) Aim(ContactsWindow.Chosen); }
+    internal static void Toggle() { open = !open; dirty = true; if (open && aims.Count == 0 && ContactsWindow.Chosen != null) Target(ContactsWindow.Chosen); }
 
-    // From the contacts window's button.
-    internal static void Plan(ObjectBase contact) { open = true; dirty = true; Aim(contact); }
+    // From the contacts window's button and the right-click menus. Orders wait
+    // for the next Tick like every click.
+    internal static void Plan(ObjectBase contact) => asked += () => { Show(); Target(contact); };
+    internal static void Join(IEnumerable<ObjectBase> units) { var all = units.ToList(); asked += () => { Show(); Enlist(all); }; }
+    private static void Show() { open = true; dirty = true; }
 
     internal static void Reset()
     {
-        open = running = false; target = null; targetName = ""; legs.Clear(); offers.Clear(); found.Clear(); offerLeft = null; asked = null; message = ""; arrival = double.NaN;
+        open = running = false; aim = null; aims.Clear(); legs.Clear(); trips.Clear(); wanted.Clear(); asked = null; message = ""; nextCheck = 0;
+        Forget();
         window.Close();
     }
 
     private static double Mission => GameTime.missionElapsedTime;
+    private static string NameOf(ObjectBase u) => u == null ? "lost unit" : u.DisplayNameShort;
 
-    private static void Aim(ObjectBase contact)
+    private static void Say(string text) { message = text; dirty = true; }
+
+    // ---- The contacts.
+
+    private static void Target(ObjectBase contact)
     {
-        if (running) { message = "Stop the running plan before choosing another contact."; dirty = true; return; }
+        dirty = true;
         var v = TacticalPicture.Contact(contact);
-        if (v == null) { if (target == null) message = "Select a contact on the map or in the contacts window first."; dirty = true; return; }
-        if (!ReferenceEquals(target, contact)) { legs.Clear(); offers.Clear(); found.Clear(); offerLeft = null; nextOffer = 0; }
-        target = contact;
-        targetName = TacticalPicture.Label(v);
+        if (v == null) { Say("Select a contact on the map or in the contacts window first."); return; }
+        var known = aims.FirstOrDefault(a => ReferenceEquals(a.Object, contact));
+        if (known == null)
+        {
+            if (running) { Say("Stop the running plan before adding a target."); return; }
+            if (aims.Count >= MaxAims) { Say("A plan holds " + MaxAims + " targets."); return; }
+            aims.Add(known = new Aim { Object = contact });
+            Describe(known, v);
+        }
+        Choose(known);
+        message = "";
+        if (wanted.Count > 0) { var units = wanted.ToList(); wanted.Clear(); Enlist(units); }
+    }
+
+    private static void Choose(Aim a)
+    {
+        if (ReferenceEquals(aim, a)) return;
+        aim = a;
+        Forget();
+        dirty = true;
+    }
+
+    private static void Drop(Aim a)
+    {
+        if (running) { Say("Stop the running plan before taking a target out."); return; }
+        legs.RemoveAll(l => ReferenceEquals(l.Aim, a));
+        aims.Remove(a);
+        if (ReferenceEquals(aim, a)) { aim = null; Choose(aims.FirstOrDefault()); Forget(); }
         message = "";
         dirty = true;
     }
+
+    private static void Describe(Aim a, Vehicle v)
+    {
+        a.Name = TacticalPicture.Label(v);
+        TacticalPicture.Motion(v, out double nm, out double knots);
+        a.Motion = (double.IsNaN(nm) ? "" : TacticalRules.Range(nm) + " nm, ") + knots.ToString("0") + " kt";
+    }
+
+    // ---- The shooters.
+
+    // The rounds of this weapon that no other line of the plan has.
+    private static int Free(ObjectBase u, string ammoId, Leg but = null) =>
+        u.getAmmunitionAmountByName(ammoId) - legs.Where(l => !ReferenceEquals(l, but) && ReferenceEquals(l.Shooter, u) && l.AmmoId == ammoId && !StrikeRules.Done(l.State)).Sum(l => l.Shots);
+
+    private static bool Planned(ObjectBase u, string ammoId) => legs.Any(l => ReferenceEquals(l.Aim, aim) && ReferenceEquals(l.Shooter, u) && l.AmmoId == ammoId && !StrikeRules.Done(l.State));
+
+    private static bool Add(ReachRow r)
+    {
+        if (running || aim == null || r?.Shooter == null || !TacticalPicture.Armed(r.Shooter) || !TacticalPicture.Placed(r.Shooter)) return false;
+        legs.RemoveAll(l => StrikeRules.Done(l.State));      // an earlier plan's
+        if (Planned(r.Shooter, r.AmmoId) || Free(r.Shooter, r.AmmoId) <= 0) return false;
+        var leg = new Leg { Shooter = r.Shooter, Aim = aim, AmmoId = r.AmmoId, Weapon = r.Weapon, Class = r.Shooter.ClassNameShort ?? "" };
+        Take(leg, r);
+        // Beside the others of its kind at this target, so that a line stays together.
+        int at = legs.FindLastIndex(l => Alike(l, leg));
+        if (at < 0) legs.Add(leg); else legs.Insert(at + 1, leg);
+        Schedule(Mission);
+        message = "";
+        dirty = true;
+        return true;
+    }
+
+    // Lines of the plan that read as one: aircraft of a type with one weapon at one target.
+    private static bool Alike(Leg a, Leg b) => ReferenceEquals(a.Aim, b.Aim) && a.AmmoId == b.AmmoId && a.Class == b.Class && a.Shooter != null && b.Shooter != null && a.Shooter.IsAirUnit && b.Shooter.IsAirUnit;
+
+    // The player named the units himself: each with the weapon that suits best.
+    private static void Enlist(List<ObjectBase> units)
+    {
+        units = units.Where(TacticalPicture.Armed).Distinct().ToList();
+        if (units.Count == 0) { Say("Select one of your own armed units first."); return; }
+        string who = units.Count == 1 ? NameOf(units[0]) : units.Count + " units";
+        if (running) { Say("Stop the running plan before adding units."); return; }
+        if (aim == null)
+        {
+            foreach (var u in units) if (!wanted.Contains(u)) wanted.Add(u);
+            Say(who + " will join once you choose a target: select a contact, then press + Add selected contact.");
+            return;
+        }
+        var v = TacticalPicture.Contact(aim.Object);
+        if (v == null) return;
+        int added = 0;
+        string why = "";
+        foreach (var u in units)
+        {
+            if (!TacticalPicture.Placed(u)) { why = NameOf(u) + " is on deck: launch it first."; continue; }
+            var rows = TacticalPicture.Reach(u, v);
+            var best = rows.FirstOrDefault(r => r.InRange) ?? rows.FirstOrDefault(r => r.CanFly) ?? rows.FirstOrDefault();
+            if (best == null) why = NameOf(u) + " has no weapon for this target.";
+            else if (Add(best)) added++;
+            else why = NameOf(u) + " is in the plan already.";
+        }
+        if (added < units.Count) Say((added > 0 ? added + " of " + units.Count + " added. " : "") + why);
+    }
+
+    private static void Take(Leg l, ReachRow r)
+    {
+        l.InRange = r.InRange; l.CanFly = r.CanFly; l.Way = r.Way; l.Reach = r.FlyNm; l.Range = r.RangeNm; l.Bearing = r.Bearing; l.Rounds = r.Rounds;
+        l.Issue = r.NoFuel ? "not enough fuel to fly there" : r.Issue;
+        if (r.InRange) { l.Flight = l.Need = r.Flight; }
+        else if (r.CanFly) { l.Flight = r.FlyFlight; l.Need = StrikeRules.Need(r.Way.Seconds, r.FlyFlight); }
+        else l.Need = double.NaN;
+    }
+
+    // When this line next has something to do.
+    private static double Next(Leg l) => l.State == StrikeState.Flying || double.IsNaN(l.DepartAt) ? l.OrderAt : Math.Min(l.OrderAt, l.DepartAt);
+
+    private static void Look(Leg l)
+    {
+        l.NextLook = Mission + (l.Open ? Math.Max(0.5, Math.Min(LookPause, (Next(l) - Mission) / 4)) : LookPause);
+        var v = TacticalPicture.Contact(l.Aim.Object);
+        if (v == null) return;
+        if (!TacticalPicture.Ours(l.Shooter)) { l.State = StrikeState.NotFired; l.Issue = "unit lost"; l.Need = double.NaN; l.InRange = l.CanFly = false; return; }
+        var r = TacticalPicture.Placed(l.Shooter) ? TacticalPicture.Shot(l.Shooter, v, l.AmmoId) : null;
+        if (r != null) { Take(l, r); return; }
+        l.InRange = l.CanFly = false;
+        l.Need = double.NaN;
+        if (TacticalPicture.Placed(l.Shooter)) { l.Rounds = 0; l.Issue = "no rounds left"; }
+        else l.Issue = "no longer in the air";
+    }
+
+    // ---- The clock.
 
     internal static void Tick(double now)
     {
@@ -102,64 +231,76 @@ internal static class StrikePlanner
         asked = null;
         ask?.Invoke();
         // A running plan goes on with the window closed.
-        if (target != null && (Mission >= nextCheck || Mission < nextCheck - 5))
+        if ((aims.Count > 0 || trips.Count > 0) && (Mission >= nextCheck || Mission < nextCheck - 5))
         {
-            nextCheck = Mission + (running ? 0.5 : 1);
+            nextCheck = Mission + 0.5;
             Check();
         }
         if (!window.Tick(open, now)) return;
-        if (!running) StepOffers(now);
-        if (!dirty && now < nextDraw) return;
-        dirty = false;
-        nextDraw = now + Every;
-        Draw();
+        StepUnits(now);
+        View(now);
     }
 
     private static void Check()
     {
-        var v = TacticalPicture.Contact(target);
-        if (v == null)
+        foreach (var a in aims.ToList())
         {
-            if (target == null) return;
-            foreach (var l in legs) Follow(l);
-            message = "The contact is gone from the plot." + (legs.Any(l => l.State == StrikeState.Waiting) ? " The orders still to come were not given." : "");
-            foreach (var l in legs) if (l.State == StrikeState.Waiting) l.State = StrikeState.NotFired;
-            running = false; target = null; targetName = "";
-            offers.Clear(); offerLeft = null;
-            dirty = true;
-            return;
+            var v = TacticalPicture.Contact(a.Object);
+            if (v != null) { Describe(a, v); continue; }
+            if (a.Gone) continue;
+            a.Gone = true;
+            bool left = false;
+            foreach (var l in legs.Where(l => ReferenceEquals(l.Aim, a))) { Follow(l); if (l.Open) { l.State = StrikeState.NotFired; l.Issue = "target gone"; left = true; } }
+            Say(a.Name + " is gone from the plot." + (left ? " The orders still to come for it were not given." : ""));
+            if (running) continue;
+            legs.RemoveAll(l => ReferenceEquals(l.Aim, a));
+            aims.Remove(a);
+            if (ReferenceEquals(aim, a)) { aim = null; Choose(aims.FirstOrDefault()); Forget(); }
         }
-        targetName = TacticalPicture.Label(v);
+        int looks = 0;
         foreach (var l in legs)
         {
             Follow(l);
-            if (l.State != StrikeState.Planned && l.State != StrikeState.Waiting) continue;
-            var shot = TacticalPicture.Ours(l.Shooter) ? TacticalPicture.Shot(l.Shooter, v, l.AmmoId) : null;
-            if (shot == null) { l.State = StrikeState.NotFired; l.Issue = "unit lost"; continue; }
-            l.InRange = shot.InRange; l.Issue = shot.Issue; l.Rounds = shot.Rounds;
-            if (!double.IsNaN(shot.Flight)) l.Flight = shot.Flight;
+            if (l.State != StrikeState.Planned && !l.Open) continue;
+            if (Mission < l.NextLook && l.NextLook <= Mission + 2 * LookPause) continue;
+            // An answer costs the game a flight simulation, so a few at a time; what is due now goes ahead.
+            if (l.Open && Mission >= Next(l) - 1 || looks++ < LooksATime) Look(l);
         }
-        if (!running) { Schedule(Mission); return; }
-        for (int i = 0; i < legs.Count; i++)
+        if (running)
         {
-            var l = legs[i];
-            if (l.State != StrikeState.Waiting) continue;
-            l.OrderAt = StrikeRules.OrderAt(arrival, StrikeRules.Offset(i, inTurn, spacing), l.Flight);
-            if (Mission < l.OrderAt) continue;
-            if (!l.InRange || l.Rounds <= 0)
+            foreach (var l in legs) if (l.Open) Advance(l);
+            foreach (var l in legs) if (double.IsNaN(l.DoneAt) && StrikeRules.Done(l.State)) l.DoneAt = Mission;
+            if (legs.All(l => StrikeRules.Done(l.State)))
             {
-                if (double.IsNaN(l.HeldSince)) l.HeldSince = Mission;
-                if (Mission - l.HeldSince > StrikeRules.RangeGrace) l.State = l.Rounds <= 0 ? StrikeState.NotFired : StrikeState.OutOfRange;
-                continue;
+                running = false;
+                foreach (var a in aims.Where(a => a.Gone).ToList()) aims.Remove(a);
+                if (aim != null && aim.Gone) { aim = null; Choose(aims.FirstOrDefault()); }
+                Say(legs.All(l => l.State == StrikeState.Away) ? "All orders carried out." : "Finished; some orders were not carried out.");
             }
-            Order(l);
         }
-        if (legs.All(l => StrikeRules.Done(l.State)))
+        else Schedule(Mission);
+        foreach (var t in trips.ToList()) if (Over(t)) { trips.Remove(t); GoHome(t); }
+    }
+
+    private static void Advance(Leg l)
+    {
+        if (l.InRange && l.Rounds > 0)
         {
-            running = false;
-            message = legs.All(l => l.State == StrikeState.Away) ? "All orders carried out." : "Finished; some orders were not carried out.";
-            dirty = true;
+            l.HeldSince = double.NaN;
+            if (Mission >= l.OrderAt) Order(l);
+            else if (l.State == StrikeState.Flying || l.Flies) { l.State = StrikeState.Flying; Hold(l); }
+            return;
         }
+        if (l.Rounds > 0 && l.CanFly && (l.State == StrikeState.Flying || Mission >= l.DepartAt))
+        {
+            if (l.State != StrikeState.Flying) { l.State = StrikeState.Flying; dirty = true; }
+            Steer(l);
+        }
+        if (!(Mission >= l.OrderAt) && !double.IsNaN(l.OrderAt)) return;
+        if (double.IsNaN(l.HeldSince)) l.HeldSince = Mission;
+        if (Mission - l.HeldSince <= (l.State == StrikeState.Flying ? StrikeRules.FlyGrace : StrikeRules.RangeGrace)) return;
+        l.State = l.Rounds <= 0 ? StrikeState.NotFired : StrikeState.OutOfRange;
+        dirty = true;
     }
 
     // The game's own engage order, as its attack menu gives it.
@@ -168,7 +309,7 @@ internal static class StrikePlanner
         l.LateBy = Mission - l.OrderAt;
         l.Shots = Math.Min(l.Shots, l.Rounds);
         l.Before = l.Shooter.getAmmunitionAmountByName(l.AmmoId);
-        l.Task = l.Shooter.InsertEngageTask(l.AmmoId, target, UnityEngine.Vector3.zero, l.Shots, l.Shooter.GetEngagePriority(target), false, false, false);
+        l.Task = l.Shooter.InsertEngageTask(l.AmmoId, l.Aim.Object, UnityEngine.Vector3.zero, l.Shots, l.Shooter.GetEngagePriority(l.Aim.Object), false, false, false);
         l.State = StrikeState.Ordered;
         dirty = true;
     }
@@ -183,175 +324,202 @@ internal static class StrikePlanner
 
     private static void Schedule(double t)
     {
-        arrival = StrikeRules.Arrival(t, legs.Select(l => l.Flight).ToList(), legs.Select((l, i) => StrikeRules.Offset(i, inTurn, spacing)).ToList(), lead);
+        double[] offsets = legs.Select(l => StrikeRules.Offset(legs.Where(x => ReferenceEquals(x.Aim, l.Aim) && Counts(x)).TakeWhile(x => !ReferenceEquals(x, l)).Count(), inTurn, spacing)).ToArray();
+        double Soonest(Func<Leg, bool> which)
+        {
+            var at = Enumerable.Range(0, legs.Count).Where(i => Counts(legs[i]) && which(legs[i])).ToList();
+            return StrikeRules.Arrival(t, at.Select(i => legs[i].Need).ToList(), at.Select(i => offsets[i]).ToList(), lead);
+        }
+        double all = atOnce ? Soonest(l => true) : double.NaN;
+        foreach (var a in aims) a.Arrival = atOnce ? all : Soonest(l => ReferenceEquals(l.Aim, a));
+        for (int i = 0; i < legs.Count; i++) legs[i].Hit = Counts(legs[i]) ? legs[i].Aim.Arrival + offsets[i] : double.NaN;
     }
+    private static bool Counts(Leg l) => l.Ready && !StrikeRules.Done(l.State);
 
     private static void Start()
     {
-        if (running || target == null) return;
-        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.HeldSince = double.NaN; l.LateBy = 0; }
-        Check();
-        if (target == null || legs.Count == 0) { if (legs.Count == 0) message = "Add at least one weapon below."; return; }
-        var bad = legs.FirstOrDefault(l => l.State == StrikeState.NotFired || !l.InRange || l.Rounds <= 0 || double.IsNaN(l.Flight));
-        if (bad != null) { message = (bad.Shooter != null ? bad.Shooter.DisplayNameShort : "One unit") + " cannot take part now (" + (bad.Issue.Length > 0 ? bad.Issue : bad.Rounds <= 0 ? "no rounds" : "flight time not known") + "). Remove it or wait."; dirty = true; return; }
+        if (running) return;
+        if (aims.Count == 0) { Say("Choose a target first."); return; }
+        if (legs.Count == 0) { Say("Add at least one of your units."); return; }
+        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; Look(l); }
+        int ready = legs.Count(l => l.Ready && l.State == StrikeState.Planned);
+        if (ready == 0) { Say("None of these units can take part now: " + (legs[0].Issue.Length > 0 ? legs[0].Issue : "out of range") + "."); return; }
         Schedule(Mission);
-        foreach (var l in legs) l.State = StrikeState.Waiting;
+        foreach (var l in legs) if (l.State == StrikeState.Planned) { l.State = l.Ready ? StrikeState.Waiting : StrikeState.LeftOut; l.Flies = l.Ready && !l.InRange; l.NextLook = 0; }
         running = true;
-        message = "";
-        dirty = true;
+        nextCheck = 0;
+        Say(ready == legs.Count ? "" : "Started without " + StrikeRules.Count(legs.Count - ready, "unit", "units") + " that cannot take part.");
     }
 
     // Stop gives no more orders and takes back those of which nothing has fired.
     private static void Stop()
     {
         if (!running) return;
+        foreach (var l in legs) Recall(l);
+        running = false;
+        Say(trips.Count > 0 ? "Stopped. The aircraft go back to what they were doing." : "Stopped.");
+    }
+
+    private static void Recall(Leg l)
+    {
+        Follow(l);
+        if (l.State == StrikeState.Ordered && l.Task != null && TacticalPicture.Alive(l.Shooter)) l.Shooter.RemoveEngageTask(l.Task);
+        if (l.Open || l.State == StrikeState.Ordered) { l.State = StrikeState.NotFired; l.Issue = "stopped"; }
+        if (StrikeRules.Done(l.State) && double.IsNaN(l.DoneAt)) l.DoneAt = l.State == StrikeState.Away ? Mission : double.NegativeInfinity;
+    }
+
+    private static void Remove(List<Leg> which)
+    {
+        foreach (var l in which) { if (running) Recall(l); legs.Remove(l); }
+        if (!running) { message = ""; Schedule(Mission); }
+        else if (legs.Count == 0) { running = false; message = "Stopped."; }
+        dirty = true;
+    }
+
+    private static void Shots(List<Leg> which, int by)
+    {
+        foreach (var l in which)
+            if (l.State == StrikeState.Planned || l.Open) l.Shots = StrikeRules.Rounds(l.Shots, by, Free(l.Shooter, l.AmmoId, l));
+        dirty = true;
+    }
+
+    // ---- Aircraft on their way.
+
+    // The leg of a leader whose flight this aircraft follows to the same target.
+    private static Leg Leading(Leg l)
+    {
+        if (!l.Shooter.IsFormationWingman || !l.Shooter.FollowingFormation) return null;
+        var first = l.Shooter.Formation.LeaderStation?.UnitObject;
+        return first == null ? null : legs.FirstOrDefault(x => ReferenceEquals(x.Shooter, first) && ReferenceEquals(x.Aim, l.Aim) && (x.State == StrikeState.Flying || x.Open && !x.InRange && x.CanFly));
+    }
+
+    private static void Steer(Leg l)
+    {
+        if (Leading(l) != null) return;
+        var t = TripOf(l);
+        if (t == null) return;
+        var to = Place(l.Shooter, l.Way.East, l.Way.North);
+        if (t.Sent)
+        {
+            var route = l.Shooter.ExportWaypoints();
+            if (Changed(route)) { t.Theirs = true; dirty = true; return; }
+            // On its way, and the target has not moved enough for a new point.
+            if (t.Course == Course.In && route.Count > 0 && t.Point.GetDistance(to) * TacticalRules.NmPerUnit <= Math.Max(1, l.Reach * 0.03)) return;
+        }
+        Send(t, l, to, Course.In);
+    }
+
+    // The line's trip, begun if there is none; null while the aircraft flies for
+    // another target first, or on the player's own orders.
+    private static Trip TripOf(Leg l)
+    {
+        var u = l.Shooter;
+        var t = trips.FirstOrDefault(x => ReferenceEquals(x.Unit, u));
+        if (t == null)
+        {
+            t = new Trip { Unit = u, Home = u._geoPosition, Route = u.ExportWaypoints(), For = l };
+            if (u.IsFormationWingman && u.FollowingFormation) { t.Formation = u.Formation; u.Formation.MakeUnitActIndependently(u); }
+            trips.Add(t);
+        }
+        else if (!ReferenceEquals(t.For, l))
+        {
+            if (t.For.State == StrikeState.Flying) return null;
+            t.For = l;
+            Withdraw(t);
+        }
+        return t.Theirs ? null : t;
+    }
+
+    // In range before its time: abeam of the target until it has to turn in.
+    private static void Hold(Leg l)
+    {
+        if (Leading(l) != null) return;
+        var t = TripOf(l);
+        if (t == null) return;
+        var route = t.Unit.ExportWaypoints();
+        if (t.Sent && Changed(route)) { t.Theirs = true; dirty = true; return; }
+        bool nose = StrikeRules.TurnIn(l.OrderAt - Mission, l.Range, l.Flight, t.Unit.getVelocityInKnots());
+        // On its way in, abeam already, or its nose on the target already.
+        if (t.Sent && (nose ? t.Course != Course.Abeam && route.Count > 0 : t.Course == Course.In && route.Count > 0 && l.Range > l.Reach * StrikeRules.LaunchShare || t.Course == Course.Abeam && route.Count > 0)) return;
+        TacticalRules.Polar(nose ? l.Bearing : l.Bearing + StrikeRules.HoldAngle, nose ? Math.Max(2, l.Range * 0.5) : StrikeRules.HoldNm, out double east, out double north);
+        Send(t, l, Place(t.Unit, east, north), nose ? Course.Nose : Course.Abeam);
+    }
+
+    private static void Send(Trip t, Leg l, GeoPosition to, Course course)
+    {
+        var u = t.Unit;
+        u.RemoveWaypoints();
+        var ap = u.getAmmunitionByName(l.AmmoId)?._ap;
+        var wp = new WaypointData { _geoposition = to, wpName = PointName, _heightState = WaypointData.WaypointHeightState.NoChange };
+        if (ap != null)
+        {
+            // Within the heights the weapon can be released from.
+            float low = ap._launchAltitudesInUnity.x + Margin, high = Math.Max(low, ap._launchAltitudesInUnity.y - Margin), now = u.DesiredAltitude.Value;
+            if (now < low || now > high) { wp._geoposition._height = now < low ? low : high; wp._heightState = WaypointData.WaypointHeightState.Number; }
+        }
+        u.SetWaypointTask(wp);
+        t.Sent = true;
+        t.Course = course;
+        t.Point = to;
+        dirty = true;
+    }
+    private const float Margin = 0.18f;         // 40 ft, as the game's own attack at a waypoint
+
+    private static GeoPosition Place(ObjectBase u, double east, double north)
+    {
+        var p = u._geoPosition.GeoOffsetByDistanceOnHeading((float)Math.Sqrt(east * east + north * north), (float)TacticalRules.Bearing(east, north));
+        p._height = u._geoPosition._height;
+        return p;
+    }
+
+    // A waypoint that is not the planner's: the player has taken over.
+    private const string PointName = "strike";
+    private static bool Changed(List<WaypointData> route) => route.Any(w => w.wpName != PointName);
+
+    private static void Withdraw(Trip t)
+    {
+        if (!t.Sent) return;
+        if (Changed(t.Unit.ExportWaypoints())) { t.Theirs = true; return; }
+        t.Unit.RemoveWaypoints();
+        t.Sent = false;
+    }
+
+    // Its own rounds are gone, or will not go; none of its flight still needs
+    // it; and a weapon it has to guide has arrived.
+    private static bool Over(Trip t)
+    {
+        if (!TacticalPicture.Ours(t.Unit)) return true;
         foreach (var l in legs)
         {
-            Follow(l);
-            if (l.State == StrikeState.Ordered && l.Task != null && TacticalPicture.Alive(l.Shooter)) l.Shooter.RemoveEngageTask(l.Task);
-            if (l.State == StrikeState.Waiting || l.State == StrikeState.Ordered) l.State = StrikeState.NotFired;
+            bool own = ReferenceEquals(l.Shooter, t.Unit);
+            if (!StrikeRules.Done(l.State) && running && (own || l.State != StrikeState.Waiting && t.Unit.IsFormationLeader && l.Shooter != null && l.Shooter.FollowingFormation && ReferenceEquals(l.Shooter.Formation, t.Unit.Formation))) return false;
+            if (!own || l.State != StrikeState.Away) continue;
+            if (Mission < l.DoneAt + (Guides(l) ? l.Flight + HomePause : HomePause)) return false;
         }
-        running = false;
-        message = "Stopped.";
-        dirty = true;
+        return true;
     }
 
-    // One unit a tick; the list below changes once a round is complete.
-    private static void StepOffers(double now)
+    private static bool Guides(Leg l)
     {
-        var v = TacticalPicture.Contact(target);
-        if (v == null) return;
-        if (offerLeft == null)
-        {
-            if (now < nextOffer) return;
-            offerLeft = new Queue<ObjectBase>(TacticalPicture.Shooters());
-            found.Clear();
-        }
-        if (offerLeft.Count > 0)
-        {
-            var u = offerLeft.Dequeue();
-            if (TacticalPicture.Ours(u)) found.AddRange(TacticalPicture.Reach(u, v));
-        }
-        if (offerLeft.Count > 0) return;
-        offers = found.OrderByDescending(r => r.InRange).ThenBy(r => r.InRange ? 0 : r.RangeNm - r.MaxNm).ThenBy(r => r.Weapon).Take(60).ToList();
-        offerLeft = null;
-        nextOffer = now + OfferPause;
-        dirty = true;
+        var ap = l.Shooter.getAmmunitionByName(l.AmmoId)?._ap;
+        if (ap == null || l.Aim.Object == null) return false;
+        var g = ap.GuidanceTypeForTarget(l.Aim.Object);
+        return g == AmmunitionParameters.GuidanceType.SemiActiveRadarHoming || g == AmmunitionParameters.GuidanceType.LaserHoming || ap._midCourseCorrection != null && ap._midCourseCorrection.IsRadioCommand;
     }
 
-    private static void Add(ReachRow r)
+    // Back into its formation or onto its old route, or else to where it was;
+    // unless the player has given it other orders meanwhile.
+    private static void GoHome(Trip t)
     {
-        if (running || r?.Shooter == null) return;
-        if (legs.Any(l => ReferenceEquals(l.Shooter, r.Shooter) && l.AmmoId == r.AmmoId)) return;
-        legs.RemoveAll(l => StrikeRules.Done(l.State));      // an earlier plan's
-        legs.Add(new Leg { Shooter = r.Shooter, AmmoId = r.AmmoId, Weapon = r.Weapon, Flight = r.Flight, InRange = r.InRange, Issue = r.Issue, Rounds = r.Rounds });
-        message = "";
-        Schedule(Mission);
-        dirty = true;
+        var u = t.Unit;
+        if (t.Theirs || !TacticalPicture.Ours(u) || !TacticalPicture.Placed(u) || u.isLanding || !TacticalPicture.Routes(u) || t.Sent && Changed(u.ExportWaypoints())) return;
+        if (t.Formation != null && ReferenceEquals(u.Formation, t.Formation) && t.Formation.GetStationForUnit(u) != null && TacticalPicture.Alive(t.Formation.LeaderStation?.UnitObject)) { t.Formation.ReturnToFormation(u); return; }
+        u.RemoveWaypoints();
+        if (t.Route.Count > 0 && t.Formation == null) u.ImportWaypoints(t.Route);
+        else u.SetWaypointTask(new WaypointData { _geoposition = t.Home, wpName = "wp", _heightState = WaypointData.WaypointHeightState.NoChange });
     }
 
-    private static void Shots(Leg l, int by)
-    {
-        if (running || l == null) return;
-        l.Shots = Math.Max(1, Math.Min(Math.Max(1, l.Rounds), l.Shots + by));
-        dirty = true;
-    }
-
-    private static FrameworkElement Build()
-    {
-        var root = ToolUi.Parse<Grid>(RootXaml);
-        plan = ToolUi.Find<StackPanel>(root, "Plan"); offerPanel = ToolUi.Find<StackPanel>(root, "Offers");
-        targetText = ToolUi.Find<TextBlock>(root, "Target"); offerHead = ToolUi.Find<TextBlock>(root, "OfferHead"); status = ToolUi.Find<TextBlock>(root, "Status");
-        foreach (string n in new[] { "PlanScroll", "OfferScroll" })
-        {
-            var s = ToolUi.Find<ScrollViewer>(root, n);
-            s.PreviewMouseWheel += (o, e) => ToolUi.Wheel(s, e);
-        }
-        ToolUi.Find<StackPanel>(root, "Pick").Children.Add(ToolUi.Button("Use selected contact", "The contact selected in the contacts window or on the map", () => asked += () => Aim(ContactsWindow.Chosen)));
-        var timing = ToolUi.Find<WrapPanel>(root, "Timing");
-        timing.Children.Add(together = ToolUi.Toggle("Arrive together", "All first rounds arrive at one time", !inTurn, on => asked += () => Mode(false)));
-        timing.Children.Add(turn = ToolUi.Toggle("In turn", "They arrive one after another, in the order of the list", inTurn, on => asked += () => Mode(true)));
-        timing.Children.Add(spacingText = ToolUi.Parse<TextBlock>(LabelXaml));
-        timing.Children.Add(ToolUi.Button("-", "5 seconds less between arrivals", () => asked += () => Time(ref spacing, -5, StrikeRules.MaxSpacing)));
-        timing.Children.Add(ToolUi.Button("+", "5 seconds more between arrivals", () => asked += () => Time(ref spacing, 5, StrikeRules.MaxSpacing)));
-        timing.Children.Add(leadText = ToolUi.Parse<TextBlock>(LabelXaml));
-        timing.Children.Add(ToolUi.Button("-", "Start 5 seconds sooner", () => asked += () => Time(ref lead, -5, StrikeRules.MaxLead)));
-        timing.Children.Add(ToolUi.Button("+", "Start 5 seconds later", () => asked += () => Time(ref lead, 5, StrikeRules.MaxLead)));
-        var end = ToolUi.Find<StackPanel>(root, "Go");
-        end.Children.Add(clear = ToolUi.Button("Clear", "Empty the plan", () => asked += () => { if (!running) { legs.Clear(); message = ""; dirty = true; } }));
-        end.Children.Add(go = ToolUi.Button("Start", "Give each unit its order at the right moment", () => asked += () => { if (running) Stop(); else Start(); }));
-        dirty = true;
-        return root;
-    }
-
-    private static void Mode(bool one) { if (!running) inTurn = one; if (!running) Schedule(Mission); dirty = true; }
-    private static void Time(ref double value, double by, double max) { if (!running) value = StrikeRules.Step(value, by, max); dirty = true; }
-
-    private static void Dropped()
-    {
-        plan = offerPanel = null; targetText = offerHead = status = leadText = spacingText = null; go = clear = null; together = turn = null;
-        planPool.Clear();
-        offerPool.Clear();
-    }
-
-    private static LineView Line(StackPanel into, bool planned)
-    {
-        var v = new LineView { Root = ToolUi.Parse<Grid>(LineXaml) };
-        v.Text = ToolUi.Find<TextBlock>(v.Root, "Text");
-        var keys = ToolUi.Find<StackPanel>(v.Root, "Keys");
-        if (planned)
-        {
-            keys.Children.Add(v.Less = ToolUi.Button("-", "One round fewer", () => asked += () => Shots(v.Item as Leg, -1)));
-            keys.Children.Add(v.More = ToolUi.Button("+", "One round more", () => asked += () => Shots(v.Item as Leg, 1)));
-            keys.Children.Add(v.Act = ToolUi.Button("Remove", "Take it out of the plan", () => asked += () => { if (!running && v.Item is Leg l) { legs.Remove(l); dirty = true; } }));
-        }
-        else keys.Children.Add(v.Act = ToolUi.Button("Add", "Add it to the plan", () => asked += () => Add(v.Item as ReachRow)));
-        into.Children.Add(v.Root);
-        return v;
-    }
-
-    private static void Draw()
-    {
-        ToolUi.Set(targetText, target == null ? "No contact chosen" : "Target: " + targetName);
-        if (together.IsChecked != !inTurn) together.IsChecked = !inTurn;
-        if (turn.IsChecked != inTurn) turn.IsChecked = inTurn;
-        ToolUi.Set(spacingText, "Apart " + spacing.ToString("0") + " s");
-        ToolUi.Set(leadText, "First order in " + lead.ToString("0") + " s");
-        while (planPool.Count < legs.Count) planPool.Add(Line(plan, true));
-        for (int i = 0; i < planPool.Count; i++)
-        {
-            var v = planPool[i];
-            ToolUi.Show(v.Root, i < legs.Count);
-            if (i >= legs.Count) { v.Item = null; continue; }
-            var l = legs[i];
-            v.Item = l;
-            string state = StrikeRules.Text(l.State, l.OrderAt - Mission, l.Fired, l.Shots, l.LateBy);
-            if (l.State == StrikeState.Planned || l.State == StrikeState.Waiting && !l.InRange) state = l.InRange ? "flight " + TacticalRules.Clock(l.Flight) : l.Issue.Length > 0 ? l.Issue : "out of range";
-            ToolUi.Set(v.Text, (i + 1) + ". " + (l.Shooter != null ? l.Shooter.DisplayNameShort : "lost unit") + ": " + l.Shots + " x " + l.Weapon + ", " + state);
-            ToolUi.Show(v.Less, !running); ToolUi.Show(v.More, !running); ToolUi.Show(v.Act, !running);
-        }
-        ToolUi.Set(offerHead, running ? "The plan is running" : target == null ? "Weapons that can reach the contact" : offers.Count == 0 ? (offerLeft != null || nextOffer == 0 ? "Checking your units..." : "None of your units carries a weapon for it") : "Weapons that can reach the contact");
-        int n = running ? 0 : offers.Count;
-        while (offerPool.Count < n) offerPool.Add(Line(offerPanel, false));
-        for (int i = 0; i < offerPool.Count; i++)
-        {
-            var v = offerPool[i];
-            ToolUi.Show(v.Root, i < n);
-            if (i >= n) { v.Item = null; continue; }
-            var r = offers[i];
-            v.Item = r;
-            ToolUi.Set(v.Text, (r.Shooter != null ? r.Shooter.DisplayNameShort : "") + ": " + r.Weapon + " (" + r.Rounds + "), " + (r.InRange ? "flight " + TacticalRules.Clock(r.Flight) : r.Issue));
-            float o = r.InRange ? 1f : 0.65f;
-            if (v.Text.Opacity != o) v.Text.Opacity = o;
-        }
-        ToolUi.Set(go, running ? "Stop" : "Start");
-        ToolUi.Show(clear, !running && legs.Count > 0);
-        string line = message;
-        if (line.Length == 0 && legs.Count > 0 && !double.IsNaN(arrival))
-            line = running ? "First arrival in " + TacticalRules.Clock(Math.Max(0, arrival - Mission)) : "If started now, first arrival in " + TacticalRules.Clock(arrival - Mission) + ". Cost " + Cost();
-        else if (line.Length == 0) line = target == null ? "Select a contact on the map or in the contacts window, then press Use selected contact." : "Add weapons from the list, then press Start.";
-        ToolUi.Set(status, line);
-    }
+    // ---- What it costs.
 
     private static CombatPrices prices;
     private static string Cost()

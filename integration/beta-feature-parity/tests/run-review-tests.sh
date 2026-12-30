@@ -177,6 +177,7 @@ t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlac
 t EditorHangarListTests "$here/EditorHangarListTests.cs"
 t WorldPlacesTests "$here/WorldPlacesTests.cs" "$beta/runtime/WorldPlacesRules.cs" "$beta/runtime/WorldSeas.g.cs" "$beta/runtime/EditorPlaceZoomRules.cs" \
     "$beta/runtime/EditorDefaultsRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/CanalWaypointsRules.cs" "$beta/runtime/StraitsData.g.cs"
+t StrikePlanTests "$here/StrikePlanTests.cs" "$beta/runtime/StrikePlanner.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/TacticalRules.cs"
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs"
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
@@ -335,6 +336,7 @@ run loadout-merge mono "$out/LoadoutMergeTests.exe" "$flat" "$out/SEST.RuntimeFi
 run topo-planning-maps mono "$out/TopoCampaignMapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 run map-cursor-boxes mono "$out/MapCursorNotesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3826122523" "$dcm"
 # MNO_OTHER_GAME: another build's Seapower-Scripts.dll, to check the same members there.
+run strike-plan mono "$out/StrikePlanTests.exe"
 run mno-own-tools mono "$out/MnoToolsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 # Every [CT] UNREP in the capture; MNO_UNREP adds others (paths with spaces between them).
 unreps=(); for f in "$ws/3817593145/UNREP.dll" "$ws/3864104394/UNREP.dll" ${MNO_UNREP:-}; do [ -f "$f" ] && unreps+=("$f"); done

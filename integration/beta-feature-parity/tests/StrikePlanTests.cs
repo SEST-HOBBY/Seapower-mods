@@ -1,0 +1,325 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using SeaPower;
+using Sest.RuntimeFixes;
+
+// The strike planner's plan (runtime/StrikePlanner.cs, the shipped source) run
+// against a small stand-in for the game: flat sea, units that fly to their
+// waypoints and fire what they are ordered to. It shows that the orders come at
+// the right moments and that aircraft get their old route back. It says nothing
+// about how the game itself flies or fires.
+namespace UnityEngine { public struct Vector3 { public float x, y, z; public static Vector3 zero => default; } public struct Vector2 { public float x, y; } }
+
+namespace SeaPower
+{
+    public static class GameTime { public static double missionElapsedTime; }
+    // North and east in nautical miles; GetDistance in the game's units.
+    public struct GeoPosition
+    {
+        public double _latitude, _longitude, _height;
+        public GeoPosition GeoOffsetByDistanceOnHeading(float nm, float heading) => new GeoPosition { _latitude = _latitude + nm * Math.Cos(heading * Math.PI / 180), _longitude = _longitude + nm * Math.Sin(heading * Math.PI / 180) };
+        public double GetDistance(GeoPosition b) => Math.Sqrt(Math.Pow(b._latitude - _latitude, 2) + Math.Pow(b._longitude - _longitude, 2)) / TacticalRules.NmPerUnit;
+    }
+    public class WaypointData { public enum WaypointHeightState { Number, NoChange } public WaypointHeightState _heightState; public GeoPosition _geoposition; public string wpName = "wp"; }
+    public class EngageTask { internal ObjectBase Target; internal int Left; internal double Next; internal string Ammo; }
+    public class MidCourse { public bool IsRadioCommand; }
+    public class AmmunitionParameters { public enum GuidanceType { None, SemiActiveRadarHoming, LaserHoming } public GuidanceType Guide; public MidCourse _midCourseCorrection; public UnityEngine.Vector2 _launchAltitudesInUnity = new UnityEngine.Vector2 { x = 1, y = 100 }; public GuidanceType GuidanceTypeForTarget(ObjectBase o) => Guide; }
+    public class Ammunition { public AmmunitionParameters _ap = new AmmunitionParameters(); }
+    public class Box<T> { public T Value; }
+    public class Station { public ObjectBase UnitObject; public bool Alone; }
+    public class UnitFormation
+    {
+        public List<Station> Stations = new List<Station>();
+        public Station LeaderStation => Stations[0];
+        public int Returned;
+        public Station GetStationForUnit(ObjectBase o) => Stations.FirstOrDefault(s => s.UnitObject == o);
+        public void MakeUnitActIndependently(ObjectBase o) => GetStationForUnit(o).Alone = true;
+        public void ReturnToFormation(ObjectBase o) { GetStationForUnit(o).Alone = false; o.Route.Clear(); Returned++; }
+    }
+    public class ObjectBase
+    {
+        public string DisplayNameShort = "", ClassNameShort = "";
+        public bool IsAirUnit, isLanding, Dead;
+        public GeoPosition _geoPosition;
+        public double Course, Knots;
+        public List<WaypointData> Route = new List<WaypointData>();
+        public List<EngageTask> _currentEngageTasks = new List<EngageTask>();
+        public Dictionary<string, int> Ammo = new Dictionary<string, int>();
+        public Ammunition Round = new Ammunition();
+        public UnitFormation Formation;
+        public Box<float> DesiredAltitude = new Box<float> { Value = 50 };
+        public bool IsFormationWingman => Formation != null && Formation.LeaderStation.UnitObject != this;
+        public bool IsFormationLeader => Formation != null && Formation.LeaderStation.UnitObject == this;
+        public bool FollowingFormation => Formation != null && !Formation.GetStationForUnit(this).Alone;
+        public int getAmmunitionAmountByName(string id) => Ammo.TryGetValue(id, out int n) ? n : 0;
+        public Ammunition getAmmunitionByName(string id) => Round;
+        public float getVelocityInKnots() => (float)Knots;
+        public int GetEngagePriority(ObjectBase o) => 1;
+        public EngageTask InsertEngageTask(string id, ObjectBase to, UnityEngine.Vector3 at, int shots, int priority, bool a, bool b, bool c)
+        { var t = new EngageTask { Ammo = id, Target = to, Left = shots, Next = GameTime.missionElapsedTime + 1 }; _currentEngageTasks.Add(t); return t; }
+        public void RemoveEngageTask(EngageTask t) => _currentEngageTasks.Remove(t);
+        public List<WaypointData> ExportWaypoints() => Route.ToList();
+        public void ImportWaypoints(List<WaypointData> r) => Route.AddRange(r);
+        public void RemoveWaypoints() => Route.Clear();
+        public void SetWaypointTask(WaypointData w) => Route.Add(w);
+    }
+    public class Vehicle { public ObjectBase Object; }
+}
+
+namespace Sest.RuntimeFixes
+{
+    internal sealed class ReachRow { internal ObjectBase Shooter; internal string AmmoId, Weapon = "", Issue = ""; internal int Rounds; internal double RangeNm, Bearing, MaxNm, Flight = double.NaN, FlyNm, LeastNm, FlyFlight; internal bool InRange, CanFly, NoFuel; internal StrikeRules.Leg Way; }
+    internal static class ContactsWindow { internal static ObjectBase Chosen; }
+    internal static class CampaignCosts { internal static CombatPrices Catalogue() => new CombatPrices(); }
+    internal sealed class CombatPrices { internal int Read(string a, string b, string c) => 1; }
+    internal sealed class CombatAmount { internal string Text = ""; internal void Add(int a, int b) { } }
+    internal sealed class MnoWindow { internal bool Tick(bool open, double now) => false; internal void Close() { } }
+    internal static class TacticalPicture
+    {
+        internal static double Knots(ObjectBase o) => o.Knots;
+        internal static HashSet<ObjectBase> Seen = new HashSet<ObjectBase>();
+        internal static Vehicle Contact(ObjectBase o) => o != null && !o.Dead && Seen.Contains(o) ? new Vehicle { Object = o } : null;
+        internal static string Label(Vehicle v) => v.Object.DisplayNameShort;
+        internal static void Motion(Vehicle v, out double nm, out double kt) { nm = 0; kt = 0; }
+        internal static bool Alive(ObjectBase o) => o != null && !o.Dead;
+        internal static bool Ours(ObjectBase o) => Alive(o) && !Seen.Contains(o);
+        internal static bool Armed(ObjectBase o) => Ours(o);
+        internal static bool Placed(ObjectBase o) => true;
+        internal static bool Routes(ObjectBase o) => true;
+        internal static Dictionary<string, double[]> Weapons = new Dictionary<string, double[]>();      // reach nm, knots
+        internal static List<ReachRow> Reach(ObjectBase u, Vehicle v) => u.Ammo.Keys.Select(k => Shot(u, v, k)).Where(r => r != null && r.Rounds > 0).ToList();
+        internal static int Asked;
+        internal static ReachRow Shot(ObjectBase u, Vehicle v, string id)
+        {
+            Asked++;
+            double reach = Weapons[id][0], speed = Weapons[id][1], e = v.Object._geoPosition._longitude - u._geoPosition._longitude, n = v.Object._geoPosition._latitude - u._geoPosition._latitude;
+            TacticalRules.Polar(v.Object.Course, v.Object.Knots, out double ve, out double vn);
+            double nm = Math.Sqrt(e * e + n * n);
+            var r = new ReachRow { Shooter = u, AmmoId = id, Weapon = id, Rounds = u.getAmmunitionAmountByName(id), RangeNm = nm, Bearing = TacticalRules.Bearing(e, n), MaxNm = reach, FlyNm = reach, InRange = nm <= reach, Flight = TacticalRules.Intercept(e, n, ve, vn, speed), FlyFlight = reach * StrikeRules.LaunchShare / speed * 3600 };
+            if (!r.InRange) { r.Issue = "short"; r.CanFly = u.IsAirUnit && StrikeRules.FlyIn(e, n, ve, vn, reach, 0, u.Knots, u.Course, out r.Way); }
+            return r;
+        }
+    }
+    internal static partial class StrikePlanner
+    {
+        private static readonly MnoWindow window = new MnoWindow();
+        private static void Forget() { }
+        private static void StepUnits(double now) { }
+        private static void View(double now) { }
+        internal static string Message => message;
+        internal static bool Running => running;
+        internal static int Trips => trips.Count;
+        internal static void Do(string what) => typeof(StrikePlanner).GetMethod(what, BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
+        internal static void Rounds(ObjectBase u, int by) => Shots(legs.Where(l => l.Shooter == u).ToList(), by);
+        internal static void Order(bool turn, bool once) { inTurn = turn; atOnce = once; }
+        internal static string States => string.Join(" ", legs.Select(l => l.State));
+    }
+}
+
+static class StrikePlanTests
+{
+    static int checks;
+    static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why + " (" + StrikePlanner.Message + "; " + StrikePlanner.States + ")"); }
+
+    sealed class Shot { internal ObjectBase From, To; internal double Fired, Hit, Nm; }
+    static readonly List<ObjectBase> world = new List<ObjectBase>();
+    static readonly List<Shot> shots = new List<Shot>();
+    static double step = 0.5;
+
+    static ObjectBase Unit(string name, double east, double north, double course, double knots, bool air = false, string ammo = null, int rounds = 4)
+    {
+        var u = new ObjectBase { DisplayNameShort = name, ClassNameShort = air ? "Jet" : "Ship", IsAirUnit = air, Course = course, Knots = knots, _geoPosition = new GeoPosition { _longitude = east, _latitude = north } };
+        if (ammo != null) u.Ammo[ammo] = rounds;
+        world.Add(u);
+        return u;
+    }
+    static ObjectBase Enemy(string name, double east, double north, double course = 0, double knots = 0) { var u = Unit(name, east, north, course, knots); TacticalPicture.Seen.Add(u); return u; }
+
+    static void New(double at = 1000)
+    {
+        StrikePlanner.Reset(); StrikePlanner.Order(false, true); world.Clear(); shots.Clear(); TacticalPicture.Seen.Clear(); GameTime.missionElapsedTime = at; step = 0.5;
+        TacticalPicture.Weapons = new Dictionary<string, double[]> { ["long"] = new double[] { 300, 500 }, ["short"] = new double[] { 60, 600 } };
+    }
+
+    static void Run(double seconds, Func<bool> until = null)
+    {
+        for (double end = GameTime.missionElapsedTime + seconds; GameTime.missionElapsedTime < end && !(until != null && until());)
+        {
+            GameTime.missionElapsedTime += step;
+            double now = GameTime.missionElapsedTime;
+            foreach (var u in world)
+            {
+                if (u.Dead) continue;
+                if (u.IsFormationWingman && u.FollowingFormation) { var l = u.Formation.LeaderStation.UnitObject; u._geoPosition = l._geoPosition.GeoOffsetByDistanceOnHeading(1, 90); u.Course = l.Course; }
+                else
+                {
+                    if (u.IsAirUnit && u.Route.Count > 0)
+                    {
+                        double e = u.Route[0]._geoposition._longitude - u._geoPosition._longitude, n = u.Route[0]._geoposition._latitude - u._geoPosition._latitude;
+                        if (Math.Sqrt(e * e + n * n) < 0.5) u.Route.RemoveAt(0);
+                        else { double d = TacticalRules.Norm(TacticalRules.Bearing(e, n) - u.Course + 180) - 180; u.Course = TacticalRules.Norm(u.Course + Math.Max(-3 * step, Math.Min(3 * step, d))); }
+                    }
+                    u._geoPosition = u._geoPosition.GeoOffsetByDistanceOnHeading((float)(u.Knots * step / 3600), (float)u.Course);
+                }
+                foreach (var t in u._currentEngageTasks.ToList())
+                {
+                    if (now < t.Next) continue;
+                    var r = TacticalPicture.Shot(u, new Vehicle { Object = t.Target }, t.Ammo);
+                    if (!r.InRange) continue;
+                    u.Ammo[t.Ammo]--; t.Left--; t.Next = now + 2;
+                    shots.Add(new Shot { From = u, To = t.Target, Fired = now, Hit = now + r.Flight, Nm = r.RangeNm });
+                    if (t.Left == 0) u._currentEngageTasks.Remove(t);
+                }
+            }
+            StrikePlanner.Tick(now);
+        }
+    }
+    static double First(ObjectBase from, ObjectBase to) => shots.Where(s => s.From == from && s.To == to).Select(s => s.Hit).DefaultIfEmpty(double.NaN).Min();
+    static void Start() { StrikePlanner.Tick(0); StrikePlanner.Do("Start"); }
+
+    static void Main()
+    {
+        ShipAndAircraft(); Wingman(); Flight(); TwoTargets(); InTurn(); Stopped(); TakenOver(); TargetGone(); Guided(); NoTargetYet(); Drifts(); Fast();
+        Console.WriteLine("Strike planner's plan: " + checks + " checks passed in a stand-in world (hits together, launch points, old routes and formations back, stop, player's own orders); not the game.");
+    }
+
+    static void ShipAndAircraft()
+    {
+        foreach (double knots in new[] { 0.0, 30 }) foreach (double course in new[] { 0.0, 180 })
+        {
+            New();
+            var ship = Unit("ship", 0, 0, 90, 20, false, "long"); var jet = Unit("jet", -40, -60, course, 450, true, "short");
+            jet.Route.Add(new WaypointData { _geoposition = new GeoPosition { _latitude = -60, _longitude = 200 }, wpName = "patrol" });
+            var enemy = Enemy("enemy", 20, 180, 90, knots);
+            StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { ship, jet }); Start();
+            Check(StrikePlanner.Running, "runs");
+            Run(4000, () => !StrikePlanner.Running && StrikePlanner.Trips == 0);
+            double a = First(ship, enemy), b = First(jet, enemy);
+            Check(Math.Abs(a - b) < 8, "ship and aircraft hit together, " + (a - b) + " s apart, target at " + knots + " kt");
+            Check(shots.Single(s => s.From == jet).Nm > 60 * 0.6, "fired from its launch point, not over the target: " + shots.Single(s => s.From == jet).Nm + " nm, course " + course);
+            Check(jet.Route.Count == 1 && jet.Route[0].wpName == "patrol", "back on its old route");
+            Check(StrikePlanner.Message == "All orders carried out.", "all done");
+            Check(TacticalPicture.Asked < 1500, "questions to the game: " + TacticalPicture.Asked);
+            TacticalPicture.Asked = 0;
+        }
+    }
+
+    static UnitFormation Together(params ObjectBase[] u) { var f = new UnitFormation(); foreach (var x in u) { f.Stations.Add(new Station { UnitObject = x }); x.Formation = f; } return f; }
+
+    // A wingman is sent alone and takes its station again.
+    static void Wingman()
+    {
+        New();
+        var lead = Unit("lead", 0, 0, 90, 450, true, "short"); var wing = Unit("wing", 1, 0, 90, 450, true, "short");
+        var f = Together(lead, wing); var enemy = Enemy("enemy", 0, 150);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { wing }); Start();
+        Run(60); Check(!wing.FollowingFormation && wing.Route.Count == 1 && lead.Route.Count == 0, "the wingman goes alone");
+        Run(3000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
+        Check(shots.Count == 1 && wing.FollowingFormation && f.Returned == 1, "fired and back in formation");
+    }
+
+    // The whole flight goes with its leader: one waypoint, all fire, then home.
+    static void Flight()
+    {
+        New();
+        var u = Enumerable.Range(0, 4).Select(i => Unit("jet" + i, i, 0, 90, 450, true, "short")).ToArray();
+        var f = Together(u); var enemy = Enemy("enemy", 0, 150);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(u); Start();
+        Run(60); Check(u[0].Route.Count == 1 && u.Skip(1).All(x => x.Route.Count == 0 && x.FollowingFormation), "the leader's waypoint serves all");
+        Run(3000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
+        Check(shots.Select(s => s.From).Distinct().Count() == 4, "all fired: " + shots.Count);
+        Check(shots.Max(s => s.Hit) - shots.Min(s => s.Hit) < 10, "together");
+        Check(shots.All(s => s.Nm > 36), "from the launch point: " + shots.Min(s => s.Nm)); Check(u[0].Route.Count == 1 && u[0].Route[0].wpName == "wp", "the leader turns back to where it was");
+    }
+
+    static void TwoTargets()
+    {
+        foreach (bool once in new[] { true, false })
+        {
+            New(); StrikePlanner.Order(false, once);
+            var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var sub = Unit("sub", 0, 100, 0, 0, false, "long"); var jet = Unit("jet", 0, 0, 0, 450, true, "short");
+            Enemy("a", 0, 200); Enemy("b", 60, 200); var a = world[3]; var b = world[4];
+            StrikePlanner.Plan(a); StrikePlanner.Join(new[] { ship, jet }); StrikePlanner.Tick(0);
+            StrikePlanner.Plan(b); StrikePlanner.Join(new[] { sub, jet }); Start();
+            StrikePlanner.Rounds(ship, 1);
+            Run(6000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
+            Check(shots.Count(s => s.From == ship) == 2, "two rounds from the ship");
+            Check(!double.IsNaN(First(jet, a)) && !double.IsNaN(First(jet, b)), "one aircraft, two targets: " + shots.Count);
+            if (once) Check(Math.Abs(First(ship, a) - First(sub, b)) < 5, "both targets at once"); else Check(First(sub, b) < First(ship, a) + 400, "each as soon as it can be");
+        }
+    }
+
+    static void InTurn()
+    {
+        New(); StrikePlanner.Order(true, true);
+        var u = Enumerable.Range(0, 3).Select(i => Unit("ship" + i, 0, i * 40, 0, 0, false, "long")).ToArray(); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(u); Start(); Run(3000, () => !StrikePlanner.Running);
+        for (int i = 1; i < 3; i++) Check(Math.Abs(First(u[i], enemy) - First(u[i - 1], enemy) - 10) < 3, "ten seconds apart");
+    }
+
+    static void Stopped()
+    {
+        New();
+        var jet = Unit("jet", 0, 0, 0, 450, true, "short"); jet.Route.Add(new WaypointData { _geoposition = new GeoPosition { _longitude = 300 }, wpName = "patrol" }); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { jet }); Start(); Run(120);
+        Check(jet.Route.Single().wpName == "strike", "on its way");
+        StrikePlanner.Do("Stop"); Run(5); Check(jet.Route.Single().wpName == "patrol" && StrikePlanner.Trips == 0, "old route after Stop"); Run(2000); Check(shots.Count == 0, "nothing fired");
+    }
+
+    static void TakenOver()
+    {
+        New();
+        var jet = Unit("jet", 0, 0, 90, 450, true, "short"); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { jet }); Start(); Run(120); Check(jet.Route.Single().wpName == "strike", "on its way");
+        jet.Route.Clear(); jet.Route.Add(new WaypointData { _geoposition = new GeoPosition { _longitude = -300 }, wpName = "wp" });
+        Run(3000, () => !StrikePlanner.Running && StrikePlanner.Trips == 0);
+        Check(!StrikePlanner.Running && shots.Count == 0 && jet.Route.Count == 1 && jet.Route[0]._geoposition._longitude == -300, "the player's own route stays");
+    }
+
+    static void TargetGone()
+    {
+        New();
+        var jet = Unit("jet", 0, 0, 0, 450, true, "short"); jet.Route.Add(new WaypointData { _geoposition = new GeoPosition { _longitude = 300 }, wpName = "patrol" }); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { jet }); Start(); Run(120); enemy.Dead = true; Run(10);
+        Check(!StrikePlanner.Running && jet.Route.Single().wpName == "patrol" && shots.Count == 0, "target gone, aircraft back");
+        jet.Dead = true; Run(10);
+    }
+
+    // A weapon that its aircraft has to guide keeps it there until the hit.
+    static void Guided()
+    {
+        New();
+        var jet = Unit("jet", 0, 0, 0, 450, true, "short"); jet.Round._ap.Guide = AmmunitionParameters.GuidanceType.LaserHoming; var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { jet }); Start(); Run(3000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
+        Check(shots.Count == 1 && GameTime.missionElapsedTime >= shots[0].Hit - 2, "turned back only after the hit");
+    }
+
+    static void NoTargetYet()
+    {
+        New();
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Join(new[] { ship }); StrikePlanner.Tick(0); Check(StrikePlanner.Message.StartsWith("ship will join") && StrikePlanner.States == "", "waits for a target");
+        StrikePlanner.Plan(enemy); StrikePlanner.Tick(0); Check(StrikePlanner.States == "Planned", "joins once there is one");
+        StrikePlanner.Join(new[] { ship }); StrikePlanner.Tick(0); Check(StrikePlanner.States == "Planned" && StrikePlanner.Message.Contains("already"), "once only");
+    }
+
+    // In range at the start, out of it by the time it should fire: it comes back.
+    static void Drifts()
+    {
+        New();
+        var far = Unit("ship", 0, -90, 0, 0, false, "long"); var jet = Unit("jet", 0, 150, 180, 450, true, "short"); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { far, jet }); Start(); Run(5000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
+        Check(shots.Count == 2 && Math.Abs(First(far, enemy) - First(jet, enemy)) < 60, "came back in time, " + (First(jet, enemy) - First(far, enemy)) + " s apart");
+    }
+
+    // Time warp: two seconds of the mission a frame.
+    static void Fast()
+    {
+        New(); step = 2;
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var jet = Unit("jet", 0, 0, 0, 450, true, "short"); var enemy = Enemy("enemy", 0, 200);
+        StrikePlanner.Plan(enemy); StrikePlanner.Join(new[] { ship, jet }); Start(); Run(5000, () => StrikePlanner.Trips == 0 && !StrikePlanner.Running);
+        Check(shots.Count == 2 && Math.Abs(First(ship, enemy) - First(jet, enemy)) < 12, "together under time warp");
+    }
+}

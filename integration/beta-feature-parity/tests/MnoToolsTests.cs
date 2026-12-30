@@ -19,7 +19,7 @@ using Sest.RuntimeFixes;
 static class MnoToolsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
+    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "StrikePanel", "StrikeMenu", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "CostNames", "CostBoard" };
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
     static void Near(double a, double b, double by, string why) => Check(Math.Abs(a - b) <= by, why + ": " + a + " is not " + b);
@@ -123,6 +123,38 @@ static class MnoToolsTests
         Check(StrikeRules.After(true, 0, 2) == StrikeState.Ordered && StrikeRules.After(true, 1, 2) == StrikeState.Firing && StrikeRules.After(false, 1, 2) == StrikeState.Away && StrikeRules.After(true, 2, 2) == StrikeState.Away && StrikeRules.After(false, 0, 2) == StrikeState.NotFired, "what became of an order");
         Check(StrikeRules.Text(StrikeState.Waiting, 65, 0, 2, 0) == "fires in 1:05" && StrikeRules.Text(StrikeState.Away, 0, 1, 2, 0) == "1 of 2 away" && StrikeRules.Text(StrikeState.Away, 0, 2, 2, 12) == "away, late by 0:12", "states in words");
         Check(StrikeRules.Step(3, -5, 60) == 0 && StrikeRules.Step(58, 5, 60) == 60, "steps stay in bounds");
+        FlyIn();
+    }
+
+    // Aircraft that fly to a launch point first, and the plan's bars.
+    static void FlyIn()
+    {
+        // 200 nm north of it, standing still; the weapon carries 100 nm, 480 kt, nose on.
+        Check(StrikeRules.FlyIn(0, 200, 0, 0, 100, 2, 480, 0, out var w), "it can fly there");
+        Near(w.Nm, 115, 0.1, "way to the launch"); Near(w.Seconds, 862.5, 1, "time to the launch"); Near(w.North, 130, 0.1, "the point lies farther in"); Near(w.East, 0, 1e-6, "straight on");
+        Check(StrikeRules.FlyIn(0, 200, 0, 0, 100, 2, 480, 180, out var back), "nose away"); Near(back.Seconds - w.Seconds, 60, 1, "the turn takes a minute");
+        // A crossing target is met where it will be: the launch is at the planned share of the reach.
+        foreach (double course in new[] { 0.0, 90, 200, 315 })
+        {
+            Check(StrikeRules.FlyIn(-90, 160, 300, -60, 60, 1, 450, course, out w), "crossing target");
+            double e = -90 + 300 * w.Seconds / 3600, n = 160 - 60 * w.Seconds / 3600, d = Math.Sqrt(e * e + n * n);
+            Near(d - w.Nm, 60 * StrikeRules.LaunchShare, 0.5, "the launch is at its reach"); Near(TacticalRules.Bearing(w.East, w.North), TacticalRules.Bearing(e, n), 0.5, "towards where it will be");
+            Check(w.PointNm > w.Nm, "the point is beyond the launch");
+        }
+        Check(!StrikeRules.FlyIn(0, 200, 0, 700, 100, 2, 480, 0, out _), "a target that outruns it");
+        Check(!StrikeRules.FlyIn(0, 200, 0, 0, 0, 2, 480, 0, out _) && !StrikeRules.FlyIn(0, 200, 0, 0, double.NaN, 2, 480, 0, out _) && !StrikeRules.FlyIn(0, 200, 0, 0, 100, 2, 20, 0, out _) && !StrikeRules.FlyIn(0, 200, 0, 0, 5, 5, 480, 0, out _), "no reach, no speed, no room");
+        Check(StrikeRules.FlyIn(0, 90, 0, 0, 100, 2, 480, 0, out w) && w.Nm == 5 && w.Seconds > 0, "just inside its reach");
+        Check(StrikeRules.FuelLasts(100, 300) && !StrikeRules.FuelLasts(100, 210), "there and back");
+        // Ship in range with 300 s of flight, aircraft that needs 900 s: the ship waits, the aircraft leaves at the lead.
+        double need = StrikeRules.Need(600, 200), t = StrikeRules.Arrival(0, new[] { 300, need }, new double[2], 5);
+        Near(t, 5 + need, 1e-9, "the aircraft sets the time"); Check(t - need >= 5 - 1e-9 && t - 300 > 500 && t - 200 > t - need + 600, "order of events");
+        var bar = StrikeRules.Bar(0, 100, 600, 800, 1000);
+        Near(bar[0], 0.1, 1e-9, "waits"); Near(bar[1], 0.5, 1e-9, "flies"); Near(bar[2], 0.2, 1e-9, "weapon"); Near(bar[3], 0.2, 1e-9, "rest");
+        bar = StrikeRules.Bar(0, double.NaN, 600, 800, 800); Check(bar[1] == 0 && bar[0] == 0.75 && bar[3] == 0, "no flight in between");
+        foreach (var b in new[] { StrikeRules.Bar(700, 100, 600, 800, 1000), StrikeRules.Bar(5, double.NaN, double.NaN, 9, 20), StrikeRules.Bar(5, 1, 2, 3, 4) }) { Near(b.Sum(), 1, 1e-9, "shares"); Check(b.All(x => x >= 0), "no negative share"); }
+        Check(StrikeRules.Reach(1, 1, 0, "") == "in range" && StrikeRules.Reach(12, 10, 2, "") == "10 in range" && StrikeRules.Reach(4, 4, 0, "") == "all in range" && StrikeRules.Reach(4, 0, 4, "38 nm short") == "38 nm short" && StrikeRules.Reach(2, 0, 0, "") == "out of range", "reach in words");
+        Check(StrikeRules.Rounds(1, -1, 4) == 1 && StrikeRules.Rounds(4, 1, 4) == 4 && StrikeRules.Rounds(2, 1, 4) == 3 && StrikeRules.Rounds(1, 1, 0) == 1, "rounds stay within what is aboard");
+        Check(StrikeRules.Done(StrikeState.LeftOut) && !StrikeRules.Done(StrikeState.Flying), "states that end");
     }
 
     static void RingsAndRadar()
@@ -243,7 +275,7 @@ static class MnoToolsTests
 
     static void Hooks(Assembly rt, Assembly game)
     {
-        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu" })
+        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu", "StrikeMenu" })
         {
             var type = rt.GetType("Sest.RuntimeFixes." + name, true);
             var plan = (Array)type.GetMethod("Plan", All).Invoke(null, new object[] { game });
@@ -285,7 +317,7 @@ static class MnoToolsTests
             Check(model.IsPublic && model.GetProperty("Title") != null && model.GetConstructor(Type.EmptyTypes) != null, "view model " + name);
             Check(t.ToString().Contains("{Binding Title}") && t.ToString().Contains("SestToolHost"), "template " + name);
         }
-        foreach (string type in new[] { "ContactsWindow", "StrikePlanner", "ToolUi" })
+        foreach (string type in new[] { "ContactsWindow", "StrikePanel", "ToolUi" })
             foreach (var f in rt.GetType("Sest.RuntimeFixes." + type, true).GetFields(All).Where(f => f.IsLiteral && f.Name.EndsWith("Xaml")))
             {
                 var x = XDocument.Parse((string)f.GetRawConstantValue());
@@ -300,7 +332,7 @@ static class MnoToolsTests
             }
         // Every name the code looks for is in the markup of its class.
         using var asm = AssemblyDefinition.ReadAssembly(rt.Location);
-        foreach (string type in new[] { "ContactsWindow", "StrikePlanner" })
+        foreach (string type in new[] { "ContactsWindow", "StrikePanel" })
         {
             var fields = rt.GetType("Sest.RuntimeFixes." + type, true).GetFields(All).Where(f => f.IsLiteral && f.Name.EndsWith("Xaml")).Select(f => (string)f.GetRawConstantValue()).ToList();
             int looked = 0;

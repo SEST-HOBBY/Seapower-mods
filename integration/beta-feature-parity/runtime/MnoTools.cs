@@ -56,6 +56,11 @@ internal static class MnoTools
                 try { AircraftGrouping.Bind(game, AircraftGroupingRules.Reach(option("AircraftGroupingPixels", ""))); }
                 catch (Exception ex) { groupOption = "0"; Api.LogFailure("aircraft groups on the map not installed", ex); }
             }
+            if (strikeOption != "0")
+            {
+                try { StrikeMenu.Install(game); }
+                catch (Exception ex) { Api.LogFailure("right-click entries of the strike planner not installed", ex); }
+            }
             if (resupplyOption != "0")
             {
                 try { ResupplyMenu.Install(game); }
