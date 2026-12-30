@@ -24,6 +24,16 @@ namespace Sest.RuntimeFixes;
 // way if it is stopped, and queues the visit. When its last visit ends it goes
 // back to its old station and speed, unless the player gave it other orders.
 //
+// While a ship is on its way alongside, its supply ship does not dodge it: it is
+// the guide and keeps its course, and the other one does the steering. In the
+// game both dodge each other, so they stand off for ever and nothing is passed
+// (seen on 30 Dec 2026). The ship that comes alongside still keeps clear.
+//
+// Ammunition goes first. [CT] UNREP pumps in the order of its list, which starts
+// with fuel: a ship's reserve is hundreds of tonnes at 20 kg a second, so the
+// first round would come aboard after hours. When the rounds are across, a
+// message says so, and the player can leave the rest with Cancel.
+//
 // [CT] UNREP offers other mods questions but no way to queue, so its internal
 // members are looked up by name, all of them before the first entry shows
 // (0.2.20 and 0.2.24, ResupplyMenuTests). If one is missing, or on any fault,
@@ -40,6 +50,8 @@ internal static class ResupplyMenu
     private static double next;
     private static readonly List<Absence> away = new List<Absence>();
     private static readonly List<object> ordered = new List<object>();
+    // Visits that bring rounds and have not said that they are across.
+    private static readonly List<object> rearming = new List<object>();
 
     // A supply ship taken out of its formation, or started, for its visits.
     private sealed class Absence
@@ -57,7 +69,9 @@ internal static class ResupplyMenu
         return new[]
         {
             new HookPlan(Api.Method(Api.Type(game, "SeapowerUI.ViewModels.ObjectBaseViewModel"), "GetContextMenuItems", menu), typeof(ResupplyMenu), null, nameof(AfterOwnMenu), null, null),
-            new HookPlan(Api.Method(Api.Type(game, "SeapowerUI.MapUnitViewModel"), "GetContextMenuItems", menu), typeof(ResupplyMenu), null, nameof(AfterMapMenu), null, null)
+            new HookPlan(Api.Method(Api.Type(game, "SeapowerUI.MapUnitViewModel"), "GetContextMenuItems", menu), typeof(ResupplyMenu), null, nameof(AfterMapMenu), null, null),
+            new HookPlan(Api.Type(game, "SeaPower.ObjectCollisionAvoidance").GetProperty("UnitToAvoid", Api.All)?.GetSetMethod(true) ?? throw new MissingMemberException("ObjectCollisionAvoidance.UnitToAvoid"),
+                typeof(ResupplyMenu), nameof(BeforeAvoid), null, null, null)
         };
     }
 
@@ -69,16 +83,29 @@ internal static class ResupplyMenu
     private static void Stop(Exception ex)
     {
         stopped = true;
-        away.Clear(); ordered.Clear();
+        away.Clear(); ordered.Clear(); rearming.Clear();
         Api.LogFailure("right-click resupply stopped; [CT] UNREP's own tabs work as before", ex);
     }
 
-    internal static void Reset() { away.Clear(); ordered.Clear(); next = 0; }
+    internal static void Reset() { away.Clear(); ordered.Clear(); rearming.Clear(); next = 0; }
 
     internal static void AfterOwnMenu(ObjectBaseViewModel __instance, TrulyObservableCollection<ContextMenuItem> __result) => Add(__instance?._objectBase, __result);
     internal static void AfterMapMenu(MapUnitViewModel __instance, TrulyObservableCollection<ContextMenuItem> __result) => Add(__instance?.Unit?.BaseObject, __result);
 
-    // Looked for at the first menu of a mission, when every mod has been loaded.
+    // The supply ship is the guide: it does not dodge the ship it supplies.
+    internal static void BeforeAvoid(ObjectCollisionAvoidance __instance, ref ObjectBase __0)
+    {
+        if (stopped || __0 == null || !(__instance.ParentObjectBase is Vessel ship)) return;
+        try
+        {
+            if (!Ready()) return;
+            foreach (object job in unrep.Jobs())
+                if (ReferenceEquals(unrep.Source(job), ship) && ReferenceEquals(unrep.Target(job), __0) && !unrep.Finished(job)) { __0 = null; return; }
+        }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    // Looked for at the first menu or first dodge of a mission, when every mod has been loaded.
     private static bool Ready()
     {
         if (looked) return unrep != null;
@@ -134,7 +161,8 @@ internal static class ResupplyMenu
 
     // Ordered to stand still: also a ship that has just left its formation without a speed of its own.
     private static bool Stopped(Vessel s) => (s.SpeedCommand.Value?.GetDemandedSpeedInKnots(s) ?? 0) < ResupplyRules.UnderwayKnots;
-    private static ContextMenuItem Text(string text) => new ContextMenuItem(text, null, null, new ReactiveProperty<bool>(false).ToReadOnlyReactiveProperty());
+    // The game draws an entry that cannot be picked too dark to read; this one does nothing.
+    private static ContextMenuItem Text(string text) => new ContextMenuItem(text, null, Do(() => { }));
     private static DelegateCommand Do(Action act) => new DelegateCommand((Action<object>)(_ => { if (stopped) return; try { act(); } catch (Exception ex) { Stop(ex); } }));
     private static void Tell(ObjectBase unit, string text) => Globals._mainGameViewModel?.RaiseAlert(unit, BaseAlertRules.Plain(text));
 
@@ -143,7 +171,7 @@ internal static class ResupplyMenu
         if (!TacticalPicture.Playing || !TacticalPicture.Ours(source) || !TacticalPicture.Ours(target)) return;
         unrep.SwitchOn(source);
         object job = unrep.Plan(source, target);
-        unrep.Tick(job);
+        unrep.Prepare(job);
         var gone = away.FirstOrDefault(a => ReferenceEquals(a.Ship, source));
         bool added = gone == null;
         if (added) gone = new Absence { Ship = source };
@@ -154,6 +182,8 @@ internal static class ResupplyMenu
             gone.Left = true;
             source.Formation.DetachUnit(source);
         }
+        // It may still have the rudder over from its formation or an older save.
+        if (source.CourseCommand.Value == null && source.CommandPosition == null) source.setRudderAngle(0f);
         string answer = unrep.Queue(job);
         if (unrep.Finished(job))
         {
@@ -170,6 +200,8 @@ internal static class ResupplyMenu
         }
         if (added && (gone.Left || gone.Started)) away.Add(gone);
         if (!ordered.Contains(job)) ordered.Add(job);
+        rearming.Remove(job);
+        if (ResupplyRules.Rounds(unrep.Offers(job)) > 0) rearming.Add(job);
         Tell(target, target.getName() + " goes alongside " + source.getName() + " to resupply.");
     }
 
@@ -182,9 +214,15 @@ internal static class ResupplyMenu
         {
             foreach (var job in ordered.Where(j => unrep.Finished(j)).ToList())
             {
-                ordered.Remove(job);
+                ordered.Remove(job); rearming.Remove(job);
                 var target = unrep.Target(job);
                 if (TacticalPicture.Alive(target)) Tell(target, target.getName() + ", resupply: " + unrep.State(job) + ".");
+            }
+            foreach (var job in rearming.Where(j => unrep.Moving(j) is string key && !ResupplyRules.IsRound(key)).ToList())
+            {
+                rearming.Remove(job);
+                var target = unrep.Target(job);
+                Tell(target, target.getName() + " has its ammunition; fuel and stores follow, which takes longer.");
             }
             var busy = unrep.Jobs().Where(j => !unrep.Finished(j)).Select(unrep.Source).ToList();
             foreach (var a in away.Where(a => !busy.Any(b => ReferenceEquals(b, a.Ship))).ToList())
@@ -214,7 +252,7 @@ internal static class ResupplyMenu
     {
         private const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
         private readonly MethodInfo policyFor, enable, plan, queue, cancel, pools, quantity, surfaced;
-        private readonly PropertyInfo on, source, target, supplies, finished, state, enabled, available, delivery, key, whole;
+        private readonly PropertyInfo on, source, target, supplies, finished, state, enabled, available, delivery, key, whole, current;
         private readonly FieldInfo jobs;
         private readonly bool startsTicked;
         internal bool TakesSubmarines { get; }
@@ -240,6 +278,7 @@ internal static class ResupplyMenu
             supplies = P(transfer, "Supplies", null);
             finished = P(transfer, "Finished", typeof(bool));
             state = P(transfer, "State", typeof(string));
+            current = P(transfer, "Current", supply);
             enabled = P(supply, "Enabled", typeof(bool));
             available = P(supply, "Available", typeof(double));
             delivery = P(supply, "Delivery", stock);
@@ -268,6 +307,9 @@ internal static class ResupplyMenu
         internal ObjectBase Target(object job) => (ObjectBase)target.GetValue(job, null);
         internal bool Finished(object job) => (bool)finished.GetValue(job, null);
         internal string State(object job) => (string)state.GetValue(job, null);
+        // The key of what is going across now, or null.
+        internal string Moving(object job) => current.GetValue(job, null) is object s ? Key(s) : null;
+        private string Key(object s) => (string)key.GetValue(delivery.GetValue(s, null), null);
         internal void Cancel(object job) => cancel.Invoke(job, null);
         internal object Plan(Vessel from, ObjectBase to) => plan.Invoke(null, new object[] { from, to });
         internal string Queue(object job) => (string)queue.Invoke(null, new object[] { job, null });
@@ -287,10 +329,14 @@ internal static class ResupplyMenu
             return new ResupplyRules.Offer { Key = (string)key.GetValue(to, null), Whole = (bool)whole.GetValue(to, null), Amount = (double)available.GetValue(s, null) };
         });
 
-        internal void Tick(object job)
+        // Every supply ticked, ammunition ahead of the rest.
+        internal void Prepare(object job)
         {
-            var list = ((IEnumerable)supplies.GetValue(job, null)).Cast<object>().ToList();
-            if (ResupplyRules.TickAll(startsTicked, list.Select(s => (bool)enabled.GetValue(s, null)))) foreach (object s in list) enabled.SetValue(s, true, null);
+            var list = (IList)supplies.GetValue(job, null);
+            var all = list.Cast<object>().ToList();
+            if (ResupplyRules.TickAll(startsTicked, all.Select(s => (bool)enabled.GetValue(s, null)))) foreach (object s in all) enabled.SetValue(s, true, null);
+            int i = 0;
+            foreach (object s in all.OrderBy(s => ResupplyRules.IsRound(Key(s)) ? 0 : 1)) list[i++] = s;
         }
     }
 }

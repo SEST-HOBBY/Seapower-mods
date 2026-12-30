@@ -7,7 +7,7 @@ using Sest.RuntimeFixes;
 
 // "Resupply at sea" in the right-click menu: its words and choices, its hooks,
 // that every member of [CT] UNREP it calls is there, and that the game members
-// it needs are in the other game build too.
+// it needs are in the other game build too. Also SteadyHelm (rudder amidships).
 // <flat references> <SEST.RuntimeFixes.dll> <sest_runtime.ini> <other game or -> <UNREP.dll ...>
 static class ResupplyMenuTests
 {
@@ -25,7 +25,7 @@ static class ResupplyMenuTests
             return File.Exists(p) ? Assembly.LoadFrom(p) : null;
         };
         Words(); Choices();
-        Check(File.ReadAllLines(args[2]).Contains("ResupplyMenu=1"), "sest_runtime.ini holds ResupplyMenu=1");
+        foreach (string line in new[] { "ResupplyMenu=1", "SteadyHelm=1" }) Check(File.ReadAllLines(args[2]).Count(l => l == line) == 1, "sest_runtime.ini holds " + line);
         var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         Hooks(rt, Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll")));
         Game(Path.Combine(refs, "Seapower-Scripts.dll"));
@@ -52,6 +52,8 @@ static class ResupplyMenuTests
     {
         Check(ResupplyRules.TickAll(false, new[] { true, false }) && ResupplyRules.TickAll(false, new bool[0]), "0.2.20 starts unticked");
         Check(!ResupplyRules.TickAll(true, new[] { true, false }) && ResupplyRules.TickAll(true, new[] { false, false }), "0.2.24 keeps what the player unticked");
+        Check(ResupplyRules.IsRound("ammo/usn_rim-174") && ResupplyRules.IsRound("mounted/usn_rgm-84") && !ResupplyRules.IsRound("ammo-points") && !ResupplyRules.IsRound("fuel") && !ResupplyRules.IsRound(null), "what counts as a round");
+        Check(ResupplyRules.Rounds(new[] { O("fuel", 5000, false), O("ammo/a", 2.5, true), O("ammo/b", 0.5, true), O("ammo/c", double.NaN, true), null }) == 2, "rounds to bring");
         Check(ResupplyRules.Rejoin(true, true, false, true, false), "back to its station");
         Check(!ResupplyRules.Rejoin(false, true, false, true, false) && !ResupplyRules.Rejoin(true, false, false, true, false) && !ResupplyRules.Rejoin(true, true, true, true, false)
             && !ResupplyRules.Rejoin(true, true, false, false, false) && !ResupplyRules.Rejoin(true, true, false, true, true), "not when lost, joined elsewhere, leaderless or ordered elsewhere");
@@ -59,14 +61,22 @@ static class ResupplyMenuTests
 
     static void Hooks(Assembly rt, Assembly game)
     {
-        var type = rt.GetType("Sest.RuntimeFixes.ResupplyMenu", true);
-        var plan = (Array)type.GetMethod("Plan", All).Invoke(null, new object[] { game });
-        Check(plan.Length == 2, "both menus");
-        foreach (object h in plan)
+        foreach (var (name, count, what) in new[] { ("ResupplyMenu", 3, "both menus and the guide"), ("SteadyHelm", 2, "ships and submarines") })
         {
-            var target = (MethodBase)h.GetType().GetField("Target", All).GetValue(h);
-            Check(target != null && target.GetMethodBody() != null, "target");
-            Check(type.GetMethod((string)h.GetType().GetField("After", All).GetValue(h), All) != null, "callback");
+            var type = rt.GetType("Sest.RuntimeFixes." + name, true);
+            var plan = (Array)type.GetMethod("Plan", All).Invoke(null, new object[] { game });
+            Check(plan.Length == count, what);
+            foreach (object h in plan)
+            {
+                string Text(string field) => (string)h.GetType().GetField(field, All).GetValue(h);
+                var target = (MethodBase)h.GetType().GetField("Target", All).GetValue(h);
+                Check(target != null && target.GetMethodBody() != null, "target");
+                var callback = type.GetMethod(Text("Before") ?? Text("After"), All);
+                Check(callback != null, "callback on " + target);
+                // ___name is Harmony's word for the private field name of the object patched.
+                foreach (var p in callback.GetParameters().Where(p => p.Name.StartsWith("___")))
+                    Check(target.DeclaringType.GetField(p.Name.Substring(3), All)?.FieldType == p.ParameterType, target.DeclaringType + p.Name.Substring(3));
+            }
         }
     }
 
@@ -86,6 +96,15 @@ static class ResupplyMenuTests
         M("SeaPower.ObjectBase", "get_SpeedCommand");
         M("SeaPower.ObjectBase", "get_AcceptsOrdersFromPlayer");
         M("SeaPower.SpeedRequest", "Knots", "Single");
+        M("SeaPower.ObjectCollisionAvoidance", "set_UnitToAvoid", "ObjectBase");
+        M("SeaPower.ObjectBase", "setRudderAngle", "Single");
+        M("SeaPower.ObjectBase", "get_CommandPosition");
+        // SteadyHelm: the game leaves the rudder alone without a course or a waypoint.
+        foreach (string kind in new[] { "Vessel", "Submarine" })
+        {
+            M(kind + "States.Default", "onEnter");
+            Check(game.MainModule.GetType(kind + "States.Default").Fields.Any(f => f.Name == "_" + kind.ToLowerInvariant()) && game.MainModule.GetType(kind + "States.PlayerOverride") != null, kind + " states in " + path);
+        }
         M("SeapowerUI.ViewModels.ObjectBaseViewModel", "GetContextMenuItems");
         M("SeapowerUI.MapUnitViewModel", "GetContextMenuItems");
     }
@@ -99,9 +118,35 @@ static class ResupplyMenuTests
         try { bound = type.GetConstructors(All).Single(c => !c.IsStatic).Invoke(new object[] { unrep }); }
         catch (TargetInvocationException ex) { throw new Exception("FAILED: " + dll + ": " + ex.InnerException); }
         foreach (var f in type.GetFields(All).Where(f => f.Name != "surfaced" && !f.IsLiteral && !f.FieldType.IsValueType)) Check(f.GetValue(bound) != null, f.Name + " in " + dll);
+        First(unrep, type, bound, dll);
         bool submarines = (bool)type.GetProperty("TakesSubmarines", All).GetValue(bound, null);
         Check((type.GetField("surfaced", All).GetValue(bound) != null) == submarines, "submarines only where [CT] UNREP takes them");
         Check(((System.Collections.ICollection)type.GetMethod("Jobs", All).Invoke(bound, null)).Count == 0, "the queue reads");
         Console.WriteLine("  " + unrep.GetName().Version + " " + dll + ": submarines " + submarines);
+    }
+
+    // A visit made up of [CT] UNREP's own objects: ammunition moves ahead of fuel, the rest keeps its order.
+    static void First(Assembly unrep, Type type, object bound, string dll)
+    {
+        object New(Type t) => System.Runtime.Serialization.FormatterServices.GetUninitializedObject(t);
+        Type T(string n) => unrep.GetType("UNREP." + n, true);
+        Type supply = T("UnrepSupply"), stock = T("SupplyStock"), offer = T("SupplyOffer"), transfer = T("SupplyTransfer");
+        FieldInfo F(Type t, params string[] names) => t.GetFields(All).First(f => names.Any(n => f.Name == "<" + n + ">P" || f.Name == "<" + n + ">k__BackingField"));
+        var list = (System.Collections.IList)Activator.CreateInstance(typeof(System.Collections.Generic.List<>).MakeGenericType(supply));
+        foreach (string key in new[] { "fuel", "food", "ammo/a", "ammo-points", "mounted/b" })
+        {
+            object s = New(stock), o = New(offer), u = New(supply);
+            F(stock, "key", "Key").SetValue(s, key);
+            F(offer, "Delivery", "delivery").SetValue(o, s);
+            F(supply, "offer").SetValue(u, o);
+            list.Add(u);
+        }
+        object job = New(transfer);
+        F(transfer, "Supplies").SetValue(job, list);
+        type.GetMethod("Prepare", All).Invoke(bound, new[] { job });
+        var keys = list.Cast<object>().Select(u => (string)type.GetMethod("Key", All).Invoke(bound, new[] { u }));
+        Check(string.Join(" ", keys) == "ammo/a mounted/b fuel food ammo-points", "ammunition first in " + dll + ": " + string.Join(" ", keys));
+        Check(list.Cast<object>().All(u => (bool)supply.GetProperty("Enabled", All).GetValue(u, null)), "all ticked");
+        Check(type.GetMethod("Moving", All).Invoke(bound, new[] { job }) == null, "nothing going across yet");
     }
 }

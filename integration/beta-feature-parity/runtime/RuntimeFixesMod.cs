@@ -377,6 +377,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// On, its clock runs on by the time the battle took before the
 			// campaign map comes back (WorldMovesOn.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldMovesOn", "1") == "1") WorldMovesOn.Start(assembly);
+			// Default on: SteadyHelm=0 in [Runtime] leaves a ship without a waypoint
+			// circling with its rudder over after it dodged another ship, as in the
+			// game (SteadyHelm.cs).
+			if (Policy.TextOption(lines, "SteadyHelm", "1") == "1") SteadyHelm.Start(assembly);
 			// Default on: DecoyRounds=0 in [Runtime] leaves Dynamic Campaign Mod
 			// giving a decoy (MALD) the warhead of an ordinary missile in the
 			// battles it settles itself (DecoyRounds.cs).
