@@ -2,7 +2,7 @@
 
 An update of Workshop item 3849057685, over the published 1.2.17: 45 files are written, 9 of them new, and 124 are removed; the item then has 7,395 files. The three SEST plugins are built anew (Runtime 1.29.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items (214), the collection (215) and the load order stay as they are.
 
-Candidate of 30 December 2026. NOT published: publishing waits for the owner's word.
+Published on Steam on 30 December 2026, 09:22 UTC, through the game's own uploader, on the owner's word; the page texts followed (`STEAM-PAGES.md`). This folder holds the changed files' list, not the item.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.17 item with these files laid over it and the removed ones taken out.
 
@@ -43,3 +43,10 @@ Run in the game on 30 December 2026, game beta 261216b, on the owner's order:
 
 Not run: the default game version 261116.
 
+## Publishing
+
+The publishing copy was byte for byte the item tested in the game: 7,395 files. While uploading, the game measured five Super Hornet and Growler files anew (`usn_ea-18g`, `usn_fa-18e`, `usn_fa-18e_blk3`, `usn_fa-18f`, `usn_fa-18f_blk3`) and wrote its own values into their `[Measured]` sections; nothing else in the copy changed. The uploader could not measure `rnn_ddg_zeven`, as in earlier releases.
+
+Steam held the item back for its automated content check for some minutes and then showed it to everybody again.
+
+Read back from the public pages, signed out, 30 December 2026: the change note, the item's description, Known issues, READ FIRST, the mod list and the collection's description, all equal to `STEAM-CHANGE-NOTE.txt` and `STEAM-PAGES.md`. The Required Items show 213 and the collection 214, each one short of the lists: the Anchorchain Expansion Pack (3784474738), which is still gone from Steam.
