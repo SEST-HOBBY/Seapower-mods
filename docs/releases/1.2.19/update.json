@@ -31,23 +31,23 @@
     },
     {
       "path": "plugins/SEST.ContactsFix.dll",
-      "sha256": "e06fcb5fa8efedffd706af0a7edcd848915838a141451b9fde031229efb8cfe9"
+      "sha256": "ac0c472758666c5449f1e597e1b8bfe10ea16b0b5d721abc5dca8dee13cc8ef7"
     },
     {
       "path": "plugins/SEST.IdentifyDataPaths.dll",
-      "sha256": "3b23594a0e8a618e3e8c5ac545faa031958ed6db45e7ceabc074ea62889a79f2"
+      "sha256": "9dfdaa9f6beebbb98d1c92f5ec4277dba179646c1070849bf47ef430d429d639"
     },
     {
       "path": "plugins/SEST.RuntimeFixes.dll",
-      "sha256": "0daa8be2f72ce02de2ef24e1fbe3a10b85d0fd22c05d9065e0cf6d8842b6acec"
+      "sha256": "2ebbd708ab90bdba5631b00b59d4b50bea15986733e1ebb2431e70e34efc1e46"
     },
     {
       "path": "plugins/SEST_RUNTIME_README.txt",
-      "sha256": "db7a3d97e74e05479b1b63f89c52e99fcdd27c755a44d8474c43201a9e6c1d7f"
+      "sha256": "c8b6838547b0f27269c291edb08eceabaf74b96b047455124dd0fbad707bceda"
     },
     {
       "path": "plugins/sest_runtime.ini",
-      "sha256": "e5c8a031d885b770bf73280f65ba51d1ff75a9c2a98e768c9a54c0144f019970"
+      "sha256": "fa1258b1c7d8b328cb297b3bf630ef8d1dab7dfd0c6613b1571ea75e76123e68"
     }
   ],
   "delete": [],

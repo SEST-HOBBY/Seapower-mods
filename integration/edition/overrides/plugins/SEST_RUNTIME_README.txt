@@ -11,6 +11,11 @@ The clock of a slow battle at normal speed keeps closer to real time: below 30 f
 the game may make two steps in a frame instead of one. Ships and missiles move as before, each
 frame takes a little longer. ClockCatchUp=0 turns it off.
 Formation Manager: the window can now be stretched sideways, not only up and down.
+Every window with a title bar has the Formation Manager's see-through button: Solid, 75, 50 or
+25 % (right click goes back). Each kind of window remembers its setting.
+Tactical map: hold Shift and drag a box over your missiles in flight (Shift and a click adds
+one or takes it out), then right-click a target to retarget them all. Only missiles that can
+take a new target do. SalvoSelect=0 turns it off.
 
 MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
 F11 and the task force debrief show a price for every ship, aircraft and weapon without any
