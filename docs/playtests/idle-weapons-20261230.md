@@ -14,3 +14,17 @@ Expected from the profile of 30 Dec: about 10 ms a fixed step less at most (meas
 no pause of 46 to 184 ms every second. Not yet timed in the game.
 
 IdleWeapons=0 or ModRepeats=0 in sest_runtime.ini turn them off.
+
+## Run on 30 December 2026 (game beta 261216b, final compiler's build, the saved battle, a fresh game each time)
+
+| | fix off | fix on |
+|---|---|---|
+| normal speed, steps a second | 15.0, 15.3 | 16.2, 15.8 |
+| ten times speed, mission seconds a second | 1.38, 1.24, 1.35 | 1.55, 1.45, 1.58 |
+
+The log had both lines, 2,288 weapons left alone. Weapons with the fix on, in two test missions: Harpoon, RIM-162 and
+RIM-66 from destroyers, YJ-12B and C-602 from land launchers, AIM-120 from a Super Hornet, HQ-16 from a frigate, Mk 48
+from a submarine, Mk 54 from an MH-60R, LT-2 from a JH-7A, GBU-75 and GBU-24 from Super Hornets, rockets: launched, flew and hit.
+Point 4 (Z-20 rotor discs) not looked at yet.
+
+At normal speed the game runs at most one step of 33 ms a frame, so it keeps real time only from 30 frames a second on.
