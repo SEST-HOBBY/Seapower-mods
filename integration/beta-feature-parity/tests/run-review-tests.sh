@@ -16,7 +16,7 @@
 # Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
-# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
+# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
@@ -156,6 +156,7 @@ t TerrainLookupTests "$here/TerrainLookupTests.cs"
 t BattleProfileTests "$here/BattleProfileTests.cs"
 t ModRepeatsTests "$here/ModRepeatsTests.cs"
 t IdleWeaponsTests "$here/IdleWeaponsTests.cs"
+t ClockCatchUpTests "$here/ClockCatchUpTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t MissileNetworkTests "$here/MissileNetworkTests.cs" "$beta/runtime/MissileNetworkRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
@@ -323,6 +324,7 @@ run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.Runtime
 run battle-profile mono "$out/BattleProfileTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
 run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll 2>/dev/null)
 run idle-weapons mono "$out/IdleWeaponsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run clock-catch-up mono "$out/ClockCatchUpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3784474738/SATCOM.dll" "$ws/3784474738/ExtendedGuidance.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
