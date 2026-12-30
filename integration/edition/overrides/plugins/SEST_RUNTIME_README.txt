@@ -10,6 +10,10 @@ in a saved game.
 The clock of a slow battle at normal speed keeps closer to real time: below 30 frames a second
 the game may make two steps in a frame instead of one. Ships and missiles move as before, each
 frame takes a little longer. ClockCatchUp=0 turns it off.
+A patch of another mod that was made for another game version is taken out when it names
+something this game does not have: such a patch fails on every call. Found on 30 December in
+the new PLA & PLAN & PLAAF AEP, whose Mod Bomb Physics stopped work in every frame of a battle
+on the public beta. The log names each patch taken out. BrokenPatches=0 leaves them in.
 Formation Manager: the window can now be stretched sideways, not only up and down.
 In MNO UI it follows the map: the unit or formation you select there is highlighted in the
 list, and one click in the list selects it on the map (Ctrl+click still picks several).

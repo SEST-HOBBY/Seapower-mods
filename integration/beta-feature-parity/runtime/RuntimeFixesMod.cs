@@ -663,6 +663,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// nobody has fired are called once in 32 steps (IdleWeapons.cs).
 			// IdleWeapons=0 = each on every step. Never throws.
 			IdleWeapons.Start(Policy.TextOption(lines, "IdleWeapons", "1") == "1");
+			// Default on (30 Dec 2026, play test of 1.2.19): a patch of another mod
+			// that names something this game version does not have, and so throws
+			// on every call, is taken out (BrokenPatches.cs). BrokenPatches=0 leaves
+			// every patch in. Never throws.
+			BrokenPatches.Start(assembly, Policy.TextOption(lines, "BrokenPatches", "1") == "1");
 			// Default on (the same battle, "each second is about 2 real seconds"): a slow frame at normal speed may make
 			// two steps, so that the clock keeps up (ClockCatchUp.cs).
 			// ClockCatchUp=0 = as the game has it. Never throws.

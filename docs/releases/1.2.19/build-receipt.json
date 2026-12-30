@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "ba58cd9dcc1823d8714d42effdddb7c0e25bec1bb6e3c51be0121f83773d735c",
-    "SEST.ContactsFix.dll": "43878ded70f87e961e2d763084505b1668ab0f3067c32cfa82fc11305cdac8b6",
-    "SEST.IdentifyDataPaths.dll": "7410625619070adec1659301ad624031fabeff688b5b5dcd61030688cf70bcf6"
+    "SEST.RuntimeFixes.dll": "a70d930b573a6811a29a979640ee21ba5dc871df065d89820ac03771dac1fe3f",
+    "SEST.ContactsFix.dll": "ba7399ec8782dedbd2ce172150832c0a03e2e897f7d82021ab83d8afc797c026",
+    "SEST.IdentifyDataPaths.dll": "257304e930498e74889c114413f4002b2f014f5e9ceb9f9220f9cfd3c3f28ab6"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -53,6 +53,8 @@
     "integration/beta-feature-parity/runtime/BattleAirSectionRules.cs": "52c2a859890387c4e0695d9abd301f58202709854c94c6e83e83271330c9bdb5",
     "integration/beta-feature-parity/runtime/BattleAirSections.cs": "ed68dda3b8acf569da90517b0548dbe230ab8de7ea5ff3da13cf744f5824b031",
     "integration/beta-feature-parity/runtime/BattleZones.cs": "6a096d175638f087f2afd542b37ade5d112119076657a8f6815b147925e261be",
+    "integration/beta-feature-parity/runtime/BrokenPatchRules.cs": "679db1ab2f873ae6a21a889a2159e4fa4d02eb8244ff4d8e77826f5a7efcc629",
+    "integration/beta-feature-parity/runtime/BrokenPatches.cs": "0792177e3b16c1bcbfae27152d7a525f94e6044548b5a5304bcd71aa6c831192",
     "integration/beta-feature-parity/runtime/BuilderNuclear.cs": "22bc5439d240c189e772844ec5c6aa5f11098a4291b8cee40ad38e2ab106bdee",
     "integration/beta-feature-parity/runtime/CableTapSidecar.cs": "28936e935755247d654e54632eef7fc9c34f4633d2514709074339f6385945c9",
     "integration/beta-feature-parity/runtime/CampaignCosts.cs": "3e03c61db9c00761ad08d9dca9ccc025d4e15b774b1287c56f07f562ed2535bf",
@@ -195,7 +197,7 @@
     "integration/beta-feature-parity/runtime/RegionalWatch.cs": "8be2f0ed3e9c2d2cf4e05775eb1f266b8d56da83800b4a0a080f6474a8a545b8",
     "integration/beta-feature-parity/runtime/ResupplyMenu.cs": "59a0202eebfba66061e6b641b51c6271e1c05376a776b2d7e06d79a982cfeb3f",
     "integration/beta-feature-parity/runtime/ResupplyRules.cs": "d6a34001751ad8d37f2deea07263fc54913521bfbd402b400272734da93b664b",
-    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "cb2acf2149b2b3e165a7c4b63093e2e9ab064a72c6a942fed454cfa16bd53b50",
+    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "171cb0ceabd2be8aa3140196eac34d74c420735daea15b42001fec760e4c051f",
     "integration/beta-feature-parity/runtime/SalvoSelect.cs": "bee2823bfec5f02aa63b8234c69fedac155da5aea1c79f2207cfc133f97e0743",
     "integration/beta-feature-parity/runtime/SalvoSelectRules.cs": "865e4b7d8a9ce8603896024c461b4c54c5e17d469d35c943dcc5de465c40ee95",
     "integration/beta-feature-parity/runtime/SalvosFlyOn.cs": "e187c7cb4125792e16d5db278247f77fba7e981f8283a55f1d0094a356eed0fb",
