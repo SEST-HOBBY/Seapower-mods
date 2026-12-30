@@ -1,0 +1,4 @@
+Modern Naval Operations 1.2.19 | A new strike planner, and slow battles keep better time
+- Strike planner (Ctrl+F8), made anew: pick your ships and aircraft from a list, or right-click one and choose Add to strike. One plan can hold several targets and shows when each unit fires, so that the hits come together or in turn. Aircraft in the air that are too far away fly to a launch point, fire on time and go back to their route. Aircraft still on deck are listed; you launch them yourself.
+- Large battles at normal speed: when the game runs below 30 frames a second, its clock keeps closer to real time. Ships and missiles move as before. ClockCatchUp=0 in plugins\sest_runtime.ini turns it off.
+- What to do: nothing. The mods, the load order and MNO Loader are the same.

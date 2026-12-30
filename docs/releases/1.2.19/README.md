@@ -1,0 +1,27 @@
+# Modern Naval Operations 1.2.19
+
+State on 30 December 2026: **test build, not on Steam and not run in the game.** Publishing needs the owner's word.
+
+An update of Workshop item 3849057685, over the published 1.2.18: 11 files are written, none is new and none is removed; the item keeps 7,395 files. The three SEST plugins are built anew (Runtime 1.30.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items, the collection and the load order stay as they are.
+
+Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.18 item with these files laid over it.
+
+## What is in it
+
+| What | Source |
+|---|---|
+| Strike planner (Ctrl+F8) made anew (owner, 30 December: "I didn't see a clear way to add my ship or aircraft from my list"; choice on the card: "Also fly aircraft into range"). Own ships and aircraft from a list or by right-click, several targets in one plan with a timeline, aircraft in the air that are out of range fly to a launch point and fire on time. Aircraft on deck are listed; the player launches them. `StrikePlanner=0` turns it off | PR 167, `integration/beta-feature-parity/runtime/StrikePlanner.cs`, `StrikePlannerView.cs`, `StrikePanel.cs`, `StrikeMenu.cs`, `StrikeRules.cs` |
+| A slow battle's clock keeps closer to real time at normal speed (owner, 30 December: "each second is about 2 real seconds"): below 30 frames a second a frame may make two steps. On by the coordinator's choice; the owner has not decided on it. `ClockCatchUp=0` turns it off | `integration/beta-feature-parity/runtime/ClockCatchUp.cs`, `docs/playtests/clock-catch-up-20261230.md` |
+
+## Files
+
+`update.json` (format 4) names the files with their SHA-256 and the bytes they replace. `build-receipt.json` names the sources and references of the three plugins; two builds gave the same bytes, and the same tools rebuilt 1.2.18's published plugins byte for byte.
+
+    python3 docs/releases/1.2.19/rebuild.py --check
+    python3 docs/releases/1.2.19/rebuild.py --item-list FILE
+
+## Checks
+
+Outside the game, on the sources of these plugins: the review tests, 95 of 96 passed (Dynamic Campaign Mod 1.0.7, game 261216b). The one left, `resupply-menu`, could not run because [CT] UNREP's file was not at hand; its code is the same as in 1.2.18, where it passed. The strike planner's own tests also checked the game's members on the default version 261116. This release's own test passes.
+
+Not run: anything in the game.

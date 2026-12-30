@@ -1,4 +1,4 @@
-# Mod list of Modern Naval Operations 1.2.18
+# Mod list of Modern Naval Operations 1.2.19
 
 <!-- Written by tools/make_mod_list.py. Edit data/mod-list.tsv, not this page. -->
 
@@ -8,7 +8,7 @@ The first column is the place in the load order. To set the order, press Load ne
 
 ## What changed
 
-### MNO 1.2.18
+### MNO 1.2.19
 
 - No mod joined or left.
 
