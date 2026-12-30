@@ -788,6 +788,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// entry, a button on the menus before a battle and Ctrl+F1 open the MNO
 			// Gallery in the browser (GalleryLink.cs). GalleryLink=0 leaves it out.
 			GalleryLink.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback), fullName);
+			// Default on (owner, 30 Dec 2026: "Maybe add the custom portraits to
+			// the task force campaigns"): the commander of a Task Force campaign
+			// gets one of MNO's painted faces of their navy in the game's Service
+			// Record window, to choose before the commander is confirmed and to
+			// change after (TaskForcePortrait.cs). TaskForcePortraits=0 leaves the
+			// window as the game makes it. Never throws.
+			TaskForcePortrait.Start(assembly, Policy.TextOption(lines, "TaskForcePortraits", "1") == "1", fullName);
 			// Default on (owner, 28 Dec 2026: "games seemed to freeze loading into
 			// the encyclodedia"): a window popped out with R.A.T.S. Pop-Out Windows
 			// gets no larger than its monitor (PopOutSizeLimit.cs). The tactical
