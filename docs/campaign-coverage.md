@@ -94,7 +94,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `f-2a-viper-zero` | F-2A 'Viper Zero' | `unit` | jp_f-2a_late | Common Sea |
 | `f-35c-alt-loadouts` | F-35C Lightning II Alt. Loadouts | `store` | airbase_us deck / usaf_b-2_spirit / b-2_lrasm | Steel Highway |
 | `f-8-crusader` | F-8 Crusader | `external` | US, Philippine and Aeronavale Crusaders, the last retired in 1999, which no 2028 mission fields; the Clemenceau's 1970-1990 air groups embark them | - |
-| `famm-mace-loadouts` | FAMM and MACE Loadouts | `store` | usn_cvn_nimitz_2025 deck / usn_fa-18f / usn_agm-189a | The Open Door |
+| `famm-mace-loadouts` | FAMM and MACE Loadouts | `store` | usn_cvn_nimitz_2025 deck / usn_f-35c / usn_ahm_blackbeard | The Open Door |
 | `fattah-1` | Fattah-1 | `unit` | wp_fattah1_tel | Ballistic Shield |
 | `fattah-2` | Fattah-2 | `unit` | wp_fattah2_tel | Ballistic Shield |
 | `flanker-family` | Sukhoi Flanker Family (苏霍伊侧卫家族) | `unit` | wp_airbase_modern deck / wp_su-35s | The Open Door |

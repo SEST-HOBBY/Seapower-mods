@@ -11,6 +11,8 @@ Targets:
   * usn_ea-18g_2020  - US Naval Aviation (already carries the NGJ meshes)
   * usn_fa-18f_blk3  - U.S. Navy 2027 Capabilities Block III Super Hornet
   * usn_fa-18f       - U.S. Navy 2027 two-seat Super Hornet (AN/APG-79)
+  * usn_fa-18e_blk3  - U.S. Navy 2027 single-seat Block III (since 29 Dec 2026
+                       the whole file, with usn_fa-18e as an alias of it)
   * usn_fa-18e       - U.S. Navy 2027 single-seat Super Hornet (AN/APG-79(V))
 
 Usage (repo root):  python3 integration/growler-ngj-malice/build_patch.py
@@ -178,20 +180,6 @@ Station33=sest_aim-424
 
 """
 
-NGJ_SENSOR = """\
-[AN/ALQ-249]
-# Next Generation Jammer Mid-Band.  Stats match the established F/A-18E/F
-# implementation so this patch changes availability rather than balance.
-Kind=ECM
-Frequencies=All
-Type=Offensive
-PeakPower=75.0
-MaxRange=400.0
-Gain=7.5
-JamConeViewArcs=45.0
-JamChance=0.3
-"""
-
 LOADOUT_NAMES = {
     "en": {
         "SEST_MaliceNGJ": "SEST NGJ MALICE (2x AIM-424)",
@@ -265,16 +253,24 @@ def upgrade_legacy_growler(text: str) -> str:
     The sensor list is rebuilt by structure (common/sensors.py), not by fixed
     numbers: U.S. Navy 2027 renumbers it between updates (Dec 2026: GPS gone,
     an AAM datalink added as [SensorSystem8] with NumberOfSensorSystems=7, so
-    the game never loads the datalink).  Both ALQ-99 pods become one ALQ-249
-    in the first pod's place, everything else keeps its order, the list is
+    the game never loads the datalink).  Its two pods - two ALQ-99 up to 20 Nov
+    2026, an ALQ-99 and the author's own ALQ-249 since 29 Dec 2026, one of them
+    switched off per loadout - become one ALQ-249 in the first pod's place, everything else keeps its order, the list is
     numbered 1..n and every weapon reference follows its sensor.
     """
     blocks, declared = sensors.read(text, "legacy Growler")
     for problem in sensors.gaps(blocks, declared):
         print(f"    legacy Growler upstream: {problem} - renumbered")
-    pods = [b for b in blocks if (b.value("SystemName") or "").startswith("AN/ALQ-99")]
+    pods = [b for b in blocks if (b.value("SystemName") or "").startswith(("AN/ALQ-99", "AN/ALQ-249"))]
     if len(pods) != 2:
-        sys.exit(f"legacy Growler: expected two ALQ-99 pods, found {len(pods)}")
+        sys.exit(f"legacy Growler: expected two jammer pods, found {len(pods)}")
+    # The author switches one of the two pods off in each armed fit. With one
+    # pod left that would switch the jammer off, so only the fits that carry
+    # no pod at all (Ferry, Empty) keep their line.
+    off = {str(b.old) for b in pods}
+    text = re.sub(r"(?m)^\w+_SensorsToRemove=([\d, ]+)[^\n]*\n",
+                  lambda m: m.group(0) if len(off & {n.strip() for n in m.group(1).split(",")}) != 1
+                  else "", text)
     ngj = sensors.Sensor(
         old=pods[0].old,
         comment=" #AN/ALQ-249 Next Generation Jammer",
@@ -285,23 +281,31 @@ def upgrade_legacy_growler(text: str) -> str:
 
     text = replace_once(
         text,
-        "ALQ-99=ALQ-99\nALQ-99_C=ALQ-99_C",
+        "ALQ-99=ALQ-99\nALQ-99_C=ALQ-99_C\nALQ-249=ALQ-249",
         "NGL-LB=NGL-LB\nALQ-249=ALQ-249",
         "legacy Growler NGJ submodels",
     )
-    text = text.replace("SubModelsToHide=fule_tank_point,ALQ-99", "SubModelsToHide=fule_tank_point")
+    def pods_shown(match: re.Match) -> str:
+        """Hide both pods where the author hides all of them, neither elsewhere."""
+        names = [n.strip() for n in match.group(1).split(",") if n.strip()]
+        jammers = {"ALQ-99", "ALQ-99_C", "ALQ-249"}
+        kept = [n for n in names if n not in jammers]
+        if jammers <= set(names):
+            kept += ["NGL-LB", "ALQ-249"]
+        return "SubModelsToHide=" + ",".join(kept)
+    text = re.sub(r"(?m)^SubModelsToHide=([^\n]*)$", pods_shown, text)
 
     mesh_pattern = re.compile(
         r"(?ms)^\[ALQ-99\]\n.*?^\[ALQ-99_C\]\n.*?(?=^#{10,}\n# Decals)"
     )
     ngj_meshes = """[NGL-LB]
 Mesh=ngllb
-ResourcesFolder=assets/models/vechicle/aircraft/ea-18g/
+ResourcesFolder=assets/models/aircraft/usn_ea-18g/
 Material=ngllb_mat.ini
 
 [ALQ-249]
 Mesh=alq249_open
-ResourcesFolder=assets/models/vechicle/aircraft/ea-18g/
+ResourcesFolder=assets/models/aircraft/usn_ea-18g/
 Material=alq249_mat.ini
 
 """
@@ -743,7 +747,7 @@ def build_growler(source: Path, destination_name: str, *, upgrade_ngj: bool,
     (aircraft / destination_name).write_text(normalize_generated_text(text), encoding="utf-8")
 
 
-def resolve_alias(text: str, source_name: str) -> str:
+def resolve_alias(text: str, source_name: str, chain: tuple = ()) -> str:
     """A whole file the game would read for an `#!alias` overlay.
 
     U.S. Navy 2027 Capabilities (20 Nov 2026) made usn_fa-18f_blk3 a 26-line
@@ -761,9 +765,12 @@ def resolve_alias(text: str, source_name: str) -> str:
     base_path = NAVY_2027 / m.group(1)
     if not base_path.is_file():
         sys.exit(f"{source_name}: aliases {m.group(1)}, which U.S. Navy 2027 Capabilities does not ship")
-    base = base_path.read_text(encoding="utf-8-sig")
-    if re.match(r"\s*#!alias", base):
-        sys.exit(f"{source_name}: its alias base {m.group(1)} is itself an alias - re-check")
+    if m.group(1) in chain:
+        sys.exit(f"{source_name}: alias loop {' -> '.join(chain + (m.group(1),))}")
+    # Since 29 Dec 2026 a base can be an overlay itself (usn_fa-18f on
+    # usn_fa-18f_blk3 on usn_fa-18f_blk3c); the game follows the chain.
+    base = resolve_alias(base_path.read_text(encoding="utf-8-sig"), base_path.name,
+                         chain + (m.group(1),))
     overlay, section = {}, None
     order = []
     for line in lines:
@@ -775,7 +782,7 @@ def resolve_alias(text: str, source_name: str) -> str:
                 overlay[section] = {}
                 order.append(section)
             continue
-        km = re.match(r"^([A-Za-z0-9_]+)\s*=(.*)$", st)
+        km = re.match(r"^([^=\[#/;\s]+)\s*=", st)
         if section and km:
             overlay[section][km.group(1)] = line
     out, section, seen = [], None, {}
@@ -793,7 +800,7 @@ def resolve_alias(text: str, source_name: str) -> str:
             seen.setdefault(section, set())
             out.append(line)
             continue
-        km = re.match(r"^([A-Za-z0-9_]+)\s*=", st)
+        km = re.match(r"^([^=\[#/;\s]+)\s*=", st)
         if section in overlay and km and km.group(1) in overlay[section]:
             seen[section].add(km.group(1))
             out.append(overlay[section][km.group(1)])
@@ -1043,7 +1050,7 @@ def build_super_hornet(file_name: str) -> None:
                            source.name)
     text = derive_intercept260(text, source.name)
     text = derive_hornet_escorts(text, wing_tank, source.name)
-    if file_name == "usn_fa-18e.ini":
+    if file_name in ("usn_fa-18e_blk3.ini", "usn_fa-18e.ini"):
         text = port_tanker_fit(text, source.name)
     # The Redback fit SEST's strike aircraft share (common/redback.py), in
     # the F/A-18A's layout: from the Maverick CAS fit with its three tanks,
@@ -1179,14 +1186,18 @@ def main() -> None:
         "usn_ea-18g_2020.ini",
         upgrade_ngj=False,
     )
-    for hornet in ("usn_fa-18f_blk3.ini", "usn_fa-18f.ini", "usn_fa-18e.ini"):
+    for hornet in ("usn_fa-18f_blk3.ini", "usn_fa-18f.ini", "usn_fa-18e_blk3.ini",
+                   "usn_fa-18e.ini"):
         build_super_hornet(hornet)
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
-    systems = OUT / "systems"
-    systems.mkdir(exist_ok=True)
-    (systems / "sensors.ini").write_text(NGJ_SENSOR, encoding="utf-8")
+    # The jammer's own numbers come from U.S. Navy 2027 since its update of
+    # 29 Dec 2026; this pack's [AN/ALQ-249] would only hide them.
+    stale_sensors = OUT / "systems" / "sensors.ini"
+    if stale_sensors.exists():
+        stale_sensors.unlink()
+        stale_sensors.parent.rmdir()
     write_aim424(OUT)
     build_tank_610_override()
     (OUT / "ammunition" / "usn_tank_1200_f-18.ini").write_text(

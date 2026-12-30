@@ -9,11 +9,11 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
 | weapon | 2668 | 2668 | 2668 |
-| vessel | 1153 | 1153 | 1153 |
-| aircraft | 1070 | 1070 | 1070 |
+| vessel | 1154 | 1154 | 1154 |
+| aircraft | 1072 | 1072 | 1072 |
 | land | 637 | 637 | 637 |
 
-Preserved 7871 pre-existing usable price fields. Filled 3185 missing fields. No acquisition-point field was used as USD.
+Preserved 7877 pre-existing usable price fields. Filled 3185 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -2923,6 +2923,7 @@ Preserved 7871 pre-existing usable price fields. Filled 3185 missing fields. No 
 | `ger_fsg_k130_batch2_late` | FSG | 85000000 | 218000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_ssk_type_212a_batch1` | SSK | 98000000 | 666000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ger_ssk_type_212a_batch1_upgraded` | SSK | 98000000 | 666000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `hdms_absalon` | FFG | 189000000 | 324000000 | historical: existing usable value preserved (SEST checked research: Absalon class: DKK 2.5bn for the two ships, about USD 189M each, without the weapon modules (Wikipedia); the modules are not priced, so this is a little low); current: existing usable value preserved (SEST checked research: Absalon class: DKK 2.5bn for the two ships, about USD 189M each, without the weapon modules (Wikipedia); the modules are not priced, so this is a little low) | counted |
 | `hdms_iver_huitfeldt` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `hdms_iver_huitfeldt_mlu` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `hdms_tug_alsin` | TUG | 2000000 | 6000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4636,6 +4637,7 @@ Preserved 7871 pre-existing usable price fields. Filled 3185 missing fields. No 
 | `usa_thor_satellite` | Aircraft | 500000000 | 500000000 | historical: rough model (in-game satellite asset rough replacement proxy, excluding launch service); current: rough model (in-game satellite asset rough replacement proxy, excluding launch service) | counted |
 | `usa_v280_systems_fixture` | Aircraft | 85000000 | 85000000 | historical: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy); current: rough model (heavy-lift helicopter/tiltrotor fitted replacement proxy) | counted |
 | `usaf_a-10c_plus` | Aircraft | 10000000 | 25000000 | historical: existing usable value preserved (reviewed catalog mapping: usa_a-10c); current: existing usable value preserved (reviewed catalog mapping: usa_a-10c) | counted |
+| `usaf_a-12` | Aircraft | 8050000 | 90900000 | historical: existing usable value preserved (SEST checked research: A-12 Oxcart: a twelfth of the CIA's contract of 11 February 1960, USD 96.6M to design, build and test twelve aircraft; the programme overran, so this is low); current: existing usable value preserved (SEST checked research: A-12 Oxcart: a twelfth of the CIA's contract of 11 February 1960, USD 96.6M to design, build and test twelve aircraft; the programme overran, so this is low) | counted |
 | `usaf_ac-130a` | Aircraft | 25000000 | 80000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_ac-130a_83` | Aircraft | 25000000 | 80000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_ac-130h` | Aircraft | 25000000 | 80000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4683,6 +4685,7 @@ Preserved 7871 pre-existing usable price fields. Filled 3185 missing fields. No 
 | `usaf_mq-9a` | Aircraft | 12000000 | 25000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_rc_135` | Aircraft | 150000000 | 220000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_rq-180` | Aircraft | 150000000 | 150000000 | historical: rough model (large HALE ISR UAV air vehicle replacement proxy); current: rough model (large HALE ISR UAV air vehicle replacement proxy) | counted |
+| `usaf_sr-71` | Aircraft | 8050000 | 90900000 | historical: existing usable value preserved (SEST checked research: SR-71A: no sourced unit price was found, so the price of the A-12 it was developed from (a twelfth of the CIA's 1960 contract for twelve aircraft); low, the SR-71 is larger); current: existing usable value preserved (SEST checked research: SR-71A: no sourced unit price was found, so the price of the A-12 it was developed from (a twelfth of the CIA's 1960 contract for twelve aircraft); low, the SR-71 is larger) | counted |
 | `usaf_stratotanker` | Aircraft | 39600000 | 90000000 | historical: existing usable value preserved (reviewed catalog mapping: usaf_kc-135a); current: existing usable value preserved (reviewed catalog mapping: usaf_kc-135a) | counted |
 | `usaf_u-2` | Aircraft | 20000000 | 50000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_u-2_1960` | Aircraft | 1000000 | 20000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

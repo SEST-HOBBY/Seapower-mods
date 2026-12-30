@@ -11803,6 +11803,7 @@
     "usa_mv75_army": 50,
     "usa_v280_systems_fixture": 50,
     "usaf_a-10c_plus": 60,
+    "usaf_a-12": 56,
     "usaf_ac-130a": 50,
     "usaf_ac-130a_83": 50,
     "usaf_ac-130h": 50,
@@ -11844,6 +11845,7 @@
     "usaf_mq-9_er": 47,
     "usaf_rc_135": 378,
     "usaf_rq-180": 76,
+    "usaf_sr-71": 56,
     "usaf_u-2": 85,
     "usaf_u-2_1960": 56,
     "usaf_vc-137c": 2,
@@ -12148,6 +12150,7 @@
     "ger_fsg_k130_batch1_late": 79,
     "ger_fsg_k130_batch2_late": 79,
     "ger_ssk_type_212a_batch1_upgraded": 79,
+    "hdms_absalon": 189,
     "hdms_iver_huitfeldt_mlu": 189,
     "hn_acv_ithaki": 35,
     "hn_elli_f450_r49": 126,
@@ -14619,6 +14622,13 @@
       "aircraft": true
     },
     {
+      "unit": "usaf_a-12",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "usaf_ac-130a",
       "side": "blue",
       "nation": "US",
@@ -14837,6 +14847,13 @@
     },
     {
       "unit": "usaf_rq-180",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usaf_sr-71",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -20088,6 +20105,12 @@
       "nation": "Belgium",
       "tier": 3,
       "aircraft": true
+    },
+    {
+      "unit": "hdms_absalon",
+      "side": "blue",
+      "nation": "Denmark",
+      "tier": 2
     },
     {
       "unit": "hdms_iver_huitfeldt",
