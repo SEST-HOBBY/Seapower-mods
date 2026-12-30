@@ -144,9 +144,9 @@ internal static class CostBoardRules
     internal static string Exact(decimal? v) => v.HasValue ? "$" + v.Value.ToString("#,0.##", CultureInfo.InvariantCulture) : "no price";
     internal static string Money(decimal? v) => v.HasValue ? CombatAmount.Money(v.Value) : "?";
 
-    // compact: the small panel starts with every group closed. A campaign
-    // starts with its latest battle open.
-    internal static List<CostBoardLine> Lines(IList<CostSheet> sheets, CostBoardSettings s, bool compact)
+    // The full window's list: every group starts open, and a campaign with its
+    // latest battle open. The compact panel has no list (Glance).
+    internal static List<CostBoardLine> Lines(IList<CostSheet> sheets, CostBoardSettings s)
     {
         var lines = new List<CostBoardLine>();
         bool battles = sheets.Count > 0 && sheets[0].Key != "live" && !s.Together;
@@ -173,7 +173,7 @@ internal static class CostBoardRules
                     var amount = side.Amounts[i];
                     if (!s.Shows(group) || amount.Count == 0 && !amount.Incomplete) continue;
                     string key = "g:" + sheet.Key + ":" + side.Side + ":" + i;
-                    bool open = !compact != s.Turned.Contains(key);
+                    bool open = !s.Turned.Contains(key);
                     lines.Add(new CostBoardLine { Kind = CostBoardLineKind.Group, Key = key, Side = side.Side, Group = group, Open = open,
                         Text = SideName(side.Side) + ": " + Titles[i].Substring(0, 1).ToLowerInvariant() + Titles[i].Substring(1),
                         Count = amount.Count.ToString("N0", CultureInfo.InvariantCulture), Total = amount.Text,
@@ -199,12 +199,21 @@ internal static class CostBoardRules
     }
 
     // Every line that can open, all one way.
-    internal static void Fold(IList<CostSheet> sheets, CostBoardSettings s, bool compact, bool open)
+    internal static void Fold(IList<CostSheet> sheets, CostBoardSettings s, bool open)
     {
         // A closed battle hides its groups, so twice at most.
         for (int pass = 0; pass < 2; pass++)
-            foreach (var l in Lines(sheets, s, compact))
+            foreach (var l in Lines(sheets, s))
                 if ((l.Kind == CostBoardLineKind.Group || l.Kind == CostBoardLineKind.Battle) && l.Open != open) s.Turn(l.Key);
+    }
+
+    internal const string Nothing = "-";
+
+    // One group of one side in the compact panel.
+    internal static string Glance(CostSideSheet side, int group)
+    {
+        var amount = side?.Amounts[group];
+        return amount == null || amount.Count == 0 && !amount.Incomplete ? Nothing : amount.Text;
     }
 
     // How a side's total is made up, for the bar under it.

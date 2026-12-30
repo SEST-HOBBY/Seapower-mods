@@ -11,14 +11,17 @@ namespace Sest.RuntimeFixes;
 // the mouse. The look is that of MNO's Formation Manager layout. A control is
 // made once per line and only what changed is written, so a click lands and the
 // list keeps its place while the battle goes on.
+// The compact panel is the two cards over one amount for each group: no list,
+// no buttons, and always both sides (owner, 30 Dec 2026: the two views were
+// "not different at all, really").
 internal sealed class CostBoard
 {
     private const string HostXaml = "<Grid" + ToolUi.Ns + " Name='SestCostBoardHost'><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>" +
         "<TextBlock Name='Lead' FontSize='11' TextWrapping='Wrap' Margin='2,0,2,4' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
         "<Grid Name='Sides' Grid.Row='1' Margin='0,0,0,4'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='4'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions></Grid>" +
-        "<Border Grid.Row='2' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='1' Padding='2'><WrapPanel Name='Tools'/></Border>" +
+        "<Border Name='ToolRow' Grid.Row='2' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='1' Padding='2'><WrapPanel Name='Tools'/></Border>" +
         "<Border Name='Heads' Grid.Row='3' Background='{DynamicResource Brush.Window.Header}' Padding='6,0,14,0'/>" +
-        "<ScrollViewer Name='Scroll' Grid.Row='4' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'><StackPanel Name='List' Background='Transparent' Margin='0,0,8,0'/></ScrollViewer>" +
+        "<ScrollViewer Name='Scroll' Grid.Row='4' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled' CanContentScroll='False' Focusable='False'><StackPanel><Grid Name='Glance' Margin='6,0,8,0' Visibility='Collapsed'/><StackPanel Name='List' Background='Transparent' Margin='0,0,8,0'/></StackPanel></ScrollViewer>" +
         "<Border Name='Foot' Grid.Row='5' Background='{DynamicResource Brush.Window.BackgroundDark}' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='0,1,0,0' Padding='5,2'>" +
         "<TextBlock Name='Status' Height='28' FontSize='11' TextWrapping='Wrap' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Border></Grid>";
 
@@ -37,6 +40,11 @@ internal sealed class CostBoard
         "<TextBlock Name='Text' TextTrimming='CharacterEllipsis' VerticalAlignment='Center'/>" +
         "<TextBlock Name='Count' Grid.Column='1' HorizontalAlignment='Right' VerticalAlignment='Center'/><TextBlock Name='Each' Grid.Column='2' HorizontalAlignment='Right' VerticalAlignment='Center'/><TextBlock Name='Total' Grid.Column='3' HorizontalAlignment='Right' VerticalAlignment='Center'/>" +
         "<Rectangle Name='Share' Grid.ColumnSpan='4' Height='2' HorizontalAlignment='Left' VerticalAlignment='Bottom' Margin='22,0,0,-2' Opacity='0.55' IsHitTestVisible='False'/></Grid></Border>";
+
+    // One group in the compact panel: its colour and name, then both sides' amounts.
+    private const string GlanceXaml = "<Grid" + ToolUi.Ns + " Margin='0,2'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='88'/><ColumnDefinition Width='88'/></Grid.ColumnDefinitions>" +
+        "<StackPanel Orientation='Horizontal'><Rectangle Name='Mark' Width='8' Height='8' Margin='0,0,6,0' VerticalAlignment='Center'/><TextBlock Name='Text' FontSize='11' VerticalAlignment='Center' Foreground='{DynamicResource Brush.Foreground.Normal}'/></StackPanel>" +
+        "<TextBlock Name='Player' Grid.Column='1' FontSize='12' HorizontalAlignment='Right' VerticalAlignment='Center'/><TextBlock Name='Enemy' Grid.Column='2' FontSize='12' HorizontalAlignment='Right' VerticalAlignment='Center'/></Grid>";
 
     private sealed class Line
     {
@@ -63,6 +71,9 @@ internal sealed class CostBoard
     private readonly TextBlock lead, status;
     private readonly WrapPanel tools;
     private readonly StackPanel list;
+    private readonly Grid glance;
+    private readonly TextBlock[] glancePlayer = new TextBlock[CostBoardRules.Groups], glanceEnemy = new TextBlock[CostBoardRules.Groups];
+    private readonly Border toolRow, headRow, foot;
     private readonly Grid heads;
     private readonly SideCard[] sides;
     private readonly ToggleButton[] groups = new ToggleButton[CostBoardRules.Groups];
@@ -106,12 +117,13 @@ internal sealed class CostBoard
             };
             tools.Children.Add(groups[i]);
         }
-        fold = Tool("Close all", () => "Open or close every group in the list", () => { CostBoardRules.Fold(sheets, settings, compact, !AnyOpen); Changed(); });
+        fold = Tool("Close all", () => "Open or close every group in the list", () => { CostBoardRules.Fold(sheets, settings, !AnyOpen); Changed(); });
         fold.Margin = new Thickness(8f, 1f, 1f, 1f);
         together = Tool("Add up battles", () => settings.Together ? "Show each battle of the campaign by itself" : "Show the whole campaign as one list", () => { settings.Together = !settings.Together; Changed(); });
         all = Tool("Show all", () => "Both sides and every group again", () => { settings.Side = ""; settings.Hidden = 0; Changed(); });
         heads = ToolUi.Parse<Grid>("<Grid" + ToolUi.Ns + ">" + Columns + "</Grid>");
-        ToolUi.Find<Border>(Root, "Heads").Child = heads;
+        toolRow = ToolUi.Find<Border>(Root, "ToolRow"); headRow = ToolUi.Find<Border>(Root, "Heads"); foot = ToolUi.Find<Border>(Root, "Foot");
+        headRow.Child = heads;
         for (int i = 0; i < columns.Length; i++)
         {
             var sort = (CostSort)i;
@@ -126,6 +138,17 @@ internal sealed class CostBoard
             columnNames[i].Text = new[] { "Name", "Number", "Each", "Total" }[i];
             columns[i].Content = inside;
             heads.Children.Add(columns[i]);
+        }
+        glance = ToolUi.Find<Grid>(Root, "Glance");
+        for (int i = 0; i < CostBoardRules.Groups; i++)
+        {
+            var row = ToolUi.Parse<Grid>(GlanceXaml);
+            ToolUi.Find<Rectangle>(row, "Mark").Fill = colours[i];
+            ToolUi.Find<TextBlock>(row, "Text").Text = CostBoardRules.Names[i];
+            glancePlayer[i] = ToolUi.Find<TextBlock>(row, "Player"); glanceEnemy[i] = ToolUi.Find<TextBlock>(row, "Enemy");
+            glance.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1f, GridUnitType.Auto) });
+            Grid.SetRow(row, i);
+            glance.Children.Add(row);
         }
     }
 
@@ -162,7 +185,7 @@ internal sealed class CostBoard
             Grid.SetColumn(part, i);
             card.Bar.Children.Add(part);
         }
-        root.MouseLeftButtonDown += (s, e) => { settings.Only(side); Changed(); e.Handled = true; };
+        root.MouseLeftButtonDown += (s, e) => { if (compact) return; settings.Only(side); Changed(); e.Handled = true; };
         Explain(root, () => SideHint(side));
         Grid.SetColumn(root, column);
         into.Children.Add(root);
@@ -196,6 +219,7 @@ internal sealed class CostBoard
     internal void Show(IList<CostSheet> now, string leadLine, string rest, bool small)
     {
         if (ReferenceEquals(now, sheets) && small == compact && drawn) return;
+        if (small != compact) Scroll.ScrollToVerticalOffset(0f);
         sheets = now; sum = null; compact = small; leadText = leadLine; dirty = true; drawn = true;
         string before = resting;
         resting = rest ?? "";
@@ -229,8 +253,16 @@ internal sealed class CostBoard
             var parts = CostBoardRules.Parts(s);
             string key = string.Join(",", parts.Select(p => p.ToString("0.000")));
             if (key != c.BarKey) { c.BarKey = key; for (int i = 0; i < parts.Length; i++) c.Bar.ColumnDefinitions[i].Width = new GridLength(parts[i], GridUnitType.Star); }
-            c.Root.BorderBrush = settings.Side == c.Side ? chosen : border;
-            c.Root.Opacity = settings.Side.Length == 0 || settings.Side == c.Side ? 1f : 0.5f;
+            c.Root.BorderBrush = !compact && settings.Side == c.Side ? chosen : border;
+            c.Root.Opacity = compact || settings.Side.Length == 0 || settings.Side == c.Side ? 1f : 0.5f;
+        }
+        foreach (var part in new UIElement[] { toolRow, headRow, foot, list }) ToolUi.Show(part, !compact);
+        ToolUi.Show(glance, compact);
+        if (compact)
+        {
+            Glance(glancePlayer, Of("Player"), 0);
+            Glance(glanceEnemy, Of("Enemy"), 1);
+            return;
         }
         for (int i = 0; i < groups.Length; i++)
         {
@@ -251,7 +283,7 @@ internal sealed class CostBoard
 
         pass++;
         order.Clear();
-        foreach (var l in CostBoardRules.Lines(sheets, settings, compact))
+        foreach (var l in CostBoardRules.Lines(sheets, settings))
         {
             string key = l.Key;
             while (made.TryGetValue(key, out var taken) && taken.Used == pass) key += "'";
@@ -270,6 +302,16 @@ internal sealed class CostBoard
         }
         if (made.Count > order.Count + 400)
             foreach (string gone in made.Where(p => p.Value.Used != pass).Select(p => p.Key).ToList()) made.Remove(gone);
+    }
+
+    private void Glance(TextBlock[] cells, CostSideSheet side, int ink)
+    {
+        for (int i = 0; i < cells.Length; i++)
+        {
+            string text = CostBoardRules.Glance(side, i);
+            ToolUi.Set(cells[i], text);
+            cells[i].Foreground = text == CostBoardRules.Nothing ? normal : sideInk[ink];
+        }
     }
 
     private void Narrowed(Grid cells)

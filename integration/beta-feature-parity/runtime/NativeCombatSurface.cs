@@ -251,7 +251,7 @@ internal static class NativeCombatSurface
 				}
 				fullState = state;
 				fullPath = path;
-				compactPath = System.IO.Path.Combine(folder, "combat-window-mission-compact.txt");
+				compactPath = System.IO.Path.Combine(folder, "combat-window-mission-glance.txt");
 				modePath = System.IO.Path.Combine(folder, "combat-window-mission-mode.txt");
 				compactState = CostWindowState.Compact();
 				compactChosen = true;
@@ -261,7 +261,8 @@ internal static class NativeCombatSurface
 				{
 					try
 					{
-						compactState = CostWindowState.Parse((!File.Exists(compactPath)) ? null : File.ReadAllText(compactPath), CostWindowState.Compact());
+						string olderPath = System.IO.Path.Combine(folder, "combat-window-mission-compact.txt");
+						compactState = CostWindowState.CompactFrom((!File.Exists(compactPath)) ? null : File.ReadAllText(compactPath), (!File.Exists(olderPath)) ? null : File.ReadAllText(olderPath));
 						compactChosen = CostCompactRules.ParseMode((!File.Exists(modePath)) ? null : File.ReadAllText(modePath));
 					}
 					catch (Exception error2)

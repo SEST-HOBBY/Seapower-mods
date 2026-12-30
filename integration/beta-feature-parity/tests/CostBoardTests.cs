@@ -46,39 +46,40 @@ static class CostBoardTests
     {
         var live = new[] { Sheet("live") };
         var s = new CostBoardSettings();
-        Check(Text(CostBoardRules.Lines(live, s, false)) == "[PlayerWeapons] Alpha Bravo Chaff [EnemyWeapons] Alpha Bravo Chaff [EnemyShips] Frigate", "dearest first, no price last: " + Text(CostBoardRules.Lines(live, s, false)));
-        Check(Text(CostBoardRules.Lines(live, s, true)) == "(PlayerWeapons) (EnemyWeapons) (EnemyShips)", "the small panel starts closed");
-        var head = CostBoardRules.Lines(live, s, false)[0];
+        Check(Text(CostBoardRules.Lines(live, s)) == "[PlayerWeapons] Alpha Bravo Chaff [EnemyWeapons] Alpha Bravo Chaff [EnemyShips] Frigate", "dearest first, no price last: " + Text(CostBoardRules.Lines(live, s)));
+        var enemy = live[0].Side("Enemy");
+        Check(string.Join(" / ", Enumerable.Range(0, CostBoardRules.Groups).Select(i => CostBoardRules.Glance(enemy, i))) == "$250 + ? / $1.00K / - / - / -", "the compact panel: one amount for each group: " + CostBoardRules.Glance(enemy, 1));
+        Check(CostBoardRules.Glance(null, 0) == "-", "a side with nothing recorded");
+        var head = CostBoardRules.Lines(live, s)[0];
         Check(head.Count == "52" && head.Total == "$250 + ?" && head.Text == "Your side: weapons fired", "a heading: " + head.Text + " " + head.Count + " " + head.Total);
         s.Turn(head.Key);
-        Check(Text(CostBoardRules.Lines(live, s, false)).StartsWith("(PlayerWeapons) [Enemy"), "a click closes one group only");
+        Check(Text(CostBoardRules.Lines(live, s)).StartsWith("(PlayerWeapons) [Enemy"), "a click closes one group only");
         s.Turn(head.Key);
         s.By(CostSort.Total);
-        Check(Text(CostBoardRules.Lines(live, s, false)).StartsWith("[PlayerWeapons] Bravo Alpha Chaff"), "the other way round, no price still last");
+        Check(Text(CostBoardRules.Lines(live, s)).StartsWith("[PlayerWeapons] Bravo Alpha Chaff"), "the other way round, no price still last");
         s.By(CostSort.Count);
-        Check(s.Descending && Text(CostBoardRules.Lines(live, s, false)).StartsWith("[PlayerWeapons] Chaff Bravo Alpha"), "most first");
+        Check(s.Descending && Text(CostBoardRules.Lines(live, s)).StartsWith("[PlayerWeapons] Chaff Bravo Alpha"), "most first");
         s.By(CostSort.Name);
-        Check(!s.Descending && Text(CostBoardRules.Lines(live, s, false)).StartsWith("[PlayerWeapons] Alpha Bravo Chaff"), "names from A");
+        Check(!s.Descending && Text(CostBoardRules.Lines(live, s)).StartsWith("[PlayerWeapons] Alpha Bravo Chaff"), "names from A");
         s.Only("Enemy"); s.Hidden = 1;
-        Check(Text(CostBoardRules.Lines(live, s, false)) == "[EnemyShips] Frigate", "one side, without weapons");
+        Check(Text(CostBoardRules.Lines(live, s)) == "[EnemyShips] Frigate", "one side, without weapons");
         s.Only("Player") ;
-        Check(CostBoardRules.Lines(live, s, false).Single().Text.Contains("Show all"), "an empty choice says how to get out of it");
+        Check(CostBoardRules.Lines(live, s).Single().Text.Contains("Show all"), "an empty choice says how to get out of it");
         s.Only("Player"); s.Hidden = 0;
         Check(s.Side == "", "the same card again shows both sides");
-        Check(CostBoardRules.Lines(new[] { new CostSheet { Key = "live" } }, s, false).Single().Text == "Nothing fired or lost yet.", "a quiet battle");
-        foreach (bool compact in new[] { false, true })
-            foreach (bool open in new[] { false, true })
-            {
-                CostBoardRules.Fold(live, s, compact, open);
-                Check(CostBoardRules.Lines(live, s, compact).Where(l => l.Kind == CostBoardLineKind.Group).All(l => l.Open == open), "all " + open);
-            }
+        Check(CostBoardRules.Lines(new[] { new CostSheet { Key = "live" } }, s).Single().Text == "Nothing fired or lost yet.", "a quiet battle");
+        foreach (bool open in new[] { false, true })
+        {
+            CostBoardRules.Fold(live, s, open);
+            Check(CostBoardRules.Lines(live, s).Where(l => l.Kind == CostBoardLineKind.Group).All(l => l.Open == open), "all " + open);
+        }
         var parts = CostBoardRules.Parts(live[0].Side("Enemy"));
         Check(Math.Abs(parts[0] - 0.2f) < 1e-6 && Math.Abs(parts[1] - 0.8f) < 1e-6 && CostBoardRules.Parts(null).All(p => p == 0), "the bar's parts");
         var many = new CostSheet { Key = "live" };
         var full = new CostSideSheet { Side = "Player" };
         for (int i = 0; i < 400; i++) { full.Entries.Add(new CostEntry { Reference = "r" + i, Name = "r" + i, Count = 1, Each = 1 }); full.Amounts[0].Add(new CombatPrice { Amount = 1 }, 1); }
         many.Sides.Add(full);
-        var long_ = CostBoardRules.Lines(new[] { many }, new CostBoardSettings(), false);
+        var long_ = CostBoardRules.Lines(new[] { many }, new CostBoardSettings());
         Check(long_.Count == CostBoardRules.RowsAtMost + 2 && long_.Last().Text.StartsWith("250 more"), "a very long list is cut and says so");
         Check(long_.Select(l => l.Key).Distinct().Count() == long_.Count, "a key of its own for each line");
     }
@@ -87,17 +88,17 @@ static class CostBoardTests
     {
         var all = new[] { Sheet("c", 2), Sheet("b"), Sheet("a") };
         var s = new CostBoardSettings();
-        Check(Text(CostBoardRules.Lines(all, s, false)) == "Battle [PlayerWeapons] Alpha Bravo Chaff [EnemyWeapons] Alpha Bravo Chaff [EnemyShips] Frigate Battle Battle", "the latest battle is open: " + Text(CostBoardRules.Lines(all, s, false)));
+        Check(Text(CostBoardRules.Lines(all, s)) == "Battle [PlayerWeapons] Alpha Bravo Chaff [EnemyWeapons] Alpha Bravo Chaff [EnemyShips] Frigate Battle Battle", "the latest battle is open: " + Text(CostBoardRules.Lines(all, s)));
         s.Together = true;
-        var lines = CostBoardRules.Lines(all, s, false);
+        var lines = CostBoardRules.Lines(all, s);
         Check(lines[0].Kind == CostBoardLineKind.Group && lines[2].Text == "Bravo" && lines[2].Count == "40" && lines[2].Total == "$200", "added up: " + lines[2].Text + " " + lines[2].Count + " " + lines[2].Total);
         Check(all[0].Sides[0].Entries[0].Count == 20 && all[1].Sides[0].Entries[0].Count == 10, "adding up leaves the battles alone");
         Check(CostBoardRules.Add(all).Side("Enemy").Total.Known == all.Sum(x => x.Side("Enemy").Total.Known), "the sum of the totals");
         s.Together = false;
-        CostBoardRules.Fold(all, s, false, false);
-        Check(CostBoardRules.Lines(all, s, false).All(l => !l.Open), "close all, battles too");
-        CostBoardRules.Fold(all, s, false, true);
-        Check(CostBoardRules.Lines(all, s, false).Count(l => l.Kind == CostBoardLineKind.Row) == 21, "open all, battles too");
+        CostBoardRules.Fold(all, s, false);
+        Check(CostBoardRules.Lines(all, s).All(l => !l.Open), "close all, battles too");
+        CostBoardRules.Fold(all, s, true);
+        Check(CostBoardRules.Lines(all, s).Count(l => l.Kind == CostBoardLineKind.Row) == 21, "open all, battles too");
     }
 
     static void Choices()
