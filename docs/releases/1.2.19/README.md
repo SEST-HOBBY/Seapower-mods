@@ -2,7 +2,7 @@
 
 State on 30 December 2026: **test build, not on Steam and not run in the game.** Publishing needs the owner's word.
 
-An update of Workshop item 3849057685, over the published 1.2.18: 11 files are written, none is new and none is removed; the item keeps 7,395 files. The three SEST plugins are built anew (Runtime 1.30.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items, the collection and the load order stay as they are.
+An update of Workshop item 3849057685, over the published 1.2.18: 12 files are written, none is new and none is removed; the item keeps 7,395 files. The three SEST plugins are built anew (Runtime 1.30.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items, the collection and the load order stay as they are.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.18 item with these files laid over it.
 
@@ -18,6 +18,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | Map and Formation Manager select together, in MNO's layout (owner, 30 December: "when selecting target on the map or a formation on the map, the formation manager should update and highlight", "and vice versa") | `integration/beta-feature-parity/ui/FormationBoard.cs`, `FormationBoardRules.cs`, `FormationBoardView.cs` |
 | F11's Compact and Details views in a mission are clearly different (owner, 30 December: "not different at all, really") | PR 168, `integration/beta-feature-parity/runtime/CostBoard.cs`, `CostBoardRules.cs`, `CostWindowState.cs`, `NativeCombatSurface.cs` |
 | F11 on the GCO map has the look of the mission's cost window on all six pages (asked for by the owner on 30 December, handed in by the combat costs thread) | PR 168, `integration/beta-feature-parity/runtime/PageBoard.cs`, `PageBoardRules.cs`, `WorldOperations.cs` |
+| BASES list in the campaign's bottom bar, a second click opens a chosen base, tutorial texts to match (owner, 30 December: "Going to sudo bay in lesson 2 of the guide should be an easier experience"). `BaseList=0` turns it off | `integration/beta-feature-parity/runtime/BaseList.cs`, `BaseListRules.cs`, `integration/world-sandbox/sest-tutorial.json` |
 
 ## Files
 
@@ -28,6 +29,6 @@ Never publish this folder, the update files or the development tree as a whole W
 
 ## Checks
 
-Outside the game, on the sources of these plugins: the review tests, 96 of 97 passed (Dynamic Campaign Mod 1.0.7, game 261216b). The one left, `resupply-menu`, could not run because [CT] UNREP's file was not at hand; its code is the same as in 1.2.18, where it passed. The strike planner's own tests also checked the game's members on the default version 261116. This release's own test passes.
+Outside the game, on the sources of these plugins: the review tests, 97 of 98 passed (Dynamic Campaign Mod 1.0.7, game 261216b). The one left, `resupply-menu`, could not run because [CT] UNREP's file was not at hand; its code is the same as in 1.2.18, where it passed. The strike planner's own tests also checked the game's members on the default version 261116. This release's own test passes.
 
 Not run: anything in the game.

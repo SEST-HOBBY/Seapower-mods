@@ -22,6 +22,10 @@ F11 in a mission: Compact is now a small panel with each side's total and one am
 group. Details is the full list with every item, number and price. F11 on the GCO map has the
 same look on all six pages: cards, headings that open and close, and Compact and Details for
 Combat Costs.
+GCO and every Dynamic Campaign Mod campaign: BASES in the bottom bar lists the bases of your
+side, with a search box. One click on a name opens the base and brings the map to it. On the
+map, clicking a base you have chosen opens it too, without a quick double-click. The tutorial
+shows this way now. BaseList=0 turns it off; needs Dynamic Campaign Mod 1.0.7.
 
 MNO 1.2.18 | WHAT CHANGED (Runtime 1.29.0)
 F11 and the task force debrief show a price for every ship, aircraft and weapon without any

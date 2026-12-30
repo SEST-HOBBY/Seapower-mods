@@ -1,5 +1,5 @@
 {
-  "_comment": "MNO 1.2.19 as an update of the published MNO 1.2.18 Workshop item 3849057685. files: the 11 files 1.2.19 writes, with their SHA-256; none is new and none is removed. baseline: the 1.2.18 bytes of the ones it replaces.",
+  "_comment": "MNO 1.2.19 as an update of the published MNO 1.2.18 Workshop item 3849057685. files: the 12 files 1.2.19 writes, with their SHA-256; none is new and none is removed. baseline: the 1.2.18 bytes of the ones it replaces.",
   "format": 4,
   "release": "1.2.19",
   "item": "3849057685",
@@ -26,28 +26,32 @@
       "sha256": "e73e2aa25ca564a1ca523337ab2779c3dcd553b81cf3f66bc764696bce691ea3"
     },
     {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+      "sha256": "ee8c6b3f7d6e0b1a613267d2f8f32f45b1accd83fc13ade2a967c7230c3976e3"
+    },
+    {
       "path": "plugins/README.txt",
       "sha256": "0f27cb07f411c04dafd2fed5f1f9b1834141447c79a16af34feb51805bb4a39a"
     },
     {
       "path": "plugins/SEST.ContactsFix.dll",
-      "sha256": "bc2137850f5e66f52b4456223dcb671f74e621fec4ec61aa50fb2d3476bdd788"
+      "sha256": "43878ded70f87e961e2d763084505b1668ab0f3067c32cfa82fc11305cdac8b6"
     },
     {
       "path": "plugins/SEST.IdentifyDataPaths.dll",
-      "sha256": "f249dc3a0301ce423412d7b371e31caf191d51bed8e2f58321ce5d49d1452eeb"
+      "sha256": "7410625619070adec1659301ad624031fabeff688b5b5dcd61030688cf70bcf6"
     },
     {
       "path": "plugins/SEST.RuntimeFixes.dll",
-      "sha256": "09201f6651db45ce0869d6db83a59b51a8471ae109867bf4346e3b217dd03f4a"
+      "sha256": "ba58cd9dcc1823d8714d42effdddb7c0e25bec1bb6e3c51be0121f83773d735c"
     },
     {
       "path": "plugins/SEST_RUNTIME_README.txt",
-      "sha256": "324c34ef275c4f7833a93695930aaf68e9e405949d33f66b3dac8d00a8c9532a"
+      "sha256": "2c20c060bf253ac185e5e34315dbe89237324cc851406e510e9f807994f637ca"
     },
     {
       "path": "plugins/sest_runtime.ini",
-      "sha256": "fa1258b1c7d8b328cb297b3bf630ef8d1dab7dfd0c6613b1571ea75e76123e68"
+      "sha256": "531fb9e1dffdb371a318cfcc9aa7f5c1ff8a1b885f7bc218fe1a6ca3b26af97d"
     }
   ],
   "delete": [],
@@ -71,6 +75,10 @@
     {
       "path": "_info.ini",
       "sha256": "cfb234acb4c56fe0c4ef6d66df48643f819d1764e8b8ecfa479485fc9ce8956c"
+    },
+    {
+      "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+      "sha256": "ddbcb1cee58184fb3cd4e342ef3598c1b25336473fbe0c020ed199e616f7d0e8"
     },
     {
       "path": "plugins/README.txt",
