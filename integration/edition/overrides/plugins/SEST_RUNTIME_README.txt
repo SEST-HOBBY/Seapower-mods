@@ -4,11 +4,15 @@ other mod. Common types have public figures, the rest are rough estimates of MNO
 Combat Cost Tracker runs, its prices still come first.
 Right-click a ship that is short of fuel or ammunition and choose Resupply at sea, then pick a
 supply ship. The rest follows by itself through [CT] UNREP, and the same menu shows how it goes
-and cancels it. Ammunition comes aboard first; fuel takes hours, and you can cancel it then.
+and cancels it. Missiles and torpedoes come aboard first; belts for the close-in guns and fuel
+take hours, and you can cancel it then.
 ResupplyMenu=0 turns it off.
 Silos and launchers you build with the Construction Extension follow Global Command Operations'
 nuclear rules when that mod's Strategic warfare and Nuclear warfare options are on: locked until
 the war escalates, the same costs, and the enemy answers. WorldBuilderNuclear=0 turns it off.
+Large battles run smoother: weapons still on their launchers, and a few aircraft and carrier mods,
+no longer repeat work that changes nothing. In a battle with about 2,300 such weapons, ten times
+speed ran about 15 percent faster. IdleWeapons=0 and ModRepeats=0 turn it off.
 118 old copies of other authors' ships have left MNO, so those ships are again as their authors
 make them, with every later update.
 Super Hornets and Growlers follow the 29 December update of U.S. Navy 2027: the Block III

@@ -201,7 +201,7 @@ internal static class ResupplyMenu
         if (added && (gone.Left || gone.Started)) away.Add(gone);
         if (!ordered.Contains(job)) ordered.Add(job);
         rearming.Remove(job);
-        if (ResupplyRules.Rounds(unrep.Offers(job)) > 0) rearming.Add(job);
+        if (ResupplyRules.Rounds(unrep.Offers(job).Where(ResupplyRules.Few)) > 0) rearming.Add(job);
         Tell(target, target.getName() + " goes alongside " + source.getName() + " to resupply.");
     }
 
@@ -218,11 +218,11 @@ internal static class ResupplyMenu
                 var target = unrep.Target(job);
                 if (TacticalPicture.Alive(target)) Tell(target, target.getName() + ", resupply: " + unrep.State(job) + ".");
             }
-            foreach (var job in rearming.Where(j => unrep.Moving(j) is string key && !ResupplyRules.IsRound(key)).ToList())
+            foreach (var job in rearming.Where(j => unrep.Moving(j) is ResupplyRules.Offer o && !ResupplyRules.Few(o)).ToList())
             {
                 rearming.Remove(job);
                 var target = unrep.Target(job);
-                Tell(target, target.getName() + " has its ammunition; fuel and stores follow, which takes longer.");
+                Tell(target, target.getName() + " has its missiles and torpedoes; the rest follows, which takes longer.");
             }
             var busy = unrep.Jobs().Where(j => !unrep.Finished(j)).Select(unrep.Source).ToList();
             foreach (var a in away.Where(a => !busy.Any(b => ReferenceEquals(b, a.Ship))).ToList())
@@ -307,9 +307,8 @@ internal static class ResupplyMenu
         internal ObjectBase Target(object job) => (ObjectBase)target.GetValue(job, null);
         internal bool Finished(object job) => (bool)finished.GetValue(job, null);
         internal string State(object job) => (string)state.GetValue(job, null);
-        // The key of what is going across now, or null.
-        internal string Moving(object job) => current.GetValue(job, null) is object s ? Key(s) : null;
-        private string Key(object s) => (string)key.GetValue(delivery.GetValue(s, null), null);
+        // What is going across now, or null.
+        internal ResupplyRules.Offer Moving(object job) => current.GetValue(job, null) is object s ? Offer(s) : null;
         internal void Cancel(object job) => cancel.Invoke(job, null);
         internal object Plan(Vessel from, ObjectBase to) => plan.Invoke(null, new object[] { from, to });
         internal string Queue(object job) => (string)queue.Invoke(null, new object[] { job, null });
@@ -323,20 +322,22 @@ internal static class ResupplyMenu
             if (!(bool)on.GetValue(policy, null)) enable.Invoke(policy, new object[] { ship, false, true });
         }
 
-        internal IEnumerable<ResupplyRules.Offer> Offers(object job) => ((IEnumerable)supplies.GetValue(job, null)).Cast<object>().ToList().Select(s =>
+        internal IEnumerable<ResupplyRules.Offer> Offers(object job) => ((IEnumerable)supplies.GetValue(job, null)).Cast<object>().ToList().Select(Offer);
+
+        private ResupplyRules.Offer Offer(object s)
         {
             object to = delivery.GetValue(s, null);
             return new ResupplyRules.Offer { Key = (string)key.GetValue(to, null), Whole = (bool)whole.GetValue(to, null), Amount = (double)available.GetValue(s, null) };
-        });
+        }
 
-        // Every supply ticked, ammunition ahead of the rest.
+        // Every supply ticked, few rounds ahead of many, ammunition ahead of the rest.
         internal void Prepare(object job)
         {
             var list = (IList)supplies.GetValue(job, null);
             var all = list.Cast<object>().ToList();
             if (ResupplyRules.TickAll(startsTicked, all.Select(s => (bool)enabled.GetValue(s, null)))) foreach (object s in all) enabled.SetValue(s, true, null);
             int i = 0;
-            foreach (object s in all.OrderBy(s => ResupplyRules.IsRound(Key(s)) ? 0 : 1)) list[i++] = s;
+            foreach (object s in ResupplyRules.Order(all, Offer)) list[i++] = s;
         }
     }
 }

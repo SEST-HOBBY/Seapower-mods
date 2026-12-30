@@ -44,6 +44,7 @@ namespace Sest.UiFixes {
         internal static void Report() { Reports++; }
     }
     static class CostCatalogueCache { internal static void Report() { } }
+    static class BattleProfile { internal static void Tick() { } internal static void Report() { } }
     static class ContactsFix {
         internal static List<string> Lines = new List<string>();
         internal static void Log(string line) { Lines.Add(line); }

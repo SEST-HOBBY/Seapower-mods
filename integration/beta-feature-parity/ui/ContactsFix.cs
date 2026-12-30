@@ -128,6 +128,7 @@ namespace Sest.UiFixes
                 Timed("terrain cleanup", TerrainCleanup.Install);
                 Timed("cost catalogues", CostCatalogueCache.Install);
                 Timed("stutter observations", StutterDiagnostics.Install);
+                Timed("battle profile", BattleProfile.Install);
                 Timed("chain timing", ChainTimingProbe.Install);
                 Log("UI start took " + (start.ElapsedMilliseconds) + " ms: " + string.Join(", ", took) + ".");
             }

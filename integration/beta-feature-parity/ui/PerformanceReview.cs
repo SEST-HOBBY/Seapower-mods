@@ -182,7 +182,7 @@ namespace Sest.UiFixes
         public static void EndGame()
         {
             game = null; reportArmed = false; CostCatalogueCache.Clear();
-            FramePacing.Clear(); StutterDiagnostics.End(); TerrainCleanup.End();
+            FramePacing.Clear(); StutterDiagnostics.End(); BattleProfile.End(); TerrainCleanup.End();
             UiRefinements.End();
             contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
             FormationUiMode.ClearCaches();
