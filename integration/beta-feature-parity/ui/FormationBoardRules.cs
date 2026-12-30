@@ -57,6 +57,32 @@ namespace Sest.UiFixes
         }
     }
 
+    // Keeps the layout's picks and the unit selected on the map together. The
+    // game selects one unit at a time: a click on a formation's symbol selects
+    // its leader. A map selection replaces the picks, except when it is only the
+    // answer to a click in this layout, which may have picked a whole formation.
+    public sealed class BoardFollow<T> where T : class
+    {
+        T asked;
+        public T Current { get; private set; }
+
+        // Before the layout selects a unit on the map.
+        public void Asked(T unit) { asked = ReferenceEquals(unit, Current) ? null : unit; }
+
+        // listed: the unit is one the layout shows. An enemy contact or nothing
+        // selected leaves the picks as they are. True: show this unit as picked.
+        public bool Seen(T unit, bool listed)
+        {
+            if (ReferenceEquals(unit, Current)) return false;
+            Current = unit;
+            bool own = unit != null && ReferenceEquals(unit, asked);
+            asked = null;
+            return listed && !own;
+        }
+
+        public void Clear() { asked = Current = null; }
+    }
+
     // What is being dragged over what. Counts are of units the board shows.
     public struct BoardDrag
     {
