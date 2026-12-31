@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.22
 
-Posted 31 December 2026 (the owner, 15:51 UTC, on the card: "Upload now, the PC is free"). The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`. The texts of 06 and 08 did not change (`docs/releases/1.2.17/STEAM-PAGES.md`). Known issues lost its 1.2.16 and 1.2.14 blocks to stay under Steam's 8,000 characters.
+Posted 31 December 2026 between 16:04 and 16:25 UTC (the owner, 15:51 UTC, on the card: "Upload now, the PC is free"). The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`. The texts of 06 and 08 did not change (`docs/releases/1.2.17/STEAM-PAGES.md`). Known issues lost its 1.2.16 and 1.2.14 blocks to stay under Steam's 8,000 characters.
 
 Required Items: 218 mods and MNO Loader (219). Collection: the same with MNO itself (220). Joined: 3836580322, 3505388387, 3786522899, 3865216392, 3866843292.
 
