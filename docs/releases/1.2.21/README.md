@@ -38,6 +38,4 @@ In the game: started once for the upload, nothing played. Not seen there: the sa
 
 ## Published
 
-Uploaded through the game's Mod Manager on the owner's PC, 31 December 2026 07:38 UTC, from a copy of the installed 1.2.20 item with the update laid over it (7,375 files, hashes in `_mno-staging\1221\copy.sha256` there, the copy kept as `_mno-staging\MNO_1221_Publish-uploaded`; 46 files differ from `rebuild.py --item-list` only by the `[Measured]` sections the game writes). The change note and the item description were read back from the public pages at 07:42 UTC. Change note: `STEAM-CHANGE-NOTE.txt`. Page texts: `STEAM-PAGES.md`.
-
-Not changed with this upload: the pinned topics, the mod list topic and the collection description, which still name 1.2.20.
+Uploaded through the game's Mod Manager on the owner's PC, 31 December 2026 07:38 UTC, from a copy of the installed 1.2.20 item with the update laid over it (7,375 files, hashes in `_mno-staging\1221\copy.sha256` there, the copy kept as `_mno-staging\MNO_1221_Publish-uploaded`; 46 files differ from `rebuild.py --item-list` only by the `[Measured]` sections the game writes). The change note and the item description were read back from the public pages at 07:42 UTC. Change note: `STEAM-CHANGE-NOTE.txt`. Page texts: `STEAM-PAGES.md`. The pinned topics "Known issues" and "READ FIRST", the mod list topic and the collection description followed at 08:54 to 08:59 UTC.

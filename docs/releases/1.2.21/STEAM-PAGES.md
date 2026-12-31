@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.21
 
-Posted 31 December 2026, 07:38 UTC, with the upload. The change note is `STEAM-CHANGE-NOTE.txt`. Only the item description changed; texts 02, 03, 05 and 09 stand as in `docs/releases/1.2.20/STEAM-PAGES.md` and still name 1.2.20, and 04, 06 and 08 as in `docs/releases/1.2.17/STEAM-PAGES.md`.
+Posted 31 December 2026: the item description at 07:38 UTC with the upload, the three topics and the collection description at 08:54 to 08:59 UTC in the Steam client (the owner, 08:50 UTC, on the card: "Update them now on the PC"). The change note is `STEAM-CHANGE-NOTE.txt`. The texts of 04, 06 and 08 did not change (`docs/releases/1.2.17/STEAM-PAGES.md`). Known issues lost its 1.2.11 and 1.2.7 blocks to stay under Steam's 8,000 characters.
 
 Required Items: 213 mods and MNO Loader (214). Collection: the same with MNO itself (215). No mod joined or left.
 
@@ -78,3 +78,244 @@ Required Items: 213 mods and MNO Loader (214). Collection: the same with MNO its
 
     [h2]Support[/h2]
     When reporting an issue, give the game build, campaign or scenario, what happened and whether it repeats after a restart. If something does not load, add Keel-report.txt (the game's BepInEx folder) and Player.log.
+
+## 02 Pinned topic "Known issues in 1.2.21"
+
+    [h1]Known issues in 1.2.21[/h1]
+    For Sea Power 0.9.3 on Windows: the Default Public Version (261116) and the stable Public Beta (261216b). Updated as things are fixed.
+
+    [b]New in 1.2.21: what to know and what to report[/b]
+    [list]
+    [*][b]Kirov-class (Pyotr Velikiy Upgrade):[/b] its update of 31 December stopped GCO from loading on 1.2.20. Fixed. Its new Admiral Nakhimov and Frunze are not in GCO yet.
+    [*][b]Old GCO saves:[/b] a save from before a mod renamed a unit loads again. If one still returns to GCO's menu, send the save and Player.log.
+    [*][b]Loading screens by nation:[/b] new. NationLoadingScreens=0 in plugins\sest_runtime.ini turns them off.
+    [*][b]GCO fixed fleet:[/b] a new choice at the start of a war, off unless you take it.
+    [*][b]Commander photographs:[/b] 23 navies show real officers. Tell us if a face does not fit its navy.
+    [/list]
+
+    [b]New in 1.2.20: what to know and what to report[/b]
+    [list]
+    [*][b]Guided bombs:[/b] five GBU-31 and GBU-32 bombs of other mods release now. Tell us the aircraft and the loadout if one still flies over its target without dropping.
+    [*][b]Formation Manager, MNO UI:[/b] the drag edges, Sort, Find and the weapons line are new. Tell us if an edge cannot be dragged or the list jumps.
+    [*][b]See-through in popped-out windows:[/b] new. WindowSeeThrough=0 in plugins\sest_runtime.ini takes the button away.
+    [*][b]Commander faces in Task Force campaigns:[/b] new. TaskForcePortraits=0 in plugins\sest_runtime.ini turns them off.
+    [/list]
+
+    [b]New in 1.2.19: what to know and what to report[/b]
+    [list]
+    [*][b]Strike planner (Ctrl+F8):[/b] new. Tell us if a unit fires late, if hits come far apart, or if an aircraft does not go back to its route. Aircraft on deck must be launched by you. A plan that waits for its time is not kept in a saved game.
+    [*][b]Slow battles:[/b] below 30 frames a second the clock now keeps up better, at a few frames less. ClockCatchUp=0 in plugins\sest_runtime.ini gives the old behaviour.
+    [*][b]PLA & PLAN & PLAAF AEP on the public beta:[/b] its update of 30 December was made for the default game version. MNO takes its broken range check out, so its new bomb physics is partly off there until its author updates it.
+    [/list]
+
+    [b]New in 1.2.18: what to know and what to report[/b]
+    [list]
+    [*][b]Resupply at sea:[/b] the ships need open water ahead, because they sail straight on while they are alongside. A close-in gun's belts come last and can take hours.
+    [*][b]Silos in GCO:[/b] without a release they show no nuclear button. The reason is in their window.
+    [/list]
+
+    [b]New in 1.2.17: what to know and what to report[/b]
+    [list]
+    [*][b]Partner F-35As[/b] (Germany, Norway, Netherlands, Poland, Denmark, Italy, Japan) have a new model and new weapon places. Tell us, with a screenshot, if a loadout is empty or a missile floats.
+    [*][b]Air bases and S-500:[/b] MNO's own now. Tell us if an aircraft cannot take off or a loadout cannot be picked there.
+    [*][b]Euromod - Anchorchain Expansion Pack[/b] was missing from Steam on 29 December. MNO runs without it. Nuclear explosions look smaller, and F11 uses MNO's own prices, many of them rough estimates.
+    [/list]
+
+    [b]New in 1.2.16: what to know and what to report[/b]
+    [list]
+    [*][b]First nuclear use:[/b] in a Career only, from the rank of Force Commander (F11, Nuclear). It cannot be taken back. NuclearFirstUseRank=9 in plugins\sest_runtime.ini forbids it.
+    [*][b]Strikes on missile sites:[/b] the sites are in the strike menus, not marked on the campaign map. Tell us if a report looks wrong.
+    [/list]
+
+    [b]New in 1.2.14: what to know and what to report[/b]
+    [list]
+    [*][b]Canals:[/b] no carrier fits Panama; a group that goes round tells you why. Kiel, Corinth and the Kanmon Strait are closed to the enemies of Germany, Greece and Japan.
+    [*][b]Land war:[/b] named reinforcements come on their dates in new campaigns. You choose your next free division as Theatre Commander, not in a Career.
+    [*][b]Aircraft groups on the map:[/b] under Layers. Off while Group Manager runs, off at first on the Default version.
+    [/list]
+
+    [b]Keel and MNO Loader[/b]
+    [list]
+    [*][b]No code mod starts, Keel is waiting:[/b] Keel asks once whether to trust the changed MNO Loader. If the question is not on the main menu (often so), close News and start any scenario: it shows on the loading screen. Choose Trust, then exit and start the game again.
+    [/list]
+
+    [b]Still open from earlier versions[/b]
+    [list]
+    [*][b]Six separate Swedish mods:[/b] they duplicate the Swedish Armed Forces - Combined pack. Leave them unticked.
+    [*][b]LRASM at long range:[/b] about one infrared-seeker AGM-158C in five still flies past a group that turned.
+    [*][b]Ship deployment:[/b] if a battle fails after leaving port, keep the save and the generated mission and note your departure base and ships.
+    [*][b]Missing hull or gun:[/b] report it with a screenshot and the variant.
+    [/list]
+
+    [b]Intended differences between Default (261116) and stable Beta (261216b)[/b]
+    [list]
+    [*][b]Sensor weather:[/b] Default reads weather at the camera position (a limit of that game build). Beta samples along the line of sight.
+    [*][b]Planning screens:[/b] Topographic Map on planning screens is off on Default and available on Beta.
+    [*][b]Replenishment:[/b] [CT] UNREP runs on both. [CT] TRAM runs on Default only.
+    [*][b]GCO weather:[/b] standalone missions and GCO battles use separate weather systems. A GCO battle without a moving scripted front is expected; on Beta its sensors read Dynamic Campaign Mod's weather by place.
+    [/list]
+
+    [b]Author mods[/b]
+    [list]
+    [*][b]Custom Loadout Editor:[/b] MNO includes a compatibility adapter for the beta build. Custom loadouts before flight and after reload are still being verified across both builds.
+    [*][b]Air-to-Air Refueling:[/b] use the Keel port (3852242240) only. Do not run the legacy AAR mod (3820705074) alongside it on 0.9.3.
+    [*][b]Held author plugins:[/b] MNO Loader and Keel hold incompatible author plugins (for example older Anchor Chain plugins such as JMSDF Fleet's js_taigei_bow.dll, while ship data loads separately). Keel's report (BepInEx\Keel-report.txt) names each held plugin with the reason. They start again by themselves once their authors update them.
+    [*][b]Author plugins that still fail:[/b] on the default version four JMSDF Fleet parts and MV-22 Deck Operations. Their ship and aircraft data still load.
+    [/list]
+
+    [b]Changed on purpose[/b]
+    [list]
+    [*][b]Weather posts in Intel:[/b] at most one brief per game hour by default, and only after a significant forecast change. In plugins\sest_runtime.ini, MetocIntel=all brings back every forecast post and MetocIntel=0 turns them off.
+    [/list]
+
+    [b]Known issues and work in progress[/b]
+    [list]
+    [*][b]Second monitor:[/b] MNO's detailed cost window and a detached Contacts window open on the monitor that shows the 3D view.
+    [*][b]F11 combat cost estimates:[/b] several unit valuations are still being checked against primary sources. F11 dollar totals are separate from GCO campaign credits.
+    [*][b]GCO shipyards:[/b] some procurement yard rules (such as RoC Hai Kun orders) are handled by Dynamic Campaign Mod and are still being verified.
+    [*][b]Authors' updates hidden by MNO's copies:[/b] MNO still ships whole copies of some files their authors change. Possibly still behind: the Hypersonic Waverider 1.0.7 flight profile, and small figures on RGM-109J, RIM-174A, RIM-174C, RIM-66P and GBU-53.
+    [/list]
+
+    [b]Reporting an issue[/b]
+    Include your Sea Power build (261116 or 261216b), the mission or mode and, before relaunching, the affected save along with:
+    [code]%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\Player.log
+    BepInEx\Keel-report.txt[/code]
+
+## 03 Pinned topic "READ FIRST | Install, update and report a problem (1.2.21)"
+
+    [h1]READ FIRST: install, update, report a problem (1.2.21)[/h1]
+
+    [b]Install in 5 steps[/b]
+    [olist]
+    [*]On the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url], press [b]Subscribe to all[/b]. Wait until Steam has finished downloading.
+    [*]Start Sea Power, open the [b]Mod Manager[/b], click [b]Keel[/b], then [b]Open Folder[/b]. Close the game.
+    [*]In that folder, run [b]KeelSetup.exe[/b]. Click [b]Install[/b], wait for "Done.", close it. ("Unknown publisher" is expected.)
+    [*]Start the game. Keel asks about MNO Loader: press [b]Trust[/b]. Exit and start the game again.
+    [*][b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to [b]MNO recommended order[/b] > [b]Accept[/b]. Restart the game.
+    [/olist]
+    [b]Ready when[/b] Keel's card is at the bottom left of the main menu.
+    [b]No Keel card?[/b] Do step 3 again. [b]No question about Trust?[/b] Close News and start any scenario: it shows on the loading screen.
+    Keel setup on video, by its author: [url=https://youtu.be/2_3t80ni4OE]youtu.be/2_3t80ni4OE[/url]
+
+    [b]Game versions[/b]
+    MNO 1.2.21 targets Sea Power 0.9.3 on Windows, both the Default Public Version (261116) and the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 or later and Dynamic Campaign Mod 1.0.7.
+    [list]
+    [*]On Default (261116), the authors' mods run as written; MNO Loader changes none of their current versions.
+    [*]On stable Beta (261216b), MNO Loader adapts the author mods MNO has reviewed and holds back the few known to break the build.
+    [*]On a game build MNO has not reviewed, MNO Loader adapts nothing until it is updated, and some author mods may log errors until then.
+    [*]The standard profile has 215 entries.
+    [/list]
+
+    [b]After an update[/b]
+    Steam updates MNO by itself. Coming from 1.2.15 or later, there is nothing to do. From an older version, three steps:
+    [olist]
+    [*]Press [b]Subscribe to all[/b] on the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url]: [CT] UNREP Beta joined with 1.2.15. Wait for the downloads.
+    [*]Start the game. Only if Keel asks about MNO Loader: press [b]Trust[/b], exit and start again.
+    [*][b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to [b]MNO recommended order[/b] > [b]Accept[/b]. Restart.
+    [/olist]
+    [b]Delete old MNO profiles.[/b] Under Mod Profiles, press [b]Delete[/b] next to any profile an older MNO left behind, such as "MNO 1.2" or "MNO 1.2.11". Loading one switches off every mod that joined since. From 1.2.14 on, MNO marks them "outdated" and shows its own version behind "MNO recommended order". It never deletes a profile by itself.
+    Running GCO and Task Force careers continue. Back up campaign saves before changing profiles.
+
+    [b]Land warfare in GCO[/b]
+    [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] lets you buy divisions and send them to a front, and the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url] lets you build bases, power plants and defences. Both are Required Items since 1.2.11. Start a new campaign with new rules to use them. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow for you.
+
+    [b]Offline encyclopedia[/b]
+    Open the installed MNO folder and run Open MNO Encyclopedia.cmd or open Gallery/gallery.html directly. No server or setup required.
+
+    [b]Weather data sets[/b]
+    Optional. The guide is docs/mno/WEATHER-DATA-SETS.md in the [url=https://github.com/SEST-HOBBY/Seapower-mods]GitHub repository[/url]; the files go in %USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\SEST\weather-grids.
+
+    [b]Coming from R12–R16[/b]
+    Switch off the old Modern Naval Operations item (3812461539). SETUP, the Companion Kit and the Anchor Chain preloader are no longer used: with the game closed, move SEST.BetaSafeBootstrap.dll and AnchorChain.Preloader.dll out of Sea Power\BepInEx\plugins if an earlier SETUP left them there. SEST-PROFILES.txt in the item folder covers the details. A GCO world from 0.25 or earlier needs a new game.
+
+    [b]Reporting a problem[/b]
+    Check [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126466003/]Known issues in 1.2.21[/url] first (including the intended differences between Default 261116 and Beta 261216b). Then post in Bug reports and include:
+    [list]
+    [*]your Sea Power build (261116 or 261216b), and the campaign or scenario;
+    [*]what you were doing, what happened, and whether it repeats after a restart;
+    [*]a screenshot of the top of your Mod Manager list (and for display issues, a screenshot at your normal resolution);
+    [*]for a crash, lost progress, weather reset or something that won't load: copy the affected save and the log files below before launching the game again (remove any personal information).
+    [/list]
+    [code]%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\Player.log
+    Sea Power\BepInEx\Keel-report.txt[/code]
+    For launch delays, also include Keel's cached mno-timing.txt.
+
+    A unit with a missing or wrong model is usually its own mod's asset. If MNO carries a changed copy of that unit's file, CREDITS.txt and DISTRIBUTION-SCOPE.txt in the item folder name the mod it came from.
+
+## 05 Collection description, 3812390790
+
+    [h1]Modern Naval Operations | Required Mods[/h1]
+    [b]MNO 1.2.21 | Standard setup | 215 items[/b]
+    This collection brings together Modern Naval Operations (MNO), its companion MNO Loader and the 213 Workshop mods MNO requires. Use Subscribe to all to get the complete set in one step.
+
+    The original creators supply the ships, submarines, aircraft, weapons, facilities and tools. MNO adds Global Command Operations, the persistent world campaign for Dynamic Campaign Mod, and six Task Force campaigns (Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch) and the MNO Generated Forces scenarios.
+
+    [b]After subscribing[/b]
+    [list]
+    [*]Let Steam finish downloading every item.
+    [*]Run KeelSetup.exe once: Mod Manager > Keel > Open Folder, close the game, run it, Install.
+    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last with MNO Loader 1.2.5 of 28 December). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [*]Mod Manager > Mod Profiles > Load next to "MNO recommended order" > Accept. Restart.
+    [/list]
+    MNO 1.2.21 runs on Sea Power 0.9.3 on Windows, in the Default Public Version (261116) or the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 or later and Dynamic Campaign Mod 1.0.7. The stable Public Beta gets the most MNO features. The [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]MNO page[/url] covers installation, saves and support in full.
+
+    [b]Updating from 1.2.14 or earlier?[/b] One mod is new, [CT] UNREP Beta: press Subscribe to all again, then load "MNO recommended order".
+
+    [b]Updating from 1.2.10 or earlier?[/b] Two more are new, Expanded Ground Forces and the Construction Extension: press Subscribe to all again, then load "MNO recommended order". S-300PMU2, Modern Radars and BUK-M3 have left, because THE REDFOR MOD has their units.
+
+    [b]Updating from 1.2.3?[/b] The Swedish Armed Forces - Combined pack replaces six separate Swedish mods; four mods covered by THE REDFOR MOD and five optional ones have left this collection. Load the new order and leave the old ones unticked.
+
+    [b]Coming from R12–R16?[/b] Switch off the old SEST Integration Pack item (3812461539). MNO replaces it, and this collection no longer includes it.
+
+    [b]Land warfare[/b]
+    [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552]Expanded Ground Forces[/url] lets you buy divisions and send them to a front, and the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699]Construction Extension[/url] lets you build bases, power plants and defences. Both belong to the standard setup since 1.2.11. Start a new campaign with new rules to use them. With Construction a campaign day takes about twice as long to run; switch it off in the Mod Manager if that is too slow for you.
+
+    [b]Credits[/b]
+    Every mod here belongs to its creator. Keep them subscribed, and credit them when you share screenshots or report an issue with their mod. Campaign operations, coalition alignments and deployments are fictional.
+
+    Preview photograph: No 75 Squadron F-35A at RAAF Base Tindal, July 2023. U.S. Air Force photo by Senior Airman J. Michael Peña, public domain, via Wikimedia Commons.
+    Banner photograph: USS Arleigh Burke (DDG 51) in the Mediterranean Sea. U.S. Navy photograph by Journalist 2nd Class Patrick Reilly, public domain; Navy photograph 030313-N-0115R-077, via Wikimedia Commons.
+
+## 09 Topic "Mod list: what MNO needs and what changed"
+
+    The 213 Workshop mods that MNO 1.2.21 needs besides MNO Loader. What each one is for and who made it: [url=https://github.com/SEST-HOBBY/Seapower-mods/blob/feature/mno-r16/docs/MOD-LIST.md]the full mod list[/url].
+
+    [b]Changed in MNO 1.2.21, 1.2.20, 1.2.19 and 1.2.18[/b]
+    [list]
+    [*]No mod joined or left.
+    [/list]
+
+    [b]Changed in MNO 1.2.15[/b]
+    [list]
+    [*]Joined: [CT] UNREP Beta. Resupply at sea for the game's public beta. Keep it above [CT] UNREP and keep both on: each game version uses its own.
+    [/list]
+
+    [b]Loaders, tools and windows (10)[/b]
+    Automatic SAR; Controls & Settings; Custom Loadout Editor; Identify Expanded; R.A.T.S. Keel; R.A.T.S. Rigging; R.A.T.S. Sensor Views; Real photos of airplanes and helicopters; Sea Power Pop-Out Windows; Sea Power Topographic Map
+
+    [b]Campaign and resupply (7)[/b]
+    [CT] TRAM; [CT] UNREP; [CT] UNREP Beta; DCM Construction Extension; DCM: Expanded Ground Forces; Dynamic Campaign Mod; RE-power: the resupply mod
+
+    [b]Shared packs and forces of several nations (15)[/b]
+    Apex Predators MIG-29A & F-16A; Boeing MQ-28A & MQ-28N Ghost Bat; Dingtools Weapon Pack; Euromod - Anchorchain Expansion Pack; Euromod - Main Pack; F-8 Crusader; Ground Upgrade: IFV; Ground Upgrade: MBT; Ground Upgrade: SPAA; Pickup truck extension; Red Storm Arsenal; Road Mobile ICBMs (Topol-M, DF-41); SAM Pack; Small and Medium-Sized UAV Series [WIP] (中小型无人机系列); Ultimate Missile Workshop
+
+    [b]United States (52)[/b]
+    <<E-3G>>; A-10A Thunderbolt II; A-10C; ADM-160-N MALD-N; AH-64 Apache; Air Deck Operations Upgrade - Nimitz (2000s); Anduril FQ-44 Fury US Navy Carrier Wingmen; Anduril Maritime Drones; ARRW (AGM-183); B-1B Lancer; B-2 Spirit; B-21 Raider; B-52G with AGM-86 (realistic nuke); B-52H Stratofortress; Boeing MQ-25A Stingray Carrier UAV; Boeing P-8 Poseidon; CH-53E Standalone v0.1.0; F-117 Nighthawk; F-15 EX Eagle II; F-15E StrikeEagle; F-16C Fighting Falcon (modern); F-22 Raptor; F-35C Lightning II Alt. Loadouts; F/A-18 Murder Hornet with AIM-174B; FAMM and MACE Loadouts; Flight Deck Ops; General Atomics MQ-9 Reaper; Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies); Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor; KC-135 STRATOTANKER; KC-46A Pegasus - Strategic Tanker; Lockheed AC-130 Pack; McDonnell Douglas KC-10A Extender - Strategic Tanker; MH-60R Seahawk; Modern US Airbase; Modern US Navy; MV-75 Cheyenne II; Nimitz Expanded; RC-135V/W Rivet Joint; RQ-180 White Bat Airframe; Saronic Corsair ASV; Steelfin; Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included); U-2 "Dragon Lady"; U.S. Navy 2027 Capabilities mod; United States Naval Aviation; US Army Long Range Fires; V-22 Osprey / SV-22 2024 ASW prototype; VH-3D Marine One MOD; Virginia-, Seawolf-, and Ohio-class Submarines; YF-23 Black Widow II; 六代机补全计划 (F-47)
+
+    [b]Europe (27)[/b]
+    Bréguet Br.1050 Alizé; Charles De Gaulle & Modern French Navy Pack (WIP); Clemenceau-class Aircraft Carrier; Etendard Family Jets; Eurofighter Typhoon; Euromod - Cold War Spanish Navy; Euromod - Modern British Navy; Euromod - Modern Dutch navy; Euromod - Modern German Navy; Euromod - Modern Italian Navy; Euromod - Modern Nordic Navy; Euromod - Modern Spanish Navy; Euromod - Turkiye Navy; French Air Force; French Army Vehicles; French Helicopter Package; Italian Navy Mod; JAS-39 Gripen; Modern Hellenic Air Force; Modern Hellenic Navy; NATO E-3A Sentry; NATO Ground Enhancement Series 2: Artillery; SAAB AEW&C PACK; Sea Lynx; Sea Venom - Aquilon; Swedish Armed Forces - Combined pack; The Royal Navy
+
+    [b]Russia and the Soviet Union (35)[/b]
+    1143.5 Kuznetsov; IL-78 TANKER; Iskander TBM; Ka-27RLD; Ka-52K Katran (alt-history 1985); Kirov-class (Pyotr Velikiy Upgrade); Mi-8 T/TV; Mi-8EW; MIG-29 Family; MiG-31 Foxhound; MiG-35 Fulcrum-F (米格-35 支点-F); Mil Mi-24 Hind; Mil Mi-26 Halo; Mil Mi-6 Hook; Modern Russian Airbase (Large); Project 2498 Zyetseth Class Assault Vessel; RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM; Russian Ground Enhancement Series 1: Artillery; Russian Navy 21; Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes); S-350 Vityaz; S-500; SA-21/S-400 SAM; SCUD-B; Soviet AEW&C + Transport Aircraft (A-50 / Il-76); Soviet Naval Aviation - Beriev Be-12 Chayka (Mail); Su-25 Frogfoot; SU-57 Felon (重刑犯); Sukhoi Flanker Family (苏霍伊侧卫家族); THE REDFOR MOD; TU-160 Blackjack; Tu-214R Family (图-214R家族); Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke); Tu-95K-22 Bear G MOD; Tu-95MS (X-101)
+
+    [b]China (22)[/b]
+    ChengDu J-10C Vigorous Dragon; Chinese Navy (PLAN); Chinese UAV Collection — Fictional; J-20 (歼-20 威龙); J-36 Tailless Fighter; Modern Chinese Airbase (Large); Modern PLAN Systems; PLA & PLAN & PLAAF AEP; PLA Land Unit Pack; PLA Shenyang J-11BS; PLA Sukhoi Su-27UBK; PLAAF Aircraft Pack; PLAN Submarines; PLAN Type 001 Aircraft Carrier Liaoning; PLAN Type 001A Aircraft Carrier Shandong; PLAN Type 071 Amphibious Transport Dock; Rebuilt J-16 / J-16D; Shenyang J-16A (歼-16A 潜龙); Shenyang J-50 (沈阳航空工业 歼-50); Type 003 Fujian / Type 004 CVN Aircraft Carriers; XIAN JH-7A (歼轰-7A 飞豹); Y-20 / KJ-3000
+
+    [b]Japan, Korea, Taiwan, Australia and South-East Asia (20)[/b]
+    EC-2 Stand Off Jammer; Euromod - Modern Japanese Maritime Self Defence Force; Euromod - Modern Royal Australian Navy Mod; Euromod - Singapore Navy; Euromod-HD Hyundai Export Ships Mod; Euromod-South Korea Navy; F-15J Peace Eagle; F-2A 'Viper Zero'; JMSDF Destroyer Custom Model Pack (JMSDF Fleet); JMSDF Hyūga Class — Hyūga & Ise; Modern JMSDF Submarines; Modern Republic of China (Taiwan) Navy; Mogami-class Frigate; Philippines: The Luzon Line; RAN / Echidna SRT-01; RAN Ghost Shark XL-AUV; Royal Australian Defence Forces; South Korean Land Unit Pack; Thailand: The Siam Shield; Type 12 SSM-ER Anti-Ship Missile System
+
+    [b]India, Pakistan, Iran, Israel and South America (12)[/b]
+    David's Sling; EMAD; Euromod - Modern Indian Navy; EUROMOD-Armada de Chile; Euromod-Brazilian Armed Forces(2000); Fattah-1; Fattah-2; Iran Bell-212; Iran UAV Shahed 238; Pakistani Pack; SEJJIL (Iran Ballistic Missiles); Shahed-136 Kamikaze Drone (Geran-2)
+
+    [b]Civilian traffic, wildlife and scenery (13)[/b]
+    Armed Oil Rig with Helo MOD; Auxilliary Merchant Pack; Buildings and Targets for Missions; Civil Aircraft Mod (Airbus Family); Civil Airliners - VIP & State Transports; Civil Airliners Mega Pack; Civilian AS350 Ecureuil/AStar MOD; Cruise Ships & Liners; Humpback Whale; Marine Fauna Expansion; Merchants Expanded; Moloti's Armed Merchantmen; Whales & Dolphins of the World
