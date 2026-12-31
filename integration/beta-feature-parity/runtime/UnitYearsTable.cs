@@ -339,6 +339,7 @@ internal static class UnitYearsTable
         { "usn_p8", 2013 },
         { "usn_rq7705", 2002 },
         { "usn_sh-60b", 1984 },
+        { "usn_sh-60b_musn", 1984 },
         { "usn_sh-60f", 1989 },
         { "wp_a-50", 1985 },
         { "wp_a-50b", 1985 },

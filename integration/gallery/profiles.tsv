@@ -1222,12 +1222,12 @@ usn_lha_tarawa_refit	tarawa	same_type	[1.1] USS Tarawa (LHA 1), 1979
 usn_lha_tarawa_y2k	tarawa	same_type	[1.1] USS Tarawa (LHA 1), 1979
 usn_lhd_wasp	wasp	same_type	[1.1] USS Wasp (LHD 1), 2012
 usn_lhd_wasp_early	wasp	same_type	[1.1] USS Wasp (LHD 1), 2012
-usn_mh-60r_p2	mh60r	same_type	[1.1] MH-60R Seahawk
+usn_mh-60r_musn	mh60r	same_type	[1.1] MH-60R Seahawk
 usn_p8	p8a	same_type	[1.1] P-8A airframe (RAF Poseidon MRA1 ZP803)
 usn_phm_pegasus	pegasus	same_type	[1.1] Pegasus class hydrofoil
 usn_phm_pegasus_rsa	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
 usn_phm_pegasus_rsa_early	pegasus	same_family	[1.1] Pegasus class hydrofoil; the unit is a fictional variant
-usn_sh-60b_y2k	sh60b	same_type	[1.1] SH-60B Seahawk
+usn_sh-60b_musn	sh60b	same_type	[1.1] SH-60B Seahawk
 usn_ssbn_james_madison	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssbn_james_madison_late	james_madison	same_type	[1.1] James Madison class SSBN
 usn_ssgn_virginia_blk5_ext	virginia_ssn	same_family	[1.1] Block I photo for a Block V boat (VPM hull section not shown)

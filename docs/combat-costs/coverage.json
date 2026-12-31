@@ -6703,11 +6703,15 @@
         "AircraftCosts": "15000000",
         "CurrentYearCost": "15000000"
       },
+      "usn_mh-60r_musn": {
+        "AircraftCosts": "33800000",
+        "CurrentYearCost": "56200000"
+      },
       "usn_mq-28n": {
         "AircraftCosts": "15000000",
         "CurrentYearCost": "15000000"
       },
-      "usn_sh-60b_y2k": {
+      "usn_sh-60b_musn": {
         "AircraftCosts": "5000000",
         "CurrentYearCost": "40000000"
       },
@@ -20839,6 +20843,47 @@
     },
     {
       "kind": "aircraft",
+      "target": "usn_mh-60r_musn",
+      "origin": "completion",
+      "source": "dk_mh-60r",
+      "basis": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "33800000",
+        "CurrentYearCost": "56200000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "33800000",
+        "current": "56200000",
+        "category": "Aircraft",
+        "source": "dk_mh-60r",
+        "basis": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "28100000",
+        "current_high": "112400000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "usn_mq-25a",
       "source": null,
       "origin": "estimate",
@@ -20925,7 +20970,7 @@
     },
     {
       "kind": "aircraft",
-      "target": "usn_sh-60b_y2k",
+      "target": "usn_sh-60b_musn",
       "origin": "completion",
       "source": "pla_h-6a",
       "basis": "design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote",
@@ -215005,27 +215050,41 @@
       },
       {
         "kind": "aircraft",
-        "id": "usn_mh-60r_p2",
+        "id": "usn_mh-60r_musn",
         "owner": "3390330875",
-        "path": "mods-source/3390330875/aircraft/usn_mh-60r_p2.ini",
+        "path": "mods-source/3390330875/aircraft/usn_mh-60r_musn.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "33800000",
         "current": "56200000",
         "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
         },
         "field_sources": {
-          "historical": "tracker author catalog",
-          "current": "tracker author catalog"
+          "historical": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote"
         },
-        "completion": null,
+        "completion": {
+          "model": "helo",
+          "historical": "33800000",
+          "current": "56200000",
+          "category": "Aircraft",
+          "source": "dk_mh-60r",
+          "basis": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "28100000",
+          "current_high": "112400000",
+          "disposition": "counted"
+        },
         "disposition": "counted",
-        "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_basis": "donor reference year",
         "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
+        "current_low": "28100000",
+        "current_high": "112400000"
       },
       {
         "kind": "aircraft",
@@ -215691,9 +215750,9 @@
       },
       {
         "kind": "aircraft",
-        "id": "usn_sh-60b_y2k",
+        "id": "usn_sh-60b_musn",
         "owner": "3390330875",
-        "path": "mods-source/3390330875/aircraft/usn_sh-60b_y2k.ini",
+        "path": "mods-source/3390330875/aircraft/usn_sh-60b_musn.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "5000000",
@@ -242651,10 +242710,10 @@
     "filled_fields": {
       "weapon": 1468,
       "vessel": 218,
-      "aircraft": 252,
+      "aircraft": 254,
       "land": 1247
     },
-    "known_fields_preserved": 7877,
+    "known_fields_preserved": 7875,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,

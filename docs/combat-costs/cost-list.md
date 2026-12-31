@@ -13,7 +13,7 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 | aircraft | 1072 | 1072 | 1072 |
 | land | 637 | 637 | 637 |
 
-Preserved 7877 pre-existing usable price fields. Filled 3185 missing fields. No acquisition-point field was used as USD.
+Preserved 7875 pre-existing usable price fields. Filled 3187 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4778,7 +4778,7 @@ Preserved 7877 pre-existing usable price fields. Filled 3185 missing fields. No 
 | `usn_hh-60h` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ka-3b` | Aircraft | 3400000 | 41700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_mh-60r` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `usn_mh-60r_p2` | Aircraft | 33800000 | 56200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usn_mh-60r_musn` | Aircraft | 33800000 | 56200000 | historical: catalog comparator estimate (design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote) | counted |
 | `usn_mh-60s` | Aircraft | 20680000 | 24840000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_mq-25a` | Aircraft | 166000000 | 166000000 | historical: existing usable value preserved (SEST checked research: MQ-25A Stingray: FY2026 flyaway unit cost USD 166M in the Navy budget justification (Aviation Week; the higher USD 181.6M figure is discretionary-only)); current: existing usable value preserved (SEST checked research: MQ-25A Stingray: FY2026 flyaway unit cost USD 166M in the Navy budget justification (Aviation Week; the higher USD 181.6M figure is discretionary-only)) | counted |
 | `usn_mq-28n` | Aircraft | 15000000 | 15000000 | historical: rough model (combat collaborative aircraft rough air-vehicle model); current: rough model (combat collaborative aircraft rough air-vehicle model) | counted |
@@ -4806,7 +4806,7 @@ Preserved 7877 pre-existing usable price fields. Filled 3185 missing fields. No 
 | `usn_sh-3h` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_sh-3j` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_sh-60b` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `usn_sh-60b_y2k` | Aircraft | 5000000 | 40000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote) | counted |
+| `usn_sh-60b_musn` | Aircraft | 5000000 | 40000000 | historical: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator pla_h-6a; donor reference-year series retained; not a class-specific quote) | counted |
 | `usn_sh-60f` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_sh_3h` | Aircraft | 1800000 | 19700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_v-19a` | Aircraft | 6000000 | 63000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

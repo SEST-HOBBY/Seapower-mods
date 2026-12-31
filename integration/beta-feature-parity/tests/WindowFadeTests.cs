@@ -50,6 +50,9 @@ static class WindowFadeTests
         again.Restore(null); Same(again.Encode(), "", "no file, no settings");
         Same(WindowFadeRules.Key("Model", ""), "Model", "a window without a name");
         Same(WindowFadeRules.Key("Model", "a=b\r\n"), "Model#ab", "a name never breaks the file");
+        Check(WindowFadeRules.SwitchedOn(null) && WindowFadeRules.SwitchedOn(new[] { "[Runtime]", "MenuWheel=1" }), "on unless switched off");
+        Check(!WindowFadeRules.SwitchedOn(new[] { "[Runtime]", "; note", " windowseethrough = 0 " }) && WindowFadeRules.SwitchedOn(new[] { "[Runtime]", "WindowSeeThrough=1" }), "the switch in sest_runtime.ini");
+        Check(WindowFadeRules.SwitchedOn(new[] { "[Other]", "WindowSeeThrough=0" }), "only under [Runtime]");
         Check(!WindowFadeRules.Takes("MessageBoxViewModel", "") && !WindowFadeRules.Takes("X", "PopupRebindWindow") && WindowFadeRules.Takes("ContactsModel", "SestContactsWindow"), "questions stay solid");
     }
 

@@ -1274,7 +1274,7 @@ usn_lka_charleston	vessel	Charleston-class_amphibious_cargo_ship	Charleston-clas
 usn_lpd_austin	vessel	Austin-class_amphibious_transport_dock	Austin-class	LPD	Austin-class amphibious transport dock | San Antonio-class amphibious transport dock | USS Austin (LPD-4)
 usn_lsm_lsm1	vessel		LSM-1-class	LSM	Landing Ship Medium | LSM(R)-188-class landing ship medium | McClung-class landing ship medium
 usn_lst_newport	vessel	Newport-class_tank_landing_ship	Newport-class	LST	Newport-class tank landing ship | Landing Ship, Tank | San Antonio-class amphibious transport dock
-usn_mh-60r_p2	aircraft	Sikorsky_SH-60_Seahawk	MH-60R	ASW HELICOPTER	Sikorsky SH-60 Seahawk | List of United States Navy aircraft squadrons | INAS 334
+usn_mh-60r_musn	aircraft	Sikorsky_SH-60_Seahawk	MH-60R	ASW HELICOPTER	Sikorsky SH-60 Seahawk | List of United States Navy aircraft squadrons | INAS 334
 usn_mh-60s	aircraft	Sikorsky_SH-60_Seahawk	MH-60S	UTILITY HELICOPTER	Sikorsky SH-60 Seahawk | List of Sikorsky S-70 variants | MD Helicopters MH-6 Little Bird
 usn_mq-28n	aircraft		MQ-28N Sea Bat	STRIKE FIGHTER	
 usn_msc_adjutant	vessel	Adjutant-class_minesweeper	Adjutant-class	MSC	Adjutant-class minesweeper | South Coast Shipyard | Harbor Boat Building Company

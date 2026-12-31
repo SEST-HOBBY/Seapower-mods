@@ -1501,10 +1501,10 @@ Priority 1: wrong by half or more on a unit or weapon MNO places, or found by tw
 
 | unit or weapon | figure | game | published | off by | recommended | uses | source |
 |---|---|---|---|---|---|---|---|
-| usn_mh-60r_p2 | max_speed_kn | 180 | 146 | +23% | at most 146 kn | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
+| usn_mh-60r_musn | max_speed_kn | 180 | 146 | +23% | at most 146 kn | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_mh-60s | max_speed_kn | 180 | 146 | +23% | at most 146 kn | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_sh-60b_late | max_speed_kn | 180 | 146 | +23% | at most 146 kn | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
-| usn_mh-60r_p2 | ceiling_ft | 19000 | 12000 | +58% | Ceiling=12000 | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
+| usn_mh-60r_musn | ceiling_ft | 19000 | 12000 | +58% | Ceiling=12000 | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_mh-60s | ceiling_ft | 14700 | 12000 | +22% | Ceiling=12000 | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_sh-60b_late | ceiling_ft | 19000 | 12000 | +58% | Ceiling=12000 | 6 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 

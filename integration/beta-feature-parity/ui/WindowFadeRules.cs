@@ -42,6 +42,22 @@ namespace Sest.UiFixes
             "LogToSentryInputBoxViewModel", "FilePickerViewModel" };
         public static bool Takes(string model, string name) { return Array.IndexOf(left, model) < 0 && name != "PopupRebindWindow"; }
 
+        // WindowSeeThrough=0 under [Runtime] in sest_runtime.ini: no button at all.
+        public static bool SwitchedOn(IEnumerable<string> lines)
+        {
+            string section = "";
+            foreach (string raw in lines ?? new string[0])
+            {
+                string line = raw.Trim();
+                if (line.StartsWith("[")) { section = line; continue; }
+                int at = line.IndexOf('=');
+                if (at > 0 && string.Equals(section, "[Runtime]", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(line.Substring(0, at).Trim(), "WindowSeeThrough", StringComparison.OrdinalIgnoreCase))
+                    return line.Substring(at + 1).Trim() != "0";
+            }
+            return true;
+        }
+
         // What a window is remembered by.
         public static string Key(string model, string name)
         {

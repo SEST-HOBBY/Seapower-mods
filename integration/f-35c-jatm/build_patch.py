@@ -25,6 +25,7 @@ OUT = Path(__file__).resolve().parent / "SEST_F-35C_JATM"
 sys.path.insert(0, str(ROOT / "integration"))
 from common.aim424 import AIM424_ID, write_aim424  # noqa: E402
 from common.registry import restore_vanilla  # noqa: E402
+from common.exhaust import hornet_trail  # noqa: E402
 
 NEW_KEYS = ["Intercept260", "Intercept260Beast", "Malice424"]
 
@@ -273,6 +274,7 @@ def main():
 
     # 6. Write the mod folder
     (OUT / "aircraft").mkdir(parents=True, exist_ok=True)
+    text = hornet_trail(text, "usn_f-35c.ini")
     (OUT / "aircraft" / "usn_f-35c.ini").write_text(text, encoding="utf-8")
     build_squadrons_override()
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
