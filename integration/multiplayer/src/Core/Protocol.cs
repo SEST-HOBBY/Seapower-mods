@@ -29,6 +29,7 @@ namespace MNO.Multiplayer
         ClockRequest = 7,
         ClockState = 8,
         Bye = 9,
+        Ready = 10,
     }
 
     public interface IMessage
@@ -338,6 +339,14 @@ namespace MNO.Multiplayer
         public static Bye Read(WireReader r) { return new Bye { Reason = r.Str(200) }; }
     }
 
+    /// <summary>The guest has loaded the host's battle and is looking at it.</summary>
+    public sealed class Ready : IMessage
+    {
+        public MessageKind Kind => MessageKind.Ready;
+        public void Write(WireWriter w) { }
+        public static Ready Read(WireReader r) { return new Ready(); }
+    }
+
     /// <summary>Turns messages into bytes and back: one kind byte, then the body.</summary>
     public static class MessageCodec
     {
@@ -367,6 +376,7 @@ namespace MNO.Multiplayer
                 case MessageKind.ClockRequest: m = ClockRequest.Read(r); break;
                 case MessageKind.ClockState: m = ClockState.Read(r); break;
                 case MessageKind.Bye: m = Bye.Read(r); break;
+                case MessageKind.Ready: m = Ready.Read(r); break;
                 default: throw new WireException("unknown message kind " + (byte)kind);
             }
             r.ExpectEnd();

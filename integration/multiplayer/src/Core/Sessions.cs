@@ -54,7 +54,7 @@ namespace MNO.Multiplayer
 
         private sealed class Guest
         {
-            public object Peer; public byte Seat; public byte Team; public string Name; public Stage Stage; public double Since;
+            public object Peer; public byte Seat; public byte Team; public string Name; public Stage Stage; public double Since; public bool Ready;
         }
 
         private readonly ILink _link;
@@ -77,6 +77,9 @@ namespace MNO.Multiplayer
         public double Timeout = 20;
         /// <summary>Seconds the game may take to finish writing a save.</summary>
         public double SaveTimeout = 60;
+        /// <summary>How long a guest that has the battle may stay silent while its
+        /// game loads it. Loading stops the guest's game for longer than Timeout.</summary>
+        public double LoadTimeout = 600;
         public const byte HostSeat = 0;
         public const byte CoopTeam = 1;
 
@@ -88,6 +91,8 @@ namespace MNO.Multiplayer
 
         public int GuestCount => _guests.Count;
         public int LiveGuests { get { int n = 0; foreach (var g in _guests) if (g.Stage == Stage.Live) n++; return n; } }
+        /// <summary>Guests that have loaded the battle and said so.</summary>
+        public int ReadyGuests { get { int n = 0; foreach (var g in _guests) if (g.Ready) n++; return n; } }
 
         public void Tick(double now)
         {
@@ -99,7 +104,8 @@ namespace MNO.Multiplayer
             {
                 var g = _guests[i];
                 double heard = Math.Max(_link.LastHeard(g.Peer), g.Since);
-                if (now - heard > Timeout) { Drop(g, "no word for " + Timeout + " s"); continue; }
+                double allowed = (g.Stage == Stage.Live && !g.Ready) ? LoadTimeout : Timeout;
+                if (now - heard > allowed) { Drop(g, "no word for " + allowed + " s"); continue; }
 
                 if (g.Stage == Stage.Welcomed && _saveFor == null && _game.BattleRunning)
                 {
@@ -123,8 +129,8 @@ namespace MNO.Multiplayer
                 }
                 else if (g.Stage == Stage.Sending && _link.Backlog(g.Peer) == 0)
                 {
-                    g.Stage = Stage.Live;
-                    _game.Log(g.Name + " has the battle");
+                    g.Stage = Stage.Live; g.Since = now;
+                    _game.Log(g.Name + " has the battle and is loading it");
                 }
             }
 
@@ -214,6 +220,10 @@ namespace MNO.Multiplayer
             {
                 var c = (ClockRequest)m;
                 Clock.Set(g.Seat, c.Pause, c.Speed);
+            }
+            else if (m is Ready)
+            {
+                if (g.Stage == Stage.Live && !g.Ready) { g.Ready = true; _game.Log(g.Name + " is in the battle"); }
             }
             else if (m is Bye) Drop(g, "said goodbye");
         }
@@ -307,7 +317,8 @@ namespace MNO.Multiplayer
 
             if (State == GuestState.Loading && _game.BattleLoaded)
             {
-                State = GuestState.InBattle;
+                State = GuestState.InBattle; _since = now;
+                _link.Send(_host, new Ready(), true);
                 _game.Log("In the host's battle");
             }
             bool waiting = State == GuestState.Joining || State == GuestState.ReceivingSave || State == GuestState.InBattle;

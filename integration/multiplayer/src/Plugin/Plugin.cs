@@ -76,15 +76,17 @@ namespace MNO.Multiplayer.Game
                 if (_host != null)
                 {
                     _host.Tick(Now);
-                    if (_host != null && _host.LiveGuests != _lastLive) { _lastLive = _host.LiveGuests; Logger.LogInfo("Hosting. Players joined: " + _host.GuestCount + ", in the battle: " + _host.LiveGuests); }
+                    if (_host != null && _host.ReadyGuests != _lastLive) { _lastLive = _host.ReadyGuests; Logger.LogInfo("Hosting. Players joined: " + _host.GuestCount + ", in the battle: " + _host.ReadyGuests); }
                 }
-                if (_guest != null)
+                if (_guest != null && _link != null)
                 {
                     _guest.Tick(Now);
                     if (_guest.State != _lastGuestState) { _lastGuestState = _guest.State; _lastUnits = -1; Logger.LogInfo("Guest: " + GuestLine()); }
                     if (_guest.State == GuestState.InBattle && _guest.Units.UnitCount != _lastUnits) { _lastUnits = _guest.Units.UnitCount; Logger.LogInfo("Guest: " + GuestLine()); }
                     GuestInBattle = _guest.State == GuestState.InBattle;
-                    if (_guest.State == GuestState.Lost || _guest.State == GuestState.Refused) { GuestInBattle = false; }
+                    // Over: close the link, or it would go on answering the host as if
+                    // someone were still there. The window keeps the reason on show.
+                    if (_guest.State == GuestState.Lost || _guest.State == GuestState.Refused) { GuestInBattle = false; _puppets.Reset(); _link.Dispose(); _link = null; }
                 }
             }
             catch (Exception e)
@@ -105,7 +107,7 @@ namespace MNO.Multiplayer.Game
 
         private void Stop(string note)
         {
-            try { if (_guest != null) { _guest.Leave(); _link.Pump(Now); } } catch (Exception) { }
+            try { if (_guest != null && _link != null) { _guest.Leave(); _link.Pump(Now); } } catch (Exception) { }
             GuestInBattle = false;
             _host = null; _guest = null; _lastGuestState = GuestState.Idle; _lastLive = -1; _lastUnits = -1;
             if (_link != null) { _link.Dispose(); _link = null; }
@@ -166,7 +168,7 @@ namespace MNO.Multiplayer.Game
             }
             else if (_host != null)
             {
-                GUILayout.Label("Hosting. Players joined: " + _host.GuestCount + ", in the battle: " + _host.LiveGuests);
+                GUILayout.Label("Hosting. Players joined: " + _host.GuestCount + ", in the battle: " + _host.ReadyGuests);
                 if (GUILayout.Button("Stop hosting")) Stop("Stopped hosting.");
             }
             else
@@ -194,7 +196,7 @@ namespace MNO.Multiplayer.Game
             {
                 case GuestState.Joining: return "Asking the host...";
                 case GuestState.ReceivingSave: return "Receiving the battle: " + _guest.ChunksReceived + " of " + _guest.ChunksExpected + " parts";
-                case GuestState.Loading: return "Loading the host's battle...";
+                case GuestState.Loading: return "Loading the host's battle... If the briefing shows, press Play.";
                 case GuestState.InBattle: return "In " + _guest.HostName + "'s battle, seat " + _guest.Seat + ". Units followed: " + _guest.Units.UnitCount;
                 case GuestState.Refused:
                     if (!_differencesLogged) { _differencesLogged = true; Logger.LogWarning("Refused: " + _guest.Reason); foreach (var d in _guest.Differences) Logger.LogWarning("  " + d); }
