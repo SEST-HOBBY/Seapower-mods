@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.21
 
-State on 31 December 2026: **built and tested outside the game, not published**. Steam holds MNO 1.2.20. The owner, 31 December 04:07 and 04:08 UTC, on the loading screens and the saves fix: "Just add to next update.", "Just compile to next update"; 04:24 UTC, on the review's planner fixes and tutorial wording: "bring in to update and push."; 06:05 UTC, on the commander photographs: "I want to just go forth with as much as possible." Nothing of this release was run in the game.
+State on 31 December 2026: **published**, live on Steam since 07:38 UTC (the owner, 07:24 UTC, on the card: "Upload now, the PC is free"). The owner, 31 December 04:07 and 04:08 UTC, on the loading screens and the saves fix: "Just add to next update.", "Just compile to next update"; 04:24 UTC, on the review's planner fixes and tutorial wording: "bring in to update and push."; 06:05 UTC, on the commander photographs: "I want to just go forth with as much as possible." Started in the game once for the upload; nothing of this release was played.
 
 An update of Workshop item 3849057685, over the published 1.2.20: 187 files are written, 139 of them new, and 164 are removed; the item goes from 7,400 to 7,375 files. The three SEST plugins are built anew (Runtime 1.32.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items, the collection and the load order stay as they are.
 
@@ -34,8 +34,10 @@ Three files of the published item were older than the pack in git and are brough
 
 Outside the game: `tools/build_all.py --from-scratch` gives the committed pack (after the last source change, one supply list, only that list changed); the review tests, 102 of 102 passed (Dynamic Campaign Mod 1.0.7, both [CT] UNREP files, game 261216b; the rename guard also against Dynamic Campaign Mod's own reader with GCO's campaign and a renamed unit); the Python tests all pass (1,273, 59 skipped); the release gate checks pass, but `check_vanilla_drift --since fab5dff0` was not run (the commit is not in the shallow clone used).
 
-In the game: nothing was run. Not seen there: the saves fix, the guard, the loading screens, the fixed fleet, the planner fixes, the new commander photographs, the Service Record fix, the Dutch ships, the new Kirov mod.
+In the game: started once for the upload, nothing played. Not seen there: the saves fix, the guard, the loading screens, the fixed fleet, the planner fixes, the new commander photographs, the Service Record fix, the Dutch ships, the new Kirov mod.
 
 ## Published
 
-Not yet. Change note: `STEAM-CHANGE-NOTE.txt`.
+Uploaded through the game's Mod Manager on the owner's PC, 31 December 2026 07:38 UTC, from a copy of the installed 1.2.20 item with the update laid over it (7,375 files, hashes in `_mno-staging\1221\copy.sha256` there, the copy kept as `_mno-staging\MNO_1221_Publish-uploaded`; 46 files differ from `rebuild.py --item-list` only by the `[Measured]` sections the game writes). The change note and the item description were read back from the public pages at 07:42 UTC. Change note: `STEAM-CHANGE-NOTE.txt`. Page texts: `STEAM-PAGES.md`.
+
+Not changed with this upload: the pinned topics, the mod list topic and the collection description, which still name 1.2.20.
