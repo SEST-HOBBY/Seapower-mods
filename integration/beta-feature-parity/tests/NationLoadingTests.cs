@@ -14,7 +14,7 @@ using Sest.RuntimeFixes;
 // reader, the real hooks on the game's real code, and every member of the
 // game, the interface engine and Unity the feature uses. Args: flat
 // references, candidate SEST.RuntimeFixes.dll, sest_runtime.ini, the pack's
-// Gallery folder, the pack's missions folder, [another build's
+// Gallery folder, the pack's missions folder, the list, [another build's
 // Seapower-Scripts.dll].
 // Showing a picture needs the engine's native library: not run here.
 static class NationLoadingTests
@@ -93,9 +93,9 @@ static class NationLoadingTests
     }
 
     // The shipped list, read by the runtime's own reader, against the Gallery.
-    static Dictionary<string, List<string>> Shipped(string gallery)
+    static Dictionary<string, List<string>> Shipped(string gallery, string list)
     {
-        string text = File.ReadAllText(Path.Combine(gallery, NationLoadingRules.List));
+        string text = File.ReadAllText(list);
         var pools = NationLoadingRules.Parse(text);
         int rows = text.Split('\n').Count(l => l.Trim().Length > 0 && l[0] != '#');
         Check(pools.Values.Sum(p => p.Count) == rows && rows >= 300, "every line of the shipped list is a photograph: " + rows);
@@ -243,11 +243,11 @@ static class NationLoadingTests
             };
             Rules();
             Options(args[2]);
-            string other = args.Length > 5 ? args[5] : null;
+            string other = args.Length > 6 ? args[6] : null;
             int members = Members(flat, args[1], other);
             var rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
             var game = Assembly.LoadFrom(Path.Combine(flat, "Seapower-Scripts.dll"));
-            var pools = Shipped(args[3]);
+            var pools = Shipped(args[3], args[5]);
             int photographs = pools.Values.Sum(p => p.Count), nations = pools.Count;
             int missions = Missions(rt, args[4], pools);
             Hooks(rt, game, flat);

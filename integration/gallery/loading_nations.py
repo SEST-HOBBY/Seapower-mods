@@ -7,8 +7,10 @@
 Owner, 31 Dec 2026: loading screens that follow the nation of the campaign or
 scenario being loaded, made from the real photographs MNO already has. The
 Runtime's NationLoading shows one of a nation's photographs while a mission of
-that nation loads; this writes the list it reads, Gallery/loading_nations.tsv
-(nation, picture), in the Gallery pack. No picture is
+that nation loads; this writes the list it reads (nation, picture) beside
+this tool. The release that takes the feature in ships it as
+Gallery/loading_nations.tsv (the pack folder itself is rebuilt from source/ by
+build_patch.py, so a file written there would not last). No picture is
 added: every one is a file the Gallery already ships and credits in
 Gallery/PHOTO_CREDITS.txt.
 
@@ -35,9 +37,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 GALLERY = HERE / "SEST_Gallery" / "Gallery"
-# The Gallery pack's copy. tools/consolidate_packs.py carries it into the built
-# pack (integration/dist) with the rest of the Gallery at the next release.
-OUTPUTS = [GALLERY / "loading_nations.tsv"]
+# Kept beside the tool: build_patch.py rebuilds the pack folder from source/.
+# The release that takes the feature in ships it as Gallery/loading_nations.tsv.
+OUTPUTS = [HERE / "loading_nations.tsv"]
 MIN_WIDTH, MIN_SHAPE, MAX_SHAPE = 1280, 1.25, 2.15
 
 RULES = {

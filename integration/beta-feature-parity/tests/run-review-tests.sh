@@ -362,7 +362,7 @@ run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixe
 run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/gco_commanders" "$root/integration/dist/SEST_Integration/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run loading-screens-by-nation mono "$out/NationLoadingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
-    "$root/integration/gallery/SEST_Gallery/Gallery" "$root/integration/dist/SEST_Integration/missions" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+    "$root/integration/gallery/SEST_Gallery/Gallery" "$root/integration/dist/SEST_Integration/missions" "$root/integration/gallery/loading_nations.tsv" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"

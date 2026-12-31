@@ -1,6 +1,6 @@
 """Loading screens that follow the player's nation (NationLoading.cs).
 
-The list the Runtime reads, Gallery/loading_nations.tsv, is written by
+The list the Runtime reads, loading_nations.tsv, is written by
 integration/gallery/loading_nations.py from the Gallery's own catalogue: this
 holds the committed lists to what the tool writes, the hand verdicts to
 photographs the catalogue has, every listed picture to a credited photograph
