@@ -132,7 +132,7 @@ year	what	units	source	words in the source
 2003	in service	eu_ef2000_fgr4 eu_ef2000_fgr4_late	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1393333020	On 4 August 2003, the German Air Force accepted its first series production Eurofighter
 2006	in service	ger_nh90_tth	https://en.wikipedia.org/w/index.php?title=NHIndustries_NH90&oldid=1390402054	three serial production NH90s were delivered to the army in December 2006
 2014	in service	ger_a400m_airdroop-para ger_a400m_tankers	https://en.wikipedia.org/w/index.php?title=Airbus_A400M_Atlas&oldid=1393468164	53 December 2014
-2034	planned	rnn_ssk_orka	https://en.wikipedia.org/w/index.php?title=Orka-class_submarine&oldid=1387546135	built_range = 2027 - in_service_range = in_commission_range = 2034+ total_ships_building = total_ships_planned = 4
+2034	planned	rnn_ssk_orka rnn_ssk_orka_vls	https://en.wikipedia.org/w/index.php?title=Orka-class_submarine&oldid=1387546135	built_range = 2027 - in_service_range = in_commission_range = 2034+ total_ships_building = total_ships_planned = 4
 2010	delivered	nl_nh90 nl_nh90_tth	https://en.wikipedia.org/w/index.php?title=NHIndustries_NH90&oldid=1390402054	In April 2010, the Royal Netherlands Navy was the first customer to receive the Navy's NH90 NFH variant
 1978	type in service	nl_sea_lynx nl_sea_lynx_D	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	AgustaWestland designer = first_flight = 21 March 1971 introduction = 1978
 2020	delivered	otan_a330_mrtt	https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-delivers-first-a330-mrtt-to-nato-multinational-multi-role	Airbus delivers the first A330 MRTT to the NATO Multinational MRTT Fleet, 29 June 2020
@@ -268,3 +268,6 @@ year	what	units	source	words in the source
 1956	type in service	wp_tu-95_bearg	https://en.wikipedia.org/w/index.php?title=Tupolev_Tu-95&oldid=1391138889	design_group = Tupolev first_flight = 1952 11 12 df=yes introduction = 1956
 1968	type in service	irh_bell-212 iriaa_bell-212 irinavy_bell-212	https://en.wikipedia.org/w/index.php?title=Bell_212&oldid=1384633696	manufacturer= Bell Helicopter designer= first_flight= 1968 introduction= 1968 retired= status= Production completed primary_user=
 2025	delivered	ind_a400m_airdroop-para ind_a400m_tankers	https://en.wikipedia.org/w/index.php?title=Airbus_A400M_Atlas&oldid=1393468164	2 November 2025
+1998	in service	rnn_lpd_rotterdam rnn_lpd_rotterdam_old	https://en.wikipedia.org/w/index.php?title=Rotterdam-class_landing_platform_dock&oldid=1387488984	HNLMS Rotterdam was commissioned in 1998 and HNLMS Johan de Witt in 2007.
+2007	in service	rnn_lpd_johan rnn_lpd_johan_old	https://en.wikipedia.org/w/index.php?title=Rotterdam-class_landing_platform_dock&oldid=1387488984	HNLMS Rotterdam was commissioned in 1998 and HNLMS Johan de Witt in 2007.
+2024	planned	rnn_uav_skeldar	https://en.wikipedia.org/w/index.php?title=UMS_Skeldar_V-200&oldid=1372875365	The Royal Netherlands Navy and Belgian Navy will use the V-200 on their future MCMV's (mine countermeasure vessels), of which the first will be operational in 2024.

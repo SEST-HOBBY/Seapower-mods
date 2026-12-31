@@ -86,7 +86,7 @@ static class TaskForcePortraitTests
             all.Add(Tuple.Create((string)get("Navy"), (string)get("File"), (bool)get("Woman")));
         }
         var womenOf = (IDictionary)manifest.GetType().GetField("Women", All).GetValue(manifest);
-        Check(all.Count >= 300, "the pack's manifest lists its faces: " + all.Count);
+        Check(all.Count >= 280, "the pack's manifest lists its faces: " + all.Count);   // 299 since five navies have real photographs (31 Dec 2026)
         var navies = new HashSet<string>(all.Select(f => f.Item1));
         foreach (string nation in TaskForcePortraitRules.Nations)
             Check(navies.Contains(TaskForcePortraitRules.NavyOf(nation)), nation + "'s navy " + TaskForcePortraitRules.NavyOf(nation) + " has faces in the manifest");

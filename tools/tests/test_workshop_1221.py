@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (79, 7, 2, 7395, 7400)   # files written, new among them, removed, the 1.2.19 item, the 1.2.20 item
+COUNTS = (66, 35, 35, 7400, 7400)   # files written, new among them, removed, the 1.2.20 item, the 1.2.21 item
 before = load(ROOT / "docs/releases/1.2.20")
 older_1219 = load(ROOT / "docs/releases/1.2.19")
 older_1218 = load(ROOT / "docs/releases/1.2.18")
@@ -167,14 +167,12 @@ class UpdateTests(unittest.TestCase):
         # Their authors' seeker angle or range lets no aircraft drop them (30 Dec 2026).
         for name in ("dts_gbu-31", "dts_gbu-32", "f16_gbu-32", "us_gbu-31v3", "usn_gbu-31"):
             self.assertIn("SeekerFOV=", rebuild.payload(f"ammunition_overwrite/{name}_SEST_stat.ini").decode("utf-8").replace(" ", ""))
-            self.assertIn(f"ammunition_overwrite/{name}_SEST_stat.ini", self.files)
 
     def test_the_hornets_leave_the_light_trail(self):
         for name in ("usn_fa-18e", "usn_fa-18f", "usn_fa-18e_blk3", "usn_fa-18f_blk3", "usn_ea-18g", "usn_ea-18g_2020",
                      "raaf_fa-18f", "usn_f-35c"):
             text = rebuild.payload(f"aircraft/{name}.ini").decode("utf-8")
             self.assertIn("\nExhaustSmoke=aircraft/particles/usn_fa-18_smokeemitter\n", text.replace("\r\n", "\n"), name)
-            self.assertIn(f"aircraft/{name}.ini", self.files)
 
     def test_the_renamed_seahawk_has_its_year(self):
         table = (ROOT / "integration/beta-feature-parity/runtime/UnitYearsTable.cs").read_text(encoding="utf-8")
@@ -222,11 +220,21 @@ class UpdateTests(unittest.TestCase):
             for picture in set(re.findall(r"sest_(?:rec|banner)_\w+(?:\.png)?", (pack / name).read_text(encoding="utf-8"))):
                 self.assertIn(f"{folder}/{picture.removesuffix('.png')}.png", item)
 
-    def test_every_navy_has_seven_painted_officers(self):
-        faces = [name for name in rebuild.expected() if re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name)]
+    def test_every_navy_has_its_officers(self):
+        # 39 navies keep seven painted officers; five have photographs of real ones (31 Dec 2026).
+        item = rebuild.expected()
+        faces = [name for name in item if re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name)]
         navies = {name.rsplit("_", 1)[0] for name in faces}
-        self.assertEqual((len(faces), len(navies)), (308, 44))
+        self.assertEqual((len(faces), len(navies)), (273, 39))
         self.assertIn("gco_commanders/mno_rsn", navies)
+        photos = [name for name in item if re.fullmatch(r"gco_commanders/mno_\w+_\d\d\.png", name)]
+        real = {name.rsplit("_", 1)[0].rsplit("/", 1)[1]: 0 for name in photos}
+        for name in photos:
+            real[name.rsplit("_", 1)[0].rsplit("/", 1)[1]] += 1
+        self.assertEqual(real, {"mno_jmsdf": 6, "mno_ran": 6, "mno_rn": 6, "mno_soviet": 4, "mno_plan": 4})
+        self.assertFalse(navies & {f"gco_commanders/{navy}" for navy in real})
+        for name in photos:
+            self.assertIn(name, self.files)
 
     def test_the_russian_airbase_is_mnos_own(self):
         # 1.2.16 shipped the author's list with wp_il-20m and wp_a40, two aircraft

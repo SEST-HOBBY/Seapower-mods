@@ -4,7 +4,7 @@ Modern Naval Operations 1.2.21 | Old GCO saves load again, loading screens by na
 - Loading screens follow your nation: a mission, a GCO battle or a saved game loads with a real photo of the navy you play. NationLoadingScreens=0 turns it off.
 - Strike planner (Ctrl+F8): a ship with two targets for the same weapon no longer counts one launch for both orders. An aircraft that is still guiding its weapon stays until the weapon has arrived when you change or clear the plan. A plan that is closed and not started no longer asks the game for ranges, which was felt at battle speed.
 - GCO: a new FLEET choice on the start page, off unless you take it. With a fixed fleet no warship of 1,000 t or more is built during the war, and every ship the enemy sends out is one he began with: a ship sunk stays sunk. WorldFixedFleet=0 in plugins\sest_runtime.ini takes the choice away.
-- GCO commanders: Japan, Australia, the United Kingdom, Russia and China have photographs of real officers among their faces (26 in all).
+- GCO commanders: Japan, Australia, the United Kingdom, Russia and China have photographs of real officers (26 in all) in place of their painted faces.
 - GCO's tutorial: clearer wording in the lessons.
 - Euromod Modern Dutch Navy's update of 30 December is taken in.
 - What to do: nothing. The mods, the load order and MNO Loader are the same.

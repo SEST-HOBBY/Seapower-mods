@@ -1,0 +1,576 @@
+{
+ "_comment": "MNO 1.2.21 as an update of the published MNO 1.2.20 Workshop item 3849057685. files: what 1.2.21 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.20 bytes of the ones replaced or removed.",
+ "format": 4,
+ "release": "1.2.21",
+ "item": "3849057685",
+ "over": "1.2.20",
+ "files": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "0f2a2d814d3e006175447fda0e0d5a931c549f767d10af177ca32920217d1671"
+  },
+  {
+   "path": "CREDITS.txt",
+   "sha256": "9630c5b52df445ee712c9e36a2622fed337c7b0795df7a3f9343208c1b5920a1"
+  },
+  {
+   "path": "CROSS-DECK.txt",
+   "sha256": "28e8bbff704c952a6c33d921c9b0d5ce7fe2d2b9cf8a17f3a34528ac6734a715"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "f3a535b16164fbceec07ccb1f6dfe847156a64cafcfe63dd2ccdfc1304e8bcd1"
+  },
+  {
+   "path": "Gallery/loading_nations.tsv",
+   "sha256": "eb549844ad1e339df035d8c7d1959f6dfb2cbfb2e9c2fa57d58c602f62255c8a"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "6312eef9cf61b9cb455ddd1fc4fbde7906ab5353d37770c5f549219259f9679a"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "ac466f118dd1a425d4c333a97ddcd0b2c62273b436555a54681280928b3b97a2"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "d20745f876f2501f6f78c0fc32793488ce7e3192ab7af689fc7384334a70c4ad"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "3513b4aedcf2bf7a8c096bc2ee1caea257fe4cd1664fe27f62c0f5f8bac6cc99"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "4d6561f52a93d321c809dc2bb0a5dadd1ac2d9280a543d8cf764a8b490e8a1e4"
+  },
+  {
+   "path": "ammunition_overwrite/anti_ship_missiles_UNREPPool_SEST.ini",
+   "sha256": "25298309bf9a2f49fed4f4aa45da20b3584729c6514dbc5ef5931e598945d631"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "044256eb03418a74624358a2fc935d45d576adf4cb219739fb1f2e6204677fae"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+   "sha256": "e6d995ac2471727616710da8949ad9b0199da46f7d58b2863c43acf7449be80c"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "36d295150316736a231cbec69a23e3d2dbd6cd0ddd27ede1bfdcc0c51990042d"
+  },
+  {
+   "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
+   "sha256": "c791a3e74a0f0f37ff878ea35549c796c13a47961dd3d369f86d484b1865faab"
+  },
+  {
+   "path": "gco_commanders/manifest.json",
+   "sha256": "170ec967f7a819d43ed496a272925123e69f97551ed8c8060dc6f0cea737d944"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_01.png",
+   "sha256": "a13d3c7c82cdfcb9b5be712bb199aa0b8282ce4217498d423ee976b1d6f8b4e8"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_02.png",
+   "sha256": "e5c65dd5f388ce51c18672ada101c5c282075735d20697730d3020ee0c06142c"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_03.png",
+   "sha256": "9e5cf7bd84d85f71a5de220c5f5c1e04ef3bdc87892c178a407f8ed5bc1c983b"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_04.png",
+   "sha256": "d3d83de3f64f283317d4e3de1b94c611e2231c06df59f1508c422b54a28e495f"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_05.png",
+   "sha256": "da9685e858323952fb03dd82affe0171f2b53860b1466a378d4778a0e0ec728d"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_06.png",
+   "sha256": "569b5ee867b1ec0f81c8aaf44ff3e175b7a3687beb09252b3012576d7f3c53b7"
+  },
+  {
+   "path": "gco_commanders/mno_plan_01.png",
+   "sha256": "5147d8de04565794738ec500f2e3dd407b773e5b07d54fc8e27a17dfd78994b3"
+  },
+  {
+   "path": "gco_commanders/mno_plan_02.png",
+   "sha256": "5f5dc1481c2a454b6b41f251d3dbcd3963036cb12b0fc728aa70187643d04181"
+  },
+  {
+   "path": "gco_commanders/mno_plan_03.png",
+   "sha256": "5a015530d92112d7d09709adc9afca6bf1ad028ff280fe8532d62da69ca97b47"
+  },
+  {
+   "path": "gco_commanders/mno_plan_04.png",
+   "sha256": "74bbc167b1a2fb909f14066e2e75f0338d386c21a1731ee4e784295361fed485"
+  },
+  {
+   "path": "gco_commanders/mno_ran_01.png",
+   "sha256": "a71742c0382e4e5ee8a5eb418afde75c35e1bbfba4b518347cb9b75ecdea01e7"
+  },
+  {
+   "path": "gco_commanders/mno_ran_02.png",
+   "sha256": "9f7c4617075716014b0656e7c1689c38ad9b4e78c9b03462a9b6d2823ffbbb97"
+  },
+  {
+   "path": "gco_commanders/mno_ran_03.png",
+   "sha256": "a6a38b76cf98411c667283280a9ed2672942b9d9c0175541419033cec1bcc68d"
+  },
+  {
+   "path": "gco_commanders/mno_ran_04.png",
+   "sha256": "629d3cfeca8a26bdaaed8be341082997d7787163633aeb98011260b6fece5656"
+  },
+  {
+   "path": "gco_commanders/mno_ran_05.png",
+   "sha256": "49865c419d32de34b8050ca8a5b85932d703f767aed6310297c3404bd534a76b"
+  },
+  {
+   "path": "gco_commanders/mno_ran_06.png",
+   "sha256": "8e33a5324d2cc0cf845b50a3d8d6be5d63f29b31c991404bdcbfe804ba8ee79f"
+  },
+  {
+   "path": "gco_commanders/mno_rn_01.png",
+   "sha256": "376f00630ccc4d01af6fcd40d0cefb97808981afd7ea5943958ec487f2f01d1b"
+  },
+  {
+   "path": "gco_commanders/mno_rn_02.png",
+   "sha256": "952362ab82292586193060b130444441efddb0ad9f0c1e192a952b6b66634267"
+  },
+  {
+   "path": "gco_commanders/mno_rn_03.png",
+   "sha256": "6d6509881f76ef9c63c82f26f7d9637b6d008b34b556ce1680beed34bf8723e1"
+  },
+  {
+   "path": "gco_commanders/mno_rn_04.png",
+   "sha256": "76dc945ca26e0978f6986139afcc42105cb4513bb01c6fc0f6a1ab7c9f60d83e"
+  },
+  {
+   "path": "gco_commanders/mno_rn_05.png",
+   "sha256": "89b8cdbc74cc79a50b3ee4c78f8a9d319de9375784fcba42772fdbefd09cf087"
+  },
+  {
+   "path": "gco_commanders/mno_rn_06.png",
+   "sha256": "c47708276a4ac4e1546969f288b06fc4e4d038b0eef54fd6ade8c39faccdfa14"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_01.png",
+   "sha256": "8aae7ef884a4c4bc8d67a195527124175415e57204f53dd415fe6637698e1b78"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_03.png",
+   "sha256": "205c17bcbc8c31e96b8ec0e2d26972901f6253cd5fd0b53b478c4766c7001370"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_04.png",
+   "sha256": "e2ee66df69e22d18f01b4695f4477411ce9435671f79cf192ecd2aef0851bd9b"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_05.png",
+   "sha256": "7cf847725b1fe5585f018c479ac1750fbf8c2341875ecb1975a25cba534a57b6"
+  },
+  {
+   "path": "language_en/vessel_names.ini",
+   "sha256": "e7c3a9b092cd2750159c6b652934e8ba84c13ae55044b7769aa8e95628fa2844"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "a0d4f6e291703ac30e5c8070769645150467e5e4dad0a98470ee5fda1c279d7c"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
+   "sha256": "ab7303a398a2872e1fed9f3223f0f3c8a3829a8ddcd6c695b0b26c20aeba6208"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "45c4f8d752cd2aeac6a8820e37b041bad5b25e787cb9ea7d949d67ef83d88234"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "e45f60b4fe9beaabeb99ec0d529767cfce2a415595d3c33bba3adaddb57144ec"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "bff6577d6598686a1bfbcd31bcf738d9278a188a7d7dac97ee7af481b4e9512f"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "cd6749cd58ea399615e291797883b996d922f411dec82b3cafb67dfe5ae0e3f0"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "3557487ff5e34a38df1256359b8fb24f8ca5167f5826393dabb101604f69164b"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "80fb7d4376e1eee7e4504bf4c53b2ab56b51f99ade9675439024eae80da3c8d3"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "defb9cc21e54599ddec3b530bb0c5f78b4fb616c830137c164a97a98265536c2"
+  },
+  {
+   "path": "systems/sest_vessel_costs.ini",
+   "sha256": "4863288aeb94a78a91255b432e73126f36484e08e6cd4fd5b131ddf1745cdbef"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "7580b7fa72e9b2d01c1dbbf6123d66964d819cd134f25f5ff7500cb3e7433899"
+  },
+  {
+   "path": "vessels/rnn_ddg_zeven.ini",
+   "sha256": "6c15d1c44cdc7acc1e10412003618532b75c7888b7063ff69204f1de061cc8cc"
+  },
+  {
+   "path": "vessels/rnn_ddg_zeven_2024.ini",
+   "sha256": "369e0c64cc65ed7c6e1b50dfc332121c537cfd1fecc0823c01f8a4d0193e8ac7"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ao_karel_Reload_SEST.ini",
+   "sha256": "a077dccbe334dbec6b67abd245a0ca4c7983fa45171c7e665966bcf243dd8fd8"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ddg_zeven_mlu_Reload_SEST.ini",
+   "sha256": "8129ecf2f48a57c902ced0552f7e27cb9b0ce0db9efd01ac5b652094348f942c"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ffg_karel_CrossDeck_SEST.ini",
+   "sha256": "c8215fdac0e15d205d37b3473b4a1ce792ded4d04ab77362b54766d0eaed82b2"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ffg_karel_eol_CrossDeck_SEST.ini",
+   "sha256": "f176cf90bb2e1e7b7e8b922c97a50df0d8af307308f17ebdf6f786dcca6b3a12"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ffg_karel_mlu_CrossDeck_SEST.ini",
+   "sha256": "822f208e0df36eb6fc23e5fe86943b10c52f4d765ab0c4cbb494e6fb7330481a"
+  },
+  {
+   "path": "vessels_overwrite/rnn_lpd_johan_Reload_SEST.ini",
+   "sha256": "6b16fa41d4587d5b2da36904cee9ff169856c9c939479f6ee2d7a1ba77fed8fa"
+  },
+  {
+   "path": "vessels_overwrite/rnn_lpd_johan_old_Reload_SEST.ini",
+   "sha256": "f095ae356bc91d5b3fa00ca383507f5849a1b1f59ac3fecef03324a9c6cd3c28"
+  },
+  {
+   "path": "vessels_overwrite/rnn_lpd_rotterdam_Reload_SEST.ini",
+   "sha256": "d3e569a8f0d6a77f09c11ae3fbe9508b2dbbb475731f9314529e06211fe90c74"
+  },
+  {
+   "path": "vessels_overwrite/rnn_lpd_rotterdam_old_Reload_SEST.ini",
+   "sha256": "457cca532bfd031ba7c5efebd664764f623afa28b9b3bd45e8afa5629215b024"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ssk_orka_vls_Reload_SEST.ini",
+   "sha256": "87faec17fc41cecc51d7a08d7dab5b00d2563d07daa99753769ca0f85aec8ee5"
+  }
+ ],
+ "delete": [
+  "gco_commanders/mno_jmsdf_01.jpg",
+  "gco_commanders/mno_jmsdf_02.jpg",
+  "gco_commanders/mno_jmsdf_03.jpg",
+  "gco_commanders/mno_jmsdf_04.jpg",
+  "gco_commanders/mno_jmsdf_05.jpg",
+  "gco_commanders/mno_jmsdf_06.jpg",
+  "gco_commanders/mno_jmsdf_07.jpg",
+  "gco_commanders/mno_plan_01.jpg",
+  "gco_commanders/mno_plan_02.jpg",
+  "gco_commanders/mno_plan_03.jpg",
+  "gco_commanders/mno_plan_04.jpg",
+  "gco_commanders/mno_plan_05.jpg",
+  "gco_commanders/mno_plan_06.jpg",
+  "gco_commanders/mno_plan_07.jpg",
+  "gco_commanders/mno_ran_01.jpg",
+  "gco_commanders/mno_ran_02.jpg",
+  "gco_commanders/mno_ran_03.jpg",
+  "gco_commanders/mno_ran_04.jpg",
+  "gco_commanders/mno_ran_05.jpg",
+  "gco_commanders/mno_ran_06.jpg",
+  "gco_commanders/mno_ran_07.jpg",
+  "gco_commanders/mno_rn_01.jpg",
+  "gco_commanders/mno_rn_02.jpg",
+  "gco_commanders/mno_rn_03.jpg",
+  "gco_commanders/mno_rn_04.jpg",
+  "gco_commanders/mno_rn_05.jpg",
+  "gco_commanders/mno_rn_06.jpg",
+  "gco_commanders/mno_rn_07.jpg",
+  "gco_commanders/mno_soviet_01.jpg",
+  "gco_commanders/mno_soviet_02.jpg",
+  "gco_commanders/mno_soviet_03.jpg",
+  "gco_commanders/mno_soviet_04.jpg",
+  "gco_commanders/mno_soviet_05.jpg",
+  "gco_commanders/mno_soviet_06.jpg",
+  "gco_commanders/mno_soviet_07.jpg"
+ ],
+ "baseline": [
+  {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "9b0390742bdf217e9bc0fbcaf41541c2a574be1ae8da369fb32d737710c97a1d"
+  },
+  {
+   "path": "CREDITS.txt",
+   "sha256": "c9f7accbba8ac896ed517bf511af7db8faf2d985b36a1d8bdf5af7f6cc494318"
+  },
+  {
+   "path": "CROSS-DECK.txt",
+   "sha256": "839c9c422994a98661d6efcd672755ded5aa81e83ff31afa1e8f4c20b596a1f7"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "8ffe171bc04de1e8e1a7f3b0e2c1f3847000cb2d779df2c7d960e807b9245cb1"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "bff95b35ee3bb89e295278ee2331684109fec932606ef053509a7ff4264628a4"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "0b90c318cd7eeab9e7f6311532afad772a80f009942a5a4bdd40ee543124b69a"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "34b9cb781fecc039011112efd20218bfdaf6cdeee87b2197f3a1cb23dc499e80"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "65be7910838aeb7c1a320197e409edd2560a148f57856062f9f364f12098cc66"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "cca9c24d21ae43c3a79040eeee8fe5ecf117fb19e5c1e43d61258d2280f10d56"
+  },
+  {
+   "path": "ammunition_overwrite/anti_ship_missiles_UNREPPool_SEST.ini",
+   "sha256": "d9b52bef8ee6282f35869766f79d7a076d5227ce51d90b184f7af7d6359384ee"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "02341711bb5479e0b18615dadfe7ceab0c3a719b2a26540ab21e46897fc19585"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+   "sha256": "ee8c6b3f7d6e0b1a613267d2f8f32f45b1accd83fc13ade2a967c7230c3976e3"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "6275c1ac1e0965a5a145acc4253058c92848a30f5641e864ce6e1857eb5089b6"
+  },
+  {
+   "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
+   "sha256": "2c684aefcfca99c736324cb0916675c7c5623a1894ac5cafec9c0f5bbc5e39f9"
+  },
+  {
+   "path": "gco_commanders/manifest.json",
+   "sha256": "f6fb239c9c04673e4794a045bd8e0cfad3aa82083cd93ca4d2e115c88fc0bfa3"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_01.jpg",
+   "sha256": "2dc18f16791a727fc733bf1695a1afbba084a20db81c1e88bb44a15d6d004222"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_02.jpg",
+   "sha256": "24da0f991750d8b93db2522d338006056b3b3729976847f7b7bb5368a953d275"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_03.jpg",
+   "sha256": "88d4e9768d29b2976fa765183bfb6b9d637b6183b2bd9825e1eebb578f85f223"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_04.jpg",
+   "sha256": "64c2d2434b6824ad63537ff59f367f5b1099eeb163c63786e70818f6bc6e6628"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_05.jpg",
+   "sha256": "70d87568e6df2ce4f8a7af31a2eebad77eddf422d34d37f4b8b17dd0362a8209"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_06.jpg",
+   "sha256": "6bcb1d3f98ec6030a7a09defeb5266ac8ebf3ff3e992ff385480a2c3a216ca6e"
+  },
+  {
+   "path": "gco_commanders/mno_jmsdf_07.jpg",
+   "sha256": "26b0500ae8401d6ca132caec5211d2d4ee188ed3a21a4e92e3bd1c18650840e3"
+  },
+  {
+   "path": "gco_commanders/mno_plan_01.jpg",
+   "sha256": "a4713222310d3566ba28fa7ce313765c67823c7ef6961bb0d28d0525be3ea9bb"
+  },
+  {
+   "path": "gco_commanders/mno_plan_02.jpg",
+   "sha256": "53e904219a916e64f2c8ad111043fcae5dcd66d857c68e992ad3ae4277a3d16a"
+  },
+  {
+   "path": "gco_commanders/mno_plan_03.jpg",
+   "sha256": "d20d825464584fba60c665a45d360ac71a8ec9f8b1868deb6624163359283b2e"
+  },
+  {
+   "path": "gco_commanders/mno_plan_04.jpg",
+   "sha256": "7d9fe02455a07a44484c20de22cd64d486b8e69496d6f541150b07c0bbb9c357"
+  },
+  {
+   "path": "gco_commanders/mno_plan_05.jpg",
+   "sha256": "4310b43afcc3dd1fc42af6a68c953c3df2f27b12f40c33110d7c7ba88994a04c"
+  },
+  {
+   "path": "gco_commanders/mno_plan_06.jpg",
+   "sha256": "4f5d0c4aeecbb34e207b9bb980932dcb87849db8b3704c651301ecaf55baa2e4"
+  },
+  {
+   "path": "gco_commanders/mno_plan_07.jpg",
+   "sha256": "7f1487ac696c381c59907479011039fdf381ae44df9d2642e9e7e1c96755beb9"
+  },
+  {
+   "path": "gco_commanders/mno_ran_01.jpg",
+   "sha256": "d78438d6a81a7192e0b6fc9b185ec219861e194980007193a4cdcd28312fc877"
+  },
+  {
+   "path": "gco_commanders/mno_ran_02.jpg",
+   "sha256": "5ca4855a8fd8cdb233b8610a04bbc78d51a70ffe593e3d4fce7b43c18aae8d9e"
+  },
+  {
+   "path": "gco_commanders/mno_ran_03.jpg",
+   "sha256": "b4facae95291254e8bb4270cee1e434e461a8ed3d97dd8a790ce11b3ab43989a"
+  },
+  {
+   "path": "gco_commanders/mno_ran_04.jpg",
+   "sha256": "7e2917b919289b7ade43f887101dcdc2d167add45879e1bd9831ecee4f2d69f9"
+  },
+  {
+   "path": "gco_commanders/mno_ran_05.jpg",
+   "sha256": "9d3fc290c9d93d415d8fdf67cd8e78abd638d6bd66c4ee6126a11550cece4539"
+  },
+  {
+   "path": "gco_commanders/mno_ran_06.jpg",
+   "sha256": "7c49cd6a5f9ed1429d48d6a488318d1eae5a7e64c4b41b3e143826a48472447f"
+  },
+  {
+   "path": "gco_commanders/mno_ran_07.jpg",
+   "sha256": "d825d6409cb78339080cff419b7bf0e10851253ea8381733a34d43a6810580fb"
+  },
+  {
+   "path": "gco_commanders/mno_rn_01.jpg",
+   "sha256": "201a3b97bda9d47190a509a792f098466d79833b5cb41e79658b10eaa1f308c6"
+  },
+  {
+   "path": "gco_commanders/mno_rn_02.jpg",
+   "sha256": "43fdb8ac049405c5b2ed7ec8b727e38020e579e8bce6b760075a5bdd38dd6fba"
+  },
+  {
+   "path": "gco_commanders/mno_rn_03.jpg",
+   "sha256": "f74a6ab72458f6626337b17c6ff78e41f647a49b488b81dc2dc76e2a0f46fc32"
+  },
+  {
+   "path": "gco_commanders/mno_rn_04.jpg",
+   "sha256": "79c510719eb5d95f4f7739270ae408694abb21d31d399c2ae37aa0b5f205dfe3"
+  },
+  {
+   "path": "gco_commanders/mno_rn_05.jpg",
+   "sha256": "137e1b969117d2fbe2d63b97d173beef2bc95aac3e5bbedc7d7990820db85eff"
+  },
+  {
+   "path": "gco_commanders/mno_rn_06.jpg",
+   "sha256": "0d066ad47e564f8de8e0aacd393ac637dc80c4e18ead62167de130cc53687f9a"
+  },
+  {
+   "path": "gco_commanders/mno_rn_07.jpg",
+   "sha256": "cbeb93acf5b961e86f4cb5cbb39fc6ddece28dd70f48911d2c15bc2ae86b5c50"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_01.jpg",
+   "sha256": "bcf4f6ad4fe392c1bdc2a368f470e170afac6ded9798980bf113b2ff356951ed"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_02.jpg",
+   "sha256": "0251d982463e1a71c68dd8ecd04b324c7c3250567e3380db0be7f83be9338033"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_03.jpg",
+   "sha256": "051e9be50a6926dc970ef25706a38b710940c0a202154d4faf35e144cdc52794"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_04.jpg",
+   "sha256": "9f6788b3425da4fdc97a258d887e3ea863a862656ea7e4da924badd1ad627fd0"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_05.jpg",
+   "sha256": "eacd8c09117d69213057baacdee06a56e9bbea1650563644649e976490892b48"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_06.jpg",
+   "sha256": "a04c76905f38e5a804c2761829fa0a7c93b5becde40c9aaa893437c9397b1ceb"
+  },
+  {
+   "path": "gco_commanders/mno_soviet_07.jpg",
+   "sha256": "75036e3453212aedbab72c3559379cf68ddf69769e1bf854f89accdea7fe8a9e"
+  },
+  {
+   "path": "language_en/vessel_names.ini",
+   "sha256": "abb0f147cb389069e6f842b7819c9ba4501c51776b16f0b668c06616d482f332"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "6e09618266b56de074495ab80d808633acd1be8b63eaba3bd06ab7c335a129e7"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
+   "sha256": "9fc7b7b891dcf631f3146d183a50c16e1a5f6f245ac2d4dd9b7616b5adbf3f62"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "96fb6b0c0dd8690bc04bc43fec150887f50d0f66aeed5b474907ac04aa9963c6"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "25118a54cb0562b9acf442d6c7dc05f9e822efa6fea5667e4c2d866c82b8aefc"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "866e4983579b57d3c598d29fafdaa45b8bdeaef71ab531f828a8cf9c629617ff"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "7a41f86cf636e263d08f1ec5db25820e710c4ee9d2bac8d10c604bee4de01320"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "279c3128bb99594f94f82e5e755f8b149cdbc30acb9482af847897070363881a"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "26e74bb056829c9e1347f7a6fe4fca00cf58af0be89333fa70a4071f66de624d"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "ef07a2ef97333b9988bcfa15ea78438b63f27dfeeaa36091791ad099140bc364"
+  },
+  {
+   "path": "systems/sest_vessel_costs.ini",
+   "sha256": "eae1afe9121dae3d2d3574744f7268c1d949fb480f54d743859b08c0bff08bc0"
+  },
+  {
+   "path": "systems/sest_weapon_costs.ini",
+   "sha256": "d88be64f4fa077a745d334f0aea853720b63c80d2a5b3ee40bc981b704974fdb"
+  },
+  {
+   "path": "vessels/rnn_ddg_zeven.ini",
+   "sha256": "32c0e4b05116967b3ebc34562b17fdf96e388be40ce8eda36e142fe5a920676f"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ddg_zeven_mlu_Reload_SEST.ini",
+   "sha256": "87d9ce338676c17a8cac8a40cfeea60dc005a78b862e07798f8a0f5b48e43eab"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ffg_karel_eol_CrossDeck_SEST.ini",
+   "sha256": "3e88b02d0900c69d0794d44e35c857e639b3c9a697ba418ed054ba8c759c4395"
+  },
+  {
+   "path": "vessels_overwrite/rnn_ffg_karel_mlu_CrossDeck_SEST.ini",
+   "sha256": "fd4dcc357b5ca6bb80fe76e485ce30289f6df9548b6e4e77256ba26b3e68467b"
+  }
+ ]
+}

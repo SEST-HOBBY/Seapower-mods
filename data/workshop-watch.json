@@ -16349,8 +16349,36 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "vessels/rnn_ao_den_helder": {
+   "unit": "rnn_ao_den_helder",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/rnn_ao_karel": {
+   "unit": "rnn_ao_karel",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rnn_ao_karel_Reload_SEST.ini"
+   ]
+  },
   "vessels/rnn_ddg_zeven": {
    "unit": "rnn_ddg_zeven",
+   "supplier": "3444379330",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/rnn_ddg_zeven_2024": {
+   "unit": "rnn_ddg_zeven_2024",
    "supplier": "3444379330",
    "mno_copy": true,
    "uses": 1,
@@ -16378,14 +16406,23 @@
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
    ]
   },
+  "vessels/rnn_ffg_hol_mlu": {
+   "unit": "rnn_ffg_hol_mlu",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "vessels/rnn_ffg_karel": {
    "unit": "rnn_ffg_karel",
    "supplier": "3444379330",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/rnn_ffg_karel_Reload_SEST.ini"
+    "vessels_overwrite/rnn_ffg_karel_CrossDeck_SEST.ini"
    ]
   },
   "vessels/rnn_ffg_karel_eol": {
@@ -16418,6 +16455,55 @@
     "vessels_overwrite/rnn_ffg_Van_Galen_Reload_SEST.ini"
    ]
   },
+  "vessels/rnn_lpd_johan": {
+   "unit": "rnn_lpd_johan",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rnn_lpd_johan_Reload_SEST.ini"
+   ]
+  },
+  "vessels/rnn_lpd_johan_old": {
+   "unit": "rnn_lpd_johan_old",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rnn_lpd_johan_old_Reload_SEST.ini"
+   ]
+  },
+  "vessels/rnn_lpd_rotterdam": {
+   "unit": "rnn_lpd_rotterdam",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rnn_lpd_rotterdam_Reload_SEST.ini"
+   ]
+  },
+  "vessels/rnn_lpd_rotterdam_old": {
+   "unit": "rnn_lpd_rotterdam_old",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rnn_lpd_rotterdam_old_Reload_SEST.ini"
+   ]
+  },
+  "vessels/rnn_mcm_alkmaar": {
+   "unit": "rnn_mcm_alkmaar",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "vessels/rnn_mcm_city": {
    "unit": "rnn_mcm_city",
    "supplier": "3444379330",
@@ -16429,6 +16515,25 @@
   },
   "vessels/rnn_ssk_orka": {
    "unit": "rnn_ssk_orka",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/rnn_ssk_orka_vls": {
+   "unit": "rnn_ssk_orka_vls",
+   "supplier": "3444379330",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/rnn_ssk_orka_vls_Reload_SEST.ini"
+   ]
+  },
+  "aircraft/rnn_uav_skeldar": {
+   "unit": "rnn_uav_skeldar",
    "supplier": "3444379330",
    "mno_copy": false,
    "uses": 1,
@@ -21423,8 +21528,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3751,
-  "units_from_required_items": 2130,
+  "units_named": 3768,
+  "units_from_required_items": 2141,
   "names_that_are_not_units": 212,
   "suppliers": 192
  },

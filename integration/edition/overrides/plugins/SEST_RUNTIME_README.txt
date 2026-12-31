@@ -21,7 +21,7 @@ still guiding its weapon turned back to its old route when you added a unit to t
 cleared the plan or took its line out; it now stays until the weapon has arrived. A plan that
 is closed and not started no longer asks the game for ranges.
 GCO commanders: Japan, Australia, the United Kingdom, Russia and China have photographs of
-real officers among their faces (26 in all).
+real officers (26 in all) in place of their painted faces.
 GCO's tutorial: clearer wording in the lessons.
 Euromod Modern Dutch Navy's update of 30 December: the De Zeven Provincien class shows her
 author's new model again (MNO's rearming copy was the old file), the helicopter lists of the
