@@ -102,7 +102,7 @@ static class TaskForcePortraitTests
         foreach (string nation in offered)
         {
             var pool = TaskForcePortraitRules.Pool(all, nation);
-            Check(pool.Count >= 5, "a commander of " + nation + " has faces to choose from: " + pool.Count);
+            Check(pool.Count >= 4, "a commander of " + nation + " has faces to choose from: " + pool.Count);
             foreach (var face in pool) Check(File.Exists(Path.Combine(folder, face.File)), face.File + " is in the pack");
             Check(TaskForcePortraitRules.First(pool, "Any Name") >= 0, nation + " shows a face before any is chosen");
             if (pool.Any(f => f.Woman)) Check(womenOf.Contains(TaskForcePortraitRules.NavyOf(nation)), nation + "'s women's faces have women's names");

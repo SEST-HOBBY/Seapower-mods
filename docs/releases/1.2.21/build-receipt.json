@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "cd6749cd58ea399615e291797883b996d922f411dec82b3cafb67dfe5ae0e3f0",
-    "SEST.ContactsFix.dll": "e45f60b4fe9beaabeb99ec0d529767cfce2a415595d3c33bba3adaddb57144ec",
-    "SEST.IdentifyDataPaths.dll": "bff6577d6598686a1bfbcd31bcf738d9278a188a7d7dac97ee7af481b4e9512f"
+    "SEST.RuntimeFixes.dll": "884fa6fcd3b1d84f081a362001d4ec839d94edafa0ccda7f31e14eac57c7ec0a",
+    "SEST.ContactsFix.dll": "7d726dcce7dc3265b46c45f18ee62c63d2f01cdcbf6e5ac0d6c45f91b812f17d",
+    "SEST.IdentifyDataPaths.dll": "249872e06f680ea2b93ed15c4ad82a60a2202583f1cfebd2149739efd8f6c565"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -254,7 +254,7 @@
     "integration/beta-feature-parity/runtime/UnitRules.cs": "31082672642aaeba236644ec34cd137d8860ec92b710015c49fec1c45f0f63b8",
     "integration/beta-feature-parity/runtime/UnitRulesData.g.cs": "73c6880943a54c542509661d1e56b5ba28e0770f2ecfd7a997a8113e560b340b",
     "integration/beta-feature-parity/runtime/UnitRulesRules.cs": "0b9a1a084abfff9c1ce814ad65cc2272325f10c608489fe29eb5a2e80389ddc6",
-    "integration/beta-feature-parity/runtime/UnitYearsTable.cs": "46caba4cb11c284223bafbb7de071f3ce8d0e8adad3dc2a30aad7f6f29dbbfcd",
+    "integration/beta-feature-parity/runtime/UnitYearsTable.cs": "3decfb99bdb54da3ebc826a379f7165d3d4fd3d1aee0e30c4d943a9d9056b1c4",
     "integration/beta-feature-parity/runtime/UnrepHandoff.cs": "ceb6b4aba1856ad2b391a5abb8ccd70d5ffbbe15db110c8ac0c65ddf81867deb",
     "integration/beta-feature-parity/runtime/UnrepHandoffRules.cs": "c10415999bdb0c5da5084d29bfe3d8e7632ef266b51841e6df7b84af1c8019fb",
     "integration/beta-feature-parity/runtime/VersionWatermark.cs": "7815a16963e6678fa22654c2de057b4c02039d1a85b22431ec499d36f83ef62e",

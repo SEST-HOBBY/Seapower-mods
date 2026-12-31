@@ -191,15 +191,15 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "e45f60b4fe9beaabeb99ec0d529767cfce2a415595d3c33bba3adaddb57144ec"
+   "sha256": "7d726dcce7dc3265b46c45f18ee62c63d2f01cdcbf6e5ac0d6c45f91b812f17d"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "bff6577d6598686a1bfbcd31bcf738d9278a188a7d7dac97ee7af481b4e9512f"
+   "sha256": "249872e06f680ea2b93ed15c4ad82a60a2202583f1cfebd2149739efd8f6c565"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "cd6749cd58ea399615e291797883b996d922f411dec82b3cafb67dfe5ae0e3f0"
+   "sha256": "884fa6fcd3b1d84f081a362001d4ec839d94edafa0ccda7f31e14eac57c7ec0a"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
