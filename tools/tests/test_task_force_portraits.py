@@ -54,7 +54,7 @@ class TaskForcePortraits(unittest.TestCase):
         self.assertGreaterEqual(len(offered), 15)
         for nation in sorted(offered):
             files = [p["file"] for p in manifest["portraits"] if p["navy"] == mapped.get(nation)]
-            self.assertGreaterEqual(len(files), 5, nation)
+            self.assertGreaterEqual(len(files), 4, nation)
             for name in files:
                 self.assertTrue((DIST / name).is_file(), name)
 

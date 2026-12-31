@@ -97,8 +97,8 @@ static class WorldCommandersTests
         var faces = new HashSet<string>(((IList)Get(manifest, "Portraits")).Cast<object>().Where(o => (bool)Get(o, "Woman")).Select(o => (string)Get(o, "File")));
         var women = new Dictionary<string, object>();
         foreach (DictionaryEntry e in (IDictionary)Get(manifest, "Women")) women[(string)e.Key] = e.Value;
-        Check(women.Count == 44 && faces.Count == 88, "The shipped manifest has women's names for 44 navies and 88 women's portraits (" + women.Count + ", " + faces.Count + ")");
-        Check(Lines("women's names in 44 navies") == 1 && Lines("no women's names and portraits") == 0, "The line counts the navies with women");
+        Check(women.Count == 41 && faces.Count == 80, "The shipped manifest has women's names for 41 navies and 80 women's portraits (" + women.Count + ", " + faces.Count + ")");
+        Check(Lines("women's names in 41 navies") == 1 && Lines("no women's names and portraits") == 0, "The line counts the navies with women");
         Check(women.Keys.All(n => ((IEnumerable<string>)Get(women[n], "First")).All(First(book, n).Contains)), "Each of those navies has its women's names in GCO's book");
         Check(!First(dcmBook, "usn").Contains("Katherine") && !First(dcmBook, "soviet").Contains("Yelena"), "DCM's own book keeps its names");
         object campaign = Activator.CreateInstance(state);
@@ -132,7 +132,7 @@ static class WorldCommandersTests
         var senderName = senders.GetMethod("DrawName", All);
         var officerName = T("Sim.Events.EventLevers").GetMethod("OfficerName", All);
         var playerName = T("Sim.PlayerCommander").GetMethod("DrawName", All, null, new[] { navyType, typeof(string) }, null);
-        foreach (string navy in new[] { "soviet", "polish", "hellenic", "usn", "kpan" })
+        foreach (string navy in new[] { "polish", "hellenic", "usn", "kpan" })
         {
             object definition = Call(book, "Navy", new[] { typeof(string) }, navy);
             var hers = (HashSet<string>)Get(women[navy], "First");
@@ -176,8 +176,8 @@ static class WorldCommandersTests
             {
                 object sender = made.Invoke(null, new[] { campaign, Get(side, "id"), (string)Get(fleet, "name"), null, null });
                 string navy = (string)Get(sender, "Navy"), file = (string)Get(sender, "Portrait");
-                if (file == null || !women.ContainsKey(navy ?? "")) continue;
-                bool her = ((HashSet<string>)Get(women[navy], "First")).Contains((string)Get(sender, "First"));
+                if (file == null || navy == null) continue;
+                bool her = women.ContainsKey(navy) && ((HashSet<string>)Get(women[navy], "First")).Contains((string)Get(sender, "First"));
                 Check(faces.Contains(file) == her, "The officer who signs for " + Get(fleet, "name") + " has a face to go with the name " + Get(sender, "First") + " (" + file + ")");
                 string beside = (string)Get(paper.Invoke(null, new[] { campaign, sender }), "Portrait");
                 if (beside != null) Check(beside == Path.Combine(file.StartsWith("mno_") ? ownFolder : dcmFolder, file) && File.Exists(beside), "The picture beside the signature is found where it is (" + beside + ")");
@@ -252,7 +252,7 @@ static class WorldCommandersTests
             text = text.Substring(0, sha) + kv.Value + text.Substring(sha + 64);
             swapped++;
         }
-        Check(swapped == 18, "The test's manifest takes the stand-ins' hashes for 18 of the 19 hidden portraits");
+        Check(swapped == 40, "The test's manifest takes the stand-ins' hashes for 40 of the 41 hidden portraits");
         // SEST's own pictures as shipped (the pictures beside the manifest),
         // plus one test picture listed first. A listed picture that is not on
         // disk is skipped: the test picture's twin mno_rn_test_02 has no file.
@@ -275,8 +275,8 @@ static class WorldCommandersTests
 
         // The shipped manifest parses, and a wrong format is refused.
         object parsed = Call(hook, "Parse", new[] { typeof(string) }, File.ReadAllText(shipped));
-        Check(((IList)Get(parsed, "Hide")).Count == 19 && ((IList)Get(parsed, "Portraits")).Count == ownShipped.Count && ((IDictionary)Get(parsed, "Traits")).Count == 27 && ((IDictionary)Get(parsed, "Navies")).Count == 1 && ((IList)Get(parsed, "Added")).Count == 21,
-              "The shipped manifest reads as 19 hidden portraits, " + ownShipped.Count + " SEST ones, 27 traits, 1 navy reworded and 21 added");
+        Check(((IList)Get(parsed, "Hide")).Count == 41 && ((IList)Get(parsed, "Portraits")).Count == ownShipped.Count && ((IDictionary)Get(parsed, "Traits")).Count == 27 && ((IDictionary)Get(parsed, "Navies")).Count == 1 && ((IList)Get(parsed, "Added")).Count == 21,
+              "The shipped manifest reads as 41 hidden portraits, " + ownShipped.Count + " SEST ones, 27 traits, 1 navy reworded and 21 added");
         bool refused = false;
         try { Call(hook, "Parse", new[] { typeof(string) }, "{ \"format\": 2 }"); } catch (InvalidDataException) { refused = true; }
         Check(refused, "A manifest of another format is refused");
@@ -323,14 +323,14 @@ static class WorldCommandersTests
         object gcoBook = Get(loaded, "commanders");
         Check(!ReferenceEquals(gcoBook, dcmBook), "GCO's definition gets a book of its own, not DCM's cached one");
         var files = Files(gcoBook);
-        Check(files.Count == 68 + ownCount, "GCO's book has DCM's 86 portraits less 18 left out, plus SEST's " + ownCount + " on disk (" + files.Count + ")");
+        Check(files.Count == 46 + ownCount, "GCO's book has DCM's 86 portraits less 40 left out, plus SEST's " + ownCount + " on disk (" + files.Count + ")");
         Check(ownShipped.All(files.Contains) && !files.Contains("mno_rn_test_02.png"), "Every shipped SEST picture is added; a listed one missing on disk is not");
         foreach (string gone in new[] { "usn_03.png", "usn_05.png", "usn_07.png", "usn_13.png", "usn_17.png", "soviet_03.png", "soviet_13.png", "plan_05.png", "jmsdf_01.png", "rn_05.png", "rcn_01.png", "rcn_02.png" })
             Check(!files.Contains(gone), gone + " is left out of GCO's book");
         Check(files.Contains("usn_18.png"), "usn_18, whose picture differs from the reviewed one, is shown");
         Check(files.Contains("mno_rn_test_01.png"), "SEST's picture is added");
         Check(Files(dcmBook).Count == 86 && Files(dcmBook).Contains("usn_13.png"), "DCM's cached book still has all 86");
-        Check(Lines("18 of DCM's 86 portraits left out") == 1 && Lines("1 listed picture(s) differ from the reviewed one") == 1 && Lines("kept the last picture(s)") == 0,
+        Check(Lines("40 of DCM's 86 portraits left out") == 1 && Lines("1 listed picture(s) differ from the reviewed one") == 1 && Lines("kept the last picture(s)") == 0,
               "One line says what was left out and what was shown again; no navy needs a picture kept, now that SEST has some of the Royal Canadian Navy");
         Check((string)Get(gcoBook, "PortraitsPath") == Path.Combine(root, "portraits"), "DCM's pictures are still read from DCM's own folder");
 
@@ -352,6 +352,11 @@ static class WorldCommandersTests
               "The player's own choice of SEST's picture resolves to the pack's folder");
         Check((string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mod:usn_01.png", pictures, mineFolder) == Path.Combine(root, "portraits", "usn_01.png"),
               "The player's own choice of DCM's picture still resolves to DCM's folder");
+        string left = (string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mod:mno_ran_07.jpg", pictures, mineFolder);
+        Check(!ownShipped.Contains("mno_ran_07.jpg") && File.Exists(left) && Path.GetFileName(left).StartsWith("mno_ran_"),
+              "A career whose face MNO no longer ships gets another of the same navy's (" + Path.GetFileName(left) + ")");
+        foreach (string navy in new[] { "jmsdf", "ran", "rn", "soviet", "plan" })
+            Check(files.Where(f => f.StartsWith(navy + "_") || f.StartsWith("mno_" + navy + "_")).All(f => f.EndsWith(".png") && f.StartsWith("mno_")), navy + " is shown by photographs only");
         Check((string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mine:mno_rn_test_01.png", pictures, mineFolder) == Path.Combine(mineFolder, "mno_rn_test_01.png"),
               "A picture of the player's own (My portraits) is left to DCM");
 
@@ -403,7 +408,7 @@ static class WorldCommandersTests
 
         // Again: a new book for the new definition, the line said once.
         object again = Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders");
-        Check(!ReferenceEquals(again, gcoBook) && Files(again).Count == 68 + ownCount && Lines("18 of DCM's 86 portraits left out") == 1, "Each load gets its own book; the line is said once");
+        Check(!ReferenceEquals(again, gcoBook) && Files(again).Count == 46 + ownCount && Lines("40 of DCM's 86 portraits left out") == 1, "Each load gets its own book; the line is said once");
 
         // A campaign of another pack keeps DCM's book.
         object otherBook = Get(Call(definition, "Load", new[] { typeof(string) }, other), "commanders");
@@ -437,7 +442,7 @@ static class WorldCommandersTests
             var ext = withFiles.Where(f => f.StartsWith("ext_")).OrderBy(f => f, StringComparer.Ordinal).ToList();
             Check(ext.SequenceEqual(new[] { "ext_pacific_2027_plan27_01.png", "ext_pacific_2027_ran27_01.png", "ext_pacific_2027_usn27_01.png" }),
                   "Pacific 2027's naval flag, surface and untagged faces are added; an aviator, a face tagged f, an air force's, a missing file and a path outside its folder are not (" + string.Join(", ", ext) + ")");
-            Check(withFiles.Count == 68 + ownCount + 3, "GCO's book is DCM's kept portraits, SEST's and Pacific 2027's three (" + withFiles.Count + ")");
+            Check(withFiles.Count == 46 + ownCount + 3, "GCO's book is DCM's kept portraits, SEST's and Pacific 2027's three (" + withFiles.Count + ")");
             Check(Lines("3 of Pacific 2027 - Dynamic Campaign's 8 portraits added from " + there + " (plan 1, ran 1, usn 1)") == 1,
                   "One line says how many of Pacific 2027's were added, from where and for which navies");
             object usn27 = Items(withFork, "portraits").Single(p => (string)Get(p, "file") == "ext_pacific_2027_usn27_01.png");
@@ -458,7 +463,7 @@ static class WorldCommandersTests
             object source = ((IList)Get(Get(hook, "manifest"), "External"))[0];
             Set(source, "On", false);
             var offFiles = Files(Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders"));
-            Check(offFiles.All(f => !f.StartsWith("ext_")) && offFiles.Count == 68 + ownCount, "With its switch off Pacific 2027 adds nothing, even while loaded");
+            Check(offFiles.All(f => !f.StartsWith("ext_")) && offFiles.Count == 46 + ownCount, "With its switch off Pacific 2027 adds nothing, even while loaded");
             Set(source, "On", true);
             // Loaded, but its portraits folder is not there: nothing, one line.
             Directory.Move(there, there + "-moved");

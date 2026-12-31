@@ -243,14 +243,16 @@ def faces_of(row):
     return [(at, navy, place) for at, (navy, place) in enumerate(faces, 1) if str(at) not in row.get("skip", {})]
 
 
-def cut(data, sheet):
-    """[(entry, picture bytes)] for the faces of one sheet of sheets.json."""
+def cut(data, sheet, photographed=()):
+    """[(entry, picture bytes)] for the faces of one sheet of sheets.json, but for the navies shown by photographs."""
     image = Image.open(io.BytesIO(data)).convert("RGB")
     made = []
     for row, found in zip(sheet["rows"], cells(image, [width_of(row) for row in sheet["rows"]])):
         if row is None:
             continue
         for at, navy, place in faces_of(row):
+            if navy in photographed:
+                continue
             crop = crop_of(found[at - 1])
             entry = {"file": f"mno_{navy}_{place:02d}.jpg", "navy": navy}
             if at in row.get("women", WOMEN):
@@ -298,7 +300,7 @@ def with_portraits(text, portraits):
 
 def sheets_text(book):
     """sheets.json with a row a line."""
-    out = ["{", f'  "_about": {json.dumps(book["_about"], ensure_ascii=False)},', '  "sheets": [']
+    out = ["{", f'  "_about": {json.dumps(book["_about"], ensure_ascii=False)},', f'  "photographs": {json.dumps(book["photographs"])},', '  "sheets": [']
     for i, sheet in enumerate(book["sheets"]):
         rows = ",\n".join("      " + json.dumps(r, ensure_ascii=False) for r in sheet["rows"])
         out.append(f'    {{"name": {json.dumps(sheet["name"], ensure_ascii=False)}, "sha256": "{sheet["sha256"]}", "rows": [\n{rows}\n    ]}}'
@@ -312,7 +314,7 @@ def main(argv=None):
     folder = a.parse_args(argv).folder
     book = json.loads((SOURCE / "sheets.json").read_text(encoding="utf-8"))
     text = (SOURCE / "commanders.json").read_text(encoding="utf-8")
-    made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet)]
+    made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet, book["photographs"])]
     names = [entry["file"] for entry, _ in made]
     if len(set(names)) != len(names):
         raise SystemExit(f"cut_gco_sheet: two faces have the same navy and place: {sorted({n for n in names if names.count(n) > 1})}")

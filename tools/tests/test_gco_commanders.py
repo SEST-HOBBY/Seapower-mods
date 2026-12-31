@@ -152,6 +152,7 @@ class GcoCommanders(unittest.TestCase):
             spec = copy.deepcopy(source())
             spec["portraits"] = [entry]
             spec["women"] = {}
+            spec["dcmPortraits"]["hide"] = [h for h in spec["dcmPortraits"]["hide"] if h["why"] != build.PHOTOGRAPHED]
             saved = build.SOURCE
             try:
                 build.SOURCE = tmp
@@ -176,7 +177,7 @@ class GcoCommanders(unittest.TestCase):
                 faces = row.get("faces") or [[row["navy"], place] for place in range(1, 8)]
                 self.assertLessEqual(len(faces), 7)
                 for at, (navy, place) in enumerate(faces, 1):
-                    if str(at) not in row.get("skip", {}):
+                    if str(at) not in row.get("skip", {}) and navy not in book["photographs"]:
                         name = f"mno_{navy}_{place:02d}.jpg"
                         self.assertNotIn(name, expected)
                         expected[name] = (navy, sheet["name"], sheet["sha256"], at in row.get("women", [6, 7]), str(at) in edited)
@@ -186,9 +187,26 @@ class GcoCommanders(unittest.TestCase):
         campaign = json.loads((ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns/sest-world-regions-2028/campaign.json").read_text(encoding="utf-8"))
         navy_of = {n: v["id"] for v in json.loads((DCM / "commanders/navies.json").read_text(encoding="utf-8"))["navies"] + spec["addNavies"] for n in v["nations"]}
         nations = {n for side in campaign["sides"] for n in side["nations"]}
-        # Every nation has its seven officers (Russia wears DCM's Soviet navy, soviet).
-        self.assertEqual({p[0] for p in painted.values()}, {navy_of.get(n, "soviet") for n in nations})
+        # Every nation has its seven painted officers, or photographs (Russia wears DCM's Soviet navy, soviet).
+        self.assertEqual({p[0] for p in painted.values()} | set(book["photographs"]), {navy_of.get(n, "soviet") for n in nations})
         self.assertEqual({len([p for p in painted.values() if p[0] == navy]) for navy in {p[0] for p in painted.values()}}, {7})
+
+    def test_photographed_navies_have_only_photographs(self):
+        spec, book = source(), json.loads((build.SOURCE / "sheets.json").read_text(encoding="utf-8"))
+        photographs = [p for p in spec["portraits"] if p["kind"] == "photograph"]
+        self.assertEqual({p["navy"] for p in photographs}, set(book["photographs"]))
+        self.assertNotIn("Sokolov", " ".join(p["subject"] for p in photographs))
+        dcm = json.loads((DCM / "portraits/manifest.json").read_text(encoding="utf-8"))["portraits"]
+        hidden = {h["file"] for h in spec["dcmPortraits"]["hide"]}
+        self.assertEqual([p["file"] for p in dcm if p["navy"] in book["photographs"] and p["file"] not in hidden], [])
+        for navy in book["photographs"]:
+            self.assertGreaterEqual(len([p for p in photographs if p["navy"] == navy]), 4, navy)
+        bad = copy.deepcopy(spec)
+        bad["portraits"].append(dict(bad["portraits"][-1], navy="rn", file="mno_rn_91.jpg"))
+        bad["portraits"] = [p for p in bad["portraits"] if p["navy"] != "plan"]
+        problems = "\n".join(build.check(bad))
+        self.assertIn("navy rn has both photographs and paintings", problems)
+        self.assertIn("plan_02.png is hidden for photographs its navy does not have", problems)
 
     def test_cutting_a_sheet(self):
         from PIL import Image, ImageDraw
@@ -271,7 +289,7 @@ class GcoCommanders(unittest.TestCase):
     def test_women_refusals(self):
         bad = copy.deepcopy(source())
         bad["women"]["usn"] = {"first": ["Katherine", "Ann"]}
-        bad["women"]["soviet"]["last"]["Nobody"] = "Nobodya"
+        bad["women"]["hellenic"]["last"]["Nobody"] = "Nobodya"
         bad["women"]["klingon"] = {"first": ["a", "b", "c", "d"]}
         bad["women"].pop("polish")
         bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "rcn" and p.get("sex"))]
