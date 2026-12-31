@@ -53,6 +53,12 @@ static class TaskForcePortraitTests
             && TaskForcePortraitRules.Step(-1, 3, 1) == 1 && TaskForcePortraitRules.Step(0, 0, 1) == -1, "one face on or back, round the pool");
         Check(TaskForcePortraitRules.Count(1, 7) == "2 / 7" && TaskForcePortraitRules.Count(-1, 7) == "" && TaskForcePortraitRules.Count(0, 0) == "", "the count under the picture");
 
+        Check(TaskForcePortraitRules.FirstOf("Charles Robinson") == "Charles" && TaskForcePortraitRules.FirstOf(" Reid ") == "Reid" && TaskForcePortraitRules.FirstOf(null) == "", "the first word of a whole name");
+        Check(TaskForcePortraitRules.WithFirst("Charles Robinson", "Alison") == "Alison Robinson" && TaskForcePortraitRules.WithFirst("Jan van der Berg", "Fiona") == "Fiona van der Berg"
+            && TaskForcePortraitRules.WithFirst("Reid", "Kerryn") == "Kerryn", "a whole name with another first name");
+        Check(TaskForcePortraitRules.SamePath("/a/B/campaign.ini", "/a/b/x/../campaign.ini") && !TaskForcePortraitRules.SamePath("/a/b/campaign.ini", "/a/c/campaign.ini")
+            && !TaskForcePortraitRules.SamePath(null, "/a") && !TaskForcePortraitRules.SamePath("", ""), "one campaign file under two spellings");
+
         var women = new List<string> { "Alison", "Fiona", "Kerryn" };
         string hers = TaskForcePortraitRules.FirstName(ran[2], women, "Morgan", null, null, false);
         Check(women.Contains(hers) && hers == TaskForcePortraitRules.FirstName(ran[2], women, "Other", null, null, false), "a woman's face takes a woman's first name, the same one each time");
@@ -144,6 +150,44 @@ static class TaskForcePortraitTests
         var data = new Dictionary<string, string>();
         at[3].Invoke(null, new object[] { data, null });
         Check(!data.ContainsKey(TaskForcePortraitRules.Key), "no face is written when none was chosen");
+
+        // The campaign's start page (Campaigns menu, "Commander Setup"): where the game makes the commander.
+        Type start = rt.GetType("Sest.RuntimeFixes.TaskForceStartFace", true);
+        MethodInfo[] on;
+        try { on = (MethodInfo[])start.GetMethod("Find", All).Invoke(null, new object[] { game }); }
+        catch (TargetInvocationException e) { throw e.InnerException; }
+        Type setup = game.GetType("SeapowerUI.ViewModels.LinearCampaignTaskForceCampaignSetupViewModel", true);
+        Check(on.Length == 5 && on.All(m => m != null), "all five places of the start page are found");
+        Check(on[0].Name == "set_CampaignSetup" && on[0].DeclaringType == game.GetType("SeapowerUI.ViewModels.CampaignMenuViewModel", true), "the menu taking a campaign's setup");
+        Check(on[1].Name == "RandomizeCommanderName" && on[2].Name == "SetSelectedNation" && on[1].DeclaringType == setup && on[2].DeclaringType == setup, "a name the start page draws is known as the game's");
+        Check(on[3].Name == "StageForCampaign" && on[3].DeclaringType == setup, "Play stages the commander");
+        Check(on[4].Name == "SeedPersistentDataForNewCampaign" && on[4].IsStatic, "the new campaign's saved data is filled");
+        Action<MethodInfo, string, string, string> second = (target, before, then, end) =>
+        {
+            try { api.GetMethod("Hooks", All).Invoke(null, new object[] { target, start, before, then, "test.task-force-portrait-start", end, null }); }
+            catch (TargetInvocationException e) { throw e.InnerException; }
+        };
+        // The menu's own class is a Noesis object: like the window, it can't be hooked without the engine.
+        var pickedBy = start.GetMethod("AfterPicked", All).GetParameters();
+        Check(pickedBy.Length == 1 && pickedBy[0].Name == "__instance", "the hook on the menu takes the menu");
+        second(on[1], "BeforeNamed", "AfterNamed", "NamedEnds"); second(on[2], "BeforeNamed", "AfterNamed", "NamedEnds");
+        second(on[3], null, "AfterStaged", null); second(on[4], null, "AfterSeeded", null);
+        Check(on.Skip(1).All(hooked), "the four places of the start page's setup are hooked");
+        var seededBy = start.GetMethod("AfterSeeded", All).GetParameters();
+        var seeds = on[4].GetParameters();
+        Check(seeds.Length == 3 && seededBy.Length == 3 && seededBy[0].Name == "__1" && seededBy[0].ParameterType == seeds[1].ParameterType
+            && seededBy[1].Name == "__2" && seededBy[1].ParameterType == seeds[2].ParameterType && seededBy[2].Name == "__result", "the hook takes the campaign's file, its data and the game's answer");
+        // Staged by Play, then seeded: only the campaign that was staged gets the face, once.
+        start.GetField("stagedPath", All).SetValue(null, Path.Combine(Path.GetTempPath(), "mno", "campaign.ini"));
+        start.GetField("stagedFile", All).SetValue(null, "mno_ran_02.png");
+        var seed = start.GetMethod("AfterSeeded", All);
+        var other = new Dictionary<string, string>(); var mine = new Dictionary<string, string>(); var again = new Dictionary<string, string>();
+        seed.Invoke(null, new object[] { Path.Combine(Path.GetTempPath(), "other", "campaign.ini"), other, true });
+        seed.Invoke(null, new object[] { Path.Combine(Path.GetTempPath(), "mno", "campaign.ini"), mine, false });
+        Check(other.Count == 0 && mine.Count == 0, "another campaign, or one the game did not fill, gets no face");
+        seed.Invoke(null, new object[] { Path.Combine(Path.GetTempPath(), "mno", "sub", "..", "campaign.ini"), mine, true });
+        seed.Invoke(null, new object[] { Path.Combine(Path.GetTempPath(), "mno", "campaign.ini"), again, true });
+        Check(mine.Count == 1 && mine[TaskForcePortraitRules.Key] == "mno_ran_02.png" && again.Count == 0, "the staged campaign gets the face chosen on the start page, once");
     }
 
     static int Members(string flat, string runtime, string otherGame)
@@ -153,7 +197,8 @@ static class TaskForcePortraitTests
         using (var mod = AssemblyDefinition.ReadAssembly(runtime, new ReaderParameters { AssemblyResolver = resolver }))
         {
             var type = mod.MainModule.GetType("Sest.RuntimeFixes.TaskForcePortrait");
-            var bodies = new[] { type }.Concat(type.NestedTypes).SelectMany(t => t.Methods).Where(m => m.HasBody).ToList();
+            var startType = mod.MainModule.GetType("Sest.RuntimeFixes.TaskForceStartFace");
+            var bodies = new[] { type, startType }.Concat(type.NestedTypes).Concat(startType.NestedTypes).SelectMany(t => t.Methods).Where(m => m.HasBody).ToList();
             var used = bodies.SelectMany(m => m.Body.Instructions).Select(i => i.Operand).OfType<MethodReference>()
                 .Where(m => m.DeclaringType.Scope is AssemblyNameReference a && (a.Name.StartsWith("Noesis") || a.Name.StartsWith("Unity") || a.Name == "Seapower-Scripts"))
                 .GroupBy(m => m.FullName).Select(g => g.First()).ToList();
@@ -163,6 +208,20 @@ static class TaskForcePortraitTests
             foreach (string file in new[] { Path.Combine(flat, "Seapower-Scripts.dll"), otherGame }.Where(f => f != null))
                 using (var game = ModuleDefinition.ReadModule(file, new ReaderParameters { AssemblyResolver = resolver }))
                 {
+                    var setup = game.GetType("SeapowerUI.ViewModels.LinearCampaignTaskForceCampaignSetupViewModel");
+                    Check(setup != null && setup.IsPublic, "the start page's setup in " + file);
+                    foreach (string name in new[] { "RandomizeCommanderName", "SetSelectedNation", "StageForCampaign" })
+                        Check(setup.Methods.Count(m => m.Name == name) == 1, setup.Name + "." + name + " in " + file);
+                    Check(setup.Fields.Any(f => f.Name == "_campaignPath" && f.FieldType.FullName == "System.String"), setup.Name + "._campaignPath in " + file);
+                    foreach (string name in new[] { "CommanderName", "SelectedNation", "CanBegin", "IsCommanderEnabled" })
+                        Check(setup.Properties.Any(p => p.Name == name && p.GetMethod.IsPublic), setup.Name + "." + name + " in " + file);
+                    Check(setup.Properties.Single(p => p.Name == "CommanderName").SetMethod?.IsPublic == true, "the start page's name can be given in " + file);
+                    var menu = game.GetType("SeapowerUI.ViewModels.CampaignMenuViewModel");
+                    Check(menu != null && menu.Properties.Any(p => p.Name == "CampaignSetup" && p.PropertyType.FullName == setup.FullName && p.SetMethod != null), "the menu's CampaignSetup in " + file);
+                    var seeding = game.GetType("SeapowerUI.ViewModels.LinearCampaignTaskForceDifficultyRules");
+                    Check(seeding != null && seeding.Methods.Count(m => m.Name == "SeedPersistentDataForNewCampaign" && m.IsStatic && m.Parameters.Count == 3
+                        && m.Parameters[1].ParameterType.FullName == "System.String") == 1, "SeedPersistentDataForNewCampaign in " + file);
+                    Check(game.GetType("SeapowerUI.CampaignMenuView")?.Fields.Any(f => f.Name == "Instance" && f.IsStatic) == true, "the Campaigns menu's view in " + file);
                     var model = game.GetType("SeapowerUI.ViewModels.LinearCampaignTaskForceServiceRecordViewModel");
                     Check(model != null && model.IsPublic, "the Service Record's view model in " + file);
                     foreach (string name in new[] { "RandomizeCommanderName", "ApplyDefaultCommanderName", "WriteCommittedNationDisplayData", "NotifyPropertyChanged" })
