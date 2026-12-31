@@ -26,7 +26,10 @@ namespace MNO.Multiplayer.Game
         private ConfigEntry<string> _address, _name;
         private ConfigEntry<int> _port;
         private ConfigEntry<bool> _lanHost;
-        private ConfigEntry<KeyboardShortcut> _key;
+        private ConfigEntry<KeyboardShortcut> _key, _hostKey, _joinKey, _leaveKey;
+        private GuestState _lastGuestState = GuestState.Idle;
+        private int _lastLive = -1, _lastUnits = -1;
+        private bool _mouseSeen;
 
         private GameBridge _bridge;
         private UdpLink _link;
@@ -50,6 +53,9 @@ namespace MNO.Multiplayer.Game
             _address = Config.Bind("Join", "Host address", "127.0.0.1", "The host's IP address.");
             _port = Config.Bind("General", "Port", 27777, "UDP port the host listens on.");
             _lanHost = Config.Bind("Host", "Open to the network", false, "Off: only a second copy of the game on this PC can join. On: other PCs can reach the port.");
+            _hostKey = Config.Bind("Keys", "Host key", new KeyboardShortcut(KeyCode.H, KeyCode.LeftControl, KeyCode.LeftShift), "Hosts the battle you are in, without the window.");
+            _joinKey = Config.Bind("Keys", "Join key", new KeyboardShortcut(KeyCode.J, KeyCode.LeftControl, KeyCode.LeftShift), "Joins the host address from this file, without the window.");
+            _leaveKey = Config.Bind("Keys", "Leave key", new KeyboardShortcut(KeyCode.L, KeyCode.LeftControl, KeyCode.LeftShift), "Stops hosting or leaves the host's battle.");
             _addressText = _address.Value;
             _bridge = new GameBridge(_name.Value);
             _puppets = new Puppets();
@@ -62,12 +68,21 @@ namespace MNO.Multiplayer.Game
         private void Update()
         {
             if (_key.Value.IsDown()) _show = !_show;
+            if (_hostKey.Value.IsDown() && _host == null && _guest == null) { StartHost(); Logger.LogInfo("Host key: " + _note); }
+            if (_joinKey.Value.IsDown() && _host == null && _guest == null) { StartJoin(); Logger.LogInfo("Join key: " + _note); }
+            if (_leaveKey.Value.IsDown() && (_host != null || _guest != null)) { Stop("Stopped."); Logger.LogInfo("Leave key: stopped."); }
             try
             {
-                if (_host != null) _host.Tick(Now);
+                if (_host != null)
+                {
+                    _host.Tick(Now);
+                    if (_host != null && _host.LiveGuests != _lastLive) { _lastLive = _host.LiveGuests; Logger.LogInfo("Hosting. Players joined: " + _host.GuestCount + ", in the battle: " + _host.LiveGuests); }
+                }
                 if (_guest != null)
                 {
                     _guest.Tick(Now);
+                    if (_guest.State != _lastGuestState) { _lastGuestState = _guest.State; _lastUnits = -1; Logger.LogInfo("Guest: " + GuestLine()); }
+                    if (_guest.State == GuestState.InBattle && _guest.Units.UnitCount != _lastUnits) { _lastUnits = _guest.Units.UnitCount; Logger.LogInfo("Guest: " + GuestLine()); }
                     GuestInBattle = _guest.State == GuestState.InBattle;
                     if (_guest.State == GuestState.Lost || _guest.State == GuestState.Refused) { GuestInBattle = false; }
                 }
@@ -92,7 +107,7 @@ namespace MNO.Multiplayer.Game
         {
             try { if (_guest != null) { _guest.Leave(); _link.Pump(Now); } } catch (Exception) { }
             GuestInBattle = false;
-            _host = null; _guest = null;
+            _host = null; _guest = null; _lastGuestState = GuestState.Idle; _lastLive = -1; _lastUnits = -1;
             if (_link != null) { _link.Dispose(); _link = null; }
             _puppets.Reset();
             if (note.Length > 0) _note = note;
@@ -133,6 +148,7 @@ namespace MNO.Multiplayer.Game
         private void OnGUI()
         {
             if (!_show) return;
+            if (!_mouseSeen && Event.current != null && Event.current.type == EventType.MouseDown) { _mouseSeen = true; Logger.LogInfo("The window sees mouse clicks (first at " + Event.current.mousePosition + ")."); }
             _window = GUILayout.Window(0x4D4E4F4D, _window, Draw, "MNO Multiplayer " + Version + " (test build)");
         }
 
