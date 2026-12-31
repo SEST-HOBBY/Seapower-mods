@@ -1,10 +1,10 @@
 # Modern Naval Operations 1.2.21
 
-State on 31 December 2026: **built and tested outside the game, not published**. Steam holds MNO 1.2.20. The owner, 31 December 04:07 and 04:08 UTC, on the loading screens and the saves fix: "Just add to next update.", "Just compile to next update"; 04:24 UTC, on the review's planner fixes and tutorial wording: "bring in to update and push." Nothing of this release was run in the game.
+State on 31 December 2026: **built and tested outside the game, not published**. Steam holds MNO 1.2.20. The owner, 31 December 04:07 and 04:08 UTC, on the loading screens and the saves fix: "Just add to next update.", "Just compile to next update"; 04:24 UTC, on the review's planner fixes and tutorial wording: "bring in to update and push."; 06:05 UTC, on the commander photographs: "I want to just go forth with as much as possible." Nothing of this release was run in the game.
 
-An update of Workshop item 3849057685, over the published 1.2.20: 66 files are written, 35 of them new, and 35 are removed; the item stays at 7,400 files. The three SEST plugins are built anew (Runtime 1.32.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items, the collection and the load order stay as they are.
+An update of Workshop item 3849057685, over the published 1.2.20: 187 files are written, 139 of them new, and 164 are removed; the item goes from 7,400 to 7,375 files. The three SEST plugins are built anew (Runtime 1.32.0), and MNO Loader stays 1.2.5, so Keel asks no question. Required Items, the collection and the load order stay as they are.
 
-Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.20 item with these files laid over it and the 35 files of `delete` in `update.json` taken out (the painted faces `gco_commanders/mno_{jmsdf,ran,rn,soviet,plan}_0?.jpg`).
+Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.20 item with these files laid over it and the 164 files of `delete` in `update.json` taken out (the painted faces of 23 navies in `gco_commanders`, and the profile picture and two small files of `wp_rkr_kirov_improved`).
 
 ## What is in it
 
@@ -15,7 +15,9 @@ Never publish this folder, the update files or the development tree as a whole W
 | Loading screens by the player's nation: 411 Gallery photographs for 33 nations. `NationLoadingScreens=0` turns it off | PR 176, `runtime/NationLoading.cs`, `NationLoadingRules.cs`, `integration/gallery/loading_nations.tsv`, carried into the pack by `integration/gallery/build_patch.py` |
 | GCO, a FLEET choice on the start page, off unless taken: no warship of 1,000 t or more is built during the war, and the enemy sends out only ships he began with. `WorldFixedFleet=0` takes the choice away | PR 178, `runtime/WorldFixedFleet.cs`, `FleetLedgerRules.cs` |
 | Strike planner, from the review of 31 December: one launch counted for two orders of the same weapon from one ship; an aircraft still guiding its weapon turned home when the plan was changed; a closed plan that was not started asked the game for ranges in every pass | `runtime/StrikePlanner.cs`, `tests/StrikePlanTests.cs` (97 checks; the review's three probes showed the faults before the change) |
-| GCO commanders: Japan, Australia, the United Kingdom, Russia and China have 26 photographs of real officers in place of their 35 painted faces (owner: "use existing") | PR 179 at 78fffa3be, `integration/world-sandbox/gco_commanders`, `runtime/WorldCommanders.cs` |
+| GCO commanders: 23 navies have 122 photographs of real officers in place of their 161 painted faces (owner: "use existing"; "go forth with as much as possible"). Each is credited in `gco_commanders/GCO-COMMANDERS-READ-ME.txt` | PR 179 at 6b3209a01, `integration/world-sandbox/gco_commanders`, `runtime/WorldCommanders.cs` |
+| Task Force campaigns: the commander's name on the Service Record no longer breaks into single letters beside the portrait (owner's play test of 1.2.20) | 3d086b91, `runtime/TaskForcePortrait.cs` |
+| Kirov-class (Pyotr Velikiy Upgrade) was rewritten by its author on 31 December 04:04 UTC: `wp_rkr_kirov_improved`, which GCO and Southern Watch's Return Passage name, is gone, so GCO did not open with 1.2.20. Found by the Workshop watch on the owner's PC. The mod is taken in (81 text files) and the ship followed to `wp_rkr_pyotr_veliky`, in old saves too; the new Admiral Nakhimov and Frunze get reload files but are not yet in GCO | `mods-source/3406985435`, `SaveUnitRenameRules.Known`, `integration/collection-fixes/build_patch.py` (old Kortik tune retired), `integration/common/unrep_rounds.py` |
 | GCO's tutorial: 16 wordings from the review; no condition changed | `integration/world-sandbox/sest-tutorial.json` |
 | Euromod Modern Dutch Navy's update of 30 December taken in (227 text files): the De Zeven Provincien copy is the author's new file with MNO's lines, the Karel Doorman frigates' deck lists follow the author's `nl_sea_lynx_D`, the two landing ships carry troops in GCO, six new units have sourced years | `mods-source/3444379330`, `integration/world-sandbox/landings_airlift.py`, `service-dates.tsv` |
 
@@ -30,9 +32,9 @@ Three files of the published item were older than the pack in git and are brough
 
 ## Checks
 
-Outside the game: `tools/build_all.py --from-scratch` gives the committed pack; the review tests, 102 of 102 passed (Dynamic Campaign Mod 1.0.7, both [CT] UNREP files, game 261216b; the rename guard also against Dynamic Campaign Mod's own reader with GCO's campaign and a renamed unit); the Python tests all pass (1,273, 59 skipped); the release gate checks pass, but `check_vanilla_drift --since fab5dff0` was not run (the commit is not in the shallow clone used).
+Outside the game: `tools/build_all.py --from-scratch` gives the committed pack (after the last source change, one supply list, only that list changed); the review tests, 102 of 102 passed (Dynamic Campaign Mod 1.0.7, both [CT] UNREP files, game 261216b; the rename guard also against Dynamic Campaign Mod's own reader with GCO's campaign and a renamed unit); the Python tests all pass (1,273, 59 skipped); the release gate checks pass, but `check_vanilla_drift --since fab5dff0` was not run (the commit is not in the shallow clone used).
 
-In the game: nothing was run. Not seen there: the saves fix, the guard, the loading screens, the fixed fleet, the planner fixes, the new commander photographs, the Dutch ships.
+In the game: nothing was run. Not seen there: the saves fix, the guard, the loading screens, the fixed fleet, the planner fixes, the new commander photographs, the Service Record fix, the Dutch ships, the new Kirov mod.
 
 ## Published
 
