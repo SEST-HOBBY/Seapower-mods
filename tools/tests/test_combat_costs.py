@@ -192,7 +192,9 @@ class CompatibilityBuild(unittest.TestCase):
         # Mod's F-104G and F-104S.
         # 31 Dec 2026: + Republic of China Armed Forces' Yu Shan, Tuo Chiang (and its two
         # coast guard relatives) and Kuang Hua VI.
-        self.assertEqual(count, 257)
+        # 31 Dec 2026: + the 65 ship files of Aster Merchant Shipping (27 hulls with their load and
+        # traffic copies).
+        self.assertEqual(count, 322)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

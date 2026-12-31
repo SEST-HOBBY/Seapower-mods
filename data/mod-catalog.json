@@ -3753,6 +3753,18 @@
       "notes": "Twelve unarmed Chinese merchant ships with their own models: two 220 m car carriers, two 179 m ferries, four 88 m coasters and four 127 m sand dredgers (civ_ prefix, Nation=China, Role=Merchant, service dates from 2006, 2012 and 2025). No code. GCO uses them as Chinese merchant traffic. Added at the owner's request (31 Dec 2026: 'I like all of these ones, definitely'). Read from the files, not yet run in the game with MNO."
     },
     {
+      "id": "aster-merchant-shipping",
+      "workshop_id": "3867242907",
+      "title": "Aster Merchant Shipping",
+      "author": "General Consensus",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [],
+      "load_order": "Directly below RORO, Coaster and Dredgers, by the same author. It needs no other mod and shares no file with any mod on the list.",
+      "notes": "27 unarmed modern merchant ships with their own models, in 159 liveries under 26 flags: seven container ships of 135 to 400 m (each also in light and medium load), five LNG carriers, two very large crude carriers and a bulk carrier (also in ballast), seven bunker vessels, four offshore vessels and the seabed survey ship RFA Proteus (uk_rfa_proteus). civ_ prefix, Role=Merchant, service dates 2005 to 2026; each hull also has a hidden _traffic copy. No code; the only_if_needed folder holds the author's optional replacement files and is not loaded. About 3.1 GB. GCO sails the ships in convoys and as the world's merchant traffic. Added at the owner's request (31 Dec 2026: 'added it as well'). Read from the files, not yet run in the game with MNO."
+    },
+    {
       "id": "euromod-singapore",
       "workshop_id": "3855121987",
       "title": "Euromod - Singapore Navy",

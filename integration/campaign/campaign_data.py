@@ -405,6 +405,10 @@ EXCUSES = {
         "external", "Chinese car carriers, ferries, coasters and sand dredgers; the world "
         "campaign sails the car carriers and ferries as merchant traffic and in China's "
         "convoys, and no authored mission names one"),
+    "aster-merchant-shipping": (
+        "external", "modern container ships, tankers, gas carriers, bunker and offshore "
+        "vessels; the world campaign sails them in convoys and as merchant traffic, and no "
+        "authored mission names one"),
     "turkish-navy-mod": (
         "external", "the Turkish fleet from the 1960s to the 2010s, outside the authored "
         "missions' theatres; no authored mission names it"),
