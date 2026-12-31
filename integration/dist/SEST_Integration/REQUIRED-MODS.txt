@@ -229,7 +229,7 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (34):
+In the collection for other campaigns and scenarios (37):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
@@ -240,12 +240,14 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3858093696    other campaigns                  Civil Airliners Mega Pack
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
 3555361900    other campaigns                  Etendard Family Jets
+3786522899    other campaigns                  Euromod - Cold War Dutch Navy Mod
 3855121987    other campaigns                  Euromod - Singapore Navy
 3857585294    other campaigns                  Euromod - Turkiye Navy
 3776730617    other campaigns                  EUROMOD-Armada de Chile
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
 3434693420    other campaigns                  F-15J Peace Eagle
 3591820675    other campaigns                  F-8 Crusader
+3505388387    other campaigns                  General Dynamics F-16D Block 40 Barak II
 3412480633    other campaigns                  Ground Upgrade: IFV
 3410473695    other campaigns                  Ground Upgrade: MBT
 3856830765    other campaigns                  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
@@ -257,6 +259,7 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3833955155    other campaigns                  Modern JMSDF Submarines
 3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
 3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
+3836580322    other campaigns                  Republic of China Armed Forces
 3866843292    other campaigns                  RORO, Coaster and Dredgers
 3859980738    other campaigns                  RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
 3628247436    other campaigns                  Sea Venom - Aquilon

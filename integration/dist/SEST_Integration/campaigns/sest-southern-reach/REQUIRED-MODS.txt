@@ -114,7 +114,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (159): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (162): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -151,6 +151,7 @@ shared file wins for the mods above.
   3813033771    EC-2 Stand Off Jammer
   3493115616    EMAD
   3555361900    Etendard Family Jets
+  3786522899    Euromod - Cold War Dutch Navy Mod
   3807164392    Euromod - Modern Indian Navy
   3855121987    Euromod - Singapore Navy
   3857585294    Euromod - Turkiye Navy
@@ -164,6 +165,7 @@ shared file wins for the mods above.
   3673703427    Fattah-1
   3672497668    Fattah-2
   3758943352    French Air Force
+  3505388387    General Dynamics F-16D Block 40 Barak II
   3461044389    Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)
   3412480633    Ground Upgrade: IFV
   3410473695    Ground Upgrade: MBT
@@ -212,6 +214,7 @@ shared file wins for the mods above.
   3833019654    R.A.T.S. Sensor Views
   3796706214    Real photos of airplanes and helicopters
   3769142422    Rebuilt J-16 / J-16D
+  3836580322    Republic of China Armed Forces
   3866843292    RORO, Coaster and Dredgers
   3455404959    Royal Australian Defence Forces
   3796113927    RQ-180 White Bat Airframe

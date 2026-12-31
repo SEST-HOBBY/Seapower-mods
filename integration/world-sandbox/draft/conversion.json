@@ -5052,6 +5052,85 @@
   },
   {
    "node": null,
+   "base": "home_twn_zuoying",
+   "kind": "NavalBase",
+   "nation": "RoC",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    22.693,
+    120.265
+   ],
+   "anchor_on_water": true,
+   "anchor_moved_nm": 0.5,
+   "forces": [
+    "Zuoying Naval Base harbour",
+    "Zuoying Naval Base submarines patrol",
+    "Zuoying Naval Base submarines"
+   ],
+   "shipyard": true,
+   "depot": true,
+   "field_heading": null
+  },
+  {
+   "node": null,
+   "base": "home_twn_hualien",
+   "kind": "AirBase",
+   "nation": "RoC",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    24.023,
+    121.618
+   ],
+   "anchor_on_water": false,
+   "anchor_moved_nm": null,
+   "forces": [
+    "Hualien Air Base F-16V Single-seat"
+   ],
+   "shipyard": false,
+   "depot": false,
+   "field_heading": 30
+  },
+  {
+   "node": null,
+   "base": "home_twn_ching_chuan_kang",
+   "kind": "AirBase",
+   "nation": "RoC",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    24.265,
+    120.621
+   ],
+   "anchor_on_water": false,
+   "anchor_moved_nm": null,
+   "forces": [
+    "Ching Chuan Kang Air Base Single-seat Variant"
+   ],
+   "shipyard": false,
+   "depot": false,
+   "field_heading": 360
+  },
+  {
+   "node": null,
+   "base": "home_twn_pingtung",
+   "kind": "AirBase",
+   "nation": "RoC",
+   "nation_from": "home_bases.py - SCENARIO ADDITION",
+   "position": [
+    22.672,
+    120.462
+   ],
+   "anchor_on_water": false,
+   "anchor_moved_nm": null,
+   "forces": [
+    "Pingtung Air Base Low-visibility Livery",
+    "Pingtung Air Base E-2K Hawkeye 2000"
+   ],
+   "shipyard": false,
+   "depot": false,
+   "field_heading": 80
+  },
+  {
+   "node": null,
    "base": "home_isr_haifa",
    "kind": "NavalBase",
    "nation": "Israel",
@@ -7643,6 +7722,18 @@
    }
   },
   {
+   "force": "Zuoying Naval Base submarines",
+   "base": "home_twn_zuoying",
+   "submarines": 3,
+   "named": "base name",
+   "patrol": {
+    "force": "Zuoying Naval Base submarines patrol",
+    "boat": "roc_ssk_hai_kun named SS-711 Hai Kun",
+    "ring": "35 NM ring centred 40 NM off the base - SCENARIO CHOICE",
+    "hold": null
+   }
+  },
+  {
    "force": "Alexandria Naval Base submarines",
    "base": "home_egy_alexandria",
    "submarines": 4,
@@ -7959,6 +8050,24 @@
    "stands_for": "as the register names it"
   },
   {
+   "nation": "RoC",
+   "unit": "roc_ssk_hai_kun",
+   "boats": 1,
+   "quality": "exact",
+   "stands_for": "Hai Kun class",
+   "flag": "RoC",
+   "note": ""
+  },
+  {
+   "nation": "RoC",
+   "unit": "roc_ssk_hai_lung",
+   "boats": 2,
+   "quality": "exact",
+   "stands_for": "Hai Lung class",
+   "flag": "RoC",
+   "note": ""
+  },
+  {
    "nation": "Russia",
    "unit": "wp_ss_improved_kilo",
    "boats": 11,
@@ -8176,10 +8285,6 @@
   {
    "nation": "Canada",
    "classes": "Victoria class"
-  },
-  {
-   "nation": "RoC",
-   "classes": "Hai Lung and Hai Kun classes"
   },
   {
    "nation": "Sweden",
@@ -8572,7 +8677,8 @@
     "wp_perun_satellite"
    ],
    "role Merchant": [
-    "hdms_tug_alsin"
+    "hdms_tug_alsin",
+    "roc_aoe_panshi_preview"
    ],
    "role Spy": [
     "ran_msa_act_1",
@@ -8649,8 +8755,8 @@
     "aircraft": 14
    },
    "blue Netherlands": {
-    "ships": 12,
-    "aircraft": 6
+    "ships": 24,
+    "aircraft": 10
    },
    "blue Greece": {
     "ships": 19,
@@ -8697,12 +8803,12 @@
     "aircraft": 5
    },
    "blue RoC": {
-    "ships": 9,
-    "aircraft": 5
+    "ships": 29,
+    "aircraft": 25
    },
    "blue Israel": {
     "ships": 7,
-    "aircraft": 4
+    "aircraft": 6
    },
    "blue UAE": {
     "ships": 0,
@@ -8772,6 +8878,9 @@
   "rus_engels2_airbase": "wp_airbase_modern reuses wp_airbase_1's scenery (scenery/wp_airbase_1/)",
   "rus_ukrainka_airbase": "wp_airbase_modern reuses wp_airbase_1's scenery (scenery/wp_airbase_1/)",
   "rus_belaya_airbase": "wp_airbase_modern reuses wp_airbase_1's scenery (scenery/wp_airbase_1/)",
+  "home_twn_hualien": "roc_ab_rcyu reuses wp_airbase_5's scenery (scenery/wp_airbase_5/)",
+  "home_twn_ching_chuan_kang": "roc_ab_rcmq reuses wp_airbase_5's scenery (scenery/wp_airbase_5/)",
+  "home_twn_pingtung": "roc_ab_rcsq reuses wp_airbase_5's scenery (scenery/wp_airbase_5/)",
   "home_chn_fiery_cross_air": "pla_airbase_modern reuses wp_airbase_1's scenery (scenery/wp_airbase_1/)",
   "home_chn_woody_island": "china_large_airbase reuses wp_airbase_2's scenery (scenery/wp_airbase_2/)"
  },
@@ -8950,6 +9059,18 @@
   "rnn_ffg_hol": "Displacement 3750 t",
   "rnn_ffg_karel_eol": "Displacement 3320 t",
   "rnn_mcm_city": "Displacement 2800 t",
+  "roc_ddg_keelung_class": "Displacement 9630 t",
+  "roc_e-2k": "Role AEW, catalogue price USD 83.3M (x1.00)",
+  "roc_f-16v": "Role Fighter, light fourth generation",
+  "roc_ffg_kangding_2026": "Displacement 3800 t",
+  "roc_idf": "Role Fighter, catalogue price USD 40.0M (x1.03)",
+  "roc_lpd_yushan": "Displacement 16900 t",
+  "roc_p3c": "Role MPA, catalogue price USD 70.0M (x1.17)",
+  "roc_pfg_chengkung_I_class": "Displacement 4100 t",
+  "roc_pfg_tiendan_late_class": "Displacement 4100 t",
+  "roc_pgg_tuojiang": "Displacement 685 t",
+  "roc_ssk_hai_kun": "Displacement 2500 t",
+  "roc_ssk_hai_lung": "Displacement 2660 t",
   "rok_f-50_ph": "Role Fighter, light fourth generation",
   "rsn_formidable": "Displacement 3200 t",
   "rsn_independence": "Displacement 3000 t",
@@ -9185,6 +9306,8 @@
   "iaf_m2kti": "Role Fighter, upgraded fourth generation",
   "iaf_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
   "iaf_netz": "Role Fighter, light fourth generation",
+  "idaf_f-16d_barak": "Role Fighter, light fourth generation",
+  "idaf_f-16i_sufa": "Role Fighter, light fourth generation",
   "idn_mig-21": "Role Fighter, second generation",
   "idn_su-30mk2": "Role Fighter, generation 4.5",
   "idn_tu-16ks1": "Role HeavyBomber, catalogue price USD 40.0M (x1.00)",
@@ -9471,13 +9594,33 @@
   "rn_wessex_has3": "Role ASW, catalogue price USD 6.7M (x0.65)",
   "rn_wessex_hu5": "Role Transport, catalogue price USD 6.7M (x0.65)",
   "rn_wildcat": "Role ASW, catalogue price USD 45.0M (x1.57)",
+  "rnn_ah-12a": "Role ASW, catalogue price USD 2.8M (x0.50)",
+  "rnn_sh-14a": "Role MPA, catalogue price USD 22.5M (x0.69)",
+  "rnn_sh-14b": "Role ASW, catalogue price USD 22.5M (x1.14)",
+  "rnn_sh-14c": "Role ASW, catalogue price USD 22.5M (x1.14)",
   "rnzaf_a-4_kahu": "Role Fighter, second generation",
   "rnzaf_a-4gk": "Role Fighter, second generation",
   "rnzaf_a-4k": "Role Bomber, catalogue price USD 12.5M (x0.57)",
   "rnzaf_p8": "Role MPA, catalogue price USD 180.0M (x1.80)",
   "rnzn_sh-2gi": "Role ASW, catalogue price USD 18.0M (x1.03)",
   "roc_737800_3701": "Role Airliner, catalogue price USD 65.7M (x0.94)",
+  "roc_ah-1w": "Role ASuW, catalogue price USD 11.2M (x0.83)",
+  "roc_ah-64e": "Role ASuW, catalogue price USD 36.5M (x1.43)",
+  "roc_ah-64e_noradar": "Role ASuW, catalogue price USD 36.5M (x1.43)",
+  "roc_f-16a_mlu": "Role Fighter, light fourth generation",
+  "roc_f-16a_mlu_2007": "Role Fighter, light fourth generation",
+  "roc_f-16b_mlu": "Role Fighter, light fourth generation",
+  "roc_f-16b_mlu_2007": "Role Fighter, light fourth generation",
+  "roc_f-16v_noslep": "Role Fighter, light fourth generation",
+  "roc_f-16v_twoseat": "Role Fighter, light fourth generation",
+  "roc_f-16v_twoseat_new": "Role Fighter, light fourth generation",
+  "roc_idf_twoseat": "Role Fighter, catalogue price USD 40.0M (x1.03)",
   "roc_md500": "Role Attack, catalogue price USD 2.2M (x0.50)",
+  "roc_mh_md500": "Role ASW, catalogue price USD 2.2M (x0.50)",
+  "roc_p3c_bat": "Role MPA, catalogue price USD 70.0M (x1.17)",
+  "roc_p3c_color": "Role MPA, catalogue price USD 70.0M (x1.17)",
+  "roc_sh_s70c": "Role ASW, catalogue price USD 36.5M (x1.43)",
+  "roc_tbe5_trainer": "Role Fighter, catalogue price USD 75.0M (x1.38)",
   "rok_f15k": "Role Fighter, generation 4.5",
   "rok_f15k_plus": "Role Fighter, generation 4.5",
   "rok_f35a": "Role Fighter, fifth generation",
@@ -10245,24 +10388,48 @@
   "rn_ssn_trafalgar": "Displacement 5200 t",
   "rn_ssn_valiant": "Displacement 4500 t",
   "rn_ssn_warspite": "Displacement 6000 t",
+  "rnn_dd_friesland": "Displacement 2497 t",
+  "rnn_dd_friesland_mlu": "Displacement 2497 t",
+  "rnn_ff_van_amstel": "Displacement 1620 t",
+  "rnn_ff_van_amstel_dubois": "Displacement 1620 t",
   "rnn_ffg_karel": "Displacement 3320 t",
   "rnn_ffg_karel_mlu": "Displacement 3320 t",
+  "rnn_ffg_kortenaer_81": "Displacement 3690 t",
+  "rnn_ffg_kortenaer_85": "Displacement 3690 t",
+  "rnn_ffg_tromp_early": "Displacement 4308 t",
+  "rnn_ffg_tromp_late": "Displacement 4308 t",
   "rnn_ffg_Van_Galen": "Displacement 6650 t",
+  "rnn_ffg_van_heemskerck": "Displacement 3690 t",
+  "rnn_mso_onversaagd": "Displacement 850 t",
+  "rnn_ssk_dolfijn": "Displacement 1826 t",
   "rnn_ssk_orka": "Displacement 3300 t",
+  "rnn_ssk_zwaardvis": "Displacement 2640 t",
   "rnn_usv_12m": "Displacement 16 t",
   "rnzn_ff_leander_batch1": "Displacement 2900 t",
   "rnzn_ff_leander_batch2": "Displacement 3200 t",
   "rnzn_ff_leander_batch3": "Displacement 3245 t",
   "rnzn_ff_leander_batch3refit": "Displacement 3245 t",
   "rnzn_ff_rothesay": "Displacement 2560 t",
+  "roc_cga_anping_wartime": "Displacement 685 t",
+  "roc_cga_tuojiang_sample": "Displacement 685 t",
   "roc_dd_yang3": "Displacement 3550 t",
+  "roc_ddg_gearing_wuchin2_visual": "Displacement 3550 t",
+  "roc_ddg_gearing_wuchin3_visual": "Displacement 3550 t",
   "roc_ddg_keelung": "Displacement 9630 t",
   "roc_ffg_cheng_kung": "Displacement 4100 t",
+  "roc_ffg_chi_yang_class": "Displacement 4130 t",
   "roc_ffg_chiyang": "Displacement 4130 t",
   "roc_ffg_kangding_1996": "Displacement 3800 t",
-  "roc_ffg_kangding_2026": "Displacement 3800 t",
-  "roc_ssk_hai_kun": "Displacement 2500 t",
-  "roc_ssk_hai_lung": "Displacement 2660 t",
+  "roc_ffg_kangding_2016": "Displacement 4100 t",
+  "roc_lpd_hsuhai_class": "Displacement 16900 t",
+  "roc_lst_chungho_class": "Displacement 8470 t",
+  "roc_pfg_chengkung_early_class": "Displacement 4100 t",
+  "roc_pfg_chengkung_middle_class": "Displacement 4100 t",
+  "roc_pfg_mingchuan_class": "Displacement 4100 t",
+  "roc_pfg_tiendan_early_class": "Displacement 4100 t",
+  "roc_pfg_tiendan_middle_class": "Displacement 4100 t",
+  "roc_ptg_kuanghua6_preview": "Displacement 200 t",
+  "roc_ssk_hailung": "Displacement 2376 t",
   "rocn_ss_hai_shih": "Displacement 2440 t",
   "rsn_formidable_2": "Displacement 3200 t",
   "ru_cv_varyag": "Displacement 67500 t",
@@ -10671,19 +10838,19 @@
    "traffic": 12,
    "ground": 4
   },
-  "bases": 144,
+  "bases": 148,
   "bases_by_kind": {
-   "AirBase": 72,
-   "NavalBase": 72
+   "AirBase": 75,
+   "NavalBase": 73
   },
-  "forces": 277,
+  "forces": 284,
   "forces_by_type": {
-   "Surface": 165,
-   "Air": 112
+   "Surface": 168,
+   "Air": 116
   },
-  "patrols": 50,
-  "catalogue": 1880,
-  "values": 1886,
+  "patrols": 51,
+  "catalogue": 1938,
+  "values": 1944,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
