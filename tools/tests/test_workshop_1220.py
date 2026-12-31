@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (26, 6, 1, 7395, 7400)   # files written, new among them, removed, the 1.2.19 item, the 1.2.20 item
+COUNTS = (79, 7, 2, 7395, 7400)   # files written, new among them, removed, the 1.2.19 item, the 1.2.20 item
 before = load(ROOT / "docs/releases/1.2.19")
 older_1218 = load(ROOT / "docs/releases/1.2.18")
 older_1217 = load(ROOT / "docs/releases/1.2.17")
