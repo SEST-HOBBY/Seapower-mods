@@ -9,7 +9,7 @@ runtime what to change in memory, for this pack's campaigns only:
     would not be painted in them (working dress, flight kit, an older
     uniform); 1 more stand(s) in until a navy has a better one, since no
     navy loses its last portrait.
-  * 48 more are left out in the navies shown by photographs, so that a
+  * 53 more are left out in the navies shown by photographs, so that a
     navy's officers are all photographs or all paintings.
   * 27 traits and 1 navy name(s) have new words for a 2028 war. What
     each trait does is DCM's and is unchanged.
@@ -22,7 +22,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-196 painted portraits for 28 navies, 56 of them of women: SocRefleX27 /
+147 painted portraits for 21 navies, 42 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's
@@ -580,6 +580,120 @@ name and face go together.
       (https://creativecommons.org/licenses/by-sa/3.0/). From
       https://commons.wikimedia.org/wiki/File:Ng_Chee_Peng.jpg, cropped
       and scaled to 384 x 480.
+  mno_bundesmarine_01.png: photograph of Andreas Krause, German Navy by
+      Mass Communication Specialist 1st Class Nathan Laird, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Andreas_Krause.jpg,
+      cropped and scaled to 384 x 480.
+  mno_bundesmarine_02.png: photograph of Wolfgang E. Nolting, German
+      Navy by Mass Communication Specialist 1st Class Tiffini M. Jones,
+      U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Wolfgang_E._Nolting.jpg,
+      cropped and scaled to 384 x 480.
+  mno_bundesmarine_03.png: photograph of Kay-Achim Schönbach, German
+      Navy by Marineversteher, CC BY-SA 4.0
+      (https://creativecommons.org/licenses/by-sa/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Kay-Achim_Sch%C3%B6nbach.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rcn_01.png: photograph of Angus Topshee, Royal Canadian Navy by
+      U.S. Navy / MCS1C Vanessa White, Public domain (US government
+      work) (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Angus_Topshee_March_21_2025_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_rcn_02.png: photograph of Art McDonald, Royal Canadian Navy by
+      Mass Communication Specialist 2nd Class Alexander C. Kubitza, U.S
+      Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Arthur_G._McDonald_in_2020_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_rcn_03.png: photograph of Paul Maddison, Royal Canadian Navy by
+      U.S. Naval War College, CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Paul_Maddison.jpg, cropped
+      and scaled to 384 x 480.
+  mno_rnzn_01.png: photograph of Garin Golding, Royal New Zealand Navy
+      by Corporal Naomi James, New Zealand Defence Force, CC BY 4.0
+      (https://creativecommons.org/licenses/by/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Rear_Admiral_Garin_Golding,_2024.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rnzn_02.png: photograph of John Martin, Royal New Zealand Navy by
+      Mass Communication Specialist 1st Class Nathan Laird, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:John_Martin_in_2016.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rnzn_03.png: photograph of David Proctor, Royal New Zealand Navy
+      by USARPAC PAO, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:David_Proctor_in_2019_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_philippine_01.png: photograph of Robert Empedrad, Philippine Navy
+      by U.S. Navy, photographer unlisted, Public domain (US government
+      work) (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:191008-N-N0801-003_Vice_Admiral_Robert_Empedrad_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_philippine_02.png: photograph of Caesar Bernard Valencia,
+      Philippine Navy by U.S. Coast Guard photo by Petty Officer 3rd
+      Class Janessa-Reyanna Warschkow, Public domain (US government
+      work) (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:U_S_Coast_Guard_Pacific_Area_Commander_and_Command_Master_Chief_explore_commonality_and_purpose_with_other_nations_at_the_Indo_Pacific_2022_conference_(7199372).jpg,
+      cropped and scaled to 384 x 480.
+  mno_philippine_03.png: photograph of Joe Anthony Orbe, Philippine Navy
+      by U.S. Navy USNF-7F by Petty Officer 1st Class Charles Oki,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Commander,_U_S_7th_Fleet_visits_Philippine_Navy,_Philippine_Coast_Guard_Leadership_(9577674).jpg,
+      cropped and scaled to 384 x 480.
+  mno_polish_01.png: photograph of Krzysztof Jaworski, Polish Navy by 3.
+      Flotylla Okrętów, CC BY-SA 4.0
+      (https://creativecommons.org/licenses/by-sa/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Kontradmira%C5%82_Krzysztof_Jaworski.jpg,
+      cropped and scaled to 384 x 480.
+  mno_polish_02.png: photograph of Krzysztof Zdonek, Polish Navy by
+      Sekcja Prasowa 8. Flotylli Obrony Wybrzeża, CC BY-SA 4.0
+      (https://creativecommons.org/licenses/by-sa/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Adm_zdonek.jpg, cropped
+      and scaled to 384 x 480.
+  mno_polish_03.png: photograph of Jarosław Ziemiański, Polish Navy by
+      U.S. Navy photo by Seaman David Keenan, Public domain (US
+      government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Senior_Leaders_Convene_in_Gdynia,_Poland,_for_BALTOPS_2026_Pre-Sail_Conference_(9728999).jpg,
+      cropped and scaled to 384 x 480.
+  mno_swedish_01.png: photograph of Ewa Skoog Haslum, Swedish Navy by
+      Tom Samuelsson, CC BY-SA 4.0
+      (https://creativecommons.org/licenses/by-sa/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Ewa_Skoog_Haslum.jpg,
+      cropped and scaled to 384 x 480.
+  mno_swedish_02.png: photograph of Anders Grenstad, Swedish Navy by
+      U.S. Navy photo by Mass Communication Specialist 1st Class Tiffini
+      Jones Vanderwyst, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Anders_Grenstad.jpg,
+      cropped and scaled to 384 x 480.
+  mno_swedish_03.png: photograph of Jonas Wikström, Swedish Navy by U.S.
+      Institute of Peace, CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Admiral_Jonas_Wikstrom,_Swedish_Armed_Forces,_Swedish_Defense_Attache_to_the_United_States_at_the_2023_Securing_the_Peace_in_Ukraine_by_the_United_States_Institute_of_Peace_-_52776926111_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_rtn_01.png: photograph of Somprasong Nilsamai, Royal Thai Navy by
+      Chief Mass Communication Specialist Sarah Villegas, Public domain
+      (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Somprasong_Nilsamai.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rtn_02.png: photograph of Luechai Ruddit, Royal Thai Navy by U.S.
+      Secretary of Defense, CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Luechai_Rutdit.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rtn_03.png: photograph of Kamthorn Phumhiran, Royal Thai Navy by
+      Government of Thailand derivative work: Xiengyod (talk), CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Kamthorn_Phumhiran.jpg,
+      cropped and scaled to 384 x 480.
 
 The photographs show real officers, used only as likenesses. A
 commander's name, rank, career, strengths and flaws in the game are made
