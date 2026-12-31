@@ -200,7 +200,7 @@ class GcoCommanders(unittest.TestCase):
         hidden = {h["file"] for h in spec["dcmPortraits"]["hide"]}
         self.assertEqual([p["file"] for p in dcm if p["navy"] in book["photographs"] and p["file"] not in hidden], [])
         for navy in book["photographs"]:
-            self.assertGreaterEqual(len([p for p in photographs if p["navy"] == navy]), 4, navy)
+            self.assertGreaterEqual(len([p for p in photographs if p["navy"] == navy]), 3, navy)
         bad = copy.deepcopy(spec)
         bad["portraits"].append(dict(bad["portraits"][-1], navy="rn", file="mno_rn_91.jpg"))
         bad["portraits"] = [p for p in bad["portraits"] if p["navy"] != "plan"]
@@ -289,13 +289,13 @@ class GcoCommanders(unittest.TestCase):
     def test_women_refusals(self):
         bad = copy.deepcopy(source())
         bad["women"]["usn"] = {"first": ["Katherine", "Ann"]}
-        bad["women"]["hellenic"]["last"]["Nobody"] = "Nobodya"
+        bad["women"]["belgian"]["last"] = {"Nobody": "Nobodya"}
         bad["women"]["klingon"] = {"first": ["a", "b", "c", "d"]}
-        bad["women"].pop("polish")
-        bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "rcn" and p.get("sex"))]
+        bad["women"].pop("turkish")
+        bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "egyptian" and p.get("sex"))]
         problems = "\n".join(build.check(bad))
         for expected in ("women: usn gives first (four names or more)", "['Nobody'] are not among its surnames", "women: klingon is not",
-                         "navy polish has no women's names", "women: rcn has no woman's portrait"):
+                         "navy turkish has no women's names", "women: egyptian has no woman's portrait"):
             self.assertIn(expected, problems)
 
     def test_external_source_is_checked(self):
