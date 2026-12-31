@@ -1,4 +1,4 @@
-"""MNO 1.2.21: the update over the published 1.2.20 Workshop item, rebuilt from this checkout."""
+"""MNO 1.2.22: the update over the published 1.2.21 Workshop item, rebuilt from this checkout."""
 import hashlib
 import importlib.util
 import json
@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RELEASE = ROOT / "docs/releases/1.2.21"
+RELEASE = ROOT / "docs/releases/1.2.22"
 
 
 def load(release):
@@ -18,8 +18,9 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (187, 139, 164, 7400, 7375)   # files written, new among them, removed, the 1.2.20 item, the 1.2.21 item
-before = load(ROOT / "docs/releases/1.2.20")
+COUNTS = (93, 54, 0, 7375, 7429)   # files written, new among them, removed, the 1.2.21 item, the 1.2.22 item
+before = load(ROOT / "docs/releases/1.2.21")
+older_1220 = load(ROOT / "docs/releases/1.2.20")
 older_1219 = load(ROOT / "docs/releases/1.2.19")
 older_1218 = load(ROOT / "docs/releases/1.2.18")
 older_1217 = load(ROOT / "docs/releases/1.2.17")
@@ -36,17 +37,20 @@ older_127 = load(ROOT / "docs/releases/1.2.7")
 older = load(ROOT / "docs/releases/1.2.5")
 older_126 = load(ROOT / "docs/releases/1.2.6")
 UNREP, UNREP_BETA, CONTROLS = "3817593145", "3864104394", "3839698527"
+# Joined in 1.2.22: RORO, Republic of China Armed Forces, Turkish Navy Mod, Cold War Dutch Navy, F-16D Barak II.
+NEW_1222 = ("3866843292", "3836580322", "3865216392", "3786522899", "3505388387")
+ROC_NAVY, TURKIYE = "3584490776", "3857585294"
 
 
 class UpdateTests(unittest.TestCase):
-    """The 1.2.21 update over the published 1.2.20 item."""
+    """The 1.2.22 update over the published 1.2.21 item."""
 
     def setUp(self):
         self.manifest, self.files = rebuild.manifest()
 
-    def test_the_update_lies_over_the_1220_item(self):
+    def test_the_update_lies_over_the_1221_item(self):
         self.assertEqual((self.manifest["format"], self.manifest["release"], self.manifest["item"], self.manifest["over"]),
-                         (4, "1.2.21", "3849057685", "1.2.20"))
+                         (4, "1.2.22", "3849057685", "1.2.21"))
         published = before.expected()
         new = {name for name in self.files if name not in published}
         self.assertEqual((len(self.files), len(new), len(self.manifest["delete"]), len(published), len(rebuild.expected())),
@@ -112,7 +116,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual({name for name in shipped if not (pack / name).is_file()},
                          {"ammunition_overwrite/usn_aim-120d3_w_SEST_stat.ini"})
 
-    def test_every_change_of_the_pack_since_1220_is_in_the_update(self):
+    def test_every_change_of_the_pack_since_1221_is_in_the_update(self):
         # A pack file that differs from the published one and is not listed would go up stale or
         # not at all: 1.2.4 lost its briefing card that way. The folders checked are the ones
         # whose published bytes are the builders' own output.
@@ -162,7 +166,7 @@ class UpdateTests(unittest.TestCase):
         self.assertIn("\nNuclearFirstUseRank=4", switches)
         self.assertIn("\nClockCatchUp=2", switches)
         self.assertIn("\nStrikePlanner=1", switches)
-        for name in ("WindowSeeThrough", "TaskForcePortraits", "SaveUnitRenames", "UnitRenameGuard", "NationLoadingScreens", "WorldFixedFleet"):
+        for name in ("WindowSeeThrough", "TaskForcePortraits", "SaveUnitRenames", "UnitRenameGuard", "NationLoadingScreens", "WorldFixedFleet", "AuthorNewVersions"):
             self.assertIn(f"\n{name}=1", switches)
 
     def test_the_five_guided_bombs_can_be_released(self):
@@ -180,16 +184,35 @@ class UpdateTests(unittest.TestCase):
         table = (ROOT / "integration/beta-feature-parity/runtime/UnitYearsTable.cs").read_text(encoding="utf-8")
         self.assertIn('{ "usn_sh-60b_musn", 1984 }', table)
 
+    def test_the_five_new_mods_have_their_places(self):
+        # Republic of China Armed Forces stands directly above Modern ROC Navy, so its Hsiung Feng
+        # rounds are the ones read; the two mods it needs are last, where their shared rounds lose.
+        order = re.findall(r"^Mod\d+Directory=(\d+)\r?$", rebuild.payload("LOAD-ORDER.txt").decode("utf-8"), re.M)
+        for item in NEW_1222:
+            self.assertEqual(order.count(item), 1, item)
+        at = order.index(ROC_NAVY)
+        self.assertEqual(order[at - 2:at], ["3866843292", "3836580322"])
+        self.assertEqual(order[order.index(TURKIYE) + 1], "3865216392")
+        self.assertEqual(order[-2:], ["3786522899", "3505388387"])
+        required = rebuild.payload("REQUIRED-MODS.txt").decode("utf-8")
+        for item in NEW_1222:
+            self.assertIn(item, required)
+        self.assertIn("218 Workshop items.", required)
+        world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
+        for unit in ("roc_ddg_keelung_class", "tdk_ffg_barbaros_2013", "tdk_ss_preveze"):
+            self.assertIn(unit, world["values"])
+        self.assertIn("civ_xinghai_ferry_179_blue", json.dumps(world))
+
     def test_the_load_order_is_the_old_one_with_unrep_beta(self):
         # Everything keeps its place, so nothing else changes which file wins. UNREP Beta stands
         # above the regular item: MNO Loader runs the copy that is higher in the list.
         now, was = (rebuild.payload("LOAD-ORDER.txt").decode("utf-8").replace("\r\n", "\n"), older_1211.payload("LOAD-ORDER.txt").decode("utf-8"))
         entries = re.findall(r"^Mod\d+Directory=(\d+)$", now, re.M)
-        self.assertEqual(len(entries), 215)
+        self.assertEqual(len(entries), 220)
         self.assertLess(entries.index(UNREP_BETA), min(entries.index(CONTROLS), entries.index(UNREP)))
-        rest = [item for item in entries if item != UNREP_BETA]
+        rest = [item for item in entries if item != UNREP_BETA and item not in NEW_1222]
         self.assertEqual(rest, [item for item in re.findall(r"^Mod\d+Directory=(\d+)\r?$", was, re.M) if item in rest])
-        self.assertIn("[LoadOrderProfile_MNO recommended order]\nNumberOfModFiles=215\n", now)
+        self.assertIn("[LoadOrderProfile_MNO recommended order]\nNumberOfModFiles=220\n", now)
         self.assertNotIn("LoadOrderProfile_MNO 1.", now)
 
     def test_a_save_with_a_unit_of_the_mods_that_left_still_loads(self):
@@ -203,7 +226,7 @@ class UpdateTests(unittest.TestCase):
 
     def test_the_mod_list_is_in_the_item_and_names_every_required_mod(self):
         text = rebuild.payload("MOD-LIST.txt").decode("utf-8")
-        self.assertIn("1.2.21", text)
+        self.assertIn("1.2.22", text)
         order = rebuild.payload("LOAD-ORDER.txt").decode("utf-8")
         for item in re.findall(r"^Mod\d+Directory=(\d+)", order, re.M):
             if item not in ("3857664985", "3849057685"):     # MNO Loader and MNO themselves
@@ -237,7 +260,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((real["mno_usn"], real["mno_jmsdf"], real["mno_plan"]), (26, 6, 5))
         self.assertFalse(navies & {f"gco_commanders/{navy}" for navy in real})
         for name in photos:
-            self.assertIn(name, self.files)
+            self.assertIn(name, before.manifest()[1])
 
     def test_the_russian_airbase_is_mnos_own(self):
         # 1.2.16 shipped the author's list with wp_il-20m and wp_a40, two aircraft
@@ -276,9 +299,9 @@ class UpdateTests(unittest.TestCase):
         source = (ROOT / "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs").read_text()
         version = source.split('internal const string Version = "', 1)[1].split('"', 1)[0]
         readme = rebuild.payload("plugins/SEST_RUNTIME_README.txt").decode("utf-8")
-        self.assertTrue(readme.startswith(f"MNO 1.2.21 | WHAT CHANGED (Runtime {version})"))
+        self.assertTrue(readme.startswith(f"MNO 1.2.22 | WHAT CHANGED (Runtime {version})"))
         self.assertIn(f"SEST Runtime {version}. SEST_RUNTIME_README.txt", rebuild.payload("plugins/README.txt").decode("utf-8"))
-        self.assertIn("Description=MNO 1.2.21. ", rebuild.payload("_info.ini").decode("utf-8"))
+        self.assertIn("Description=MNO 1.2.22. ", rebuild.payload("_info.ini").decode("utf-8"))
 
     def test_the_runtime_knows_dynamic_campaign_mod_107(self):
         images = json.loads((ROOT / "data/dcm-images.json").read_bytes())
@@ -292,7 +315,7 @@ class UpdateTests(unittest.TestCase):
 
 
 class PublishedItemTests(unittest.TestCase):
-    """What the published items hold, read from the 1.2.5 to 1.2.20 records."""
+    """What the published items hold, read from the 1.2.5 to 1.2.21 records."""
 
     def setUp(self):
         self.manifest, self.files = older.manifest()
@@ -306,11 +329,11 @@ class PublishedItemTests(unittest.TestCase):
         self.assertEqual((len(added), len(set(self.files) & set(published)), len(self.manifest["delete"])), (40, 238, 6))
         self.assertEqual((len(older.expected()), len(older_126.expected()), len(older_127.expected()), len(older_128.expected()),
                           len(older_129.expected()), len(older_1210.expected()), len(older_1211.expected()),
-                          len(older_1212.expected()), len(older_1213.expected()), len(older_1214.expected()), len(older_1215.expected()), len(older_1216.expected()), len(older_1217.expected()), len(older_1218.expected()), len(older_1219.expected()), len(before.expected())),
-                         (6574, 6574, 6580, 6577, 6577, 6937, 6917, 6931, 7081, 7101, 7378, 7378, 7510, 7395, 7395, 7400))
+                          len(older_1212.expected()), len(older_1213.expected()), len(older_1214.expected()), len(older_1215.expected()), len(older_1216.expected()), len(older_1217.expected()), len(older_1218.expected()), len(older_1219.expected()), len(older_1220.expected()), len(before.expected())),
+                         (6574, 6574, 6580, 6577, 6577, 6937, 6917, 6931, 7081, 7101, 7378, 7378, 7510, 7395, 7395, 7400, 7375))
 
     def test_the_126_to_1220_files_keep_their_published_bytes(self):
-        for release in (older_126, older_127, older_128, older_129, older_1210, older_1211, older_1212, older_1213, older_1214, older_1215, older_1216, older_1217, older_1218, older_1219, before):
+        for release in (older_126, older_127, older_128, older_129, older_1210, older_1211, older_1212, older_1213, older_1214, older_1215, older_1216, older_1217, older_1218, older_1219, older_1220, before):
             _, files = release.manifest()
             for name, digest in files.items():
                 if name in ("_info.ini", "Gallery/specs.js") or name.startswith("plugins/") and not name.endswith(".dll"):

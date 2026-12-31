@@ -4,7 +4,7 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 31 December 2026: Modern Naval Operations 1.2.21
+State of 31 December 2026: Modern Naval Operations 1.2.22 (built, not yet published; 1.2.21 is on Steam)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.5 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -30,7 +30,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.21 were built with SDK 8.0.428 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.21 were built with SDK 8.0.428, as are those of 1.2.22 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -65,6 +65,25 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 |---|---|
 | `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
 | `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
+
+### MNO 1.2.22 (built 31 December 2026, not yet published)
+
+SDK 8.0.428. With MNO Loader 1.2.6. Record: `docs/releases/1.2.22/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `f1a757c512b6e3a4524f21f5929252d2227a621ac1421d085cbc8240092c9165` |
+| `plugins/SEST.ContactsFix.dll` | `86e81f8822a583648f22d1ba2e098bf41caab6bf21e89f74841c56e21c972c82` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `351627593ee2b42c32fa40099a087c247673e973f48deb41ad9fae8ef9c1749a` |
+
+### MNO Loader 1.2.6 (built 31 December 2026, not yet published)
+
+SDK 8.0.134, as 1.2.5. Record: `docs/releases/1.2.22/loader-build-receipt.json`. This is the build that was started on the owner's PC on 31 December (beta 0.9.3-261216b).
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
+| `MNO.Preparer.dll` | `7c9ba0195b0f4408971d845da9c54494bdb6a71d096627e3298372ab42a5d526` |
 
 ### MNO 1.2.21 (built 31 December 2026)
 
