@@ -33,6 +33,28 @@ restores the old stop. For a new DCM version:
 When a feature starts to rely on the inside of another DCM method, add the
 method to its `unchanged` list and run `--write` on every reviewed DLL.
 
+Since MNO 1.2.22 the same holds for the other authors' mods of
+`data/author-images.json` (Pop-Out Windows, Group Manager, Contact Log, Combat
+Cost Tracker, Coordinated Strike Tool, CV-16, Identify Expanded, Topographic
+Map; three more are only timed). `data/author-contracts.json` names, per mod
+and SEST feature, every method of the author's the feature hooks, rewrites or
+calls; on an unlisted image the feature runs when those have the same code as
+in one reviewed image (`runtime/AuthorFit.cs`), and stands down alone
+otherwise. SEST UI Follow-up and Identify Data Paths ask the Runtime
+(`AuthorFit.FitsFile`). `AuthorNewVersions=0` restores the old stop. For a new
+version of one of these mods:
+
+1. `python3 tools/author_contracts.py <references> <the mod's DLL>` says which
+   SEST features run on it as MNO stands.
+2. To review it, run `tests/run-review-tests.sh` with it in the references, add
+   it to `data/author-images.json`, run the first command with `--write` on
+   every DLL of that mod at hand, then `tools/sync_game_builds.py`.
+
+Backtest on the versions at hand (31 December 2026): Topographic Map 1.8.1 to
+1.8.2 would have kept its feature; Pop-Out Windows 2.0.1 to 2.2.0 (three
+releases) and Combat Cost Tracker 0.8.0 to the Expansion Pack's 0.8.2 changed
+the methods MNO touches, so those would still have waited for a review.
+
 - Keel 0.9.0 loads the SEST plugins through the MNO Loader compat pack
   (`integration/mno-loader`), one claim per adapted image; the player trusts
   the pack in game.

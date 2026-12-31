@@ -43,7 +43,7 @@ internal static class CoordinatedStrikeRefinements
         try
         {
             StartupClock.Step("strike tool found among the loaded assemblies");
-            if (Array.IndexOf(AuthorImages.CoordinatedStrikeTool, Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(a))) < 0)
+            if (!AuthorFit.Fits(a, "CoordinatedStrikeTool", "strike presentation"))
                 throw new InvalidOperationException("uninspected Coordinated Strike Tool image");
             StartupClock.Step("strike tool image checked");
             Bind(a);

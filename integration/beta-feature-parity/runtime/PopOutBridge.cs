@@ -123,6 +123,13 @@ internal static class PopOutBridge
 		return Array.IndexOf(reviewed, Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly))) >= 0;
 	}
 
+	// A listed image, or one whose code this bridge touches is unchanged
+	// (AuthorFit.cs, data/author-contracts.json). mod: the list's assembly name.
+	private static bool Accepts(Assembly assembly, string mod, string[] reviewed)
+	{
+		return HashMatches(assembly, reviewed) || AuthorFit.Fits(assembly, mod, "pop-out bridge");
+	}
+
 	internal static void EnsureBound()
 	{
 		if (!NativeCombatSurface.Ready)
@@ -148,7 +155,7 @@ internal static class PopOutBridge
 				}
 				if (!formationBound && !formationRejected && assembly.GetType("SeaPowerSquadPanel.SquadManagerController", throwOnError: false) != null)
 				{
-					if (!HashMatches(assembly, AuthorImages.SeaPowerSquadPanel))
+					if (!Accepts(assembly, "SeaPowerSquadPanel", AuthorImages.SeaPowerSquadPanel))
 					{
 						formationRejected = true;
 						Api.Log("formation pop-out bridge inactive for an uninspected Group Manager DLL");
@@ -183,7 +190,7 @@ internal static class PopOutBridge
 		{
 			return true;
 		}
-		if (!HashMatches(assembly, AuthorImages.SeaPowerPopOut))
+		if (!Accepts(assembly, "SeaPowerPopOut", AuthorImages.SeaPowerPopOut))
 		{
 			popRejected = true;
 			Api.Log("pop-out bridge inactive for an uninspected Pop-Out DLL");

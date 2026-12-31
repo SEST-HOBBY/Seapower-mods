@@ -36,7 +36,7 @@ namespace Sest.UiFixes
                 var reloads = new List<MethodInfo>();
                 foreach (var overlay in AppDomain.CurrentDomain.GetAssemblies().Select(a => a.GetType("WeaponCostsMod.Overlay", false)).Where(t => t != null))
                 {
-                    if (Array.IndexOf(AuthorImages.CombatCosts, ContactsFix.Sha256(BetaAssemblyPolicy.OriginalLocation(overlay.Assembly))) < 0) continue;
+                    if (!ContactsFix.Fits(overlay.Assembly, "CombatCosts", "price catalogue cache", AuthorImages.CombatCosts)) continue;
                     var reload = overlay.GetMethod("LoadConfig", ContactsFix.All, null, new[] { typeof(bool) }, null);
                     if (reload == null || reload.ReturnType != typeof(void)) throw new MissingMethodException("Inspected tracker config reload");
                     reloads.Add(reload);

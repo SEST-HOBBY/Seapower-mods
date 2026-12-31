@@ -24,6 +24,7 @@ namespace Sest.UiFixes
         // The reviewed Pop-Out images: data/author-images.json.
         internal static readonly string[] PopOutHashes = AuthorImages.SeaPowerPopOut;
         internal static string RequirePopOut(Assembly pop) { return ContactsFix.RequireAny(pop, PopOutHashes); }
+        internal static string RequirePopOutFit(Assembly pop, string feature) { return ContactsFix.RequireFit(pop, "SeaPowerPopOut", feature, PopOutHashes); }
         static MethodInfo getRoot;
         static FieldInfo cutOut;
         static PropertyInfo windowsProperty;
@@ -35,7 +36,7 @@ namespace Sest.UiFixes
             try
             {
                 var screen = ContactsFix.Find("SeaPowerPopOut.PopOutScreen");
-                RequirePopOut(screen.Assembly);
+                RequirePopOutFit(screen.Assembly, "Contacts pop-out surface");
                 var bridge = ContactsFix.Find("Sest.RuntimeFixes.PopOutBridge");
                 getRoot = bridge.GetProperty("Root", All).GetGetMethod(true);
                 ready = ContactsFix.Find("Sest.RuntimeFixes.NativeCombatSurface").GetProperty("Ready", All);

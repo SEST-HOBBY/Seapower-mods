@@ -103,7 +103,7 @@ namespace Sest.UiFixes
             try
             {
                 var clearance = ContactsFix.Find("meltemi.CV16.plugin.ForwardRunwayClearancePatch");
-                ContactsFix.RequireAny(clearance.Assembly, AuthorImages.CV16);
+                ContactsFix.RequireFit(clearance.Assembly, "CV16", "helicopter clearance", AuthorImages.CV16);
                 helicopterFlight = typeof(SeaPower.Helicopter).GetField("_isInFlight", All);
                 if (helicopterFlight == null || helicopterFlight.FieldType != typeof(bool))
                     throw new MissingFieldException("Inspected Helicopter._isInFlight");

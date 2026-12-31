@@ -142,7 +142,7 @@ internal static class ContactWindowBridge
 			}
 			// The Workshop file as published (data/author-images.json).
 			{
-				if (Array.IndexOf(AuthorImages.ContactLog, Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(assembly))) < 0)
+				if (!AuthorFit.Fits(assembly, "ContactLog", "Contacts pop-out"))
 				{
 					rejected = true;
 					Api.Log("Contacts bridge inactive for an uninspected Contact Log DLL");
