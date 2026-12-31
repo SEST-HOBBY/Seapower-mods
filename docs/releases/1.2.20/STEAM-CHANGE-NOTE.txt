@@ -1,0 +1,8 @@
+Modern Naval Operations 1.2.20 | Guided bombs that release, a fuller Formation Manager, commander faces
+- Fixed: aircraft could not drop some mods' guided bombs. An F-15EX with GBU-31s flew over its target and turned away without releasing. Five bombs are mended: the Dingtools GBU-31 and GBU-32, the F-16C mod's GBU-32 and GBU-31(V)3, and United States Naval Aviation's GBU-31.
+- Formation Manager, MNO UI: drag the edge of a heading or a tile to set the column width, the tile width and one to three lines a tile. Tiles can show order, fuel, hull, EMCON and the weapons left by kind, and each unit's bearing and distance from the unit selected on the map. New Sort button (name, type, fuel, under attack) and a Find box.
+- The see-through button now also works in windows moved out with R.A.T.S. Pop-Out Windows. WindowSeeThrough=0 in plugins\sest_runtime.ini takes the button away.
+- Task Force campaigns: your commander has a face. Pick one of your navy's seven painted officers in the Service Record window before you confirm the commander, or click the picture later. TaskForcePortraits=0 in plugins\sest_runtime.ini turns it off.
+- Super Hornets, Growlers, the RAAF F/A-18F and the F-35C leave the game's light Hornet exhaust trail and no longer the dark trail of the F-4 Phantom.
+- GCO: Modern US Navy's renamed SH-60B has its year in the unit lists and its own page in the MNO Gallery.
+- What to do: nothing. The mods, the load order and MNO Loader are the same.
