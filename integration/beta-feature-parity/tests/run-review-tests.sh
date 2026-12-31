@@ -182,6 +182,7 @@ t LoadOrderOfferTests "$here/LoadOrderOfferTests.cs" "$beta/runtime/LoadOrderOff
 t LoadoutMergeTests "$here/LoadoutMergeTests.cs" "$beta/runtime/LoadoutMergeRules.cs"
 t TopoCampaignMapTests "$here/TopoCampaignMapTests.cs" "$beta/runtime/TopoCampaignRules.cs"
 t UnitRulesTests "$here/UnitRulesTests.cs" "$beta/runtime/UnitRulesRules.cs" "$beta/runtime/UnitRulesData.g.cs" "$beta/runtime/LoadoutMergeRules.cs"
+t StaleCopyTests "$here/StaleCopyTests.cs" "$beta/runtime/StaleCopyRules.cs" "$beta/runtime/CopiesData.g.cs"
 t EditorDefaultsTests "$here/EditorDefaultsTests.cs" "$beta/runtime/EditorDefaultsRules.cs"
 t GeneratedForcesTests "$here/GeneratedForcesTests.cs" "$beta/runtime/GeneratedForcesRules.cs" "$beta/runtime/GeneratedForcesData.g.cs"
 t EditorPlaceZoomTests "$here/EditorPlaceZoomTests.cs" "$beta/runtime/EditorPlaceZoomRules.cs" "$beta/runtime/EditorDefaultsRules.cs"
@@ -371,6 +372,7 @@ run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SE
 run loading-screens-by-nation mono "$out/NationLoadingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/gallery/SEST_Gallery/Gallery" "$root/integration/dist/SEST_Integration/missions" "$root/integration/gallery/loading_nations.tsv" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run copied-unit-files mono "$out/StaleCopyTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root" "$work/stale-copies"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
 # The census of every captured unit, for the lists in the built missions to

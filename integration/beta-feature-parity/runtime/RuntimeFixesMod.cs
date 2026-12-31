@@ -754,6 +754,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// never seen, and only add keys a unit leaves unset (UnitRules.cs,
 			// UnitRulesRules.cs). UnitRules=0 leaves the build-time patches only.
 			UnitRules.Start(assembly, Policy.TextOption(lines, "UnitRules", "1") == "1");
+			// Default on (owner, 31 Dec 2026: protection against every mod's
+			// updates): a unit MNO ships as a whole copy of its author's file
+			// gives way to the author's file once that has changed, with MNO's
+			// own changes put on top (StaleCopies.cs). StaleCopies=0 keeps
+			// MNO's copies as built.
+			StaleCopies.Start(assembly, Policy.TextOption(lines, "StaleCopies", "1") == "1");
 			// Default on (owner, 19 Dec 2026: in the mission editor "I want to
 			// see all of these bases, locations, strategic points across the
 			// globe, not just nicely shown in Europe. And the default time is
