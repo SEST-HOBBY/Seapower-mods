@@ -188,7 +188,9 @@ class CompatibilityBuild(unittest.TestCase):
         # 27 Dec 2026: - the old Royal Navy Type 23 mod's Sting Ray, which left with it (1.2.14).
         # 28 Dec 2026: + the Greek C-27J and EMB-145H Erieye.
         # 29 Dec 2026: + HDMS Absalon, the A-12 and the SR-71A.
-        self.assertEqual(count, 238)
+        # 31 Dec 2026: + the 12 ships of RORO, Coaster and Dredgers and the Turkish Navy
+        # Mod's F-104G and F-104S.
+        self.assertEqual(count, 252)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

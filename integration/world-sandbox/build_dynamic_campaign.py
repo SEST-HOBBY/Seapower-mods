@@ -1214,7 +1214,8 @@ def nation_units(nations):
                    "Japan": ["jsdf_mbt_type74", "jsdf_apc_type73"],
                    "France": ["fr_mbt_leclerc", "fr_ifv_vbci"], "UK": ["uk_mbt_fv4030_4", "uk_ifv_fv510"]},
         "merchants": {"US": ["civ_ms_sealift_pacific", "civ_ms_c8", "civ_ms_roro_a"],
-                      "China": ["civ_ms_bulk", "civ_ms_freighter_a"],
+                      "China": ["civ_ms_bulk", "civ_ms_freighter_a", "civ_aster_vehicle_220_red",
+                                "civ_xinghai_ferry_179_red"],
                       "Russia": ["civ_ms_amra", "civ_ms_freighter_a"],
                       "Japan": ["civ_ms_car_carrier_a", "civ_ms_ritina"],
                       "Australia": ["civ_ms_freighter_a", "civ_ms_bulk"]},
@@ -1423,7 +1424,8 @@ def compose():
     civil = sorted({k.split(":", 1)[1] for k in used if k.startswith("civil:")})
     merchants = sorted({c for c in civil if bp.unit_type(c) == "Vessel" and not c.startswith("civ_fv")}
                        | {"civ_ms_bulk", "civ_ms_freighter_a", "civ_ms_car_carrier_a",
-                          "civ_ms_ritina", "civ_ms_roro_a", "civ_ms_amra"})
+                          "civ_ms_ritina", "civ_ms_roro_a", "civ_ms_amra",
+                          "civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"})
     fishing = {"China": ["civ_fv_sampan", "civ_fv_fishingboat_c", "civ_fv_sterntrawler_a"],
                "Russia": ["civ_fv_okean", "civ_fv_sterntrawler_b"],
                "Japan": ["civ_fv_fishingboat_a", "civ_fv_sterntrawler_b"],

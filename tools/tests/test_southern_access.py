@@ -95,6 +95,24 @@ class SouthernAccess(unittest.TestCase):
         self.leave_out(built, renewed)
         self.leave_out(published, renewed)
         self.assertEqual(list(built), list(published))
+        # The car carriers and ferries of RORO, Coaster and Dredgers (31 December
+        # 2026) sail in China's convoys and in the world's traffic: taken out of
+        # the comparison, after a check that they are there.
+        roro = {"civ_aster_vehicle_220_red", "civ_xinghai_ferry_179_red",
+                "civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"}
+        self.assertEqual({name for name in roro if name in json.dumps(built["convoys"])},
+                         {"civ_aster_vehicle_220_red", "civ_xinghai_ferry_179_red"})
+        self.assertEqual({name for name in roro if name in json.dumps(built["traffic"])},
+                         {"civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"})
+
+        def without_roro(value):
+            if isinstance(value, dict):
+                return {k: without_roro(v) for k, v in value.items()}
+            if isinstance(value, list):
+                return [without_roro(v) for v in value if not (isinstance(v, str) and v in roro)]
+            return value
+        for key in ("convoys", "traffic"):
+            built[key] = without_roro(built[key])
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
                 self.assertEqual(built[key], published[key], key)
@@ -148,7 +166,10 @@ class SouthernAccess(unittest.TestCase):
                                            if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus",
                                                                "gco_de_nordholz"}]
         world["standIns"] = [name for name in world["standIns"]
-                             if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS "))]
+                             if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS ",
+                                                     # Turkey's boats are Turkish Navy Mod's own
+                                                     # hull since 31 December 2026.
+                                                     "ch_ss_thomson_mlu named TCG "))]
 
     def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):
         built = json.loads((BUILT / OPERATIONS).read_bytes())
