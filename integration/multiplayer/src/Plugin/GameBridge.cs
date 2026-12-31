@@ -31,7 +31,6 @@ namespace MNO.Multiplayer.Game
 
         public SessionManifest Manifest()
         {
-            if (_manifest != null) return _manifest;
             var m = new SessionManifest { GameBuild = Application.version ?? "" };
             int order = 0;
             if (Singleton<FileManager>.InstanceExists())
@@ -41,6 +40,9 @@ namespace MNO.Multiplayer.Game
                 {
                     if (d == null || !d.IsChecked || d.DirectoryInfo == null) continue;
                     if (fm.specialDirectories != null && Array.IndexOf(fm.specialDirectories, d.DirectoryInfo) >= 0) continue;
+                    // Only mods count. A loaded mission mounts its own _data and _briefing
+                    // folders into the same list; they come and go with the mission.
+                    if (d.Kind != LayerKind.Mod || d.IsRuntimeMount) continue;
                     m.Mods.Add(new ModEntry(d.DirectoryInfo.Name, ModVersions.Of(d.DirectoryInfo), order++));
                 }
             }
