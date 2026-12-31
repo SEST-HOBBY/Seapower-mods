@@ -14,7 +14,7 @@ namespace Sest.UiFixes
     internal static class PerformanceReview
     {
         const BindingFlags All = ContactsFix.All;
-        const string MenuHash = "f55378b840e55ee9ee5f371727bc2e8d602347a4f0fc91c1fd557115037805df";
+        const string MenuHash = "f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c361241b";
         static FieldInfo initialized, closing, helicopterFlight, contactWindow;
         static ConditionalWeakTable<object, UiRefreshGate> contactRefresh = new ConditionalWeakTable<object, UiRefreshGate>();
         static object game;
