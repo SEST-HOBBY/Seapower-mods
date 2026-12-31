@@ -26496,201 +26496,278 @@
     "merchants": {
       "Australia": [
         "civ_ms_freighter_a",
-        "civ_ms_bulk"
+        "civ_ms_bulk",
+        "civ_supramax",
+        "civ_tanker_moss289"
       ],
       "Belgium": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Brazil": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Canada": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Chile": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Denmark": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Egypt": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "France": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Germany": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Greece": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "India": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Israel": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Italy": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Japan": [
         "civ_ms_car_carrier_a",
-        "civ_ms_ritina"
+        "civ_ms_ritina",
+        "civ_tanker_lng298",
+        "civ_tanker_moss300"
       ],
       "Kuwait": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Netherlands": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "NewZealand": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Norway": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Philippines": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Poland": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Qatar": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "RoC": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Saudi": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Singapore": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "South_Korea": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Spain": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Sweden": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Thailand": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "Turkey": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "UAE": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "UK": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "US": [
         "civ_ms_sealift_pacific",
         "civ_ms_c8",
-        "civ_ms_roro_a"
+        "civ_ms_roro_a",
+        "civ_box_postpanamax335",
+        "civ_box_panamax294_medium"
       ],
       "China": [
         "civ_ms_bulk",
         "civ_ms_freighter_a",
         "civ_aster_vehicle_220_red",
-        "civ_xinghai_ferry_179_red"
+        "civ_xinghai_ferry_179_red",
+        "civ_box_neopanamax366",
+        "civ_tanker_bunker185"
       ],
       "Indonesia": [
         "civ_ms_bulk",
         "civ_ms_freighter_a",
         "civ_aster_vehicle_220_red",
-        "civ_xinghai_ferry_179_red"
+        "civ_xinghai_ferry_179_red",
+        "civ_box_neopanamax366",
+        "civ_tanker_bunker185"
       ],
       "Iran": [
         "civ_ms_bulk",
         "civ_ms_freighter_a",
         "civ_aster_vehicle_220_red",
-        "civ_xinghai_ferry_179_red"
+        "civ_xinghai_ferry_179_red",
+        "civ_box_neopanamax366",
+        "civ_tanker_bunker185"
       ],
       "North_Korea": [
         "civ_ms_bulk",
         "civ_ms_freighter_a",
         "civ_aster_vehicle_220_red",
-        "civ_xinghai_ferry_179_red"
+        "civ_xinghai_ferry_179_red",
+        "civ_box_neopanamax366",
+        "civ_tanker_bunker185"
       ],
       "Pakistan": [
         "civ_ms_bulk",
         "civ_ms_freighter_a",
         "civ_aster_vehicle_220_red",
-        "civ_xinghai_ferry_179_red"
+        "civ_xinghai_ferry_179_red",
+        "civ_box_neopanamax366",
+        "civ_tanker_bunker185"
       ],
       "Russia": [
         "civ_ms_amra",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_supramax"
       ],
       "Vietnam": [
         "civ_ms_bulk",
         "civ_ms_freighter_a",
         "civ_aster_vehicle_220_red",
-        "civ_xinghai_ferry_179_red"
+        "civ_xinghai_ferry_179_red",
+        "civ_box_neopanamax366",
+        "civ_tanker_bunker185"
       ],
       "Morocco": [
         "civ_ms_sealift_pacific",
@@ -27823,6 +27900,13 @@
     ],
     "merchants": [
       "civ_aster_vehicle_220_blue",
+      "civ_box_feeder135_medium",
+      "civ_box_feeder160",
+      "civ_box_feedermax215",
+      "civ_box_neopanamax366_medium",
+      "civ_box_panamax294_light",
+      "civ_box_postpanamax335",
+      "civ_box_ulcv400",
       "civ_ms_amra",
       "civ_ms_bulk",
       "civ_ms_c8",
@@ -27832,6 +27916,14 @@
       "civ_ms_roro_a",
       "civ_ms_seabee",
       "civ_ms_sealift_pacific",
+      "civ_supramax",
+      "civ_supramax_ballast",
+      "civ_tanker_lng298",
+      "civ_tanker_moss300",
+      "civ_tanker_qflex315",
+      "civ_tanker_qmax345",
+      "civ_tanker_vlcc333",
+      "civ_tanker_vlcc336_ballast",
       "civ_xinghai_ferry_179_blue"
     ],
     "fishing": {
