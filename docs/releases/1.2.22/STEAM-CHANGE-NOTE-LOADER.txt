@@ -1,0 +1,4 @@
+MNO Loader 1.2.6 | Republic of China Armed Forces on the public beta
+- On the stable Public Beta: nine plugins of Republic of China Armed Forces that switched themselves off there start again. Its MD500 Hangar, GPS Glide Guidance, Air HF3 Flame and Land Visuals stay off on the beta; the mod's units work without them.
+- The Default Public Version is not affected: all of that mod's plugins run there as written.
+- What to do: start the game. Keel asks about MNO Loader once, because its files changed: press Trust, exit and start the game again.
