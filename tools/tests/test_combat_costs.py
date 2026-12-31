@@ -190,7 +190,9 @@ class CompatibilityBuild(unittest.TestCase):
         # 29 Dec 2026: + HDMS Absalon, the A-12 and the SR-71A.
         # 31 Dec 2026: + the 12 ships of RORO, Coaster and Dredgers and the Turkish Navy
         # Mod's F-104G and F-104S.
-        self.assertEqual(count, 252)
+        # 31 Dec 2026: + Republic of China Armed Forces' Yu Shan, Tuo Chiang (and its two
+        # coast guard relatives) and Kuang Hua VI.
+        self.assertEqual(count, 257)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

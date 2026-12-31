@@ -1,0 +1,42 @@
+{
+  "source_mod": "Euromod - Main Pack",
+  "workshop_id": "3629144864",
+  "original_meshes": [
+    "eu_oto76sr_turret",
+    "eu_oto76sr_gun",
+    "eu_oto76sr_barrel"
+  ],
+  "local_meshes": [
+    "roc_76sr_turret",
+    "roc_76sr_gun",
+    "roc_76sr_barrel"
+  ],
+  "source_sha256": {
+    "assets/europack/models/weapons.obj": "b997fd36a06384f8f46f5946b48bb77085908aed481e8fafe88d4c936ec5bef0",
+    "assets/europack/materials/oto76sr/oto76sr_nl_mat.ini": "4f0828ac37f0946e029dc5d8f404e750c937e99658bc387fbe36788848108669",
+    "systems/weapons.ini": "92957de9f435cfebabaff05017857bc04c21dddf9ec049475aec6def6f862b0d",
+    "assets/europack/materials/oto76sr/oto76sr_nl_textures/oto76sr_nl_d.png": "4751db927031297b60eb435ecbd254a27234bf954883e92ad6b5e71d77128021",
+    "assets/europack/materials/oto76sr/oto76sr_nl_textures/oto76sr_nl_s.png": "ce1d136f35aeabffdaf3a686a1a41f415e2e06cbb8b52cc39f807ea43f7723a5",
+    "assets/europack/materials/oto76sr/oto76sr_nl_textures/oto76sr_nl_n.png": "e7234228f52f615fd7f49b2b30497c2f1f95dfa506108509f89c8ed621be2c73"
+  },
+  "geometry_and_texture_changes": "Only object names and resource paths changed. Original face order, coordinates, normals, UVs and texture bytes retained.",
+  "profile_source": "eu_oto76sr",
+  "local_profile": "ROC_76SR",
+  "profile": {
+    "HorizontalDegreesPerSecond": "60",
+    "VerticalDegreesPerSecond": "35",
+    "FireRate": "120",
+    "RoundsLoaded": "85",
+    "ReloadTime": "0",
+    "RecoilTime": "0.25",
+    "RecoilStrength": "0.0005",
+    "MoveToRestPositionTime": "30.0",
+    "Effect": "effects/weapons/emitters/5inch_fire_emitter2",
+    "EffectPosition": "0,0,0.102",
+    "SpawnPosition": "0,0,0.195",
+    "FireSequential": "True",
+    "ModuleType": "MediumTurret"
+  },
+  "stock_projectile": "usn_cal_76mm",
+  "external_runtime_dependencies": []
+}

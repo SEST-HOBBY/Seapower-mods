@@ -26,6 +26,12 @@ vessel|350M|2004|E||Type 045 cruiser design, rough||type045
 vessel|8M|1970|E||trawler rebuilt as an intelligence ship, rough||agi_okean
 vessel|120M|2018|E||Akademik Pashin-class tanker, rough||akademik_pashin
 vessel|70M|1962|E||fleet oiler of the 1950s and 1960s, rough||ran_oa_supply
+vessel|20M|1956|E||Friesland-class destroyer, rough||rnn_dd_friesland
+vessel|6M|1944|E||Van Amstel class, an ex-US Cannon-class destroyer escort, rough||rnn_ff_van_amstel
+vessel|130M|1978|E||Kortenaer-class frigate, rough||rnn_ffg_kortenaer
+vessel|150M|1975|E||Tromp-class frigate, rough||rnn_ffg_tromp
+vessel|30M|1960|E||Dolfijn-class submarine, rough||rnn_ssk_dolfijn
+vessel|60M|1972|E||Zwaardvis-class submarine, rough||rnn_ssk_zwaardvis
 vessel|500k|1985|E||Boghammar speedboat, rough||boghammar
 # --- carriers
 vessel|12.998B|2018|S||Gerald R. Ford-class carrier, unit cost FY2018|Gerald R. Ford-class aircraft carrier|usn_cvn_(ford|gerald)
@@ -247,6 +253,7 @@ vessel|50k|1980|E||naval mine shown as a vessel, rough||sea_mine
 vessel|0|2026|E||escape pod, no price of its own||pod_president
 # --- special cases that a family pattern below would mis-sort
 aircraft|1M|1960|E||U-2 of 1960, rough||u-2_1960
+aircraft|4M|1976|E||Westland Lynx, rough||rnn_sh-14
 aircraft|20M|1965|E||VC-137C, rough||vc-137
 aircraft|50M|1995|E||Yak-44, rough||yak_44
 aircraft|12M|1985|E||Taifun tactical aircraft, rough||taifun

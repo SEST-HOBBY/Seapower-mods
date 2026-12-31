@@ -1,0 +1,8 @@
+Local bundled resources and attribution
+
+US Naval Aviation (3737267013): S-70C assets already integrated by the earlier independent-helicopter task; current repairs retained.
+Spanish Navy Mod (Cold War) (3630495619): Hai Shih donor hull, textures, animations, six sensor definitions and Mk14 overrides/materials.
+Euromod - Main Pack (3629144864): AGM-65G definition/model/textures and submarine navigation-light material/textures.
+Only required resources are bundled, under ROC-specific paths and IDs. Native Sea Power resources remain native. No workshop upload was performed.
+
+AN/AAQ-13 LANTIRN pod mesh and textures: F-16C Fighting Falcon mod by ZeroTwo (3758320372).

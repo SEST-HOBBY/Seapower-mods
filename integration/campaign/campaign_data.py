@@ -408,6 +408,15 @@ EXCUSES = {
     "turkish-navy-mod": (
         "external", "the Turkish fleet from the 1960s to the 2010s, outside the authored "
         "missions' theatres; no authored mission names it"),
+    "republic-of-china-armed-forces": (
+        "external", "Taiwan's fleet, air force and army in Global Command Operations; "
+        "no authored mission names it"),
+    "euromod-cold-war-dutch": (
+        "external", "Dutch ships of the 1960s to the 2000s, carried because Republic of "
+        "China Armed Forces requires the mod; no authored mission names it"),
+    "f-16d-barak-ii": (
+        "external", "the Israeli F-16D, carried because Republic of China Armed Forces "
+        "requires the mod; no authored mission names it"),
     "dcm-expanded-ground-forces": (
         "library", "the divisions, templates and buying windows of the world campaign's land "
         "war; it has no unit a mission can place"),

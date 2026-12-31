@@ -94,6 +94,10 @@ LIFT = {
     "wp_bdk_ivan_rogov90s": (2, "as the Ivan Rogov"),
     "wp_bdk_ivan_rogov_90": (2, "as the Ivan Rogov"),
     "rfn_lha_11780": (2, "about 1,000 troops as designed"),
+    # Republic of China Armed Forces (31 Dec 2026).
+    "roc_lpd_yushan": (2, "673 troops"),
+    "roc_lpd_hsuhai_class": (1, "about 370 troops (Anchorage class)"),
+    "roc_lst_chungho_class": (1, "as the Newport"),
 }
 
 _CRAFT = "a landing craft: less than a battalion"
