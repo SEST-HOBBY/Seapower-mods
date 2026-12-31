@@ -296,6 +296,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// WorldNeutralsJoinAt: the opinion it needs, 10 to 100.
 			if (int.TryParse(Policy.TextOption(lines, "WorldNeutralsJoinAt", "75"), out int joinAt)) CampaignScore.JoinAt = Math.Max(10, Math.Min(100, joinAt));
 			WorldNeutrals.Start(assembly);
+			// Default on: SaveUnitRenames=0 in [Runtime] leaves a Dynamic Campaign
+			// Mod save from before a mod renamed a unit refused, as DCM does. On, its
+			// old names are read as the new ones (SaveUnitRenames.cs); pairs written
+			// there (old>new, commas between) are added to the list. Binds DCM on its
+			// own, never throws into it.
+			SaveUnitRenames.Start(assembly, Policy.TextOption(lines, "SaveUnitRenames", "1"));
 			// Default on: WorldNuclear=0 in [Runtime] lets the nuclear missiles
 			// of a Global Command Operations campaign be fired as Dynamic
 			// Campaign Mod fires any land-attack missile, from the first day. On,
