@@ -1,0 +1,40 @@
+#!extend vessels/their_ship.ini
+# A well deck: a landing craft drives out through the stern, or back in.
+# Two files work together: this one (copy to vessels_overwrite/your_name.ini) and well_deck_animations.txt
+# (copy to animations/my_ship_well.ini). In your own ship's file, leave out the first line and call the
+# section [BoatDeck] instead of [DefaultBoatDeck].
+#
+# Craft in a dock cannot be seen from outside, so there is no stowed model for each one. Instead there is one hidden
+# craft, a "lane", that is only shown while it moves (ShowParts=Moving). One lane is enough when the deck launches one
+# craft at a time; list more parts, each with its own animations, for more at once.
+
+[DefaultBoatDeck]
+Boat1=usn_lc_lcm8
+Boat1_Count=4
+Boat1_Loadout=Vehicles
+Boat1_Parts=MyWellCraft
+Boat1_ShowParts=Moving
+Boat1_LaunchAnimations=WellOut
+Boat1_RecoveryAnimations=WellIn
+AnimationFiles=my_ship_well
+
+# If the ship has its own stern gate animation, name it here: it opens before the first craft and closes afterwards.
+#OpenAnimation=TheirOpenGateAnimation
+#CloseAnimation=TheirCloseGateAnimation
+
+# If your craft model faces the wrong way when the real craft appears, turn it (degrees).
+#Boat1_SpawnHeading=180
+
+[Submodels]
+MyWellCraft=MyWellCraft
+
+# The game's own LCM-8 model, inside the dock, facing aft so that the real craft leaves astern.
+[MyWellCraft]
+IsVisible=False
+ResourcesMeshFolder=ships/usn_lcm8/
+RootMesh=usn_lcm8
+Mesh=usn_lcm8
+ResourcesMaterialFolder=ships/usn_lcm8/
+Material=usn_lcm8_mat
+Position=0,0,-1.3
+Rotation=0,180,0

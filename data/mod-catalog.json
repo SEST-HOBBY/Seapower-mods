@@ -2,7 +2,7 @@
   "meta": {
     "game": "Sea Power: Naval Combat in the Missile Age",
     "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item. Extended 19 December 2026: [CT] UNREP (3817593145) and Controls & Settings (3839698527) become Required Items of MNO 1.2 at the owner's request (decision card); both are code mods whose licences forbid reuse, so neither is exported to mods-source. Extended 19 December 2026 (later): [CT] TRAM (3851022357), seven kept unit mods (Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Saab JAS 39 Gripen A/C, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts) and the two Civil Airliners packs become Required Items of MNO 1.2 on the owner's decisions; Pacific 2027, Pacific 2027 Extras and the two DCM add-ons stay supported optional mods. TRAM, like UNREP, is not exported to mods-source. ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) leave the Required Items in 1.2 (owner, 19 Dec 2026): THE REDFOR MOD ships all their files, so they loaded nothing. Extended 23 December 2026: ISKANDER-M (3681748718), Tu-16N (3673908868), Su-30SM2 (3762023575) and 3M25 Meteorit (3587091564) leave the Required Items on the owner's card: THE REDFOR MOD ships all their unit, round and model files, and its copies are now the ones read. Extended 23 December 2026 (later): Swedish Armed Forces - Combined pack (3836992660) becomes a Required Item in place of its author's six separate Swedish mods (owner's card). 23 Dec 2026 (owner: 'with next update trim other campaigns'): The Second Northern War, Mare Nostrum '28, Operation STEADFAST LANTERN, Prithvi TBM and ICBM silos become optional (status unsubscribed here = not in MNO's order); Ground Upgrade MBT and IFV stay.",
-    "count": 267,
+    "count": 294,
     "field_notes": {
       "faction": "Primary operator the content represents (usa, russia, china, japan, australia, europe, france, italy, spain, iran, thailand, multi, civilian, utility)",
       "type": "framework | weapons | fixed-wing | rotary | uav | ship | submarine | land | airbase | patch (modifies other mods or vanilla units) | civilian | campaign (a third-party mission or campaign pack that ships no units of its own)",
@@ -3882,6 +3882,373 @@
       ],
       "load_order": "Bottom of the list, where it was played on 26 Dec 2026. Code only: no path another mod ships, so it contests nothing. Starts after Dynamic Campaign Mod by its own dependency, wherever it stands.",
       "notes": "Buildings, installations, a power grid and garrisons for the campaign. Required Item from the update after MNO 1.2.10 (owner's decision, 26 Dec 2026), optional before. Version 0.9.2 was made for Dynamic Campaign Mod 1.0.6; on 1.0.7 MNO Loader adapts it in memory (KeelReview.Construction.cs, that exact file only; a new version loads as published). Played with MNO on both game versions, 26 Dec 2026. A campaign day takes about twice as long with it. LICENCE: no upload, redistribution or hosting in whole or in part, so no capture may be kept in this repository."
+    },
+    {
+      "id": "lng-containers",
+      "workshop_id": "3866773268",
+      "title": "LNG Containers",
+      "author": "General Consensus",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [],
+      "load_order": "With the other merchant ships, below RORO, Coaster and Dredgers. It needs no other mod and shares no unit file with any mod on the list.",
+      "notes": "Five unarmed container ship classes (civ_cmx_feeder1700, _bahia, _nord, _mermaid, _notredame; Role=Merchant), six liveries each under thirteen flags. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "cold-chain-and-tramps",
+      "workshop_id": "3866809813",
+      "title": "Cold Chain and Tramps - Reefers",
+      "author": "General Consensus",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [],
+      "load_order": "With the other merchant ships, below RORO, Coaster and Dredgers. It needs no other mod and shares no unit file with any mod on the list.",
+      "notes": "Seventeen unarmed cargo ships (cct_ prefix, Role=Merchant): twelve reefers of 83 to 190 m, cct_bulker_183, cct_fishcarrier_134, cct_reelcarrier_100, cct_sideloader_82, cct_coaster_40; 68 liveries under 22 flags. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "fishing-fleet",
+      "workshop_id": "3866888270",
+      "title": "Trawlers, Jiggers, Fishing Vessels",
+      "author": "General Consensus",
+      "faction": "civilian",
+      "type": "civilian",
+      "status": "active",
+      "requires": [],
+      "load_order": "With the other merchant ships, below RORO, Coaster and Dredgers. It needs no other mod and shares no unit file with any mod on the list.",
+      "notes": "Fifty unarmed fishing boats (civ_ prefix, Role=Merchant): Chinese trawlers, falling-net boats and jiggers, and boats of Indonesia, Japan, South Korea, Malaysia, the Philippines, Thailand and Vietnam. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "modern-turkish-navy-2030",
+      "workshop_id": "3866232414",
+      "title": "Modern Turkish Navy",
+      "author": "Burberryswine1",
+      "faction": "turkey",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "rats-keel (3835527459)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "Nine units with ids of their own: tr_ddg_tepe01 (+ _bmd, _mad, _sat, _strike) and tr_ffg_istif515v084 (+ _lrad, _sat, _strike), their MIDLAS missiles and 35 trial missions. Three effect plugins beside _info.ini (IstifMist.dll, IstifRecoil.dll, TepeXRecoil.dll). Its TCG Istanbul stands beside Euromod Turkiye Navy's tcg_Istanbul, which GCO keeps using; the player sees both in the editor's lists. Added for the Tepe class a player asked for. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "future-royal-navy-pack",
+      "workshop_id": "3865462532",
+      "title": "Future Royal Navy Warships Complete Pack",
+      "author": "LordCoffee",
+      "faction": "europe",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "euromod-british (3599752717)",
+        "modern-us-navy (3390330875)",
+        "queen-elizabeth-catobar (3687145109)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "Twenty units (rn_ prefix): rn_ffg_type26 (+ _aaw, _asw), rn_ffg_type31 (+ _mk41), rn_ffg_type32 (+ _b2), rn_ddg_type83, rn_ddg_t45_std and _ext, rn_cv_qe_custom and _mlu, rn_cvn_king_george, rn_lhd, rn_mrss, rn_opv_b3, rn_usv_t91, rn_ssbn_dreadnought, rn_mhc_sandown (Royal Navy and Ukrainian variants) and the rn_peregrine drone. Its two Type 45 fits stand beside Euromod Modern British Navy's rn_ddg_type45, _22 and _26 under other ids. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "royal-fleet-auxiliary-pack",
+      "workshop_id": "3866076288",
+      "title": "Royal Fleet Auxiliary Pack",
+      "author": "LordCoffee",
+      "faction": "europe",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "euromod-british (3599752717)",
+        "modern-us-navy (3390330875)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "Three hulls: rfa_fss (Role=RAS), rfa_tide (Role=RAS), rfa_bay (Role=Landing). Shares rn_dragonfire_beam.ini, byte for byte, with the same author's Royal Navy pack. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "san-antonio-class-lpd",
+      "workshop_id": "3864671243",
+      "title": "San Antonio Class LPD",
+      "author": "Panos",
+      "faction": "usa",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "modern-us-navy (3390330875)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "usn_lpd_san_antonio and usn_lpd_san_antonio_lpd17 (alternate model with the large flag). Embarks MH-60S and CH-53E from the required mods. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "mv-ocean-trader",
+      "workshop_id": "3864663633",
+      "title": "M/V Ocean Trader",
+      "author": "Panos",
+      "faction": "usa",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "modern-us-navy (3390330875)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One hull, usn_mv_ocean_trader (Role=Landing), with two hangars and two MH-60S. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "lewis-b-puller-class-esb",
+      "workshop_id": "3866050661",
+      "title": "Lewis B. Puller Class ESB",
+      "author": "Panos",
+      "faction": "usa",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)",
+        "modern-us-navy (3390330875)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One hull, usn_esb_puller (Role=Landing), four ships. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "whidbey-island-class-lsd",
+      "workshop_id": "3865502006",
+      "title": "US Navy - Whidbey Island-class LSD",
+      "author": "General Consensus",
+      "faction": "usa",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "Above Gulf Navies: both carry mfw_rim116.ini with different contents, and this ship's own file is the one read.",
+      "notes": "One hull, usn_lsd_whidbey_island (Role=Landing), two CH-46. Its mfw_rim116.ini differs from Gulf Navies' file of the same name (same author); this one sits higher and is the one read. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "italian-helicopters",
+      "workshop_id": "3867328938",
+      "title": "Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F",
+      "author": "foulraider",
+      "faction": "italy",
+      "type": "rotary",
+      "status": "active",
+      "requires": [],
+      "load_order": "Above Cavour and the hospital ships, which carry their own copies of its HH-3F files; one material file differs and this mod's copy is the one read.",
+      "notes": "Ten aircraft (am_a129, am_aw249, am_hh-139, am_hh-3f, am_hh-3f_sar, am_nh-500e, am_nh-500md, cg_aw139, vvf_aw139, vvf_s-64f). A Required Item of the same author's hospital ships, which is why MNO carries it. Cavour and the hospital ships carry their own copies of the HH-3F files; one material file (am_hh-3f_mat.ini) differs, and this mod's copy is the one read. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "italian-carrier-cavour",
+      "workshop_id": "3867190309",
+      "title": "Italian Aircraft Carrier Cavour (C 550)",
+      "author": "foulraider",
+      "faction": "italy",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One hull, ita_cvh_cavour, and the HH-3F (am_hh-3f, am_hh-3f_sar). Embarks the F-35B or Italian AV-8B+ where those mods are present. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "hospital-and-rescue-ships",
+      "workshop_id": "3867192260",
+      "title": "Hospital and Rescue Ships: Macaone and Olterra",
+      "author": "foulraider",
+      "faction": "italy",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "boat-deck (3857812671)",
+        "rats-keel (3835527459)",
+        "italian-helicopters (3867328938)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "smom_hosp_macaone (325 m hospital ship, imaginary), ita_asr_olterra, the boats smom_cb_esculapio, smom_gommone, smom_lc_lcm8 and mm_motolancia, and smom_hh-3f. Its boats are launched with Boat Deck. No code of its own. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "boat-deck",
+      "workshop_id": "3857812671",
+      "title": "Boat Deck",
+      "author": "mysticalmadeline",
+      "faction": "utility",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "rats-keel (3835527459)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "Code mod (BoatDeck.dll, an Anchor Chain plugin; its C# source is in the item). Adds a Boat Deck tab to the Unit Status window and the mission editor, the landing craft usn_lc_lcm8, usn_lc_lcvp and rn_lc_lcvp, and boat decks for six of the game's own landing ships through vessels_overwrite files (Tarawa, Austin, Charleston, Newport, Fearless, Yukan). A Required Item of the hospital ships, which is why MNO carries it. The author says it was written with AI. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "sa-navy-valour-class",
+      "workshop_id": "3847338228",
+      "title": "SA Navy Valour-class Frigate",
+      "author": "Boon",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "san_valour, san_lucas_majozi, san_sidi_barrani, san_el_wak and saaf_super_lynx_mk64. Shares san_dm2a4.ini and san_cal_30mm_mpds.ini, byte for byte, with the same author's submarine and patrol vessel mods. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "sa-navy-heroine-class",
+      "workshop_id": "3847282320",
+      "title": "SA Navy Heroine-class Submarine",
+      "author": "Boon",
+      "faction": "multi",
+      "type": "submarine",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "san_ss_heroine and san_ss_heroine_s107. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "sa-navy-strike-craft",
+      "workshop_id": "3831513138",
+      "title": "SA Navy Minister & Warrior Class Strike Craft",
+      "author": "Boon",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "san_ptg_minister and san_ptg_warrior. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "sa-navy-warrior-mmipv",
+      "workshop_id": "3865829224",
+      "title": "SA Navy Warrior-class MMIPV",
+      "author": "Boon",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "san_ipv_warrior and san_ipv_warrior_gk (fictional). No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "sa-navy-support-vessels",
+      "workshop_id": "3865843567",
+      "title": "SA Navy Support Vessels - Tafelberg, Drakensberg, Outeniqua",
+      "author": "Boon",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "san_tafelberg, san_drakensberg, san_drakensberg_rooivalk, san_outeniqua (all Role=RAS) and saaf_wasp. Its page names Puma and Super Frelon helicopters aboard Tafelberg; the Puma is in the same author's SAAF Oryx and Puma (3865836907). No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "saaf-gripen-c",
+      "workshop_id": "3838821266",
+      "title": "Saab JAS 39C Gripen - 2 Squadron SAAF",
+      "author": "Boon",
+      "faction": "multi",
+      "type": "fixed-wing",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One aircraft, saaf_gripen_c, with an own model and its own weapons; no id or file shared with the Swedish pack's mr_gripen_jas39c. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "gulf-navies",
+      "workshop_id": "3866847655",
+      "title": "Gulf Navies",
+      "author": "General Consensus",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-main (3629144864)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "qen_ffl_al_zubarah, uaen_ffl_bani_yas, uaen_fsg_abu_dhabi, uaen_fsg_baynunah, uaen_fsg_falaj3, uaen_ptg_falaj2, uaecg_opv_arialah. Shares mfw_vl_mica.ini and mfw_mm40_blk3.ini, byte for byte, with the Angolan corvette. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "irgc-navy",
+      "workshop_id": "3866850054",
+      "title": "IRGC Navy",
+      "author": "General Consensus",
+      "faction": "iran",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "irgcn_fsg_shahid_soleimani, irgcn_ptg_zolfaghar, irgcn_ptg_ashura, irgcn_ptg_bavar, irgcn_ptg_bavar_late, irgcn_ptt_peykaap. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "angola-ekuikui-ii-corvette",
+      "workshop_id": "3865487639",
+      "title": "Angola - Ekuikui II-class Corvette (BR71 Mk II)",
+      "author": "General Consensus",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "angola-ht-100-drone (3865486915)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One hull, mga_fsg_br71_mk2. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "angola-ht-100-drone",
+      "workshop_id": "3865486915",
+      "title": "Angola - ANAVIA HT-100 Naval Drone Helicopter",
+      "author": "General Consensus",
+      "faction": "multi",
+      "type": "uav",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One aircraft, mga_ht-100. A Required Item of the Ekuikui II corvette. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "kpn-choe-hyon-class",
+      "workshop_id": "3866639824",
+      "title": "North Korean Choe Hyon Class",
+      "author": "LordCoffee",
+      "faction": "korea",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "modern-plan-systems (3775128499)",
+        "russian-navy-21 (3597650470)"
+      ],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "One hull, kpn_ddg_choe_hyon (Choe Hyon and Kang Kon), with seven rounds of its own. Some weapon and radar parts come from the two required mods. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "mi-28-havoc",
+      "workshop_id": "3865255771",
+      "title": "Mi-28 Havoc",
+      "author": "mrresident",
+      "faction": "russia",
+      "type": "rotary",
+      "status": "active",
+      "requires": [],
+      "load_order": "In the block of late additions below Turkish Navy Mod, under every mod it requires, so the required mods keep any same-named file.",
+      "notes": "sov_mi28a (never in service, a what-if from 1989) and sov_mi28n (2009). No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "queen-elizabeth-catobar",
+      "workshop_id": "3687145109",
+      "title": "Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)",
+      "author": "ManeuverWarfare",
+      "faction": "europe",
+      "type": "ship",
+      "status": "active",
+      "requires": [
+        "euromod-british (3599752717)",
+        "euromod-main (3629144864)",
+        "us-naval-aviation (3737267013)"
+      ],
+      "load_order": "Bottom of the list, below Euromod Main, Euromod Modern British Navy and US Naval Aviation: its own copies of four sonobuoy rounds and of the Merlin's material file differ from theirs, and at the bottom they lose.",
+      "notes": "rn_cv_queen_elizabeth, rn_cv_queen_elizabeth_catobar, rn_f-35b, rn_f-35c_mw, rn_merlin_aew, rn_merlin_hma. A Required Item of the Future Royal Navy pack, which is why MNO carries it. It ships its own copies of four sonobuoy rounds (usn_ssq-53f, -62e, -77c, -101) and of the Merlin's nh90_mat.ini that differ from Euromod's, so it sits at the bottom where those copies lose. No code. Added at the owner's request of 31 Dec 2026 ('wanting to add the following mods'). Read from the files, not yet run in the game with MNO."
     }
   ]
 }

@@ -1,0 +1,40 @@
+# The animations for well_deck_ship_file.txt. Copy to animations/my_ship_well.ini.
+# Here the stern of the ship is at Z -1.6 (model units). The craft starts inside the dock, drives out through the stern,
+# and stops just clear of it, where the real craft appears. Returning craft steer to that same place to be taken in.
+
+[Animations]
+NumberOfAnimations=2
+Animation1=WellOut
+Animation2=WellIn
+
+[WellOut]
+NumberOfSequencesToPlay=1
+Sequence1=WellOut_Steps
+Sequence1_Model=MyWellCraft
+
+[WellOut_Steps]
+NumberOfSteps=2
+# inside the dock
+Time1=0
+Position1=0,0,-1.3
+Smoothness1=EaseInOut
+# just astern: the real craft appears here
+Time2=35
+Position2=0,0,-1.82
+Smoothness2=EaseInOut
+
+[WellIn]
+NumberOfSequencesToPlay=1
+Sequence1=WellIn_Steps
+Sequence1_Model=MyWellCraft
+
+[WellIn_Steps]
+NumberOfSteps=2
+# where the craft is picked up
+Time1=0
+Position1=0,0,-1.82
+Smoothness1=EaseInOut
+# back inside, out of sight
+Time2=35
+Position2=0,0,-1.3
+Smoothness2=EaseInOut
