@@ -3923,6 +3923,9 @@ def build_extends():
 # {unit: (mod, fit, the author's year, the ship's year)}
 FIT_DATES = {
     "usn_ssn_los_angeles_111e": ("3856830765", "Late", 1985, 2028),
+    # The 2008 fit of Republic of China Armed Forces' Cheng Kung class still
+    # carries the 1993 date of the ship's first fit as its default.
+    "roc_pfg_chengkung_middle_class": ("3836580322", "Default", 1993, 2008),
 }
 
 

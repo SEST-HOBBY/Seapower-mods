@@ -99,6 +99,10 @@ LIFT = {
     "rnn_lpd_rotterdam_old": (2, "as the Rotterdam"),
     "rnn_lpd_johan": (2, "555 marines"),
     "rnn_lpd_johan_old": (2, "as the Johan de Witt"),
+    # Republic of China Armed Forces (31 Dec 2026).
+    "roc_lpd_yushan": (2, "673 troops"),
+    "roc_lpd_hsuhai_class": (1, "about 370 troops (Anchorage class)"),
+    "roc_lst_chungho_class": (1, "as the Newport"),
 }
 
 _CRAFT = "a landing craft: less than a battalion"

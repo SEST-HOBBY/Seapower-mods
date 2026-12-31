@@ -58,6 +58,14 @@ OFFERS = {
               ("pla_sam_site_hq-9_morden", "HQ-9 site", "long"),
               ("pla_sam_site_hq-16b", "HQ-16B site", "hawk"),
               ("pla_spa_plz-83", "PLZ-83 152 mm", "coastal")],
+    # Republic of China Armed Forces (31 Dec 2026). Its batteries need no alias:
+    # "_asc_" is one of DCM's anti-ship words.
+    "RoC": [("roc_asc_hf3", "Hsiung Feng III battery", "antiship"),
+            ("roc_asc_hf2", "Hsiung Feng II battery", "antiship"),
+            ("roc_sam_site_tk3", "Tien Kung III site", "long"),
+            ("roc_sam_mim72_late", "Chaparral", "short"),
+            ("roc_radar_cangqiong", "Cang Qiong radar", "radar"),
+            ("roc_spa_m109", "M109 155 mm", "coastal")],
     "Russia": [("wp_k300p_ssm_tel", "Bastion-P launcher", "antiship"),
                ("wp_sam_site_sa-21", "S-400 site", "long"),
                ("wp_spa_2s3", "2S3 152 mm", "coastal")],

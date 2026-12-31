@@ -11,6 +11,8 @@ MNO Loader contains no Keel code and has no compile-time reference to SeaPowerKe
 
 Published as item 3857664985; version 1.2.5 went up on 27 December 2026, 23:15 UTC (`docs/releases/1.2.15`) with 57 claims, among them Dynamic Campaign Mod 1.0.6 and 1.0.7. The counts and the status below describe the first build.
 
+Not yet published (for the Loader version after 1.2.5): nine plugins of Republic of China Armed Forces (Workshop 3836580322, the upload of 11 December 2026) on the beta 0.9.3-261216. The mod's plugins compare the game's method bodies with hashes taken on the default branch and switch themselves off where they differ; MNO rewrites only the rows it has read against both builds (`src/Preparer/KeelReview.Rocaf.cs`, which also says which four plugins stay off and why). `tests/KeelReviewTests.cs` runs the author's own check on each rewritten contract. 66 claims. Not run in the game.
+
 New in 1.2.5: the same four parts of the pack of 27 December 2026 (21:40 UTC) on the beta. Their shared start guard now also looks for `CombatCosts.dll` beside the image, one more place that reads the file's own location; every site MNO rewrites is as before. Without it Enhanced Decoy, Missile Control and Test Range report an error at the start and Multi-Stage Missiles' chaff rounds have two members missing. The earlier hashes stay claimed.
 
 New in 1.2.4: Enhanced Decoy, Missile Control, Multi-Stage Missiles and Test Range of the Euromod Anchorchain Expansion Pack of 26 December 2026 on the beta. The earlier hashes stay claimed.

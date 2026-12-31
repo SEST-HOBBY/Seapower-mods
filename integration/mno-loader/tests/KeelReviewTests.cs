@@ -15,6 +15,7 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Text;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
 
@@ -41,6 +42,19 @@ static class KeelReviewTests
         ("3855256787/ADM160N_Decoy.dll", "73198a9f5d4e848d98e55bd23727b9b38aab94c25f26a558ff3a24c9eb458ab5", "Unchanged", null),
         ("3843495110/Echidna.DataEggs.VisualAlpha.dll", "144c9b58ca6c274f99fa1860a67ed1bc944cea3fe6c8f4a049c09396a49dae21", "Unchanged", null),
         ("3843495110/EchidnaRadarPower.dll", "f23da8a0ccdbd5ecee1bff0de066a40c61468db44a2efceea8ea5af5096c7734", "Unchanged", null),
+    };
+
+    // Republic of China Armed Forces: file, hash, audit, rewritten rows.
+    static readonly (string File, string Sha, string Audit, int Rows)[] Roc = {
+        ("ROC.AH1W.RotorHierarchy.dll", "08db8f5cc8241da4dfe88fd1d585aed567f4999a0da8b88ff8604936a0b7cc0f", "locations=3, native-body=2", 2),
+        ("ROC.ChiYang.SM1Caps.dll", "b2f25e73b5c7c72e7239b761a4f67f9e00d1ed47e03bb0681c43a8a627b6ac11", "locations=1, native-body=1", 1),
+        ("ROC.Gearing.W2Traverse.dll", "718cf06c52cefd13547774b7e686ff8753c88dc0b7a3d887c2d891c07d331b56", "locations=1, native-body=1", 1),
+        ("ROC.Gearing.W3Visuals.dll", "0a4d92a1002de10f8c6237bde82a462ef47a0625b1e92bba01f6a7afeb42dbc0", "locations=1, native-body=1", 1),
+        ("ROC.HF2EReady.dll", "5da9914ecc6c228b133a35db150cc57dde00eeb38f4c5e9fc9759983c2263c95", "locations=3, native-body=3", 3),
+        ("ROC.NativeFarLOD.Damage.dll", "92c725dc5186a1d9f62167c849c8a990707b2fa38ea0a3cadb39b9c39a8d8c32", "locations=1, native-body=1", 1),
+        ("ROC.TK3RadarReady.dll", "b9497b6981ea183f4d4755611fb94797afce72c5f98332449d5a29ac5827f8c1", "locations=1, native-body=2", 2),
+        ("ROC.Yushan.DeckOperations.dll", "1e9d48978c01759328b8d4c1020555271fac5867ddc1724c71cc5b33a6f9c662", "locations=1, native-body=2", 2),
+        ("SP.UnitInit.Diagnostics.dll", "52aa9312d7b53584b5522cb2283c2ddf2499114e6f9a41ad7ca5580047731090", "locations=3, native-body=1", 1),
     };
 
     const string GhostShark = "be708ae173363bcb0d78e9bf139faa0a8fe4211ef1ef37ffc7141aa559dd4269";
@@ -328,6 +342,78 @@ static class KeelReviewTests
                 Check(contract ? b.Length > a.Length && System.Text.Encoding.UTF8.GetString(b).Contains("\nbuild\t" + nativeSha.ToUpperInvariant() + "\t") : a.SequenceEqual(b),
                     x.Rel + ": " + r.Name + (contract ? " lists this game build as well" : " is unchanged"));
             }
+        }
+
+        // Republic of China Armed Forces (3836580322, the 11 Dec 2026 upload,
+        // read from the PC on 31 Dec): 30 plugins that check the game's method
+        // bodies themselves. MNO rewrites only the reviewed rows of nine game
+        // contracts (KeelReview.Rocaf.cs). The author's own check
+        // (ROC.Compatibility.Contracts.dll, NativeContract.Check) is then run
+        // on each contract against this game build: it must refuse the
+        // published text and accept the rewritten one.
+        string roc = Path.Combine(images, "3836580322");
+        if (!Directory.Exists(roc)) {
+            Console.WriteLine("NOT RUN Republic of China Armed Forces checks: no workshop/keel-review/3836580322 images in the references folder");
+        } else {
+            const string RocContract = "ROC.Compatibility.Native.Seapower-Scripts";
+            var rocCheck = Assembly.LoadFrom(Path.Combine(roc, "ROC.Compatibility.Contracts.dll")).GetTypes().Single(t => t.Name == "NativeContract")
+                .GetMethods(BindingFlags.Public | BindingFlags.Static).Single(m => m.Name == "Check" && m.GetParameters().Length == 3 && m.GetParameters()[1].ParameterType == typeof(string));
+            var game = Assembly.LoadFrom(native);
+            bool Accepts(byte[] contract, out string why)
+            {
+                var a = new object[] { game, new UTF8Encoding(false, true).GetString(contract), null };
+                bool ok = (bool)rocCheck.Invoke(null, a);
+                why = (string)a[2];
+                return ok;
+            }
+            var all = Directory.GetFiles(roc, "*.dll").OrderBy(f => f, StringComparer.Ordinal).ToList();
+            Check(all.Count == 31, "the captured upload has 30 plugins and the contracts library (" + all.Count + " DLLs)");
+            int refused = 0;
+            foreach (string path in all) {
+                string file = Path.GetFileName(path), sha = Sha(path);
+                var expected = Roc.SingleOrDefault(x => x.File == file);
+                if (expected.File == null) {
+                    // Not admitted, or never refused: MNO does not claim it and changes nothing.
+                    var asIs = Ask(path, sha);
+                    Check(!claims.Contains(sha) && (string)asIs["Decision"] == "Unchanged" && asIs["Path"] == null, file + " loads as published: " + Show(asIs));
+                    using var published = ModuleDefinition.ReadModule(path);
+                    if (published.Resources.SingleOrDefault(r => r.Name == RocContract) is EmbeddedResource own && !Accepts(own.GetResourceData(), out _)) refused++;
+                    continue;
+                }
+                Check(sha == expected.Sha, "captured ROC image " + file + " is " + expected.Sha.Substring(0, 8));
+                Check(claims.Contains(expected.Sha), "MNO claims " + file);
+                var answer = Ask(path, sha);
+                Check((string)answer["Decision"] == "Use" && (string)answer["Audit"] == expected.Audit, file + " is Use with audit " + expected.Audit + ": " + Show(answer));
+                Check(!((string[])answer["Warn"]).Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal)), file + " names no missing game member: " + Show(answer));
+                if (answer["Path"] is not string fixedPath) continue;
+                Check(fixedPath.StartsWith(cache, StringComparison.Ordinal) && Path.GetFileName(fixedPath) == file, "its fixed image is in Keel's cache folder (" + fixedPath + ")");
+                using var resolver = new DefaultAssemblyResolver();
+                foreach (string folder in new[] { managed, core, mod, roc }) resolver.AddSearchDirectory(folder);
+                var read = new ReaderParameters { AssemblyResolver = resolver };
+                using var original = ModuleDefinition.ReadModule(path, read);
+                using var written = ModuleDefinition.ReadModule(fixedPath, read);
+                var writtenMethods = written.GetTypes().SelectMany(t => t.Methods).ToDictionary(m => m.FullName, StringComparer.Ordinal);
+                var surprises = original.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody && !SameBody(m, writtenMethods[m.FullName]) &&
+                    !m.Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "get_Location")).Select(m => m.FullName).ToList();
+                Check(surprises.Count == 0, file + ": no code changed but its reads of its own location (" + String.Join("; ", surprises.Take(4)) + ")");
+                Check(written.Assembly.Name.FullName == original.Assembly.Name.FullName && written.Mvid == original.Mvid, file + " keeps its assembly name, version and module id");
+                var addedRefs = written.AssemblyReferences.Select(a => a.Name).Except(original.AssemblyReferences.Select(a => a.Name)).ToList();
+                Check(addedRefs.All(n => n == "MNO.Compat"), file + " gains no assembly reference but MNO.Compat (" + String.Join(", ", addedRefs) + ")");
+                Check(written.Resources.Select(r => r.Name).SequenceEqual(original.Resources.Select(r => r.Name)), file + " keeps its resources");
+                foreach (var r in original.Resources.OfType<EmbeddedResource>()) {
+                    byte[] a = r.GetResourceData(), b = ((EmbeddedResource)written.Resources.Single(q => q.Name == r.Name)).GetResourceData();
+                    if (r.Name != RocContract) { Check(a.SequenceEqual(b), file + ": " + r.Name + " is unchanged"); continue; }
+                    string[] before = Encoding.UTF8.GetString(a).Split('\n'), after = Encoding.UTF8.GetString(b).Split('\n');
+                    var differ = Enumerable.Range(0, Math.Min(before.Length, after.Length)).Where(i => before[i] != after[i]).ToList();
+                    Check(before.Length == after.Length && a.Length == b.Length && differ.Count == expected.Rows &&
+                        differ.All(i => before[i].StartsWith("B\t", StringComparison.Ordinal) && before[i].Substring(66) == after[i].Substring(66)),
+                        file + ": its game contract differs in exactly " + expected.Rows + " body hash(es), nothing else (" + differ.Count + ")");
+                    Check(!Accepts(a, out string whyNot) && whyNot.StartsWith("Native body changed for ", StringComparison.Ordinal),
+                        file + ": the author's check refuses the published contract on this build (" + whyNot + ")");
+                    Check(Accepts(b, out string why), file + ": the author's check accepts the rewritten contract on this build (" + why + ")");
+                }
+            }
+            Check(refused == 3, "three more plugins refuse this build by this contract and are left to (GPS guidance, MD500 hangar, air HF-3 flame): " + refused);
         }
 
         // Custom Loadout Editor (3606134711, u8.25 of 12 Dec 2026, read from the

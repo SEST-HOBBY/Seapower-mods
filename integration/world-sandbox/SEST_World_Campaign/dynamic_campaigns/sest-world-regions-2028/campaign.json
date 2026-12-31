@@ -1345,7 +1345,76 @@
         "lat": 24.818,
         "lon": 120.939
       },
-      "supplyFrom": "home_phl_subic"
+      "supplyFrom": "home_twn_zuoying"
+    },
+    {
+      "id": "home_twn_zuoying",
+      "name": "Zuoying Naval Base",
+      "side": "blue",
+      "nation": "RoC",
+      "kind": "NavalBase",
+      "lat": 22.693,
+      "lon": 120.265,
+      "income": 6,
+      "homeland": true,
+      "shipyard": true,
+      "depot": true,
+      "production": 1,
+      "convoys": 10
+    },
+    {
+      "id": "home_twn_hualien",
+      "name": "Hualien Air Base",
+      "side": "blue",
+      "nation": "RoC",
+      "kind": "AirBase",
+      "lat": 24.023,
+      "lon": 121.618,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "wp_airbase_5",
+        "heading": 30,
+        "lat": 24.023,
+        "lon": 121.618
+      },
+      "supplyFrom": "home_twn_zuoying"
+    },
+    {
+      "id": "home_twn_ching_chuan_kang",
+      "name": "Ching Chuan Kang Air Base",
+      "side": "blue",
+      "nation": "RoC",
+      "kind": "AirBase",
+      "lat": 24.265,
+      "lon": 120.621,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "wp_airbase_5",
+        "heading": 360,
+        "lat": 24.265,
+        "lon": 120.621
+      },
+      "supplyFrom": "home_twn_zuoying"
+    },
+    {
+      "id": "home_twn_pingtung",
+      "name": "Pingtung Air Base",
+      "side": "blue",
+      "nation": "RoC",
+      "kind": "AirBase",
+      "lat": 22.672,
+      "lon": 120.462,
+      "income": 1,
+      "homeland": true,
+      "field": {
+        "unit": "wp_airbase_5",
+        "heading": 80,
+        "lat": 22.672,
+        "lon": 120.462
+      },
+      "supplyFrom": "home_twn_zuoying"
     },
     {
       "id": "home_isr_haifa",
@@ -6052,6 +6121,56 @@
       ]
     },
     {
+      "name": "Zuoying Naval Base harbour",
+      "side": "blue",
+      "base": "home_twn_zuoying",
+      "type": "Surface",
+      "units": [
+        "roc_ddg_keelung_class x2",
+        "roc_pfg_chengkung_I_class x3",
+        "roc_pfg_tiendan_late_class",
+        "roc_ffg_kangding_2026 x2",
+        "roc_pgg_tuojiang x4",
+        "roc_lpd_yushan"
+      ]
+    },
+    {
+      "name": "Hualien Air Base F-16V Single-seat",
+      "side": "blue",
+      "base": "home_twn_hualien",
+      "type": "Air",
+      "units": [
+        "roc_f-16v x12"
+      ]
+    },
+    {
+      "name": "Ching Chuan Kang Air Base Single-seat Variant",
+      "side": "blue",
+      "base": "home_twn_ching_chuan_kang",
+      "type": "Air",
+      "units": [
+        "roc_idf x12"
+      ]
+    },
+    {
+      "name": "Pingtung Air Base Low-visibility Livery",
+      "side": "blue",
+      "base": "home_twn_pingtung",
+      "type": "Air",
+      "units": [
+        "roc_p3c x4"
+      ]
+    },
+    {
+      "name": "Pingtung Air Base E-2K Hawkeye 2000",
+      "side": "blue",
+      "base": "home_twn_pingtung",
+      "type": "Air",
+      "units": [
+        "roc_e-2k x2"
+      ]
+    },
+    {
       "name": "Haifa Naval Base harbour",
       "side": "blue",
       "base": "home_isr_haifa",
@@ -6611,7 +6730,11 @@
       "base": "home_tur_golcuk",
       "type": "Surface",
       "units": [
-        "tcg_Istanbul x3"
+        "tcg_Istanbul x3",
+        "tdk_ffg_barbaros_2013 x2",
+        "tdk_ffg_salihreis_2015 x2",
+        "tdk_ffg_gabya_genesis x4",
+        "tdk_ptg_kilic2 x4"
       ]
     },
     {
@@ -7438,9 +7561,8 @@
         28.969
       ],
       "units": [
-        "ch_ss_thomson_mlu named TCG Gur S-357"
-      ],
-      "nation": "Turkey"
+        "tdk_ss_preveze named S-353 Preveze"
+      ]
     },
     {
       "name": "Golcuk Naval Base submarines",
@@ -7448,9 +7570,30 @@
       "base": "home_tur_golcuk",
       "type": "Surface",
       "units": [
-        "ch_ss_thomson_mlu x3 named TCG Canakkale S-358; TCG Burakreis S-359; TCG Birinci Inonu S-360"
+        "tdk_ss_preveze x3 named S-354 Sakarya; S-355 18 Mart; S-356 Anafartalar"
+      ]
+    },
+    {
+      "name": "Zuoying Naval Base submarines patrol",
+      "side": "blue",
+      "base": "home_twn_zuoying",
+      "type": "Surface",
+      "at": [
+        22.612,
+        120.242
       ],
-      "nation": "Turkey"
+      "units": [
+        "roc_ssk_hai_kun named SS-711 Hai Kun"
+      ]
+    },
+    {
+      "name": "Zuoying Naval Base submarines",
+      "side": "blue",
+      "base": "home_twn_zuoying",
+      "type": "Surface",
+      "units": [
+        "roc_ssk_hai_lung x2 named SS-793 Hai Lung; SS-794 Hai Hu"
+      ]
     },
     {
       "name": "Alexandria Naval Base submarines patrol",
@@ -9846,6 +9989,27 @@
       ]
     },
     {
+      "force": "Zuoying Naval Base submarines patrol",
+      "points": [
+        [
+          22.612,
+          120.242
+        ],
+        [
+          21.897,
+          120.686
+        ],
+        [
+          21.486,
+          119.917
+        ],
+        [
+          22.199,
+          119.471
+        ]
+      ]
+    },
+    {
       "force": "Alexandria Naval Base submarines patrol",
       "points": [
         [
@@ -10340,6 +10504,7 @@
     "Philippines": "home_phl_subic",
     "Thailand": "home_tha_sattahip",
     "Singapore": "home_sgp_changi",
+    "RoC": "home_twn_zuoying",
     "Israel": "home_isr_haifa",
     "Brazil": "home_bra_rio",
     "India": "home_ind_mumbai",
@@ -10684,6 +10849,7 @@
     "ger_fsg_k130_batch2_late": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_mcm_alkmaar": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_mcm_city": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
+    "rnn_mso_onversaagd": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_usv_12m": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "hn_pcc_antoniou": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
     "hn_pcc_island": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
@@ -10693,6 +10859,13 @@
     "hn_pg_machitis": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
     "hn_pg_tolmi": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
     "hn_ptg_roussen": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "tdk_fs_burak": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_dogan": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kartal": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kartal_77": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kilic": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kilic2": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_ruzgar": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
     "swe_fsg_visby_v5": "home_swe_karlskrona, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern",
     "swe_fsg_visby_v6": "home_swe_karlskrona, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern",
     "ko_opv": "home_kor_jinhae, wpac_yokosuka_naval_base",
@@ -11198,6 +11371,18 @@
     "rnn_ffg_hol": 129,
     "rnn_ffg_karel_eol": 118,
     "rnn_mcm_city": 106,
+    "roc_ddg_keelung_class": 243,
+    "roc_e-2k": 242,
+    "roc_f-16v": 75,
+    "roc_ffg_kangding_2026": 130,
+    "roc_idf": 47,
+    "roc_lpd_yushan": 356,
+    "roc_p3c": 104,
+    "roc_pfg_chengkung_I_class": 137,
+    "roc_pfg_tiendan_late_class": 137,
+    "roc_pgg_tuojiang": 41,
+    "roc_ssk_hai_kun": 98,
+    "roc_ssk_hai_lung": 102,
     "rok_f-50_ph": 75,
     "rsn_formidable": 115,
     "rsn_independence": 111,
@@ -11208,6 +11393,11 @@
     "spa_ef2000": 125,
     "swe_fsg_visby_v6": 39,
     "tcg_Istanbul": 111,
+    "tdk_ffg_barbaros_2013": 120,
+    "tdk_ffg_gabya_genesis": 137,
+    "tdk_ffg_salihreis_2015": 120,
+    "tdk_ptg_kilic2": 35,
+    "tdk_ss_preveze": 68,
     "tha_cvl_chakri_naruebet": 277,
     "tha_f-16c": 110,
     "tha_ff_053HT": 83,
@@ -11428,6 +11618,8 @@
     "iaf_m2kti": 110,
     "iaf_md500": 12,
     "iaf_netz": 75,
+    "idaf_f-16d_barak": 75,
+    "idaf_f-16i_sufa": 75,
     "idn_mig-21": 30,
     "idn_su-30mk2": 125,
     "idn_tu-16ks1": 172,
@@ -11714,6 +11906,10 @@
     "rn_wessex_has3": 25,
     "rn_wessex_hu5": 15,
     "rn_wildcat": 61,
+    "rnn_ah-12a": 20,
+    "rnn_sh-14a": 62,
+    "rnn_sh-14b": 44,
+    "rnn_sh-14c": 44,
     "rnn_uav_skeldar": 121,
     "rnzaf_a-4_kahu": 30,
     "rnzaf_a-4gk": 30,
@@ -11721,7 +11917,23 @@
     "rnzaf_p8": 160,
     "rnzn_sh-2gi": 40,
     "roc_737800_3701": 2,
+    "roc_ah-1w": 32,
+    "roc_ah-64e": 56,
+    "roc_ah-64e_noradar": 56,
+    "roc_f-16a_mlu": 75,
+    "roc_f-16a_mlu_2007": 75,
+    "roc_f-16b_mlu": 75,
+    "roc_f-16b_mlu_2007": 75,
+    "roc_f-16v_noslep": 75,
+    "roc_f-16v_twoseat": 75,
+    "roc_f-16v_twoseat_new": 75,
+    "roc_idf_twoseat": 47,
     "roc_md500": 12,
+    "roc_mh_md500": 20,
+    "roc_p3c_bat": 104,
+    "roc_p3c_color": 104,
+    "roc_sh_s70c": 56,
+    "roc_tbe5_trainer": 63,
     "rok_f15k": 125,
     "rok_f15k_plus": 125,
     "rok_f35a": 185,
@@ -11784,9 +11996,18 @@
     "swe_loyaleye": 139,
     "swe_s100b": 231,
     "swe_s100d": 231,
+    "tdk_ab212": 32,
+    "tdk_s-2e": 56,
+    "tdk_s70b": 68,
     "tha_ab212": 32,
     "tha_S-70B-7_Seahawk": 56,
     "thai_a330_mrtt": 100,
+    "tuaf_f-104g": 31,
+    "tuaf_f-104s": 31,
+    "tuaf_f-16c_b40": 110,
+    "tuaf_f-16c_b50": 110,
+    "tuaf_f-16c_late": 110,
+    "tuaf_f-4e": 46,
     "tur_a400m_airdroop-para": 46,
     "tur_a400m_tankers": 92,
     "tw_m2k-5di": 110,
@@ -12481,32 +12702,56 @@
     "rn_ssn_warspite": 177,
     "rnn_ao_den_helder": 139,
     "rnn_ao_karel": 160,
+    "rnn_dd_friesland": 98,
+    "rnn_dd_friesland_mlu": 98,
     "rnn_ddg_zeven_2024": 178,
+    "rnn_ff_van_amstel": 73,
+    "rnn_ff_van_amstel_dubois": 73,
     "rnn_ffg_hol_mlu": 129,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
+    "rnn_ffg_kortenaer_81": 127,
+    "rnn_ffg_kortenaer_85": 127,
+    "rnn_ffg_tromp_early": 141,
+    "rnn_ffg_tromp_late": 141,
     "rnn_ffg_Van_Galen": 189,
+    "rnn_ffg_van_heemskerck": 127,
     "rnn_lpd_johan": 355,
     "rnn_lpd_johan_old": 355,
     "rnn_lpd_rotterdam": 294,
     "rnn_lpd_rotterdam_old": 294,
     "rnn_mcm_alkmaar": 35,
+    "rnn_mso_onversaagd": 47,
+    "rnn_ssk_dolfijn": 79,
     "rnn_ssk_orka": 118,
     "rnn_ssk_orka_vls": 126,
+    "rnn_ssk_zwaardvis": 101,
     "rnn_usv_12m": 5,
     "rnzn_ff_leander_batch1": 108,
     "rnzn_ff_leander_batch2": 115,
     "rnzn_ff_leander_batch3": 117,
     "rnzn_ff_leander_batch3refit": 117,
     "rnzn_ff_rothesay": 99,
+    "roc_cga_anping_wartime": 41,
+    "roc_cga_tuojiang_sample": 41,
     "roc_dd_yang3": 124,
+    "roc_ddg_gearing_wuchin2_visual": 124,
+    "roc_ddg_gearing_wuchin3_visual": 124,
     "roc_ddg_keelung": 243,
     "roc_ffg_cheng_kung": 137,
+    "roc_ffg_chi_yang_class": 137,
     "roc_ffg_chiyang": 137,
     "roc_ffg_kangding_1996": 130,
-    "roc_ffg_kangding_2026": 130,
-    "roc_ssk_hai_kun": 98,
-    "roc_ssk_hai_lung": 102,
+    "roc_ffg_kangding_2016": 137,
+    "roc_lpd_hsuhai_class": 356,
+    "roc_lst_chungho_class": 223,
+    "roc_pfg_chengkung_early_class": 137,
+    "roc_pfg_chengkung_middle_class": 137,
+    "roc_pfg_mingchuan_class": 137,
+    "roc_pfg_tiendan_early_class": 137,
+    "roc_pfg_tiendan_middle_class": 137,
+    "roc_ptg_kuanghua6_preview": 18,
+    "roc_ssk_hailung": 94,
     "rocn_ss_hai_shih": 96,
     "rsn_formidable_2": 115,
     "ru_cv_varyag": 910,
@@ -12515,6 +12760,35 @@
     "swe_norrkoping": 19,
     "swe_norrkoping_r": 21,
     "swe_stockholm": 27,
+    "tdk_dd_alcitepe": 124,
+    "tdk_dd_gearing": 124,
+    "tdk_dd_gearing_75": 124,
+    "tdk_dd_gearing_84": 124,
+    "tdk_dd_gearing_85": 124,
+    "tdk_dd_gearing_fram2": 124,
+    "tdk_dd_gearing_fram2_74": 124,
+    "tdk_dd_gearing_fram2_77": 124,
+    "tdk_dd_gearing_fram2_80": 124,
+    "tdk_dd_gearing_harpoon": 124,
+    "tdk_dd_zafer": 118,
+    "tdk_dd_zafer_77": 118,
+    "tdk_dd_zafer_79": 118,
+    "tdk_dm_muavenet": 118,
+    "tdk_dm_muavenet_83": 118,
+    "tdk_ff_berk": 120,
+    "tdk_ff_muavenet": 137,
+    "tdk_ffg_barbaros": 120,
+    "tdk_ffg_gabya": 137,
+    "tdk_ffg_salihreis": 120,
+    "tdk_ffg_yavuz": 111,
+    "tdk_fs_burak": 63,
+    "tdk_ptg_dogan": 31,
+    "tdk_ptg_kartal": 18,
+    "tdk_ptg_kartal_77": 18,
+    "tdk_ptg_kilic": 35,
+    "tdk_ptg_ruzgar": 31,
+    "tdk_ss_atilay": 62,
+    "tdk_ss_guppy": 96,
     "tha_aor_chula": 19,
     "tha_ff_053HT_H": 83,
     "tha_ff_cannon": 73,
@@ -19502,6 +19776,30 @@
       "tier": 1
     },
     {
+      "unit": "rnn_dd_friesland",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "rnn_dd_friesland_mlu",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "rnn_ff_van_amstel",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "rnn_ff_van_amstel_dubois",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
       "unit": "rnn_ffg_karel",
       "side": "blue",
       "nation": "Netherlands",
@@ -19532,7 +19830,25 @@
       "tier": 1
     },
     {
+      "unit": "rnn_mso_onversaagd",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0
+    },
+    {
+      "unit": "rnn_ssk_dolfijn",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
       "unit": "rnn_ssk_orka",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1
+    },
+    {
+      "unit": "rnn_ssk_zwaardvis",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 1
@@ -19587,6 +19903,36 @@
     },
     {
       "unit": "rnn_ffg_hol_mlu",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_kortenaer_81",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_kortenaer_85",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_tromp_early",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_tromp_late",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_van_heemskerck",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 2
@@ -19651,6 +19997,34 @@
     },
     {
       "unit": "nld_f-35a",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rnn_ah-12a",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rnn_sh-14a",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "rnn_sh-14b",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rnn_sh-14c",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 0,
@@ -20000,7 +20374,274 @@
       "tier": 1
     },
     {
+      "unit": "tdk_dd_zafer",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_zafer_77",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_zafer_79",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dm_muavenet",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dm_muavenet_83",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ff_berk",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_barbaros",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_barbaros_2013",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_salihreis",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_salihreis_2015",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_yavuz",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_fs_burak",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ptg_dogan",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kartal",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kartal_77",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kilic",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kilic2",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_ruzgar",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ss_atilay",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ss_guppy",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ss_preveze",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_alcitepe",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_75",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_84",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_85",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2_74",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2_77",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2_80",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_dd_gearing_harpoon",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_ff_muavenet",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_ffg_gabya",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_ffg_gabya_genesis",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 2
+    },
+    {
+      "unit": "tdk_ab212",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tdk_s-2e",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "tdk_s70b",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-104g",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-104s",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "tuaf_f-16c",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-16c_b40",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-16c_b50",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-16c_late",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-4e",
       "side": "blue",
       "nation": "Turkey",
       "tier": 0,
@@ -20793,6 +21434,30 @@
       "aircraft": true
     },
     {
+      "unit": "roc_cga_anping_wartime",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0
+    },
+    {
+      "unit": "roc_cga_tuojiang_sample",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0
+    },
+    {
+      "unit": "roc_pgg_tuojiang",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0
+    },
+    {
+      "unit": "roc_ptg_kuanghua6_preview",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0
+    },
+    {
       "unit": "roc_ssk_hai_kun",
       "side": "blue",
       "nation": "RoC",
@@ -20800,6 +21465,12 @@
     },
     {
       "unit": "roc_ssk_hai_lung",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1
+    },
+    {
+      "unit": "roc_ssk_hailung",
       "side": "blue",
       "nation": "RoC",
       "tier": 1
@@ -20817,13 +21488,37 @@
       "tier": 2
     },
     {
+      "unit": "roc_ddg_gearing_wuchin2_visual",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_ddg_gearing_wuchin3_visual",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
       "unit": "roc_ddg_keelung",
       "side": "blue",
       "nation": "RoC",
       "tier": 3
     },
     {
+      "unit": "roc_ddg_keelung_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 3
+    },
+    {
       "unit": "roc_ffg_cheng_kung",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_ffg_chi_yang_class",
       "side": "blue",
       "nation": "RoC",
       "tier": 2
@@ -20841,10 +21536,76 @@
       "tier": 2
     },
     {
+      "unit": "roc_ffg_kangding_2016",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
       "unit": "roc_ffg_kangding_2026",
       "side": "blue",
       "nation": "RoC",
       "tier": 2
+    },
+    {
+      "unit": "roc_lst_chungho_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 3
+    },
+    {
+      "unit": "roc_pfg_chengkung_I_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_pfg_chengkung_early_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_pfg_chengkung_middle_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_pfg_mingchuan_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_pfg_tiendan_early_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_pfg_tiendan_late_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_pfg_tiendan_middle_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 2
+    },
+    {
+      "unit": "roc_lpd_hsuhai_class",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 4
+    },
+    {
+      "unit": "roc_lpd_yushan",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 4
     },
     {
       "unit": "roc_737800_3701",
@@ -20854,7 +21615,140 @@
       "aircraft": true
     },
     {
+      "unit": "roc_ah-1w",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_ah-64e",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_ah-64e_noradar",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16a_mlu",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16a_mlu_2007",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16b_mlu",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16b_mlu_2007",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16v",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16v_noslep",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16v_twoseat",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_f-16v_twoseat_new",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_idf",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_idf_twoseat",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "roc_md500",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_mh_md500",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_p3c",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_p3c_bat",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_p3c_color",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 1,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_sh_s70c",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_tbe5_trainer",
       "side": "blue",
       "nation": "RoC",
       "tier": 0,
@@ -20879,6 +21773,13 @@
       "side": "blue",
       "nation": "RoC",
       "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "roc_e-2k",
+      "side": "blue",
+      "nation": "RoC",
+      "tier": 3,
       "aircraft": true
     },
     {
@@ -20946,6 +21847,20 @@
     },
     {
       "unit": "iaf_netz",
+      "side": "blue",
+      "nation": "Israel",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "idaf_f-16d_barak",
+      "side": "blue",
+      "nation": "Israel",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "idaf_f-16i_sufa",
       "side": "blue",
       "nation": "Israel",
       "tier": 0,
@@ -25444,7 +26359,10 @@
       "rnn_lpd_rotterdam": 2,
       "rnn_lpd_rotterdam_old": 2,
       "rnn_lpd_johan": 2,
-      "rnn_lpd_johan_old": 2
+      "rnn_lpd_johan_old": 2,
+      "roc_lpd_yushan": 2,
+      "roc_lpd_hsuhai_class": 1,
+      "roc_lst_chungho_class": 1
     },
     "defences": {
       "US": [
@@ -25520,6 +26438,38 @@
         {
           "unit": "pla_spa_plz-83",
           "name": "PLZ-83 152 mm",
+          "tier": "coastal"
+        }
+      ],
+      "RoC": [
+        {
+          "unit": "roc_asc_hf3",
+          "name": "Hsiung Feng III battery",
+          "tier": "antiship"
+        },
+        {
+          "unit": "roc_asc_hf2",
+          "name": "Hsiung Feng II battery",
+          "tier": "antiship"
+        },
+        {
+          "unit": "roc_sam_site_tk3",
+          "name": "Tien Kung III site",
+          "tier": "long"
+        },
+        {
+          "unit": "roc_sam_mim72_late",
+          "name": "Chaparral",
+          "tier": "short"
+        },
+        {
+          "unit": "roc_radar_cangqiong",
+          "name": "Cang Qiong radar",
+          "tier": "radar"
+        },
+        {
+          "unit": "roc_spa_m109",
+          "name": "M109 155 mm",
           "tier": "coastal"
         }
       ],
@@ -25704,23 +26654,33 @@
       ],
       "China": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Indonesia": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Iran": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "North_Korea": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Pakistan": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Russia": [
         "civ_ms_amra",
@@ -25728,7 +26688,9 @@
       ],
       "Vietnam": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Morocco": [
         "civ_ms_sealift_pacific",
@@ -26860,6 +27822,7 @@
       }
     ],
     "merchants": [
+      "civ_aster_vehicle_220_blue",
       "civ_ms_amra",
       "civ_ms_bulk",
       "civ_ms_c8",
@@ -26868,7 +27831,8 @@
       "civ_ms_ritina",
       "civ_ms_roro_a",
       "civ_ms_seabee",
-      "civ_ms_sealift_pacific"
+      "civ_ms_sealift_pacific",
+      "civ_xinghai_ferry_179_blue"
     ],
     "fishing": {
       "China": [
@@ -33715,10 +34679,6 @@
     "hn_ss_papanikolis_214 named RSS Impeccable",
     "hn_ss_papanikolis_214 named RSS Illustrious",
     "hn_ss_papanikolis_214 named RSS Inimitable",
-    "ch_ss_thomson_mlu named TCG Gur S-357",
-    "ch_ss_thomson_mlu named TCG Canakkale S-358",
-    "ch_ss_thomson_mlu named TCG Burakreis S-359",
-    "ch_ss_thomson_mlu named TCG Birinci Inonu S-360",
     "ch_ss_thomson_mlu named S41 (861)",
     "ch_ss_thomson_mlu named S42 (864)",
     "ch_ss_thomson_mlu named S43 (867)",

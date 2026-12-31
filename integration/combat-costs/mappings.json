@@ -580,6 +580,61 @@
       "target": "ger_f127_hel",
       "source": "ger_HEL",
       "basis": "The F127's laser: its author's German laser price per shot"
+    },
+    {
+      "target": "tdk_agm-114k",
+      "source": "usa_agm-114k",
+      "basis": "Turkish Navy Mod: same AGM-114K Hellfire II round"
+    },
+    {
+      "target": "tdk_fim-92",
+      "source": "usa_fim-92",
+      "basis": "Turkish Navy Mod: same FIM-92 Stinger round"
+    },
+    {
+      "target": "tdk_rgm-84l",
+      "source": "usn_rgm-84l",
+      "basis": "Turkish Navy Mod: same RGM-84L Harpoon Block II round"
+    },
+    {
+      "target": "tuaf_f16_agm-65d",
+      "source": "usaf_agm-65d",
+      "basis": "Turkish Navy Mod: same AGM-65D Maverick round"
+    },
+    {
+      "target": "tuaf_f16_agm-88",
+      "source": "usn_agm-88",
+      "basis": "Turkish Navy Mod: same AGM-88 HARM round"
+    },
+    {
+      "target": "tuaf_f16_aim-9x",
+      "source": "usa_aim-9x_air",
+      "basis": "Turkish Navy Mod: same AIM-9X round"
+    },
+    {
+      "target": "tuaf_f16_som-j",
+      "source": "tuaf_som-j",
+      "basis": "Turkish Navy Mod: same SOM-J round as the F-16C mod's"
+    },
+    {
+      "target": "tdk_lau-3a_g",
+      "source": "usn_lau-3a",
+      "basis": "Turkish Navy Mod: same LAU-3/A rocket pod"
+    },
+    {
+      "target": "tdk_lau-3a_r",
+      "source": "usn_lau-3a",
+      "basis": "Turkish Navy Mod: same LAU-3/A rocket pod"
+    },
+    {
+      "target": "tdk_lau-3a_s",
+      "source": "usn_lau-3a",
+      "basis": "Turkish Navy Mod: same LAU-3/A rocket pod"
+    },
+    {
+      "target": "tdk_hydra",
+      "source": "usn_hydra",
+      "basis": "Turkish Navy Mod: same Hydra 70 rocket"
     }
   ],
   "aircraft": [
@@ -5367,6 +5422,139 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "tdk_s-2e",
+      "source": "usn_s-2e",
+      "basis": "Turkish Navy Mod: same S-2E Tracker airframe (the mod's own donor)"
+    },
+    {
+      "target": "tuaf_f-104g",
+      "category": "Aircraft",
+      "basis": "F-104G: flyaway cost USD 1.42M in the type's cost table",
+      "estimate": {
+        "historical": "1420000",
+        "historical_year": "1960",
+        "historical_method": "published price",
+        "current": "16042162",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,420,000 USD (1960). Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 16.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Lockheed F-104 Starfighter, costs table, F-104G flyaway (raw wikitext read 31 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "tuaf_f-104s",
+      "category": "Aircraft",
+      "basis": "F-104S: no separate price in the table; the F-104G flyaway cost USD 1.42M is used, a lower bound for the later Italian-built S",
+      "estimate": {
+        "historical": "1420000",
+        "historical_year": "1960",
+        "historical_method": "published price",
+        "current": "16042162",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,420,000 USD (1960). Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 16.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Lockheed F-104 Starfighter, costs table, F-104G flyaway (raw wikitext read 31 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_f-16a_mlu",
+      "source": "usaf_f-16a",
+      "basis": "Republic of China Armed Forces: F-16A/B Block 20; the F-16A figure, no premium for the two-seater or the upgrade"
+    },
+    {
+      "target": "roc_f-16a_mlu_2007",
+      "source": "usaf_f-16a",
+      "basis": "Republic of China Armed Forces: F-16A/B Block 20; the F-16A figure, no premium for the two-seater or the upgrade"
+    },
+    {
+      "target": "roc_f-16b_mlu",
+      "source": "usaf_f-16a",
+      "basis": "Republic of China Armed Forces: F-16A/B Block 20; the F-16A figure, no premium for the two-seater or the upgrade"
+    },
+    {
+      "target": "roc_f-16b_mlu_2007",
+      "source": "usaf_f-16a",
+      "basis": "Republic of China Armed Forces: F-16A/B Block 20; the F-16A figure, no premium for the two-seater or the upgrade"
+    },
+    {
+      "target": "roc_f-16v",
+      "source": "usaf_f-16c_blk40",
+      "basis": "Republic of China Armed Forces: F-16V; the F-16C comparator the list uses for the Greek F-16 Viper, a lower bound"
+    },
+    {
+      "target": "roc_f-16v_noslep",
+      "source": "usaf_f-16c_blk40",
+      "basis": "Republic of China Armed Forces: F-16V; the F-16C comparator the list uses for the Greek F-16 Viper, a lower bound"
+    },
+    {
+      "target": "roc_f-16v_twoseat",
+      "source": "usaf_f-16c_blk40",
+      "basis": "Republic of China Armed Forces: F-16V; the F-16C comparator the list uses for the Greek F-16 Viper, a lower bound"
+    },
+    {
+      "target": "roc_f-16v_twoseat_new",
+      "source": "usaf_f-16c_blk40",
+      "basis": "Republic of China Armed Forces: F-16V; the F-16C comparator the list uses for the Greek F-16 Viper, a lower bound"
+    },
+    {
+      "target": "roc_idf",
+      "source": "usaf_f-16a",
+      "basis": "Republic of China Armed Forces: F-CK-1 Ching-kuo, a light fighter of the F-16A's generation built with General Dynamics' help; no published price read, low confidence"
+    },
+    {
+      "target": "roc_idf_twoseat",
+      "source": "usaf_f-16a",
+      "basis": "Republic of China Armed Forces: F-CK-1 Ching-kuo, a light fighter of the F-16A's generation built with General Dynamics' help; no published price read, low confidence"
+    },
+    {
+      "target": "roc_e-2k",
+      "source": "usn_e-2c",
+      "basis": "Republic of China Armed Forces: E-2K, Taiwan's upgraded E-2 Hawkeye; the E-2C figure"
+    },
+    {
+      "target": "roc_ah-1w",
+      "source": "usmc_ah-1w",
+      "basis": "Republic of China Armed Forces: same AH-1W SuperCobra"
+    },
+    {
+      "target": "roc_mh_md500",
+      "source": "iaf_md500",
+      "basis": "Republic of China Armed Forces: MD 500 Defender; priced as Modern ROC Navy's MD 500"
+    },
+    {
+      "target": "roc_sh_s70c",
+      "source": "usn_sh-60b",
+      "basis": "Republic of China Armed Forces: S-70C(M) Thunderhawk, the export Seahawk"
+    },
+    {
+      "target": "idaf_f-16d_barak",
+      "source": "usaf_f-16c_blk40",
+      "basis": "F-16D Barak II: F-16D Block 40 and F-16I; the F-16C Block 40 figure, a lower bound for the F-16I"
+    },
+    {
+      "target": "idaf_f-16i_sufa",
+      "source": "usaf_f-16c_blk40",
+      "basis": "F-16D Barak II: F-16D Block 40 and F-16I; the F-16C Block 40 figure, a lower bound for the F-16I"
     }
   ],
   "vessel": [
@@ -6968,6 +7156,31 @@
       "basis": "Istanbul (3,000 t, 16 VLS cells) compared with the MEKO 200 frigate Anzac by size and role; comparator copied from the tracker author's catalog, not a published price"
     },
     {
+      "target": "tdk_ffg_yavuz",
+      "source": "ran_ffh_anzac",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
+    },
+    {
+      "target": "tdk_ffg_barbaros",
+      "source": "ran_ffh_anzac",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
+    },
+    {
+      "target": "tdk_ffg_barbaros_2013",
+      "source": "ran_ffh_anzac",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
+    },
+    {
+      "target": "tdk_ffg_salihreis",
+      "source": "ran_ffh_anzac",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
+    },
+    {
+      "target": "tdk_ffg_salihreis_2015",
+      "source": "ran_ffh_anzac",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
+    },
+    {
       "target": "hn_elli_f450_r49",
       "source": "ch_ffg_jacob_van_heemskerck",
       "basis": "Elli is a Kortenaer; Jacob van Heemskerck is the air defence version of the same hull; comparator copied from the tracker author's catalog, not a published price"
@@ -7034,6 +7247,652 @@
         {
           "title": "Wikipedia, Absalon-class frigate, revision read 29 Dec 2026",
           "url": "https://en.wikipedia.org/wiki/Absalon-class_frigate"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_aster_vehicle_220_blue",
+      "category": "Merchant",
+      "basis": "Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship",
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2022",
+        "historical_method": "comparable recent purchase",
+        "current": "114246669",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "About USD 1bn / 10 ships = 100,000,000 (2022). Current: x 334.4 / 292.7 (policy CPI anchors, 2022) = 114.2M"
+      },
+      "sources": [
+        {
+          "title": "Riviera Maritime Media, CSSC makes PCTC newbuilding splash at SMM with US$1bn Ray Car Carriers order (2022) - search excerpt",
+          "url": "https://www.rivieramm.com/news-content-hub/cssc-makes-pctc-newbuilding-splash-at-smm-with-us1bn-ray-car-carriers-order-89876"
+        },
+        {
+          "title": "Seatrade Maritime, Cosco Shipping Specialized Carriers in $1.2bn ultra-large PCTC order (upper comparator: 11,000 CEU at up to USD 134.2M a ship) - search excerpt",
+          "url": "https://www.seatrade-maritime.com/maritime-transportation/cosco-shipping-specialized-carriers-in-1-2bn-ultra-large-pctc-order"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_aster_vehicle_220_red",
+      "category": "Merchant",
+      "basis": "Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship",
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2022",
+        "historical_method": "comparable recent purchase",
+        "current": "114246669",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "About USD 1bn / 10 ships = 100,000,000 (2022). Current: x 334.4 / 292.7 (policy CPI anchors, 2022) = 114.2M"
+      },
+      "sources": [
+        {
+          "title": "Riviera Maritime Media, CSSC makes PCTC newbuilding splash at SMM with US$1bn Ray Car Carriers order (2022) - search excerpt",
+          "url": "https://www.rivieramm.com/news-content-hub/cssc-makes-pctc-newbuilding-splash-at-smm-with-us1bn-ray-car-carriers-order-89876"
+        },
+        {
+          "title": "Seatrade Maritime, Cosco Shipping Specialized Carriers in $1.2bn ultra-large PCTC order (upper comparator: 11,000 CEU at up to USD 134.2M a ship) - search excerpt",
+          "url": "https://www.seatrade-maritime.com/maritime-transportation/cosco-shipping-specialized-carriers-in-1-2bn-ultra-large-pctc-order"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_xinghai_ferry_179_blue",
+      "category": "Merchant",
+      "basis": "Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship",
+      "estimate": {
+        "historical": "62875000",
+        "historical_year": "2011",
+        "historical_method": "comparable recent purchase",
+        "current": "94760231",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "USD 251.5M / 4 ships = 62,875,000 (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 94.8M"
+      },
+      "sources": [
+        {
+          "title": "Offshore Energy, China: Huanghai Shipbuilding Announces Ro-Ro Construction Contract (2011) - search excerpt",
+          "url": "https://www.offshore-energy.biz/?p=148081"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_xinghai_ferry_179_red",
+      "category": "Merchant",
+      "basis": "Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship",
+      "estimate": {
+        "historical": "62875000",
+        "historical_year": "2011",
+        "historical_method": "comparable recent purchase",
+        "current": "94760231",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "USD 251.5M / 4 ships = 62,875,000 (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 94.8M"
+      },
+      "sources": [
+        {
+          "title": "Offshore Energy, China: Huanghai Shipbuilding Announces Ro-Ro Construction Contract (2011) - search excerpt",
+          "url": "https://www.offshore-energy.biz/?p=148081"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_shunhai_coaster_1",
+      "category": "Merchant",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_shunhai_coaster_2",
+      "category": "Merchant",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_shunhai_coaster_3",
+      "category": "Merchant",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_shunhai_coaster_4",
+      "category": "Merchant",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_sand_dredger_1",
+      "category": "Merchant",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_sand_dredger_2",
+      "category": "Merchant",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_sand_dredger_3",
+      "category": "Merchant",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_sand_dredger_4",
+      "category": "Merchant",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "tdk_dd_alcitepe",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_75",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_84",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_85",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_harpoon",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_fram2",
+      "source": "usn_dd_gearing_fram2",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_fram2_74",
+      "source": "usn_dd_gearing_fram2",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_fram2_77",
+      "source": "usn_dd_gearing_fram2",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_gearing_fram2_80",
+      "source": "usn_dd_gearing_fram2",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_zafer",
+      "source": "ara_dd_sumner_fram2",
+      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate"
+    },
+    {
+      "target": "tdk_dd_zafer_77",
+      "source": "ara_dd_sumner_fram2",
+      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate"
+    },
+    {
+      "target": "tdk_dd_zafer_79",
+      "source": "ara_dd_sumner_fram2",
+      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate"
+    },
+    {
+      "target": "tdk_dm_muavenet",
+      "source": "ara_dd_sumner_fram2",
+      "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate"
+    },
+    {
+      "target": "tdk_dm_muavenet_83",
+      "source": "ara_dd_sumner_fram2",
+      "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate"
+    },
+    {
+      "target": "tdk_ff_berk",
+      "source": "usn_ff_garcia",
+      "basis": "Turkish Navy Mod: Berk class, built on the mod's Garcia donor hull; a US-design escort of the same decade, no separate Berk price found"
+    },
+    {
+      "target": "tdk_ff_muavenet",
+      "source": "usn_ff_knox_84",
+      "basis": "Turkish Navy Mod: Muavenet class, ex-US Knox-class frigates (the mod's own donor)"
+    },
+    {
+      "target": "tdk_ffg_gabya",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Turkish Navy Mod: Gabya class, ex-US Oliver Hazard Perry frigates (the mod's own donor); no premium for the GENESIS refit"
+    },
+    {
+      "target": "tdk_ffg_gabya_genesis",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Turkish Navy Mod: Gabya class, ex-US Oliver Hazard Perry frigates (the mod's own donor); no premium for the GENESIS refit"
+    },
+    {
+      "target": "tdk_fs_burak",
+      "source": "ara_fs_drummond",
+      "basis": "Turkish Navy Mod: Burak class, ex-French D'Estienne d'Orves (A69) avisos, the same class as the Drummond (the mod's own donor)"
+    },
+    {
+      "target": "tdk_ms_samsun",
+      "source": "usn_msc_adjutant",
+      "basis": "Turkish Navy Mod: coastal minesweepers on the Adjutant-class donor hull"
+    },
+    {
+      "target": "tdk_ms_seymen",
+      "source": "usn_msc_adjutant",
+      "basis": "Turkish Navy Mod: coastal minesweepers on the Adjutant-class donor hull"
+    },
+    {
+      "target": "tdk_ptg_dogan",
+      "source": "fgs_ptg_tiger",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound"
+    },
+    {
+      "target": "tdk_ptg_ruzgar",
+      "source": "fgs_ptg_tiger",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound"
+    },
+    {
+      "target": "tdk_ptg_kilic",
+      "source": "fgs_ptg_tiger",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound"
+    },
+    {
+      "target": "tdk_ptg_kilic2",
+      "source": "fgs_ptg_tiger",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound"
+    },
+    {
+      "target": "tdk_ptg_kartal",
+      "source": "fgs_ptg_tiger",
+      "basis": "Turkish Navy Mod: Kartal class, Luerssen Jaguar-type fast attack craft; German fast attack craft family proxy, low confidence"
+    },
+    {
+      "target": "tdk_ptg_kartal_77",
+      "source": "fgs_ptg_tiger",
+      "basis": "Turkish Navy Mod: Kartal class, Luerssen Jaguar-type fast attack craft; German fast attack craft family proxy, low confidence"
+    },
+    {
+      "target": "tdk_ss_atilay",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Turkish Navy Mod: Type 209 submarines (Atilay 209/1200, Preveze 209/1400); the author's Type 209 estimate, a lower bound for the larger Preveze"
+    },
+    {
+      "target": "tdk_ss_preveze",
+      "source": "fgs_ss_type_209-1200",
+      "basis": "Turkish Navy Mod: Type 209 submarines (Atilay 209/1200, Preveze 209/1400); the author's Type 209 estimate, a lower bound for the larger Preveze"
+    },
+    {
+      "target": "tdk_ss_guppy",
+      "source": "usn_ss_balao_guppy_ii",
+      "basis": "Turkish Navy Mod: ex-US Balao GUPPY IIA boats (the mod's own donor)"
+    },
+    {
+      "target": "roc_ddg_keelung_class",
+      "source": "usn_ddg_kidd",
+      "basis": "Republic of China Armed Forces: Kee Lung class, the four ex-US Kidd-class destroyers"
+    },
+    {
+      "target": "roc_ddg_gearing_wuchin2_visual",
+      "source": "usn_dd_gearing",
+      "basis": "Republic of China Armed Forces: ex-US Gearing-class destroyers; no premium for the Wu Chin refits"
+    },
+    {
+      "target": "roc_ddg_gearing_wuchin3_visual",
+      "source": "usn_dd_gearing",
+      "basis": "Republic of China Armed Forces: ex-US Gearing-class destroyers; no premium for the Wu Chin refits"
+    },
+    {
+      "target": "roc_ffg_chi_yang_class",
+      "source": "usn_ff_knox_84",
+      "basis": "Republic of China Armed Forces: Chi Yang class, ex-US Knox-class frigates"
+    },
+    {
+      "target": "roc_ffg_kangding_2016",
+      "source": "fr_ffg_lafayette_modernized",
+      "basis": "Republic of China Armed Forces: Kang Ding class, the La Fayette design built for Taiwan; priced as Modern ROC Navy's Kang Ding"
+    },
+    {
+      "target": "roc_pfg_chengkung_early_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Cheng Kung class, the Oliver Hazard Perry design built in Taiwan; no premium for the Hsiung Feng fits"
+    },
+    {
+      "target": "roc_pfg_chengkung_middle_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Cheng Kung class, the Oliver Hazard Perry design built in Taiwan; no premium for the Hsiung Feng fits"
+    },
+    {
+      "target": "roc_pfg_chengkung_I_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Cheng Kung class, the Oliver Hazard Perry design built in Taiwan; no premium for the Hsiung Feng fits"
+    },
+    {
+      "target": "roc_pfg_tiendan_early_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Cheng Kung class, the Oliver Hazard Perry design built in Taiwan; no premium for the Hsiung Feng fits"
+    },
+    {
+      "target": "roc_pfg_tiendan_middle_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Cheng Kung class, the Oliver Hazard Perry design built in Taiwan; no premium for the Hsiung Feng fits"
+    },
+    {
+      "target": "roc_pfg_tiendan_late_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Cheng Kung class, the Oliver Hazard Perry design built in Taiwan; no premium for the Hsiung Feng fits"
+    },
+    {
+      "target": "roc_pfg_mingchuan_class",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "basis": "Republic of China Armed Forces: Ming Chuan and Feng Chia, ex-US Oliver Hazard Perry frigates"
+    },
+    {
+      "target": "roc_lpd_hsuhai_class",
+      "source": "usn_lpd_austin",
+      "basis": "Republic of China Armed Forces: Hsu Hai, an ex-US Anchorage-class dock landing ship; the Austin class is the nearest US dock ship of the same decade in the list, low confidence"
+    },
+    {
+      "target": "roc_lst_chungho_class",
+      "source": "usn_lst_newport",
+      "basis": "Republic of China Armed Forces: Chung Ho class, ex-US Newport-class tank landing ships"
+    },
+    {
+      "target": "roc_ssk_hailung",
+      "source": "rnn_ssk_zwaardvis",
+      "basis": "Republic of China Armed Forces: Hai Lung class; priced as Modern ROC Navy's Hai Lung"
+    },
+    {
+      "target": "roc_lpd_yushan",
+      "category": "LPD",
+      "basis": "Republic of China Armed Forces: Yu Shan: the lead ship cost NT$4.635 billion, USD 163M",
+      "estimate": {
+        "historical": "163000000",
+        "historical_year": "2021",
+        "historical_method": "published price",
+        "current": "201133579",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Historical: 163,000,000 USD (2021). Current: x 334.4 / 271.0 (policy CPI anchors, 2021) = 201.1M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Yushan-class landing platform dock (raw wikitext read 31 Dec 2026): 'The lead ship of the class cost $4.635 billion NTD (US$163 million)'",
+          "url": "https://en.wikipedia.org/wiki/Yushan-class_landing_platform_dock"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_pgg_tuojiang",
+      "category": "PGG",
+      "basis": "Republic of China Armed Forces: Tuo Chiang class: the 2011 budget of USD 853.4M for up to 12 ships, USD 71.1M a ship",
+      "estimate": {
+        "historical": "71117000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "107181922",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 71,117,000 USD (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 107.2M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Tuo Chiang-class corvette (raw wikitext read 31 Dec 2026): 'In 2011, the Legislative Yuan approved a NT$24.98 billion (US$853.4 million) budget to fund the construction of up to 12 ships'",
+          "url": "https://en.wikipedia.org/wiki/Tuo_Chiang-class_corvette"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_cga_tuojiang_sample",
+      "category": "PGG",
+      "basis": "Republic of China Armed Forces: Tuo Chiang class: the 2011 budget of USD 853.4M for up to 12 ships, USD 71.1M a ship",
+      "estimate": {
+        "historical": "71117000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "107181922",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 71,117,000 USD (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 107.2M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Tuo Chiang-class corvette (raw wikitext read 31 Dec 2026): 'In 2011, the Legislative Yuan approved a NT$24.98 billion (US$853.4 million) budget to fund the construction of up to 12 ships'",
+          "url": "https://en.wikipedia.org/wiki/Tuo_Chiang-class_corvette"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_cga_anping_wartime",
+      "category": "PGG",
+      "basis": "Republic of China Armed Forces: Anping class, the coast guard's patrol ship on the Tuo Chiang hull in its wartime missile fit; the Tuo Chiang figure, USD 71.1M a ship",
+      "estimate": {
+        "historical": "71117000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "107181922",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Historical: 71,117,000 USD (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 107.2M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Tuo Chiang-class corvette (raw wikitext read 31 Dec 2026): 'In 2011, the Legislative Yuan approved a NT$24.98 billion (US$853.4 million) budget to fund the construction of up to 12 ships'",
+          "url": "https://en.wikipedia.org/wiki/Tuo_Chiang-class_corvette"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "roc_ptg_kuanghua6_preview",
+      "category": "PTG",
+      "basis": "Republic of China Armed Forces: Kuang Hua VI class: NT$401 million, USD 12.3M a boat",
+      "estimate": {
+        "historical": "12300000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "18227067",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Historical: 12,300,000 USD (2012). Current: x 334.4 / 225.66 (policy CPI anchors, 2012 interpolated between 2010 and 2015) = 18.2M"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Kuang Hua VI-class missile boat, infobox cost (raw wikitext read 31 Dec 2026): 'NT$401 million (US$12.3 million)', citing Taipei Times, 12 Jan 2012",
+          "url": "https://en.wikipedia.org/wiki/Kuang_Hua_VI-class_missile_boat"
         },
         {
           "title": "SEST combat-cost policy CPI anchors",

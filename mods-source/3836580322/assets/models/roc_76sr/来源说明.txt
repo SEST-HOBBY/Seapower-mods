@@ -1,0 +1,5 @@
+76公釐匿蹤砲塔
+來源：Euromod - Main Pack（Workshop 3629144864）。
+原網格：eu_oto76sr_turret、eu_oto76sr_gun、eu_oto76sr_barrel。
+本地整合僅改資源路徑與名稱，保留原模型、材質貼圖與炮械參數；原作者資產不宣稱為本MOD原創。
+彈藥及發射特效沿用遊戲原版。本砲不需要啟用Euromod。

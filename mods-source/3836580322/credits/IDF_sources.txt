@@ -1,0 +1,5 @@
+IDF aircraft and supporting assets: user-supplied ROC_Navy_IDF.zip.
+Sensor parameters: F-16C Fighting Falcon (by ZeroTwo), Steam Workshop 3758320372; local independent aliases.
+https://steamcommunity.com/sharedfiles/filedetails/?id=3758320372
+Euromod Main Pack 3629144864 was searched and has no exact APG-83 / ALR-56M_RWR entries.
+Native F-5E control/animation/material/loading conventions and flame mesh: Sea Power base game.

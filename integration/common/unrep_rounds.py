@@ -64,6 +64,8 @@ POOL = [
     # Torpedoes without a mass, and the Type 18 / Type 89 whose files give 650 kg.
     (r"(plan|pla)_yu-7c?(_ship|_mw)?|fr_mu_90_ship", LWT),
     (r"(plan|pla)_yu-(5|6a?|9|10)(_mw)?|plan_et-(39|40)|fr__f21|jmsdf_type_89|jmsdf_jsm_type(18|89)", HWT),
+    # The British 21-inch Mark 8 of the Dutch Cold War submarines; its file gives no mass.
+    (r"rnn_mark8_mod4", HWT),
     # Shells without a mass, or with one that is not the shell's; guided shells are filed as missiles.
     (r"fr_cal_20mm|fr_cal_762x51mm|hn_cal_20mm_lionfish|pla_cal_30mm|usn_cal_30mm", CIWS),
     (r"plan_cal_100mm|swe_cal_57mm|ita_cal_76mm_dart|(leo|ger)_cal_127mm_vulcano.*", GUN),

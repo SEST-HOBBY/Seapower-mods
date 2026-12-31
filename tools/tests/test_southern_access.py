@@ -87,7 +87,10 @@ class SouthernAccess(unittest.TestCase):
         import landings_airlift
         landings_airlift.write(published)
         # The harbours of the land war come with apply_land above, on both sides here.
-        added = {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}
+        # Taiwan's naval base and three air bases of 31 December 2026 (Republic of
+        # China Armed Forces).
+        taiwan = {"home_twn_zuoying", "home_twn_hualien", "home_twn_ching_chuan_kang", "home_twn_pingtung"}
+        added = {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"} | taiwan
         self.assertEqual({b["id"] for b in built["bases"]} - {b["id"] for b in published["bases"]}, added)
         self.assertEqual({n for side in built["sides"] for n in side["nations"]}
                          - {n for side in published["sides"] for n in side["nations"]}, {"Singapore"})
@@ -95,6 +98,31 @@ class SouthernAccess(unittest.TestCase):
         self.leave_out(built, renewed)
         self.leave_out(published, renewed)
         self.assertEqual(list(built), list(published))
+        # Hsinchu is supplied from Taiwan's own naval base now, not from Subic Bay.
+        for base in published["bases"]:
+            if base["id"] == "home_twn_hsinchu":
+                self.assertEqual(base["supplyFrom"], "home_phl_subic")
+                base["supplyFrom"] = "home_twn_zuoying"
+        # ... and Taiwan builds its ships there.
+        self.assertEqual(built["yards"].pop("RoC"), "home_twn_zuoying")
+        # The car carriers and ferries of RORO, Coaster and Dredgers (31 December
+        # 2026) sail in China's convoys and in the world's traffic: taken out of
+        # the comparison, after a check that they are there.
+        roro = {"civ_aster_vehicle_220_red", "civ_xinghai_ferry_179_red",
+                "civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"}
+        self.assertEqual({name for name in roro if name in json.dumps(built["convoys"])},
+                         {"civ_aster_vehicle_220_red", "civ_xinghai_ferry_179_red"})
+        self.assertEqual({name for name in roro if name in json.dumps(built["traffic"])},
+                         {"civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"})
+
+        def without_roro(value):
+            if isinstance(value, dict):
+                return {k: without_roro(v) for k, v in value.items()}
+            if isinstance(value, list):
+                return [without_roro(v) for v in value if not (isinstance(v, str) and v in roro)]
+            return value
+        for key in ("convoys", "traffic"):
+            built[key] = without_roro(built[key])
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
                 self.assertEqual(built[key], published[key], key)
@@ -132,7 +160,9 @@ class SouthernAccess(unittest.TestCase):
         gone |= {"Nordholz P-8A Poseidon (MFG 3)", "Nordholz NH90 Sea Tiger (MFG 5)",
                  "Severomorsk-3 (naval aviation) Il-38N"}
         world["bases"] = [base for base in world["bases"]
-                          if base["id"] not in {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar"}]
+                          if base["id"] not in {"home_grc_araxos", "home_sgp_changi", "home_sgp_paya_lebar",
+                                                "home_twn_zuoying", "home_twn_hualien",
+                                                "home_twn_ching_chuan_kang", "home_twn_pingtung"}]
         world["forces"] = [force for force in world["forces"] if force["name"] not in gone]
         world["patrols"] = [patrol for patrol in world["patrols"] if patrol["force"] not in gone]
         for side in world["sides"]:
@@ -148,7 +178,10 @@ class SouthernAccess(unittest.TestCase):
                                            if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus",
                                                                "gco_de_nordholz"}]
         world["standIns"] = [name for name in world["standIns"]
-                             if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS "))]
+                             if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS ",
+                                                     # Turkey's boats are Turkish Navy Mod's own
+                                                     # hull since 31 December 2026.
+                                                     "ch_ss_thomson_mlu named TCG "))]
 
     def test_the_operations_manifest_is_the_published_one_with_its_own_counts(self):
         built = json.loads((BUILT / OPERATIONS).read_bytes())
@@ -190,7 +223,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (275, 392, 67))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (279, 399, 68))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":
