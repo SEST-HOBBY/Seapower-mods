@@ -25,8 +25,6 @@ Required Items: 218 mods and MNO Loader (219). Collection: the same with MNO its
 
     [b]New in 1.2.20:[/b] guided bombs that release, a fuller Formation Manager, see-through popped-out windows, commander faces in Task Force campaigns.
 
-    [b]New in 1.2.19:[/b] a new strike planner (Ctrl+F8), slow battles keep better time, see-through windows, retarget a salvo with Shift and a box, F11 Compact and Details, a BASES list on campaign maps.
-
     [b]Keys:[/b] Ctrl+Shift+D/N/A sets day, night or automatic map lighting, Ctrl+Alt+D/N/A the topographic one.
 
     [h2]Global Command Operations[/h2]
