@@ -27,6 +27,8 @@ namespace Sest.RuntimeFixes;
 //     navy's list while the name is still one the game drew; a typed name is
 //     never changed.
 //   * After: the face beside the name on the record. A click still changes it.
+//   * Since the game moved the commander's setup to the campaign's start page
+//     in the Campaigns menu, the first choice is made there: TaskForceStartFace.
 // The choice is one more value in the campaign's own saved data
 // (TaskForcePortraitRules.Key), written with the game's own save call. A save
 // from before this, or a nation without faces, shows as it always did.
@@ -53,8 +55,8 @@ internal static class TaskForcePortrait
 
     private static readonly ConditionalWeakTable<object, State> states = new ConditionalWeakTable<object, State>();
     private static readonly HashSet<string> said = new HashSet<string>(StringComparer.Ordinal);
-    private static List<Tuple<string, string, bool>> faces;
-    private static Dictionary<string, List<string>> women;
+    internal static List<Tuple<string, string, bool>> faces;
+    internal static Dictionary<string, List<string>> women;
     private static string folder;
     private static int naming;   // the game is giving a name (default or random)
     private static bool ours;    // this code is giving one
@@ -73,6 +75,7 @@ internal static class TaskForcePortrait
             women = manifest.Women.ToDictionary(kv => kv.Key, kv => kv.Value.First.OrderBy(n => n, StringComparer.Ordinal).ToList(), StringComparer.Ordinal);
             if (faces.Count == 0) throw new FileNotFoundException("no portrait of the manifest is in " + folder);
             Hook(game);
+            TaskForceStartFace.Start(game);
             Api.Log("Task Force commander faces installed: " + faces.Count + " portraits for " + faces.Select(f => f.Item1).Distinct().Count() + " navies in the Service Record window");
         }
         catch (Exception ex) { Api.LogFailure("Task Force commander faces not installed; the Service Record window is as the game makes it", ex); }
@@ -367,7 +370,7 @@ internal static class TaskForcePortrait
         return frame;
     }
 
-    private static ImageSource Load(string file)
+    internal static ImageSource Load(string file)
     {
         try { return Singleton<ResourceLoader>.Instance.getNoesisTextureSourceResource(Path.Combine(folder, file), suppressError: true); }
         catch (Exception ex) { Once("load", "a commander's face could not be read", ex); return null; }
@@ -459,7 +462,7 @@ internal static class TaskForcePortrait
         else if (at is Decorator box) { if (box.Child != null) foreach (object o in Inside(box.Child)) yield return o; }
     }
 
-    private static void Once(string what, string label, Exception ex)
+    internal static void Once(string what, string label, Exception ex)
     {
         if (said.Add(what)) Api.LogFailure("Task Force commander faces: " + label, ex);
     }
