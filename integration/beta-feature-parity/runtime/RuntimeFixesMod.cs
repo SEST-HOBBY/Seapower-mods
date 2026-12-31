@@ -224,6 +224,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Global Command Operations as Dynamic Campaign Mod works them out:
 			// most modern hulls at 1 point (WorldHullPrices.cs).
 			if (Policy.TextOption(lines, "WorldHullPrices", "1") == "1") WorldHullPrices.Start(assembly);
+			// Default on: WorldFixedFleet=0 in [Runtime] takes the FLEET choice off
+			// the start page of Global Command Operations. With the choice taken
+			// for a new game, no warship is built during the war and every ship
+			// the enemy sends out is one he began with (WorldFixedFleet.cs,
+			// FleetLedgerRules.cs). A game saved with it keeps it while this is on.
+			// FixedFleetSmallCraftTons: craft below this displacement are still built, 0 to 20000.
+			if (Policy.TextOption(lines, "WorldFixedFleet", "1") == "1")
+			{
+				if (int.TryParse(Policy.TextOption(lines, "FixedFleetSmallCraftTons", "1000"), out int craft)) WorldFixedFleet.SmallCraftTonnes = Math.Max(0, Math.Min(20000, craft));
+				WorldFixedFleet.Start(assembly);
+			}
 			// Default on: WorldTutorial=0 in [Runtime] leaves out GCO's lessons,
 			// the "Tutorial" row on its first page (WorldTutorial.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldTutorial", "1") == "1") WorldTutorial.Start(assembly);

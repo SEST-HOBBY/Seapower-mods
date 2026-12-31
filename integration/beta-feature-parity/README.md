@@ -726,6 +726,27 @@ Campaign Mod 1.0.7 and later. A fault or `WorldHullPrices=0` leaves DCM's
 prices and points together. `tests/WorldHullPricesTests.cs` compares DCM's own
 price code before and after.
 
+`runtime/WorldFixedFleet.cs` with `runtime/FleetLedgerRules.cs` is GCO's fixed
+fleet, a FLEET choice on the start page that is off unless taken and kept in
+the save (member `SestFleet`). The ledger is plain rules with no game or DCM
+type in it and a versioned saved form (`mno-fleet-ledger/1`): the ships each
+side began with and lost by class, what may be built during a war, the reserve
+(start less lost less afloat), a draw that gives a group the ships there are
+and a like ship for one that is gone, and Hold and Release for ships kept back.
+The adapter binds it to Dynamic Campaign Mod 1.0.7: Shipyards.Order and
+Admiralty.Ask refuse a ship of 1,000 t or more (`FixedFleetSmallCraftTons`),
+AlliedWar.DeliverShips brings no ships, HullNames.Sunk strikes an enemy ship
+off, and Cast.Make and HiddenSubs.Make, where DCM's game master makes the
+enemy's new groups out of nothing, get their ships from the reserve: the class
+asked while one is left, else the nearest in value of the same navy and kind
+(submarine, carrier, surface), and no group at under half its ships. DCM's
+pace, its cap on ships at sea, repairs, refits, stocks and aircraft are not
+touched. Not in it yet: the player's own losses in the ledger, ships of one
+fleet standing in at another fleet's port, and a reserve the player can draw
+on. A fault or `WorldFixedFleet=0` leaves DCM's own behaviour.
+`tests/WorldFixedFleetTests.cs` checks the ledger alone and the adapter on
+DCM's own Order, Ask, Sunk, Write and Read.
+
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
 broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request
