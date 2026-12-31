@@ -128,6 +128,11 @@ Global Command Operations, ship prices: a ship without weapons costs at least a 
 her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
 gets 4,375 points for them instead of 3,500. Ships you own keep their worth
 (WorldHullPrices=0 turns this off).
+Global Command Operations, fixed fleet: a FLEET choice on the start page, off unless you
+take it. With it no warship is built during the war (aircraft, troops and craft under
+1,000 t are), and every ship the enemy sends out is one he began with: a ship sunk stays
+sunk. A saved game keeps what it began with (WorldFixedFleet=0 takes the choice away;
+FixedFleetSmallCraftTons sets the 1,000 t).
 Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
 AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
 a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same
