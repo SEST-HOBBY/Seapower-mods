@@ -140,6 +140,9 @@ neutral country whose opinion of one side stays at 75 or more for three days joi
 that side, with its bases, ships, aircraft and army. You are told three days ahead. The
 campaign map loads once when it joins (WorldNeutralsJoin=0 turns this off,
 WorldNeutralsJoinAt sets the opinion needed).
+Campaign saves after a mod renames a unit: a save of Dynamic Campaign Mod made before the
+rename still loads; its old unit names are read as the new ones, and the next save has them
+(SaveUnitRenames=0 turns this off; SaveUnitRenames=old>new adds a pair).
 Global Command Operations, the world moves on while you fight: after a battle you play, the
 clock, ships, aircraft, missiles, repairs and the enemy are further on by the time it took. A
 new contact on the way stops the clock there (WorldMovesOn=0 turns this off).

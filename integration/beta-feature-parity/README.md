@@ -903,6 +903,26 @@ own sides have none.
   many line-ups with joined countries. The loading screen itself needs the game
   and has not been seen.
 
+## Saves from before a unit was renamed (`runtime/SaveUnitRenames.cs`, `runtime/SaveUnitRenameRules.cs`)
+
+A save of Dynamic Campaign Mod names every ship and aircraft by its unit file,
+and DCM refuses a save that names one the game no longer has
+(`CampaignSession.RefuseUnknownUnits`: "this game has no ..."), so the Load
+button shows the loading screen and falls back to the menu. Modern US Navy
+renamed three helicopters in a week (24, 30 and 31 Dec 2026); the owner's
+autosave of 30 Dec named `usn_mh-60r_p2` and no longer loaded the day after.
+
+- A prefix on `CampaignSave.Read` replaces each old name in the save's text by
+  today's name before DCM reads it. Only whole names, only a name the game no
+  longer has (`UnitCatalog.Unknown`), only by one it has. The file is not
+  changed; the next save has the new names. Any DCM campaign, not only GCO.
+- The list is `SaveUnitRenameRules.Known`. **When an author renames a unit, add
+  a row with the campaign fix.** Until the next build, a pair can be shipped in
+  `sest_runtime.ini`: `SaveUnitRenames=old>new,old>new`. `SaveUnitRenames=0`
+  turns it off.
+- `tests/SaveUnitRenamesTests.cs` checks the rules, and the owner's real save
+  when its path is given. The hook has not been seen in the game.
+
 ## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
 
 The owner's rule (26 Dec 2026): "Locked until the war escalates". Without it
