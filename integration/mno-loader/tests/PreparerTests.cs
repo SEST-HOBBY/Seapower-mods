@@ -195,15 +195,16 @@ static class PreparerTests
         // [CT] UNREP and Controls & Settings (KeelReview.Unrep.cs) are not either;
         // of Alpine's six (KeelReview.Alpine.cs), five are released holds.
         // The nine Republic of China Armed Forces plugins (KeelReview.Rocaf.cs) are in no other table.
+        // The four PLA aircraft expansion pack plugins (KeelReview.PlanAc.cs) are in no other table.
         Check(releasedHolds.All(keelOnlyAdapted.Contains), "every released hold has a Keel-only adapter");
         var keelOnlyNew = keelOnlyAdapted.Where(h => !releasedHolds.Contains(h) && !keelPins.Contains(h) && !keelNestedHashes.Contains(h) && !pins.Contains(h)).ToList();
-        Check(keelOnlyAdapted.Count == 26 && keelOnlyNew.Count == 17 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
+        Check(keelOnlyAdapted.Count == 30 && keelOnlyNew.Count == 21 && keelPins.Count == 5 && keelNested.Count == 1 && keelNestedHashes.Count == 2 &&
             keelOnlyAdapted.Except(keelOnlyNew).Except(releasedHolds).All(h => new[] { keelPins.Contains(h), keelNestedHashes.Contains(h), pins.Contains(h) }.Count(x => x) == 1) &&
             keelOnlyAdapted.Count(keelPins.Contains) == 1 && keelOnlyAdapted.Count(pins.Contains) == 1 &&
             keelNestedHashes.All(keelOnlyAdapted.Contains) && !keelPins.Any(pins.Contains) && !keelOnlyAdapted.Any(adapted.Contains) &&
             !keelNestedHashes.Any(h => entries.Contains(h) || companionHashes.Contains(h)),
-            "the Keel-only review: 26 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
-            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins; UNREP and Controls & Settings; six Alpine parts; the Construction Extension 0.9.2; nine plugins of Republic of China Armed Forces), 5 reviewed BepInEx images, none in the fork's tables");
+            "the Keel-only review: 30 adapted images (MQ-28 Ghost Bat 2.0.3; Custom Loadout Editor's LoadoutSelector and its LoadoutManagerBeta; "
+            + "the Ghost Shark editor 0.6.12, one of the fork's pins; four JMSDF Fleet v1.4.3 plugins; UNREP and Controls & Settings; six Alpine parts; the Construction Extension 0.9.2; nine plugins of Republic of China Armed Forces; four plugins of the PLA aircraft expansion pack), 5 reviewed BepInEx images, none in the fork's tables");
         expectedClaims.UnionWith(keelOnlyAdapted); expectedClaims.UnionWith(keelPins);
         Check(expectedClaims.SetEquals(claims.Keys), "the claims are exactly: 15 adapted, 3 holds, " + pins.Count + " pins, the 965e6049 entry and its adapted companions, "
             + keelPins.Count + " Keel-reviewed images and the 2 Custom Loadout Editor images (" + expectedClaims.Count + " expected, " + claims.Count + " claimed)");
