@@ -1,3 +1,20 @@
+MNO 1.2.22 | WHAT CHANGED (Runtime 1.33.0)
+Task Force campaigns: you choose your commander's face where you make the commander, on the
+campaign's start page in the Campaigns menu. In the Commander Setup box, left of the name:
+"Choose a face", the face and arrows with a count. It follows the nation you pick; a woman's
+face gives a woman's first name while the name is one the game drew. The Service Record says
+"Choose a face" too and keeps its arrows for a commander already confirmed
+(TaskForcePortraits=0 turns both off).
+Five mods join: Republic of China Armed Forces with the two mods it needs (Euromod - Cold War
+Dutch Navy Mod, F-16D Block 40 Barak II), Turkish Navy Mod and RORO, Coaster and Dredgers.
+Global Command Operations' Taiwan now sails and flies Republic of China Armed Forces' ships,
+aircraft and bases (Zuoying, Hualien, Ching Chuan Kang, Pingtung); Golcuk has the Turkish Navy
+Mod's frigates, missile boats and Preveze class submarines; China's convoys and the world's
+traffic carry the new car carriers and ferries. All of them have prices in F11 and years in
+the shipyard. Load "MNO recommended order" again after this update: it has 220 entries.
+On the public beta nine of Republic of China Armed Forces' plugins need MNO Loader 1.2.6 to
+start; Keel asks you to Trust MNO Loader once more after its update.
+
 MNO 1.2.21 | WHAT CHANGED (Runtime 1.32.0)
 Fixed: a saved GCO game from before a mod renamed a unit loads again. Load showed the loading
 screen and went back to GCO's menu ("this game has no usn_mh-60r_p2"). The save is read with
