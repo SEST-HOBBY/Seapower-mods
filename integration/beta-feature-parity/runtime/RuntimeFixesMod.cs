@@ -801,6 +801,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// change after (TaskForcePortrait.cs). TaskForcePortraits=0 leaves the
 			// window as the game makes it. Never throws.
 			TaskForcePortrait.Start(assembly, Policy.TextOption(lines, "TaskForcePortraits", "1") == "1", fullName);
+			// Default on (owner, 31 Dec 2026: "a pack for loading screens that will
+			// follow the nation selected"): while a mission loads, the loading
+			// screen shows a photograph of the player's nation from the MNO Gallery
+			// (NationLoading.cs). NationLoadingScreens=0 leaves every loading screen
+			// to the game's own draw. Never throws.
+			NationLoading.Start(assembly, Policy.TextOption(lines, "NationLoadingScreens", "1") == "1", fullName);
 			// Default on (owner, 28 Dec 2026: "games seemed to freeze loading into
 			// the encyclodedia"): a window popped out with R.A.T.S. Pop-Out Windows
 			// gets no larger than its monitor (PopOutSizeLimit.cs). The tactical
