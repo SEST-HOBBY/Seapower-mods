@@ -635,6 +635,96 @@
       "target": "tdk_hydra",
       "source": "usn_hydra",
       "basis": "Turkish Navy Mod: same Hydra 70 rocket"
+    },
+    {
+      "target": "mfw_aster30",
+      "source": "mbda_aster_30",
+      "basis": "Gulf Navies: same Aster 30 round"
+    },
+    {
+      "target": "mfw_vl_mica",
+      "source": "fr_mica-ir_vls",
+      "basis": "Gulf Navies and the Angolan corvette: VL MICA; the author's VL MICA IR figure"
+    },
+    {
+      "target": "mfw_mistral3",
+      "source": "fr_mistral_f3",
+      "basis": "Angolan corvette: same Mistral 3 round"
+    },
+    {
+      "target": "mfw_mu90",
+      "source": "fr_mu90_ship",
+      "basis": "Gulf Navies: same MU90 torpedo"
+    },
+    {
+      "target": "mfw_rim116",
+      "source": "usn_rim-116c",
+      "basis": "Same RIM-116 Rolling Airframe Missile round; Block 2 figure"
+    },
+    {
+      "target": "lpd17_rim-116c",
+      "source": "usn_rim-116c",
+      "basis": "Same RIM-116 Rolling Airframe Missile round; Block 2 figure"
+    },
+    {
+      "target": "mfw_kowsar",
+      "source": "ir_kowsar",
+      "basis": "IRGC Navy: same Kowsar round"
+    },
+    {
+      "target": "lpd17_nulka",
+      "source": "usn_mk234_nulka",
+      "basis": "San Antonio class: same Nulka decoy"
+    },
+    {
+      "target": "lpd17_nulka_adap",
+      "source": "usn_mk234_nulka_adap",
+      "basis": "San Antonio class: same Nulka decoy"
+    },
+    {
+      "target": "san_dm2a4",
+      "source": "ger_dm2a4",
+      "basis": "SA Navy: same DM2A4 torpedo (the author's what-if fit)"
+    },
+    {
+      "target": "san_sut264",
+      "source": "ger_sut_264",
+      "basis": "SA Navy Heroine class: same SUT 264 torpedo"
+    },
+    {
+      "target": "san_skerpioen",
+      "source": "is_gabriel_2",
+      "basis": "SA Navy Skerpioen: the licence-built Gabriel Mk 2; the author's Gabriel 2 figure"
+    },
+    {
+      "target": "saaf_iris_t",
+      "source": "eu_iris-t",
+      "basis": "SAAF Gripen: same IRIS-T round"
+    },
+    {
+      "target": "saaf_meteor",
+      "source": "eu_meteor",
+      "basis": "SAAF Gripen: same Meteor round (a fit South Africa does not have)"
+    },
+    {
+      "target": "saaf_aim_120c",
+      "source": "usaf_aim-120c",
+      "basis": "SAAF Gripen: same AIM-120C round (a fit South Africa does not have)"
+    },
+    {
+      "target": "saaf_rbs15_gungnir",
+      "source": "swe_rbs15_mk4",
+      "basis": "SAAF Gripen: RBS 15 Gungnir is the RBS 15 Mk 4; the author's figure"
+    },
+    {
+      "target": "am_aim-92",
+      "source": "usa_aim-92",
+      "basis": "Italian helicopters: same air-to-air Stinger round"
+    },
+    {
+      "target": "sov_mi28_9m120",
+      "source": "wp_9m114",
+      "basis": "Mi-28 Havoc: 9M120 Ataka, the successor of the 9M114 Shturm on the same launcher; the author's Shturm figure, a lower bound"
     }
   ],
   "aircraft": [
@@ -5555,6 +5645,86 @@
       "target": "idaf_f-16i_sufa",
       "source": "usaf_f-16c_blk40",
       "basis": "F-16D Barak II: F-16D Block 40 and F-16I; the F-16C Block 40 figure, a lower bound for the F-16I"
+    },
+    {
+      "target": "saaf_gripen_c",
+      "source": "mr_gripen_jas39c",
+      "basis": "SAAF JAS 39C Gripen: the author's JAS 39C figure"
+    },
+    {
+      "target": "rn_f-35c_mw",
+      "source": "usn_f-35c",
+      "basis": "Royal Navy F-35C of the what-if catapult carrier: the author's F-35C figure"
+    },
+    {
+      "target": "am_hh-3f",
+      "source": "usaf_hh-3",
+      "basis": "Italian HH-3F Pelican: the author's HH-3 figure"
+    },
+    {
+      "target": "am_hh-3f_sar",
+      "source": "usaf_hh-3",
+      "basis": "Italian HH-3F Pelican: the author's HH-3 figure"
+    },
+    {
+      "target": "smom_hh-3f",
+      "source": "usaf_hh-3",
+      "basis": "Italian HH-3F Pelican: the author's HH-3 figure"
+    },
+    {
+      "target": "am_hh-139",
+      "source": "gre_ab212",
+      "basis": "Italian AW139: a medium twin of the AB 212's class; the author's AB 212 figure; comparator, not a published price"
+    },
+    {
+      "target": "cg_aw139",
+      "source": "gre_ab212",
+      "basis": "Italian AW139: a medium twin of the AB 212's class; the author's AB 212 figure; comparator, not a published price"
+    },
+    {
+      "target": "vvf_aw139",
+      "source": "gre_ab212",
+      "basis": "Italian AW139: a medium twin of the AB 212's class; the author's AB 212 figure; comparator, not a published price"
+    },
+    {
+      "target": "am_nh-500e",
+      "source": "spa_md500",
+      "basis": "Italian NH-500 (licence-built MD 500): the author's MD 500 figure"
+    },
+    {
+      "target": "am_nh-500md",
+      "source": "spa_md500",
+      "basis": "Italian NH-500 (licence-built MD 500): the author's MD 500 figure"
+    },
+    {
+      "target": "am_a129",
+      "source": "usmc_ah-1z",
+      "basis": "Italian A129 Mangusta and AW249 Fenice attack helicopters: priced as the AH-1Z, the nearest priced attack helicopter of their weight; comparator, not a published price; a lower bound for the AW249"
+    },
+    {
+      "target": "am_aw249",
+      "source": "usmc_ah-1z",
+      "basis": "Italian A129 Mangusta and AW249 Fenice attack helicopters: priced as the AH-1Z, the nearest priced attack helicopter of their weight; comparator, not a published price; a lower bound for the AW249"
+    },
+    {
+      "target": "vvf_s-64f",
+      "source": "usmc_ch-53d",
+      "basis": "Italian Fire Service S-64F flying crane: priced as the CH-53D, the nearest priced heavy-lift helicopter; comparator, not a published price"
+    },
+    {
+      "target": "saaf_wasp",
+      "source": "rn_wasp",
+      "basis": "SAAF Westland Wasp: the author's Wasp figure"
+    },
+    {
+      "target": "mga_ht-100",
+      "source": "fr_camcopters",
+      "basis": "Small uncrewed helicopter (ANAVIA HT-100; Peregrine, the Royal Navy's Camcopter S-100): the author's Camcopter figure"
+    },
+    {
+      "target": "rn_peregrine",
+      "source": "fr_camcopters",
+      "basis": "Small uncrewed helicopter (ANAVIA HT-100; Peregrine, the Royal Navy's Camcopter S-100): the author's Camcopter figure"
     }
   ],
   "vessel": [
@@ -7899,6 +8069,654 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "san_valour",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_lucas_majozi",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_sidi_barrani",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_el_wak",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_ss_heroine",
+      "source": "type_209",
+      "basis": "SA Navy Heroine class: Type 209/1400 Mod; the author's Type 209 figure",
+      "category": "SSK"
+    },
+    {
+      "target": "san_ss_heroine_s107",
+      "source": "type_209",
+      "basis": "SA Navy Heroine class: Type 209/1400 Mod; the author's Type 209 figure",
+      "category": "SSK"
+    },
+    {
+      "target": "san_ptg_minister",
+      "source": "ins_ptg_saar_4",
+      "basis": "SA Navy strike craft: built to the Sa'ar 4 (Reshef) design; the author's Sa'ar 4 figure",
+      "category": "PTG"
+    },
+    {
+      "target": "san_ptg_warrior",
+      "source": "ins_ptg_saar_4",
+      "basis": "SA Navy strike craft: built to the Sa'ar 4 (Reshef) design; the author's Sa'ar 4 figure",
+      "category": "PTG"
+    },
+    {
+      "target": "san_ipv_warrior",
+      "source": "rn_opv_river_batch2",
+      "basis": "SA Navy Warrior-class inshore patrol vessel, about 1,000 t: the nearest priced modern patrol ship, River Batch 2, an upper bound for a ship half its size; comparator, not a published price; no premium for the fictional Goalkeeper fit",
+      "category": "OPV"
+    },
+    {
+      "target": "san_ipv_warrior_gk",
+      "source": "rn_opv_river_batch2",
+      "basis": "SA Navy Warrior-class inshore patrol vessel, about 1,000 t: the nearest priced modern patrol ship, River Batch 2, an upper bound for a ship half its size; comparator, not a published price; no premium for the fictional Goalkeeper fit",
+      "category": "OPV"
+    },
+    {
+      "target": "san_drakensberg",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "san_drakensberg_rooivalk",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "san_outeniqua",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "san_tafelberg",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "rfa_tide",
+      "source": "rn_ao_leaf",
+      "basis": "Royal Fleet Auxiliary Tide class: fast fleet tanker, priced as the author's Leaf-class support tanker; comparator, not a published price; a lower bound for a modern double-hulled tanker",
+      "category": "AO"
+    },
+    {
+      "target": "rfa_fss",
+      "source": "jmsdf_aoe_mashu",
+      "basis": "Royal Fleet Auxiliary Fleet Solid Support ship (Resurgent class), about 39,000 t: priced as the Mashu-class fast combat support ship; comparator, not a published price",
+      "category": "AOE"
+    },
+    {
+      "target": "rfa_bay",
+      "source": "ae_lsd_galicia",
+      "basis": "Royal Fleet Auxiliary Bay class: the same Enforcer design family as Galicia; the author's Galicia figure",
+      "category": "LSD"
+    },
+    {
+      "target": "rn_cv_qe_custom",
+      "source": "rn_cv_queen_elizabeth",
+      "basis": "Queen Elizabeth-class hull; the author's Queen Elizabeth figure, no invented premium for catapults or a mid-life update",
+      "category": "CV"
+    },
+    {
+      "target": "rn_cv_qe_mlu",
+      "source": "rn_cv_queen_elizabeth",
+      "basis": "Queen Elizabeth-class hull; the author's Queen Elizabeth figure, no invented premium for catapults or a mid-life update",
+      "category": "CV"
+    },
+    {
+      "target": "rn_cv_queen_elizabeth_catobar",
+      "source": "rn_cv_queen_elizabeth",
+      "basis": "Queen Elizabeth-class hull; the author's Queen Elizabeth figure, no invented premium for catapults or a mid-life update",
+      "category": "CV"
+    },
+    {
+      "target": "rn_ddg_t45_std",
+      "source": "rn_ddg_type45_26",
+      "basis": "Future Royal Navy pack: Type 45 hull; the author's Type 45 (2026 refit) figure, no premium for the lengthened what-if",
+      "category": "DDG"
+    },
+    {
+      "target": "rn_ddg_t45_ext",
+      "source": "rn_ddg_type45_26",
+      "basis": "Future Royal Navy pack: Type 45 hull; the author's Type 45 (2026 refit) figure, no premium for the lengthened what-if",
+      "category": "DDG"
+    },
+    {
+      "target": "rn_ffg_type26_aaw",
+      "source": "rn_ffg_type_26",
+      "basis": "Future Royal Navy pack: Type 26 hull; the author's Type 26 figure, no premium for the air defence fit",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type26_asw",
+      "source": "rn_ffg_type_26",
+      "basis": "Future Royal Navy pack: Type 26 hull; the author's Type 26 figure, no premium for the air defence fit",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type31",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type31_mk41",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type32",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type32_b2",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_mrss",
+      "source": "ae_lpd_galicia",
+      "basis": "Future Royal Navy pack: Multi-Role Support Ship, a what-if amphibious ship of 29,500 t; priced as the Galicia-class LPD, a lower bound for its size; comparator, not a published price",
+      "category": "LPD"
+    },
+    {
+      "target": "rn_usv_t91",
+      "source": "rn_opv_river_batch2",
+      "basis": "Future Royal Navy pack: what-if Type 91 uncrewed missile ship of 3,400 t; priced as a River Batch 2 patrol ship for want of any priced large uncrewed ship; comparator, not a published price; low confidence",
+      "category": "USV"
+    },
+    {
+      "target": "rn_mhc_sandown",
+      "source": "knm_fs_sleipner",
+      "basis": "Sandown-class minehunter, 600 t: priced as the smallest priced corvette in the catalogue; comparator, not a published price; low confidence",
+      "category": "MSC"
+    },
+    {
+      "target": "usn_lpd_san_antonio_lpd17",
+      "source": "usn_lpd_sanantonio",
+      "basis": "San Antonio class: the author's San Antonio figure",
+      "category": "LPD"
+    },
+    {
+      "target": "usn_esb_puller",
+      "source": "ae_lpd_galicia",
+      "basis": "Lewis B. Puller-class expeditionary sea base: a tanker hull fitted as a naval base ship; priced as the Galicia-class LPD; comparator, not a published price",
+      "category": "Other"
+    },
+    {
+      "target": "ita_cvh_cavour",
+      "source": "ita_lhd_trieste",
+      "basis": "Italian carrier Cavour, 27,900 t: priced as the author's Trieste, the Italian Navy's other large aviation ship; comparator, not a published price",
+      "category": "CVH"
+    },
+    {
+      "target": "qen_ffl_al_zubarah",
+      "source": "ger_fsg_k130_batch2",
+      "basis": "Gulf Navies: corvettes of 1,650 to 3,250 t (Doha, Gowind 2500 and Abu Dhabi classes), priced as the K130 corvette; comparator, not a published price; a lower bound for the Aster 30 ship",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_ffl_bani_yas",
+      "source": "ger_fsg_k130_batch2",
+      "basis": "Gulf Navies: corvettes of 1,650 to 3,250 t (Doha, Gowind 2500 and Abu Dhabi classes), priced as the K130 corvette; comparator, not a published price; a lower bound for the Aster 30 ship",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_fsg_abu_dhabi",
+      "source": "ger_fsg_k130_batch2",
+      "basis": "Gulf Navies: corvettes of 1,650 to 3,250 t (Doha, Gowind 2500 and Abu Dhabi classes), priced as the K130 corvette; comparator, not a published price; a lower bound for the Aster 30 ship",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_fsg_baynunah",
+      "source": "knm_fs_sleipner",
+      "basis": "Gulf Navies: missile corvettes of 680 to 930 t (Baynunah, Falaj 3), priced as the smallest priced corvette in the catalogue; comparator, not a published price",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_fsg_falaj3",
+      "source": "knm_fs_sleipner",
+      "basis": "Gulf Navies: missile corvettes of 680 to 930 t (Baynunah, Falaj 3), priced as the smallest priced corvette in the catalogue; comparator, not a published price",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_ptg_falaj2",
+      "source": "fgs_ptg_tiger",
+      "basis": "Gulf Navies: Falaj 2 missile boat, 550 t; the author's fast attack craft figure; comparator, not a published price",
+      "category": "PTG"
+    },
+    {
+      "target": "mga_fsg_br71_mk2",
+      "source": "knm_fs_sleipner",
+      "basis": "Angolan Combattante BR71 Mk II, 900 t: priced as the smallest priced corvette in the catalogue; comparator, not a published price",
+      "category": "FSG"
+    },
+    {
+      "target": "irgcn_fsg_shahid_soleimani",
+      "source": "ir_ptg_combattante_ii",
+      "basis": "IRGC Navy: Shahid Soleimani missile catamaran, 600 t; the author's figure for Iran's Combattante II missile boats; comparator, not a published price",
+      "category": "PTG"
+    },
+    {
+      "target": "irgcn_ptg_zolfaghar",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptg_bavar",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptg_bavar_late",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptt_peykaap",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptg_ashura",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "kpn_ddg_choe_hyon",
+      "source": "wp_skr_admiral_gorshkov",
+      "basis": "North Korean Choe Hyon class, 5,000 t with vertical launchers: priced as the Admiral Gorshkov class of the same size; comparator, not a published price; no price for the ship is published",
+      "category": "DDG"
+    },
+    {
+      "target": "usn_lc_lcm8",
+      "source": "civ_fv_fishingboat_a",
+      "basis": "Landing craft of about 100 t: priced as the author's small steel fishing boat; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "smom_lc_lcm8",
+      "source": "civ_fv_fishingboat_a",
+      "basis": "Landing craft of about 100 t: priced as the author's small steel fishing boat; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "usn_lc_lcvp",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "rn_lc_lcvp",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "smom_cb_esculapio",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "smom_gommone",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "mm_motolancia",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "cct_coaster_40",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Cold Chain and Tramps: 40 m coaster of 880 t; priced as the author's largest fishing boat; comparator, not a published price",
+      "category": "Merchant"
+    },
+    {
+      "target": "cct_reefer_83",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Cold Chain and Tramps: small cargo ship of 3,800 to 4,800 t; priced as the author's deep-sea trawler, the nearest priced small merchant hull; comparator, not a published price",
+      "category": "Merchant"
+    },
+    {
+      "target": "cct_sideloader_82",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Cold Chain and Tramps: small cargo ship of 3,800 to 4,800 t; priced as the author's deep-sea trawler, the nearest priced small merchant hull; comparator, not a published price",
+      "category": "Merchant"
+    },
+    {
+      "target": "civ_id_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_1",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_2",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_3",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_4",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_5",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_6",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_7",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_8",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_9",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_10",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_11",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_12",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_13",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_14",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_15",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_16",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_cn_jigger_64",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_jp_jigger_64",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_kr_jigger_64",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_qiongxing_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_yuejing_freezer_63",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_yuexing_trawler_63",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
     }
   ],
   "land": [
