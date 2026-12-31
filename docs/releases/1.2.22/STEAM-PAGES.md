@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.22
 
-Posted 31 December 2026 (the owner, 15:51 UTC, on the card: "Upload now, the PC is free"). The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`. The texts of 04, 06 and 08 did not change (`docs/releases/1.2.17/STEAM-PAGES.md`). Known issues lost its 1.2.16 and 1.2.14 blocks to stay under Steam's 8,000 characters.
+Posted 31 December 2026 (the owner, 15:51 UTC, on the card: "Upload now, the PC is free"). The change notes are `STEAM-CHANGE-NOTE.txt` and `STEAM-CHANGE-NOTE-LOADER.txt`. The texts of 06 and 08 did not change (`docs/releases/1.2.17/STEAM-PAGES.md`). Known issues lost its 1.2.16 and 1.2.14 blocks to stay under Steam's 8,000 characters.
 
 Required Items: 218 mods and MNO Loader (219). Collection: the same with MNO itself (220). Joined: 3836580322, 3505388387, 3786522899, 3865216392, 3866843292.
 
@@ -232,6 +232,32 @@ Required Items: 218 mods and MNO Loader (219). Collection: the same with MNO its
     For launch delays, also include Keel's cached mno-timing.txt.
 
     A unit with a missing or wrong model is usually its own mod's asset. If MNO carries a changed copy of that unit's file, CREDITS.txt and DISTRIBUTION-SCOPE.txt in the item folder name the mod it came from.
+
+## 04 MNO Loader description, 3857664985
+
+    [h1]MNO Loader[/h1]
+    [b]Loader 1.2.6 | Companion for Modern Naval Operations 1.2.2 and later[/b]
+    MNO Loader is the companion item for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]Modern Naval Operations[/url]. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
+
+    [h2]What you need[/h2]
+    [list]
+    [*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459]Keel - Sea Power Mod Loader[/url] 0.9.0 or later.
+    [*]Sea Power 0.9.3, the Default Public Version (261116) or the stable Public Beta (261216b). MNO is reviewed and tested on both; on the Default Public Version MNO Loader changes none of the current versions, and the authors' mods run as they wrote them.
+    [/list]
+
+    [h2]First start[/h2]
+    The first time the game starts with MNO Loader, Keel asks whether to trust MNO.Preparer.dll. Choose [b]Trust[/b]. MNO Loader never trusts itself, and Keel asks again only if the file changes. The first start after Trust takes longer; if the main menu says MNO Loader did not finish, close the game and start it again. At the main menu, Keel's panel and BepInEx\Keel-report.txt list what MNO Loader adapted and what it held, with a reason for each.
+
+    [h2]Load order[/h2]
+    Keep MNO Loader first, MNO second and Keel enabled. See [url=https://steamcommunity.com/workshop/filedetails/discussion/3849057685/358762728126549070/]Load order: use "MNO recommended order"[/url].
+
+    [h2]Good to know[/h2]
+    [list]
+    [*]MNO Loader changes nothing on disk. Keel keeps the adapted copies in its own cache, and the authors' files stay as they made them.
+    [*]On a game build MNO has not reviewed, it adapts and holds nothing. Mods it would have adapted may then log errors until MNO Loader is updated for that build.
+    [*]To play without it, switch MNO Loader off in the Mod Manager.
+    [/list]
+    MNO Loader's code is MIT-licensed, © SocRefleX27 / SEST-DEV. The Anchor Chain policy and adapter files it builds on keep their own MIT notice (LICENSE-beta-anchorchain.md). Source code: [url=https://github.com/SEST-HOBBY/Seapower-mods]GitHub[/url]. How the plugins are built: BUILD-FROM-SOURCE.md there.
 
 ## 05 Collection description, 3812390790
 
