@@ -1,0 +1,202 @@
+{
+ "_comment": "MNO 1.2.20 as an update of the published MNO 1.2.19 (with hotfix 1) Workshop item 3849057685. files: what 1.2.20 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.19 bytes of the ones replaced or removed.",
+ "format": 4,
+ "release": "1.2.20",
+ "item": "3849057685",
+ "over": "1.2.19",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "c9f7accbba8ac896ed517bf511af7db8faf2d985b36a1d8bdf5af7f6cc494318"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "8ffe171bc04de1e8e1a7f3b0e2c1f3847000cb2d779df2c7d960e807b9245cb1"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "e62a418fc6bb9561eafa3e9f0f3baec2713638f21f124709b1f8f2cdbe7b388f"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "0b90c318cd7eeab9e7f6311532afad772a80f009942a5a4bdd40ee543124b69a"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "34b9cb781fecc039011112efd20218bfdaf6cdeee87b2197f3a1cb23dc499e80"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "cca9c24d21ae43c3a79040eeee8fe5ecf117fb19e5c1e43d61258d2280f10d56"
+  },
+  {
+   "path": "aircraft/raaf_fa-18f.ini",
+   "sha256": "b697dffad17b3554a28b48b62be1d645499dab1c19ce75a7dc1499d234ec4c6b"
+  },
+  {
+   "path": "aircraft/usn_ea-18g.ini",
+   "sha256": "b67cf4d9e102a663cdac9746d6fc1e2768a302ae3309ff517726c132b43907d3"
+  },
+  {
+   "path": "aircraft/usn_ea-18g_2020.ini",
+   "sha256": "32a47bfd88a107fde987b4589ba562850812f98419087d4da14aea2e4f76fdfa"
+  },
+  {
+   "path": "aircraft/usn_f-35c.ini",
+   "sha256": "18b2e608e65dbc05b453575917f3b393e1f62b03a7c31d78262a9813ec0173eb"
+  },
+  {
+   "path": "aircraft/usn_fa-18e.ini",
+   "sha256": "40064c76900f392890639ebaf589cdbc5d0db0f431ab719b873b5531b49eca80"
+  },
+  {
+   "path": "aircraft/usn_fa-18e_blk3.ini",
+   "sha256": "2002cd6a522354fe7b2812339d00b65d35bfeca996d93b5732f32b312d759bbd"
+  },
+  {
+   "path": "aircraft/usn_fa-18f.ini",
+   "sha256": "dcee34b350c082b290c4be812d6a52fa7109e54ef329dbee56106ae049981b4d"
+  },
+  {
+   "path": "aircraft/usn_fa-18f_blk3.ini",
+   "sha256": "64e2be5c6776d5f367eb631575622f3c15bc465ee38a69ad8c355f7a16a8db8c"
+  },
+  {
+   "path": "ammunition_overwrite/dts_gbu-31_SEST_stat.ini",
+   "sha256": "b1daeee8523c7b9c1cb52ff741076bc55121ac5ac7cb4c68713873b110e96a40"
+  },
+  {
+   "path": "ammunition_overwrite/dts_gbu-32_SEST_stat.ini",
+   "sha256": "8d8bf331a1a5a31b3c2465b347d0bc73972d778061355c1a12534d6fcccca9d2"
+  },
+  {
+   "path": "ammunition_overwrite/f16_gbu-32_SEST_stat.ini",
+   "sha256": "efe9f6a8f7997f6c32b1bf88a0081d2674400b2db5fe120bb59fdeca09e1808f"
+  },
+  {
+   "path": "ammunition_overwrite/us_gbu-31v3_SEST_stat.ini",
+   "sha256": "34e6f314b29dc4d19826fd7d8067fe330fadc3ff7bac1e2efed01d6a743bc488"
+  },
+  {
+   "path": "ammunition_overwrite/usn_gbu-31_SEST_stat.ini",
+   "sha256": "726191c883cf1217f0aa4e98334050ba95f5fb07a26d23b463cf2e8f03859b93"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "96fb6b0c0dd8690bc04bc43fec150887f50d0f66aeed5b474907ac04aa9963c6"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "25118a54cb0562b9acf442d6c7dc05f9e822efa6fea5667e4c2d866c82b8aefc"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "866e4983579b57d3c598d29fafdaa45b8bdeaef71ab531f828a8cf9c629617ff"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "7a41f86cf636e263d08f1ec5db25820e710c4ee9d2bac8d10c604bee4de01320"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "279c3128bb99594f94f82e5e755f8b149cdbc30acb9482af847897070363881a"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "26e74bb056829c9e1347f7a6fe4fca00cf58af0be89333fa70a4071f66de624d"
+  },
+  {
+   "path": "ui/profiles/usn_sh-60b_musn.png",
+   "sha256": "7b2710a280e3c62e0e3adcc6d2f8187919efe563c94ac12ddb5955f273b54fab"
+  }
+ ],
+ "delete": [
+  "ui/profiles/usn_sh-60b_y2k.png"
+ ],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "b41160886549fa087ddf72a3c7b7bebe1c934686195f15737b9a224ebb13807b"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "c8ff0fbb0090ba4129c8bb6ab33e3c11a603e810c20bd5fb9c8094dea3f1bd23"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "73366a8a64d1f7ba390c797307d71f9d6ebb5afbb1e60dfe43c25e1426c61489"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "3e40689beb2ed0d3c3fcf7d71af4472f2a84559922166b13b4acee93f2e8980c"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "57c2b67d6cea15655a3a1cb985aaf5b226cb3edf094010e806e54090496deee9"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "e73e2aa25ca564a1ca523337ab2779c3dcd553b81cf3f66bc764696bce691ea3"
+  },
+  {
+   "path": "aircraft/raaf_fa-18f.ini",
+   "sha256": "5c12d2684f4ab824d89a62a05b1edfa0f06610f59c82d4ea48bfd9f9ce95a89a"
+  },
+  {
+   "path": "aircraft/usn_ea-18g.ini",
+   "sha256": "bfb77ae0c8e3859fb2a72f17c71228a3eadda0931a1b42b440a98be5fb64e604"
+  },
+  {
+   "path": "aircraft/usn_ea-18g_2020.ini",
+   "sha256": "17e773c75505e25e3cf207f5dec42c215349edb138ad2ca9b957bbf44bc4e228"
+  },
+  {
+   "path": "aircraft/usn_f-35c.ini",
+   "sha256": "20a3dab40dcc243de8b1e082c3f7c20f647aeb59272f3baee93359639c5bdf0f"
+  },
+  {
+   "path": "aircraft/usn_fa-18e.ini",
+   "sha256": "afc065030a2ec427e315cff8f077accd4dcc604867df86f00ab409f335924739"
+  },
+  {
+   "path": "aircraft/usn_fa-18e_blk3.ini",
+   "sha256": "6038203d2f608717075333ece77872d4131ef2d210be50d309324b1660ab49f0"
+  },
+  {
+   "path": "aircraft/usn_fa-18f.ini",
+   "sha256": "c0c9101dacd4d02abcfac4487b5496eede0c028ef0f3db2d687a8f5288037307"
+  },
+  {
+   "path": "aircraft/usn_fa-18f_blk3.ini",
+   "sha256": "4f0c151144368b9de94fc6eb841cd10cad9d750e5aaadf952b44f6df6b05e967"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "0f27cb07f411c04dafd2fed5f1f9b1834141447c79a16af34feb51805bb4a39a"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "868dde3bbd30dfccce8e9ec97ae4551e47f7d6ee091af7893b4aee6520d625bf"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "5183767ecf27e4d80827d887f54a4bd40d53dba63af7f46af1c3faab29aa48b6"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "3effbe79481a7db776000c2f1116b0385891c68dde56bf7551493055eab142fb"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "7272ccf345cc2979b91cec19a75af62836359877589b854fa5abc911bd8accac"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "ccb40ba5123124650f2d1ede3258aaca6c68415de83c48315759d4f683bca7af"
+  },
+  {
+   "path": "ui/profiles/usn_sh-60b_y2k.png",
+   "sha256": "7b2710a280e3c62e0e3adcc6d2f8187919efe563c94ac12ddb5955f273b54fab"
+  }
+ ]
+}
