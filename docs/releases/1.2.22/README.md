@@ -31,7 +31,13 @@ Looked at and left as it is: the F11 window that was hard to read over the globe
 
 ## Checks
 
-Outside the game: see the pull request for the counts of this build. `tools/build_all.py --from-scratch` gives the committed pack.
+Outside the game, 31 December, in the cloud:
+
+- `tools/build_all.py --from-scratch` gives the committed pack (all 30 packs).
+- The published 1.2.21 plugins rebuild byte for byte with the same tools, so the three new plugins differ only by their sources.
+- Review tests of the plugins against beta 0.9.3-261216b, Dynamic Campaign Mod 1.0.7 and both UNREP plugins: 103 of 103.
+- MNO Loader 1.2.6 against the stored reference set: Preparer 2,153 of 2,153, Keel flavour of the plugins 161 of 161. The Keel review group did not run to its end here (four of the stored author images are older than the reviewed ones), so the checks of the nine Republic of China Armed Forces plugins were not repeated for this record; pull request 183 ran them 206 of 206.
+- `tools/tests`: 1,241 pass, 59 skipped, 2 fail. Both failures are also there on the published 1.2.21 commit in the cloud: the briefing rebuild (picture library version) and the strict release consistency test (advisory lines about the archived 1.0 support files).
 
 In the game: MNO Loader 1.2.6's Preparer was started once on the owner's PC (31 December 12:20 UTC, beta 0.9.3-261216b, with published 1.2.21): the nine plugins ran, three reported errors as expected, the saved test battle loaded at its usual speed. Nothing else of this release has been seen in the game: not the face choice on the start page, not GCO with Taiwan's and Turkey's new forces, not the new load order, not the default version 0.9.3-261116.
 
