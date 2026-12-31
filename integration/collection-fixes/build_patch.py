@@ -1564,10 +1564,10 @@ MISSING_SENSORS = {
                    "under its Soviet name Gurzuf for Kiev, Kirov, Slava, Kara "
                    "and Kresta (until then the donor was Start_ECM, the "
                    "Sovremenny's smaller set). Mounted under this name by "
-                   "ru_cv_varyag and wp_rkr_kirov_improved, both fielded."),
+                   "ru_cv_varyag and wp_rkr_pyotr_veliky, both fielded."),
     "Rum_Tub": ("_vanilla/original", "Start_ESM",
                 "Soviet shipboard ESM array, the receive half of the same suite "
-                "as Side Globe. Mounted by wp_rkr_kirov_improved."),
+                "as Side Globe. Mounted by wp_rkr_pyotr_veliky."),
     "J/OPS-20": ("3629144864", "eu_nav_radar",
                  "JMSDF navigation radar. Donor is Euromod's modern naval "
                  "navigation radar. Mounted by jmsdf_ddg_maya, fielded."),
@@ -2121,9 +2121,8 @@ CIWS_RETUNE = {
     "CADS-N-1":     ("closed", dict(MissileInterceptChance="45", AircraftInterceptChance="70",
                                     ReactionTime="3.5", VolleyMaxRounds="1000", VolleyCooldown="5.0"),
                      "Red Storm's Kortik gun (was anchor 60)"),
-    "Kortik_Gun":   ("closed", dict(MissileInterceptChance="45", AircraftInterceptChance="70",
-                                    ReactionTime="3.5", VolleyMaxRounds="1000", VolleyCooldown="5.0"),
-                     "the improved Kirov's Kortik gun (was anchor 50)"),
+    # Kortik_Gun RETIRED 2026-12-31: the Kirov mod's rewrite of 31 Dec dropped it; its
+    # new CV38_KashtanGun is the author's own tune on the 0.8.3 keys and is left alone.
     "rfn_kortik-m": ("closed", dict(MissileInterceptChance="45", AircraftInterceptChance="90",
                                     ReactionTime="3.5", VolleyMaxRounds="1000", VolleyCooldown="5.0"),
                      "Russian Navy 21's Kortik-M (was 95/100)"),
@@ -4137,8 +4136,8 @@ RU_LEFT_SOVIET = {
     "rfn_ddg_21956m": "Project 21956 was a 2007 design, never built (its own description)",
     "rfn_lha_11780": "an unrealised 1980s Soviet design (its own description)",
     "ru_cv_varyag": "never completed for Russia (she became China's Liaoning): a fictional Varyag",
-    "wp_rkr_kirov_improved": ("one fictional improved fit for three Kirovs, two under their "
-                              "Soviet names; Pyotr Velikiy, launched 1989, is Soviet-built too"),
+    "wp_rkr_pyotr_veliky": ("Pyotr Velikiy, launched 1989, is Soviet-built; her author's file of "
+                            "30 Dec 2026 already flies the Russian ensign"),
     "wp_skr_admiral_gorshkov_alt_rsa": "the file's own name says Fictional",
     "wp_bpk_udaloy3": "the file's own name says Fictional",
     "wp_em_sovremenny_vls": "the file's own name says Fictional, on Soviet-built hulls",

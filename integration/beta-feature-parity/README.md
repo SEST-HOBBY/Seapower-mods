@@ -726,6 +726,27 @@ Campaign Mod 1.0.7 and later. A fault or `WorldHullPrices=0` leaves DCM's
 prices and points together. `tests/WorldHullPricesTests.cs` compares DCM's own
 price code before and after.
 
+`runtime/WorldFixedFleet.cs` with `runtime/FleetLedgerRules.cs` is GCO's fixed
+fleet, a FLEET choice on the start page that is off unless taken and kept in
+the save (member `SestFleet`). The ledger is plain rules with no game or DCM
+type in it and a versioned saved form (`mno-fleet-ledger/1`): the ships each
+side began with and lost by class, what may be built during a war, the reserve
+(start less lost less afloat), a draw that gives a group the ships there are
+and a like ship for one that is gone, and Hold and Release for ships kept back.
+The adapter binds it to Dynamic Campaign Mod 1.0.7: Shipyards.Order and
+Admiralty.Ask refuse a ship of 1,000 t or more (`FixedFleetSmallCraftTons`),
+AlliedWar.DeliverShips brings no ships, HullNames.Sunk strikes an enemy ship
+off, and Cast.Make and HiddenSubs.Make, where DCM's game master makes the
+enemy's new groups out of nothing, get their ships from the reserve: the class
+asked while one is left, else the nearest in value of the same navy and kind
+(submarine, carrier, surface), and no group at under half its ships. DCM's
+pace, its cap on ships at sea, repairs, refits, stocks and aircraft are not
+touched. Not in it yet: the player's own losses in the ledger, ships of one
+fleet standing in at another fleet's port, and a reserve the player can draw
+on. A fault or `WorldFixedFleet=0` leaves DCM's own behaviour.
+`tests/WorldFixedFleetTests.cs` checks the ledger alone and the adapter on
+DCM's own Order, Ask, Sunk, Write and Read.
+
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
 broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request
@@ -902,6 +923,45 @@ own sides have none.
   own simulation, runs it on, saves and loads; `tests/WorldSidesTests.cs` loads
   many line-ups with joined countries. The loading screen itself needs the game
   and has not been seen.
+
+## Saves from before a unit was renamed (`runtime/SaveUnitRenames.cs`, `runtime/SaveUnitRenameRules.cs`)
+
+A save of Dynamic Campaign Mod names every ship and aircraft by its unit file,
+and DCM refuses a save that names one the game no longer has
+(`CampaignSession.RefuseUnknownUnits`: "this game has no ..."), so the Load
+button shows the loading screen and falls back to the menu. Modern US Navy
+renamed three helicopters in a week (24, 30 and 31 Dec 2026); the owner's
+autosave of 30 Dec named `usn_mh-60r_p2` and no longer loaded the day after.
+
+- A prefix on `CampaignSave.Read` replaces each old name in the save's text by
+  today's name before DCM reads it. Only whole names, only a name the game no
+  longer has (`UnitCatalog.Unknown`), only by one it has. The file is not
+  changed; the next save has the new names. Any DCM campaign, not only GCO.
+- The list is `SaveUnitRenameRules.Known`. **When an author renames a unit, add
+  a row with the campaign fix.** Until the next build, a pair can be shipped in
+  `sest_runtime.ini`: `SaveUnitRenames=old>new,old>new`. `SaveUnitRenames=0`
+  turns it off.
+- `tests/SaveUnitRenamesTests.cs` checks the rules, and the owner's real save
+  when its path is given. The hook has not been seen in the game.
+
+
+### A rename nobody has listed (`UnitRenameGuard`)
+
+The same hook class also reads the campaign itself: a prefix on
+`CampaignDefinition.FromText` applies the listed pairs to `campaign.json`, and
+then looks for unlisted renames (`SaveUnitRenameRules.Derive`). A unit named
+after `"unit"` (a save: `"UnitIni"`) that the game no longer has goes to
+
+1. the one unit with the same name plus one part that the text does not name
+   yet (`rnn_ddg_zeven` to `rnn_ddg_zeven_2024`);
+2. else, for aircraft only, the one such unit with another last part
+   (`usn_mh-60r_p2` to `usn_mh-60r_musn`); a ship's last part is her class;
+3. else the plain type where the game has it.
+
+Nothing is found: the name stays and DCM refuses as before. More than
+`Most(n)` names missing (3, or one in 200): a mod is off, nothing is replaced.
+What was found for a campaign is kept for its saves in the same session.
+`UnitRenameGuard=0` leaves only the listed pairs. Not run in the game.
 
 ## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
 

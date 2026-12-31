@@ -522,7 +522,8 @@ internal static class WorldCommanders
         try
         {
             if (__0 == null || !__0.StartsWith("mod:", StringComparison.Ordinal)) return;
-            string mine = Mine(Path.GetFileName(__0.Substring(4)));
+            string file = Path.GetFileName(__0.Substring(4));
+            string mine = Mine(file) ?? Instead(file);
             if (mine != null) __result = mine;
         }
         catch { }
@@ -541,6 +542,18 @@ internal static class WorldCommanders
     }
 
     internal static string EntryFile(object entry) => entry == null ? null : entryFile.GetValue(entry) as string;
+
+    // A career keeps the file name of the player's face. When MNO no longer
+    // ships that picture (a navy went from paintings to photographs, 31 Dec
+    // 2026) the player gets one of the same navy's, always the same one,
+    // instead of an empty frame; null when the navy has none.
+    internal static string Instead(string file)
+    {
+        var old = file == null ? null : Regex.Match(file, "^mno_([a-z_]+)_([0-9]{2})\\.(png|jpg)$");
+        if (old == null || !old.Success || manifest == null) return null;
+        var left = manifest.Portraits.Where(o => o.Navy == old.Groups[1].Value).Select(o => Mine(o.File)).Where(p => p != null).ToList();
+        return left.Count == 0 ? null : left[int.Parse(old.Groups[2].Value) % left.Count];
+    }
 
     internal static string Mine(string file)
     {

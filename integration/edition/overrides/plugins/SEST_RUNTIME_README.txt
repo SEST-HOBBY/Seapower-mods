@@ -1,3 +1,39 @@
+MNO 1.2.21 | WHAT CHANGED (Runtime 1.32.0)
+Fixed: a saved GCO game from before a mod renamed a unit loads again. Load showed the loading
+screen and went back to GCO's menu ("this game has no usn_mh-60r_p2"). The save is read with
+the unit's new name, and the next save has it.
+A unit that its author renames no longer stops GCO from opening. Modern US Navy renamed a
+helicopter three times in a week, and each time GCO would not load until MNO was updated. Now
+the campaign and its saves are read with the unit's new name, found by its name, and
+Player.log says so. A ship is never replaced by another class (UnitRenameGuard=0 turns this
+off).
+Loading screens follow your nation: while a scenario, a campaign mission, a GCO battle or a
+saved game loads, the picture is a real photograph of the forces of the nation you play, from
+the MNO Gallery. 411 photographs for 33 nations. The menus, and nations the Gallery has no
+photographs of, keep the general set (NationLoadingScreens=0 turns this off).
+Global Command Operations, fixed fleet: a new FLEET choice on the start page, off unless you
+take it. With it no warship of 1,000 t or more is built during the war, and every ship the
+enemy sends out is one he began with: a ship sunk stays sunk.
+Strike planner (Ctrl+F8), two faults mended. A ship with two targets for the same weapon: one
+launch counted for both orders, the plan said all were away and the second order could no
+longer be stopped from the planner. Each round now counts for one order. An aircraft that was
+still guiding its weapon turned back to its old route when you added a unit to the next plan,
+cleared the plan or took its line out; it now stays until the weapon has arrived. A plan that
+is closed and not started no longer asks the game for ranges.
+GCO commanders: 23 navies have photographs of real officers (122 in all) in place of their
+painted faces, among them the United States, Japan, Australia, the United Kingdom, Russia and
+China.
+Task Force campaigns: on the Service Record the commander's name no longer breaks into single
+letters beside the portrait; the rank now sits under the name, and a very long name is drawn
+smaller on one line.
+GCO's tutorial: clearer wording in the lessons.
+Euromod Modern Dutch Navy's update of 30 December: the De Zeven Provincien class shows her
+author's new model again (MNO's rearming copy was the old file), the helicopter lists of the
+Dutch frigates follow the author's, and the new Dutch ships are in GCO.
+Kirov-class (Pyotr Velikiy Upgrade), rewritten by its author on 31 December: the improved
+Kirov that GCO and Southern Watch's Return Passage named is gone, and GCO would not open. MNO
+follows her to the author's new Pyotr Velikiy (wp_rkr_pyotr_veliky), in old saves too.
+
 MNO 1.2.20 | WHAT CHANGED (Runtime 1.31.0)
 Fixed: aircraft could not drop some mods' guided bombs. An F-15EX with GBU-31s flew over its
 target and turned away without releasing, because the bomb's seeker saw only one nautical
@@ -140,6 +176,17 @@ neutral country whose opinion of one side stays at 75 or more for three days joi
 that side, with its bases, ships, aircraft and army. You are told three days ahead. The
 campaign map loads once when it joins (WorldNeutralsJoin=0 turns this off,
 WorldNeutralsJoinAt sets the opinion needed).
+Campaign saves after a mod renames a unit: a save of Dynamic Campaign Mod made before the
+rename still loads; its old unit names are read as the new ones, and the next save has them
+(SaveUnitRenames=0 turns this off; SaveUnitRenames=old>new adds a pair).
+A unit renamed by its author and not yet listed: a campaign of Dynamic Campaign Mod that
+names a unit the game no longer has is read with the unit's new name, where one unit of the
+same name with another last part is new to the campaign (an aircraft), or has one more part,
+or is the plain type. So are its saves. Player.log names each one. With more than a few
+units missing a mod is off, and nothing is replaced (UnitRenameGuard=0 turns this off).
+Loading screens by nation: a mission, a GCO battle or a saved game loads under a photograph
+of the nation you play, from the MNO Gallery (Gallery/loading_nations.tsv lists them;
+NationLoadingScreens=0 turns this off).
 Global Command Operations, the world moves on while you fight: after a battle you play, the
 clock, ships, aircraft, missiles, repairs and the enemy are further on by the time it took. A
 new contact on the way stops the clock there (WorldMovesOn=0 turns this off).
@@ -151,6 +198,11 @@ Global Command Operations, ship prices: a ship without weapons costs at least a 
 her standard weapons, where most modern hulls cost 1 point. A Career that starts with ships
 gets 4,375 points for them instead of 3,500. Ships you own keep their worth
 (WorldHullPrices=0 turns this off).
+Global Command Operations, fixed fleet: a FLEET choice on the start page, off unless you
+take it. With it no warship is built during the war (aircraft, troops and craft under
+1,000 t are), and every ship the enemy sends out is one he began with: a ship sunk stays
+sunk. A saved game keeps what it began with (WorldFixedFleet=0 takes the choice away;
+FixedFleetSmallCraftTons sets the 1,000 t).
 Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
 AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
 a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same

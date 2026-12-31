@@ -111,6 +111,7 @@ namespace Sest.RuntimeFixes
         internal static string Message => message;
         internal static bool Running => running;
         internal static int Trips => trips.Count;
+        internal static void ClearLines() { if (!running) { legs.Clear(); wanted.Clear(); } }      // the window's Clear button
         internal static void Do(string what) => typeof(StrikePlanner).GetMethod(what, BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, null);
         internal static void Rounds(ObjectBase u, int by) => Shots(legs.Where(l => l.Shooter == u).ToList(), by);
         internal static void Order(bool turn, bool once) { inTurn = turn; atOnce = once; }
@@ -186,10 +187,71 @@ static class StrikePlanTests
     static double First(ObjectBase from, ObjectBase to) => shots.Where(s => s.From == from && s.To == to).Select(s => s.Hit).DefaultIfEmpty(double.NaN).Min();
     static void Start() { StrikePlanner.Tick(0); StrikePlanner.Do("Start"); }
 
+    static void ReviewChecks()
+    {
+        New();
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long");
+        var a = Enemy("a", 0, 100);
+        var b = Enemy("b", 100, 0);
+        Plan(a, ship);
+        Plan(b, ship);
+        Start();
+        Run(60, () => ship._currentEngageTasks.Count == 2);
+        Check(ship._currentEngageTasks.Count == 2, "both orders queued");
+        ship._currentEngageTasks[1].Next += 30;
+        Run(2);
+        // One ship, one weapon, two targets (review of 1.2.19): one launch is one order's.
+        Check(shots.Count == 1 && StrikePlanner.States == "Away Ordered" && StrikePlanner.Running, "one round away is one order done, the other still waits");
+        StrikePlanner.Do("Stop"); Run(2);
+        Check(ship._currentEngageTasks.Count == 0 && StrikePlanner.States == "Away NotFired", "Stop takes the waiting order back");
+        Run(120); Check(shots.Count == 1, "and it does not fire afterwards");
+        // Both launches in the same moment: each order has its round.
+        New();
+        ship = Unit("ship", 0, 0, 0, 0, false, "long");
+        Plan(Enemy("a", 0, 100), ship); Plan(Enemy("b", 100, 0), ship);
+        Start();
+        Run(120, () => !StrikePlanner.Running);
+        Check(shots.Count == 2 && StrikePlanner.States == "Away Away" && !StrikePlanner.Running, "two rounds away finish both orders");
+
+        New();
+        var jet = Unit("jet", 0, 0, 0, 450, true, "short");
+        jet.Round._ap.Guide = AmmunitionParameters.GuidanceType.LaserHoming;
+        var enemy = Enemy("enemy", 0, 200);
+        Plan(enemy, jet);
+        Start();
+        Run(3000, () => shots.Count == 1 && !StrikePlanner.Running);
+        Check(shots.Count == 1 && StrikePlanner.Trips == 1, "guidance in progress");
+        double hit = shots[0].Hit;
+        var other = Unit("other", 0, 0, 0, 0, false, "long");
+        StrikePlanner.Join(new[] { other });
+        Run(1);
+        // The next plan is begun while the aircraft still guides its bomb: it stays.
+        Check(StrikePlanner.Trips == 1 && GameTime.missionElapsedTime < hit - 2 && jet.Route.FirstOrDefault()?.wpName == "strike", "an aircraft guiding its weapon is not sent back by a change of the plan");
+        StrikePlanner.ClearLines(); Run(1);
+        Check(StrikePlanner.Trips == 1, "nor by Clear");
+        Run(3000, () => StrikePlanner.Trips == 0);
+        Check(StrikePlanner.Trips == 0 && GameTime.missionElapsedTime >= hit && GameTime.missionElapsedTime < hit + 30, "it goes back once the weapon has arrived");
+
+        New();
+        var group = Enumerable.Range(0, 24).Select(i => Unit("s" + i, 0, 0, 0, 0, false, "long")).ToArray();
+        Plan(Enemy("e", 0, 200), group);
+        StrikePlanner.Toggle(); // Join opened the window. Close the unarmed draft.
+        Run(10);
+        TacticalPicture.Asked = 0;
+        Run(60);
+        Check(TacticalPicture.Asked == 0, "a closed plan that was not started asks for no ranges: " + TacticalPicture.Asked);
+        StrikePlanner.Toggle(); Run(6);
+        Check(TacticalPicture.Asked >= 24, "rescanned after reopening");
+        New(); ship = Unit("ship", 0, 0, 0, 0, false, "long");
+        Plan(Enemy("x", 0, 120), ship); StrikePlanner.When(StrikeStart.Begin, 1050); Start(); StrikePlanner.Toggle();
+        Run(120); Check(shots.Count == 1, "closed armed plan fired");
+    }
+
     static void Main()
     {
         ShipAndAircraft(); Wingman(); Flight(); TwoTargets(); InTurn(); Stopped(); TakenOver(); TargetGone(); Guided(); NoTargetYet(); Drifts(); Fast(); BeginLater(); HitLater(); TooSoon(); Armed(); Moving();
-        Console.WriteLine("Strike planner's plan: " + checks + " checks passed in a stand-in world (hits together, launch points, set times, old routes and formations back, stop, player's own orders); not the game.");
+        ReviewChecks();
+        Console.WriteLine("Strike planner's plan: " + checks + " checks passed in a stand-in world (hits together, launch points, set times, old routes and formations back, stop, player's own orders, one round for one order, the hold of a guiding aircraft, a closed plan at rest); not the game.");
     }
 
     static void ShipAndAircraft()

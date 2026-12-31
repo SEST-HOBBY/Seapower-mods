@@ -462,8 +462,8 @@
       8
      ],
      "seed": "Norwegian Sea|Surface action|main",
-     "types_installed": 23,
-     "types_in_file": 23
+     "types_installed": 24,
+     "types_in_file": 24
     },
     "Taskforce2Vessel2": {
      "draws": "second",
@@ -472,8 +472,8 @@
       4
      ],
      "seed": "Norwegian Sea|Surface action|second",
-     "types_installed": 23,
-     "types_in_file": 23
+     "types_installed": 24,
+     "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
      "draws": "scout",
@@ -527,8 +527,8 @@
       3
      ],
      "seed": "Norwegian Sea|Convoy escort|raiders",
-     "types_installed": 23,
-     "types_in_file": 23
+     "types_installed": 24,
+     "types_in_file": 24
     },
     "NeutralVessel1": {
      "draws": "traffic",
@@ -982,8 +982,8 @@
       6
      ],
      "seed": "Eastern Mediterranean|Surface action|main",
-     "types_installed": 23,
-     "types_in_file": 23
+     "types_installed": 24,
+     "types_in_file": 24
     },
     "Taskforce2Vessel2": {
      "draws": "second",
@@ -992,8 +992,8 @@
       3
      ],
      "seed": "Eastern Mediterranean|Surface action|second",
-     "types_installed": 23,
-     "types_in_file": 23
+     "types_installed": 24,
+     "types_in_file": 24
     },
     "Taskforce2Aircraft1": {
      "draws": "scout",
@@ -1047,8 +1047,8 @@
       4
      ],
      "seed": "Eastern Mediterranean|Convoy escort|raiders",
-     "types_installed": 23,
-     "types_in_file": 23
+     "types_installed": 24,
+     "types_in_file": 24
     },
     "Taskforce2Submarine1": {
      "draws": "ambush",

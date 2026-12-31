@@ -11,7 +11,8 @@
 # on the report's front page and on the campaign map; the BASES list of the campaign's bottom bar; missiles dropped in pallets
 # in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
-# prices and the points for ships at the start of a Career; GCO's land war
+# prices and the points for ships at the start of a Career; GCO's fixed fleet
+# (the fleet ledger, no warships built, the enemy's groups from his reserve); GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
 # Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
@@ -25,7 +26,7 @@
 # contacts window, strike planner and map tools, resupply at sea from the
 # right-click menu, the mouse wheel in menus, and the
 # MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle,
-# and the commander's face in the game's Task Force campaigns.
+# the commander's face in the game's Task Force campaigns, and loading screens by the player's nation.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
 # down fail their tests here with the reason. tools/dcm_contracts.py gives the
@@ -105,6 +106,7 @@ t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
 t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs" "$beta/runtime/PageBoardRules.cs" "$beta/runtime/CostReportLine.cs" "$beta/runtime/CostLineKind.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
+t SaveUnitRenamesTests "$here/SaveUnitRenamesTests.cs" "$beta/runtime/SaveUnitRenameRules.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
 t WorldAirStartTests "$here/WorldAirStartTests.cs"
 t WorldBattleCommandTests "$here/WorldBattleCommandTests.cs"
@@ -131,6 +133,7 @@ t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 t WorldHullPricesTests "$here/WorldHullPricesTests.cs"
+t WorldFixedFleetTests "$here/WorldFixedFleetTests.cs" "$beta/runtime/FleetLedgerRules.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -190,6 +193,7 @@ t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t TaskForcePortraitTests "$here/TaskForcePortraitTests.cs" "$beta/runtime/TaskForcePortraitRules.cs"
+t NationLoadingTests "$here/NationLoadingTests.cs" "$beta/runtime/NationLoadingRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
 t MetocTests "$here/MetocTests.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/MetocLive.cs" "$beta/runtime/StormSidecar.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs"
 t MissionWeatherTests "$here/MissionWeatherTests.cs" "$beta/runtime/MissionWeatherRules.cs" "$beta/runtime/PlacedWeatherRules.cs" "$beta/runtime/MissionStormRules.cs" "$beta/runtime/MissionWeatherMapRules.cs" "$beta/runtime/ZoneSensorRules.cs" "$beta/runtime/Metoc.cs" "$beta/runtime/LocalWeatherPolicy.cs" "$beta/runtime/StormMapGeometry.cs" \
@@ -304,6 +308,8 @@ run world-unit-lists mono "$out/WorldUnitListsTests.exe" "$flat" "$out/SEST.Runt
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-hull-prices mono "$out/WorldHullPricesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-fixed-fleet mono "$out/WorldFixedFleetTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -360,6 +366,8 @@ run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixe
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/gco_commanders" "$root/integration/dist/SEST_Integration/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run loading-screens-by-nation mono "$out/NationLoadingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
+    "$root/integration/gallery/SEST_Gallery/Gallery" "$root/integration/dist/SEST_Integration/missions" "$root/integration/gallery/loading_nations.tsv" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run unit-rules mono "$out/UnitRulesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run editor-date-and-world-places mono "$out/EditorDefaultsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" \
     "$root/mods-source/_vanilla/original/campaigns" "$root/integration/editor-places/editor-places"
@@ -394,6 +402,8 @@ run ui-without-contact-log mono "$out/UiWithoutContactLogTests.exe" "$flat" "$ou
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run cost-board mono "$out/CostBoardTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run save-unit-renames mono "$out/SaveUnitRenamesTests.exe" --dcm "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run identify-path-detours mono "$out/PathTests.exe" "$ws/3790594162/IdentifyExpanded.dll"
 echo "$passed passed, $failed failed"
 [ $failed -eq 0 ]

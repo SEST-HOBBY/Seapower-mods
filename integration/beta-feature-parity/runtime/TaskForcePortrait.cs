@@ -39,7 +39,7 @@ internal static class TaskForcePortrait
     private const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
     private const string Mark = "SestTaskForcePortrait";
     // The room the faces take, added to the window's own height.
-    internal const float SetupExtra = 14f, RecordExtra = 48f;
+    internal const float SetupExtra = 14f, RecordExtra = 40f;
 
     private sealed class State
     {
@@ -265,22 +265,66 @@ internal static class TaskForcePortrait
         });
     }
 
-    // On the record: left of the commander's name, in the row the name and the rank share.
+    // On the record: left of the commander's name. The game's row gives the
+    // name what its 260 wide rank column leaves, about 166 of 450: with a
+    // face in the same row that was 52, and a name broke letter by letter.
+    // So the row goes beside the face whole, and inside it the rank moves
+    // under the name: each has the full width that is left (about 336).
     private static void Record(Grid root, State state, Brush line, Brush back)
     {
         Border box = Section(root, "ShowServiceRecord");
         var columns = box.Child as Grid ?? throw new MissingMemberException("the record's columns");
         var right = columns.Children.OfType<Grid>().FirstOrDefault(g => Grid.GetColumn(g) == 2) ?? throw new MissingMemberException("the record's right side");
         var head = right.Children.OfType<Grid>().FirstOrDefault(g => Grid.GetRow(g) == 0) ?? throw new MissingMemberException("the record's name row");
-        if (head.ColumnDefinitions.Count != 3) throw new MissingMemberException("the record's name row (three columns)");
+        var parts = head.Children.OfType<StackPanel>().ToList();
+        var name = parts.FirstOrDefault(p => Grid.GetColumn(p) == 0);
+        var rank = parts.FirstOrDefault(p => Grid.GetColumn(p) == 2);
+        if (head.ColumnDefinitions.Count != 3 || head.RowDefinitions.Count != 0 || parts.Count != 2 || name == null || rank == null)
+            throw new MissingMemberException("the record's name row (a name and a rank, side by side)");
         var picture = Picture(state, 96f, 120f, line, back);
-        picture.Tag = Mark;
         picture.Margin = new Thickness(0f, 0f, 16f, 0f);
         picture.VerticalAlignment = VerticalAlignment.Top;
-        foreach (object child in head.Children) if (child is FrameworkElement e) Grid.SetColumn(e, Grid.GetColumn(e) + 1);
-        head.ColumnDefinitions.Insert(0, new ColumnDefinition { Width = GridLength.Auto });
-        head.Children.Insert(0, picture);
-        state.Draw.Add(() => picture.Visibility = state.Pool.Count > 0 && state.Model.IsCommitted ? Visibility.Visible : Visibility.Collapsed);
+
+        var both = new Grid { Tag = Mark };
+        both.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        both.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1f, GridUnitType.Star) });
+        int place = right.Children.IndexOf(head);
+        right.Children.RemoveAt(place);
+        Grid.SetRow(head, 0);
+        Grid.SetColumn(head, 1);
+        both.Children.Add(picture);
+        both.Children.Add(head);
+        right.Children.Insert(place, both);
+
+        head.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        head.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        Grid.SetColumnSpan(name, 3);
+        Grid.SetColumn(rank, 0);
+        Grid.SetRow(rank, 1);
+        Grid.SetColumnSpan(rank, 3);
+        rank.Margin = new Thickness(0f, 6f, 0f, 0f);
+        OneLine(name);
+        state.Draw.Add(() =>
+        {
+            // Without a face the row is the game's own again but for the rank's place.
+            picture.Visibility = state.Pool.Count > 0 && state.Model.IsCommitted ? Visibility.Visible : Visibility.Collapsed;
+        });
+    }
+
+    // A long name stays on one line and is drawn smaller to fit, so the
+    // row's height, and with it the window's, does not depend on the name.
+    private static void OneLine(StackPanel name)
+    {
+        try
+        {
+            var text = name.Children.OfType<TextBlock>().FirstOrDefault(t => BindingOperations.GetBinding(t, TextBlock.TextProperty)?.Path?.Path == "CommanderFullName");
+            if (text == null) return;
+            int place = name.Children.IndexOf(text);
+            name.Children.RemoveAt(place);
+            text.TextWrapping = TextWrapping.NoWrap;
+            name.Children.Insert(place, new Viewbox { Child = text, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, HorizontalAlignment = HorizontalAlignment.Left });
+        }
+        catch (Exception ex) { Once("line", "a long commander's name may take two lines", ex); }
     }
 
     // A section of the window, known by the value that shows and hides it.

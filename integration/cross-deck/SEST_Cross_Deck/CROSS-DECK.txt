@@ -362,10 +362,14 @@ rn_lph_ocean_asw_13 (uk, 3599752717): +25
     Lynx / Wildcat: rn_wildcat, rn_lynx, rn_sea_lynx, rn_lynx_has2, rn_lynx_has3, de_sea_lynx_mk88, ger_sea_lynx_mk88, nl_sea_lynx, nl_sea_lynx_D, fr_sea_lynx, fr_sea_lynx_4
     Merlin / EH101: ita_sh-101a
     Sea King / SH-3: rn_sea_king_aew, rn_sea_king_hc4, usn_sh-3h, usn_sh-3j, usn_sh_3h, spa_sh-3d, spa_sh-3d_AEW, mm_sh-3, mm_sh-3_91, ran_westlandseaking, ran_sea_king_aew2, jmsdf_hss-2, usmc_vh-3d
-rnn_ffg_karel_eol (netherlands, 3444379330): +6
+rnn_ffg_karel (netherlands, 3444379330): +11
+    Lynx / Wildcat: rn_wildcat, rn_lynx, rn_sea_lynx, rn_sea_lynx_has3, rn_sea_lynx_mk8, rn_lynx_has2, rn_lynx_has3, de_sea_lynx_mk88, ger_sea_lynx_mk88, fr_sea_lynx, fr_sea_lynx_4
+rnn_ffg_karel_eol (netherlands, 3444379330): +18
     NH90 NFH: fr_nh90, ger_nh90, de_nh90, ita_sh90, be_nh90, sp_nh90_mspt
-rnn_ffg_karel_mlu (netherlands, 3444379330): +6
+    Lynx / Wildcat: rn_wildcat, rn_lynx, rn_sea_lynx, rn_sea_lynx_has3, rn_sea_lynx_mk8, rn_lynx_has2, rn_lynx_has3, de_sea_lynx_mk88, ger_sea_lynx_mk88, nl_sea_lynx, fr_sea_lynx, fr_sea_lynx_4
+rnn_ffg_karel_mlu (netherlands, 3444379330): +18
     NH90 NFH: fr_nh90, ger_nh90, de_nh90, ita_sh90, be_nh90, sp_nh90_mspt
+    Lynx / Wildcat: rn_wildcat, rn_lynx, rn_sea_lynx, rn_sea_lynx_has3, rn_sea_lynx_mk8, rn_lynx_has2, rn_lynx_has3, de_sea_lynx_mk88, ger_sea_lynx_mk88, nl_sea_lynx, fr_sea_lynx, fr_sea_lynx_4
 rnzn_ff_leander_batch1 (newzealand, 3455404959): +1
     Wasp / Scout: ran_scout
 tha_cvl_chakri_naruebet (thailand, 3711297532): +37

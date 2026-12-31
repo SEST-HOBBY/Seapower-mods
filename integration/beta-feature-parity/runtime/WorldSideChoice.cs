@@ -250,7 +250,9 @@ internal static class WorldSideChoice
             var above = steps == null ? column.Children.OfType<WrapPanel>().FirstOrDefault() : column.Children.OfType<FrameworkElement>().FirstOrDefault(e => e.Name == "ModeRows");
             int at = above == null ? Math.Min(1, column.Children.Count) : column.Children.IndexOf(above) + 1;
             column.Children.Insert(at, Row(__0, column));
-            AddLineup(__0, column, at + 1);
+            int next = at + 1;
+            if (WorldFixedFleet.Installed) column.Children.Insert(next++, FleetRow());
+            AddLineup(__0, column, next);
             if (resume != null) Resume(page.DataContext, resume[0], resume[1]);
         }
         catch (Exception ex) { Stop(ex); }
@@ -296,6 +298,50 @@ internal static class WorldSideChoice
             button.Click += Pick;
             row.Children.Add(button);
         }
+        return row;
+    }
+
+    // The fleet both sides fight with (WorldFixedFleet.cs): as Dynamic Campaign Mod plays it, or only the ships there are
+    // on the first day. Chosen for the next new game; a saved game keeps what it began with.
+    internal const string FleetRowName = "SestWorldFleetChoice";
+    private static FrameworkElement FleetRow()
+    {
+        var row = new WrapPanel { Name = FleetRowName, Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 6f, 0f, 2f) };
+        row.Children.Add(new TextBlock { Text = "FLEET", FontSize = 12f, FontWeight = FontWeight.DemiBold, VerticalAlignment = VerticalAlignment.Center,
+            Margin = new Thickness(0f, 0f, 10f, 4f), Foreground = Ink("#FFB8C2C8") });
+        var buttons = new List<Button>();
+        void Paint()
+        {
+            foreach (var b in buttons)
+            {
+                bool on = (bool)b.Tag == WorldFixedFleet.Chosen;
+                b.Background = on ? Ink("#FF3C6E8C") : Ink("#FF1C2328");
+                b.BorderThickness = new Thickness(on ? 2f : 1f);
+                if (b.Content is TextBlock words) words.FontWeight = on ? FontWeight.DemiBold : FontWeight.Normal;
+            }
+        }
+        foreach (bool fixedFleet in new[] { false, true })
+        {
+            var button = new Button {
+                Focusable = false, Tag = fixedFleet, Margin = new Thickness(0f, 0f, 8f, 4f), Padding = new Thickness(12f, 5f, 12f, 5f),
+                BorderBrush = Ink("#FF8A949A"),
+                ToolTip = fixedFleet
+                    ? "Both sides fight with the ships they have on the first day. Your yards deliver aircraft, troops and craft under " + WorldFixedFleet.SmallCraftTonnes.ToString("N0", System.Globalization.CultureInfo.InvariantCulture)
+                        + " t, no warship. Every ship the enemy sends out is one he began with, and a ship sunk stays sunk. Repairs, refits, weapons and fuel are as before. For this new game only; a saved game keeps its own."
+                    : "Ships can be ordered in the Shipyard during the war, and the enemy's groups are made up as the war goes.",
+                Content = new TextBlock { Text = fixedFleet ? "FIXED FLEET" : "NEW SHIPS ARE BUILT", FontSize = 13f, Foreground = Ink("#FFFFFFFF") }
+            };
+            bool choice = fixedFleet;
+            button.Click += (sender, args) =>
+            {
+                args.Handled = true;
+                try { WorldFixedFleet.Chosen = choice; Paint(); Api.Log("GCO fixed fleet: " + (choice ? "chosen" : "not chosen") + " for the next new game"); }
+                catch (Exception ex) { Api.LogFailure("GCO fixed fleet choice on the start page failed; the campaign on this page is not affected", ex); }
+            };
+            buttons.Add(button);
+            row.Children.Add(button);
+        }
+        Paint();
         return row;
     }
 

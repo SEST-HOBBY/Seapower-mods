@@ -5,14 +5,14 @@ The source of **Modern Naval Operations (MNO)**, a modernisation and integration
 cross-mod fixes, corrected unit and weapon figures, campaigns and missions, built over
 **213 Workshop mods** and shipped as one Workshop item.
 
-**Published on Steam · MNO 1.2.20** · [Release record](docs/releases/1.2.20/README.md) · [What changed](docs/releases/1.2.20/STEAM-CHANGE-NOTE.txt) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
+**Published on Steam · MNO 1.2.21** · [Release record](docs/releases/1.2.21/README.md) · [What changed](docs/releases/1.2.21/STEAM-CHANGE-NOTE.txt) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
 
 - **Standard** uses 215 entries including MNO Loader, MNO and 213 Workshop items. [Required Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) covers the standard setup.
 - **Land warfare** in Global Command Operations comes with two Required Items: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) (buy divisions and send them to a front) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) (build bases, power plants and defences). Start a new campaign to use them.
 - **Campaigns**: Global Command Operations, the world campaign for Dynamic Campaign Mod (275 bases, 390 forces, 67 patrols) and six Task Force campaigns: Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 - **Offline encyclopedia** opens from the installed mod folder via `Open MNO Encyclopedia.cmd` or `Gallery/gallery.html`. No local server or Python is needed.
 - **Weather data sets**: missions can play weather by place and time from a file made with `tools/fetch_weather_grid.py`. [Guide](docs/mno/WEATHER-DATA-SETS.md).
-- **Steam texts as published**: [docs/releases/1.2.20/STEAM-PAGES.md](docs/releases/1.2.20/STEAM-PAGES.md). **Building the plugins**: [BUILD-FROM-SOURCE.md](BUILD-FROM-SOURCE.md).
+- **Steam texts as published**: [docs/releases/1.2.21/STEAM-PAGES.md](docs/releases/1.2.21/STEAM-PAGES.md). **Building the plugins**: [BUILD-FROM-SOURCE.md](BUILD-FROM-SOURCE.md).
 
 The load order is the one players are given in `integration/edition/overrides/LOAD-ORDER.txt`:
 **MNO Loader at the very top, MNO directly below it, then every other mod.** MNO's unit and

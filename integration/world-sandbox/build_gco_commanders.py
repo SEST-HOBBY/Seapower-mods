@@ -76,6 +76,8 @@ LICENCES = {
 
 # SEST's own artwork, under the repository's terms (LICENSE.md, section 2).
 PAINTING_LICENCE = "CC BY-NC-ND 4.0"
+# DCM's paintings hidden only because their navy is shown by photographs.
+PHOTOGRAPHED = "a painting, in a navy shown by photographs"
 RANK_WORDS = [r + s for r in ("captain", "flag1", "rear_admiral", "vice_admiral") for s in ("", "Short")]
 ADDED_KEYS = {"id", "name", "nations", "colour", "familyFirst", "avoid", "ranks", "first", "last"}
 
@@ -164,6 +166,13 @@ def check(spec):
         fallback = [h for h in hidden if h.get("fallback") and by_file.get(h.get("file"), {}).get("navy") == navy]
         if not kept and not ours and not fallback:
             problems.append(f"navy {navy} would have no portrait left; mark one hidden entry fallback")
+    # A navy is all photographs or all paintings.
+    photographed = {p.get("navy") for p in own if p.get("kind") == "photograph"}
+    for navy in sorted(photographed & {p.get("navy") for p in own if p.get("kind") == "painting"}):
+        problems.append(f"navy {navy} has both photographs and paintings")
+    for h in hidden:
+        if h.get("why") == PHOTOGRAPHED and by_file.get(h.get("file"), {}).get("navy") not in photographed:
+            problems.append(f"{h.get('file')} is hidden for photographs its navy does not have")
     names = set()
     for p in own:
         f = p.get("file", "")
@@ -275,7 +284,8 @@ def manifest_text(spec):
 
 def readme_text(spec):
     hidden = spec["dcmPortraits"]["hide"]
-    fallback = sum(1 for h in hidden if h.get("fallback"))
+    in_photographed = [h for h in hidden if h["why"] == PHOTOGRAPHED]
+    fallback = sum(1 for h in hidden if h.get("fallback")) - len(in_photographed)
     own = spec["portraits"]
     wrap = textwrap.TextWrapper(width=72, initial_indent="  * ", subsequent_indent="    ")
     lines = [
@@ -286,10 +296,12 @@ def readme_text(spec):
                        "DCM's is copied here or changed on disk. This folder tells the SEST "
                        "runtime what to change in memory, for this pack's campaigns only:", 72),
         "",
-        *wrap.wrap(f"{len(hidden) - fallback} of DCM's portraits are left out, because a 2028 flag "
+        *wrap.wrap(f"{len(hidden) - fallback - len(in_photographed)} of DCM's portraits are left out, because a 2028 flag "
                    "officer would not be painted in them (working dress, flight kit, an older "
                    "uniform)" + (f"; {fallback} more stand(s) in until a navy has a better one, "
                                  "since no navy loses its last portrait." if fallback else ".")),
+        *(wrap.wrap(f"{len(in_photographed)} more are left out in the navies shown by photographs, so that a "
+                    "navy's officers are all photographs or all paintings.") if in_photographed else []),
         *wrap.wrap(f"{len(spec['traits'])} traits and {len(spec['navies'])} navy name(s) have new "
                    "words for a 2028 war. What each trait does is DCM's and is unchanged."),
         *(wrap.wrap(f"{len(spec['addNavies'])} nations DCM has no navy for get their own navy name, "

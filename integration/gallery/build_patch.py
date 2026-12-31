@@ -71,6 +71,7 @@ ApproximateVersion=0.9.3
 # list exist (tools/build_encyclopedia_specs.py). A rebuild of this pack alone
 # keeps the last one rather than shipping a gallery without it.
 SPECS = "Gallery/specs.js"
+NATIONS = "loading_nations.tsv"
 LAUNCHER = "Open MNO Encyclopedia.cmd"
 LAUNCHER_TEXT = b'@echo off\r\nstart "" "%~dp0Gallery\\gallery.html"\r\n'
 
@@ -109,6 +110,11 @@ def main():
             left += [f"{out}: ...{s}..." for s in publish.leftovers(data.decode("utf-8-sig"))]
     if left:
         sys.exit(f"{len(left)} SEST mention(s) publish.py does not rewrite, e.g.\n  " + "\n  ".join(left[:10]))
+
+    # The loading screens by nation (the Runtime's NationLoading) read their
+    # list from the pack. loading_nations.py keeps it beside this tool, where
+    # a rebuild of the pack does not wipe it.
+    (target / NATIONS).write_bytes((HERE / NATIONS).read_bytes())
 
     # Every file a page points at must be in the pack.
     text = (SOURCE / "catalogue.js").read_text(encoding="utf-8")

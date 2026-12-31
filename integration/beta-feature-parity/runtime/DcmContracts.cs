@@ -106,6 +106,7 @@ internal static class DcmContracts
         ["the GCO start pages"] = new string[] { },
         ["ship routes in the straits"] = new string[] { },
         ["the GCO unit lists"] = new string[] { },
+        ["the GCO fixed fleet"] = new string[] { },
         ["GCO ship prices"] = new string[] { },
         ["base damage in reports and on the map"] = new string[] { },
         ["bases list and second click on the campaign map"] = new string[] { },
@@ -257,6 +258,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["the GCO unit lists"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO fixed fleet"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),
