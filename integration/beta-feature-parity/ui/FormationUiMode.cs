@@ -100,13 +100,13 @@ namespace Sest.UiFixes
             try
             {
                 var controller = ContactsFix.Find("SeaPowerSquadPanel.SquadManagerController");
-                ContactsFix.RequireAny(controller.Assembly, AuthorImages.SeaPowerSquadPanel);
+                ContactsFix.RequireFit(controller.Assembly, "SeaPowerSquadPanel", "Formation Manager UI mode", AuthorImages.SeaPowerSquadPanel);
                 var plugin = ContactsFix.Find("SeaPowerSquadPanel.Plugin");
                 var bar = ContactsFix.Find("SeaPowerSquadPanel.SquadBarController");
                 var tools = ContactsFix.Find("SeaPowerSquadPanel.SquadBarTools");
                 var pop = ContactsFix.Find("SeaPowerPopOut.PopOutScreen");
                 titleEntries = titleEntryId = null; titleLookup = null;
-                ContactsSurfaceFix.RequirePopOut(pop.Assembly);
+                ContactsSurfaceFix.RequirePopOutFit(pop.Assembly, "Formation Manager UI mode");
                 BindTitleMenu(pop.Assembly);
                 ready = ContactsFix.Find("Sest.RuntimeFixes.NativeCombatSurface").GetProperty("Ready", All);
                 barField = controller.GetField("_bar", All);

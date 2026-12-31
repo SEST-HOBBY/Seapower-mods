@@ -412,6 +412,12 @@ the parts of Dynamic Campaign Mod it uses: it keeps running when they are unchan
 only an addition that no longer fits stands down, with the reason in the log
 (DcmNewVersions=0 brings back the old rule). On the stable public beta the campaign map
 can still miss its task groups after such an update until MNO Loader is updated too.
+New versions of other mods MNO adds to (Pop-Out Windows, Group Manager, Contact Log,
+Combat Cost Tracker, Coordinated Strike Tool, USS Lexington, Identify Expanded, Topographic
+Map): the same rule. An update of one of them used to switch MNO's add-on to it off until
+MNO followed. Now the add-on keeps running when the parts of that mod it touches are
+unchanged; when they changed, that one add-on stands down with the reason in the log and
+the mod runs as its author made it (AuthorNewVersions=0 brings back the old rule).
 Mod Manager: MNO lists its own load order under Mod Profiles as "MNO recommended order".
 Press Load, then Accept; nothing to paste into usersettings.ini. It always holds the list
 of the MNO you have installed, and your own profiles stay as they are (LoadOrderOffer=0

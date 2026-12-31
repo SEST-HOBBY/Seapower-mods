@@ -84,7 +84,7 @@ class GameBuilds(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "tools"))
         import sync_game_builds as sync
         hashes = [i["sha256"] for m in sync.load_authors() for i in m["images"]]
-        generated = {ROOT / rel for rel, *_ in sync.AUTHOR_TARGETS}
+        generated = {ROOT / rel for rel, *_ in sync.AUTHOR_TARGETS} | {ROOT / sync.AUTHOR_CONTRACT_TARGET[0]}
         found = []
         for folder in ["integration/beta-feature-parity/runtime", "integration/beta-feature-parity/ui",
                        "integration/beta-feature-parity/identify"]:
@@ -94,6 +94,33 @@ class GameBuilds(unittest.TestCase):
                 code = "\n".join(line.split("//")[0] for line in f.read_text(encoding="utf-8", errors="replace").splitlines())
                 found += [f"{f.relative_to(ROOT)}: {h[:8]}" for h in hashes if h in code]
         self.assertEqual(found, [])
+
+    def test_every_author_mod_has_a_contract_and_the_generated_file_is_current(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import sync_game_builds as sync
+        mods = sync.load_authors()
+        contracts = sync.load_author_contracts(mods)
+        self.assertEqual(set(contracts), {m["assembly"] for m in mods})
+        for assembly, mod in contracts.items():
+            # Every mod can at least be timed on a new version.
+            self.assertEqual(mod["features"]["timing observations"]["unchanged"], [], assembly)
+        rel, namespace = sync.AUTHOR_CONTRACT_TARGET
+        self.assertEqual((ROOT / rel).read_text(encoding="utf-8"), sync.render_author_contracts(namespace, mods, contracts))
+        # No feature asks the Runtime for a contract that is not recorded.
+        asked = set()
+        import re
+        for folder in ["runtime", "ui", "identify"]:
+            for f in (ROOT / "integration/beta-feature-parity" / folder).glob("*.cs"):
+                text = f.read_text(encoding="utf-8", errors="replace")
+                asked |= set(re.findall(r'(?:Fits|FitsFile|RequireFit)\((?:\w+(?:\.\w+)*, ?)?"(\w+)", ?"([^"]+)"', text))
+                asked |= {("SeaPowerPopOut", x) for x in re.findall(r'RequirePopOutFit\([\w.]+, "([^"]+)"\)', text)}
+                asked |= set(re.findall(r'fit\.Invoke\(null, new object\[\] \{ "(\w+)", "([^"]+)"', text))
+        asked |= {(m, "pop-out bridge") for m in ("SeaPowerPopOut", "SeaPowerSquadPanel")}
+        self.assertGreaterEqual(len(asked), 14)
+        for assembly, feature in sorted(asked):
+            self.assertIn(feature, contracts[assembly]["features"], assembly)
+        named = {(a, f) for a, mod in contracts.items() for f in mod["features"] if f != "timing observations"}
+        self.assertEqual(named - asked, set())
 
     def test_the_dcm_list_is_well_formed(self):
         sys.path.insert(0, str(ROOT / "tools"))

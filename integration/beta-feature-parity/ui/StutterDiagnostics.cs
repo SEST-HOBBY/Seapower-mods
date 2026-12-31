@@ -89,7 +89,10 @@ namespace Sest.UiFixes
                     if (assembly == null) continue;
                     try
                     {
-                        string reviewedHash = ContactsFix.RequireAny(assembly, known.Skip(1).ToArray());
+                        // SEST's own two stay pinned; another author's new version is timed too.
+                        string reviewedHash = known[0].StartsWith("SEST.", StringComparison.Ordinal)
+                            ? ContactsFix.RequireAny(assembly, known.Skip(1).ToArray())
+                            : ContactsFix.RequireFit(assembly, known[0], "timing observations", known.Skip(1).ToArray());
                         if (known[0] == "SeaPowerRigging") riggingReviewedHash = reviewedHash;
                         foreach (var type in assembly.GetTypes())
                             if (typeof(MonoBehaviour).IsAssignableFrom(type))

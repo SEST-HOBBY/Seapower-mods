@@ -1,0 +1,359 @@
+{
+ "_comment": "What each SEST feature needs from another author's mod when that mod's DLL is not on data/author-images.json, which is every new version until MNO has reviewed it. Until MNO 1.2.21 such a version switched the SEST feature off. Now the feature decides for itself (runtime/AuthorFit.cs): it still checks every member it binds, by type and signature, and it runs only when every method named here under 'unchanged' has the same code as in one image it was reviewed on. 'unchanged' lists every method of the author's mod that the feature hooks, rewrites or calls; an empty list means the member checks are enough. 'images' holds the methods' fingerprints (runtime/DcmFingerprint.cs) by the DLL's SHA-256, written by tools/author_contracts.py from the published DLL, never by hand; a reviewed image without fingerprints (its DLL was not at hand) is simply not compared with. tools/sync_game_builds.py writes this file into runtime/AuthorContracts.cs. [Runtime] AuthorNewVersions=0 brings back the old rule.",
+ "format": 1,
+ "mods": {
+  "SeaPowerPopOut": {
+   "features": {
+    "pop-out bridge": {
+     "does": "hosts MNO's windows and the Contacts and Formation windows in Pop-Out's second screen; calls and hooks PopOutScreen",
+     "unchanged": [
+      "SeaPowerPopOut.PopOutScreen::HostOpening",
+      "SeaPowerPopOut.PopOutScreen::Decorate",
+      "SeaPowerPopOut.PopOutScreen::Move",
+      "SeaPowerPopOut.PopOutScreen::Place",
+      "SeaPowerPopOut.PopOutScreen::Open",
+      "SeaPowerPopOut.PopOutScreen::Remember",
+      "SeaPowerPopOut.PopOutScreen::get_MainHost",
+      "SeaPowerPopOut.PopOutScreen::get_Instance",
+      "SeaPowerPopOut.SmartWindows.TitleMenu::Ours"
+     ]
+    },
+    "Contacts pop-out surface": {
+     "does": "moves the scaled Contacts panel through Pop-Out's tracked window list",
+     "unchanged": [
+      "SeaPowerPopOut.PopOutScreen::Move",
+      "SeaPowerPopOut.PopOutScreen::Place",
+      "SeaPowerPopOut.PopOutScreen::Remember"
+     ]
+    },
+    "Formation Manager UI mode": {
+     "does": "adds the UI mode entry to Pop-Out's title menu and title bar buttons",
+     "unchanged": [
+      "SeaPowerPopOut.PopOutScreen::Decorate",
+      "SeaPowerPopOut.PopOutScreen::get_Instance",
+      "SeaPowerPopOut.SmartWindows.TitleBar::FindButtonsPanel",
+      "SeaPowerPopOut.SmartWindows.TitleMenu::Set"
+     ]
+    },
+    "camera compass": {
+     "does": "draws the compass into Pop-Out's second screen through ScreenResources.Flatten",
+     "unchanged": [
+      "SeaPowerPopOut.ScreenResources::Flatten"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "650f4c11e41282e2ce96367474bc53e59c6a2a8d481f7eb1d66dbd3effce0bcb": {
+     "SeaPowerPopOut.PopOutScreen::Decorate": "731d86b9ee476104",
+     "SeaPowerPopOut.PopOutScreen::HostOpening": "c9c4a0ef6da7e35c",
+     "SeaPowerPopOut.PopOutScreen::Move": "14607b177077c106",
+     "SeaPowerPopOut.PopOutScreen::Open": "d913ff36d330bbea",
+     "SeaPowerPopOut.PopOutScreen::Place": "6f767f391868d25d",
+     "SeaPowerPopOut.PopOutScreen::Remember": "5fc0eadd1867d41a",
+     "SeaPowerPopOut.PopOutScreen::get_Instance": "1335423169184da7",
+     "SeaPowerPopOut.PopOutScreen::get_MainHost": "a1a3029abdb6446c",
+     "SeaPowerPopOut.ScreenResources::Flatten": "83c8edd7eb6e0707",
+     "SeaPowerPopOut.SmartWindows.TitleBar::FindButtonsPanel": "6b0abf735731712c",
+     "SeaPowerPopOut.SmartWindows.TitleMenu::Ours": "b94f1aaccda7a3cd",
+     "SeaPowerPopOut.SmartWindows.TitleMenu::Set": "cad06f9f3c17e24d"
+    },
+    "f944bb8c272ab5ae1b6c5b4da946871c7eb74968f32d4d75442ed364b6f94e0b": {
+     "SeaPowerPopOut.PopOutScreen::Decorate": "de4e734bb34ff599",
+     "SeaPowerPopOut.PopOutScreen::HostOpening": "66b998b9dbf7258b",
+     "SeaPowerPopOut.PopOutScreen::Move": "eef8a4bb0c7350dc",
+     "SeaPowerPopOut.PopOutScreen::Open": "d913ff36d330bbea",
+     "SeaPowerPopOut.PopOutScreen::Place": "6f767f391868d25d",
+     "SeaPowerPopOut.PopOutScreen::Remember": "df73f84054cebd22",
+     "SeaPowerPopOut.PopOutScreen::get_Instance": "1335423169184da7",
+     "SeaPowerPopOut.PopOutScreen::get_MainHost": "a1a3029abdb6446c",
+     "SeaPowerPopOut.ScreenResources::Flatten": "83c8edd7eb6e0707",
+     "SeaPowerPopOut.SmartWindows.TitleBar::FindButtonsPanel": "6b0abf735731712c",
+     "SeaPowerPopOut.SmartWindows.TitleMenu::Ours": "b94f1aaccda7a3cd",
+     "SeaPowerPopOut.SmartWindows.TitleMenu::Set": "cad06f9f3c17e24d"
+    }
+   }
+  },
+  "SeaPowerSquadPanel": {
+   "features": {
+    "pop-out bridge": {
+     "does": "pops the Formation Manager out: scopes the controller's tick to the pop-out host and copies the window state",
+     "unchanged": [
+      "SeaPowerSquadPanel.SquadManagerController::Tick",
+      "SeaPowerSquadPanel.SquadBarController::UseState",
+      "SeaPowerSquadPanel.SquadWindowState::Serialize",
+      "SeaPowerSquadPanel.SquadWindowState::Parse",
+      "SeaPowerSquadPanel.SquadWindowState::SetPosition",
+      "SeaPowerSquadPanel.SquadWindowState::SetSize"
+     ]
+    },
+    "ground rows filter": {
+     "does": "hides land units' rows after Group Manager has filtered them",
+     "unchanged": [
+      "SeaPowerSquadPanel.SquadRow::ApplyWindowState",
+      "SeaPowerSquadPanel.SquadRow::get_Unit",
+      "SeaPowerSquadPanel.PropertyOverride::Set"
+     ]
+    },
+    "Formation Manager layout": {
+     "does": "rewrites the idle discovery in SquadBarController.DiscoverTrees and gates the resize refresh",
+     "unchanged": [
+      "SeaPowerSquadPanel.SquadBarController::DiscoverTrees",
+      "SeaPowerSquadPanel.SquadBarResize::Refresh",
+      "SeaPowerSquadPanel.SquadBarResize::InvalidateContent"
+     ]
+    },
+    "Formation Manager UI mode": {
+     "does": "switches between Enhanced, MNO and Stock controls and adds the land filter button",
+     "unchanged": [
+      "SeaPowerSquadPanel.SquadManagerController::Tick",
+      "SeaPowerSquadPanel.SquadManagerController::Detach",
+      "SeaPowerSquadPanel.Plugin::LateUpdate",
+      "SeaPowerSquadPanel.SquadBarTools::RefreshAppearance",
+      "SeaPowerSquadPanel.SquadBarTools::OnRightFilter",
+      "SeaPowerSquadPanel.SquadBarTools::get_FilterMask",
+      "SeaPowerSquadPanel.SquadBarTools::set_FilterMask",
+      "SeaPowerSquadPanel.SquadRow::ApplyWindowState",
+      "SeaPowerSquadPanel.SquadRow::get_Unit",
+      "SeaPowerSquadPanel.SquadRow::get_IsMember",
+      "SeaPowerSquadPanel.PropertyOverride::Set",
+      "SeaPowerSquadPanel.PropertyOverride::.ctor",
+      "SeaPowerSquadPanel.SquadCardLayout::Glyph",
+      "SeaPowerSquadPanel.SquadWindowState::SetVisible",
+      "SeaPowerSquadPanel.SquadWindowState::SetFilters"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "b0ccafb34e942c10617fe763ba71e2eb9f2b488f52ea234030871593af643ac4": {
+     "SeaPowerSquadPanel.Plugin::LateUpdate": "17761543d8be08b0",
+     "SeaPowerSquadPanel.PropertyOverride::.ctor": "40a16bc6ef42e23e",
+     "SeaPowerSquadPanel.PropertyOverride::Set": "ac4e95dfada64254",
+     "SeaPowerSquadPanel.SquadBarController::DiscoverTrees": "a0628bf7d3790eea",
+     "SeaPowerSquadPanel.SquadBarController::UseState": "2dfe5765526d76e4",
+     "SeaPowerSquadPanel.SquadBarResize::InvalidateContent": "3cb6ae77a1a4ed30",
+     "SeaPowerSquadPanel.SquadBarResize::Refresh": "f9e9794f5e56d243",
+     "SeaPowerSquadPanel.SquadBarTools::OnRightFilter": "457c043699614143",
+     "SeaPowerSquadPanel.SquadBarTools::RefreshAppearance": "6ac3caee01fec321",
+     "SeaPowerSquadPanel.SquadBarTools::get_FilterMask": "e340cbad5fd1a6fe",
+     "SeaPowerSquadPanel.SquadBarTools::set_FilterMask": "b88ad4765227b4f5",
+     "SeaPowerSquadPanel.SquadCardLayout::Glyph": "99757a5b758d8b79",
+     "SeaPowerSquadPanel.SquadManagerController::Detach": "cf76068b3254fc63",
+     "SeaPowerSquadPanel.SquadManagerController::Tick": "b65f1af182b84f7d",
+     "SeaPowerSquadPanel.SquadRow::ApplyWindowState": "def063e1dedcf637",
+     "SeaPowerSquadPanel.SquadRow::get_IsMember": "95366d15a48bfecc",
+     "SeaPowerSquadPanel.SquadRow::get_Unit": "bccb8ff33481570e",
+     "SeaPowerSquadPanel.SquadWindowState::Parse": "555426b289f7a5b7",
+     "SeaPowerSquadPanel.SquadWindowState::Serialize": "073b87170ae9a0a1",
+     "SeaPowerSquadPanel.SquadWindowState::SetFilters": "3fafdd994ebb435d",
+     "SeaPowerSquadPanel.SquadWindowState::SetPosition": "fe1d1afe6e477374",
+     "SeaPowerSquadPanel.SquadWindowState::SetSize": "9287991fee345b79",
+     "SeaPowerSquadPanel.SquadWindowState::SetVisible": "5e29da5279134e95"
+    }
+   }
+  },
+  "ContactLog": {
+   "features": {
+    "Contacts pop-out": {
+     "does": "pops the Contacts window out and back, holds its stacking and places its bar button; hooks and rewrites NativeWindow and NoesisBar",
+     "unchanged": [
+      "ContactLog.NativeWindow::EnsureWindow",
+      "ContactLog.NativeWindow::Tick",
+      "ContactLog.NativeWindow::SaveGeometry",
+      "ContactLog.NativeWindow::FindGamePanel",
+      "ContactLog.NativeWindow::UpdateStacking",
+      "ContactLog.NativeWindow::ApplyStacking",
+      "ContactLog.NativeWindow::FocusPanelChild",
+      "ContactLog.NativeWindow::Reset",
+      "ContactLog.NoesisBar::Step",
+      "ContactLog.NoesisBar::ApplyShift",
+      "ContactLog.NoesisBar::Add",
+      "ContactLog.NoesisApi::Roots"
+     ]
+    },
+    "Contacts keys": {
+     "does": "answers ContactLogBehaviour.Matches for the shortcut while a text box has the keyboard",
+     "unchanged": [
+      "ContactLog.ContactLogBehaviour::Matches"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "a1b8b450df0933df61984651fe2b19138acd605aa4b526bbfc23565d8295015e": {
+     "ContactLog.ContactLogBehaviour::Matches": "d4b584ca8cb8cc46",
+     "ContactLog.NativeWindow::ApplyStacking": "871a957549bde55f",
+     "ContactLog.NativeWindow::EnsureWindow": "f2f7b05ba2538f69",
+     "ContactLog.NativeWindow::FindGamePanel": "d09a69e2ae25b6c5",
+     "ContactLog.NativeWindow::FocusPanelChild": "4a94484a0119cdc8",
+     "ContactLog.NativeWindow::Reset": "23de63e16b590fde",
+     "ContactLog.NativeWindow::SaveGeometry": "f819465734b33006",
+     "ContactLog.NativeWindow::Tick": "f0b267629332e7d4",
+     "ContactLog.NativeWindow::UpdateStacking": "0154e735d0dc19ad",
+     "ContactLog.NoesisApi::Roots": "c96323bdd00578c9",
+     "ContactLog.NoesisBar::Add": "3166a5a973b19965",
+     "ContactLog.NoesisBar::ApplyShift": "1f05c4b3a88410fe",
+     "ContactLog.NoesisBar::Step": "be381e90cda42dae"
+    }
+   }
+  },
+  "CombatCosts": {
+   "features": {
+    "F11 campaign costs": {
+     "does": "replaces the tracker's F11 panel with MNO's campaign totals; holds back Overlay.Update and OnGUI and reads its fields",
+     "unchanged": [
+      "WeaponCostsMod.Overlay::Update",
+      "WeaponCostsMod.Overlay::OnGUI"
+     ]
+    },
+    "price catalogue cache": {
+     "does": "clears MNO's price cache when the tracker reloads its settings",
+     "unchanged": [
+      "WeaponCostsMod.Overlay::LoadConfig"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "8f7195ff1540d1901446b3783789c84e1f76bebe943da7606afd85f9dd3d78bc": {
+     "WeaponCostsMod.Overlay::LoadConfig": "99c1c008de0aa007",
+     "WeaponCostsMod.Overlay::OnGUI": "63dd045747bb9d19",
+     "WeaponCostsMod.Overlay::Update": "9f9c72f5dfb4baa9"
+    },
+    "f32511855543d3e15cd49b3c46b2a6cc499813a64f3f3acc6404c27abd35f4bd": {
+     "WeaponCostsMod.Overlay::LoadConfig": "ae1fbfbdd909ac3b",
+     "WeaponCostsMod.Overlay::OnGUI": "37d9ed5f1e106aed",
+     "WeaponCostsMod.Overlay::Update": "6580fee331bd8c18"
+    }
+   }
+  },
+  "CoordinatedStrikeTool": {
+   "features": {
+    "strike presentation": {
+     "does": "recolours the strike panel and adds planned and remaining weapon counts after DrawPlan",
+     "unchanged": [
+      "CoordinatedStrikeTool.PanelStyles::For",
+      "CoordinatedStrikeTool.PanelStyles::Solid",
+      "CoordinatedStrikeTool.StrikePanel::DrawPlan"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "093b8ad6478641948b0eaca720427e5cef3c8b4440142f6c33b16339dc2fc941": {
+     "CoordinatedStrikeTool.PanelStyles::For": "54f1bb955e52b298",
+     "CoordinatedStrikeTool.PanelStyles::Solid": "9ee32f0be67291eb",
+     "CoordinatedStrikeTool.StrikePanel::DrawPlan": "a2a7e5d032f9fd14"
+    }
+   }
+  },
+  "CV16": {
+   "features": {
+    "helicopter clearance": {
+     "does": "rewrites ForwardRunwayClearancePatch.IsClear to read the helicopter's own flight flag",
+     "unchanged": [
+      "meltemi.CV16.plugin.ForwardRunwayClearancePatch::IsClear"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "9dd78a5ed7f70452964e220f2b9fbd2d3c031c3350a90507d0eee0374b0a3f0b": {
+     "meltemi.CV16.plugin.ForwardRunwayClearancePatch::IsClear": "db340e9c4924dc30"
+    }
+   }
+  },
+  "EnhancedUIMod": {
+   "features": {
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {}
+  },
+  "IdentifyExpanded": {
+   "features": {
+    "data paths": {
+     "does": "answers ModPaths.ModDir and StreamingAssets so settings and audio are read outside the Workshop folder",
+     "unchanged": [
+      "IdentifyExpanded.ModPaths::get_ModDir",
+      "IdentifyExpanded.ModPaths::get_StreamingAssets"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "215af03b37653e0b785e8fad3f977f9883646e846f2c3b6648bc831149e552f1": {
+     "IdentifyExpanded.ModPaths::get_ModDir": "79a210f0686493ea",
+     "IdentifyExpanded.ModPaths::get_StreamingAssets": "dad3609740d6f63c"
+    }
+   }
+  },
+  "SeaPowerRigging": {
+   "features": {
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {}
+  },
+  "SeaPowerTopo": {
+   "features": {
+    "map style": {
+     "does": "answers the map's dark setting for MNO's map style choice",
+     "unchanged": [
+      "SeaPowerTopo.Render.MapSceneRef::get_Dark",
+      "SeaPowerTopo.Render.FlatMapRef::get_Dark"
+     ]
+    },
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {
+    "4c3c0868f3cd420db0c6f83dc92d373700909461782b14f53328c5cfad60475c": {
+     "SeaPowerTopo.Render.FlatMapRef::get_Dark": "2dc573269ad12fd1",
+     "SeaPowerTopo.Render.MapSceneRef::get_Dark": "7860abaf8a8c42b1"
+    },
+    "e135929b307bda7422bd967dd6c843a1b02a43df62cd0a68476d0e1899e5772b": {
+     "SeaPowerTopo.Render.FlatMapRef::get_Dark": "2dc573269ad12fd1",
+     "SeaPowerTopo.Render.MapSceneRef::get_Dark": "7860abaf8a8c42b1"
+    }
+   }
+  },
+  "UiWorkerProbe": {
+   "features": {
+    "timing observations": {
+     "does": "times the mod's per-frame methods for the stutter report; changes nothing in it",
+     "unchanged": []
+    }
+   },
+   "images": {}
+  }
+ }
+}

@@ -157,6 +157,10 @@ class Probe {
    var hash=rt.GetType("Sest.RuntimeFixes.PopOutBridge",true).GetMethod("HashMatches",BindingFlags.Static|BindingFlags.NonPublic);
    Check((bool)hash.Invoke(null,new object[]{group,groups}),"formation pop-out bridge accepts the reviewed Group Manager DLL");
    Check(!(bool)hash.Invoke(null,new object[]{group,new[]{new string('0',64)}}),"formation pop-out bridge still rejects any other hash");
+   // Off the list, the bridge asks AuthorFit (AuthorFitTests): the code it touches must be unchanged.
+   var accepts=rt.GetType("Sest.RuntimeFixes.PopOutBridge",true).GetMethod("Accepts",BindingFlags.Static|BindingFlags.NonPublic);
+   Check((bool)accepts.Invoke(null,new object[]{group,"SeaPowerSquadPanel",new string[0]}) && !(bool)accepts.Invoke(null,new object[]{group,"SeaPowerPopOut",new string[0]}),
+    "off the list, the bridge accepts Group Manager's reviewed code and rejects an image without Pop-Out's");
    string campaign=Path.Combine(args[2],"3813157776","DynamicCampaignMod.dll");
    string adapted=AnchorChain.BetaAssemblyPolicy.Prepare(campaign,native,cache,log.Add);
    // The fork adapts the Dynamic Campaign Mod images it has inspected (1.0.4 to 1.0.6, for the

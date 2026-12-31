@@ -24,7 +24,7 @@ namespace Sest.UiFixes
             try
             {
                 var bar = ContactsFix.Find("SeaPowerSquadPanel.SquadBarController");
-                ContactsFix.RequireAny(bar.Assembly, AuthorImages.SeaPowerSquadPanel);
+                ContactsFix.RequireFit(bar.Assembly, "SeaPowerSquadPanel", "Formation Manager layout", AuthorImages.SeaPowerSquadPanel);
                 var resize = ContactsFix.Find("SeaPowerSquadPanel.SquadBarResize");
                 invalidate = resize.GetMethod("InvalidateContent", ContactsFix.All);
                 barField = ContactsFix.Find("SeaPowerSquadPanel.SquadManagerController").GetField("_bar", ContactsFix.All);
