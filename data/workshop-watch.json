@@ -20602,6 +20602,16 @@
     "vessels_overwrite/wp_ptg_tarantul_r71_Reload_SEST.ini"
    ]
   },
+  "vessels/wp_rkr_admiral_nakhimov": {
+   "unit": "wp_rkr_admiral_nakhimov",
+   "supplier": "3406985435",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/wp_rkr_admiral_nakhimov_Reload_SEST.ini"
+   ]
+  },
   "vessels/wp_rkr_admiral_nakhimov_refit": {
    "unit": "wp_rkr_admiral_nakhimov_refit",
    "supplier": "3413868677",
@@ -20612,8 +20622,18 @@
     "campaigns/sest-northern-watch/missions/Northern Watch 06 - North Cape.ini"
    ]
   },
-  "vessels/wp_rkr_kirov_improved": {
-   "unit": "wp_rkr_kirov_improved",
+  "vessels/wp_rkr_frunze": {
+   "unit": "wp_rkr_frunze",
+   "supplier": "3406985435",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/wp_rkr_frunze_Reload_SEST.ini"
+   ]
+  },
+  "vessels/wp_rkr_pyotr_veliky": {
+   "unit": "wp_rkr_pyotr_veliky",
    "supplier": "3406985435",
    "mno_copy": false,
    "uses": 3,
@@ -21528,8 +21548,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3768,
-  "units_from_required_items": 2141,
+  "units_named": 3772,
+  "units_from_required_items": 2143,
   "names_that_are_not_units": 212,
   "suppliers": 192
  },

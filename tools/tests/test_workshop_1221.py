@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (66, 35, 35, 7400, 7400)   # files written, new among them, removed, the 1.2.20 item, the 1.2.21 item
+COUNTS = (187, 139, 164, 7400, 7375)   # files written, new among them, removed, the 1.2.20 item, the 1.2.21 item
 before = load(ROOT / "docs/releases/1.2.20")
 older_1219 = load(ROOT / "docs/releases/1.2.19")
 older_1218 = load(ROOT / "docs/releases/1.2.18")
@@ -89,6 +89,8 @@ class UpdateTests(unittest.TestCase):
         for name in hulls:
             self.assertFalse((pack / name).exists(), name)
             self.assertNotIn(name, item)
+            if name == "vessels/wp_rkr_kirov_improved.ini":
+                continue    # the unit left its mod on 31 Dec 2026; her sizes went to wp_rkr_pyotr_veliky
             if f"vessels_overwrite/{Path(name).stem}_Sizes_SEST.ini" not in item:
                 own = [path.read_text(encoding="utf-8", errors="replace") for path in (ROOT / "mods-source").glob(f"*/{name}")]
                 self.assertTrue(any("FrontalArea=" in text for text in own), name)
@@ -221,17 +223,18 @@ class UpdateTests(unittest.TestCase):
                 self.assertIn(f"{folder}/{picture.removesuffix('.png')}.png", item)
 
     def test_every_navy_has_its_officers(self):
-        # 39 navies keep seven painted officers; five have photographs of real ones (31 Dec 2026).
+        # 21 navies keep seven painted officers; 23 have photographs of real ones (31 Dec 2026).
         item = rebuild.expected()
         faces = [name for name in item if re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name)]
         navies = {name.rsplit("_", 1)[0] for name in faces}
-        self.assertEqual((len(faces), len(navies)), (273, 39))
-        self.assertIn("gco_commanders/mno_rsn", navies)
+        self.assertEqual((len(faces), len(navies)), (147, 21))
+        self.assertIn("gco_commanders/mno_vpn", navies)
         photos = [name for name in item if re.fullmatch(r"gco_commanders/mno_\w+_\d\d\.png", name)]
         real = {name.rsplit("_", 1)[0].rsplit("/", 1)[1]: 0 for name in photos}
         for name in photos:
             real[name.rsplit("_", 1)[0].rsplit("/", 1)[1]] += 1
-        self.assertEqual(real, {"mno_jmsdf": 6, "mno_ran": 6, "mno_rn": 6, "mno_soviet": 4, "mno_plan": 4})
+        self.assertEqual((len(real), sum(real.values()), min(real.values())), (23, 122, 3))
+        self.assertEqual((real["mno_usn"], real["mno_jmsdf"], real["mno_plan"]), (26, 6, 5))
         self.assertFalse(navies & {f"gco_commanders/{navy}" for navy in real})
         for name in photos:
             self.assertIn(name, self.files)

@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "884fa6fcd3b1d84f081a362001d4ec839d94edafa0ccda7f31e14eac57c7ec0a",
-    "SEST.ContactsFix.dll": "7d726dcce7dc3265b46c45f18ee62c63d2f01cdcbf6e5ac0d6c45f91b812f17d",
-    "SEST.IdentifyDataPaths.dll": "249872e06f680ea2b93ed15c4ad82a60a2202583f1cfebd2149739efd8f6c565"
+    "SEST.RuntimeFixes.dll": "840a4b717a535c75b8a37e8b3b7ddc9907fed254df0a50ec37a497d56c2a9aee",
+    "SEST.ContactsFix.dll": "69c0f561a5f90a97a980623fe7e1edc3c87581e44fd453bc3fa7053258e0b028",
+    "SEST.IdentifyDataPaths.dll": "08051a207597732a32b328e4417d99b65cd27210be766524a2a2d68545db7ec8"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -204,7 +204,7 @@
     "integration/beta-feature-parity/runtime/SalvoSelect.cs": "bee2823bfec5f02aa63b8234c69fedac155da5aea1c79f2207cfc133f97e0743",
     "integration/beta-feature-parity/runtime/SalvoSelectRules.cs": "865e4b7d8a9ce8603896024c461b4c54c5e17d469d35c943dcc5de465c40ee95",
     "integration/beta-feature-parity/runtime/SalvosFlyOn.cs": "e187c7cb4125792e16d5db278247f77fba7e981f8283a55f1d0094a356eed0fb",
-    "integration/beta-feature-parity/runtime/SaveUnitRenameRules.cs": "c2474f80be0140382c6995723a50d19d36cbc6435e7cf8a33127c0a846ee19c1",
+    "integration/beta-feature-parity/runtime/SaveUnitRenameRules.cs": "36a4c8b75d258d9de823d78f674c8ec35035404a05720009fd46a31b5a44300c",
     "integration/beta-feature-parity/runtime/SaveUnitRenames.cs": "36e32a1a2f3b3674cef2fbb818fa567b8c5f345be11f734bf533200c1be7878f",
     "integration/beta-feature-parity/runtime/SeaIceAntarcticData.g.cs": "3c09d8bed523e5f67cedf86acd9e179ef9379247e2532782c46dc412c0932d3a",
     "integration/beta-feature-parity/runtime/SeaIceArcticData.g.cs": "533e94bc4e1fff3631a306b5156039eb4aa5af031c7a183e26e792b6099446ab",
@@ -241,7 +241,7 @@
     "integration/beta-feature-parity/runtime/TacticalRules.cs": "eaa9b3f65ec9d514a09e617e6d64d92824a68921b59bdc0d327160a999c6ce64",
     "integration/beta-feature-parity/runtime/TacviewBridge.cs": "32de9c45d4f978476d0be2504b6de845599b2876749de7c8500613a712f6a41d",
     "integration/beta-feature-parity/runtime/TaskForceDebrief.cs": "447119f59ba71963becd452a4389ec6630e7f0d50daf8f2df1e28fc8c9f02050",
-    "integration/beta-feature-parity/runtime/TaskForcePortrait.cs": "adc6c7f86900533c6f3159b45ab49bc846507b70ae2a3fe4e619c232efd9e595",
+    "integration/beta-feature-parity/runtime/TaskForcePortrait.cs": "3970acb9875573b84e9ff20015e6d9375cdadb2dc270ea95aeb97b90bf069aa6",
     "integration/beta-feature-parity/runtime/TaskForcePortraitRules.cs": "b0b99e0c04c63f7fd441e94d333b00ee990fcba8b6d416dbd59af95df3fa2c39",
     "integration/beta-feature-parity/runtime/TerrainClearance.cs": "b4349ddfd276758c2dcfc199f7818a8b22469615ee212f35886c550510539f4b",
     "integration/beta-feature-parity/runtime/TerrainLookup.cs": "9e98c32e643e4f9b060abd22f3210b6ec32c3978d2f4811b436de8085b005c7a",
@@ -254,7 +254,7 @@
     "integration/beta-feature-parity/runtime/UnitRules.cs": "31082672642aaeba236644ec34cd137d8860ec92b710015c49fec1c45f0f63b8",
     "integration/beta-feature-parity/runtime/UnitRulesData.g.cs": "73c6880943a54c542509661d1e56b5ba28e0770f2ecfd7a997a8113e560b340b",
     "integration/beta-feature-parity/runtime/UnitRulesRules.cs": "0b9a1a084abfff9c1ce814ad65cc2272325f10c608489fe29eb5a2e80389ddc6",
-    "integration/beta-feature-parity/runtime/UnitYearsTable.cs": "3decfb99bdb54da3ebc826a379f7165d3d4fd3d1aee0e30c4d943a9d9056b1c4",
+    "integration/beta-feature-parity/runtime/UnitYearsTable.cs": "f7d263e1137d1195818cb37510904d4a839f4022a2a6677f7ff311befe66a9f5",
     "integration/beta-feature-parity/runtime/UnrepHandoff.cs": "ceb6b4aba1856ad2b391a5abb8ccd70d5ffbbe15db110c8ac0c65ddf81867deb",
     "integration/beta-feature-parity/runtime/UnrepHandoffRules.cs": "c10415999bdb0c5da5084d29bfe3d8e7632ef266b51841e6df7b84af1c8019fb",
     "integration/beta-feature-parity/runtime/VersionWatermark.cs": "7815a16963e6678fa22654c2de057b4c02039d1a85b22431ec499d36f83ef62e",
@@ -290,7 +290,7 @@
     "integration/beta-feature-parity/runtime/WorldSeas.g.cs": "ea14e3eb33c768260d6ddcbea22370bb8488b006a1c91dd94d78ef557d219f74",
     "integration/beta-feature-parity/runtime/WorldServiceLedger.cs": "ed3c93e155a6cfb4817267e64456ed42e62084b6fa4bd87167653305d5024955",
     "integration/beta-feature-parity/runtime/WorldShipyard.cs": "3b7a72f6e247b9c89e144a594e84c9ab828c770171275b278c675c2d1c744b91",
-    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "050eb8372de5eaf4288cb0bf0d20945c7e8586a0535e4fc0c605baccb6f8b796",
+    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "9d36679eafcca12ccb82cb0ba0f0eb48bef3868d1c43ff53387693a8bffe8057",
     "integration/beta-feature-parity/runtime/WorldSideChoice.cs": "221f4781a3ec270a661b7dcc1052e34a6368b6135bdf59d87a703170e77b9031",
     "integration/beta-feature-parity/runtime/WorldSidesJoin.cs": "c478d8f89cc563b98f3e15bde00fe54dd6a3bb9abe8a9b7cdbc465abdcfcb63e",
     "integration/beta-feature-parity/runtime/WorldSidesRules.cs": "fb0494a79721a4f7014b247d380fe9c7352201904128a179ea4182a4ae31c839",

@@ -154,7 +154,7 @@ class UpdateTests(unittest.TestCase):
             "ammunition_overwrite/usn_aim-120d3_w_SEST_stat.ini", "systems/sest_weapon_costs.ini",
             "plugins/editor-places/world-airports.ini",
             "vessels_overwrite/ger_ffg_f127_Reload_SEST.ini", "vessels_overwrite/ger_ffg_f127_batch2_Reload_SEST.ini",
-            "vessels_overwrite/rnn_ddg_zeven_mlu_Reload_SEST.ini"})
+            "vessels_overwrite/rnn_ddg_zeven_mlu_Reload_SEST.ini", "vessels_overwrite/wp_rkr_kirov_improved_Reload_SEST.ini"})
         self.assertLessEqual(held, set(self.files))
         for name in held:
             for source in self.manifest["sources"]:

@@ -86,7 +86,7 @@ static class TaskForcePortraitTests
             all.Add(Tuple.Create((string)get("Navy"), (string)get("File"), (bool)get("Woman")));
         }
         var womenOf = (IDictionary)manifest.GetType().GetField("Women", All).GetValue(manifest);
-        Check(all.Count >= 280, "the pack's manifest lists its faces: " + all.Count);   // 299 since five navies have real photographs (31 Dec 2026)
+        Check(all.Count >= 250, "the pack's manifest lists its faces: " + all.Count);   // 269 since 23 navies have real photographs (31 Dec 2026)
         var navies = new HashSet<string>(all.Select(f => f.Item1));
         foreach (string nation in TaskForcePortraitRules.Nations)
             Check(navies.Contains(TaskForcePortraitRules.NavyOf(nation)), nation + "'s navy " + TaskForcePortraitRules.NavyOf(nation) + " has faces in the manifest");
@@ -102,7 +102,7 @@ static class TaskForcePortraitTests
         foreach (string nation in offered)
         {
             var pool = TaskForcePortraitRules.Pool(all, nation);
-            Check(pool.Count >= 4, "a commander of " + nation + " has faces to choose from: " + pool.Count);
+            Check(pool.Count >= 3, "a commander of " + nation + " has faces to choose from: " + pool.Count);
             foreach (var face in pool) Check(File.Exists(Path.Combine(folder, face.File)), face.File + " is in the pack");
             Check(TaskForcePortraitRules.First(pool, "Any Name") >= 0, nation + " shows a face before any is chosen");
             if (pool.Any(f => f.Woman)) Check(womenOf.Contains(TaskForcePortraitRules.NavyOf(nation)), nation + "'s women's faces have women's names");

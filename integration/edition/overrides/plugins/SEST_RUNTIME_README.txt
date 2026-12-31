@@ -20,8 +20,12 @@ longer be stopped from the planner. Each round now counts for one order. An airc
 still guiding its weapon turned back to its old route when you added a unit to the next plan,
 cleared the plan or took its line out; it now stays until the weapon has arrived. A plan that
 is closed and not started no longer asks the game for ranges.
-GCO commanders: Japan, Australia, the United Kingdom, Russia and China have photographs of
-real officers (26 in all) in place of their painted faces.
+GCO commanders: 23 navies have photographs of real officers (122 in all) in place of their
+painted faces, among them the United States, Japan, Australia, the United Kingdom, Russia and
+China.
+Task Force campaigns: on the Service Record the commander's name no longer breaks into single
+letters beside the portrait; the rank now sits under the name, and a very long name is drawn
+smaller on one line.
 GCO's tutorial: clearer wording in the lessons.
 Euromod Modern Dutch Navy's update of 30 December: the De Zeven Provincien class shows her
 author's new model again (MNO's rearming copy was the old file), the helicopter lists of the

@@ -7,11 +7,11 @@
  "files": [
   {
    "path": "COST-COMPATIBILITY.txt",
-   "sha256": "0f2a2d814d3e006175447fda0e0d5a931c549f767d10af177ca32920217d1671"
+   "sha256": "fe01c052ed22b9a6c81cd413f9a8d778937344ffe5c91b4938017131779e631a"
   },
   {
    "path": "CREDITS.txt",
-   "sha256": "281e0cd6cb3984d9d5e88a28fd4cad1b97159f253e86beb6916582d9ab7f6e6b"
+   "sha256": "d779422290c00e57fce16a4edaae40b53838acda54a8b7aeb4a468e7a2b0a8cb"
   },
   {
    "path": "CROSS-DECK.txt",
@@ -22,12 +22,36 @@
    "sha256": "f3a535b16164fbceec07ccb1f6dfe847156a64cafcfe63dd2ccdfc1304e8bcd1"
   },
   {
+   "path": "Gallery/catalogue.js",
+   "sha256": "dc31d5a87e8191bcf23744bbc3804ed8e1a1b9f0ce93cc2402e92e88f1cd7fd2"
+  },
+  {
+   "path": "Gallery/data/load_order_alignment_191.csv",
+   "sha256": "ff69af87b08b4af09b591c4ae6a61e9147144182b2af05d0550b1aa38e94347a"
+  },
+  {
+   "path": "Gallery/data/photo_priorities_fielded_units_191.csv",
+   "sha256": "be36b0e0fbca5a2b52619e94885ed0f3a9ef496abb5060f578d682d2468c0319"
+  },
+  {
+   "path": "Gallery/data/unit_image_mapping.csv",
+   "sha256": "6b1b5f2da23f84f2967737b7e1c6148155ab4ca49aae1bd9bfa8e69dfc3eee59"
+  },
+  {
+   "path": "Gallery/data/unmapped_entries.csv",
+   "sha256": "186508de5b22f21033691ccb008c9b6ddc30dcf24153ef03436ba396cf055a12"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "546eb03e696a2a80121f874f8a789fdb42286ab2b7896bad351b2f72ed3971df"
+  },
+  {
    "path": "Gallery/loading_nations.tsv",
    "sha256": "eb549844ad1e339df035d8c7d1959f6dfb2cbfb2e9c2fa57d58c602f62255c8a"
   },
   {
    "path": "Gallery/specs.js",
-   "sha256": "6312eef9cf61b9cb455ddd1fc4fbde7906ab5353d37770c5f549219259f9679a"
+   "sha256": "2515a5b31f929e079f9c68a207c0a689793113a7d646d04be571f2b18d8b6bb1"
   },
   {
    "path": "LOAD-ORDER.txt",
@@ -39,19 +63,55 @@
   },
   {
    "path": "WORLD-CAMPAIGN-READ-ME.txt",
-   "sha256": "3513b4aedcf2bf7a8c096bc2ee1caea257fe4cd1664fe27f62c0f5f8bac6cc99"
+   "sha256": "1be8f0b73464e74fce062bbd93f8baec3ecf8f6185291c851ff7fdb348869f63"
   },
   {
    "path": "_info.ini",
    "sha256": "4d6561f52a93d321c809dc2bb0a5dadd1ac2d9280a543d8cf764a8b490e8a1e4"
   },
   {
+   "path": "ammunition/rscb_nakh_wp_3m22_mw.ini",
+   "sha256": "7058f0d77645d6588c94338a171b0b5413689c7316cbb2aefc47532ee75309a0"
+  },
+  {
+   "path": "ammunition/rscb_nakh_wp_sa-n-20.ini",
+   "sha256": "163a6cf13bd55d417a8ed273ecc37d6a66901df65ec9b70580ae5d948f105aab"
+  },
+  {
+   "path": "ammunition/wp_3m14k_ship_mw.ini",
+   "sha256": "12b9f47aa8f335f298e403457fc899c85d80818ced6ad2184c71ad5ad7db6f4b"
+  },
+  {
    "path": "ammunition_overwrite/anti_ship_missiles_UNREPPool_SEST.ini",
    "sha256": "25298309bf9a2f49fed4f4aa45da20b3584729c6514dbc5ef5931e598945d631"
   },
   {
+   "path": "ammunition_overwrite/area_defense_missiles_UNREPPool_SEST.ini",
+   "sha256": "4f25b86de0a766d31dc9df9afcb84eeaf3bae0622f99266fe3563391b2f840cc"
+  },
+  {
+   "path": "ammunition_overwrite/asw_rockets_and_depth_charges_UNREPPool_SEST.ini",
+   "sha256": "69a29668ac19dfb89ead0fb05560e5ceab30aea53afd422356d9f96b6b241e79"
+  },
+  {
+   "path": "ammunition_overwrite/heavy_anti_ship_missiles_UNREPPool_SEST.ini",
+   "sha256": "b7ee1ce68918f5bfa1ee74bcab5001f8eb863ed79b8a19715463533efe883911"
+  },
+  {
+   "path": "ammunition_overwrite/land_attack_missiles_UNREPPool_SEST.ini",
+   "sha256": "47d5f30f6b295ee4504b451f71b55a33d8de918ca59c389811c437ae8b97b960"
+  },
+  {
+   "path": "ammunition_overwrite/point_defense_missiles_UNREPPool_SEST.ini",
+   "sha256": "0dde4a1ec50886e627020dfb7aa95ef59cadbc83e72aa0e7767001db309fe78e"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+   "sha256": "fd35e314a343fe872ab4f25ce1faa518325ffd87a2826f3bd49136b6f84a1a29"
+  },
+  {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-   "sha256": "044256eb03418a74624358a2fc935d45d576adf4cb219739fb1f2e6204677fae"
+   "sha256": "8f83587ca6057997423d34a61043235e482729712da08e1e99d0222b3a2ed781"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
@@ -59,15 +119,63 @@
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
-   "sha256": "36d295150316736a231cbec69a23e3d2dbd6cd0ddd27ede1bfdcc0c51990042d"
+   "sha256": "38e98a5f0ae07bfa7ba4c83841532d91584be8d59b7312df249347d3a27f8ff3"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "2e45e0cc4b340a5f707b95b8cddc47f89719341a8d73728e6de7ebca2f75163e"
   },
   {
    "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
-   "sha256": "c791a3e74a0f0f37ff878ea35549c796c13a47961dd3d369f86d484b1865faab"
+   "sha256": "abc8d16ad5d12dca04f7baf533f42af3e990e0035944cf2bf7a363e7495060a2"
   },
   {
    "path": "gco_commanders/manifest.json",
-   "sha256": "170ec967f7a819d43ed496a272925123e69f97551ed8c8060dc6f0cea737d944"
+   "sha256": "2e8873363bb139f1afd7f8b95fe4912296269742406da1c695d4dc53c8e82830"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_01.png",
+   "sha256": "0f0a10a5b823033c7a18e56a70a0fa01a9542b6673802d33cb4ea8ebac2a3763"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_02.png",
+   "sha256": "169a358b4cb0741d437610d6a927a075671868b1f9c31500646df30cee96627c"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_03.png",
+   "sha256": "131fcf8b1e07e52ca0f56f3ffd58d897fc13a23447da66c138cee599748d79c3"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_01.png",
+   "sha256": "3897ce4082f231cd959318c92b37a52f74dcc48a5efd756fe79d97c464727f1f"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_02.png",
+   "sha256": "c3026531e4c2a42bedff78a20f24584e0483e2ec9ad16c431b1a774c9f2dfc1a"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_03.png",
+   "sha256": "60b8ad028a846da3981ec3c3a3236b0a9cb5b9a8fa3a3f8e87dd1abc99c360ae"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_04.png",
+   "sha256": "66177f4dc8af9b053200c6b90e8ea69c05d5d17f0c84d067628341fb530b0cd9"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_01.png",
+   "sha256": "e883ef38e7f8cdf62ae0ceb9432df67ada55e230c7cfb8d02ccaee3bb74f9e67"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_02.png",
+   "sha256": "383129f8d56e95708f75cf09cc58200637c7abe3529e9007a0579d653086f586"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_03.png",
+   "sha256": "598412273d034e13c3b7d7ae98d565039695b0e2bb785b8f58d78a309c8c7d21"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_04.png",
+   "sha256": "57b638acf49cefb8fe961a9ae2987ff6a5b676a2c7c9152fd5df5a17213e7f84"
   },
   {
    "path": "gco_commanders/mno_jmsdf_01.png",
@@ -94,6 +202,82 @@
    "sha256": "569b5ee867b1ec0f81c8aaf44ff3e175b7a3687beb09252b3012576d7f3c53b7"
   },
   {
+   "path": "gco_commanders/mno_marina_militare_01.png",
+   "sha256": "3a9f61289272c3d675bda3a1829c3bbb657fa5414ada924ee237ca0b781a73be"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_02.png",
+   "sha256": "4afaa8803da7125ed761ed62cce385c7aa50d2acdae2b4f6c93b8dcda8d582f7"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_03.png",
+   "sha256": "968296e944309758f72ab7f68b7097136fde7c9f593c196ba2ce209fcb7d310f"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_04.png",
+   "sha256": "b21f6b597e3f080afaa6b27bcd58a58b79c779846de0fdcc90b4253ffa441ce1"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_05.png",
+   "sha256": "7e95b2333c9ac6c9eea6437fe2f5f267707668eff629f4c4f65eead7892f9e3d"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_01.png",
+   "sha256": "5085265c2d4b74f3763f1f0b0d64f988fad8a0db840a6e79762c19e75aeda74d"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_02.png",
+   "sha256": "bb1ed2eee4246335c0e8a51df621d40fc494e359591b9fe630943039c3730bc4"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_03.png",
+   "sha256": "395786759a9d7f35353da3fa49d78d65932e6193f2357cc5de3c9090ce1042d9"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_04.png",
+   "sha256": "4f46e4de693510e1b87cb23a02099a698e9f0ef5b5ae171e1fd152fbef25750f"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_01.png",
+   "sha256": "d174b94faf5392e0ba3a54ed04403dcce8701503b6217fa481c8bfc0b78a4f47"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_02.png",
+   "sha256": "ebb949427daf2015cf2f5fdaf902a7dd326f464e361d136503a6b5b87c5fd58b"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_03.png",
+   "sha256": "e3c6da1938b0729b0f5d72e9feb11dedc10e6129a541cbc348eb93f8c40c96d2"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_04.png",
+   "sha256": "2b6c6ffe97273cb802442cbb7207a479c4cf951bf289931eb8ac50dc1759627b"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_05.png",
+   "sha256": "6732840ee9a31ee1a94dc59ae2839fc1c712c170dd01d666128931fc5fb11a44"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_06.png",
+   "sha256": "32b76125e7392571c1ebff48e68d46321e2a90c6eff0a2e3c0bfa49e41360227"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_07.png",
+   "sha256": "2e3e8e467cf36198745163736c0cc4593b6b9b7b9bd255db6a1b74fa4942f996"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_01.png",
+   "sha256": "c9fbe0406b51f00095e26090c5cc6b4cee169e5c0760b5b14d42c317b5d4a57d"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_02.png",
+   "sha256": "383feb7a0550ee087f02c7c1150e2a6703c9a01d332b990ca4e7340ecfeb7132"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_03.png",
+   "sha256": "9c2bab1512099f5e27572d3ad0a644c2c127d3c8cb28a1954b23ed8606de7eef"
+  },
+  {
    "path": "gco_commanders/mno_plan_01.png",
    "sha256": "5147d8de04565794738ec500f2e3dd407b773e5b07d54fc8e27a17dfd78994b3"
   },
@@ -108,6 +292,22 @@
   {
    "path": "gco_commanders/mno_plan_04.png",
    "sha256": "74bbc167b1a2fb909f14066e2e75f0338d386c21a1731ee4e784295361fed485"
+  },
+  {
+   "path": "gco_commanders/mno_plan_05.png",
+   "sha256": "18168bc0415de419e5516b3a0e80f8eac5df93e41d56fad28447fd479da362a3"
+  },
+  {
+   "path": "gco_commanders/mno_polish_01.png",
+   "sha256": "72235bc2ac70bc7e15c0f60d8f2d7721bef95a0abcdca321a319e10d1f808ac7"
+  },
+  {
+   "path": "gco_commanders/mno_polish_02.png",
+   "sha256": "3cee515f21777d2407d253ddb0e2acf778bd27f739e12bd8fc4957ecf691f932"
+  },
+  {
+   "path": "gco_commanders/mno_polish_03.png",
+   "sha256": "187b7357d16f20968a4b7b94ae09d1fb32ebe5ad424352180d09057205d189e7"
   },
   {
    "path": "gco_commanders/mno_ran_01.png",
@@ -134,6 +334,34 @@
    "sha256": "8e33a5324d2cc0cf845b50a3d8d6be5d63f29b31c991404bdcbfe804ba8ee79f"
   },
   {
+   "path": "gco_commanders/mno_rcn_01.png",
+   "sha256": "b262ebd9b7962f61ae61b295fb061f716fa07afc46dc45091b2ecf9d69a20b46"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_02.png",
+   "sha256": "ec4888504d4e90f874efa59d9433c526514144071174d4fdf6e6c85289908774"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_03.png",
+   "sha256": "4d3ef24ab46e2a0e5617c673daf46f03983eb071a923694207b4a8fc1be12504"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_01.png",
+   "sha256": "6be7263b2d367b9e6da245b0e4f7ac5073894685e104625bc8090676fc4a6f6a"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_02.png",
+   "sha256": "31e694e8a92291e917e7788e135c6a484d26ad24233034e53387a3addfd04cf0"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_03.png",
+   "sha256": "3e9a02b92740c1c4b89e5385385da7176ffc6964ebe97779d839df75659285c9"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_04.png",
+   "sha256": "da9dca94bb0788a608319e08e9900953d2c10932d90a88b7e7f672ba57a354e6"
+  },
+  {
    "path": "gco_commanders/mno_rn_01.png",
    "sha256": "376f00630ccc4d01af6fcd40d0cefb97808981afd7ea5943958ec487f2f01d1b"
   },
@@ -158,6 +386,110 @@
    "sha256": "c47708276a4ac4e1546969f288b06fc4e4d038b0eef54fd6ade8c39faccdfa14"
   },
   {
+   "path": "gco_commanders/mno_rnln_01.png",
+   "sha256": "cdd76311ee9490adecdf5c98dce63345232d8514990cca90fad72f65b53d219a"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_02.png",
+   "sha256": "91b8084040c0ecc5fc5718ed62b57d5688f438708cfd5bccca7ac1e4e72c9293"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_03.png",
+   "sha256": "cce90d18b99371e2932d9d4188fa90a0fbffdff6f765b878f4d1ff48a707de3e"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_04.png",
+   "sha256": "3625d2ed695770f9c6e1a502b86bc49795a91b420fecf84a795e58efc110b0ea"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_01.png",
+   "sha256": "50fee8572fbdb198672d28de0b7b6a80c0dc1422534a60e3761ec746a9a3f707"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_02.png",
+   "sha256": "9498bd735762678b44d92a387715f8c2ba3e76b3a8b569106aa7786280507769"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_03.png",
+   "sha256": "cb0daf559d586267b23addea7161548d3043ec95d5f2724086b8e950ba2a9a73"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_04.png",
+   "sha256": "7c18d3311b4f95c5469181ad4c6474c29771ba8957c657b7a2c1508a3f53ae9c"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_01.png",
+   "sha256": "a13226514e8af62c7da0038be45cec39286c272417f8591dc738ac3689061b71"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_02.png",
+   "sha256": "7fdc76f3b8cd2e5c88a645b256c2e18c994e28d9cc359da6a2926b4d6d90e9b5"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_03.png",
+   "sha256": "c917a2d187524692007fff031ceb3dfa7e955e3aa15d26e0ebe0d092bc6eb2d4"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_01.png",
+   "sha256": "9efd78d78e65789a1b48aee4cec0ca46b2b9425aaa80b3289cb10fc26c5c7f71"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_02.png",
+   "sha256": "e9aff81fbaba38aad24e4222f4499b1cd67c8bfc326d9a56568f709cef8674e6"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_03.png",
+   "sha256": "c58715732ac75731ba1afb3185e1336def383feec2343d91d8dd33c9fd54d0f4"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_04.png",
+   "sha256": "d2c71538cb514cb1bfc1d529427a02a7eb9124f1b021c6467b8c3424d5cf0df5"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_05.png",
+   "sha256": "0cf6c35d9c9eef00c8750a8ecacb5cb0a58c0775ad5b3fe3c6aa9a14af9910eb"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_06.png",
+   "sha256": "fe7799856957fd5ddf904f2f4d6af80e3084323367cb993c062f2e7b3b146c8e"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_07.png",
+   "sha256": "ee2a16497ef1c31fb804e226a469539e0d2b5a53390ae18ddce2b77639c44e28"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_08.png",
+   "sha256": "53e4e1ff23c69e25269ae6b2188cd7c4ef93fbbca0a5f8061fe301a4cf9d686c"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_01.png",
+   "sha256": "1a4a137d08d06e3b61c0446a045c7bf485089ee8c51fcb05098ab50a1338fe9b"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_02.png",
+   "sha256": "42962ffc3c25685c51ef5789ff54cf4059df8b2ade575c1160340eeba514b3c1"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_03.png",
+   "sha256": "962297135a1edf97f47f850cc079f8c8266a581542350f2a0ee7d28eedd99317"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_04.png",
+   "sha256": "2ea85f4ffe9fb5c7c9d14ec8a77d131e9c95fe9799f6dd55abd234a5cb1a4763"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_01.png",
+   "sha256": "bda49944fc66f7cc8206ca66441531c86557497e6248659159708ddd095cff0e"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_02.png",
+   "sha256": "12c57d38d1eee74bc983cdd5d117392db570b3df54c88e3198f83e5f5d380e61"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_03.png",
+   "sha256": "32df608077b416e5431c066c1f37a4b98951778155333646085c2ed6399694da"
+  },
+  {
    "path": "gco_commanders/mno_soviet_01.png",
    "sha256": "8aae7ef884a4c4bc8d67a195527124175415e57204f53dd415fe6637698e1b78"
   },
@@ -174,16 +506,136 @@
    "sha256": "7cf847725b1fe5585f018c479ac1750fbf8c2341875ecb1975a25cba534a57b6"
   },
   {
+   "path": "gco_commanders/mno_swedish_01.png",
+   "sha256": "43cac41780b4a0e5e83e1302668299257b50bdeaac5cf7833b7e46d292ce323b"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_02.png",
+   "sha256": "3505de1321d242d7e6d838705954b9d1869ede7a9e36a99b387b01fe47ad2bff"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_03.png",
+   "sha256": "f453404d60ae26a71f8b3d442123989974ee297586c82f3e4a43ed0f78c3a111"
+  },
+  {
+   "path": "gco_commanders/mno_usn_01.png",
+   "sha256": "4b2d3b3c9f72d81837e49696518f0a3a1ad2149b80eb818452bb1fc374f830ba"
+  },
+  {
+   "path": "gco_commanders/mno_usn_02.png",
+   "sha256": "a23a4a2e30b20253398e62c4237f22c8f9e43dd906894a245c9b70849679e83d"
+  },
+  {
+   "path": "gco_commanders/mno_usn_03.png",
+   "sha256": "e7d46011973322fa6c408cad0d0c2eca292d269b914eaf464a11ee404bd5bb51"
+  },
+  {
+   "path": "gco_commanders/mno_usn_04.png",
+   "sha256": "e6d47aea519392f743696d2d601960b89bbbf7e18eac225fb527b91070f96adc"
+  },
+  {
+   "path": "gco_commanders/mno_usn_05.png",
+   "sha256": "bc02b7f27b5dbf1fa633fdf69b9bed93738d7005033d97cef18dfb3b8a84dc88"
+  },
+  {
+   "path": "gco_commanders/mno_usn_06.png",
+   "sha256": "4bd27f224a9fbb5ab92262b9b5ba1a51df1351d7fd63eeacfd1cea081ed0ec26"
+  },
+  {
+   "path": "gco_commanders/mno_usn_07.png",
+   "sha256": "7223b1a909675ff84bd99a39b26b26ab15c4aa83f08e067ce3007b9c23d5d765"
+  },
+  {
+   "path": "gco_commanders/mno_usn_08.png",
+   "sha256": "2532e621aefc40d1c7d21d48c722c26e584b15fe910e3eb50581a86e6d0c3067"
+  },
+  {
+   "path": "gco_commanders/mno_usn_09.png",
+   "sha256": "4c42826f17d02f79e2a38804139cb9d3c2f3b76b3a34a661cb43d081e95290af"
+  },
+  {
+   "path": "gco_commanders/mno_usn_10.png",
+   "sha256": "21b3ea40909c0e3982ec99c057eb27f1c036dfc027ef53a73f87e1cae66a9f3d"
+  },
+  {
+   "path": "gco_commanders/mno_usn_11.png",
+   "sha256": "7c941a626df96e305d78909207e37b1138986881446163b5463b2efeb56aae68"
+  },
+  {
+   "path": "gco_commanders/mno_usn_12.png",
+   "sha256": "4bb7c1cd1e25417336e7e2493d7cd998667b1e246e010d116a8afe61f26da31c"
+  },
+  {
+   "path": "gco_commanders/mno_usn_13.png",
+   "sha256": "08dbe292270b5323f36bee8887993d837cd01ac5b8315834d1bcb967aa97afd4"
+  },
+  {
+   "path": "gco_commanders/mno_usn_14.png",
+   "sha256": "88219e260e0d4249e3ac60372e0cc2a02ff7cd6362a5b47dfeb1496daf8ea1a3"
+  },
+  {
+   "path": "gco_commanders/mno_usn_15.png",
+   "sha256": "ecaf910f37f5971c7ee5d729b9edaefc11933504cbf481f650aece6f15837a34"
+  },
+  {
+   "path": "gco_commanders/mno_usn_16.png",
+   "sha256": "bd3d96279028170ab64c2c8d339ca6f4b236fe206da0c3a6a592e685aa00d347"
+  },
+  {
+   "path": "gco_commanders/mno_usn_17.png",
+   "sha256": "09eab5b0ced553e1281964a26da531d193668ed3769c09c34c67cbbcb1b4aefc"
+  },
+  {
+   "path": "gco_commanders/mno_usn_18.png",
+   "sha256": "09881c2c2d7dcdd91e9e1a06e516c8311ccaa49b2df6412701bfe3a191ea77f0"
+  },
+  {
+   "path": "gco_commanders/mno_usn_19.png",
+   "sha256": "8d77c1e6992f554bb4cf77845a918683ff0a21d1b56fe8a45c657e349094a3bd"
+  },
+  {
+   "path": "gco_commanders/mno_usn_20.png",
+   "sha256": "78411e0c86d02dcadca9c3fb013710c8cda666fe3bc4766cce6eb8cd0c6d0fa5"
+  },
+  {
+   "path": "gco_commanders/mno_usn_21.png",
+   "sha256": "bb14fdb6a55ef0ec5976453085b05236279324b29977d67550ca12ede8783b56"
+  },
+  {
+   "path": "gco_commanders/mno_usn_22.png",
+   "sha256": "5bbf1a665925652073ba90d570a6681f4e8ab074e4c53231bb83f473ac785d58"
+  },
+  {
+   "path": "gco_commanders/mno_usn_23.png",
+   "sha256": "90644f1d9981589d1fa54bbaee4f0b6d7fcb153d108c9be0346dc7a41d6d12bd"
+  },
+  {
+   "path": "gco_commanders/mno_usn_24.png",
+   "sha256": "0b27be90a23922d42a48776dd64412a9747bfdf1bdb43f489d72b4a506559427"
+  },
+  {
+   "path": "gco_commanders/mno_usn_25.png",
+   "sha256": "814cbcff3bd2fcb7f7b4d3a5d8563ac9bf66fe72539b698a517db62ce99b3c01"
+  },
+  {
+   "path": "gco_commanders/mno_usn_26.png",
+   "sha256": "296c2a8826e775f949d4c5a2494b6e16085fa10825b277fb1f614088d11bd7f1"
+  },
+  {
    "path": "language_en/vessel_names.ini",
-   "sha256": "e7c3a9b092cd2750159c6b652934e8ba84c13ae55044b7769aa8e95628fa2844"
+   "sha256": "de89f79c95d1a6ff3fbb20e1f3c204a86fef72dd6a62cf493a9479cbf95e32b7"
   },
   {
    "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
-   "sha256": "a0d4f6e291703ac30e5c8070769645150467e5e4dad0a98470ee5fda1c279d7c"
+   "sha256": "b4b7b4d61d97e4113eebc834b98b79b9940355ff9b72fdc363b7398a31ec59d1"
   },
   {
    "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
    "sha256": "ab7303a398a2872e1fed9f3223f0f3c8a3829a8ddcd6c695b0b26c20aeba6208"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D4 - Return Passage.ini",
+   "sha256": "b010f095f9e4889825ac7fc17d4033173df3d99bc8c3e622851f9a552c08bbd2"
   },
   {
    "path": "plugins/README.txt",
@@ -191,23 +643,27 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "7d726dcce7dc3265b46c45f18ee62c63d2f01cdcbf6e5ac0d6c45f91b812f17d"
+   "sha256": "69c0f561a5f90a97a980623fe7e1edc3c87581e44fd453bc3fa7053258e0b028"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "249872e06f680ea2b93ed15c4ad82a60a2202583f1cfebd2149739efd8f6c565"
+   "sha256": "08051a207597732a32b328e4417d99b65cd27210be766524a2a2d68545db7ec8"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "884fa6fcd3b1d84f081a362001d4ec839d94edafa0ccda7f31e14eac57c7ec0a"
+   "sha256": "840a4b717a535c75b8a37e8b3b7ddc9907fed254df0a50ec37a497d56c2a9aee"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "3557487ff5e34a38df1256359b8fb24f8ca5167f5826393dabb101604f69164b"
+   "sha256": "64f10a6c75023876673bd4d36e5846fa4d982851688faaa2f59e3a8cad005187"
   },
   {
    "path": "plugins/sest_runtime.ini",
    "sha256": "80fb7d4376e1eee7e4504bf4c53b2ab56b51f99ade9675439024eae80da3c8d3"
+  },
+  {
+   "path": "systems/sensors.ini",
+   "sha256": "b1c4c6488fa349f7e8280f9bb8b0d9433379ca7b279538cb1bb97cbd7ed9e08d"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
@@ -215,11 +671,23 @@
   },
   {
    "path": "systems/sest_vessel_costs.ini",
-   "sha256": "4863288aeb94a78a91255b432e73126f36484e08e6cd4fd5b131ddf1745cdbef"
+   "sha256": "bd058fe794930804bbd307b62426a3a51de40a9a4d7173e59c623da0651befc3"
+  },
+  {
+   "path": "systems/sest_vessel_own_costs.ini",
+   "sha256": "cc7eb85c5dc42dae6b691ecfb5133b6baba52960adafbd7617c9381cf293e0af"
   },
   {
    "path": "systems/sest_weapon_costs.ini",
-   "sha256": "7580b7fa72e9b2d01c1dbbf6123d66964d819cd134f25f5ff7500cb3e7433899"
+   "sha256": "20a308f576af53c2457aa8ff0d2664fccd6f31b9e38c75d0e7e1f21428b91709"
+  },
+  {
+   "path": "systems/weapons.ini",
+   "sha256": "0f5868f334b19f8134ca828c1c9a8bc10d022301cf97433020688aa851b8fc39"
+  },
+  {
+   "path": "ui/profiles/wp_rkr_pyotr_veliky.png",
+   "sha256": "c6c6dbd327ebdb7bc99c0301ffb9b59ceb235f1abc8d1e35132fcaebfdfe553a"
   },
   {
    "path": "vessels/rnn_ddg_zeven.ini",
@@ -268,9 +736,46 @@
   {
    "path": "vessels_overwrite/rnn_ssk_orka_vls_Reload_SEST.ini",
    "sha256": "87faec17fc41cecc51d7a08d7dab5b00d2563d07daa99753769ca0f85aec8ee5"
+  },
+  {
+   "path": "vessels_overwrite/wp_rkr_admiral_nakhimov_Reload_SEST.ini",
+   "sha256": "87e858c3596b4b995ad4e2079006b37a96e17bed00ea5add1b806b0024128a11"
+  },
+  {
+   "path": "vessels_overwrite/wp_rkr_frunze_Reload_SEST.ini",
+   "sha256": "27ebdf3065568152ee0c1e382d41e58a4b801a1eb3fe76ab877fbee9b24d5aab"
+  },
+  {
+   "path": "vessels_overwrite/wp_rkr_pyotr_veliky_Reload_SEST.ini",
+   "sha256": "f09cd634e34b87a04313dfd11fabb1a8e0e9a323f2865c80e420cc4c04d77dd5"
+  },
+  {
+   "path": "vessels_overwrite/wp_rkr_pyotr_veliky_Sizes_SEST.ini",
+   "sha256": "771b3a587d91a76f5a7e7e107e9da8d401449f21e0f9bbe5c4d27182180ca4a8"
   }
  ],
  "delete": [
+  "gco_commanders/mno_bundesmarine_01.jpg",
+  "gco_commanders/mno_bundesmarine_02.jpg",
+  "gco_commanders/mno_bundesmarine_03.jpg",
+  "gco_commanders/mno_bundesmarine_04.jpg",
+  "gco_commanders/mno_bundesmarine_05.jpg",
+  "gco_commanders/mno_bundesmarine_06.jpg",
+  "gco_commanders/mno_bundesmarine_07.jpg",
+  "gco_commanders/mno_hellenic_01.jpg",
+  "gco_commanders/mno_hellenic_02.jpg",
+  "gco_commanders/mno_hellenic_03.jpg",
+  "gco_commanders/mno_hellenic_04.jpg",
+  "gco_commanders/mno_hellenic_05.jpg",
+  "gco_commanders/mno_hellenic_06.jpg",
+  "gco_commanders/mno_hellenic_07.jpg",
+  "gco_commanders/mno_israeli_01.jpg",
+  "gco_commanders/mno_israeli_02.jpg",
+  "gco_commanders/mno_israeli_03.jpg",
+  "gco_commanders/mno_israeli_04.jpg",
+  "gco_commanders/mno_israeli_05.jpg",
+  "gco_commanders/mno_israeli_06.jpg",
+  "gco_commanders/mno_israeli_07.jpg",
   "gco_commanders/mno_jmsdf_01.jpg",
   "gco_commanders/mno_jmsdf_02.jpg",
   "gco_commanders/mno_jmsdf_03.jpg",
@@ -278,6 +783,34 @@
   "gco_commanders/mno_jmsdf_05.jpg",
   "gco_commanders/mno_jmsdf_06.jpg",
   "gco_commanders/mno_jmsdf_07.jpg",
+  "gco_commanders/mno_marina_militare_01.jpg",
+  "gco_commanders/mno_marina_militare_02.jpg",
+  "gco_commanders/mno_marina_militare_03.jpg",
+  "gco_commanders/mno_marina_militare_04.jpg",
+  "gco_commanders/mno_marina_militare_05.jpg",
+  "gco_commanders/mno_marina_militare_06.jpg",
+  "gco_commanders/mno_marina_militare_07.jpg",
+  "gco_commanders/mno_marine_nationale_01.jpg",
+  "gco_commanders/mno_marine_nationale_02.jpg",
+  "gco_commanders/mno_marine_nationale_03.jpg",
+  "gco_commanders/mno_marine_nationale_04.jpg",
+  "gco_commanders/mno_marine_nationale_05.jpg",
+  "gco_commanders/mno_marine_nationale_06.jpg",
+  "gco_commanders/mno_marine_nationale_07.jpg",
+  "gco_commanders/mno_pakistani_01.jpg",
+  "gco_commanders/mno_pakistani_02.jpg",
+  "gco_commanders/mno_pakistani_03.jpg",
+  "gco_commanders/mno_pakistani_04.jpg",
+  "gco_commanders/mno_pakistani_05.jpg",
+  "gco_commanders/mno_pakistani_06.jpg",
+  "gco_commanders/mno_pakistani_07.jpg",
+  "gco_commanders/mno_philippine_01.jpg",
+  "gco_commanders/mno_philippine_02.jpg",
+  "gco_commanders/mno_philippine_03.jpg",
+  "gco_commanders/mno_philippine_04.jpg",
+  "gco_commanders/mno_philippine_05.jpg",
+  "gco_commanders/mno_philippine_06.jpg",
+  "gco_commanders/mno_philippine_07.jpg",
   "gco_commanders/mno_plan_01.jpg",
   "gco_commanders/mno_plan_02.jpg",
   "gco_commanders/mno_plan_03.jpg",
@@ -285,6 +818,13 @@
   "gco_commanders/mno_plan_05.jpg",
   "gco_commanders/mno_plan_06.jpg",
   "gco_commanders/mno_plan_07.jpg",
+  "gco_commanders/mno_polish_01.jpg",
+  "gco_commanders/mno_polish_02.jpg",
+  "gco_commanders/mno_polish_03.jpg",
+  "gco_commanders/mno_polish_04.jpg",
+  "gco_commanders/mno_polish_05.jpg",
+  "gco_commanders/mno_polish_06.jpg",
+  "gco_commanders/mno_polish_07.jpg",
   "gco_commanders/mno_ran_01.jpg",
   "gco_commanders/mno_ran_02.jpg",
   "gco_commanders/mno_ran_03.jpg",
@@ -292,6 +832,20 @@
   "gco_commanders/mno_ran_05.jpg",
   "gco_commanders/mno_ran_06.jpg",
   "gco_commanders/mno_ran_07.jpg",
+  "gco_commanders/mno_rcn_01.jpg",
+  "gco_commanders/mno_rcn_02.jpg",
+  "gco_commanders/mno_rcn_03.jpg",
+  "gco_commanders/mno_rcn_04.jpg",
+  "gco_commanders/mno_rcn_05.jpg",
+  "gco_commanders/mno_rcn_06.jpg",
+  "gco_commanders/mno_rcn_07.jpg",
+  "gco_commanders/mno_rdn_01.jpg",
+  "gco_commanders/mno_rdn_02.jpg",
+  "gco_commanders/mno_rdn_03.jpg",
+  "gco_commanders/mno_rdn_04.jpg",
+  "gco_commanders/mno_rdn_05.jpg",
+  "gco_commanders/mno_rdn_06.jpg",
+  "gco_commanders/mno_rdn_07.jpg",
   "gco_commanders/mno_rn_01.jpg",
   "gco_commanders/mno_rn_02.jpg",
   "gco_commanders/mno_rn_03.jpg",
@@ -299,13 +853,72 @@
   "gco_commanders/mno_rn_05.jpg",
   "gco_commanders/mno_rn_06.jpg",
   "gco_commanders/mno_rn_07.jpg",
+  "gco_commanders/mno_rnln_01.jpg",
+  "gco_commanders/mno_rnln_02.jpg",
+  "gco_commanders/mno_rnln_03.jpg",
+  "gco_commanders/mno_rnln_04.jpg",
+  "gco_commanders/mno_rnln_05.jpg",
+  "gco_commanders/mno_rnln_06.jpg",
+  "gco_commanders/mno_rnln_07.jpg",
+  "gco_commanders/mno_rnon_01.jpg",
+  "gco_commanders/mno_rnon_02.jpg",
+  "gco_commanders/mno_rnon_03.jpg",
+  "gco_commanders/mno_rnon_04.jpg",
+  "gco_commanders/mno_rnon_05.jpg",
+  "gco_commanders/mno_rnon_06.jpg",
+  "gco_commanders/mno_rnon_07.jpg",
+  "gco_commanders/mno_rnzn_01.jpg",
+  "gco_commanders/mno_rnzn_02.jpg",
+  "gco_commanders/mno_rnzn_03.jpg",
+  "gco_commanders/mno_rnzn_04.jpg",
+  "gco_commanders/mno_rnzn_05.jpg",
+  "gco_commanders/mno_rnzn_06.jpg",
+  "gco_commanders/mno_rnzn_07.jpg",
+  "gco_commanders/mno_rokn_01.jpg",
+  "gco_commanders/mno_rokn_02.jpg",
+  "gco_commanders/mno_rokn_03.jpg",
+  "gco_commanders/mno_rokn_04.jpg",
+  "gco_commanders/mno_rokn_05.jpg",
+  "gco_commanders/mno_rokn_06.jpg",
+  "gco_commanders/mno_rokn_07.jpg",
+  "gco_commanders/mno_rsn_01.jpg",
+  "gco_commanders/mno_rsn_02.jpg",
+  "gco_commanders/mno_rsn_03.jpg",
+  "gco_commanders/mno_rsn_04.jpg",
+  "gco_commanders/mno_rsn_05.jpg",
+  "gco_commanders/mno_rsn_06.jpg",
+  "gco_commanders/mno_rsn_07.jpg",
+  "gco_commanders/mno_rtn_01.jpg",
+  "gco_commanders/mno_rtn_02.jpg",
+  "gco_commanders/mno_rtn_03.jpg",
+  "gco_commanders/mno_rtn_04.jpg",
+  "gco_commanders/mno_rtn_05.jpg",
+  "gco_commanders/mno_rtn_06.jpg",
+  "gco_commanders/mno_rtn_07.jpg",
   "gco_commanders/mno_soviet_01.jpg",
   "gco_commanders/mno_soviet_02.jpg",
   "gco_commanders/mno_soviet_03.jpg",
   "gco_commanders/mno_soviet_04.jpg",
   "gco_commanders/mno_soviet_05.jpg",
   "gco_commanders/mno_soviet_06.jpg",
-  "gco_commanders/mno_soviet_07.jpg"
+  "gco_commanders/mno_soviet_07.jpg",
+  "gco_commanders/mno_swedish_01.jpg",
+  "gco_commanders/mno_swedish_02.jpg",
+  "gco_commanders/mno_swedish_03.jpg",
+  "gco_commanders/mno_swedish_04.jpg",
+  "gco_commanders/mno_swedish_05.jpg",
+  "gco_commanders/mno_swedish_06.jpg",
+  "gco_commanders/mno_swedish_07.jpg",
+  "gco_commanders/mno_usn_01.jpg",
+  "gco_commanders/mno_usn_02.jpg",
+  "gco_commanders/mno_usn_03.jpg",
+  "gco_commanders/mno_usn_04.jpg",
+  "gco_commanders/mno_usn_05.jpg",
+  "gco_commanders/mno_usn_06.jpg",
+  "gco_commanders/mno_usn_07.jpg",
+  "ui/profiles/wp_rkr_kirov_improved.png",
+  "vessels_overwrite/wp_rkr_kirov_improved_Reload_SEST.ini",
+  "vessels_overwrite/wp_rkr_kirov_improved_Sizes_SEST.ini"
  ],
  "baseline": [
   {
@@ -323,6 +936,30 @@
   {
    "path": "DISTRIBUTION-SCOPE.txt",
    "sha256": "8ffe171bc04de1e8e1a7f3b0e2c1f3847000cb2d779df2c7d960e807b9245cb1"
+  },
+  {
+   "path": "Gallery/catalogue.js",
+   "sha256": "3fc7381ce550fd8c70c25c29f11d233a05991d5232e2ef2f6a415ae607fd23ad"
+  },
+  {
+   "path": "Gallery/data/load_order_alignment_191.csv",
+   "sha256": "6bfef4ba890c4f0895048535bfa05429b6cdab9121c6b91e7c760f2423988dda"
+  },
+  {
+   "path": "Gallery/data/photo_priorities_fielded_units_191.csv",
+   "sha256": "0b46085b5b30ed37e97fdc1e75e295c1946079c27a1b74708c159e098d5f597f"
+  },
+  {
+   "path": "Gallery/data/unit_image_mapping.csv",
+   "sha256": "73acdd9b5e8edc232efaf0b5bc65bde92d568797202aa55b9411a2df4bacf333"
+  },
+  {
+   "path": "Gallery/data/unmapped_entries.csv",
+   "sha256": "097d8653f1730795e87cbe97d251e4ce729d5a9a74d7a1ec97c44bfe85ba2304"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "cc612df4fff9daafc8b5b884bf45f97cf4a3ad4ef82043a75fbf8f5ac4e738d6"
   },
   {
    "path": "Gallery/specs.js",
@@ -349,6 +986,30 @@
    "sha256": "d9b52bef8ee6282f35869766f79d7a076d5227ce51d90b184f7af7d6359384ee"
   },
   {
+   "path": "ammunition_overwrite/area_defense_missiles_UNREPPool_SEST.ini",
+   "sha256": "6c625d6f349a13a06c6d15ad43293faadf99db2095a04b461527878e893fce05"
+  },
+  {
+   "path": "ammunition_overwrite/asw_rockets_and_depth_charges_UNREPPool_SEST.ini",
+   "sha256": "0af8f312503faa6dbdc80d3a684299f4c6b6c0c4613b72831975481ea480d767"
+  },
+  {
+   "path": "ammunition_overwrite/heavy_anti_ship_missiles_UNREPPool_SEST.ini",
+   "sha256": "baa35e43021939d43ebada8794207569251ff2ca8f79a892c54ce48782d757c5"
+  },
+  {
+   "path": "ammunition_overwrite/land_attack_missiles_UNREPPool_SEST.ini",
+   "sha256": "5cbbc94db32d33c52ee814ff32d07fc2ec6982d987c49bb6b9aaeb51b993686f"
+  },
+  {
+   "path": "ammunition_overwrite/point_defense_missiles_UNREPPool_SEST.ini",
+   "sha256": "9f40c885824aa61cd9fbfc0c2439e2354b105b4efb8724015ae657a7c7f5d69c"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
+   "sha256": "5bf1f76040c5fa9b75a215bcb54c8f4b4232c547809bc615dacd8ecaaf8bb845"
+  },
+  {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
    "sha256": "02341711bb5479e0b18615dadfe7ceab0c3a719b2a26540ab21e46897fc19585"
   },
@@ -361,12 +1022,100 @@
    "sha256": "6275c1ac1e0965a5a145acc4253058c92848a30f5641e864ce6e1857eb5089b6"
   },
   {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "9f1245a1b867dd2797f5618922d623ce2a0e5a0c43a93761317a1dc08198dd3f"
+  },
+  {
    "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
    "sha256": "2c684aefcfca99c736324cb0916675c7c5623a1894ac5cafec9c0f5bbc5e39f9"
   },
   {
    "path": "gco_commanders/manifest.json",
    "sha256": "f6fb239c9c04673e4794a045bd8e0cfad3aa82083cd93ca4d2e115c88fc0bfa3"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_01.jpg",
+   "sha256": "73392eef767ce56c82841abdd34c35112fc2efafd8ae0a3f88ee434b69b70b38"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_02.jpg",
+   "sha256": "3a8bcdb3115365c432949fcd929f6900a74fb37cd9f2a69a785a0bd58aeb17f8"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_03.jpg",
+   "sha256": "dbec9a77487a4f47a285874620cfe307a9c18173cb6d24180afc814d212ff76d"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_04.jpg",
+   "sha256": "c47015cadb207fca5e3e71134fd62db43c8aabc771fe0fbe34ce9f5d0af2980f"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_05.jpg",
+   "sha256": "d016dfcf808dd8220d8e2a1cc9a294d4847665fbce8125c4ee01d9b482c847c4"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_06.jpg",
+   "sha256": "d196c7c7ba0d83ecdb9d3981c80b0558152078adff4f19edb47547734b8df847"
+  },
+  {
+   "path": "gco_commanders/mno_bundesmarine_07.jpg",
+   "sha256": "f3b862ce8e3dec9a78ef9f61dabe30d31d8f3c73f839fabf03ded557a732ba84"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_01.jpg",
+   "sha256": "849b95166b399dba806bcf4cbca3ac2290ec5938e6bcf4b48efce946b9bcbb73"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_02.jpg",
+   "sha256": "0ef1974be2cf7686091d357419663d919a9fecec380add3e75171aab1479e72b"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_03.jpg",
+   "sha256": "dd319a3bebcc8fc737d04db349b7584b8c13dab8ed52083e9f7e85a696948c9a"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_04.jpg",
+   "sha256": "0ccd73710a43852e50d44020d91ea37b4626df56f03c4c58d4e33ecac4e7237b"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_05.jpg",
+   "sha256": "24a371890dc3916eab4c169026a4b990b48de9201431cd41c5f8fce3f139c328"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_06.jpg",
+   "sha256": "e40dfefdba3548e309b5ebff9055d648fc09d25f55f0dbf18131a800320f5d4f"
+  },
+  {
+   "path": "gco_commanders/mno_hellenic_07.jpg",
+   "sha256": "9df95c69e45bff5287a9ae1d0b00f68b1e0d9a193db24f21daddad28d85e2fa5"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_01.jpg",
+   "sha256": "db7bdeed290fab27f9b53f8e4ca214accf2310ea91ac793f0bedf84501a50167"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_02.jpg",
+   "sha256": "afb0a0b17597e021324b74de6d8f0dab1cbdd3910cd24b66aeb2e005e38a3183"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_03.jpg",
+   "sha256": "315a677e6ad4dcd639fef44d48c3bd74ae95acb1bd950b91a3e027f2c1ae1d40"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_04.jpg",
+   "sha256": "f76e031f4fddc704d4c580baa97ce46bd4d90f406fdc4a1f9189f52a2dc6fb5a"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_05.jpg",
+   "sha256": "ece128b1d9a23203d0825cdad7bcc8c1e6ae07dadcf3c57e47843baebbaa699c"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_06.jpg",
+   "sha256": "e4ee1400af15c9a6aa94ac78eb01c70635f8113ba7bce4371cf6eba9cf6a7280"
+  },
+  {
+   "path": "gco_commanders/mno_israeli_07.jpg",
+   "sha256": "3bd12e14c0061caeb2bbbd27fd58ed180b4ca6b27719000c4d93e73d7370a559"
   },
   {
    "path": "gco_commanders/mno_jmsdf_01.jpg",
@@ -397,6 +1146,118 @@
    "sha256": "26b0500ae8401d6ca132caec5211d2d4ee188ed3a21a4e92e3bd1c18650840e3"
   },
   {
+   "path": "gco_commanders/mno_marina_militare_01.jpg",
+   "sha256": "bac767fb2d56d752e8b4575db38cabd13593d2e639f4b2a7c913cf9b27f41b5d"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_02.jpg",
+   "sha256": "bce4de00d44eb0e3363dae0454a641f2264509799b1f86f101e5215e74f04402"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_03.jpg",
+   "sha256": "bebd4256ba34c9932d07982a942d6e6cba16adcba980e8dea8461fc4ffa1ba65"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_04.jpg",
+   "sha256": "0c253dbee6f4957637d31a9b8987b23f244daca1f0375ed970dbc69f493da9df"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_05.jpg",
+   "sha256": "a454af787ddf6e4ef94a3645dbde001f3998f630ed0901262a947df0096f3e06"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_06.jpg",
+   "sha256": "59996fb462559a9a5de558f73c2a97d3cded999752b5db5d194d18298780194b"
+  },
+  {
+   "path": "gco_commanders/mno_marina_militare_07.jpg",
+   "sha256": "f693c1e62ef71ddc2ef2465dcef7f487653e5fc88bfa02e391c04ddd161a2ac6"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_01.jpg",
+   "sha256": "204809a6bf7f776b0e6acffae3f3cd1d755f791c975db5069e79be1fb07f51a8"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_02.jpg",
+   "sha256": "f2dde8233697986c6a38af964bb393a33798465282d9dc7e7be0d9d61f1fe130"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_03.jpg",
+   "sha256": "8a93d14c943ad357fae8268a284afae93ff9907fa7b2112e502b31e35fe886e1"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_04.jpg",
+   "sha256": "57df321a2c0a3ecd2bdb9e097b5f577cc48e1152f7d1568028cd968fc224113c"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_05.jpg",
+   "sha256": "3234439cbf6ec8ab2f3f68d901c5ee3eac125424980df832488a80c9a2dcf42c"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_06.jpg",
+   "sha256": "734c09def68e48613008d3dd6560f921b9ed298c9af2651d79e96665f76cf119"
+  },
+  {
+   "path": "gco_commanders/mno_marine_nationale_07.jpg",
+   "sha256": "de3dbaf132d024abf406c81a4643cff75434ebce56643c54c36833695ff99974"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_01.jpg",
+   "sha256": "993a2d9ee7de190905929cf5b0d2fb4d13f296e8e8543506706240f49845dc87"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_02.jpg",
+   "sha256": "1fad6b214fabbc0e706d7a4ade3a24cf1a6801ff538711a29f9e648959c0279b"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_03.jpg",
+   "sha256": "df51b829e602b67c0e5d3b9349e75521d10208d843ff706b21f4b4d708014721"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_04.jpg",
+   "sha256": "e6682cd42fc0cf73a9264613189799fedb4cfa20df58142ff37662286c78051d"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_05.jpg",
+   "sha256": "9c8f158b56b68f11f56387e052b3cc1c2f380c8086fb11fd9f6eaf881b5bc240"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_06.jpg",
+   "sha256": "7f0a7b497ce136ea04da367442deefca8125dd1da9ee29f6ac06ee6b8a8784d0"
+  },
+  {
+   "path": "gco_commanders/mno_pakistani_07.jpg",
+   "sha256": "ac603e806245bc885ac2f8cb1ad2fd059bb4e7b3a8569ade26c7f44f286d6864"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_01.jpg",
+   "sha256": "e84b44444789fad0f4697edd6f0c28af112994794511c4240f3ccc887c7cf77f"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_02.jpg",
+   "sha256": "fa3f3ed5a4d9fd8d8f815b0080eeedf94c9a3ff6457e21aeab3bbf76da8c11a0"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_03.jpg",
+   "sha256": "a5a749f23be26ce59fe3b54b1fc54a7d0194e201fbb51b6ab5d9b7ece74dcbd0"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_04.jpg",
+   "sha256": "7172dabfb4e88b61bd96d632454547196e7d287897eb9f1497429725ba8cd4e0"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_05.jpg",
+   "sha256": "9bd372f7307e704e838d9fbe1d64aedff6d2dd73cdf657bf60f609df35732322"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_06.jpg",
+   "sha256": "aaae64eeb5fce84226686b151038ff6571c8777505b6d9ace5c944e0e7b434f9"
+  },
+  {
+   "path": "gco_commanders/mno_philippine_07.jpg",
+   "sha256": "6e8253c4f4e62da01ff631a413ee842b1c62de1da163e01e92612b6d90614b05"
+  },
+  {
    "path": "gco_commanders/mno_plan_01.jpg",
    "sha256": "a4713222310d3566ba28fa7ce313765c67823c7ef6961bb0d28d0525be3ea9bb"
   },
@@ -423,6 +1284,34 @@
   {
    "path": "gco_commanders/mno_plan_07.jpg",
    "sha256": "7f1487ac696c381c59907479011039fdf381ae44df9d2642e9e7e1c96755beb9"
+  },
+  {
+   "path": "gco_commanders/mno_polish_01.jpg",
+   "sha256": "305db575e04658fcc58c7f797357aec09a110ab9b91da27d372873c20822bee3"
+  },
+  {
+   "path": "gco_commanders/mno_polish_02.jpg",
+   "sha256": "8d81eb91698e3198549e423501951ecc0bc675cc1a843858fed2dd4c8eb4f09d"
+  },
+  {
+   "path": "gco_commanders/mno_polish_03.jpg",
+   "sha256": "ec63bc747dd4b63732feb4a2aa821c88ed7d0d8a802e7a69990435b3fa138162"
+  },
+  {
+   "path": "gco_commanders/mno_polish_04.jpg",
+   "sha256": "1e141eb0538898918122b284bfce7aabd6b4939a13b71739a13f5f2591050793"
+  },
+  {
+   "path": "gco_commanders/mno_polish_05.jpg",
+   "sha256": "d70dad3e5356501215bea0bffe5ddfa6f9e5452a1d34b29db3e35ffdef49712f"
+  },
+  {
+   "path": "gco_commanders/mno_polish_06.jpg",
+   "sha256": "f3fb63e6e055b17564990125628fa763df7b805599d510918f3347a398a48a83"
+  },
+  {
+   "path": "gco_commanders/mno_polish_07.jpg",
+   "sha256": "6be41e7d0378a0d2a1ed37adfa46b41f2cbbc3dc1ebb37b6c3e662e403668941"
   },
   {
    "path": "gco_commanders/mno_ran_01.jpg",
@@ -453,6 +1342,62 @@
    "sha256": "d825d6409cb78339080cff419b7bf0e10851253ea8381733a34d43a6810580fb"
   },
   {
+   "path": "gco_commanders/mno_rcn_01.jpg",
+   "sha256": "c4ec42ec7691366d9d4224d72c94a97b4bbb6c29c0589b0b0cac6b753fdb7b3c"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_02.jpg",
+   "sha256": "db5beb2aaae189565b6055cdf21b35ebd04071651df38f8e9cb76384743389b9"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_03.jpg",
+   "sha256": "8715938fd0e865507bf4aac77bc5480f7f8215a00085482b4b521dbb85aeb76f"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_04.jpg",
+   "sha256": "77bc07c4cdc02239b57937acdcab729215a2eae45816c6671ebcc2b56972c92f"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_05.jpg",
+   "sha256": "a0c80bf2ba61f20a2f6f71e7b488bfa1fd6abac0e3a9c5f678cd6d4902bf3bcf"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_06.jpg",
+   "sha256": "f015a7dd5d633f29a69918741e46c7e63ccbe2326b94f127aa4f70a681d8acf2"
+  },
+  {
+   "path": "gco_commanders/mno_rcn_07.jpg",
+   "sha256": "7a1e7970ee39b908d86556bc9bd41c9ce8197e5d6ab0349d3e16fd2f6fc63085"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_01.jpg",
+   "sha256": "ed982f1c753345bba920479adb506012be9c5976151a571ef246318c66684201"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_02.jpg",
+   "sha256": "01acca9db2b3df40d10472f9e8c9a469c3d3e3d2230a72a3bbcadc4a1ee7fb05"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_03.jpg",
+   "sha256": "5a8c2d88e3872558b8da70817d68da01f2c9c0fde27fa4e370903fe31a62ca32"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_04.jpg",
+   "sha256": "15aff63f2161868e5f96593ee27aa3a7aa461934df1cdee732d0459272baaf1a"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_05.jpg",
+   "sha256": "06875a8393103144ebbe7f3e99bebc9dff80d68ddc0cc90fbc64ef64aa3508de"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_06.jpg",
+   "sha256": "e8a651681e3e963cb12e8c4509475a15030150bc4dcf3b54ca08c7995fa3ee4d"
+  },
+  {
+   "path": "gco_commanders/mno_rdn_07.jpg",
+   "sha256": "97149dee7c0016547e69e1b98420a38bcb6d2276eace98fe1ab42a50e4b1460c"
+  },
+  {
    "path": "gco_commanders/mno_rn_01.jpg",
    "sha256": "201a3b97bda9d47190a509a792f098466d79833b5cb41e79658b10eaa1f308c6"
   },
@@ -479,6 +1424,174 @@
   {
    "path": "gco_commanders/mno_rn_07.jpg",
    "sha256": "cbeb93acf5b961e86f4cb5cbb39fc6ddece28dd70f48911d2c15bc2ae86b5c50"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_01.jpg",
+   "sha256": "16055ad6fbeb6c9ea55ba015cf34e3af55e1e26b3e2f79b9e569f88e44314e3a"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_02.jpg",
+   "sha256": "30b306f00e08afd876bf2ab20f83f73175256f8760618304fdbbe6dd6c3f0966"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_03.jpg",
+   "sha256": "7557aac31225cfb2df098051f5a334080f2f62c66bbea4817ad809a5dc254478"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_04.jpg",
+   "sha256": "f3868ab81887eacc17ef964c41f2f35c0a76af8442a29236979901ce05321ca8"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_05.jpg",
+   "sha256": "43adb3ed4fd37b317fb75b0b3d05c2a3da06e61e4f3d8ffccdbb9f989573dec3"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_06.jpg",
+   "sha256": "2a4d7307cdd5e5f215e21fe76249b5eb94a46b6ba84549634b1055561b48bc2d"
+  },
+  {
+   "path": "gco_commanders/mno_rnln_07.jpg",
+   "sha256": "01f6bbb666c5a1e86c722198f25307bf627db76f13210d0fcabc572f28e0ce68"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_01.jpg",
+   "sha256": "2a5eff8fdc8837f3cc674e10db13cf409bbf9144316c50f709188194b79bfb51"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_02.jpg",
+   "sha256": "5eaacae01caddb95957dc1da670173ea3b29f845e611133b2e75f93af7814553"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_03.jpg",
+   "sha256": "3d2ede54bc3334388090a476a04946cfed10ba89fc6fc160be424527259ec8a2"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_04.jpg",
+   "sha256": "5ccb40b61ccc66c5c92b6317ee0b03d7b70ad4b3a7888861aa36bfcfcca3ad3a"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_05.jpg",
+   "sha256": "c4e96c7855847c1e849b1f966b9cbcf92c693cb75047c017aafcf09bfee20389"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_06.jpg",
+   "sha256": "58ca39a7edaa84fdefbb208a703a1b0707b22ed36d556db3cba93cf11e01f7ba"
+  },
+  {
+   "path": "gco_commanders/mno_rnon_07.jpg",
+   "sha256": "3dd89d9946f5a36bc6722db06b414462832e04a07b5ef8f60a73b7c35aebd951"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_01.jpg",
+   "sha256": "af123e2b43cf68ac9044838f5ff42ff38e22fb460775a705274711d97e4cffd5"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_02.jpg",
+   "sha256": "352dcc02f319bf7473576c19af9375ae487e91ea17ae437ef0a47d193b75eb55"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_03.jpg",
+   "sha256": "4e80659d20e98347304119d379f1686fdc73e8e1f4e6a10be75b8042689919bf"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_04.jpg",
+   "sha256": "f02386d68052b82ae16f05740b1ac83c99214e1832976af904fd2c2615d1545f"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_05.jpg",
+   "sha256": "d179f35a693a24a99b346159ae23b6bc0dea15c8380b1ee9fd3f89e4ac921e9b"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_06.jpg",
+   "sha256": "2ccfd9119ad19ea1e77a3981b03a94622cb845b266888af81c20f048ce272410"
+  },
+  {
+   "path": "gco_commanders/mno_rnzn_07.jpg",
+   "sha256": "c1f44caefe0a788f144ddfe37ce0bfd9dbaabb49c0aa1e0995e877d59c6ca927"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_01.jpg",
+   "sha256": "ab17c56f50de0ae3496864f2aa805818911c4a0d6414fb31c8b87dff7c8efa4d"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_02.jpg",
+   "sha256": "368c2466f77473a5206a64fd36a2ca4c343834380d06fb12a2a3b8bb4bbc2854"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_03.jpg",
+   "sha256": "c9371115c403c24682df9d9170a84272ce6cc8a9ad5328dcc2ee59348fc21730"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_04.jpg",
+   "sha256": "45d91a6981bd56e46d85ce30fdfba1650fefdb85bebf73e34e9e8d2801e8480c"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_05.jpg",
+   "sha256": "9d88aaaf834e71efc57f646a0a5d2563df2cf6ccb0faa98b9522fa429c49c044"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_06.jpg",
+   "sha256": "c8492ea8ab24486ad49cad1cfba469ccc07e4ec6112346d22e1274390a71ffdc"
+  },
+  {
+   "path": "gco_commanders/mno_rokn_07.jpg",
+   "sha256": "8fa63ce476822b1ac0a74804821a40e1e6ab6d288d5db6b81499d5cb3da7e680"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_01.jpg",
+   "sha256": "b5ffd5daacd810cdd4b6cb3397b544c20c5f359c8607585fc848a630e29d9ac9"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_02.jpg",
+   "sha256": "58d0a05ef17d28fb5de8ba1630d7a6ed0aa373b96b87187e25e9538961fd73bd"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_03.jpg",
+   "sha256": "c4e2e994ff6d0268aaa50de57be09b77543aa2d878e8c7ddc152036f21c36318"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_04.jpg",
+   "sha256": "1c97142d2d72b24944b0ca9fadd228017b771a3031771db47c5e9deb89e8fa06"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_05.jpg",
+   "sha256": "3fe099a55f873c291e620942e838b63c3c36761ccafbef2d51308607d0581e32"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_06.jpg",
+   "sha256": "fb35ae62b00d5cab14a093265dbfe264be49b0f31b4bfeed22f206d6b41ec33b"
+  },
+  {
+   "path": "gco_commanders/mno_rsn_07.jpg",
+   "sha256": "a480aa775978f73c71fb1a76328ed9de23a5a7be18fd96a52c4d48a0763818a0"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_01.jpg",
+   "sha256": "c8d0861a0bff983bc266325b333b9a89ad65cb461d4c3f490fd654c0096361ad"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_02.jpg",
+   "sha256": "62cc192afd02d8d80c0b43265edc1ba7a5eb663875ba21a190f557daf0fdc9dc"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_03.jpg",
+   "sha256": "a23cea2c5faedb32d7e7d4de814fc6f916fb8da1232a960512b8b42bf281d22e"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_04.jpg",
+   "sha256": "276a94ebbb29cdcd015e49454de30f8b9bb6ccd77faf1a55102a1326061475ef"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_05.jpg",
+   "sha256": "eea8857a74d25e156a18dd40aafa4a085ef77c3dcf7b0b7cacfae7473e07ec48"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_06.jpg",
+   "sha256": "09a0837c9423088fb2d29966ccd77f04f61f43b52fd14970e5d7581925b1d80a"
+  },
+  {
+   "path": "gco_commanders/mno_rtn_07.jpg",
+   "sha256": "40a4c62a0487c4c61aa00d8abfc1a63d681543fb050f4329fb226787c8334889"
   },
   {
    "path": "gco_commanders/mno_soviet_01.jpg",
@@ -509,6 +1622,62 @@
    "sha256": "75036e3453212aedbab72c3559379cf68ddf69769e1bf854f89accdea7fe8a9e"
   },
   {
+   "path": "gco_commanders/mno_swedish_01.jpg",
+   "sha256": "ad3b66390176d0ff8e50a3741afdab0a65ee22b2a5f319dd23e2dd11409312d1"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_02.jpg",
+   "sha256": "ca888b8bfcc5f9510470cdec43134200613670d4cecc297ad18a3516a2dd8f53"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_03.jpg",
+   "sha256": "5e9ab778377f5f74b905b7ee4b12d4b0c8403269a108436f65b39f171aedb003"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_04.jpg",
+   "sha256": "c419ff343f72b7121a31550cbd1d7819852c3c0d04b5fcd34ee61ba04acbe4cc"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_05.jpg",
+   "sha256": "e94ea0615caed10dc41403ce677281614cfe68a3b59e2e242c14da14588f6bce"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_06.jpg",
+   "sha256": "6efe6f2ac68cfe26708efa4bcac7f0b503af771d8fdd030bf74921aaa3965835"
+  },
+  {
+   "path": "gco_commanders/mno_swedish_07.jpg",
+   "sha256": "6eaf8544184f2011ad41af3b306c2649fa9cccfd7ef05edc4faaf910186eb758"
+  },
+  {
+   "path": "gco_commanders/mno_usn_01.jpg",
+   "sha256": "c98bfab4a6be03e191915902072529579c20563455d1a5618523579a3856d39a"
+  },
+  {
+   "path": "gco_commanders/mno_usn_02.jpg",
+   "sha256": "8b82e3dd52196afe5c6d7fc96a49114bf3d9844c97c784185812e2aa11473042"
+  },
+  {
+   "path": "gco_commanders/mno_usn_03.jpg",
+   "sha256": "fa35e9a78965e55a62d4e0650b5cf0d6a4b4222a31b3c92c69571fcbfde9da2e"
+  },
+  {
+   "path": "gco_commanders/mno_usn_04.jpg",
+   "sha256": "60c7c6935a537ee14165e931df1af10ce651aa1cf466953ad94cfb814e6e939f"
+  },
+  {
+   "path": "gco_commanders/mno_usn_05.jpg",
+   "sha256": "e2111c3bf1feb7d79b6b64eda45e127809d62c152e82e501c6a4cb183671c945"
+  },
+  {
+   "path": "gco_commanders/mno_usn_06.jpg",
+   "sha256": "1e8ca17d291a7d8ae62e356f56fdb6ed7a01655c191d3543e6230862a872300f"
+  },
+  {
+   "path": "gco_commanders/mno_usn_07.jpg",
+   "sha256": "da5d400d475a81dfffe293018b9397f5b6cf63795d9925307fcd01c8b0fe88dc"
+  },
+  {
    "path": "language_en/vessel_names.ini",
    "sha256": "abb0f147cb389069e6f842b7819c9ba4501c51776b16f0b668c06616d482f332"
   },
@@ -519,6 +1688,10 @@
   {
    "path": "missions/Southern Watch - Dispatches/Southern Watch D1 - Western Passage.ini",
    "sha256": "9fc7b7b891dcf631f3146d183a50c16e1a5f6f245ac2d4dd9b7616b5adbf3f62"
+  },
+  {
+   "path": "missions/Southern Watch - Dispatches/Southern Watch D4 - Return Passage.ini",
+   "sha256": "4c27aed2689ef8b96c84a19fbc6787207558d74d79bd5dcd9291d0624466cca3"
   },
   {
    "path": "plugins/README.txt",
@@ -545,6 +1718,10 @@
    "sha256": "26e74bb056829c9e1347f7a6fe4fca00cf58af0be89333fa70a4071f66de624d"
   },
   {
+   "path": "systems/sensors.ini",
+   "sha256": "27a560bad8cb0272b08587062baeeefbca419414cd57fe79604fba0cf3718fa0"
+  },
+  {
    "path": "systems/sest_aircraft_costs.ini",
    "sha256": "ef07a2ef97333b9988bcfa15ea78438b63f27dfeeaa36091791ad099140bc364"
   },
@@ -553,8 +1730,20 @@
    "sha256": "eae1afe9121dae3d2d3574744f7268c1d949fb480f54d743859b08c0bff08bc0"
   },
   {
+   "path": "systems/sest_vessel_own_costs.ini",
+   "sha256": "3e80f49f71f5616877d57e4706217217f95142c66ac2fada47c198a389d01e94"
+  },
+  {
    "path": "systems/sest_weapon_costs.ini",
    "sha256": "d88be64f4fa077a745d334f0aea853720b63c80d2a5b3ee40bc981b704974fdb"
+  },
+  {
+   "path": "systems/weapons.ini",
+   "sha256": "952122dbf2946b96effd4a1ba2c711e41f1e91abb899191c915477c65e20af24"
+  },
+  {
+   "path": "ui/profiles/wp_rkr_kirov_improved.png",
+   "sha256": "c6c6dbd327ebdb7bc99c0301ffb9b59ceb235f1abc8d1e35132fcaebfdfe553a"
   },
   {
    "path": "vessels/rnn_ddg_zeven.ini",
@@ -571,6 +1760,14 @@
   {
    "path": "vessels_overwrite/rnn_ffg_karel_mlu_CrossDeck_SEST.ini",
    "sha256": "fd4dcc357b5ca6bb80fe76e485ce30289f6df9548b6e4e77256ba26b3e68467b"
+  },
+  {
+   "path": "vessels_overwrite/wp_rkr_kirov_improved_Reload_SEST.ini",
+   "sha256": "f0748b9820cd1a458510ec34fe0fc0e4e3b6e0891472e0046bb2ed114748cd88"
+  },
+  {
+   "path": "vessels_overwrite/wp_rkr_kirov_improved_Sizes_SEST.ini",
+   "sha256": "e089e034ad4d48fcbf4568701c468ccf040b3ad55467992ac835b1b531b4ef67"
   }
  ]
 }
