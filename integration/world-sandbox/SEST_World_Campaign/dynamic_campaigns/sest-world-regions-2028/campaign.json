@@ -11929,7 +11929,7 @@
     "usn_fury_sead": 26,
     "usn_fury_strike": 49,
     "usn_ka-3b": 118,
-    "usn_mh-60r_p2": 68,
+    "usn_mh-60r_musn": 68,
     "usn_mh-60s": 47,
     "usn_mq-25a": 86,
     "usn_mq-28n": 60,
@@ -11953,7 +11953,7 @@
     "usn_sh-3h": 42,
     "usn_sh-3j": 42,
     "usn_sh-60b": 56,
-    "usn_sh-60b_y2k": 58,
+    "usn_sh-60b_musn": 58,
     "usn_sh-60f": 56,
     "usn_sh_3h": 42,
     "usn_v-19a": 71,
@@ -15455,7 +15455,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_mh-60r_p2",
+      "unit": "usn_mh-60r_musn",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -15630,7 +15630,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_sh-60b_y2k",
+      "unit": "usn_sh-60b_musn",
       "side": "blue",
       "nation": "US",
       "tier": 0,

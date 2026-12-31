@@ -35,6 +35,7 @@ sys.path.insert(0, str(ROOT / "integration"))
 from common.aim424 import AIM424_ID, write_aim424  # noqa: E402
 from common.redback import add_fit as add_redback  # noqa: E402
 from common import sensors  # noqa: E402
+from common.exhaust import hornet_trail  # noqa: E402
 
 
 # TANK MESH HISTORY - the coupling theory below was superseded, keep both.
@@ -744,6 +745,7 @@ def build_growler(source: Path, destination_name: str, *, upgrade_ngj: bool,
     verify_full_growler_fits(text, source.name)
     aircraft = OUT / "aircraft"
     aircraft.mkdir(parents=True, exist_ok=True)
+    text = hornet_trail(text, source.name)
     (aircraft / destination_name).write_text(normalize_generated_text(text), encoding="utf-8")
 
 
@@ -1070,6 +1072,7 @@ def build_super_hornet(file_name: str) -> None:
 
     aircraft = OUT / "aircraft"
     aircraft.mkdir(parents=True, exist_ok=True)
+    text = hornet_trail(text, source.name)
     (aircraft / file_name).write_text(normalize_generated_text(text), encoding="utf-8")
 
 

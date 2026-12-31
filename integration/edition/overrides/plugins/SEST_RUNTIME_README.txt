@@ -1,3 +1,26 @@
+MNO 1.2.20 | WHAT CHANGED (Runtime 1.31.0)
+Fixed: aircraft could not drop some mods' guided bombs. An F-15EX with GBU-31s flew over its
+target and turned away without releasing, because the bomb's seeker saw only one nautical
+mile. Five bombs are mended: the Dingtools GBU-31 and GBU-32, the F-16C mod's GBU-32 and
+GBU-31(V)3, and United States Naval Aviation's GBU-31. They release from medium height and a
+distance of several miles.
+Formation Manager, MNO UI: drag the right edge of a heading to make the formation column
+wider, the right edge of a tile to make the tiles wider, and a tile's lower edge for one, two
+or three lines. The third line shows the unit's order, fuel, hull and weapons state and EMCON.
+Compact now goes round three sizes. At Full a fourth line counts the weapons left by kind and
+flags a unit that is empty; the tooltip has the same list. Each unit shows its bearing and
+distance from the unit selected on the map. Sort orders the list by name, type, fuel or under
+attack (rows can be dragged only in the list's own order), and Find filters by name.
+The see-through button now also works in windows moved out with R.A.T.S. Pop-Out Windows, the
+Formation Manager among them. WindowSeeThrough=0 takes the button away and leaves every window
+solid.
+Task Force campaigns: your commander has a face. Pick one of your navy's seven in the Service
+Record window before you confirm the commander, or click the picture later to change it.
+TaskForcePortraits=0 turns it off.
+Super Hornets, Growlers, the RAAF F/A-18F and the F-35C leave the game's light Hornet exhaust
+trail. They had the dark, sooty trail of the F-4 Phantom and the Mirage F1.
+GCO: the SH-60B that Modern US Navy renamed on 30 December has its year in the unit lists.
+
 MNO 1.2.19 | WHAT CHANGED (Runtime 1.30.0)
 Strike planner (Ctrl+F8): pick your ships and aircraft from a list, or right-click one and
 choose Add to strike. One plan can hold several targets and shows when each unit fires.

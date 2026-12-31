@@ -142,6 +142,7 @@ def hellfire_round():
 sys.path.insert(0, str(ROOT / "integration"))
 from common.a10c import fix_squadron_count, register_ir_head  # noqa: E402
 from common.ras import make_reloadable  # noqa: E402
+from common.exhaust import hornet_trail  # noqa: E402
 from common.redback import add_fit as add_redback  # noqa: E402
 
 MISSING = "usn_agm-84g"      # defined by nothing, anywhere
@@ -1041,6 +1042,8 @@ def main():
             (cdst.parent / sqsrc.name).write_text(sq, encoding="utf-8")
             extra = f", IR head registered, squadrons {was}->{defined}"
         cdst.parent.mkdir(parents=True, exist_ok=True)
+        if fname == "raaf_fa-18f.ini":
+            ct = hornet_trail(ct, fname)
         cdst.write_text(ct, encoding="utf-8")
         print(f"  aircraft/{fname}  SEST_REDBACK (donor {donor}){extra}")
         built += 1

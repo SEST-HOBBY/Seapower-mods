@@ -52,7 +52,7 @@ localisation file.
 
 | Mod | Change | SEST |
 |---|---|---|
-| Euromod - Modern US Navy (3390330875), v622 | `usn_lhd_wasp` and `_early`: commented circuit lines removed and one duplicate `ExitPosition` dropped (the same as its `Position`). `usn_mh-60r_p2`: `WeaponSystem1Default` moved below `Empty`, unchanged. | SEST Replenishment's two Wasp forks rebuild with the change. |
+| Euromod - Modern US Navy (3390330875), v622 | `usn_lhd_wasp` and `_early`: commented circuit lines removed and one duplicate `ExitPosition` dropped (the same as its `Position`). `usn_mh-60r_musn`: `WeaponSystem1Default` moved below `Empty`, unchanged. | SEST Replenishment's two Wasp forks rebuild with the change. |
 | Modern US Airbase (3592460366) | `airbase_us` gains frontal, side and bottom areas, KC-46A/KC-10A/KC-135 tanker squadrons, and a malformed `S-70B-2_Seahawk=Squadron1=5=5` line. | The 17 RAAF/RNZAF base forks take the three area lines only, because their air groups are SEST's own. The malformed line is not carried. |
 | U.S. Navy 2027 Capabilities (3606774881) | EA-18G, F/A-18E/F, F/A-18F Block III: EO camera views, ±70° pitch limits. MH-60R: AN/ALR-94 ESM and AN/ALQ-144 jammer, EO attack views, weapon stations 3/4 lowered by 0.0005, Mk 54 Mod 2 (`usn_mk54_2_air`) in place of `usn_mk54_air`. Ticonderoga VLS 2027: its alias file now spells out the base's general values. | Growler NGJ/MALICE's four Hornet forks, the Allied Fixes MH-60R (AGR-30 Redback pods retained) and Replenishment's Ticonderoga fork rebuild with the changes. |
 | F-35C Lightning II Alt. Loadouts (3607989779) | EO views, ±70° pitch limits. | SEST F-35C JATM's fork rebuilds with them. |

@@ -22,7 +22,7 @@ namespace Sest.UiFixes
         const string Ns = " xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'";
         const string DragData = "sest-formation-board";
         const int NewPerRefresh = 24;
-        const float CardWidth = 330, TileWidth = 150, SmallTileWidth = 116, DragDistance = 5;
+        const float CardWidth = 330, TileWidth = 150, SmallTileWidth = 116, FullTileWidth = 190, DragDistance = 5;
 
         const string HostXaml = "<Grid" + Ns + " Name='SestFormationBoardHost'><Grid Name='Board'>" +
             "<Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='*'/><RowDefinition Height='Auto'/></Grid.RowDefinitions>" +
@@ -39,6 +39,10 @@ namespace Sest.UiFixes
         const string FilterXaml = "<ToggleButton" + Ns + " Width='26' Height='20' Margin='1' Padding='0' Focusable='False'>" +
             "<Path Name='Glyph' Width='14' Height='14' Stretch='Uniform' StrokeThickness='1.2' HorizontalAlignment='Center' VerticalAlignment='Center' Stroke='{DynamicResource Brush.Foreground.Highlight}'/></ToggleButton>";
 
+        // The name search: a small box at the end of the tools, with a faint word in it while empty.
+        const string FindXaml = "<Grid" + Ns + " Width='84' Height='20' Margin='8,1,1,1'><TextBox Name='Box' Padding='4,0' FontSize='11' VerticalContentAlignment='Center' MaxLength='30'/>" +
+            "<TextBlock Name='Hint' Text='Find' FontSize='11' Margin='7,0,0,0' Opacity='0.5' VerticalAlignment='Center' IsHitTestVisible='False' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Grid>";
+
         const string ToolXaml = "<Button" + Ns + " Height='20' Margin='1' Padding='6,0' FontSize='11' Focusable='False'/>";
 
         const string CardXaml = "<Border" + Ns + " Margin='2' BorderThickness='1' BorderBrush='{DynamicResource Brush.Border.Normal}' Background='{DynamicResource Brush.Window.BackgroundDark}' AllowDrop='True' VerticalAlignment='Top'>" +
@@ -49,7 +53,8 @@ namespace Sest.UiFixes
             "<TextBlock Name='Summary' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/></StackPanel>" +
             "<StackPanel Grid.Column='3' Margin='6,1,4,1' VerticalAlignment='Center'><TextBlock Name='Motion' FontSize='11' HorizontalAlignment='Right' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
             "<StackPanel Orientation='Horizontal' HorizontalAlignment='Right'><TextBlock Name='State' FontSize='10' VerticalAlignment='Center' Foreground='{DynamicResource Brush.Foreground.Emphasis}'/>" +
-            "<Button Name='Control' Height='15' Padding='4,0' Margin='5,0,0,0' FontSize='10' Focusable='False' Visibility='Collapsed'/></StackPanel></StackPanel></Grid>" +
+            "<Button Name='Control' Height='15' Padding='4,0' Margin='5,0,0,0' FontSize='10' Focusable='False' Visibility='Collapsed'/></StackPanel></StackPanel>" +
+            "<Border Name='Wide' Grid.ColumnSpan='4' Width='5' HorizontalAlignment='Right' Background='Transparent' Cursor='SizeWE'><Rectangle Name='WideLine' Width='2' HorizontalAlignment='Right' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Foreground.Normal}'/></Border></Grid>" +
             "<WrapPanel Name='Tiles' Margin='1'/></StackPanel>" +
             "<Rectangle Name='Line' Height='3' VerticalAlignment='Top' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Background.DropOver}'/></Grid></Border>";
 
@@ -63,7 +68,16 @@ namespace Sest.UiFixes
             "<TextBlock Name='Class' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
             "<TextBlock Name='Motion' Grid.Column='1' FontSize='10' Margin='4,0,0,0' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Grid>" +
             "<Grid Height='2' Margin='0,1,0,1'><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='2'/><ColumnDefinition Width='*'/></Grid.ColumnDefinitions>" +
+            "<StackPanel Name='Extra' Visibility='Collapsed'><Grid><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
+            "<TextBlock Name='Order' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
+            "<TextBlock Name='Now' Grid.Column='1' FontSize='10' Margin='4,0,0,0' Foreground='{DynamicResource Brush.Foreground.Emphasis}'/></Grid>" +
+            "<Grid><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
+            "<TextBlock Name='Stores' FontSize='10' TextTrimming='CharacterEllipsis' Foreground='{DynamicResource Brush.Foreground.Normal}'/>" +
+            "<TextBlock Name='Away' Grid.Column='1' FontSize='10' Margin='4,0,0,0' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Grid></StackPanel>" +
             "<Rectangle Name='Fuel' HorizontalAlignment='Left' Width='0'/><Rectangle Name='Hull' Grid.Column='2' HorizontalAlignment='Left' Width='0'/></Grid></StackPanel>" +
+            // Edges to drag, seen only under the mouse: the right one for the width, the lower one for the lines.
+            "<Border Name='Wide' Width='5' HorizontalAlignment='Right' Background='Transparent' Cursor='SizeWE'><Rectangle Name='WideLine' Width='2' HorizontalAlignment='Right' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Foreground.Normal}'/></Border>" +
+            "<Border Name='Tall' Height='4' Margin='0,0,5,0' VerticalAlignment='Bottom' Background='Transparent' Cursor='SizeNS'><Rectangle Name='TallLine' Height='2' VerticalAlignment='Bottom' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Foreground.Normal}'/></Border>" +
             "<Rectangle Name='Line' Width='3' HorizontalAlignment='Left' IsHitTestVisible='False' Visibility='Collapsed' Fill='{DynamicResource Brush.Background.DropOver}'/></Grid></Border>";
 
         // Kept while a mission runs, whichever window shows them.
@@ -99,13 +113,17 @@ namespace Sest.UiFixes
         {
             internal ObjectBase Unit;
             internal Path Glyph, Leader;
-            internal TextBlock Title, Flag, Class, Motion;
+            internal TextBlock Title, Flag, Class, Motion, Order, Now, Stores, Away;
             internal Grid More;
+            internal StackPanel Extra;
             internal Shape Fuel, Hull;
             internal float Width = -1, FuelShare = -2, HullShare = -2;
             internal int Knots = int.MinValue, Height = int.MinValue, FuelLevel = -1, HullLevel = -1;
-            internal string Name, ClassName, Flags;
-            internal bool Leads, Small, Chosen, Threat, Join;
+            internal string Name, ClassName, Flags, OrderText, NowText, Left, StoresText, AwayText;
+            internal float NextStores;
+            internal bool Dry;
+            internal int Lines = 2;
+            internal bool Leads, Chosen, Threat, Join;
             internal BoardKind Kind;
             internal override IEnumerable<ObjectBase> Units { get { yield return Unit; } }
             protected override void Border(FormationBoardView view, bool join) { Join = join; Paint(view); }
@@ -170,7 +188,8 @@ namespace Sest.UiFixes
         readonly Dictionary<BoardKind, ToggleButton> filters = new Dictionary<BoardKind, ToggleButton>();
         readonly List<KeyValuePair<Button, Func<bool>>> actions = new List<KeyValuePair<Button, Func<bool>>>();
         readonly Dictionary<string, Geometry> glyphs = new Dictionary<string, Geometry>();
-        Button size, fold, fade;
+        Button size, fold, fade, sort;
+        TextBox find;
         Entry pressed, marked;
         Point pressedAt;
         Held held;
@@ -178,6 +197,7 @@ namespace Sest.UiFixes
         string statusText;
         float noticeUntil, nextScroll;
         int budget;
+        bool sorted; // Not the game's own order, or not all of it: rows are not moved by a drag.
         ObjectBase reveal; // Selected on the map, to be scrolled to.
 
         internal GameWindow Window { get { return window; } }
@@ -244,6 +264,7 @@ namespace Sest.UiFixes
         internal void Detach()
         {
             held = null; pressed = null;
+            Typing(false);
             if (solid != 100) body.SetResourceReference(Noesis.Border.BackgroundProperty, "Brush.Window.Background");
             if (outer != null) { outer.VerticalScrollBarVisibility = outerVertical; outer.HorizontalScrollBarVisibility = outerHorizontal; }
             if (!ReferenceEquals(frame.Content, host)) return;
@@ -319,7 +340,7 @@ namespace Sest.UiFixes
             Filter(BoardKind.Ships, "Ships", "Surface"); Filter(BoardKind.Submarines, "Submarines", "Submarine");
             Filter(BoardKind.Aircraft, "Aircraft", "Air"); Filter(BoardKind.Helicopters, "Helicopters", "Helicopter");
             Filter(BoardKind.Ground, "Ground units", "MobileUnit"); Filter(BoardKind.Bases, "Bases", "Airbase");
-            size = Tool("Compact", "Small tiles with names only, or tiles with class, speed and height", null, () =>
+            size = Tool("Compact", "Tiles with the name only, with class, speed and height, or with order, fuel and weapons too. The lower edge of a tile can be dragged for the same", null, () =>
             {
                 FormationBoard.Settings.ToggleSize(); FormationBoard.SaveSettings();
             });
@@ -330,6 +351,10 @@ namespace Sest.UiFixes
                 if (any) closed.UnionWith(cards.Keys);
             });
             size.Margin = new Thickness(8, 1, 1, 1);
+            sort = Tool("Sort: list", "The order of the list: your own (drag to change it), by name, by type, the lowest fuel first, or those under attack first", null, () =>
+            {
+                FormationBoard.Settings.NextSort(); FormationBoard.SaveSettings();
+            });
             if (body != null)
             {
                 fade = Tool("Solid", "How much of the map shows through this window. Click: more, right click: less", null, () =>
@@ -358,6 +383,35 @@ namespace Sest.UiFixes
                 var units = Chosen(); bool quiet = !units.All(BoardUnit.Emcon);
                 foreach (var unit in units) unit.setEMCON(quiet);
             });
+            MakeFind();
+        }
+
+        // While the box has the keyboard the game's own keys are off, as with
+        // the game's text boxes. Esc empties it, Enter gives the keyboard back.
+        void MakeFind()
+        {
+            var frame = Parse<Grid>(FindXaml);
+            find = Part<TextBox>(frame, "Box"); var hint = Part<TextBlock>(frame, "Hint");
+            frame.ToolTip = "Show only units and formations with this in their name or class. Esc: all again";
+            find.TextChanged += (s, e) => { hint.Visibility = string.IsNullOrEmpty(find.Text) ? Visibility.Visible : Visibility.Collapsed; FormationBoard.Ask(() => { }); };
+            find.GotKeyboardFocus += (s, e) => Typing(true);
+            find.LostKeyboardFocus += (s, e) => Typing(false);
+            find.PreviewKeyDown += (s, e) =>
+            {
+                if (e.Key != Key.Escape && e.Key != Key.Return) return;
+                e.Handled = true;
+                if (e.Key == Key.Escape) find.Text = "";
+                find.Keyboard?.ClearFocus();
+            };
+            tools.Children.Add(frame);
+        }
+
+        void Typing(bool on)
+        {
+            if (!Singleton<InputHandler>.InstanceExists()) return;
+            var input = Singleton<InputHandler>.Instance;
+            if (on) { input.typingActive = true; input.typingElement = find; }
+            else if (ReferenceEquals(input.typingElement, find)) { input.typingActive = false; input.typingElement = null; }
         }
 
         Button Weapons(string label, string tip, ObjectBase.WeaponStatus wanted)
@@ -426,10 +480,12 @@ namespace Sest.UiFixes
             var settings = FormationBoard.Settings;
             float available = scroll.ViewportWidth > 0 ? scroll.ViewportWidth : scroll.ActualWidth;
             if (!(available > 0)) return false; // Laid out on the next frame.
-            float cardWidth = FormationBoardRules.Column(available, CardWidth) - 4;
-            float wanted = settings.Compact ? SmallTileWidth : TileWidth;
-            float inCard = FormationBoardRules.Column(cardWidth - 4, wanted) - 2, alone = FormationBoardRules.Column(available, wanted) - 2;
+            float cardWidth = FormationBoardRules.Sized(available, CardWidth, settings.CardWidth) - 4;
+            float wanted = settings.Lines == 1 ? SmallTileWidth : settings.Lines == 3 ? FullTileWidth : TileWidth;
+            float inCard = FormationBoardRules.Sized(cardWidth - 4, wanted, settings.TileWidth) - 2, alone = FormationBoardRules.Sized(available, wanted, settings.TileWidth) - 2;
 
+            string typed = (find.Text ?? "").Trim(); bool finding = typed.Length > 0;
+            var keys = new List<BoardRow>();
             var rows = new List<UIElement>(); var inside = new List<KeyValuePair<Card, List<UIElement>>>();
             var units = new HashSet<ObjectBase>(); var formations = new HashSet<UnitFormation>();
             foreach (object row in main.FormationManager.AllUnits)
@@ -443,16 +499,20 @@ namespace Sest.UiFixes
                     formations.Add(formation); units.UnionWith(members);
                     var kind = BoardUnit.Kind(leader);
                     if (!settings.Shows(kind)) continue;
+                    // A formation found by its own name shows all its units, otherwise those found.
+                    bool whole = !finding || FormationBoardRules.Matches(typed, Name(formation, leader));
+                    if (!whole && !members.Any(u => FormationBoardRules.Matches(typed, BoardUnit.Name(u), u.ClassName))) continue;
                     var card = CardFor(formation);
                     if (card == null) continue;
                     card.Members = members;
-                    bool open = !closed.Contains(formation);
+                    bool open = finding || !closed.Contains(formation);
                     Show(card, leader, kind, cardWidth, open);
                     var content = new List<UIElement>();
                     if (open)
                         foreach (var station in formation.Stations)
                         {
                             if (station == null || !BoardUnit.Alive(station.UnitObject)) continue;
+                            if (!whole && !FormationBoardRules.Matches(typed, BoardUnit.Name(station.UnitObject), station.UnitObject.ClassName)) continue;
                             var tile = TileFor(station.UnitObject);
                             if (tile == null) continue;
                             tile.Row = null;
@@ -461,18 +521,29 @@ namespace Sest.UiFixes
                         }
                     inside.Add(new KeyValuePair<Card, List<UIElement>>(card, content));
                     rows.Add(card.Root);
+                    keys.Add(new BoardRow { Name = Name(formation, leader), Kind = (int)kind, Type = leader.ClassName, Fuel = members.Select(BoardUnit.Fuel).Where(f => f >= 0).DefaultIfEmpty(-1).Min(), Threat = members.Any(BoardUnit.Threatened) });
                 }
                 else if (row is ObjectBase single && BoardUnit.StandsAlone(single))
                 {
                     units.Add(single);
                     if (!settings.Shows(BoardUnit.Kind(single))) continue;
+                    if (finding && !FormationBoardRules.Matches(typed, BoardUnit.Name(single), single.ClassName)) continue;
                     var tile = TileFor(single);
                     if (tile == null) continue;
                     tile.Row = single;
                     Show(tile, alone, false, false);
                     rows.Add(tile.Root);
+                    keys.Add(new BoardRow { Name = BoardUnit.Name(single), Kind = (int)tile.Kind, Type = single.ClassName, Fuel = BoardUnit.Fuel(single), Threat = BoardUnit.Threatened(single) });
                 }
             }
+            if (settings.Sort != BoardSort.List)
+            {
+                // A stable sort: equal rows keep the game's order.
+                var order = Enumerable.Range(0, rows.Count).ToList();
+                order.Sort((a, b) => { int by = FormationBoardRules.Compare(keys[a], keys[b], settings.Sort); return by != 0 ? by : a.CompareTo(b); });
+                rows = order.Select(i => rows[i]).ToList();
+            }
+            sorted = settings.Sort != BoardSort.List || finding;
             selected.IntersectWith(units); closed.IntersectWith(formations);
             foreach (var gone in cards.Keys.Where(f => !formations.Contains(f)).ToList()) { Take(cards[gone].Tiles, cards[gone].Shown, new List<UIElement>()); cards.Remove(gone); }
             // Out of the old places first: a unit that changed formation cannot
@@ -575,13 +646,13 @@ namespace Sest.UiFixes
         {
             foreach (var pair in filters)
                 if (pair.Value.IsChecked != settings.Shows(pair.Key)) pair.Value.IsChecked = settings.Shows(pair.Key);
-            Label(size, settings.Compact ? "Detail" : "Compact");
+            Label(size, settings.Lines == 2 ? "Compact" : settings.Lines == 1 ? "Full" : "Detail");
             if (fade != null)
             {
                 Label(fade, settings.Background == 100 ? "Solid" : "Solid " + settings.Background + " %");
-                fade.IsEnabled = !FormationBoard.Popped;
-                Background(FormationBoard.Popped ? 100 : settings.Background);
+                Background(settings.Background);
             }
+            Label(sort, "Sort: " + (settings.Sort == BoardSort.Threat ? "attacked" : settings.Sort.ToString().ToLowerInvariant()));
             Label(fold, cards.Count > 0 && cards.Keys.All(closed.Contains) ? "Unfold all" : "Fold all");
             foreach (var pair in actions) { bool can = pair.Value(); if (pair.Key.IsEnabled != can) pair.Key.IsEnabled = can; }
         }
@@ -600,11 +671,22 @@ namespace Sest.UiFixes
             {
                 Unit = unit, Root = root, Sideways = true, Line = Part<Rectangle>(root, "Line"), Glyph = Part<Path>(root, "Glyph"), Leader = Part<Path>(root, "Leader"),
                 Title = Part<TextBlock>(root, "Title"), Flag = Part<TextBlock>(root, "Flag"), Class = Part<TextBlock>(root, "Class"), Motion = Part<TextBlock>(root, "Motion"),
-                More = Part<Grid>(root, "More"), Fuel = Part<Rectangle>(root, "Fuel"), Hull = Part<Rectangle>(root, "Hull"), Kind = BoardUnit.Kind(unit)
+                More = Part<Grid>(root, "More"), Extra = Part<StackPanel>(root, "Extra"), Order = Part<TextBlock>(root, "Order"), Now = Part<TextBlock>(root, "Now"), Stores = Part<TextBlock>(root, "Stores"), Away = Part<TextBlock>(root, "Away"), Fuel = Part<Rectangle>(root, "Fuel"), Hull = Part<Rectangle>(root, "Hull"), Kind = BoardUnit.Kind(unit)
             };
             var shape = Glyph(tile.Kind, unit);
             if (shape != null) tile.Glyph.Data = shape;
             Wire(tile, root, () => Select(tile.Unit), () => main.OpenContextMenuCommand.Execute(tile.Unit));
+            Edge(root, "Wide", false, () => tile.Width + 2, (from, by) =>
+            {
+                FormationBoard.Settings.SetTileWidth(from + by);
+                Notice("Unit tiles " + FormationBoard.Settings.TileWidth + " wide. Double-click the edge: as many as fit");
+            }, () => FormationBoard.Settings.SetTileWidth(0));
+            Edge(root, "Tall", true, () => FormationBoard.Settings.Lines, (from, by) =>
+            {
+                FormationBoard.Settings.SetLines(FormationBoardRules.Lines((int)from, by));
+                int lines = FormationBoard.Settings.Lines;
+                Notice(lines == 1 ? "Tiles with the name only" : lines == 2 ? "Tiles with class, speed and height" : "Tiles with order, fuel and weapons too");
+            }, () => FormationBoard.Settings.SetLines(2));
             // The full reading is written when the mouse comes over the tile.
             root.MouseEnter += (s, e) => { if (held == null) root.ToolTip = Reading(tile.Unit); };
             tiles[unit] = tile; tile.Paint(this);
@@ -613,14 +695,25 @@ namespace Sest.UiFixes
 
         void Show(Tile tile, float width, bool leads, bool apart)
         {
-            var unit = tile.Unit; bool small = FormationBoard.Settings.Compact;
+            var unit = tile.Unit; int lines = FormationBoard.Settings.Lines; bool small = lines == 1;
             if (tile.Width != width) { tile.Width = width; tile.Root.Width = width; tile.FuelShare = tile.HullShare = -2; }
-            if (tile.Small != small) { tile.Small = small; tile.More.Visibility = small ? Visibility.Collapsed : Visibility.Visible; }
+            if (tile.Lines != lines)
+            {
+                tile.Lines = lines; tile.More.Visibility = small ? Visibility.Collapsed : Visibility.Visible;
+                tile.Extra.Visibility = lines == 3 ? Visibility.Visible : Visibility.Collapsed;
+            }
             string name = BoardUnit.Name(unit);
             if (tile.Name != name) { tile.Name = name; tile.Title.Text = name; }
             if (tile.Leads != leads) { tile.Leads = leads; tile.Leader.Visibility = leads ? Visibility.Visible : Visibility.Collapsed; }
             bool threat = BoardUnit.Threatened(unit), picked = selected.Contains(unit);
-            string flags = threat ? "!" : apart ? "apart" : "";
+            if (Time.unscaledTime >= tile.NextStores)
+            {
+                // Counted now and then: a count changes with a shot, not with a frame.
+                tile.NextStores = Time.unscaledTime + 2;
+                var left = BoardUnit.Stores(unit);
+                tile.Left = FormationBoardRules.Stores(left); tile.Dry = left.Count > 0 && tile.Left == "";
+            }
+            string flags = threat ? "!" : tile.Dry ? "empty" : apart ? "apart" : "";
             if (tile.Flags != flags) { tile.Flags = flags; tile.Flag.Text = flags; }
             if (tile.Threat != threat || tile.Chosen != picked) { tile.Threat = threat; tile.Chosen = picked; tile.Paint(this); }
             if (!small)
@@ -636,6 +729,18 @@ namespace Sest.UiFixes
                 }
             }
             float fuel = Step(BoardUnit.Fuel(unit)), hull = Step(BoardUnit.Integrity(unit));
+            if (lines == 3)
+            {
+                string order = BoardUnit.OrderText(unit);
+                if (tile.OrderText != order) { tile.OrderText = order; tile.Order.Text = order; }
+                string now = FormationBoardRules.Joined(fuel < 0 ? "" : "Fuel " + FormationBoardRules.Percent(fuel), hull < 0 || hull >= 1 ? "" : "Hull " + FormationBoardRules.Percent(hull),
+                    tile.Kind == BoardKind.Bases ? "" : Weapons(unit), BoardUnit.Emcon(unit) ? "EMCON" : "");
+                if (tile.NowText != now) { tile.NowText = now; tile.Now.Text = now; }
+                string stores = tile.Dry ? "No weapons left" : tile.Left ?? "";
+                if (tile.StoresText != stores) { tile.StoresText = stores; tile.Stores.Text = stores; }
+                string away = BoardUnit.Away(follow.Current, unit);
+                if (tile.AwayText != away) { tile.AwayText = away; tile.Away.Text = away; }
+            }
             float bar = Math.Max(0, (width - 10) / 2);
             if (tile.FuelShare != fuel) { tile.FuelShare = fuel; Bar(tile.Fuel, fuel, bar, ref tile.FuelLevel, plain); }
             // An undamaged unit shows no second bar.
@@ -670,6 +775,10 @@ namespace Sest.UiFixes
             lines.Add(FormationBoardRules.Joined(fuel < 0 ? "" : "Fuel " + FormationBoardRules.Percent(fuel), hull < 0 ? "" : "Integrity " + FormationBoardRules.Percent(hull)));
             lines.Add(FormationBoardRules.Joined("Weapons " + Weapons(unit).ToLowerInvariant(), BoardUnit.Emcon(unit) ? "EMCON" : "",
                 BoardUnit.Threatened(unit) ? "Under attack" : ""));
+            var left = BoardUnit.Stores(unit); string stores = FormationBoardRules.Stores(left);
+            lines.Add(left.Count == 0 ? "" : stores == "" ? "No weapons left" : "Weapons left: " + stores);
+            string away = BoardUnit.Away(follow.Current, unit);
+            if (away != "") lines.Add("From " + BoardUnit.Name(follow.Current) + ": " + away);
             return string.Join("\n", lines.Where(l => !string.IsNullOrEmpty(l)));
         }
 
@@ -687,6 +796,11 @@ namespace Sest.UiFixes
                 Title = Part<TextBlock>(root, "Title"), Summary = Part<TextBlock>(root, "Summary"), Motion = Part<TextBlock>(root, "Motion"),
                 State = Part<TextBlock>(root, "State"), Control = Part<Button>(root, "Control"), Tiles = Part<WrapPanel>(root, "Tiles"), Head = Part<Grid>(root, "Head")
             };
+            Edge(root, "Wide", false, () => card.Width + 4, (from, by) =>
+            {
+                FormationBoard.Settings.SetCardWidth(from + by);
+                Notice("Formations " + FormationBoard.Settings.CardWidth + " wide. Double-click the edge: as many as fit");
+            }, () => FormationBoard.Settings.SetCardWidth(0));
             Wire(card, Part<Grid>(root, "Head"), () => Select(formation.LeaderStation?.UnitObject),
                 () => { if (!formation._isDisbanded) main.OpenContextMenuCommand.Execute(formation); });
             Part<Border>(root, "Open").MouseLeftButtonDown += (s, e) => { FormationBoard.Ask(() => { if (!closed.Remove(formation)) closed.Add(formation); }); e.Handled = true; };
@@ -742,6 +856,39 @@ namespace Sest.UiFixes
         }
 
         // ---- Mouse -------------------------------------------------------
+
+        // An edge to drag. It takes the mouse before the tile or heading under
+        // it does, so a drag here never moves a unit. tall: up and down.
+        void Edge(FrameworkElement root, string name, bool tall, Func<float> now, Action<float, float> moved, Action usual)
+        {
+            var edge = Part<Border>(root, name); var line = Part<Rectangle>(root, name + "Line");
+            float from = 0; Point start = new Point(0, 0);
+            edge.MouseEnter += (s, e) => { if (held == null) line.Visibility = Visibility.Visible; };
+            edge.MouseLeave += (s, e) => { if (!edge.IsMouseCaptured) line.Visibility = Visibility.Collapsed; };
+            edge.MouseLeftButtonDown += (s, e) =>
+            {
+                e.Handled = true; pressed = null;
+                if (e.ClickCount == 2) { FormationBoard.Ask(() => { usual(); FormationBoard.SaveSettings(); noticeUntil = 0; }); return; }
+                from = now(); start = e.GetPosition(host);
+                edge.CaptureMouse();
+            };
+            edge.MouseMove += (s, e) =>
+            {
+                if (!edge.IsMouseCaptured) return;
+                e.Handled = true;
+                if (e.LeftButton != MouseButtonState.Pressed) { edge.ReleaseMouseCapture(); return; }
+                var at = e.GetPosition(host); float by = tall ? at.Y - start.Y : at.X - start.X, began = from;
+                FormationBoard.Ask(() => moved(began, by));
+            };
+            edge.MouseLeftButtonUp += (s, e) =>
+            {
+                e.Handled = true;
+                if (!edge.IsMouseCaptured) return;
+                edge.ReleaseMouseCapture();
+                if (!edge.IsMouseOver) line.Visibility = Visibility.Collapsed;
+                FormationBoard.Ask(FormationBoard.SaveSettings);
+            };
+        }
 
         void Wire(Entry entry, FrameworkElement grip, Action go, Action menu)
         {
@@ -838,7 +985,7 @@ namespace Sest.UiFixes
             object target = Target(entry);
             if (target == null) return FormationBoardRules.OnEmpty(Facts(held, null));
             // Only an entry of the list itself has edges, not a unit inside a card.
-            if (held.Row != null && ReferenceEquals(entry.Row, target))
+            if (!sorted && held.Row != null && ReferenceEquals(entry.Row, target))
             {
                 var at = e.GetPosition(entry.Root);
                 zone = entry.Sideways ? FormationBoardRules.Zone(at.X, entry.Root.ActualWidth, true) : FormationBoardRules.Zone(at.Y, entry.Root.ActualHeight, true);

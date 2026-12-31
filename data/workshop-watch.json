@@ -5783,7 +5783,7 @@
    "unit": "dts_gbu-31",
    "supplier": "3760871384",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/dts_b-52h.ini",
     "aircraft/usaf_b-1b_dts.ini"
@@ -5793,9 +5793,10 @@
    "unit": "dts_gbu-32",
    "supplier": "3760871384",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-15ex_SEII.ini"
+    "aircraft/usaf_f-15ex_SEII.ini",
+    "ammunition_overwrite/dts_gbu-32_SEST_stat.ini"
    ]
   },
   "ammunition/dts_gbu-39_quad": {
@@ -5984,9 +5985,10 @@
    "unit": "f16_gbu-32",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "ammunition_overwrite/f16_gbu-32_SEST_stat.ini"
    ]
   },
   "ammunition/f16_gbu-39_quad": {
@@ -7868,9 +7870,10 @@
    "unit": "us_gbu-31v3",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "aircraft/usaf_f-16cm-bl52d.ini"
+    "aircraft/usaf_f-16cm-bl52d.ini",
+    "ammunition_overwrite/us_gbu-31v3_SEST_stat.ini"
    ]
   },
   "ammunition/usa_agm-114b_misaka": {
@@ -8753,6 +8756,15 @@
    "examples": [
     "aircraft/raf_f-35b.ini",
     "aircraft/rok_kf21_blk2.ini"
+   ]
+  },
+  "ammunition/usn_gbu-31": {
+   "unit": "usn_gbu-31",
+   "supplier": "3430135740",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usn_gbu-31_SEST_stat.ini"
    ]
   },
   "ammunition/usn_gbu-31_10": {
@@ -19501,8 +19513,8 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usn_mh-60r_p2": {
-   "unit": "usn_mh-60r_p2",
+  "aircraft/usn_mh-60r_musn": {
+   "unit": "usn_mh-60r_musn",
    "supplier": "3390330875",
    "mno_copy": false,
    "uses": 1,
@@ -19611,8 +19623,8 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/usn_sh-60b_y2k": {
-   "unit": "usn_sh-60b_y2k",
+  "aircraft/usn_sh-60b_musn": {
+   "unit": "usn_sh-60b_musn",
    "supplier": "3390330875",
    "mno_copy": false,
    "uses": 1,
@@ -21411,8 +21423,8 @@
  },
  "stats": {
   "required_items": 213,
-  "units_named": 3750,
-  "units_from_required_items": 2129,
+  "units_named": 3751,
+  "units_from_required_items": 2130,
   "names_that_are_not_units": 212,
   "suppliers": 192
  },

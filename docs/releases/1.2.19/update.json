@@ -1,5 +1,5 @@
 {
-  "_comment": "MNO 1.2.19 as an update of the published MNO 1.2.18 Workshop item 3849057685. files: the 12 files 1.2.19 writes, with their SHA-256; none is new and none is removed. baseline: the 1.2.18 bytes of the ones it replaces.",
+  "_comment": "MNO 1.2.19 with hotfix 1 as an update of the published MNO 1.2.18 Workshop item 3849057685. files: the 12 files 1.2.19 writes and the 6 files hotfix 1 writes (Modern US Navy's SH-60B is now usn_sh-60b_musn), with their SHA-256; none is new and none is removed. baseline: the 1.2.18 bytes of the ones they replace.",
   "format": 4,
   "release": "1.2.19",
   "item": "3849057685",
@@ -14,6 +14,14 @@
       "sha256": "c8ff0fbb0090ba4129c8bb6ab33e3c11a603e810c20bd5fb9c8094dea3f1bd23"
     },
     {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "eb274454c2e6a25cc80ed3a5bc0c588e004ade2c51ac8724c92f6c74b89de431"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "73366a8a64d1f7ba390c797307d71f9d6ebb5afbb1e60dfe43c25e1426c61489"
+    },
+    {
       "path": "LOAD-ORDER.txt",
       "sha256": "3e40689beb2ed0d3c3fcf7d71af4472f2a84559922166b13b4acee93f2e8980c"
     },
@@ -26,8 +34,20 @@
       "sha256": "e73e2aa25ca564a1ca523337ab2779c3dcd553b81cf3f66bc764696bce691ea3"
     },
     {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "45da18bf2904a45ea3147289516fe9a5c2d1fea5b8ecffd1479616147e4191d2"
+    },
+    {
       "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
       "sha256": "ee8c6b3f7d6e0b1a613267d2f8f32f45b1accd83fc13ade2a967c7230c3976e3"
+    },
+    {
+      "path": "gco_briefing/manifest.json",
+      "sha256": "9b40683ace2e8bcde00cac43bd307063a9b45b3bd2b5b3a38227f4a08f3c9c85"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "c9c96e23145d9aebd5e52b931dfaa96e2e6c7d7687b6d6d7fa8281b01623daf5"
     },
     {
       "path": "plugins/README.txt",
@@ -52,6 +72,10 @@
     {
       "path": "plugins/sest_runtime.ini",
       "sha256": "ccb40ba5123124650f2d1ede3258aaca6c68415de83c48315759d4f683bca7af"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "151c520d6e1636e1c53aefb0ea8e6a0f5b41d4c6c35ee8ce87f15eb74a09a1e6"
     }
   ],
   "delete": [],
@@ -63,6 +87,14 @@
     {
       "path": "DISTRIBUTION-SCOPE.txt",
       "sha256": "5109f9ab84627cb35cbe091da5b45ac5f0e3f7499afdb4f1b8e2c5ddc0231055"
+    },
+    {
+      "path": "Gallery/encyclopedia.js",
+      "sha256": "c735722a215cb309aac47e006615e3f7e8a6d9c3090d6b69bacc5cd44d25724b"
+    },
+    {
+      "path": "Gallery/specs.js",
+      "sha256": "efeab178a7b5823b4d90140eb8c3cb8febf4dba00d85a52100a89c45840a4e40"
     },
     {
       "path": "LOAD-ORDER.txt",
@@ -77,8 +109,20 @@
       "sha256": "cfb234acb4c56fe0c4ef6d66df48643f819d1764e8b8ecfa479485fc9ce8956c"
     },
     {
+      "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+      "sha256": "0c35abe7a5d35b12d069e1729dbbcdbf4b17d4ffd5f11a30cf4a9e7eb5257065"
+    },
+    {
       "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
       "sha256": "ddbcb1cee58184fb3cd4e342ef3598c1b25336473fbe0c020ed199e616f7d0e8"
+    },
+    {
+      "path": "gco_briefing/manifest.json",
+      "sha256": "190144416533bab2a67c1e7cfe8d0005a9d2d2af8c9f8463704faea0bd740329"
+    },
+    {
+      "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+      "sha256": "5d9aa0ac95ca769e557b7ef30b34fd58886bdcab85d93a4bfb9653718ccf33b3"
     },
     {
       "path": "plugins/README.txt",
@@ -103,6 +147,10 @@
     {
       "path": "plugins/sest_runtime.ini",
       "sha256": "28d40a9ae28c4657d8f49d58dd2510a538bc635b6abaf0fe90ef53414a35c61a"
+    },
+    {
+      "path": "systems/sest_aircraft_costs.ini",
+      "sha256": "3f31984560dfff23f38a7b7837b9a6e760b5635a7ad4805bbf2afff403ece155"
     }
   ]
 }

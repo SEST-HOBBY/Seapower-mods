@@ -1,0 +1,627 @@
+{
+ "_comment": "MNO 1.2.20 as an update of the published MNO 1.2.19 (with hotfix 1) Workshop item 3849057685. files: what 1.2.20 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.19 bytes of the ones replaced or removed.",
+ "format": 4,
+ "release": "1.2.20",
+ "item": "3849057685",
+ "over": "1.2.19",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "c9f7accbba8ac896ed517bf511af7db8faf2d985b36a1d8bdf5af7f6cc494318"
+  },
+  {
+   "path": "CROSS-DECK.txt",
+   "sha256": "839c9c422994a98661d6efcd672755ded5aa81e83ff31afa1e8f4c20b596a1f7"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "8ffe171bc04de1e8e1a7f3b0e2c1f3847000cb2d779df2c7d960e807b9245cb1"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "cc612df4fff9daafc8b5b884bf45f97cf4a3ad4ef82043a75fbf8f5ac4e738d6"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "bff95b35ee3bb89e295278ee2331684109fec932606ef053509a7ff4264628a4"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "0b90c318cd7eeab9e7f6311532afad772a80f009942a5a4bdd40ee543124b69a"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "34b9cb781fecc039011112efd20218bfdaf6cdeee87b2197f3a1cb23dc499e80"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "cca9c24d21ae43c3a79040eeee8fe5ecf117fb19e5c1e43d61258d2280f10d56"
+  },
+  {
+   "path": "aircraft/raaf_fa-18f.ini",
+   "sha256": "b697dffad17b3554a28b48b62be1d645499dab1c19ce75a7dc1499d234ec4c6b"
+  },
+  {
+   "path": "aircraft/usn_ea-18g.ini",
+   "sha256": "b67cf4d9e102a663cdac9746d6fc1e2768a302ae3309ff517726c132b43907d3"
+  },
+  {
+   "path": "aircraft/usn_ea-18g_2020.ini",
+   "sha256": "32a47bfd88a107fde987b4589ba562850812f98419087d4da14aea2e4f76fdfa"
+  },
+  {
+   "path": "aircraft/usn_f-35c.ini",
+   "sha256": "18b2e608e65dbc05b453575917f3b393e1f62b03a7c31d78262a9813ec0173eb"
+  },
+  {
+   "path": "aircraft/usn_fa-18e.ini",
+   "sha256": "40064c76900f392890639ebaf589cdbc5d0db0f431ab719b873b5531b49eca80"
+  },
+  {
+   "path": "aircraft/usn_fa-18e_blk3.ini",
+   "sha256": "2002cd6a522354fe7b2812339d00b65d35bfeca996d93b5732f32b312d759bbd"
+  },
+  {
+   "path": "aircraft/usn_fa-18f.ini",
+   "sha256": "dcee34b350c082b290c4be812d6a52fa7109e54ef329dbee56106ae049981b4d"
+  },
+  {
+   "path": "aircraft/usn_fa-18f_blk3.ini",
+   "sha256": "64e2be5c6776d5f367eb631575622f3c15bc465ee38a69ad8c355f7a16a8db8c"
+  },
+  {
+   "path": "ammunition_overwrite/dts_gbu-31_SEST_stat.ini",
+   "sha256": "b1daeee8523c7b9c1cb52ff741076bc55121ac5ac7cb4c68713873b110e96a40"
+  },
+  {
+   "path": "ammunition_overwrite/dts_gbu-32_SEST_stat.ini",
+   "sha256": "8d8bf331a1a5a31b3c2465b347d0bc73972d778061355c1a12534d6fcccca9d2"
+  },
+  {
+   "path": "ammunition_overwrite/f16_gbu-32_SEST_stat.ini",
+   "sha256": "efe9f6a8f7997f6c32b1bf88a0081d2674400b2db5fe120bb59fdeca09e1808f"
+  },
+  {
+   "path": "ammunition_overwrite/us_gbu-31v3_SEST_stat.ini",
+   "sha256": "34e6f314b29dc4d19826fd7d8067fe330fadc3ff7bac1e2efed01d6a743bc488"
+  },
+  {
+   "path": "ammunition_overwrite/usn_gbu-31_SEST_stat.ini",
+   "sha256": "726191c883cf1217f0aa4e98334050ba95f5fb07a26d23b463cf2e8f03859b93"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "02341711bb5479e0b18615dadfe7ceab0c3a719b2a26540ab21e46897fc19585"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "9f1245a1b867dd2797f5618922d623ce2a0e5a0c43a93761317a1dc08198dd3f"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "6e09618266b56de074495ab80d808633acd1be8b63eaba3bd06ab7c335a129e7"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "96fb6b0c0dd8690bc04bc43fec150887f50d0f66aeed5b474907ac04aa9963c6"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "25118a54cb0562b9acf442d6c7dc05f9e822efa6fea5667e4c2d866c82b8aefc"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "866e4983579b57d3c598d29fafdaa45b8bdeaef71ab531f828a8cf9c629617ff"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "7a41f86cf636e263d08f1ec5db25820e710c4ee9d2bac8d10c604bee4de01320"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "279c3128bb99594f94f82e5e755f8b149cdbc30acb9482af847897070363881a"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "26e74bb056829c9e1347f7a6fe4fca00cf58af0be89333fa70a4071f66de624d"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "ef07a2ef97333b9988bcfa15ea78438b63f27dfeeaa36091791ad099140bc364"
+  },
+  {
+   "path": "systems/sest_aircraft_own_costs.ini",
+   "sha256": "9c4a2ee0736f410e21bb9e458181df977505056c1639d416c39beca8320f1462"
+  },
+  {
+   "path": "ui/profiles/usn_mh-60r_musn.png",
+   "sha256": "4277f27fa22c38517575b6670caf9791cab52a3d546672395cb15bf653e2c016"
+  },
+  {
+   "path": "ui/profiles/usn_sh-60b_musn.png",
+   "sha256": "7b2710a280e3c62e0e3adcc6d2f8187919efe563c94ac12ddb5955f273b54fab"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_principe_asturias_CrossDeck_SEST.ini",
+   "sha256": "a897bc28dc62dee1f65eebc73b7a50c639a928de39357e6ff69e5f09df2a98ec"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_alvaro_bazan_CrossDeck_SEST.ini",
+   "sha256": "44c8a55a081f315ae42e3671849c3b92de7bd7de3a99a5f186905aa126458a45"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_bonifaz_CrossDeck_SEST.ini",
+   "sha256": "5509f4b8d410fedaaa54e789b754604b8b7fe125eda484a10825db08f2e5a4d5"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_santa_maria_CrossDeck_SEST.ini",
+   "sha256": "1f1ec54afe34488ce19b82386347e4afa404f5fcb54fe24f3491c31b2e739c58"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_santa_maria_late_CrossDeck_SEST.ini",
+   "sha256": "291947549c8885e9ebd84c42d491b9a1ab05badb16eb77aa0c18d135829e31d9"
+  },
+  {
+   "path": "vessels_overwrite/ae_lhd_juan_carlos_CrossDeck_SEST.ini",
+   "sha256": "627b994ccdd8325b6e4815b76f2b464b49635f50a2b68060564dec778b82859b"
+  },
+  {
+   "path": "vessels_overwrite/ae_lpd_galicia_CrossDeck_SEST.ini",
+   "sha256": "184797a09c9cd1115390594933c26319ec3ffc666fabfbefcba64680a544f6d9"
+  },
+  {
+   "path": "vessels_overwrite/ae_opv_meteoro_CrossDeck_SEST.ini",
+   "sha256": "ae4b7d6426b3ffc76b6d8d4b5d780fef1d7ea5f6a6f787b45fcf62a32bfb37e2"
+  },
+  {
+   "path": "vessels_overwrite/hdms_absalon_CrossDeck_SEST.ini",
+   "sha256": "07c2351cb21cc7e40b1cdd7f7a19ed5c600228cdbed8a8f7b053228b883d0cc8"
+  },
+  {
+   "path": "vessels_overwrite/hdms_iver_huitfeldt_CrossDeck_SEST.ini",
+   "sha256": "bdd0ab53c8e86361ac1f29955bfc07e7c822de94e6c0958ba2ab1cf140aca964"
+  },
+  {
+   "path": "vessels_overwrite/hdms_iver_huitfeldt_mlu_CrossDeck_SEST.ini",
+   "sha256": "0bd38602b232d6629e614c8e2f48895d5e9584c92b578204f70982256a042b38"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_akizuki_CrossDeck_SEST.ini",
+   "sha256": "d037ae0989666a512c613d4fd91da3312ea078406ea8238132f38856d2da4338"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_aoe_mashu_CrossDeck_SEST.ini",
+   "sha256": "71067d5d987350b565848fbfcbb56369cf0e46aefe742af7fe2892e26b462b54"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_cg_asev_CrossDeck_SEST.ini",
+   "sha256": "1f78521bd59e36db0ba2e2269f491d85fe037ecf36073c5e5c9765d113a1e282"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_dd_akizuki_CrossDeck_SEST.ini",
+   "sha256": "792969b1562e0e743cf9beacc251ebfb0a40da302d6c57cf90691acff1d2b2d5"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_dd_asahi_CrossDeck_SEST.ini",
+   "sha256": "801e4c120448ed185ee529ba7a156f0c419105d4f5cf04325faee8fac328fbf8"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddg_atago_CrossDeck_SEST.ini",
+   "sha256": "44a788dd628763dd1692ea822ac00553cf3358c2837b95023a0a5f90b84c88b3"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddg_maya_CrossDeck_SEST.ini",
+   "sha256": "90d59a7db54b26df4c22d1678cbd42dce19a77f76a0b8d85b3eea7f0b9050313"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddh_hyuga_CrossDeck_SEST.ini",
+   "sha256": "0d30513de43220cc6b7425f1a9438a95cd949fe70a3889e73a664cba048512f0"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddh_ise_CrossDeck_SEST.ini",
+   "sha256": "d7ed9314b6d1ca5dd4b4a26e59b650539b12368e13e23bdad17430144228c73a"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ffg_mogami_CrossDeck_SEST.ini",
+   "sha256": "523557bfdb30a6bbd4d2dcbdc87bdc2f7a94e8773f0b12bfe2b96dee19eddf76"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ffg_mogami_improved_CrossDeck_SEST.ini",
+   "sha256": "03a7477b904fa95dae6ceddc4932b2c767b5e0766f772d4477fc4a3017eeb102"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_lst_osumi_CrossDeck_SEST.ini",
+   "sha256": "c92b87433347de3a5af365f7c4d7e0d94284cabbdfb6852e672f5e6d1b1ca0a8"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_mogami_CrossDeck_SEST.ini",
+   "sha256": "033b2423ac15e8471e3673040368644c5aa14938d558c8af1895fa489db6fbbf"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_murasame_CrossDeck_SEST.ini",
+   "sha256": "1b015fdfca146e1dddfda9027cfd327982647428a789fedf2c7c174b16a573a0"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_murasame_essm_CrossDeck_SEST.ini",
+   "sha256": "66efe6ae86ae9143887d20260e4aa7f4c3b6459b9d59a6658798e1e7ad1de4c7"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_new_ffm_CrossDeck_SEST.ini",
+   "sha256": "4d6ada3b67ad39750164e2a74a6e9ad2b4470cb81fe03f277ed70700d6956c65"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_takanami_CrossDeck_SEST.ini",
+   "sha256": "d197a7470b555591da877f80b296afa9f141c04509d996d0b74f45795852caff"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_takanami_essm_CrossDeck_SEST.ini",
+   "sha256": "23aa6d6986f4fc9a9cadac5c144f1910a113aea40693d098576e3b4b34f5d12c"
+  },
+  {
+   "path": "vessels_overwrite/js_ffg_mogami_CrossDeck_SEST.ini",
+   "sha256": "cd3a792866e975257ed6cf72e8bea91733c3168d3c3c17d504771ec0871db2ca"
+  },
+  {
+   "path": "vessels_overwrite/ko_ddg-995_CrossDeck_SEST.ini",
+   "sha256": "90a780b9b60b39c3f21afebe8101d0449cf05645df4653a3daf63c748da379dc"
+  },
+  {
+   "path": "vessels_overwrite/ko_kddx_CrossDeck_SEST.ini",
+   "sha256": "88cd883ebc15021cfd83068d400fd2df9714cbf85503899f74a2e18b4fd9293b"
+  },
+  {
+   "path": "vessels_overwrite/ran_ddg_hobart_CrossDeck_SEST.ini",
+   "sha256": "5f4cdd02f8029f45fcc23ee11c4d8b3c75b20bd57ef597f91ec0e92df2f9008c"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffg_adelaide_93_CrossDeck_SEST.ini",
+   "sha256": "9cdad06e9354df2ca9f420c8c0a5a44f0545f99df9101fa59e73ba2a28e63c14"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffg_adelaide_upgrade_CrossDeck_SEST.ini",
+   "sha256": "dcd4855053b172ec214236ba284031719719acac5e992357a72c3a2215597ed7"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffg_mogami_yarra_CrossDeck_SEST.ini",
+   "sha256": "6fd4efe06906748b23888503c25d5a113b886f85aa039cc1af443efeda18bf01"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffh_anzac_CrossDeck_SEST.ini",
+   "sha256": "6d8cfb3856c7807801ec9fb6618de30faaa42433d00ec708e892c60a8c140746"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd-cv_canberra_CrossDeck_SEST.ini",
+   "sha256": "22100edc6a14badca78fa36a88076ee54cc545e54e83ec5291c836df5c333ae2"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd-cv_canberra_late_CrossDeck_SEST.ini",
+   "sha256": "048544c5a03e6de845a990cae38f6ab4b452ca730297071f9b4ee9ef03d4004b"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd_canberra_CrossDeck_SEST.ini",
+   "sha256": "301c5bcbb1fd73284c1616c6c8439e460673936379bc3f4a31fcfa152857f5c4"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd_canberra_late_CrossDeck_SEST.ini",
+   "sha256": "889d688dd387167cccac0b48e524840b483f951b693de58a4a36ea77891ab517"
+  },
+  {
+   "path": "vessels_overwrite/ran_lsd_choules_CrossDeck_SEST.ini",
+   "sha256": "f2c949271d8b8376c9e19b80cbd9891a9effc633eae34980fc70a25f7846077b"
+  },
+  {
+   "path": "vessels_overwrite/ran_opv_arafura_CrossDeck_SEST.ini",
+   "sha256": "6eba383b954faec30a75ce2ecf4c712936ccc4dbee7540612ca4170dcccf3ff0"
+  },
+  {
+   "path": "vessels_overwrite/tha_cvl_chakri_naruebet_CrossDeck_SEST.ini",
+   "sha256": "861bb1ed79be1b66b80d9648f2992907df103f30a6e2577e97ea46f23cf5b735"
+  },
+  {
+   "path": "vessels_overwrite/usn_ffg_oliver_hazard_perry_mlu_CrossDeck_SEST.ini",
+   "sha256": "73942e114e0ac59230b323ee12e373dbce6c7a7b32d06c60aee80aa122067906"
+  }
+ ],
+ "delete": [
+  "ui/profiles/usn_mh-60r_p2.png",
+  "ui/profiles/usn_sh-60b_y2k.png"
+ ],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "b41160886549fa087ddf72a3c7b7bebe1c934686195f15737b9a224ebb13807b"
+  },
+  {
+   "path": "CROSS-DECK.txt",
+   "sha256": "f35d91e14bbc5d69e3e7f64b3bcdbfd9387cd03e78af942120730cf0231b4db1"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "c8ff0fbb0090ba4129c8bb6ab33e3c11a603e810c20bd5fb9c8094dea3f1bd23"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "eb274454c2e6a25cc80ed3a5bc0c588e004ade2c51ac8724c92f6c74b89de431"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "73366a8a64d1f7ba390c797307d71f9d6ebb5afbb1e60dfe43c25e1426c61489"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "3e40689beb2ed0d3c3fcf7d71af4472f2a84559922166b13b4acee93f2e8980c"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "57c2b67d6cea15655a3a1cb985aaf5b226cb3edf094010e806e54090496deee9"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "e73e2aa25ca564a1ca523337ab2779c3dcd553b81cf3f66bc764696bce691ea3"
+  },
+  {
+   "path": "aircraft/raaf_fa-18f.ini",
+   "sha256": "5c12d2684f4ab824d89a62a05b1edfa0f06610f59c82d4ea48bfd9f9ce95a89a"
+  },
+  {
+   "path": "aircraft/usn_ea-18g.ini",
+   "sha256": "bfb77ae0c8e3859fb2a72f17c71228a3eadda0931a1b42b440a98be5fb64e604"
+  },
+  {
+   "path": "aircraft/usn_ea-18g_2020.ini",
+   "sha256": "17e773c75505e25e3cf207f5dec42c215349edb138ad2ca9b957bbf44bc4e228"
+  },
+  {
+   "path": "aircraft/usn_f-35c.ini",
+   "sha256": "20a3dab40dcc243de8b1e082c3f7c20f647aeb59272f3baee93359639c5bdf0f"
+  },
+  {
+   "path": "aircraft/usn_fa-18e.ini",
+   "sha256": "afc065030a2ec427e315cff8f077accd4dcc604867df86f00ab409f335924739"
+  },
+  {
+   "path": "aircraft/usn_fa-18e_blk3.ini",
+   "sha256": "6038203d2f608717075333ece77872d4131ef2d210be50d309324b1660ab49f0"
+  },
+  {
+   "path": "aircraft/usn_fa-18f.ini",
+   "sha256": "c0c9101dacd4d02abcfac4487b5496eede0c028ef0f3db2d687a8f5288037307"
+  },
+  {
+   "path": "aircraft/usn_fa-18f_blk3.ini",
+   "sha256": "4f0c151144368b9de94fc6eb841cd10cad9d750e5aaadf952b44f6df6b05e967"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "45da18bf2904a45ea3147289516fe9a5c2d1fea5b8ecffd1479616147e4191d2"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "9b40683ace2e8bcde00cac43bd307063a9b45b3bd2b5b3a38227f4a08f3c9c85"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "c9c96e23145d9aebd5e52b931dfaa96e2e6c7d7687b6d6d7fa8281b01623daf5"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "0f27cb07f411c04dafd2fed5f1f9b1834141447c79a16af34feb51805bb4a39a"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "868dde3bbd30dfccce8e9ec97ae4551e47f7d6ee091af7893b4aee6520d625bf"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "5183767ecf27e4d80827d887f54a4bd40d53dba63af7f46af1c3faab29aa48b6"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "3effbe79481a7db776000c2f1116b0385891c68dde56bf7551493055eab142fb"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "7272ccf345cc2979b91cec19a75af62836359877589b854fa5abc911bd8accac"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "ccb40ba5123124650f2d1ede3258aaca6c68415de83c48315759d4f683bca7af"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "151c520d6e1636e1c53aefb0ea8e6a0f5b41d4c6c35ee8ce87f15eb74a09a1e6"
+  },
+  {
+   "path": "systems/sest_aircraft_own_costs.ini",
+   "sha256": "1a6514bad102484d82be7d9e78870dc4775479a8a8795c1df8fc0d3922d0d5a8"
+  },
+  {
+   "path": "ui/profiles/usn_mh-60r_p2.png",
+   "sha256": "4277f27fa22c38517575b6670caf9791cab52a3d546672395cb15bf653e2c016"
+  },
+  {
+   "path": "ui/profiles/usn_sh-60b_y2k.png",
+   "sha256": "7b2710a280e3c62e0e3adcc6d2f8187919efe563c94ac12ddb5955f273b54fab"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_principe_asturias_CrossDeck_SEST.ini",
+   "sha256": "40d323f64d0c1567872f78d1148a52b5c2aa28dd307b9ee9c001845a0ffc6e8b"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_alvaro_bazan_CrossDeck_SEST.ini",
+   "sha256": "1e157456ba5a06fa6905e4d2b73dbc23a8e53a08c8926a7182b3ff497fb08303"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_bonifaz_CrossDeck_SEST.ini",
+   "sha256": "b8481dc2f9275423c50e1614f48a2645e3f6ca9354a36c7e8208103d37792285"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_santa_maria_CrossDeck_SEST.ini",
+   "sha256": "c38cd16cf37cef23114cbe067d2f07445f6d97052eb2e545eddaba203dadcf70"
+  },
+  {
+   "path": "vessels_overwrite/ae_ffg_santa_maria_late_CrossDeck_SEST.ini",
+   "sha256": "342666c9c2ed3903ef6f4f0a7d8dd9370dc481092de69335b0c8135513329d82"
+  },
+  {
+   "path": "vessels_overwrite/ae_lhd_juan_carlos_CrossDeck_SEST.ini",
+   "sha256": "4a7b374c616be1aa650cc867ab3a6902df6b50a28fb6bd8f5a278ee3adb6d345"
+  },
+  {
+   "path": "vessels_overwrite/ae_lpd_galicia_CrossDeck_SEST.ini",
+   "sha256": "643974b7c8e98e2964078a6c4903037f501cab67525d3f7c32b2a1204ac8baa3"
+  },
+  {
+   "path": "vessels_overwrite/ae_opv_meteoro_CrossDeck_SEST.ini",
+   "sha256": "b8f1b2b009437b9426975d5293f8169e202123d1b6dbbe5ac6ab48511b0a38c9"
+  },
+  {
+   "path": "vessels_overwrite/hdms_absalon_CrossDeck_SEST.ini",
+   "sha256": "74667651fa0ba6c9e449bc77365e33b549ffcddfa457fa41633eb291dd9397c5"
+  },
+  {
+   "path": "vessels_overwrite/hdms_iver_huitfeldt_CrossDeck_SEST.ini",
+   "sha256": "70e26989b1381e6aecd82092c4cbe6b12f8cc6fc080f554e8e4d6ae8d362c948"
+  },
+  {
+   "path": "vessels_overwrite/hdms_iver_huitfeldt_mlu_CrossDeck_SEST.ini",
+   "sha256": "44535cd5546707ecdbe402c296eb02b8b3a67d609ff1f6ce230e9a277a7d4915"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_akizuki_CrossDeck_SEST.ini",
+   "sha256": "0ba451607fbc0d8c1153d30ffd8926706a73dbd882981944ab97c7ef8438b52d"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_aoe_mashu_CrossDeck_SEST.ini",
+   "sha256": "44426923431c49836f2b1c7de6908302cefe76a00133d6bf413db9b1cde9643b"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_cg_asev_CrossDeck_SEST.ini",
+   "sha256": "747ea957317d55df92fe716222658aa7729f3e271e5601c833cce0bdcc29b2ba"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_dd_akizuki_CrossDeck_SEST.ini",
+   "sha256": "9b7ec30ae8e0ecc1d4fbf393bbb95a39ce998505a0e85343935e7523bc36c47c"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_dd_asahi_CrossDeck_SEST.ini",
+   "sha256": "b3ce5998a4c84cb2dfdca0884a026339befe2c8b8d43c08208f91afcb0c00985"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddg_atago_CrossDeck_SEST.ini",
+   "sha256": "76b48d81e067e457557936598af50d4454433ad241719d5fdb8ebb26cc4b75bf"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddg_maya_CrossDeck_SEST.ini",
+   "sha256": "e20db70af0c60c3e3bdfbefa81b32f4dd9baf545e5c769450d80780656fd8316"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddh_hyuga_CrossDeck_SEST.ini",
+   "sha256": "31eaaf098c1f510aa85e1974fb2189de6d3e58ed87d115b7ba072eabd81deab4"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ddh_ise_CrossDeck_SEST.ini",
+   "sha256": "cc417810b466628bfd007581ecab2fa8a53ef44fa6490d42492c3afca5430ed7"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ffg_mogami_CrossDeck_SEST.ini",
+   "sha256": "b3cb76d543f1b5bfc7214d30c92d3f434b1443bfe093e772de58cf455cad8964"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_ffg_mogami_improved_CrossDeck_SEST.ini",
+   "sha256": "b7c6b7ab6796c826160d98b900593b9962e31e11a7e08fa536ee33095387e1c1"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_lst_osumi_CrossDeck_SEST.ini",
+   "sha256": "c63a9c7f28d6004d7ed9cbc73202b378adb543c2c1222b93d020f31272ba57f2"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_mogami_CrossDeck_SEST.ini",
+   "sha256": "5db66fdc5d7763022c696ec15d3fb789e1f8ab4a11bcc6ef6e1ab9ca05e1908d"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_murasame_CrossDeck_SEST.ini",
+   "sha256": "1a38c32a91f014554a9ac7727f219e69d1da62cc87e644ba123dde623b2bb13b"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_murasame_essm_CrossDeck_SEST.ini",
+   "sha256": "b5dab15623ec9d4c17d50baf4a660e3e416c17b5c5ae826840f7c08b253342d1"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_new_ffm_CrossDeck_SEST.ini",
+   "sha256": "d8b3cdc5e8b7c2dac18e09369395904c44f868928e0df27808f9cfa0986cf843"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_takanami_CrossDeck_SEST.ini",
+   "sha256": "b1e632822a0e0d8b8489aa9c7054431c6e0488b8ff37f877db53df4f5ce5cda1"
+  },
+  {
+   "path": "vessels_overwrite/jmsdf_takanami_essm_CrossDeck_SEST.ini",
+   "sha256": "68decd1c46967260b55eb8e9f53c7d58a6377812e355873b223a1b00e5da56f7"
+  },
+  {
+   "path": "vessels_overwrite/js_ffg_mogami_CrossDeck_SEST.ini",
+   "sha256": "398dbe707548cd1b9a2e388859fde4e0b83c5eff0abfb4d31198890b0a2e8ccd"
+  },
+  {
+   "path": "vessels_overwrite/ko_ddg-995_CrossDeck_SEST.ini",
+   "sha256": "af645a5120f28de4859a30c780d615e526d60ac59a085498c0f2225f04debc7a"
+  },
+  {
+   "path": "vessels_overwrite/ko_kddx_CrossDeck_SEST.ini",
+   "sha256": "f862e080eced8fb8c6e95890c11a12073777cedc68959c228ce4476ea128d976"
+  },
+  {
+   "path": "vessels_overwrite/ran_ddg_hobart_CrossDeck_SEST.ini",
+   "sha256": "fd5b2647d4a4aa3b0ff146d0b587526bf7ead840895277202067d6687e3b754a"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffg_adelaide_93_CrossDeck_SEST.ini",
+   "sha256": "3e57f516347f95f40560b24a373662d3e27c6f2f102e78b55ecd06ec971279fc"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffg_adelaide_upgrade_CrossDeck_SEST.ini",
+   "sha256": "c327e7ab57f2c98b8695c39ba99e2690737ff58c7a4117077b7b638162c34936"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffg_mogami_yarra_CrossDeck_SEST.ini",
+   "sha256": "2cd7cfc392388512a49a73fd46f8c06170e0eb21e9d45fb7adb64ceb15bffba6"
+  },
+  {
+   "path": "vessels_overwrite/ran_ffh_anzac_CrossDeck_SEST.ini",
+   "sha256": "f98c7332ca2aed8a1144dace413a7bccd5d8f42b558a2fddb6e5516e124080ab"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd-cv_canberra_CrossDeck_SEST.ini",
+   "sha256": "052f0a01bafc3bc39284a5e5af7f181448daeae6ea94dd89624309d5b255dca7"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd-cv_canberra_late_CrossDeck_SEST.ini",
+   "sha256": "ddf89727868a5a8a67c0ce7b7e25ad99f3e563b2c68eebec72d8f907b042d44a"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd_canberra_CrossDeck_SEST.ini",
+   "sha256": "23e74b3c66683718d0cdb6256d1d750fda902c1fd367f3465ff6f13cfcc985bd"
+  },
+  {
+   "path": "vessels_overwrite/ran_lhd_canberra_late_CrossDeck_SEST.ini",
+   "sha256": "f586c7c0dff84c2ce7b4fcdb6d4ecddfb42d455396c0c9eb764d6b0714053ac0"
+  },
+  {
+   "path": "vessels_overwrite/ran_lsd_choules_CrossDeck_SEST.ini",
+   "sha256": "a7a261fc6fda6dc27809e2cdc1e19186b4a700577d0f50b8d445392b5dfbc247"
+  },
+  {
+   "path": "vessels_overwrite/ran_opv_arafura_CrossDeck_SEST.ini",
+   "sha256": "6ad8459d563880f8ebdc055dc6eeb54fbcc54a991080908f62288a49ff78cbed"
+  },
+  {
+   "path": "vessels_overwrite/tha_cvl_chakri_naruebet_CrossDeck_SEST.ini",
+   "sha256": "9efaa37d40f95c969877530d6d54b57d0ea60d6cf22c969b225bacfafbddfcca"
+  },
+  {
+   "path": "vessels_overwrite/usn_ffg_oliver_hazard_perry_mlu_CrossDeck_SEST.ini",
+   "sha256": "6b05ed1ec82e25b61d978bc3033f34173bea4132c9f5902f7142b7cf0be77e54"
+  }
+ ]
+}
