@@ -14,7 +14,18 @@ photographs of, keep the general set (NationLoadingScreens=0 turns this off).
 Global Command Operations, fixed fleet: a new FLEET choice on the start page, off unless you
 take it. With it no warship of 1,000 t or more is built during the war, and every ship the
 enemy sends out is one he began with: a ship sunk stays sunk.
-DUTCH
+Strike planner (Ctrl+F8), two faults mended. A ship with two targets for the same weapon: one
+launch counted for both orders, the plan said all were away and the second order could no
+longer be stopped from the planner. Each round now counts for one order. An aircraft that was
+still guiding its weapon turned back to its old route when you added a unit to the next plan,
+cleared the plan or took its line out; it now stays until the weapon has arrived. A plan that
+is closed and not started no longer asks the game for ranges.
+GCO commanders: Japan, Australia, the United Kingdom, Russia and China have photographs of
+real officers among their faces (26 in all).
+GCO's tutorial: clearer wording in the lessons.
+Euromod Modern Dutch Navy's update of 30 December: the De Zeven Provincien class shows her
+author's new model again (MNO's rearming copy was the old file), the helicopter lists of the
+Dutch frigates follow the author's, and the new Dutch ships are in GCO.
 
 MNO 1.2.20 | WHAT CHANGED (Runtime 1.31.0)
 Fixed: aircraft could not drop some mods' guided bombs. An F-15EX with GBU-31s flew over its
