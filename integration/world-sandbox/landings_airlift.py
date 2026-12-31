@@ -94,6 +94,11 @@ LIFT = {
     "wp_bdk_ivan_rogov90s": (2, "as the Ivan Rogov"),
     "wp_bdk_ivan_rogov_90": (2, "as the Ivan Rogov"),
     "rfn_lha_11780": (2, "about 1,000 troops as designed"),
+    # Euromod Modern Dutch Navy's two dock ships (its update of 30 Dec 2026).
+    "rnn_lpd_rotterdam": (2, "595 marines"),
+    "rnn_lpd_rotterdam_old": (2, "as the Rotterdam"),
+    "rnn_lpd_johan": (2, "555 marines"),
+    "rnn_lpd_johan_old": (2, "as the Johan de Witt"),
     # Republic of China Armed Forces (31 Dec 2026).
     "roc_lpd_yushan": (2, "673 troops"),
     "roc_lpd_hsuhai_class": (1, "about 370 troops (Anchorage class)"),

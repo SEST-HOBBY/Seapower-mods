@@ -38,9 +38,11 @@ painted over with the jacket's cloth. "stars": the box round a mark inside the
 red star of a cap badge, which is painted over with the star's red.
 
 A row of officers from several nations, made to fill gaps or to replace single
-faces, has "faces" where the others have "navy": [navy, place] for each of the
-seven, the place being the one the officer takes in that nation's own row.
+faces, has "faces" where the others have "navy": [navy, place] for each of
+them, the place being the one the officer takes in that nation's own row.
 Everything else in such a row goes by where the officer stands on the sheet.
+Such a row may be shorter than seven, so a sheet of 2 x 2 or 1 x 4 larger
+faces works too: it has two rows of two "faces", or one of four.
 The nation's own row must have the replaced place under "skip".
 """
 import argparse
@@ -82,21 +84,21 @@ def background_lines(mask, axis):
     return [v >= 235 for v in line.tobytes()]
 
 
-def cells(image, count):
-    """The cells of a sheet with `count` rows as (x0, y0, x1, y1), row by row."""
+def cells(image, counts):
+    """The cells of a sheet as (x0, y0, x1, y1), row by row; counts: how many faces each row has."""
     corner = Image.new("RGB", image.size, image.getpixel((2, 2)))
     red, green, blue = ImageChops.difference(image, corner).split()
     far = ImageChops.lighter(ImageChops.lighter(red, green), blue)
     mask = far.point(lambda v: 255 if v <= 26 else 0)
     width, height = image.size
     rows = runs(background_lines(mask, 1), height // 6)
-    if len(rows) != count:
-        raise ValueError(f"found {len(rows)} rows, not {count}")
+    if len(rows) != len(counts):
+        raise ValueError(f"found {len(rows)} rows, not {len(counts)}")
     found = []
-    for y0, y1 in rows:
+    for (y0, y1), count in zip(rows, counts):
         columns = runs(background_lines(mask.crop((0, y0, width, y1)), 0), width // 12)
-        if len(columns) != COLUMNS:
-            raise ValueError(f"found {len(columns)} faces in the row at {y0}, not {COLUMNS}")
+        if len(columns) != count:
+            raise ValueError(f"found {len(columns)} faces in the row at {y0}, not {count}")
         found.append([(x0, y0, x1, y1) for x0, x1 in columns])
     return found
 
@@ -230,20 +232,27 @@ def picture(image, crop, crowns=(), marks=(), boards=(), stars=()):
     return out.getvalue()
 
 
+def width_of(row):
+    """How many officers stand in a row of sheets.json: as many as "faces" names, else seven."""
+    return len(row["faces"]) if row and "faces" in row else COLUMNS
+
+
 def faces_of(row):
     """(where the officer stands on the sheet, navy, place in the navy's own row) for each face of a row in use."""
     faces = row.get("faces") or [[row["navy"], place] for place in range(1, COLUMNS + 1)]
     return [(at, navy, place) for at, (navy, place) in enumerate(faces, 1) if str(at) not in row.get("skip", {})]
 
 
-def cut(data, sheet):
-    """[(entry, picture bytes)] for the faces of one sheet of sheets.json."""
+def cut(data, sheet, photographed=()):
+    """[(entry, picture bytes)] for the faces of one sheet of sheets.json, but for the navies shown by photographs."""
     image = Image.open(io.BytesIO(data)).convert("RGB")
     made = []
-    for row, found in zip(sheet["rows"], cells(image, len(sheet["rows"]))):
+    for row, found in zip(sheet["rows"], cells(image, [width_of(row) for row in sheet["rows"]])):
         if row is None:
             continue
         for at, navy, place in faces_of(row):
+            if navy in photographed:
+                continue
             crop = crop_of(found[at - 1])
             entry = {"file": f"mno_{navy}_{place:02d}.jpg", "navy": navy}
             if at in row.get("women", WOMEN):
@@ -291,7 +300,7 @@ def with_portraits(text, portraits):
 
 def sheets_text(book):
     """sheets.json with a row a line."""
-    out = ["{", f'  "_about": {json.dumps(book["_about"], ensure_ascii=False)},', '  "sheets": [']
+    out = ["{", f'  "_about": {json.dumps(book["_about"], ensure_ascii=False)},', f'  "photographs": {json.dumps(book["photographs"])},', '  "sheets": [']
     for i, sheet in enumerate(book["sheets"]):
         rows = ",\n".join("      " + json.dumps(r, ensure_ascii=False) for r in sheet["rows"])
         out.append(f'    {{"name": {json.dumps(sheet["name"], ensure_ascii=False)}, "sha256": "{sheet["sha256"]}", "rows": [\n{rows}\n    ]}}'
@@ -305,7 +314,7 @@ def main(argv=None):
     folder = a.parse_args(argv).folder
     book = json.loads((SOURCE / "sheets.json").read_text(encoding="utf-8"))
     text = (SOURCE / "commanders.json").read_text(encoding="utf-8")
-    made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet)]
+    made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet, book["photographs"])]
     names = [entry["file"] for entry, _ in made]
     if len(set(names)) != len(names):
         raise SystemExit(f"cut_gco_sheet: two faces have the same navy and place: {sorted({n for n in names if names.count(n) > 1})}")

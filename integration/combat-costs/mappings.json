@@ -5599,7 +5599,7 @@
       "basis": "Virginia-class family proxy; no unsupported price for the SEAL fit"
     },
     {
-      "target": "wp_rkr_kirov_improved",
+      "target": "wp_rkr_pyotr_veliky",
       "source": "wp_rkr_kirov",
       "basis": "Author's Kirov fitted-hull family/refit proxy; no invented upgrade surcharge",
       "category": "CGN"

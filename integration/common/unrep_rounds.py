@@ -78,7 +78,7 @@ POOL = [
     (r"knm_nsm_1a|usn_rgm[-_]184a|swe_rbs15_mk[234]", ASHM),
     # Anti-ship missiles without a mass.
     (r"wp_ss_n_25|plan_c_802|pla_yj-83_mw|ir_(cm_90|kowsar|nasir)|roc_hf-2_blk[12]", ASHM),
-    (r"wp_ss_n_27|wp_ss-n-27a_mw|pla_yj-18_mw|plan_3m_80mbe|plan_hy-1ja?|plan_yj61|roc_hf-3", HEAVY),
+    (r"wp_ss_n_27|wp_ss-n-27a(_ship)?_mw|pla_yj-18_mw|plan_3m_80mbe|plan_hy-1ja?|plan_yj61|roc_hf-3", HEAVY),
 ]
 # Nothing a supply ship hands over: laser shots, and the charge an unmanned boat is.
 LEFT_ALONE = {"all_laser", "all_600kw_laser", "cv17_ly1_laser", "ger_hel", "usn_laser",

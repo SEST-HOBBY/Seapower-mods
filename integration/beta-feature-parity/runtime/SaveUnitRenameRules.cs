@@ -1,0 +1,117 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+
+namespace Sest.RuntimeFixes;
+
+// Units that an author renamed, for saves made before the rename
+// (SaveUnitRenames.cs). Each old name goes straight to the name of today, also
+// where the unit was renamed twice. A new rename is one more row here, or until
+// the next build a pair in SaveUnitRenames= of [Runtime] (old>new, commas
+// between).
+internal static class SaveUnitRenameRules
+{
+    internal static readonly KeyValuePair<string, string>[] Known =
+    {
+        // Euromod - Modern US Navy (3390330875): 24 Dec, 30 Dec (v.702) and 31 Dec 2026 (v.703).
+        new KeyValuePair<string, string>("usn_sh-60b_late", "usn_sh-60b_musn"),
+        new KeyValuePair<string, string>("usn_sh-60b_y2k", "usn_sh-60b_musn"),
+        new KeyValuePair<string, string>("usn_mh-60r_p2", "usn_mh-60r_musn"),
+        // Kirov-class (Pyotr Velikiy Upgrade) (3406985435), 31 Dec 2026: one improved Kirov became three ships.
+        new KeyValuePair<string, string>("wp_rkr_kirov_improved", "wp_rkr_pyotr_veliky"),
+    };
+
+    // "old>new,old>new"; what is no such pair is left out.
+    internal static List<KeyValuePair<string, string>> Parse(string option)
+    {
+        var pairs = new List<KeyValuePair<string, string>>();
+        foreach (string part in (option ?? "").Split(new[] { ',', ';' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            string[] names = part.Split('>');
+            if (names.Length != 2) continue;
+            string old = names[0].Trim(), now = names[1].Trim();
+            if (IsName(old) && IsName(now) && old != now) pairs.Add(new KeyValuePair<string, string>(old, now));
+        }
+        return pairs;
+    }
+
+    private static bool IsName(string name) => name.Length > 0 && Regex.IsMatch(name, "^[A-Za-z0-9_.-]+$");
+
+    // The save with every old name the game no longer has replaced by its new
+    // name, where the game has that. A name is replaced only as a whole name:
+    // "usn_mh-60r_p2" and usn_mh-60r_p2|US, not usn_mh-60r_p2_late. done gets a
+    // line for each name replaced. The same text comes back when nothing was.
+    internal static string Apply(string save, IEnumerable<KeyValuePair<string, string>> renames, Func<string, bool> has, List<string> done)
+    {
+        if (string.IsNullOrEmpty(save)) return save;
+        foreach (var rename in renames)
+        {
+            if (save.IndexOf(rename.Key, StringComparison.Ordinal) < 0 || has(rename.Key) || !has(rename.Value)) continue;
+            int count = 0;
+            string now = rename.Value;
+            save = Regex.Replace(save, "(?<![A-Za-z0-9_-])" + Regex.Escape(rename.Key) + "(?![A-Za-z0-9_-])", m => { count++; return now; });
+            if (count > 0) done?.Add(rename.Key + " is now " + now + " (" + count + " places)");
+        }
+        return save;
+    }
+
+    // --- A rename nobody has listed yet (UnitRenameGuard) -------------------
+    //
+    // Modern US Navy renamed a helicopter three times in one week of December
+    // 2026, and each time Dynamic Campaign Mod refused to open GCO for every
+    // player until MNO was updated. So a unit a campaign or a save names and
+    // the game no longer has is looked for under its new name:
+    //   1. the one unit of the game that has the same name with one more part
+    //      (rnn_ddg_zeven > rnn_ddg_zeven_2024) and that the text does not name
+    //      already: a new name is new to the campaign;
+    //   2. else, for an aircraft, the one such unit with another last part
+    //      (usn_mh-60r_p2 > usn_mh-60r_musn); a ship's last part is her class,
+    //      and she is never replaced by another class;
+    //   3. else the plain type, where the game has it (usn_mh-60r).
+    // Where neither is found the name stays, and DCM says what is missing as
+    // before. With many units missing a mod is off, not renamed: nothing is
+    // replaced then.
+
+    // The names a text gives after a member: "unit": "x" in a campaign,
+    // "UnitIni": "x" in a save.
+    internal static List<string> Named(string text, string member)
+    {
+        var names = new List<string>();
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (Match m in Regex.Matches(text ?? "", "\"" + Regex.Escape(member) + "\"\\s*:\\s*\"([A-Za-z0-9_.-]+)\""))
+            if (seen.Add(m.Groups[1].Value)) names.Add(m.Groups[1].Value);
+        return names;
+    }
+
+    internal static bool Mentions(string text, string name) =>
+        text.IndexOf(name, StringComparison.Ordinal) >= 0 && Regex.IsMatch(text, "(?<![A-Za-z0-9_-])" + Regex.Escape(name) + "(?![A-Za-z0-9_-])");
+
+    // Most missing names that still count as renames: 3, or one in two hundred of the names.
+    internal static int Most(int named) => Math.Max(3, named / 200);
+
+    internal static List<KeyValuePair<string, string>> Derive(IReadOnlyCollection<string> named, Func<string, bool> has, IEnumerable<string> all, Func<string, bool> mentioned, Func<string, bool> aircraft)
+    {
+        var pairs = new List<KeyValuePair<string, string>>();
+        var missing = named.Where(n => IsName(n) && !has(n)).Distinct().ToList();
+        if (missing.Count == 0 || missing.Count > Most(named.Count)) return pairs;
+        var units = all.Where(u => !string.IsNullOrEmpty(u)).Distinct().OrderBy(u => u, StringComparer.Ordinal).ToList();
+        foreach (string old in missing)
+        {
+            int cut = old.LastIndexOf('_');
+            // nation_type_variant at least: "usn_f-35c" has no plain type to go back to.
+            string stem = cut > 0 && old.IndexOf('_') < cut ? old.Substring(0, cut) : null;
+            var longer = units.Where(u => OnePartMore(u, old) && !mentioned(u)).ToList();
+            // Another last part is another variant of an aircraft, but another class of ship.
+            var other = stem == null ? new List<string>() : units.Where(u => u != old && OnePartMore(u, stem) && aircraft(u) && !mentioned(u)).ToList();
+            if (longer.Count == 1) pairs.Add(new KeyValuePair<string, string>(old, longer[0]));
+            else if (longer.Count == 0 && other.Count == 1) pairs.Add(new KeyValuePair<string, string>(old, other[0]));
+            else if (stem != null && has(stem)) pairs.Add(new KeyValuePair<string, string>(old, stem));
+        }
+        return pairs;
+    }
+
+    // name = start + "_" + one part
+    private static bool OnePartMore(string name, string start) =>
+        name.Length > start.Length + 1 && name.StartsWith(start + "_", StringComparison.Ordinal) && name.IndexOf('_', start.Length + 1) < 0;
+}

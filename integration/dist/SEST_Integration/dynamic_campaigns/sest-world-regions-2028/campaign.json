@@ -10847,6 +10847,7 @@
     "ger_fsg_k130_batch1_late": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "ger_fsg_k130_batch2": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "ger_fsg_k130_batch2_late": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
+    "rnn_mcm_alkmaar": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_mcm_city": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_mso_onversaagd": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_usv_12m": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
@@ -11102,9 +11103,11 @@
     "wp_vt_akademik_pashin": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_vt_kazbek": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "rfn_lha_11780": "home_rus_severomorsk, home_rus_vladivostok",
+    "wp_rkr_admiral_nakhimov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_admiral_nakhimov_refit": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_rkr_frunze": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_kirov": "home_rus_severomorsk, home_rus_vladivostok",
-    "wp_rkr_kirov_improved": "home_rus_severomorsk, home_rus_vladivostok",
+    "wp_rkr_pyotr_veliky": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_varyag_08": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_varyag_12": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_varyag_95": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -11907,6 +11910,7 @@
     "rnn_sh-14a": 62,
     "rnn_sh-14b": 44,
     "rnn_sh-14c": 44,
+    "rnn_uav_skeldar": 121,
     "rnzaf_a-4_kahu": 30,
     "rnzaf_a-4gk": 30,
     "rnzaf_a-4k": 45,
@@ -12696,10 +12700,14 @@
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
+    "rnn_ao_den_helder": 139,
+    "rnn_ao_karel": 160,
     "rnn_dd_friesland": 98,
     "rnn_dd_friesland_mlu": 98,
+    "rnn_ddg_zeven_2024": 178,
     "rnn_ff_van_amstel": 73,
     "rnn_ff_van_amstel_dubois": 73,
+    "rnn_ffg_hol_mlu": 129,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_kortenaer_81": 127,
@@ -12708,9 +12716,15 @@
     "rnn_ffg_tromp_late": 141,
     "rnn_ffg_Van_Galen": 189,
     "rnn_ffg_van_heemskerck": 127,
+    "rnn_lpd_johan": 355,
+    "rnn_lpd_johan_old": 355,
+    "rnn_lpd_rotterdam": 294,
+    "rnn_lpd_rotterdam_old": 294,
+    "rnn_mcm_alkmaar": 35,
     "rnn_mso_onversaagd": 47,
     "rnn_ssk_dolfijn": 79,
     "rnn_ssk_orka": 118,
+    "rnn_ssk_orka_vls": 126,
     "rnn_ssk_zwaardvis": 101,
     "rnn_usv_12m": 5,
     "rnzn_ff_leander_batch1": 108,
@@ -13075,10 +13089,12 @@
     "wp_ptg_tarantul_mr": 31,
     "wp_ptg_tarantul_r60": 31,
     "wp_ptg_tarantul_r71": 31,
+    "wp_rkr_admiral_nakhimov": 475,
+    "wp_rkr_frunze": 475,
     "wp_rkr_kirov": 475,
-    "wp_rkr_kirov_improved": 475,
     "wp_rkr_kresta1": 199,
     "wp_rkr_kynda": 167,
+    "wp_rkr_pyotr_veliky": 475,
     "wp_rkr_slava": 274,
     "wp_rkr_slava_98": 274,
     "wp_rkr_slavaLU": 274,
@@ -19802,6 +19818,12 @@
       "tier": 1
     },
     {
+      "unit": "rnn_mcm_alkmaar",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0
+    },
+    {
       "unit": "rnn_mcm_city",
       "side": "blue",
       "nation": "Netherlands",
@@ -19838,7 +19860,25 @@
       "tier": 0
     },
     {
+      "unit": "rnn_ao_den_helder",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ao_karel",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
       "unit": "rnn_ddg_zeven",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ddg_zeven_2024",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 2
@@ -19857,6 +19897,12 @@
     },
     {
       "unit": "rnn_ffg_hol",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_hol_mlu",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 2
@@ -19890,6 +19936,36 @@
       "side": "blue",
       "nation": "Netherlands",
       "tier": 2
+    },
+    {
+      "unit": "rnn_ssk_orka_vls",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_lpd_johan",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 4
+    },
+    {
+      "unit": "rnn_lpd_johan_old",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 4
+    },
+    {
+      "unit": "rnn_lpd_rotterdam",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 3
+    },
+    {
+      "unit": "rnn_lpd_rotterdam_old",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 3
     },
     {
       "unit": "nl_nh90",
@@ -19956,6 +20032,13 @@
     },
     {
       "unit": "otan_a330_mrtt",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "rnn_uav_skeldar",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 3,
@@ -24422,7 +24505,19 @@
       "tier": 5
     },
     {
+      "unit": "wp_rkr_admiral_nakhimov",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 5
+    },
+    {
       "unit": "wp_rkr_admiral_nakhimov_refit",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 5
+    },
+    {
+      "unit": "wp_rkr_frunze",
       "side": "red",
       "nation": "Russia",
       "tier": 5
@@ -24434,7 +24529,7 @@
       "tier": 5
     },
     {
-      "unit": "wp_rkr_kirov_improved",
+      "unit": "wp_rkr_pyotr_veliky",
       "side": "red",
       "nation": "Russia",
       "tier": 5
@@ -26261,6 +26356,10 @@
       "wp_bdk_ivan_rogov90s": 2,
       "wp_bdk_ivan_rogov_90": 2,
       "rfn_lha_11780": 2,
+      "rnn_lpd_rotterdam": 2,
+      "rnn_lpd_rotterdam_old": 2,
+      "rnn_lpd_johan": 2,
+      "rnn_lpd_johan_old": 2,
       "roc_lpd_yushan": 2,
       "roc_lpd_hsuhai_class": 1,
       "roc_lst_chungho_class": 1

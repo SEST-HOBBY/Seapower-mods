@@ -561,6 +561,7 @@ internal static class WorldScore
             lines.Add("Enemy supply ships are worth more afloat. Bring a warship within 2 nm of her, with none of hers within 20 nm, and she is taken over when you leave the battle: 40 more points. Crippled and left alone, she is abandoned: 20 more.");
             lines.Add("Counted since " + s.Since.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) + ".");
             lines.AddRange(WorldNuclear.Report(state, side));
+            lines.AddRange(WorldFixedFleet.Report(state, side));
             if (s.Recent.Count > 0) { lines.Add("#WHAT COUNTED LATELY"); lines.AddRange(s.Recent); }
             lines.AddRange(WorldNeutrals.Report(state, side));
             if (s.Opinions.Count == 0) return lines;

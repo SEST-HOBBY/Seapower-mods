@@ -6,7 +6,7 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (28): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (27): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a model a unit draws             <<E-3G>>
   3602046770    a model a unit draws             Boeing P-8 Poseidon
@@ -20,7 +20,6 @@ across every campaign in the pack.
   3642656500    a unit the player can buy        Euromod - Modern Nordic Navy
   3820759806    a weapon a loadout hangs         Euromod - Modern Royal Australian Navy Mod
   3722749887    a model a unit draws             KC-135 STRATOTANKER
-  3406985435    a model a unit draws             Kirov-class (Pyotr Velikiy Upgrade)
   3430106996    a hull variant in use            Merchants Expanded
   3485917612    a unit a mission places          Moloti's Armed Merchantmen
   3605013271    a unit a mission places          RE-power: the resupply mod
@@ -56,7 +55,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (220): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (221): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -153,6 +152,7 @@ shared file wins for the mods above.
   3776340577    Ka-27RLD
   3854411880    Ka-52K Katran (alt-history 1985)
   3744475027    KC-46A Pegasus - Strategic Tanker
+  3406985435    Kirov-class (Pyotr Velikiy Upgrade)
   3559495372    Lockheed AC-130 Pack
   3842721832    Marine Fauna Expansion
   3740293822    McDonnell Douglas KC-10A Extender - Strategic Tanker

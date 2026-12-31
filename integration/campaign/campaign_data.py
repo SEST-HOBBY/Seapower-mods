@@ -3399,7 +3399,7 @@ MISSIONS.append(dict(
     units=[
         U("blue", "_vanilla", "civ_ms_kommunist", "auxiliary",
           name="Damaged auxiliary"),
-        U("blue", "kirov-pyotr-velikiy", "wp_rkr_kirov_improved", "escort",
+        U("blue", "kirov-pyotr-velikiy", "wp_rkr_pyotr_veliky", "escort",
           name="Pyotr Velikiy"),
         U("blue", "russian-navy-21", "rfn_ffg_11356", "escort",
           name="Admiral Grigorovich"),

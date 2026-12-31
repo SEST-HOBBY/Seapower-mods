@@ -132,7 +132,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `kc-10a` | McDonnell Douglas KC-10A Extender - Strategic Tanker | `unit` | airbase_us deck / usaf_kc-10a_extender | Steel Highway |
 | `kc-135` | KC-135 STRATOTANKER | `unit` | airbase_us deck / usaf_stratotanker | Steel Highway |
 | `kc-46a` | KC-46A Pegasus - Strategic Tanker | `unit` | airbase_raaf_darwin deck / usaf_kc-46a_warp | White Water |
-| `kirov-pyotr-velikiy` | Kirov-class (Pyotr Velikiy Upgrade) | `unit` | wp_rkr_kirov_improved | Return Passage |
+| `kirov-pyotr-velikiy` | Kirov-class (Pyotr Velikiy Upgrade) | `unit` | wp_rkr_pyotr_veliky | Return Passage |
 | `kuznetsov-1143-5` | 1143.5 Kuznetsov | `unit` | ru_cv_kuznetsov | Return Passage |
 | `liaoning-type-001` | PLAN Type 001 Aircraft Carrier Liaoning | `unit` | plan_lpd_type_071 deck / planaf_z-20j | Weapons Free |
 | `merchants-expanded` | Merchants Expanded | `unit` | civ_ms_mairangi_bay | White Water |

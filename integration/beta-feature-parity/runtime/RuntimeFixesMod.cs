@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.31.0";
+	internal const string Version = "1.32.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -224,6 +224,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Global Command Operations as Dynamic Campaign Mod works them out:
 			// most modern hulls at 1 point (WorldHullPrices.cs).
 			if (Policy.TextOption(lines, "WorldHullPrices", "1") == "1") WorldHullPrices.Start(assembly);
+			// Default on: WorldFixedFleet=0 in [Runtime] takes the FLEET choice off
+			// the start page of Global Command Operations. With the choice taken
+			// for a new game, no warship is built during the war and every ship
+			// the enemy sends out is one he began with (WorldFixedFleet.cs,
+			// FleetLedgerRules.cs). A game saved with it keeps it while this is on.
+			// FixedFleetSmallCraftTons: craft below this displacement are still built, 0 to 20000.
+			if (Policy.TextOption(lines, "WorldFixedFleet", "1") == "1")
+			{
+				if (int.TryParse(Policy.TextOption(lines, "FixedFleetSmallCraftTons", "1000"), out int craft)) WorldFixedFleet.SmallCraftTonnes = Math.Max(0, Math.Min(20000, craft));
+				WorldFixedFleet.Start(assembly);
+			}
 			// Default on: WorldTutorial=0 in [Runtime] leaves out GCO's lessons,
 			// the "Tutorial" row on its first page (WorldTutorial.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldTutorial", "1") == "1") WorldTutorial.Start(assembly);
@@ -296,6 +307,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// WorldNeutralsJoinAt: the opinion it needs, 10 to 100.
 			if (int.TryParse(Policy.TextOption(lines, "WorldNeutralsJoinAt", "75"), out int joinAt)) CampaignScore.JoinAt = Math.Max(10, Math.Min(100, joinAt));
 			WorldNeutrals.Start(assembly);
+			// Default on: SaveUnitRenames=0 in [Runtime] leaves a Dynamic Campaign
+			// Mod save from before a mod renamed a unit refused, as DCM does. On, its
+			// old names are read as the new ones (SaveUnitRenames.cs); pairs written
+			// there (old>new, commas between) are added to the list. Binds DCM on its
+			// own, never throws into it.
+			SaveUnitRenames.Start(assembly, Policy.TextOption(lines, "SaveUnitRenames", "1"), Policy.TextOption(lines, "UnitRenameGuard", "1"));
 			// Default on: WorldNuclear=0 in [Runtime] lets the nuclear missiles
 			// of a Global Command Operations campaign be fired as Dynamic
 			// Campaign Mod fires any land-attack missile, from the first day. On,
@@ -795,6 +812,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// change after (TaskForcePortrait.cs). TaskForcePortraits=0 leaves the
 			// window as the game makes it. Never throws.
 			TaskForcePortrait.Start(assembly, Policy.TextOption(lines, "TaskForcePortraits", "1") == "1", fullName);
+			// Default on (owner, 31 Dec 2026: "a pack for loading screens that will
+			// follow the nation selected"): while a mission loads, the loading
+			// screen shows a photograph of the player's nation from the MNO Gallery
+			// (NationLoading.cs). NationLoadingScreens=0 leaves every loading screen
+			// to the game's own draw. Never throws.
+			NationLoading.Start(assembly, Policy.TextOption(lines, "NationLoadingScreens", "1") == "1", fullName);
 			// Default on (owner, 28 Dec 2026: "games seemed to freeze loading into
 			// the encyclodedia"): a window popped out with R.A.T.S. Pop-Out Windows
 			// gets no larger than its monitor (PopOutSizeLimit.cs). The tactical

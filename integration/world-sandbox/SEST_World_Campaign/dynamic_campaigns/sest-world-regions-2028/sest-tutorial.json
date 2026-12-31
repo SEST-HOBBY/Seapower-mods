@@ -1,8 +1,8 @@
 {
   "format": 1,
-  "row": { "name": "Tutorial", "line": "Learn the world war off Crete, one order at a time." },
+  "row": { "name": "Tutorial", "line": "Learn Global Command Operations off Crete, one order at a time." },
   "name": "Global Command Operations: Tutorial",
-  "description": "October 2028. Learn the world war off the coast of Crete in short lessons, about an hour and a half in all, in Global Command Operations' own world.\n\nYou command the United States and its partners. The lessons use a handful of ships and aircraft at Souda Bay against two Russian footholds in Libya, and they open one order at a time. The enemy waits until you are done.\n\nAfter the last lesson the war begins in earnest and it is yours. The tutorial keeps its own saved games: a war you have running is not touched.",
+  "description": "October 2028. Learn the world war off the coast of Crete in short lessons, about an hour and a half in all, in Global Command Operations' own world.\n\nYou command the United States and its partners. The lessons use a handful of ships and aircraft at Souda Bay against two Russian footholds in Libya, and they open one order at a time. The enemy waits until you are done.\n\nAfter the last lesson the war begins in earnest and it is yours. The tutorial keeps its own saved games, so you can stop and come back, and a war you have running is not touched.",
   "view": { "lat": 34.2, "lon": 23.6, "pixelsPerDegree": 60.0 },
   "story": {
     "opening": {
@@ -104,10 +104,10 @@
         "id": "world",
         "title": "The world map",
         "text": "This is the whole war on one globe, with ice at both ends. Everything drawn in blue answers to you. For now you stay in one corner of it, the sea between Crete and Libya. Hold the left mouse button and drag to move the map, and zoom with the wheel. The orange brackets mark Souda Bay, your harbour for these lessons, and show you the way back.",
-        "short": "look round the globe, then press UNDERSTOOD",
+        "short": "zoom out to the whole globe, come back to Crete, then press UNDERSTOOD",
         "opens": ["panel.tools"],
         "tasks": [
-          { "text": "Zoom out until you see the whole globe, then come back to Crete", "done": "note:view" },
+          { "text": "Zoom out until you see the whole globe, then find the orange brackets at Souda Bay and zoom back in on Crete", "done": "note:view" },
           { "text": "Your situation report is open at the left. Read it and press UNDERSTOOD", "done": "sitrep" }
         ],
         "bases": ["med_souda_bay_nsa"]
@@ -115,7 +115,7 @@
       {
         "id": "time",
         "title": "The clock",
-        "text": "Nothing moves until you let time run. Space starts and stops it, and so does Play at the top right. The + and - next to it set the pace, from x1 up to x3000. You miss nothing at high speed, because time stops whenever there is a contact or a decision for you. FAST-FORWARD, which skips whole days, is yours after the last lesson.",
+        "text": "Nothing moves until you let time run. Space starts and stops it, and so does Play at the top right. The + and - next to it set the pace, from x1 up to x3000. High speed is safe, because time stops whenever there is a contact or a decision for you. FAST-FORWARD, which skips whole days, is yours after the last lesson.",
         "short": "let time run, try another pace, and stop it again",
         "opens": ["clock"],
         "tasks": [
@@ -133,7 +133,7 @@
         "tasks": [
           { "text": "Press BASES in the bottom bar and click Souda Bay", "done": "note:base:med_souda_bay_nsa" },
           { "text": "Send Surface Action Group Gravely to sea: Ships tab, Sortie", "done": "atSea:{gravely}" },
-          { "text": "Click the group on the map, then right-click a point in the orange ring", "done": "course:{gravely}" },
+          { "text": "Click the group on the map, then right-click a point inside the orange ring marked SAIL HERE", "done": "course:{gravely}" },
           { "text": "Let time run until the group is there", "done": "inMark:{gravely}" }
         ],
         "mark": { "lat": 34.85, "lon": 23.3, "nm": 15, "label": "SAIL HERE" },
@@ -148,7 +148,7 @@
         "opens": ["bar.weather"],
         "tasks": [
           { "text": "Press WEATHER in the bottom bar and point at the sea south of Crete", "done": "note:window:weather" },
-          { "text": "Turn the globe north and find the edge of the Arctic ice", "done": "note:arctic" }
+          { "text": "Turn the globe north, past 60 degrees north, until you see the Arctic ice. BASES brings you back to Souda Bay", "done": "note:arctic" }
         ]
       },
       {
@@ -186,7 +186,7 @@
           "Wait until no enemy missile is in the air before you press Esc and End battle, because the ones still coming count against you."
         ],
         "endings": {
-          "fought": "That was your first battle, and Messages keeps its report. Everything damaged, sunk or fired is gone from the campaign too. If you fought it yourself, the rest of the war has moved on by as long as you fought.",
+          "fought": "That was your first battle, and Messages keeps its report. Damage, losses and the weapons you fired carry over to the campaign. If you fought it yourself, the rest of the war has moved on by as long as you fought.",
           "avoided": "Both sides went their own way. The window gives the chance of that beforehand, and with bad luck there is a battle after all.",
           "gone": "The missile boats are out of the picture, and there is nothing left to fight here."
         }
@@ -194,8 +194,8 @@
       {
         "id": "costs",
         "title": "What it cost",
-        "text": "Every missile has a price, and MNO keeps the books. F11 on the campaign map opens World Operations. Its Combat Costs tab adds up, in dollars, what the battles you played yourself spent and destroyed. The Overview tab shows the command stage you have reached and the score of both coalitions. With your own choice of nations it also shows what neutral countries think of you. Nobody sends you the bill: the yard asks for points, not dollars.",
-        "short": "press F11, read Combat Costs, then Overview",
+        "text": "Every missile has a price, and MNO keeps the books. F11 on the campaign map opens World Operations. Its Combat Costs tab adds up, in dollars, what the battles you played yourself spent and destroyed. The Overview tab shows the command stage you have reached and the score of both coalitions. With your own choice of nations it also shows what neutral countries think of you. The dollars are estimates and nobody sends you the bill: the Shipyard asks for points, not dollars.",
+        "short": "on the campaign map, press F11, read Combat Costs, then Overview",
         "opens": [],
         "tasks": [
           { "text": "Open World Operations with F11 and look at Combat Costs", "done": "note:f11:costs" },
@@ -211,7 +211,7 @@
         "tasks": [
           { "text": "Press the eye on the left bar for Intelligence", "done": "note:intel" },
           { "text": "On the Satellites tab, find your next pass", "done": "note:intel.satellites" },
-          { "text": "On the Order of battle tab, click Al-Khadim", "done": "note:intel.base:reg_rus_alkhadim" }
+          { "text": "On the Order of battle tab, click Al-Khadim and see when it was last observed", "done": "note:intel.base:reg_rus_alkhadim" }
         ],
         "bases": ["reg_rus_alkhadim"]
       },
@@ -243,13 +243,13 @@
         "tasks": [
           { "text": "Send Landing Group Bataan to sea from Souda Bay", "done": "atSea:{bataan}" },
           { "text": "Click Landing Group Bataan, right-click Tobruk and choose Invade", "done": "invading:{bataan}:reg_rus_tobruk" },
-          { "text": "Click Surface Action Group Gravely and order MISSION, Escort and cover, Cover a landing for Landing Group Bataan", "done": "covering:{gravely}:{bataan}" },
+          { "text": "Now click Surface Action Group Gravely and order MISSION, Escort and cover, Cover a landing for Landing Group Bataan", "done": "covering:{gravely}:{bataan}" },
           { "text": "Win the fight off the coast, then the one on land", "done": "landed:{bataan}:reg_rus_tobruk" }
         ],
         "bases": ["med_souda_bay_nsa", "reg_rus_tobruk"],
         "names": ["{bataan}", "{gravely}"],
         "endings": {
-          "taken": "Tobruk has fallen. Your ships, stores and defences can move in now, and the loss costs the enemy war will.",
+          "taken": "Tobruk has fallen. Your ships, stores and defences can move in now, and losing it lowers the enemy's war will.",
           "gone": "Landing Group Bataan was sunk, and Tobruk stays Russian. A landing needs warships ahead of it and closed enemy runways around it.",
           "empty": "The troops did not get through, and the ships are empty. They load new battalions while they lie in one of your ports.",
           "called": "The attack was broken off with the troops still aboard. You can try Tobruk again: choose Invade when the odds are better."
@@ -269,7 +269,7 @@
         ],
         "bases": ["med_souda_bay_nsa"],
         "names": ["{spetsai}"],
-        "asides": { "patrol": "The Hellenic Escort Spetsai is lost. A P-8A can do its work: launch one of VP-10 and order Cover a lane." }
+        "asides": { "patrol": "The Hellenic Escort Spetsai is lost. A P-8A can do its work: launch one of VP-10 and order it to Cover a lane." }
       },
       {
         "id": "land",
@@ -303,7 +303,7 @@
       {
         "id": "war",
         "title": "How the war is won",
-        "text": "You do not have to conquer the world. Each coalition has a war will, and the side whose will breaks has lost. Sunk ships and captured ports push it down, and so does time, for both. WAR WILL on the top bar opens Victory, where you can see why it moved. One warning: nuclear missiles, in silos and in submarines, are locked today, but a side that is losing badly or has been hit by one gets them released. The Nuclear tab under F11 shows where that stands.",
+        "text": "You do not have to conquer the world. Each coalition has its will to fight, the war will, and the side whose will breaks has lost. Sunk ships and captured ports push it down, and so does time, for both. WAR WILL on the top bar opens Victory, where you can see why it moved. One warning: nuclear missiles, in silos and in submarines, are locked today, but a side that is losing badly or has been hit by one gets them released. The Nuclear tab under F11 shows where that stands.",
         "short": "open Victory and see what moves the war will",
         "opens": ["panel.victory"],
         "tasks": [
@@ -314,7 +314,7 @@
     ],
     "lastPage": {
       "title": "The war is yours",
-      "text": "You know the orders now. Free play ends the truce: the enemy's fronts, fleets and aircraft start to act, on the Easy setting, and you command the whole coalition with nothing locked. FAST-FORWARD works, and the Admiralty sends its first offers. If you would rather begin small, leave and pick New game on the first page of Global Command Operations. There you can start a Career with a few ships, command either coalition as Theatre Commander, or choose the nations of both sides yourself and see neutral countries join in.",
+      "text": "You know the orders now. Free play ends the truce: the enemy's fronts, fleets and aircraft start to act, on the Easy setting, and you command the whole coalition with every order open to you. FAST-FORWARD works, and the Admiralty sends its first offers. If you would rather begin small, leave and pick New game on the first page of Global Command Operations. There you can start a Career with a few ships, command either coalition as Theatre Commander, or choose the nations of both sides yourself and see neutral countries join in.",
       "button": "Free play"
     }
   }

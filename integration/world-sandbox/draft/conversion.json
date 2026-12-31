@@ -8755,8 +8755,8 @@
     "aircraft": 14
    },
    "blue Netherlands": {
-    "ships": 24,
-    "aircraft": 10
+    "ships": 34,
+    "aircraft": 11
    },
    "blue Greece": {
     "ships": 19,
@@ -8847,7 +8847,7 @@
     "aircraft": 117
    },
    "red Russia": {
-    "ships": 126,
+    "ships": 128,
     "aircraft": 113
    },
    "red Iran": {
@@ -9598,6 +9598,7 @@
   "rnn_sh-14a": "Role MPA, catalogue price USD 22.5M (x0.69)",
   "rnn_sh-14b": "Role ASW, catalogue price USD 22.5M (x1.14)",
   "rnn_sh-14c": "Role ASW, catalogue price USD 22.5M (x1.14)",
+  "rnn_uav_skeldar": "Role AEW, catalogue price USD 2.0M (x0.50)",
   "rnzaf_a-4_kahu": "Role Fighter, second generation",
   "rnzaf_a-4gk": "Role Fighter, second generation",
   "rnzaf_a-4k": "Role Bomber, catalogue price USD 12.5M (x0.57)",
@@ -10388,10 +10389,14 @@
   "rn_ssn_trafalgar": "Displacement 5200 t",
   "rn_ssn_valiant": "Displacement 4500 t",
   "rn_ssn_warspite": "Displacement 6000 t",
+  "rnn_ao_den_helder": "Displacement 22595 t, auxiliary x0.32",
+  "rnn_ao_karel": "Displacement 27800 t, auxiliary x0.32",
   "rnn_dd_friesland": "Displacement 2497 t",
   "rnn_dd_friesland_mlu": "Displacement 2497 t",
+  "rnn_ddg_zeven_2024": "Displacement 6050 t",
   "rnn_ff_van_amstel": "Displacement 1620 t",
   "rnn_ff_van_amstel_dubois": "Displacement 1620 t",
+  "rnn_ffg_hol_mlu": "Displacement 3750 t",
   "rnn_ffg_karel": "Displacement 3320 t",
   "rnn_ffg_karel_mlu": "Displacement 3320 t",
   "rnn_ffg_kortenaer_81": "Displacement 3690 t",
@@ -10400,9 +10405,15 @@
   "rnn_ffg_tromp_late": "Displacement 4308 t",
   "rnn_ffg_Van_Galen": "Displacement 6650 t",
   "rnn_ffg_van_heemskerck": "Displacement 3690 t",
+  "rnn_lpd_johan": "Displacement 16800 t",
+  "rnn_lpd_johan_old": "Displacement 16800 t",
+  "rnn_lpd_rotterdam": "Displacement 12750 t",
+  "rnn_lpd_rotterdam_old": "Displacement 12750 t",
+  "rnn_mcm_alkmaar": "Displacement 543 t",
   "rnn_mso_onversaagd": "Displacement 850 t",
   "rnn_ssk_dolfijn": "Displacement 1826 t",
   "rnn_ssk_orka": "Displacement 3300 t",
+  "rnn_ssk_orka_vls": "Displacement 3650 t",
   "rnn_ssk_zwaardvis": "Displacement 2640 t",
   "rnn_usv_12m": "Displacement 16 t",
   "rnzn_ff_leander_batch1": "Displacement 2900 t",
@@ -10767,10 +10778,12 @@
   "wp_ptg_tarantul_mr": "Displacement 469 t",
   "wp_ptg_tarantul_r60": "Displacement 469 t",
   "wp_ptg_tarantul_r71": "Displacement 469 t",
+  "wp_rkr_admiral_nakhimov": "Displacement 25860 t",
+  "wp_rkr_frunze": "Displacement 25860 t",
   "wp_rkr_kirov": "Displacement 25860 t",
-  "wp_rkr_kirov_improved": "Displacement 25860 t",
   "wp_rkr_kresta1": "Displacement 7170 t",
   "wp_rkr_kynda": "Displacement 5500 t",
+  "wp_rkr_pyotr_veliky": "Displacement 25860 t",
   "wp_rkr_slava": "Displacement 11490 t",
   "wp_rkr_slava_98": "Displacement 11490 t",
   "wp_rkr_slavaLU": "Displacement 11490 t",
@@ -10849,8 +10862,8 @@
    "Air": 116
   },
   "patrols": 51,
-  "catalogue": 1938,
-  "values": 1944,
+  "catalogue": 1951,
+  "values": 1957,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

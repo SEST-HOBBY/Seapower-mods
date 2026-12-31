@@ -64,6 +64,10 @@ internal static partial class StrikePlanner
         internal Course Course;
         internal Leg For;
         internal bool Theirs;           // the player gave it other orders since
+        // Until when a weapon it fired still needs it (one it guides: until the hit).
+        // Kept here and not read off the plan's lines: the player may take a line
+        // out, clear the plan or begin the next one while the weapon is in flight.
+        internal double Until = double.NegativeInfinity;
     }
 
     private static bool open, running, inTurn, atOnce = true, dirty;
@@ -273,6 +277,10 @@ internal static partial class StrikePlanner
         {
             Follow(l);
             if (l.State != StrikeState.Planned && !l.Open) continue;
+            // A plan that is neither shown nor started asks the game nothing; its
+            // lines are looked at again when the window opens (review of 1.2.19:
+            // 24 units cost 288 range answers a minute with the window closed).
+            if (!open && !armed && !running && l.State == StrikeState.Planned) continue;
             if (Mission < l.NextLook && l.NextLook <= Mission + 2 * LookPause) continue;
             // An answer costs the game a flight simulation, so a few at a time; what is due now goes ahead.
             if (l.Open && Mission >= Next(l) - 1 || looks++ < LooksATime) Look(l);
@@ -280,7 +288,7 @@ internal static partial class StrikePlanner
         if (running)
         {
             foreach (var l in legs) if (l.Open) Advance(l);
-            foreach (var l in legs) if (double.IsNaN(l.DoneAt) && StrikeRules.Done(l.State)) l.DoneAt = Mission;
+            foreach (var l in legs) if (double.IsNaN(l.DoneAt) && StrikeRules.Done(l.State)) { l.DoneAt = Mission; Keep(l); }
             if (legs.All(l => StrikeRules.Done(l.State)))
             {
                 running = false;
@@ -325,6 +333,7 @@ internal static partial class StrikePlanner
     {
         l.LateBy = Mission - l.OrderAt;
         l.Shots = Math.Min(l.Shots, l.Rounds);
+        Count(l.Shooter, l.AmmoId);     // what has gone until now belongs to the orders before this one
         l.Before = l.Shooter.getAmmunitionAmountByName(l.AmmoId);
         l.Task = l.Shooter.InsertEngageTask(l.AmmoId, l.Aim.Object, UnityEngine.Vector3.zero, l.Shots, l.Shooter.GetEngagePriority(l.Aim.Object), false, false, false);
         l.GoneSince = double.NaN;
@@ -336,7 +345,7 @@ internal static partial class StrikePlanner
     {
         if (l.State != StrikeState.Ordered && l.State != StrikeState.Firing) return;
         if (!TacticalPicture.Alive(l.Shooter)) { l.State = l.Fired > 0 ? StrikeState.Away : StrikeState.NotFired; return; }
-        l.Fired = Math.Max(l.Fired, l.Before - l.Shooter.getAmmunitionAmountByName(l.AmmoId));
+        Count(l.Shooter, l.AmmoId);
         bool queued = l.Shooter._currentEngageTasks.Contains(l.Task);
         // Seen in the game on 30 December 2026: the order leaves the unit's list
         // when the launch begins, a moment before the round is counted off.
@@ -348,6 +357,32 @@ internal static partial class StrikePlanner
             if (Mission - l.GoneSince <= StrikeRules.FireGrace) return;
         }
         l.State = StrikeRules.After(queued, l.Fired, l.Shots);
+    }
+
+    // The rounds of one weapon a unit has fired since the last look, each
+    // counted for one order only. Two orders of a ship for the same weapon read
+    // the same stock, and one launch used to finish both (review of 1.2.19): the
+    // plan said "all away" with one order still waiting, out of reach of Stop.
+    // A round goes to the order that has left the unit's list (its launch has
+    // begun), else to the one that is first in the list, as the game works it
+    // off; an order takes no more rounds than it asked for.
+    private static void Count(ObjectBase u, string ammoId)
+    {
+        var same = legs.Where(x => ReferenceEquals(x.Shooter, u) && x.AmmoId == ammoId && (x.State == StrikeState.Ordered || x.State == StrikeState.Firing)).ToList();
+        if (same.Count == 0) return;
+        int now = u.getAmmunitionAmountByName(ammoId), gone = same[0].Before - now;
+        foreach (var x in same) x.Before = now;         // one stock, one reading for all of them
+        if (gone <= 0) return;
+        var tasks = u._currentEngageTasks.ToList();
+        int Place(Leg x) { int at = tasks.IndexOf(x.Task); return at < 0 ? -1 : at; }
+        foreach (var x in same.OrderBy(Place).ThenBy(x => double.IsNaN(x.GoneSince) ? double.MaxValue : x.GoneSince))
+        {
+            int takes = Math.Min(gone, x.Shots - x.Fired);
+            if (takes <= 0) continue;
+            x.Fired += takes;
+            gone -= takes;
+            if (gone == 0) break;
+        }
     }
 
     private static void Schedule(double t)
@@ -415,7 +450,16 @@ internal static partial class StrikePlanner
         Follow(l);
         if (l.State == StrikeState.Ordered && l.Task != null && TacticalPicture.Alive(l.Shooter)) l.Shooter.RemoveEngageTask(l.Task);
         if (l.Open || l.State == StrikeState.Ordered) { l.State = StrikeState.NotFired; l.Issue = "stopped"; }
-        if (StrikeRules.Done(l.State) && double.IsNaN(l.DoneAt)) l.DoneAt = l.State == StrikeState.Away ? Mission : double.NegativeInfinity;
+        if (StrikeRules.Done(l.State) && double.IsNaN(l.DoneAt)) { l.DoneAt = l.State == StrikeState.Away ? Mission : double.NegativeInfinity; Keep(l); }
+    }
+
+    // A line whose rounds are away: its aircraft's trip lasts until the weapon
+    // needs it no longer, whatever becomes of the line. The latest of them counts.
+    private static void Keep(Leg l)
+    {
+        if (l.State != StrikeState.Away || double.IsNaN(l.DoneAt) || double.IsInfinity(l.DoneAt)) return;
+        var t = trips.FirstOrDefault(x => ReferenceEquals(x.Unit, l.Shooter));
+        if (t != null) t.Until = Math.Max(t.Until, l.DoneAt + (Guides(l) ? l.Flight + HomePause : HomePause));
     }
 
     // ---- A plan for later.
@@ -565,6 +609,7 @@ internal static partial class StrikePlanner
     private static bool Over(Trip t)
     {
         if (!TacticalPicture.Ours(t.Unit)) return true;
+        if (Mission < t.Until) return false;
         foreach (var l in legs)
         {
             bool own = ReferenceEquals(l.Shooter, t.Unit);
