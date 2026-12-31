@@ -14,6 +14,10 @@ traffic carry the new car carriers and ferries. All of them have prices in F11 a
 the shipyard. Load "MNO recommended order" again after this update: it has 220 entries.
 On the public beta nine of Republic of China Armed Forces' plugins need MNO Loader 1.2.6 to
 start; Keel asks you to Trust MNO Loader once more after its update.
+When Pop-Out Windows, Group Manager, Contact Log, Combat Cost Tracker, Coordinated Strike
+Tool, USS Lexington, Identify Expanded or Topographic Map update, MNO's add-on to that mod
+keeps running if the parts it touches are unchanged, instead of switching off until MNO
+follows (AuthorNewVersions=0 brings back the old rule).
 
 MNO 1.2.21 | WHAT CHANGED (Runtime 1.32.0)
 Fixed: a saved GCO game from before a mod renamed a unit loads again. Load showed the loading
