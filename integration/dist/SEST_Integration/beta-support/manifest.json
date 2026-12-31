@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "workshop_item_id": "3812461539",
+  "revision": "R16-20261125-reconciled-20261201-093-261130-d3efd98f",
+  "archive": "SEST-Beta-Features.zip",
+  "archive_sha256": "f4987d6188d976acd98789a67c2f9b03e55eaf934ee654773f6100a4ca66540b",
+  "target_game_sha256": "d3efd98fa563a48c669ce1d2cf83ca87998fd3721abed48df32f62bf8d25a928",
+  "target_game_label": "0.9.3-261130 public beta",
+  "files": {
+    "1-Stage-Beta.cmd": "224a98db25adc63d3e613df14849557ff6b6d29712554a7dc18747e812785cc8",
+    "2-Enable-Beta.cmd": "0908f8780738879b7424e2980d6b9b7850a25834e37223f8b6a4dc74a3673baa",
+    "3-Capture-Test-Results.cmd": "b35449455dace4393d42f0a6f1cab6e6125f8743a01866ad787b0929ab432565",
+    "AnchorChain-LICENSE.md": "1822fa626b2960bed648a446d4b2b492506a7485021053bb8c82817103db30de",
+    "BETA-FEATURE-PARITY.md": "0951fbdf5228d9042cb8ca138f42a7ed2ba8e5c379eb14828782861bad32ab07",
+    "Capture-Repair-Results.cmd": "f98fc5772cda1901b23493edcb0557bb45c9e4d4778ab65a6382d6e80579e4dd",
+    "Disable-Beta-Test.cmd": "92fef85e80f27fa64b40eb3d74ea2ff8a6e7032d5271af51ef88ac1a5bd3c2d0",
+    "Install-SEST-Beta.ps1": "50fd9861246dc49b7c15aeb4e5bbfd19be5f2dcce751313291d1acf42cdb37b4",
+    "README-FIRST.txt": "69891259917fdfaca97696961137004d79e5cf9a9627eadeb9f20e7a67f2a0aa",
+    "Repair-Beta-Startup.cmd": "fdd36412a3c6ac43e377d7a3ce4272e0bbd4093f0073274500aff50dd390c994",
+    "Repair-SEST-Beta-Startup.ps1": "f647efcdac69eca11f70fb392e77d5b8d6249f4f31c9bd546bca1abf4ce9b5bf",
+    "Restore-Previous-SEST.cmd": "5a627bd71d01673d56f53d9b0faeaa92e8cb8d3963d1ee46414f43f34ee9ed41",
+    "SOURCE-CHANGES.patch": "e90dfdc07fd3d024ccadb9ff62655691f96b505e48ce48c5a46360c4bc489361",
+    "Topography-CURRENT-LICENSE.txt": "85ddd76ab125ac8d3e2a07792efeb1d139cc8cbe1dcd0f61c7731890c06bc4af",
+    "Topography-LEGACY-MIT-LICENSE.txt": "94e98abb57271ff4963618f23a8b7da20cafc00d96b7cd0ba7c16093541f1559",
+    "Topography-NOTICE.txt": "e0413cc7a1ab7ddf991ba90e7ac12b9e3aa8277b8a1abedc79c87a0c4ad15d3a",
+    "VALIDATION.json": "014946b85943456d5f225a437d304238ec9d80c4916c96db07019bb8e40b78fc",
+    "capture-beta-references.ps1": "eba59080d96cd1f87dfe947240d78ab1db1bae181a4692e3339d34350853fd0c",
+    "history/R11-PC-TESTS.txt": "75f1cc1768766d1a985ee97654994e91a01ccc9deffb06a34c0b3ef014ebc7a0",
+    "payload/AnchorChain.dll": "a948349321ef807238e88e0c7bafe4a2077bd81f6a4f738b53944f7fb80071ab",
+    "payload/SEST.BetaSafeBootstrap.dll": "35bdd92f40ffebbf38ca38854140101fcfc2268cbd3e5d9f668d4ee901f66b91",
+    "payload/SEST.ContactsFix.dll": "c306e25c20437b8c14343765933ab757fcfbacfbd2c55ef1a6b510f9530dc6f1",
+    "payload/SEST.IdentifyDataPaths.dll": "6553c1e54845c762b97bad445110d5e33d417a1f00ccdf2cbf9ec95f387cb341",
+    "payload/SEST.RuntimeFixes.dll": "9d7b62294087a397954e306db1d5cb1c68782ccc2027be4abce10dedc103f1aa",
+    "payload/build-receipt.json": "8b81e227c91ec3fadd83113a6a0e54897f1300e1cf9e1418c6cbad2c704044ae",
+    "repair-receipt.json": "3deb06834386b8b24ebb501ec67b174d6c30ceb8a9048cb1e8380939d2533555"
+  },
+  "features": [
+    "World Operations",
+    "world service ribbons",
+    "Coordinated Strike styling and weapon estimates",
+    "debrief mission ribbons"
+  ]
+}

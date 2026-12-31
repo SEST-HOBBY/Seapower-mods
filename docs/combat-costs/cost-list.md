@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2668 | 2668 | 2668 |
-| vessel | 1154 | 1154 | 1154 |
-| aircraft | 1072 | 1072 | 1072 |
+| weapon | 2669 | 2669 | 2669 |
+| vessel | 1164 | 1164 | 1164 |
+| aircraft | 1073 | 1073 | 1073 |
 | land | 637 | 637 | 637 |
 
-Preserved 7875 pre-existing usable price fields. Filled 3187 missing fields. No acquisition-point field was used as USD.
+Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1224,6 +1224,7 @@ Preserved 7875 pre-existing usable price fields. Filled 3187 missing fields. No 
 | `rn_type_2066_bandfish_noisemaker` | Decoy | 12000 | 25000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_type_2071_adc_mk2_mod1_noisemaker` | Decoy | 6577 | 12502 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_wessex_2xM2HB` | Other | 3500 | 18000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rnn_ugm_jsm_sl` | ASM | 1925239 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `rnzaf_crv7` | Rocket | 3000 | 3000 | historical: rough model (unguided aircraft rocket complete-round proxy); current: rough model (unguided aircraft rocket complete-round proxy) | counted |
 | `rnzaf_lau-5003` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `roc_hf-2_blk1` | ASM | 856160 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
@@ -3380,15 +3381,25 @@ Preserved 7875 pre-existing usable price fields. Filled 3187 missing fields. No 
 | `rn_ssn_warspite` | SSN | 105000000 | 950000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_type23` | FFG | 206000000 | 528000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_type23_refit` | FFG | 206000000 | 528000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rnn_ao_den_helder` | Merchant | 75000000 | 75000000 | historical: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo); current: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo) | counted |
+| `rnn_ao_karel` | Merchant | 75000000 | 75000000 | historical: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo); current: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo) | counted |
 | `rnn_ddg_zeven` | DD | 148000000 | 1634000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rnn_ddg_zeven_2024` | DDG | 2000000000 | 2000000000 | historical: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft); current: rough model (fitted destroyer replacement proxy, excluding ammunition and aircraft) | counted |
 | `rnn_ddg_zeven_mlu` | DD | 148000000 | 1634000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_ffg_hol` | OPV | 38000000 | 153000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rnn_ffg_hol_mlu` | FFG | 700000000 | 700000000 | historical: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft); current: rough model (fitted frigate replacement proxy, excluding ammunition and embarked aircraft) | counted |
 | `rnn_ffg_karel` | FFG | 197000000 | 800000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_ffg_karel_eol` | FFG | 197000000 | 800000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_ffg_karel_mlu` | FFG | 197000000 | 800000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_ffg_Van_Galen` | FFG | 197000000 | 800000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rnn_lpd_johan` | LPD | 1200000000 | 1200000000 | historical: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition); current: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition) | counted |
+| `rnn_lpd_johan_old` | LPD | 1200000000 | 1200000000 | historical: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition); current: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition) | counted |
+| `rnn_lpd_rotterdam` | LPD | 1200000000 | 1200000000 | historical: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition); current: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition) | counted |
+| `rnn_lpd_rotterdam_old` | LPD | 1200000000 | 1200000000 | historical: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition); current: rough model (amphibious ship replacement proxy, excluding vehicles, aircraft and ammunition) | counted |
+| `rnn_mcm_alkmaar` | PTG | 50000000 | 50000000 | historical: rough model (small patrol/missile craft replacement proxy, excluding ammunition); current: rough model (small patrol/missile craft replacement proxy, excluding ammunition) | counted |
 | `rnn_mcm_city` | MCM | 619000000 | 680000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_ssk_orka` | SSK | 900000000 | 900000000 | historical: rough model (conventional submarine fitted replacement proxy, excluding weapons); current: rough model (conventional submarine fitted replacement proxy, excluding weapons) | counted |
+| `rnn_ssk_orka_vls` | SSK | 900000000 | 900000000 | historical: rough model (conventional submarine fitted replacement proxy, excluding weapons); current: rough model (conventional submarine fitted replacement proxy, excluding weapons) | counted |
 | `rnn_usv_12m` | USV | 1000000 | 2000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnzn_ff_leander_batch1` | FF | 43000000 | 475000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnzn_ff_leander_batch2` | FF | 43000000 | 475000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4531,6 +4542,7 @@ Preserved 7875 pre-existing usable price fields. Filled 3187 missing fields. No 
 | `rn_wessex_has3` | Aircraft | 600000 | 6700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_wessex_hu5` | Aircraft | 600000 | 6700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_wildcat` | Aircraft | 31800000 | 45000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rnn_uav_skeldar` | Aircraft | 2000000 | 2000000 | historical: rough model (small reusable UAV air vehicle; ground-control station is separate); current: rough model (small reusable UAV air vehicle; ground-control station is separate) | counted |
 | `rnzaf_a-4_kahu` | Aircraft | 75000000 | 75000000 | historical: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods); current: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods) | counted |
 | `rnzaf_a-4gk` | Aircraft | 75000000 | 75000000 | historical: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods); current: rough model (conventional combat-aircraft replacement proxy, excluding ammunition and removable priced pods) | counted |
 | `rnzaf_a-4k` | Aircraft | 1000000 | 12500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
