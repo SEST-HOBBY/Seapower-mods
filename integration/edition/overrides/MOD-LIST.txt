@@ -1,6 +1,6 @@
-MODERN NAVAL OPERATIONS 1.2.21 - mod list
+MODERN NAVAL OPERATIONS 1.2.22 - mod list
 
-The 213 Workshop mods that MNO needs besides MNO Loader, what each one is
+The 218 Workshop mods that MNO needs besides MNO Loader, what each one is
 for and who made it. Steam offers them all when you subscribe to MNO.
 
 The number in front is the place in the load order. To set the order, press
@@ -10,8 +10,18 @@ the steps.
 
 WHAT CHANGED
 
-MNO 1.2.21
-  - No mod joined or left.
+MNO 1.2.22
+  - Joined: RORO, Coaster and Dredgers. Twelve Chinese merchant ships: car
+    carriers, ferries, coasters and sand dredgers.
+  - Joined: Republic of China Armed Forces. Taiwan's armed forces:
+    destroyers, frigates, missile boats, F-16V, IDF, P-3C, army units,
+    missile batteries and air bases.
+  - Joined: Turkish Navy Mod. The Turkish fleet from the 1960s to the 2010s:
+    frigates, destroyers, fast attack craft, submarines and aircraft.
+  - Joined: Euromod - Cold War Dutch Navy Mod. The Dutch navy from the 1960s
+    to the 2000s; Republic of China Armed Forces needs it.
+  - Joined: General Dynamics F-16D Block 40 Barak II. The Israeli F-16D
+    Block 40 Barak II; Republic of China Armed Forces needs it.
 
 MNO 1.2.15
   - Joined: [CT] UNREP Beta. Resupply at sea for the game's public beta.
@@ -122,7 +132,7 @@ LOADERS, TOOLS AND WINDOWS (10)
 
   11. Automatic SAR (3774105087), by AlbertKJ
       Sends helicopters to pick up survivors on their own.
- 212. Controls & Settings (3839698527), by AGM-114
+ 215. Controls & Settings (3839698527), by AGM-114
       The windows and settings pages that [CT] UNREP needs. Joined in 1.2.
    5. Custom Loadout Editor (3606134711), by L963
       Lets you build and save your own aircraft and ship loadouts.
@@ -145,18 +155,18 @@ LOADERS, TOOLS AND WINDOWS (10)
 
 CAMPAIGN AND RESUPPLY (7)
 
- 210. [CT] TRAM (3851022357), by AGM-114
+ 213. [CT] TRAM (3851022357), by AGM-114
       Reloads missile launchers at sea, with [CT] UNREP. Joined in 1.2.
- 213. [CT] UNREP (3817593145), by AGM-114
+ 216. [CT] UNREP (3817593145), by AGM-114
       Resupply at sea: what each ship has left, and transfers by hose and by
       helicopter. Joined in 1.2.
- 211. [CT] UNREP Beta (3864104394), by AGM-114
+ 214. [CT] UNREP Beta (3864104394), by AGM-114
       Resupply at sea for the game's public beta. Keep it above [CT] UNREP
       and keep both on: each game version uses its own. Joined in 1.2.15.
- 215. DCM Construction Extension (3849094699), by Unborn
+ 218. DCM Construction Extension (3849094699), by Unborn
       Buildings, installations and garrisons for the campaign. Joined in
       1.2.11.
- 214. DCM: Expanded Ground Forces (3847479552), by FancyMelon
+ 217. DCM: Expanded Ground Forces (3847479552), by FancyMelon
       Buy divisions in the campaign and send them to a front of the land
       war. Joined in 1.2.11.
   13. Dynamic Campaign Mod (3813157776), by Bungalow
@@ -260,7 +270,7 @@ UNITED STATES (52)
   21. F/A-18 Murder Hornet with AIM-174B (3430135740), by Cropgun
       Super Hornet loadouts with the long-range AIM-174B, plus AIM-9X,
       AIM-120D and guided bombs.
- 198. FAMM and MACE Loadouts (3849836588), by Berrecy
+ 200. FAMM and MACE Loadouts (3849836588), by Berrecy
       Low-cost cruise missiles, container launchers and pallet drops from
       the C-17A and MC-130J. Joined in 1.2.
   24. Flight Deck Ops (3373960386), by ossesek
@@ -315,7 +325,7 @@ UNITED STATES (52)
   69. United States Naval Aviation (3737267013), by misaka
       US naval aircraft and helicopters: SH-60B, SH-60F, HH-60H, MH-60R and
       more.
- 203. US Army Long Range Fires (3854695894), by Berrecy
+ 206. US Army Long Range Fires (3854695894), by Berrecy
       US Army launchers: Typhon, Dark Eagle and Enduring Shield. Joined in
       1.2.10.
  121. V-22 Osprey / SV-22 2024 ASW prototype (3806466625), by NNN38
@@ -328,12 +338,12 @@ UNITED STATES (52)
       Virginia, Seawolf and Ohio-class submarines.
  154. YF-23 Black Widow II (3796349767), by Alpine
       The YF-23 as it might have entered service.
- 205. 六代机补全计划 (F-47) (3862178424), by 伊芙蕾雅
+ 208. 六代机补全计划 (F-47) (3862178424), by 伊芙蕾雅
       The F-47 Aurora fighter with seven squadrons. MNO brings its figures
       and weapons to 2028. Joined in 1.2.10.
 
 
-EUROPE (27)
+EUROPE (29)
 
  175. Bréguet Br.1050 Alizé (3628203171), by BerdoSerra
       The Bréguet Alizé carrier aircraft.
@@ -346,6 +356,10 @@ EUROPE (27)
       The Etendard and Super Etendard for France, Argentina and Iraq.
   91. Eurofighter Typhoon (3587877691), by misaka
       The Eurofighter Typhoon.
+ 219. Euromod - Cold War Dutch Navy Mod (3786522899), by Mitchell600,
+      petrouvis01
+      The Dutch navy from the 1960s to the 2000s; Republic of China Armed
+      Forces needs it. Joined in 1.2.22.
   63. Euromod - Cold War Spanish Navy (3630495619), by zzocalu
       The Spanish navy of the Cold War, with Moroccan fast attack craft.
   44. Euromod - Modern British Navy (3599752717), by 5_12
@@ -360,7 +374,7 @@ EUROPE (27)
       Danish, Swedish and Norwegian ships: Iver Huitfeldt, Visby and Skjold.
   64. Euromod - Modern Spanish Navy (3731208477), by jabeitor
       The modern Spanish navy.
- 201. Euromod - Turkiye Navy (3857585294), by MackerelPurpura, Mitchell600
+ 203. Euromod - Turkiye Navy (3857585294), by MackerelPurpura, Mitchell600
       The Turkish Istanbul-class frigate. Joined in 1.2.10.
  165. French Air Force (3758943352), by LLinqs
       The French air force: Rafale and Mirage 2000 families, tankers and
@@ -374,11 +388,11 @@ EUROPE (27)
       The Italian navy of the Cold War.
  168. JAS-39 Gripen (3520352434), by Steam user "2154545636"
       The Gripen with a wide choice of loadouts.
- 200. Modern Hellenic Air Force (3863050647), by savvas
+ 202. Modern Hellenic Air Force (3863050647), by savvas
       The modern Greek air force: F-4E, F-16, Mirage 2000, Rafale, the
       Erieye radar aircraft, transports and the Super Puma. Joined in
       1.2.10.
- 199. Modern Hellenic Navy (3842577610), by savvas
+ 201. Modern Hellenic Navy (3842577610), by savvas
       The modern Greek navy: frigates, fast attack craft, submarines,
       landing ships and its aircraft. Joined in 1.2.10.
   88. NATO E-3A Sentry (3595014060), by Ewok_Pilot
@@ -398,6 +412,9 @@ EUROPE (27)
       wingmen, air defence and coastal missiles. Joined in 1.2.4.
  174. The Royal Navy (3491248180), by skyblazer
       The Royal Navy of the 1960s to 1980s, with its aircraft.
+ 204. Turkish Navy Mod (3865216392), by KosmicRavioli
+      The Turkish fleet from the 1960s to the 2010s: frigates, destroyers,
+      fast attack craft, submarines and aircraft. Joined in 1.2.22.
 
 
 RUSSIA AND THE SOVIET UNION (35)
@@ -435,7 +452,7 @@ RUSSIA AND THE SOVIET UNION (35)
       A large Russian airbase with its aircraft.
   56. Project 2498 Zyetseth Class Assault Vessel (3399699218), by skyblazer
       A freighter turned into a hidden Soviet assault ship.
- 209. RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage
+ 212. RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage
       Sub-Orbital ICBM (3859980738), by 小蓝熊我囸你仙人
       The RS-28 Sarmat ICBM in its silo. Joined in 1.2.10.
  159. Russian Ground Enhancement Series 1: Artillery (3603306548), by
@@ -518,7 +535,7 @@ CHINA (22)
       Chinese submarines: Song, Yuan and Shang classes.
   51. PLAN Type 001 Aircraft Carrier Liaoning (3774859959), by Meltemi
       The carrier Liaoning.
- 197. PLAN Type 001A Aircraft Carrier Shandong (3840865933), by Meltemi
+ 199. PLAN Type 001A Aircraft Carrier Shandong (3840865933), by Meltemi
       The carrier Shandong with her helicopters. Joined in 1.2.
   52. PLAN Type 071 Amphibious Transport Dock (3774572038), by Meltemi
       The Type 071 amphibious transport dock.
@@ -537,7 +554,7 @@ CHINA (22)
       The Y-20 transport, its tanker version and the KJ-3000 radar aircraft.
 
 
-JAPAN, KOREA, TAIWAN, AUSTRALIA AND SOUTH-EAST ASIA (20)
+JAPAN, KOREA, TAIWAN, AUSTRALIA AND SOUTH-EAST ASIA (21)
 
   90. EC-2 Stand Off Jammer (3813033771), by Alpine
       The Japanese EC-2, a stand-off jammer.
@@ -548,7 +565,7 @@ JAPAN, KOREA, TAIWAN, AUSTRALIA AND SOUTH-EAST ASIA (20)
       Garrett
       The modern Australian navy and air force: Hobart and Anzac classes,
       E-7A, MH-60R and more.
- 202. Euromod - Singapore Navy (3855121987), by MackerelPurpura, Mitchell600
+ 205. Euromod - Singapore Navy (3855121987), by MackerelPurpura, Mitchell600
       Singapore's Formidable-class frigates and Independence-class mission
       vessels. Joined in 1.2.10.
   67. Euromod-HD Hyundai Export Ships Mod (3812454152), by MackerelPurpura
@@ -561,15 +578,15 @@ JAPAN, KOREA, TAIWAN, AUSTRALIA AND SOUTH-EAST ASIA (20)
       The Japanese F-15J.
   98. F-2A 'Viper Zero' (3755769170), by PhantomAmber
       The Japanese F-2A.
- 195. JMSDF Destroyer Custom Model Pack (JMSDF Fleet) (3814016483), by
+ 197. JMSDF Destroyer Custom Model Pack (JMSDF Fleet) (3814016483), by
       knee_mortar, TofuFallingFromSky
       Japanese destroyers in several fits, from Kongo to the new frigates.
       Joined in 1.2.
   48. JMSDF Hyūga Class — Hyūga & Ise (3802216383), by Tanaka1224
       The Japanese helicopter carriers Hyūga and Ise.
- 196. Modern JMSDF Submarines (3833955155), by TofuFallingFromSky
+ 198. Modern JMSDF Submarines (3833955155), by TofuFallingFromSky
       Japanese submarines: Oyashio, Soryu and Taigei classes. Joined in 1.2.
- 194. Modern Republic of China (Taiwan) Navy (3584490776), by DerEkLeE,
+ 196. Modern Republic of China (Taiwan) Navy (3584490776), by DerEkLeE,
       MayaVT, ManeuverWarfare, MackerelPurpura
       The Taiwanese navy: eight ships and submarines and the MD 500
       helicopter. Joined in 1.2.
@@ -581,9 +598,13 @@ JAPAN, KOREA, TAIWAN, AUSTRALIA AND SOUTH-EAST ASIA (20)
       An uncrewed Australian sensor submarine that listens for radars.
   62. RAN Ghost Shark XL-AUV (3843501029), by Gobertron
       The Ghost Shark, a large uncrewed Australian submarine.
+ 195. Republic of China Armed Forces (3836580322), by DerEkLeE
+      Taiwan's armed forces: destroyers, frigates, missile boats, F-16V,
+      IDF, P-3C, army units, missile batteries and air bases. Joined in
+      1.2.22.
  173. Royal Australian Defence Forces (3455404959), by skyblazer
       Australian, New Zealand and Indonesian forces of the Cold War.
- 204. South Korean Land Unit Pack (3862390939), by FallschimJager705, misaka
+ 207. South Korean Land Unit Pack (3862390939), by FallschimJager705, misaka
       South Korean army units: K2, K21, Chunmoo, KM-SAM and Chunma. Joined
       in 1.2.10.
  179. Thailand: The Siam Shield (3711297532), by YorT
@@ -594,7 +615,7 @@ JAPAN, KOREA, TAIWAN, AUSTRALIA AND SOUTH-EAST ASIA (20)
       version.
 
 
-INDIA, PAKISTAN, IRAN, ISRAEL AND SOUTH AMERICA (12)
+INDIA, PAKISTAN, IRAN, ISRAEL AND SOUTH AMERICA (13)
 
  145. David's Sling (3558173926), by Zero Two
       Israel's David's Sling air defence battery.
@@ -610,6 +631,10 @@ INDIA, PAKISTAN, IRAN, ISRAEL AND SOUTH AMERICA (12)
       Iran's Fattah-1 ballistic missile.
  139. Fattah-2 (3672497668), by Obiwonkanblomi
       Iran's Fattah-2 hypersonic glide missile.
+ 220. General Dynamics F-16D Block 40 Barak II (3505388387), by
+      MyGo!!!!!鼓手椎名立希
+      The Israeli F-16D Block 40 Barak II; Republic of China Armed Forces
+      needs it. Joined in 1.2.22.
  140. Iran Bell-212 (3549377308), by Zero Two
       Iranian Bell 212 helicopters.
  136. Iran UAV Shahed 238 (3686449681), by jndtoor
@@ -622,7 +647,7 @@ INDIA, PAKISTAN, IRAN, ISRAEL AND SOUTH AMERICA (12)
       The Shahed-136 attack drone and its launchers.
 
 
-CIVILIAN TRAFFIC, WILDLIFE AND SCENERY (13)
+CIVILIAN TRAFFIC, WILDLIFE AND SCENERY (14)
 
   76. Armed Oil Rig with Helo MOD (3403993583), by plasm@n
       Armed oil rigs with a helipad, often a mission objective.
@@ -632,9 +657,9 @@ CIVILIAN TRAFFIC, WILDLIFE AND SCENERY (13)
       Buildings, power plants, bunkers and other land targets.
   85. Civil Aircraft Mod (Airbus Family) (3746453639), by Zero Two
       Airbus airliners for civilian traffic.
- 207. Civil Airliners - VIP & State Transports (3858095188), by MayaVT
+ 210. Civil Airliners - VIP & State Transports (3858095188), by MayaVT
       22 government and royal aircraft. Joined in 1.2.
- 208. Civil Airliners Mega Pack (3858093696), by MayaVT
+ 211. Civil Airliners Mega Pack (3858093696), by MayaVT
       132 airliners and freighters for civilian traffic. Joined in 1.2.
   86. Civilian AS350 Ecureuil/AStar MOD (3806197116), by plasm@n
       The civilian AS350 helicopter.
@@ -648,6 +673,9 @@ CIVILIAN TRAFFIC, WILDLIFE AND SCENERY (13)
       More civilian merchant ships.
   42. Moloti's Armed Merchantmen (3485917612), by Moloti
       Merchant and fishing vessels with light guns.
- 206. Whales & Dolphins of the World (3862627016), by KOBRA
+ 194. RORO, Coaster and Dredgers (3866843292), by General Consensus
+      Twelve Chinese merchant ships: car carriers, ferries, coasters and
+      sand dredgers. Joined in 1.2.22.
+ 209. Whales & Dolphins of the World (3862627016), by KOBRA
       26 kinds of whales, dolphins and porpoises, with their sounds. Joined
       in 1.2.10.

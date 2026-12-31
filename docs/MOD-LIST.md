@@ -1,16 +1,20 @@
-# Mod list of Modern Naval Operations 1.2.21
+# Mod list of Modern Naval Operations 1.2.22
 
 <!-- Written by tools/make_mod_list.py. Edit data/mod-list.tsv, not this page. -->
 
-These are the 213 Workshop mods that MNO needs besides MNO Loader, what each one is for and who made it. Steam offers them all when you subscribe to MNO.
+These are the 218 Workshop mods that MNO needs besides MNO Loader, what each one is for and who made it. Steam offers them all when you subscribe to MNO.
 
 The first column is the place in the load order. To set the order, press Load next to "MNO recommended order" in the Mod Manager.
 
 ## What changed
 
-### MNO 1.2.21
+### MNO 1.2.22
 
-- No mod joined or left.
+- Joined: RORO, Coaster and Dredgers. Twelve Chinese merchant ships: car carriers, ferries, coasters and sand dredgers.
+- Joined: Republic of China Armed Forces. Taiwan's armed forces: destroyers, frigates, missile boats, F-16V, IDF, P-3C, army units, missile batteries and air bases.
+- Joined: Turkish Navy Mod. The Turkish fleet from the 1960s to the 2010s: frigates, destroyers, fast attack craft, submarines and aircraft.
+- Joined: Euromod - Cold War Dutch Navy Mod. The Dutch navy from the 1960s to the 2000s; Republic of China Armed Forces needs it.
+- Joined: General Dynamics F-16D Block 40 Barak II. The Israeli F-16D Block 40 Barak II; Republic of China Armed Forces needs it.
 
 ### MNO 1.2.15
 
@@ -84,7 +88,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
 | 11 | [Automatic SAR](https://steamcommunity.com/sharedfiles/filedetails/?id=3774105087) | AlbertKJ | Sends helicopters to pick up survivors on their own. |  |
-| 212 | [Controls & Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3839698527) | AGM-114 | The windows and settings pages that \[CT\] UNREP needs. | 1.2 |
+| 215 | [Controls & Settings](https://steamcommunity.com/sharedfiles/filedetails/?id=3839698527) | AGM-114 | The windows and settings pages that \[CT\] UNREP needs. | 1.2 |
 | 5 | [Custom Loadout Editor](https://steamcommunity.com/sharedfiles/filedetails/?id=3606134711) | L963 | Lets you build and save your own aircraft and ship loadouts. |  |
 | 12 | [Identify Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3790594162) | Yoshi | Extra radio calls for identifying and challenging ships and aircraft. |  |
 | 7 | [R.A.T.S. Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459) | Kanalratte (R.A.T.S.) | The mod loader. It starts MNO's code and every other code mod; install it once with KeelSetup.exe. |  |
@@ -98,11 +102,11 @@ The first column is the place in the load order. To set the order, press Load ne
 
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
-| 210 | [\[CT\] TRAM](https://steamcommunity.com/sharedfiles/filedetails/?id=3851022357) | AGM-114 | Reloads missile launchers at sea, with \[CT\] UNREP. | 1.2 |
-| 213 | [\[CT\] UNREP](https://steamcommunity.com/sharedfiles/filedetails/?id=3817593145) | AGM-114 | Resupply at sea: what each ship has left, and transfers by hose and by helicopter. | 1.2 |
-| 211 | [\[CT\] UNREP Beta](https://steamcommunity.com/sharedfiles/filedetails/?id=3864104394) | AGM-114 | Resupply at sea for the game's public beta. Keep it above \[CT\] UNREP and keep both on: each game version uses its own. | 1.2.15 |
-| 215 | [DCM Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) | Unborn | Buildings, installations and garrisons for the campaign. | 1.2.11 |
-| 214 | [DCM: Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) | FancyMelon | Buy divisions in the campaign and send them to a front of the land war. | 1.2.11 |
+| 213 | [\[CT\] TRAM](https://steamcommunity.com/sharedfiles/filedetails/?id=3851022357) | AGM-114 | Reloads missile launchers at sea, with \[CT\] UNREP. | 1.2 |
+| 216 | [\[CT\] UNREP](https://steamcommunity.com/sharedfiles/filedetails/?id=3817593145) | AGM-114 | Resupply at sea: what each ship has left, and transfers by hose and by helicopter. | 1.2 |
+| 214 | [\[CT\] UNREP Beta](https://steamcommunity.com/sharedfiles/filedetails/?id=3864104394) | AGM-114 | Resupply at sea for the game's public beta. Keep it above \[CT\] UNREP and keep both on: each game version uses its own. | 1.2.15 |
+| 218 | [DCM Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) | Unborn | Buildings, installations and garrisons for the campaign. | 1.2.11 |
+| 217 | [DCM: Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) | FancyMelon | Buy divisions in the campaign and send them to a front of the land war. | 1.2.11 |
 | 13 | [Dynamic Campaign Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3813157776) | Bungalow | The campaign engine. Global Command Operations (GCO) runs on it. |  |
 | 180 | [RE-power: the resupply mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3605013271) | Müllermeier | Supply ships and resupply at sea. |  |
 
@@ -154,7 +158,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 97 | [F-22 Raptor](https://steamcommunity.com/sharedfiles/filedetails/?id=3418252667) | misaka | The F-22 Raptor. |  |
 | 20 | [F-35C Lightning II Alt. Loadouts](https://steamcommunity.com/sharedfiles/filedetails/?id=3607989779) | Prof\_CH4OS | More loadouts for the F-35C. |  |
 | 21 | [F/A-18 Murder Hornet with AIM-174B](https://steamcommunity.com/sharedfiles/filedetails/?id=3430135740) | Cropgun | Super Hornet loadouts with the long-range AIM-174B, plus AIM-9X, AIM-120D and guided bombs. |  |
-| 198 | [FAMM and MACE Loadouts](https://steamcommunity.com/sharedfiles/filedetails/?id=3849836588) | Berrecy | Low-cost cruise missiles, container launchers and pallet drops from the C-17A and MC-130J. | 1.2 |
+| 200 | [FAMM and MACE Loadouts](https://steamcommunity.com/sharedfiles/filedetails/?id=3849836588) | Berrecy | Low-cost cruise missiles, container launchers and pallet drops from the C-17A and MC-130J. | 1.2 |
 | 24 | [Flight Deck Ops](https://steamcommunity.com/sharedfiles/filedetails/?id=3373960386) | ossesek | Faster and more realistic carrier deck work: all lifts in use, launch and recovery together. |  |
 | 101 | [General Atomics MQ-9 Reaper](https://steamcommunity.com/sharedfiles/filedetails/?id=3503670861) | MyGo!!!!!鼓手椎名立希 | The MQ-9 Reaper drone. |  |
 | 37 | [Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)](https://steamcommunity.com/sharedfiles/filedetails/?id=3461044389) | ManeuverWarfare | The Gerald R. Ford-class carrier. |  |
@@ -176,14 +180,14 @@ The first column is the place in the load order. To set the order, press Load ne
 | 151 | [U-2 "Dragon Lady"](https://steamcommunity.com/sharedfiles/filedetails/?id=3468959181) | ManeuverWarfare | The U-2, and a Chinese high-altitude balloon. |  |
 | 17 | [U.S. Navy 2027 Capabilities mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3606774881) | Prof\_CH4OS | Brings US Navy ships and aircraft from other mods to their late-2020s fit. |  |
 | 69 | [United States Naval Aviation](https://steamcommunity.com/sharedfiles/filedetails/?id=3737267013) | misaka | US naval aircraft and helicopters: SH-60B, SH-60F, HH-60H, MH-60R and more. |  |
-| 203 | [US Army Long Range Fires](https://steamcommunity.com/sharedfiles/filedetails/?id=3854695894) | Berrecy | US Army launchers: Typhon, Dark Eagle and Enduring Shield. | 1.2.10 |
+| 206 | [US Army Long Range Fires](https://steamcommunity.com/sharedfiles/filedetails/?id=3854695894) | Berrecy | US Army launchers: Typhon, Dark Eagle and Enduring Shield. | 1.2.10 |
 | 121 | [V-22 Osprey / SV-22 2024 ASW prototype](https://steamcommunity.com/sharedfiles/filedetails/?id=3806466625) | NNN38 | The V-22 Osprey for the US Marines and Japan, and a submarine-hunting prototype. |  |
 | 152 | [VH-3D Marine One MOD](https://steamcommunity.com/sharedfiles/filedetails/?id=3478767194) | plasm@n | The VH-3D presidential helicopter. |  |
 | 70 | [Virginia-, Seawolf-, and Ohio-class Submarines](https://steamcommunity.com/sharedfiles/filedetails/?id=3433957933) | ManeuverWarfare | Virginia, Seawolf and Ohio-class submarines. |  |
 | 154 | [YF-23 Black Widow II](https://steamcommunity.com/sharedfiles/filedetails/?id=3796349767) | Alpine | The YF-23 as it might have entered service. |  |
-| 205 | [六代机补全计划 (F-47)](https://steamcommunity.com/sharedfiles/filedetails/?id=3862178424) | 伊芙蕾雅 | The F-47 Aurora fighter with seven squadrons. MNO brings its figures and weapons to 2028. | 1.2.10 |
+| 208 | [六代机补全计划 (F-47)](https://steamcommunity.com/sharedfiles/filedetails/?id=3862178424) | 伊芙蕾雅 | The F-47 Aurora fighter with seven squadrons. MNO brings its figures and weapons to 2028. | 1.2.10 |
 
-## Europe (27)
+## Europe (29)
 
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
@@ -192,6 +196,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 31 | [Clemenceau-class Aircraft Carrier](https://steamcommunity.com/sharedfiles/filedetails/?id=3628201887) | BerdoSerra | The carriers Clemenceau and Foch from the 1960s to the 1990s. |  |
 | 166 | [Etendard Family Jets](https://steamcommunity.com/sharedfiles/filedetails/?id=3555361900) | BerdoSerra | The Etendard and Super Etendard for France, Argentina and Iraq. |  |
 | 91 | [Eurofighter Typhoon](https://steamcommunity.com/sharedfiles/filedetails/?id=3587877691) | misaka | The Eurofighter Typhoon. |  |
+| 219 | [Euromod - Cold War Dutch Navy Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3786522899) | Mitchell600, petrouvis01 | The Dutch navy from the 1960s to the 2000s; Republic of China Armed Forces needs it. | 1.2.22 |
 | 63 | [Euromod - Cold War Spanish Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3630495619) | zzocalu | The Spanish navy of the Cold War, with Moroccan fast attack craft. |  |
 | 44 | [Euromod - Modern British Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3599752717) | 5\_12 | The modern Royal Navy, with Astute and Vanguard submarines. |  |
 | 34 | [Euromod - Modern Dutch navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3444379330) | Mitchell600 | Dutch De Zeven Provinciën-class air defence frigates. |  |
@@ -199,14 +204,14 @@ The first column is the place in the load order. To set the order, press Load ne
 | 45 | [Euromod - Modern Italian Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3488139470) | Mitchell600 | The modern Italian navy: FREMM and PPX among them. |  |
 | 36 | [Euromod - Modern Nordic Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3642656500) | Mitchell600 | Danish, Swedish and Norwegian ships: Iver Huitfeldt, Visby and Skjold. |  |
 | 64 | [Euromod - Modern Spanish Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3731208477) | jabeitor | The modern Spanish navy. |  |
-| 201 | [Euromod - Turkiye Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857585294) | MackerelPurpura, Mitchell600 | The Turkish Istanbul-class frigate. | 1.2.10 |
+| 203 | [Euromod - Turkiye Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3857585294) | MackerelPurpura, Mitchell600 | The Turkish Istanbul-class frigate. | 1.2.10 |
 | 165 | [French Air Force](https://steamcommunity.com/sharedfiles/filedetails/?id=3758943352) | LLinqs | The French air force: Rafale and Mirage 2000 families, tankers and more. |  |
 | 99 | [French Army Vehicles](https://steamcommunity.com/sharedfiles/filedetails/?id=3736147136) | LLinqs | French army vehicles and air defence: Leclerc, Jaguar, CAESAR, SAMP/T NG and more. |  |
 | 100 | [French Helicopter Package](https://steamcommunity.com/sharedfiles/filedetails/?id=3567228449) | misaka | French helicopters for transport, submarine hunting and attack. |  |
 | 39 | [Italian Navy Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3505420313) | zzocalu | The Italian navy of the Cold War. |  |
 | 168 | [JAS-39 Gripen](https://steamcommunity.com/sharedfiles/filedetails/?id=3520352434) | Steam user "2154545636" | The Gripen with a wide choice of loadouts. |  |
-| 200 | [Modern Hellenic Air Force](https://steamcommunity.com/sharedfiles/filedetails/?id=3863050647) | savvas | The modern Greek air force: F-4E, F-16, Mirage 2000, Rafale, the Erieye radar aircraft, transports and the Super Puma. | 1.2.10 |
-| 199 | [Modern Hellenic Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3842577610) | savvas | The modern Greek navy: frigates, fast attack craft, submarines, landing ships and its aircraft. | 1.2.10 |
+| 202 | [Modern Hellenic Air Force](https://steamcommunity.com/sharedfiles/filedetails/?id=3863050647) | savvas | The modern Greek air force: F-4E, F-16, Mirage 2000, Rafale, the Erieye radar aircraft, transports and the Super Puma. | 1.2.10 |
+| 201 | [Modern Hellenic Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3842577610) | savvas | The modern Greek navy: frigates, fast attack craft, submarines, landing ships and its aircraft. | 1.2.10 |
 | 88 | [NATO E-3A Sentry](https://steamcommunity.com/sharedfiles/filedetails/?id=3595014060) | Ewok\_Pilot | NATO's own E-3A radar aircraft. |  |
 | 160 | [NATO Ground Enhancement Series 2: Artillery](https://steamcommunity.com/sharedfiles/filedetails/?id=3603367264) | FallschimJager705 | Self-propelled guns: PzH 2000 and K9 for several NATO armies and South Korea. |  |
 | 131 | [SAAB AEW&C PACK](https://steamcommunity.com/sharedfiles/filedetails/?id=3673250557) | dingtools | Saab radar aircraft: GlobalEye and Erieye. |  |
@@ -214,6 +219,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 176 | [Sea Venom - Aquilon](https://steamcommunity.com/sharedfiles/filedetails/?id=3628247436) | BerdoSerra | The French Aquilon carrier fighter. |  |
 | 181 | [Swedish Armed Forces - Combined pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3836992660) | mrresident | Swedish forces in one mod: Gripen, Viggen, Draken and Lansen, uncrewed wingmen, air defence and coastal missiles. | 1.2.4 |
 | 174 | [The Royal Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3491248180) | skyblazer | The Royal Navy of the 1960s to 1980s, with its aircraft. |  |
+| 204 | [Turkish Navy Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3865216392) | KosmicRavioli | The Turkish fleet from the 1960s to the 2010s: frigates, destroyers, fast attack craft, submarines and aircraft. | 1.2.22 |
 
 ## Russia and the Soviet Union (35)
 
@@ -235,7 +241,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 183 | [Mil Mi-6 Hook](https://steamcommunity.com/sharedfiles/filedetails/?id=3840530663) | mrresident | The Mi-6 heavy helicopter. |  |
 | 162 | [Modern Russian Airbase (Large)](https://steamcommunity.com/sharedfiles/filedetails/?id=3629269283) | flankymanga | A large Russian airbase with its aircraft. |  |
 | 56 | [Project 2498 Zyetseth Class Assault Vessel](https://steamcommunity.com/sharedfiles/filedetails/?id=3399699218) | skyblazer | A freighter turned into a hidden Soviet assault ship. |  |
-| 209 | [RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3859980738) | 小蓝熊我囸你仙人 | The RS-28 Sarmat ICBM in its silo. | 1.2.10 |
+| 212 | [RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM](https://steamcommunity.com/sharedfiles/filedetails/?id=3859980738) | 小蓝熊我囸你仙人 | The RS-28 Sarmat ICBM in its silo. | 1.2.10 |
 | 159 | [Russian Ground Enhancement Series 1: Artillery](https://steamcommunity.com/sharedfiles/filedetails/?id=3603306548) | FallschimJager705 | Russian self-propelled guns: Msta-S and Malva. |  |
 | 55 | [Russian Navy 21](https://steamcommunity.com/sharedfiles/filedetails/?id=3597650470) | Pointinthevoid | Modern Russian corvettes and frigates: projects 20380, 20385, 21631, 11356 and 22350. |  |
 | 57 | [Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)](https://steamcommunity.com/sharedfiles/filedetails/?id=3468260539) | ManeuverWarfare | Russian submarines: Yasen, Akula, Borei, Oscar II, Sierra, Typhoon, Delta IV and Belgorod. |  |
@@ -273,7 +279,7 @@ The first column is the place in the load order. To set the order, press Load ne
 | 169 | [PLAAF Aircraft Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3812111085) | misaka | The Chinese air force: H-6 bombers, J-7, J-8, J-10, J-11 and J-16. |  |
 | 50 | [PLAN Submarines](https://steamcommunity.com/sharedfiles/filedetails/?id=3594891803) | ManeuverWarfare | Chinese submarines: Song, Yuan and Shang classes. |  |
 | 51 | [PLAN Type 001 Aircraft Carrier Liaoning](https://steamcommunity.com/sharedfiles/filedetails/?id=3774859959) | Meltemi | The carrier Liaoning. |  |
-| 197 | [PLAN Type 001A Aircraft Carrier Shandong](https://steamcommunity.com/sharedfiles/filedetails/?id=3840865933) | Meltemi | The carrier Shandong with her helicopters. | 1.2 |
+| 199 | [PLAN Type 001A Aircraft Carrier Shandong](https://steamcommunity.com/sharedfiles/filedetails/?id=3840865933) | Meltemi | The carrier Shandong with her helicopters. | 1.2 |
 | 52 | [PLAN Type 071 Amphibious Transport Dock](https://steamcommunity.com/sharedfiles/filedetails/?id=3774572038) | Meltemi | The Type 071 amphibious transport dock. |  |
 | 104 | [Rebuilt J-16 / J-16D](https://steamcommunity.com/sharedfiles/filedetails/?id=3769142422) | Meltemi | The J-16 and the J-16D jamming aircraft, with their own missiles. |  |
 | 103 | [Shenyang J-16A (歼-16A 潜龙)](https://steamcommunity.com/sharedfiles/filedetails/?id=3506979898) | kisa希罗 | The J-16A strike fighter. |  |
@@ -282,32 +288,33 @@ The first column is the place in the load order. To set the order, press Load ne
 | 109 | [XIAN JH-7A (歼轰-7A 飞豹)](https://steamcommunity.com/sharedfiles/filedetails/?id=3526982088) | 东武藏境 | The JH-7A fighter-bomber. |  |
 | 153 | [Y-20 / KJ-3000](https://steamcommunity.com/sharedfiles/filedetails/?id=3782020901) | ManeuverWarfare | The Y-20 transport, its tanker version and the KJ-3000 radar aircraft. |  |
 
-## Japan, Korea, Taiwan, Australia and South-East Asia (20)
+## Japan, Korea, Taiwan, Australia and South-East Asia (21)
 
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
 | 90 | [EC-2 Stand Off Jammer](https://steamcommunity.com/sharedfiles/filedetails/?id=3813033771) | Alpine | The Japanese EC-2, a stand-off jammer. |  |
 | 32 | [Euromod - Modern Japanese Maritime Self Defence Force](https://steamcommunity.com/sharedfiles/filedetails/?id=3695809489) | Mitchell600 | The modern Japanese fleet: Asahi, Atago, Maya and more. |  |
 | 28 | [Euromod - Modern Royal Australian Navy Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3820759806) | Peter Garrett | The modern Australian navy and air force: Hobart and Anzac classes, E-7A, MH-60R and more. |  |
-| 202 | [Euromod - Singapore Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3855121987) | MackerelPurpura, Mitchell600 | Singapore's Formidable-class frigates and Independence-class mission vessels. | 1.2.10 |
+| 205 | [Euromod - Singapore Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3855121987) | MackerelPurpura, Mitchell600 | Singapore's Formidable-class frigates and Independence-class mission vessels. | 1.2.10 |
 | 67 | [Euromod-HD Hyundai Export Ships Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3812454152) | MackerelPurpura | South Korean-built frigates of the Philippine navy: Jose Rizal and Miguel Malvar. |  |
 | 35 | [Euromod-South Korea Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3789208859) | MackerelPurpura | The South Korean navy: Sejong the Great, Chungmugong Yi Sun-sin, Incheon, Daegu, Dokdo and patrol craft. |  |
 | 95 | [F-15J Peace Eagle](https://steamcommunity.com/sharedfiles/filedetails/?id=3434693420) | plasm@n | The Japanese F-15J. |  |
 | 98 | [F-2A 'Viper Zero'](https://steamcommunity.com/sharedfiles/filedetails/?id=3755769170) | PhantomAmber | The Japanese F-2A. |  |
-| 195 | [JMSDF Destroyer Custom Model Pack (JMSDF Fleet)](https://steamcommunity.com/sharedfiles/filedetails/?id=3814016483) | knee\_mortar, TofuFallingFromSky | Japanese destroyers in several fits, from Kongo to the new frigates. | 1.2 |
+| 197 | [JMSDF Destroyer Custom Model Pack (JMSDF Fleet)](https://steamcommunity.com/sharedfiles/filedetails/?id=3814016483) | knee\_mortar, TofuFallingFromSky | Japanese destroyers in several fits, from Kongo to the new frigates. | 1.2 |
 | 48 | [JMSDF Hyūga Class — Hyūga & Ise](https://steamcommunity.com/sharedfiles/filedetails/?id=3802216383) | Tanaka1224 | The Japanese helicopter carriers Hyūga and Ise. |  |
-| 196 | [Modern JMSDF Submarines](https://steamcommunity.com/sharedfiles/filedetails/?id=3833955155) | TofuFallingFromSky | Japanese submarines: Oyashio, Soryu and Taigei classes. | 1.2 |
-| 194 | [Modern Republic of China (Taiwan) Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3584490776) | DerEkLeE, MayaVT, ManeuverWarfare, MackerelPurpura | The Taiwanese navy: eight ships and submarines and the MD 500 helicopter. | 1.2 |
+| 198 | [Modern JMSDF Submarines](https://steamcommunity.com/sharedfiles/filedetails/?id=3833955155) | TofuFallingFromSky | Japanese submarines: Oyashio, Soryu and Taigei classes. | 1.2 |
+| 196 | [Modern Republic of China (Taiwan) Navy](https://steamcommunity.com/sharedfiles/filedetails/?id=3584490776) | DerEkLeE, MayaVT, ManeuverWarfare, MackerelPurpura | The Taiwanese navy: eight ships and submarines and the MD 500 helicopter. | 1.2 |
 | 47 | [Mogami-class Frigate](https://steamcommunity.com/sharedfiles/filedetails/?id=3456859157) | ManeuverWarfare | Japanese Mogami-class frigates. |  |
 | 178 | [Philippines: The Luzon Line](https://steamcommunity.com/sharedfiles/filedetails/?id=3752415457) | YorT | The Philippine navy and air force. |  |
 | 61 | [RAN / Echidna SRT-01](https://steamcommunity.com/sharedfiles/filedetails/?id=3843495110) | Gobertron | An uncrewed Australian sensor submarine that listens for radars. |  |
 | 62 | [RAN Ghost Shark XL-AUV](https://steamcommunity.com/sharedfiles/filedetails/?id=3843501029) | Gobertron | The Ghost Shark, a large uncrewed Australian submarine. |  |
+| 195 | [Republic of China Armed Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3836580322) | DerEkLeE | Taiwan's armed forces: destroyers, frigates, missile boats, F-16V, IDF, P-3C, army units, missile batteries and air bases. | 1.2.22 |
 | 173 | [Royal Australian Defence Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3455404959) | skyblazer | Australian, New Zealand and Indonesian forces of the Cold War. |  |
-| 204 | [South Korean Land Unit Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3862390939) | FallschimJager705, misaka | South Korean army units: K2, K21, Chunmoo, KM-SAM and Chunma. | 1.2.10 |
+| 207 | [South Korean Land Unit Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3862390939) | FallschimJager705, misaka | South Korean army units: K2, K21, Chunmoo, KM-SAM and Chunma. | 1.2.10 |
 | 179 | [Thailand: The Siam Shield](https://steamcommunity.com/sharedfiles/filedetails/?id=3711297532) | YorT | The Royal Thai Navy and Air Force. |  |
 | 157 | [Type 12 SSM-ER Anti-Ship Missile System](https://steamcommunity.com/sharedfiles/filedetails/?id=3470643173) | FallschimJager705 | Japan's Type 12 shore-based anti-ship missiles, with the 900 km version. |  |
 
-## India, Pakistan, Iran, Israel and South America (12)
+## India, Pakistan, Iran, Israel and South America (13)
 
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
@@ -318,13 +325,14 @@ The first column is the place in the load order. To set the order, press Load ne
 | 65 | [Euromod-Brazilian Armed Forces(2000)](https://steamcommunity.com/sharedfiles/filedetails/?id=3678767059) | BerdoSerra | The Brazilian navy and its aircraft, with São Paulo and Atlântico. |  |
 | 138 | [Fattah-1](https://steamcommunity.com/sharedfiles/filedetails/?id=3673703427) | Obiwonkanblomi | Iran's Fattah-1 ballistic missile. |  |
 | 139 | [Fattah-2](https://steamcommunity.com/sharedfiles/filedetails/?id=3672497668) | Obiwonkanblomi | Iran's Fattah-2 hypersonic glide missile. |  |
+| 220 | [General Dynamics F-16D Block 40 Barak II](https://steamcommunity.com/sharedfiles/filedetails/?id=3505388387) | MyGo!!!!!鼓手椎名立希 | The Israeli F-16D Block 40 Barak II; Republic of China Armed Forces needs it. | 1.2.22 |
 | 140 | [Iran Bell-212](https://steamcommunity.com/sharedfiles/filedetails/?id=3549377308) | Zero Two | Iranian Bell 212 helicopters. |  |
 | 136 | [Iran UAV Shahed 238](https://steamcommunity.com/sharedfiles/filedetails/?id=3686449681) | jndtoor | The jet-powered Shahed 238 attack drone. |  |
 | 172 | [Pakistani Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3812140001) | misaka | Pakistan's navy, air force and army. |  |
 | 134 | [SEJJIL (Iran Ballistic Missiles)](https://steamcommunity.com/sharedfiles/filedetails/?id=3551676319) | Zero Two | Iran's Sejjil ballistic missile. |  |
 | 135 | [Shahed-136 Kamikaze Drone (Geran-2)](https://steamcommunity.com/sharedfiles/filedetails/?id=3497601759) | Zero Two | The Shahed-136 attack drone and its launchers. |  |
 
-## Civilian traffic, wildlife and scenery (13)
+## Civilian traffic, wildlife and scenery (14)
 
 | # | Mod | By | What it is for | Joined |
 |--:|---|---|---|---|
@@ -332,12 +340,13 @@ The first column is the place in the load order. To set the order, press Load ne
 | 29 | [Auxilliary Merchant Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3432668460) | c4be | Australian merchant and supply ships for convoys. |  |
 | 83 | [Buildings and Targets for Missions](https://steamcommunity.com/sharedfiles/filedetails/?id=3600788156) | Autiepup | Buildings, power plants, bunkers and other land targets. |  |
 | 85 | [Civil Aircraft Mod (Airbus Family)](https://steamcommunity.com/sharedfiles/filedetails/?id=3746453639) | Zero Two | Airbus airliners for civilian traffic. |  |
-| 207 | [Civil Airliners - VIP & State Transports](https://steamcommunity.com/sharedfiles/filedetails/?id=3858095188) | MayaVT | 22 government and royal aircraft. | 1.2 |
-| 208 | [Civil Airliners Mega Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3858093696) | MayaVT | 132 airliners and freighters for civilian traffic. | 1.2 |
+| 210 | [Civil Airliners - VIP & State Transports](https://steamcommunity.com/sharedfiles/filedetails/?id=3858095188) | MayaVT | 22 government and royal aircraft. | 1.2 |
+| 211 | [Civil Airliners Mega Pack](https://steamcommunity.com/sharedfiles/filedetails/?id=3858093696) | MayaVT | 132 airliners and freighters for civilian traffic. | 1.2 |
 | 86 | [Civilian AS350 Ecureuil/AStar MOD](https://steamcommunity.com/sharedfiles/filedetails/?id=3806197116) | plasm@n | The civilian AS350 helicopter. |  |
 | 193 | [Cruise Ships & Liners](https://steamcommunity.com/sharedfiles/filedetails/?id=3850035178) | MayaVT | 22 cruise ships and three liners. | 1.1.1 |
 | 38 | [Humpback Whale](https://steamcommunity.com/sharedfiles/filedetails/?id=3384079999) | Azethet | Humpback whales, heard on sonar. |  |
 | 186 | [Marine Fauna Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=3842721832) | MayaVT | Marine wildlife. |  |
 | 41 | [Merchants Expanded](https://steamcommunity.com/sharedfiles/filedetails/?id=3430106996) | Steam user "Username" | More civilian merchant ships. |  |
 | 42 | [Moloti's Armed Merchantmen](https://steamcommunity.com/sharedfiles/filedetails/?id=3485917612) | Moloti | Merchant and fishing vessels with light guns. |  |
-| 206 | [Whales & Dolphins of the World](https://steamcommunity.com/sharedfiles/filedetails/?id=3862627016) | KOBRA | 26 kinds of whales, dolphins and porpoises, with their sounds. | 1.2.10 |
+| 194 | [RORO, Coaster and Dredgers](https://steamcommunity.com/sharedfiles/filedetails/?id=3866843292) | General Consensus | Twelve Chinese merchant ships: car carriers, ferries, coasters and sand dredgers. | 1.2.22 |
+| 209 | [Whales & Dolphins of the World](https://steamcommunity.com/sharedfiles/filedetails/?id=3862627016) | KOBRA | 26 kinds of whales, dolphins and porpoises, with their sounds. | 1.2.10 |
