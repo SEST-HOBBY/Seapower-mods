@@ -3,8 +3,10 @@
 MNO's own multiplayer for Sea Power, built to run with the whole Modern Naval
 Operations mod list under Keel. Written in-house; MIT, like MNO's other code.
 
-**State: stage 0.** The core in this folder is built and tested. Nothing here
-touches the game yet, and nothing has been run in the game.
+**State: stage 1 written, not yet run in the game.** The core is built and
+tested without the game (21 tests). The plugin compiles against game builds
+0.9.3-261116 and the current beta and builds reproducibly; whether it works in
+the game is what `PC-TEST-STAGE-1.md` is for.
 
 ## Design in one paragraph
 
@@ -29,9 +31,22 @@ rewrite.
 | `src/Core/Seats.cs` | Teams and who may order which unit |
 | `src/Core/Reliable.cs` | Ordered, once-only delivery over a lossy link, with no socket in it |
 | `src/Core/UdpLink.cs` | Plain UDP for a LAN and for two copies of the game on one PC |
+| `src/Core/Sessions.cs` | The host's and the guest's side of a session, against two small interfaces to the game |
+| `src/Plugin/Plugin.cs` | The BepInEx plugin: window, settings, session start and stop |
+| `src/Plugin/GameBridge.cs` | Every call into the game: mod list, save, load, unit states |
+| `src/Plugin/Puppets.cs` | On a guest: places units from the host's snapshots, stands the guest's AI down |
 
 The core targets `netstandard2.0`, references no game, loader or third-party
 library, and no packet is larger than 1,000 bytes.
+
+## Build
+
+```bash
+integration/multiplayer/build.sh <output folder> <game libraries folder>
+```
+
+The script lists the game files it needs; they come from your own game and are
+not in this repository. Two builds from the same inputs are byte-identical.
 
 ## Tests
 
@@ -47,7 +62,7 @@ give an order.
 
 ## Next
 
-Stage 1 is the game layer: two copies of the game on one PC, the guest loads the
-host's save and its ships follow the host's. Steam relay and invites come with
-the release stage. Keel loads the mod as it loads any plugin; Rigging is used
-only if a feature needs it, and then only with its author's written permission.
+Run the stage 1 test, then stage 2: guests give orders and share the clock.
+Steam relay and invites come with the release stage. Keel loads the plugin as
+it loads any BepInEx plugin; Rigging is used only if a feature needs it, and
+then only with its author's written permission.

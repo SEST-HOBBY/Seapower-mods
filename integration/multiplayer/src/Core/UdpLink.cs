@@ -11,12 +11,26 @@ namespace MNO.Multiplayer
         public byte[] Payload;
     }
 
+    /// <summary>What a session needs from a transport. UDP implements it today;
+    /// Steam's relay implements the same four calls at the release stage. A peer
+    /// is whatever the transport uses to tell players apart.</summary>
+    public interface ILink
+    {
+        void Send(object peer, IMessage m, bool reliable);
+        /// <summary>Reliable messages to this peer not yet confirmed as arrived.</summary>
+        int Backlog(object peer);
+        /// <summary>Time a packet last arrived from this peer; negative infinity if never.</summary>
+        double LastHeard(object peer);
+        void Forget(object peer);
+        void Pump(double now, List<KeyValuePair<object, byte[]>> incoming);
+    }
+
     /// <summary>
     /// The plain UDP transport, for a LAN and for two copies of the game on one PC.
     /// It never blocks: the game calls <see cref="Pump"/> once a frame from its own
     /// thread. A host hears from many players; a guest talks to one host.
     /// </summary>
-    public sealed class UdpLink : IDisposable
+    public sealed class UdpLink : IDisposable, ILink
     {
         private readonly Socket _socket;
         private readonly Dictionary<string, ReliableEndpoint> _peers = new Dictionary<string, ReliableEndpoint>();
@@ -106,6 +120,21 @@ namespace MNO.Multiplayer
                 }
             }
             return incoming;
+        }
+
+        public double LastHeard(IPEndPoint peer)
+        {
+            var p = Peer(peer, false);
+            return p == null ? double.NegativeInfinity : p.LastHeardAt;
+        }
+
+        void ILink.Send(object peer, IMessage m, bool reliable) { Send((IPEndPoint)peer, m, reliable); }
+        int ILink.Backlog(object peer) { return Backlog((IPEndPoint)peer); }
+        double ILink.LastHeard(object peer) { return LastHeard((IPEndPoint)peer); }
+        void ILink.Forget(object peer) { Forget((IPEndPoint)peer); }
+        void ILink.Pump(double now, List<KeyValuePair<object, byte[]>> incoming)
+        {
+            foreach (var i in Pump(now)) incoming.Add(new KeyValuePair<object, byte[]>(i.From, i.Payload));
         }
 
         public void Dispose() { _socket.Close(); }

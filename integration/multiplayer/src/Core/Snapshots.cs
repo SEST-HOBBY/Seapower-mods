@@ -112,3 +112,56 @@ namespace MNO.Multiplayer
         }
     }
 }
+
+namespace MNO.Multiplayer
+{
+    /// <summary>
+    /// Tells a guest what battle time to draw at between snapshots. The host's
+    /// battle clock may run at any speed or stand still; the guest measures how
+    /// fast it has been running from the snapshots themselves and runs on at that
+    /// speed, never past what a short loss of snapshots would justify.
+    /// </summary>
+    public sealed class PlaybackClock
+    {
+        private double _hostAt = double.NaN, _localAt, _rate = 1;
+        private double _prevHost = double.NaN, _prevLocal;
+
+        /// <summary>Longest the clock runs on past the newest snapshot, in real seconds.</summary>
+        public double MaxRunOn = 1.0;
+
+        public bool Started => !double.IsNaN(_hostAt);
+        public double Rate => _rate;
+
+        public void Heard(double hostSeconds, double localNow)
+        {
+            if (Started && hostSeconds == _hostAt)
+            {
+                // The same battle time again, a quarter second on: the host is paused.
+                if (localNow - _localAt >= 0.25) { _rate = 0; _prevHost = double.NaN; }
+                return;
+            }
+            if (Started && hostSeconds < _hostAt) return; // late
+            if (Started && localNow - _localAt > 1e-4)
+            {
+                if (double.IsNaN(_prevHost)) { _prevHost = _hostAt; _prevLocal = _localAt; }
+                // Measured over at least a quarter second so one late packet does not swing it.
+                if (localNow - _prevLocal >= 0.25)
+                {
+                    double r = (hostSeconds - _prevHost) / (localNow - _prevLocal);
+                    _rate = r < 0 ? 0 : r > 120 ? 120 : r;
+                    _prevHost = hostSeconds; _prevLocal = localNow;
+                }
+            }
+            _hostAt = hostSeconds; _localAt = localNow;
+        }
+
+        /// <summary>Battle time to draw at.</summary>
+        public double Now(double localNow, double delay)
+        {
+            if (!Started) return 0;
+            double ahead = localNow - _localAt;
+            if (ahead < 0) ahead = 0; else if (ahead > MaxRunOn) ahead = MaxRunOn;
+            return _hostAt + ahead * _rate - delay * _rate;
+        }
+    }
+}

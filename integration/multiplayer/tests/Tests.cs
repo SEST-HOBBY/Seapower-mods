@@ -39,11 +39,15 @@ internal static class Tests
             ("snapshot fits one packet", SnapshotSize),
             ("snapshot buffer", SnapshotBuffering),
             ("shared clock", Clock),
+            ("playback clock", Playback),
             ("seats and teams", Seats),
             ("reliable link over a bad network", ReliableOverLoss),
             ("reliable link ignores forgeries", ReliableHostile),
             ("udp: mismatch is refused with the differences by name", UdpRefusal),
             ("udp: join, receive the save, follow ships, give an order", UdpSession),
+            ("session: a guest joins a running battle and follows it", SessionJoin),
+            ("session: a guest with another mod version is told which", SessionRefused),
+            ("session: strangers, wrong builds and silence", SessionEdges),
         };
         foreach (var t in tests)
         {
@@ -341,6 +345,27 @@ internal static class Tests
         c.Set(0, false, 0); Check(c.Decide().Speed == 1, "speed is at least real time");
     }
 
+    private static void Playback()
+    {
+        var c = new PlaybackClock();
+        Check(!c.Started && c.Now(5, 0.25) == 0, "nothing to draw before the first snapshot");
+        for (int i = 0; i <= 20; i++) c.Heard(100 + i * 0.1, 50 + i * 0.1);       // real time
+        Near(c.Rate, 1, 1e-6, "real time is measured as 1");
+        Near(c.Now(52.05, 0.25), 101.8, 1e-6, "between snapshots the clock runs on smoothly");
+        Near(c.Now(60, 0.25), 102.75, 1e-6, "but for no more than a second when snapshots stop");
+        for (int i = 1; i <= 20; i++) c.Heard(102 + i * 1.0, 52 + i * 0.1);       // 10x compression
+        Near(c.Rate, 10, 1e-6, "time compression on the host is followed");
+        Near(c.Now(54.05, 0.25), 122 + 0.5 - 2.5, 1e-6, "and the delay scales with it");
+        c.Heard(121, 54.2); Near(c.Now(54.0, 0), 122, 1e-6, "a late snapshot does not turn the clock back");
+        var p = new PlaybackClock();
+        for (int i = 0; i <= 10; i++) p.Heard(300 + i * 0.1, 10 + i * 0.1);
+        for (int i = 1; i <= 10; i++) p.Heard(301, 11 + i * 0.1);                 // paused host repeats its time
+        Check(p.Rate == 0, "a paused host is drawn as paused");
+        Near(p.Now(30, 0.25), 301, 1e-9, "and the battle stands still on the guest");
+        for (int i = 1; i <= 10; i++) p.Heard(301 + i * 0.1, 40 + i * 0.1);
+        Near(p.Rate, 1, 1e-6, "and runs again when the host does");
+    }
+
     private static void Seats()
     {
         var t = new SeatTable();
@@ -538,6 +563,160 @@ internal static class Tests
             Check(have && Math.Abs(s.Latitude - (-29.97)) < 1e-6 && s.Longitude > 150 && s.Course == 90, "the guest can place the host's ships between snapshots");
             Check(buffer.UnitCount == 30, "all 30 ships are known to the guest");
             Check(orderAtHost != null && orderAtHost.UnitId == 1003 && orderAtHost.What == OrderKind.SetCourse && orderAtHost.A == 270, "the guest's order reaches the host");
+        }
+    }
+
+    private sealed class FakeHostGame : IHostGame
+    {
+        public SessionManifest M = Tests.Manifest(215, 1);
+        public bool Running = true;
+        public double T;
+        public byte[] Save;
+        public int SaveDelayTicks = 5, SaveAsked, Ships = 60;
+        public List<string> Lines = new List<string>();
+        public List<Order> Applied = new List<Order>();
+        public SessionManifest Manifest() { return M; }
+        public string PlayerName => "Host";
+        public bool BattleRunning => Running;
+        public double GameSeconds => T;
+        public void BeginSave() { SaveAsked++; _wait = SaveDelayTicks; }
+        private int _wait = -1;
+        public bool TryTakeSave(out byte[] save) { save = null; if (_wait < 0) return false; if (_wait-- > 0) return false; save = Save; _wait = -1; return true; }
+        public void CollectUnits(List<UnitState> into)
+        {
+            for (int i = 0; i < Ships; i++) into.Add(new UnitState { UnitId = 500 + i, Latitude = 10 + i * 0.01, Longitude = 100 + T * 0.0001, Course = 90, Speed = 20 });
+        }
+        public void Apply(byte seat, Order order) { Applied.Add(order); }
+        public void Log(string line) { Lines.Add(line); }
+    }
+
+    private sealed class FakeGuestGame : IGuestGame
+    {
+        public SessionManifest M = Tests.Manifest(215, 1);
+        public byte[] Loaded; public int LoadTicks = 10;
+        public SessionManifest Manifest() { return M; }
+        public string PlayerName => "Guest\u0007<b>";
+        public void LoadSave(byte[] save) { Loaded = save; }
+        public bool BattleLoaded => Loaded != null && LoadTicks-- <= 0;
+        public void Log(string line) { }
+    }
+
+    private static void RunSessions(HostSession host, FakeHostGame hg, GuestSession guest, ref double now, int maxSteps, Func<bool> done)
+    {
+        for (int i = 0; i < maxSteps && !done(); i++)
+        {
+            now += 0.01; hg.T += 0.01;
+            if (host != null) host.Tick(now);
+            guest.Tick(now);
+            if (i % 4 == 0) System.Threading.Thread.Sleep(1);
+        }
+    }
+
+    private static void SessionJoin()
+    {
+        var hg = new FakeHostGame { Save = new byte[3 * 1024 * 1024] }; new Random(4).NextBytes(hg.Save);
+        var gg = new FakeGuestGame();
+        using (var hl = UdpLink.Host(IPAddress.Loopback, 0))
+        {
+            var hostEp = new IPEndPoint(IPAddress.Loopback, hl.LocalPort);
+            using (var gl = UdpLink.Guest(hostEp))
+            {
+                var host = new HostSession(hl, hg);
+                var guest = new GuestSession(gl, hostEp, gg);
+                double now = 0;
+                guest.Join(now);
+                RunSessions(host, hg, guest, ref now, 200000, () => guest.State == GuestState.InBattle && guest.Units.UnitCount == hg.Ships);
+                Check(guest.State == GuestState.InBattle, "the guest reaches the battle, state " + guest.State + " " + guest.Reason);
+                Check(guest.Seat == 1 && guest.Team == HostSession.CoopTeam && guest.HostName == "Host", "seated on the host's team");
+                Check(hg.SaveAsked == 1, "the host saved once");
+                Check(gg.Loaded != null && gg.Loaded.SequenceEqual(hg.Save), "the guest loaded the host's 3 MB save, byte for byte");
+                Check(guest.Units.UnitCount == 60, "60 ships, more than one packet holds, all reach the guest: " + guest.Units.UnitCount);
+                UnitState s;
+                Check(guest.Units.TryGet(559, guest.Units.RenderTime, out s) && Math.Abs(s.Latitude - 10.59) < 1e-6 && s.Longitude > 100, "the last ship is where the host has it");
+                Check(hg.Lines.Any(l => l.StartsWith("Guest<b> joined") == false && l.Contains("Guestb joined")), "the guest's name is cleaned before it is shown: " + string.Join(" / ", hg.Lines.Take(2)));
+
+                host.Seats.UnitJoinsTeam(503, HostSession.CoopTeam);
+                guest.SendOrder(new Order { Sequence = 1, UnitId = 503, What = OrderKind.SetSpeed, A = 12 });
+                guest.SendOrder(new Order { Sequence = 2, UnitId = 9999, What = OrderKind.SetSpeed, A = 12 });
+                RunSessions(host, hg, guest, ref now, 5000, () => hg.Applied.Count > 0);
+                RunSessions(host, hg, guest, ref now, 200, () => false);
+                Check(hg.Applied.Count == 1 && hg.Applied[0].UnitId == 503, "an order for a unit of the guest's team is carried out; one for an unknown unit is not");
+
+                guest.Leave();
+                RunSessions(host, hg, guest, ref now, 5000, () => host.GuestCount == 0);
+                Check(host.GuestCount == 0 && guest.State == GuestState.Lost, "leaving frees the seat");
+            }
+        }
+    }
+
+    private static void SessionRefused()
+    {
+        var hg = new FakeHostGame { Save = new byte[10] };
+        var gg = new FakeGuestGame(); gg.M.Mods[7].Version = "upd-stale"; gg.M.Mods.RemoveAt(100);
+        using (var hl = UdpLink.Host(IPAddress.Loopback, 0))
+        {
+            var hostEp = new IPEndPoint(IPAddress.Loopback, hl.LocalPort);
+            using (var gl = UdpLink.Guest(hostEp))
+            {
+                var host = new HostSession(hl, hg); var guest = new GuestSession(gl, hostEp, gg);
+                double now = 0; guest.Join(now);
+                RunSessions(host, hg, guest, ref now, 50000, () => guest.State == GuestState.Refused);
+                Check(guest.State == GuestState.Refused && host.GuestCount == 0 && hg.SaveAsked == 0, "refused before any save is made");
+                Check(guest.Differences.Count == 2, "two differences named, got " + guest.Differences.Count);
+                Check(guest.Differences.Any(d => d.Kind == DifferenceKind.ModVersion && d.Subject == hg.M.Mods[7].Id && d.Guest == "upd-stale"), "the stale mod is named");
+                Check(guest.Differences.Any(d => d.Kind == DifferenceKind.ModMissingHere && d.Subject == hg.M.Mods[100].Id), "the missing mod is named");
+            }
+        }
+    }
+
+    private static void SessionEdges()
+    {
+        // Wrong game build: refused in words, no mod list sent.
+        var hg = new FakeHostGame { Save = new byte[10] };
+        var gg = new FakeGuestGame(); gg.M.GameBuild = "0.9.3-261116";
+        using (var hl = UdpLink.Host(IPAddress.Loopback, 0))
+        {
+            var hostEp = new IPEndPoint(IPAddress.Loopback, hl.LocalPort);
+            var host = new HostSession(hl, hg);
+            double now = 0;
+            using (var gl = UdpLink.Guest(hostEp))
+            {
+                var guest = new GuestSession(gl, hostEp, gg);
+                guest.Join(now);
+                RunSessions(host, hg, guest, ref now, 50000, () => guest.State == GuestState.Refused);
+                Check(guest.State == GuestState.Refused && guest.Reason.Contains("0.9.3-261216b") && guest.Reason.Contains("0.9.3-261116"), "a different game version is refused in words: " + guest.Reason);
+            }
+            // A stranger who never said hello cannot give orders.
+            using (var sl = UdpLink.Guest(hostEp))
+            {
+                host.Seats.UnitJoinsTeam(500, HostSession.CoopTeam);
+                sl.Send(hostEp, new Order { UnitId = 500, What = OrderKind.CeaseFire }, true);
+                for (int i = 0; i < 300; i++) { now += 0.01; sl.Pump(now); host.Tick(now); if (i % 4 == 0) System.Threading.Thread.Sleep(1); }
+                Check(hg.Applied.Count == 0 && host.GuestCount == 0, "an order from someone who never joined is ignored");
+            }
+            // Not in a battle: refused, and told why.
+            hg.Running = false;
+            using (var gl = UdpLink.Guest(hostEp))
+            {
+                var guest = new GuestSession(gl, hostEp, new FakeGuestGame());
+                guest.Join(now);
+                RunSessions(host, hg, guest, ref now, 50000, () => guest.State == GuestState.Refused);
+                Check(guest.State == GuestState.Refused && guest.Reason.Contains("not in a battle"), "joining a host with no battle is refused in words");
+            }
+            hg.Running = true;
+            // The host goes silent: the guest gives up; the guest goes silent: the host frees the seat.
+            using (var gl = UdpLink.Guest(hostEp))
+            {
+                var guest = new GuestSession(gl, hostEp, new FakeGuestGame()) { Timeout = 3 };
+                host.Timeout = 3;
+                guest.Join(now);
+                RunSessions(host, hg, guest, ref now, 50000, () => guest.State == GuestState.InBattle);
+                Check(guest.State == GuestState.InBattle && host.GuestCount == 1, "joined before the silence test");
+                RunSessions(null, hg, guest, ref now, 2000, () => guest.State == GuestState.Lost);
+                Check(guest.State == GuestState.Lost && guest.Reason.Contains("No word"), "a guest notices a silent host");
+                for (int i = 0; i < 2000 && host.GuestCount > 0; i++) { now += 0.01; host.Tick(now); }
+                Check(host.GuestCount == 0, "a host frees the seat of a silent guest");
+            }
         }
     }
 }
