@@ -8727,7 +8727,7 @@
     "aircraft": 117
    },
    "red Russia": {
-    "ships": 126,
+    "ships": 128,
     "aircraft": 113
    },
    "red Iran": {
@@ -10554,10 +10554,12 @@
   "wp_ptg_tarantul_mr": "Displacement 469 t",
   "wp_ptg_tarantul_r60": "Displacement 469 t",
   "wp_ptg_tarantul_r71": "Displacement 469 t",
+  "wp_rkr_admiral_nakhimov": "Displacement 25860 t",
+  "wp_rkr_frunze": "Displacement 25860 t",
   "wp_rkr_kirov": "Displacement 25860 t",
-  "wp_rkr_pyotr_veliky": "Displacement 25860 t",
   "wp_rkr_kresta1": "Displacement 7170 t",
   "wp_rkr_kynda": "Displacement 5500 t",
+  "wp_rkr_pyotr_veliky": "Displacement 25860 t",
   "wp_rkr_slava": "Displacement 11490 t",
   "wp_rkr_slava_98": "Displacement 11490 t",
   "wp_rkr_slavaLU": "Displacement 11490 t",
@@ -10636,8 +10638,8 @@
    "Air": 112
   },
   "patrols": 50,
-  "catalogue": 1848,
-  "values": 1854,
+  "catalogue": 1850,
+  "values": 1856,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

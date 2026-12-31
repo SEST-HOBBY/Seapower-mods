@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2669 | 2669 | 2669 |
-| vessel | 1164 | 1164 | 1164 |
+| weapon | 2677 | 2677 | 2677 |
+| vessel | 1166 | 1166 | 1166 |
 | aircraft | 1073 | 1073 | 1073 |
 | land | 637 | 637 | 637 |
 
-Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No acquisition-point field was used as USD.
+Preserved 7877 pre-existing usable price fields. Filled 3229 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -107,6 +107,7 @@ Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No 
 | `cv16_ly1_laser` | Gun | 5 | 5 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `cv17_726_chaff` | Decoy | 1063 | 1500 | historical: rough model (shipborne passive chaff/IR cartridge proxy); current: rough model (shipborne passive chaff/IR cartridge proxy) | counted |
 | `cv17_ly1_laser` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
+| `cv38_9m311k` | SAM | 941014 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
 | `de_pzh2000_155mm` | Gun | 480 | 4200 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `de_pzh2000_155mm_laser` | Gun | 43000 | 66000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `depth_charge` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
@@ -1243,6 +1244,10 @@ Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No 
 | `rok_saam-400k-er` | SAM | 1200000 | 1200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_ssm-700k` | ASM | 985000 | 3070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rok_ssm-750k` | ASM | 985000 | 3070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rscb_nakh_wp_3m22_mw` | ASM | 1822368 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
+| `rscb_nakh_wp_57e6_mw` | SAM | 1561902 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
+| `rscb_nakh_wp_sa-n-20` | SAM | 1225329 | 2500000 | historical: rough model (surface-to-air missile complete-round proxy); current: rough model (surface-to-air missile complete-round proxy) | counted |
+| `rscb_nakh_wp_ss-n-26` | ASM | 1443541 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `ru_9m317m` | SAM | 190000 | 775000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ru_9m340e` | SAM | 86000 | 195000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `ru_kh-31ad` | ASM | 370000 | 955000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2263,6 +2268,7 @@ Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No 
 | `usn_walleye2` | Bomb | 120000 | 360000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_zuni` | Rocket | 1100 | 6500 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `Vehicle` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
+| `wp_111sg_mw` | ASW | 20000 | 20000 | historical: rough model (ASW rocket/depth-charge complete-round proxy); current: rough model (ASW rocket/depth-charge complete-round proxy) | counted |
 | `wp_152mm_2a33` | Gun | 480 | 1000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_2s19_152mm` | Gun | 480 | 1000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_2s19_152mm_laser` | Gun | 43000 | 66000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2271,6 +2277,7 @@ Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No 
 | `wp_3bv3` | Gun | 800000 | 3000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_3m-25` | ASM | 940000 | 1750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_3m14k_mw` | Land Attack | 1200000 | 2100000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_3m14k_ship_mw` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `wp_3m22_mw` | ASM | 6720000 | 8700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_3ubr6` | Gun | 7.2 | 62 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_3ubr8` | Gun | 7.2 | 62 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2610,6 +2617,7 @@ Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No 
 | `wp_ss-n-26a_mw` | ASM | 1050000 | 1950000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-26b` | ASM | 1050000 | 1950000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-27a_mw` | ASM | 915000 | 2070000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_ss-n-27a_ship_mw` | ASM | 1349641 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `wp_ss-n-2c` | ASM | 155000 | 1650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-3` | ASM | 155000 | 1650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-33` | ASM | 6720000 | 8700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3787,11 +3795,13 @@ Preserved 7875 pre-existing usable price fields. Filled 3211 missing fields. No 
 | `wp_ptg_tarantul_r60` | FAC | 18000000 | 83000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ptg_tarantul_r71` | FAC | 18000000 | 83000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ptg_tarantul_re` | FAC | 18000000 | 83000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_rkr_admiral_nakhimov` | CGN | 743000000 | 3020000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_rkr_admiral_nakhimov_refit` | CGN | 743000000 | 3020000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_rkr_frunze` | Merchant | 75000000 | 75000000 | historical: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo); current: rough model (merchant hull and fixed machinery replacement proxy, excluding cargo) | counted |
 | `wp_rkr_kirov` | CGN | 743000000 | 3020000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `wp_rkr_kirov_improved` | CGN | 743000000 | 3020000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_rkr_kirov); current: existing usable value preserved (reviewed catalog mapping: wp_rkr_kirov) | counted |
 | `wp_rkr_kresta1` | CG | 62000000 | 626000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_rkr_kynda` | CG | 49000000 | 543000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `wp_rkr_pyotr_veliky` | CGN | 743000000 | 3020000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_rkr_kirov); current: existing usable value preserved (reviewed catalog mapping: wp_rkr_kirov) | counted |
 | `wp_rkr_slava` | CG | 422000000 | 1419000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_rkr_slava_16` | CG | 422000000 | 1419000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_rkr_slava_98` | CG | 422000000 | 1419000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

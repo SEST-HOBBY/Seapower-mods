@@ -10930,9 +10930,11 @@
     "wp_vt_akademik_pashin": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_vt_kazbek": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "rfn_lha_11780": "home_rus_severomorsk, home_rus_vladivostok",
+    "wp_rkr_admiral_nakhimov": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_admiral_nakhimov_refit": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
+    "wp_rkr_frunze": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_kirov": "home_rus_severomorsk, home_rus_vladivostok",
-    "wp_rkr_kirov_improved": "home_rus_severomorsk, home_rus_vladivostok",
+    "wp_rkr_pyotr_veliky": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_varyag_08": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_varyag_12": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
     "wp_rkr_varyag_95": "home_rus_severomorsk, home_rus_vladivostok, home_rus_baltiysk, home_rus_novorossiysk",
@@ -12813,10 +12815,12 @@
     "wp_ptg_tarantul_mr": 31,
     "wp_ptg_tarantul_r60": 31,
     "wp_ptg_tarantul_r71": 31,
+    "wp_rkr_admiral_nakhimov": 475,
+    "wp_rkr_frunze": 475,
     "wp_rkr_kirov": 475,
-    "wp_rkr_kirov_improved": 475,
     "wp_rkr_kresta1": 199,
     "wp_rkr_kynda": 167,
+    "wp_rkr_pyotr_veliky": 475,
     "wp_rkr_slava": 274,
     "wp_rkr_slava_98": 274,
     "wp_rkr_slavaLU": 274,
@@ -23586,7 +23590,19 @@
       "tier": 5
     },
     {
+      "unit": "wp_rkr_admiral_nakhimov",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 5
+    },
+    {
       "unit": "wp_rkr_admiral_nakhimov_refit",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 5
+    },
+    {
+      "unit": "wp_rkr_frunze",
       "side": "red",
       "nation": "Russia",
       "tier": 5
@@ -23598,7 +23614,7 @@
       "tier": 5
     },
     {
-      "unit": "wp_rkr_kirov_improved",
+      "unit": "wp_rkr_pyotr_veliky",
       "side": "red",
       "nation": "Russia",
       "tier": 5
