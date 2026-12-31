@@ -139,6 +139,7 @@ printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} publi
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
 t DcmForkTests "$here/DcmForkTests.cs"
 t DcmFitTests "$here/DcmFitTests.cs"
+t AuthorFitTests "$here/AuthorFitTests.cs"
 # Stand-in for Pacific 2027's assembly (DynamicCampaignMod.Fork, its own
 # namespace): world-commanders reads its portraits in place while it is loaded.
 printf 'namespace DynamicCampaignModFork { public static class StandIn {} }\n' > "$out/generated/Pacific2027StandIn.cs"
@@ -312,6 +313,7 @@ run world-fixed-fleet mono "$out/WorldFixedFleetTests.exe" "$flat" "$out/SEST.Ru
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
+run other-mods-new-version-fit mono "$out/AuthorFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws" "$work/author-fit"
 run world-cable-tap-and-distractions mono "$out/WorldCableTapTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run pilot-rest-crewed-only mono "$out/PilotRestTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

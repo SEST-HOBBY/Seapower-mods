@@ -65,6 +65,27 @@ namespace Sest.UiFixes
             var api = runtime.GetType("Sest.RuntimeFixes.Api", false)?.GetMethod("FileSha256Hex", All, null, new[] { typeof(string) }, null);
             if (api != null && api.IsStatic && api.ReturnType == typeof(string))
                 runtimeSha = (Func<string, string>)Delegate.CreateDelegate(typeof(Func<string, string>), api);
+            var fit = runtime.GetType("Sest.RuntimeFixes.AuthorFit", false)?.GetMethod("FitsFile", All, null, new[] { typeof(string), typeof(string), typeof(string), typeof(string) }, null);
+            if (fit != null && fit.IsStatic && fit.ReturnType == typeof(bool))
+                runtimeFit = (Func<string, string, string, string, bool>)Delegate.CreateDelegate(typeof(Func<string, string, string, string, bool>), fit);
+        }
+        // Runtime's AuthorFit.FitsFile(mod, feature, path, sha): whether a feature
+        // may run on an image of another author's mod that is not on the list.
+        static Func<string, string, string, string, bool> runtimeFit;
+        // A listed image, or one the Runtime finds unchanged in the code the
+        // feature touches (data/author-contracts.json). Returns the file's hash.
+        internal static string RequireFit(Assembly a, string mod, string feature, params string[] expected)
+        {
+            string path = BetaAssemblyPolicy.OriginalLocation(a), actual = Sha256(path);
+            if (Array.IndexOf(expected, actual) >= 0) return actual;
+            var fit = runtimeFit;
+            if (fit == null || !fit(mod, feature, path, actual)) throw new InvalidOperationException("Uninspected assembly: " + a.GetName().Name);
+            return actual;
+        }
+        internal static bool Fits(Assembly a, string mod, string feature, params string[] expected)
+        {
+            try { RequireFit(a, mod, feature, expected); return true; }
+            catch (InvalidOperationException) { return false; }
         }
         internal static string RequireAny(Assembly a, params string[] expected)
         {
@@ -148,7 +169,7 @@ namespace Sest.UiFixes
             try
             {
                 var behaviour = Find("ContactLog.ContactLogBehaviour");
-                RequireAny(behaviour.Assembly, AuthorImages.ContactLog);
+                RequireFit(behaviour.Assembly, "ContactLog", "Contacts keys", AuthorImages.ContactLog);
                 var shortcut = Find("BepInEx.Configuration.KeyboardShortcut");
                 mainKey = shortcut.GetProperty("MainKey", All);
                 if (mainKey == null) throw new MissingMemberException("KeyboardShortcut.MainKey");

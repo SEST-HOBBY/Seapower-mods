@@ -27,6 +27,8 @@ namespace Sest.RuntimeFixes;
 //     navy's list while the name is still one the game drew; a typed name is
 //     never changed.
 //   * After: the face beside the name on the record. A click still changes it.
+//   * Since the game moved the commander's setup to the campaign's start page
+//     in the Campaigns menu, the first choice is made there: TaskForceStartFace.
 // The choice is one more value in the campaign's own saved data
 // (TaskForcePortraitRules.Key), written with the game's own save call. A save
 // from before this, or a nation without faces, shows as it always did.
@@ -39,7 +41,7 @@ internal static class TaskForcePortrait
     private const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
     private const string Mark = "SestTaskForcePortrait";
     // The room the faces take, added to the window's own height.
-    internal const float SetupExtra = 14f, RecordExtra = 40f;
+    internal const float SetupExtra = 34f, RecordExtra = 76f;
 
     private sealed class State
     {
@@ -53,8 +55,8 @@ internal static class TaskForcePortrait
 
     private static readonly ConditionalWeakTable<object, State> states = new ConditionalWeakTable<object, State>();
     private static readonly HashSet<string> said = new HashSet<string>(StringComparer.Ordinal);
-    private static List<Tuple<string, string, bool>> faces;
-    private static Dictionary<string, List<string>> women;
+    internal static List<Tuple<string, string, bool>> faces;
+    internal static Dictionary<string, List<string>> women;
     private static string folder;
     private static int naming;   // the game is giving a name (default or random)
     private static bool ours;    // this code is giving one
@@ -73,6 +75,7 @@ internal static class TaskForcePortrait
             women = manifest.Women.ToDictionary(kv => kv.Key, kv => kv.Value.First.OrderBy(n => n, StringComparer.Ordinal).ToList(), StringComparer.Ordinal);
             if (faces.Count == 0) throw new FileNotFoundException("no portrait of the manifest is in " + folder);
             Hook(game);
+            TaskForceStartFace.Start(game);
             Api.Log("Task Force commander faces installed: " + faces.Count + " portraits for " + faces.Select(f => f.Item1).Distinct().Count() + " navies in the Service Record window");
         }
         catch (Exception ex) { Api.LogFailure("Task Force commander faces not installed; the Service Record window is as the game makes it", ex); }
@@ -227,25 +230,39 @@ internal static class TaskForcePortrait
         Raise(model, "ServiceRecordWindowHeight"); Raise(model, "ServiceRecordWindowMinHeight");
     }
 
+    // What says the face is a choice: a line over it and "<  2 / 7  >" under it,
+    // on the setup and on the record alike. A click on the face does the same.
+    private const string CaptionText = "Choose a face";
+
+    private static TextBlock Caption(Brush text) =>
+        new TextBlock { Text = CaptionText, FontSize = 12f, Foreground = text, Margin = new Thickness(0f, 0f, 0f, 4f) };
+
+    private static Grid Turns(State state, Brush text, out TextBlock count)
+    {
+        count = new TextBlock { FontSize = 12f, Foreground = text, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        Button Turn(string face, int step, HorizontalAlignment side)
+        {
+            var b = new Button { Content = face, Width = 24f, MinWidth = 24f, Height = 22f, Padding = new Thickness(0f), FontSize = 12f, Focusable = false, HorizontalAlignment = side,
+                ToolTip = step > 0 ? "Next face" : "Previous face" };
+            b.Click += (sender, args) => { Turned(state, step); args.Handled = true; };
+            return b;
+        }
+        var turns = new Grid { Margin = new Thickness(0f, 4f, 0f, 0f), HorizontalAlignment = HorizontalAlignment.Stretch };
+        turns.Children.Add(Turn("<", -1, HorizontalAlignment.Left));
+        turns.Children.Add(count);
+        turns.Children.Add(Turn(">", 1, HorizontalAlignment.Right));
+        return turns;
+    }
+
     // Beside the two name boxes: the picture over "<  2 / 7  >".
     private static void Setup(Grid root, State state, Brush line, Brush back, Brush text)
     {
         Border box = Section(root, "ShowCommanderNameSetup");
         var inner = box.Child as Grid ?? throw new MissingMemberException("the name boxes");
         var picture = Picture(state, 112f, 140f, line, back);
-        var count = new TextBlock { FontSize = 12f, Foreground = text, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
-        Button Turn(string face, int step, HorizontalAlignment side)
-        {
-            var b = new Button { Content = face, Width = 30f, Height = 22f, Padding = new Thickness(0f), FontSize = 12f, Focusable = false, HorizontalAlignment = side,
-                ToolTip = step > 0 ? "Next face" : "Previous face" };
-            b.Click += (sender, args) => { Turned(state, step); args.Handled = true; };
-            return b;
-        }
-        var turns = new Grid { Margin = new Thickness(0f, 4f, 0f, 0f), Width = 114f };
-        turns.Children.Add(Turn("<", -1, HorizontalAlignment.Left));
-        turns.Children.Add(count);
-        turns.Children.Add(Turn(">", 1, HorizontalAlignment.Right));
+        Grid turns = Turns(state, text, out TextBlock count);
         var side = new StackPanel { Tag = Mark, VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0f, 0f, 16f, 0f) };
+        side.Children.Add(Caption(text));
         side.Children.Add(picture);
         side.Children.Add(turns);
         var both = new Grid();
@@ -282,8 +299,12 @@ internal static class TaskForcePortrait
         if (head.ColumnDefinitions.Count != 3 || head.RowDefinitions.Count != 0 || parts.Count != 2 || name == null || rank == null)
             throw new MissingMemberException("the record's name row (a name and a rank, side by side)");
         var picture = Picture(state, 96f, 120f, line, back);
-        picture.Margin = new Thickness(0f, 0f, 16f, 0f);
-        picture.VerticalAlignment = VerticalAlignment.Top;
+        Brush text = name.Children.OfType<TextBlock>().FirstOrDefault()?.Foreground;
+        Grid turns = Turns(state, text, out TextBlock count);
+        var side = new StackPanel { VerticalAlignment = VerticalAlignment.Top, Margin = new Thickness(0f, 0f, 16f, 0f) };
+        side.Children.Add(Caption(text));
+        side.Children.Add(picture);
+        side.Children.Add(turns);
 
         var both = new Grid { Tag = Mark };
         both.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -292,7 +313,7 @@ internal static class TaskForcePortrait
         right.Children.RemoveAt(place);
         Grid.SetRow(head, 0);
         Grid.SetColumn(head, 1);
-        both.Children.Add(picture);
+        both.Children.Add(side);
         both.Children.Add(head);
         right.Children.Insert(place, both);
 
@@ -307,7 +328,9 @@ internal static class TaskForcePortrait
         state.Draw.Add(() =>
         {
             // Without a face the row is the game's own again but for the rank's place.
-            picture.Visibility = state.Pool.Count > 0 && state.Model.IsCommitted ? Visibility.Visible : Visibility.Collapsed;
+            side.Visibility = state.Pool.Count > 0 && state.Model.IsCommitted ? Visibility.Visible : Visibility.Collapsed;
+            turns.Visibility = state.Pool.Count > 1 ? Visibility.Visible : Visibility.Hidden;
+            count.Text = TaskForcePortraitRules.Count(state.At, state.Pool.Count);
         });
     }
 
@@ -347,7 +370,7 @@ internal static class TaskForcePortrait
         return frame;
     }
 
-    private static ImageSource Load(string file)
+    internal static ImageSource Load(string file)
     {
         try { return Singleton<ResourceLoader>.Instance.getNoesisTextureSourceResource(Path.Combine(folder, file), suppressError: true); }
         catch (Exception ex) { Once("load", "a commander's face could not be read", ex); return null; }
@@ -439,7 +462,7 @@ internal static class TaskForcePortrait
         else if (at is Decorator box) { if (box.Child != null) foreach (object o in Inside(box.Child)) yield return o; }
     }
 
-    private static void Once(string what, string label, Exception ex)
+    internal static void Once(string what, string label, Exception ex)
     {
         if (said.Add(what)) Api.LogFailure("Task Force commander faces: " + label, ex);
     }

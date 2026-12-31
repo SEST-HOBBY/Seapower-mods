@@ -48,7 +48,7 @@ namespace Sest.UiFixes
             try
             {
                 var pop = ContactsFix.Find("SeaPowerPopOut.PopOutScreen");
-                ContactsSurfaceFix.RequirePopOut(pop.Assembly);
+                ContactsSurfaceFix.RequirePopOutFit(pop.Assembly, "camera compass");
                 createView = typeof(NoesisView).GetMethod("CreateView", ContactsFix.All, null, new[] { typeof(FrameworkElement) }, null);
                 // 1.3.0 moved Flatten (same static body) to ScreenResources.
                 flatten = pop.Assembly.GetType("SeaPowerPopOut.ScreenResources", true).GetMethod("Flatten", ContactsFix.All);

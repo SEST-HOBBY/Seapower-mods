@@ -156,6 +156,20 @@ HOME_BASES = [
         ("usn_p8", 4)]),
     air("RoC", "home_twn_hsinchu", "Hsinchu Air Base", 24.818, 120.939, 230, [
         ("tw_m2k-5ei", 12, "Mirage 2000-5EI")]),
+    # Taiwan's fleet and air force are Republic of China Armed Forces' units
+    # (31 Dec 2026, the owner's decision); the Kang Ding class of 2026 and the
+    # submarines (submarines.py) stay Modern ROC Navy's. The three air bases
+    # stand on that mod's own airfields, modelled on the real ones.
+    naval("RoC", "home_twn_zuoying", "Zuoying Naval Base", 22.7, 120.27, [
+        ("roc_ddg_keelung_class", 2), ("roc_pfg_chengkung_I_class", 3),
+        ("roc_pfg_tiendan_late_class", 1), ("roc_ffg_kangding_2026", 2), ("roc_pgg_tuojiang", 4),
+        ("roc_lpd_yushan", 1)]),
+    air("RoC", "home_twn_hualien", "Hualien Air Base", 24.023, 121.618, 30, [
+        ("roc_f-16v", 12)], field="roc_ab_rcyu"),
+    air("RoC", "home_twn_ching_chuan_kang", "Ching Chuan Kang Air Base", 24.265, 120.621, 360, [
+        ("roc_idf", 12)], field="roc_ab_rcmq"),
+    air("RoC", "home_twn_pingtung", "Pingtung Air Base", 22.672, 120.462, 80, [
+        ("roc_p3c", 4), ("roc_e-2k", 2)], field="roc_ab_rcsq"),
     naval("Israel", "home_isr_haifa", "Haifa Naval Base", 32.82, 35.01, [("ins_ptg_hetz", 3)]),
     air("Israel", "home_isr_ramat_david", "Ramat David Air Base", 32.665, 35.18, 270, [
         ("iaf_f-16c-barakII", 12)]),

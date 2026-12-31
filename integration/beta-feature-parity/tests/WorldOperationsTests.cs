@@ -374,8 +374,9 @@ static class WorldOperationsTests
             // Arctic bases of 1.2.3 and the 22 southern bases added on the published file in 1.2.2.
             // 268 with the 36 bases of Africa and Antarctica (25 Dec 2026, after 1.2.5).
             // 271 with Araxos, Changi and Paya Lebar (26 Dec 2026, after 1.2.9), 275 with
-            // the harbours of the land war (land-warfare/theatres.json, 27 Dec 2026).
-            Check(((IList)Field(revised, "bases")).Count == 275, "Captured DCM deserializes all 275 world bases (199, 14 Arctic, 22 southern, 36 in Africa and Antarctica, 4 for the land war)");
+            // the harbours of the land war (land-warfare/theatres.json, 27 Dec 2026), 279 with
+            // Taiwan's Zuoying, Hualien, Ching Chuan Kang and Pingtung (1.2.22).
+            Check(((IList)Field(revised, "bases")).Count == 279, "Captured DCM deserializes all 279 world bases (199, 14 Arctic, 22 southern, 36 in Africa and Antarctica, 4 for the land war, 4 on Taiwan)");
             var stages = (IList)((IDictionary)Field(revised, "ranks"))["blue"];
             Check(stages.Count == 8 && (int)Field(stages[7], "renown") == 10500, "Captured native rank definitions accept all eight reachable command stages");
             // Admiralty fixtures come from DCM's own completion path: Admiralty.End

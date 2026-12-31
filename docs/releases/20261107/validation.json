@@ -7,12 +7,12 @@
   "ui_version": "1.6.0",
   "world": {
     "name": "Global Command Operations (GCO)",
-    "bases": 275,
+    "bases": 279,
     "added_airfields": 40,
     "reviewed_existing_airfields": 37,
-    "forces": 392,
-    "patrols": 67,
-    "catalogue": 1839,
+    "forces": 399,
+    "patrols": 68,
+    "catalogue": 1953,
     "command_stages": 8
   },
   "limitations": [
@@ -395,17 +395,17 @@
         "name": "owner-verify",
         "exit_code": 0,
         "seconds": 4.2,
-        "last_line": "VERIFIED: all 4623 canonical upload files match the release manifest."
+        "last_line": "VERIFIED: all 7445 canonical upload files match the release manifest."
       }
     ]
   },
   "canonical_upload": {
     "scope": "Current R16 build from SEST-Workshop-Capture-20261202-013651.zip; refresh_upload_manifest.py --check matches the built pack.",
-    "file_count": 7391,
+    "file_count": 7445,
     "verify": {
       "name": "verify-only",
       "exit_code": 0,
-      "message": "VERIFIED: all 7391 canonical upload files match the release manifest."
+      "message": "VERIFIED: all 7445 canonical upload files match the release manifest."
     }
   },
   "ribbons": {
@@ -527,12 +527,12 @@
       "upload_preparation": {
         "exit_code": 0,
         "assertions": 7,
-        "stdout": "VERIFIED: all 2 canonical upload files match the release manifest.\nVERIFIED: all 2 canonical upload files match the release manifest.\n\nUPLOAD FOLDER:\n/tmp/sest-upload-fixture-6ed90004d0644e88a4b0eb42806229f2/upload/SEST_Integration\nUse Update Existing for Workshop item 3812461539 after the gameplay checks in README-FIRST.txt.\nThe beta installation and Steam branch were not changed.\nVERIFIED: all 2 canonical upload files match the release manifest.\nall checks passed: upload preparation (7)\n"
+        "stdout": "VERIFIED: all 7445 canonical upload files match the release manifest.\nVERIFIED: all 2 canonical upload files match the release manifest.\n\nUPLOAD FOLDER:\n/tmp/sest-upload-fixture-6ed90004d0644e88a4b0eb42806229f2/upload/SEST_Integration\nUse Update Existing for Workshop item 3812461539 after the gameplay checks in README-FIRST.txt.\nThe beta installation and Steam branch were not changed.\nVERIFIED: all 2 canonical upload files match the release manifest.\nall checks passed: upload preparation (7)\n"
       },
       "publisher": {
         "exit_code": 0,
         "assertions": 10,
-        "stdout": "VERIFIED: all 3 canonical upload files match the release manifest.\n\nUPLOAD FOLDER:\n/tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/toolkit/Verified-Upload-20261110-141812-85509f36/SEST_Integration\nUse Update Existing for Workshop item 3812461539 after the gameplay checks in README-FIRST.txt.\nThe beta installation and Steam branch were not changed.\n\nPICK THIS FOLDER IN THE GAME UPLOADER:\n/tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/steamapps/common/Sea Power/Sea Power_Data/StreamingAssets/SEST_R12_UPLOAD_20261110-141812-85509f36\nKeep this temporary Local mod disabled. In Create Mod choose Update Existing and item 3812461539.\nSubmit only after the PC gameplay checks pass. After upload, quit the game and run Finish-Upload.cmd.\nNo Steam submission has been performed by this script.\nPublishing copy moved out of the game: /tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/toolkit/Uploaded-20261110-141812-83e84ee1\nThe subscribed item can now use its normal SETUP command. Original game and Workshop files were not removed.\nAlready moved out: /tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/toolkit/Uploaded-20261110-141812-83e84ee1\nPublisher PC fixture passed: 10 assertions; no real game or Steam submission.\n"
+        "stdout": "VERIFIED: all 7445 canonical upload files match the release manifest.\n\nUPLOAD FOLDER:\n/tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/toolkit/Verified-Upload-20261110-141812-85509f36/SEST_Integration\nUse Update Existing for Workshop item 3812461539 after the gameplay checks in README-FIRST.txt.\nThe beta installation and Steam branch were not changed.\n\nPICK THIS FOLDER IN THE GAME UPLOADER:\n/tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/steamapps/common/Sea Power/Sea Power_Data/StreamingAssets/SEST_R12_UPLOAD_20261110-141812-85509f36\nKeep this temporary Local mod disabled. In Create Mod choose Update Existing and item 3812461539.\nSubmit only after the PC gameplay checks pass. After upload, quit the game and run Finish-Upload.cmd.\nNo Steam submission has been performed by this script.\nPublishing copy moved out of the game: /tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/toolkit/Uploaded-20261110-141812-83e84ee1\nThe subscribed item can now use its normal SETUP command. Original game and Workshop files were not removed.\nAlready moved out: /tmp/sest-publisher-fixture-3cc6f18beb47414299fdf217996c2144/toolkit/Uploaded-20261110-141812-83e84ee1\nPublisher PC fixture passed: 10 assertions; no real game or Steam submission.\n"
       },
       "data_install_restore": {
         "exit_code": 0,
@@ -542,8 +542,8 @@
     },
     "canonical_upload": {
       "exit_code": 0,
-      "file_count": 4349,
-      "stdout": "VERIFIED: all 4349 canonical upload files match the release manifest.\n"
+      "file_count": 7445,
+      "stdout": "VERIFIED: all 7445 canonical upload files match the release manifest.\n"
     },
     "ribbon_expansion": {
       "review": "R12-RIBBON-EXPANSION.txt",
@@ -1552,7 +1552,7 @@
       "loader-source-contracts": "passed"
     },
     "package": "beta-support/SEST-Beta-Features.zip 6c66d0bd26831aa22910f2d8eaef63684d5551f7f1fc78dbca7a4d6b93e86478 with a repair receipt listing the first R14 build, R13 and the fifteen earlier sets",
-    "canonical_upload": "prepare-workshop-upload.ps1 -VerifyOnly is run on the PC by Prepare-PC; refresh_upload_manifest.py here: 4626 files match the manifest",
+    "canonical_upload": "prepare-workshop-upload.ps1 -VerifyOnly is run on the PC by Prepare-PC; refresh_upload_manifest.py here: 7445 files match the manifest",
     "pc_state_14_nov": "the capture shows the R12 World Map Costs test build (repair-receipt previous set 13) with SEST.RuntimeFixes.dll missing from the Workshop item; README-FIRST step 1 gives the hash-checked recovery",
     "first_pc_run_15_nov": {
       "capture": "SEST-Beta-References-20261115-005531-735979.zip",
@@ -1701,7 +1701,7 @@
       "loader-source-contracts": "passed"
     },
     "package": "beta-support/SEST-Beta-Features.zip 0cc0fe0b4af7cedd72f97f0d8e86b63b0c766f9f3166747c66914d34a39c7cb2 with a repair receipt listing the released R14, the three earlier R14 builds, R13 and the fifteen earlier sets",
-    "canonical_upload": "prepare-workshop-upload.ps1 -VerifyOnly is run on the PC by Prepare-PC; refresh_upload_manifest.py here: 4622 files match the manifest",
+    "canonical_upload": "prepare-workshop-upload.ps1 -VerifyOnly is run on the PC by Prepare-PC; refresh_upload_manifest.py here: 7445 files match the manifest",
     "not_run": "R15 has not run in the game; README-FIRST steps 0 to 1b are its first run",
     "not_for_posting": "matched to the public beta file only; a posting needs a capture of the 0.9.3 public release first",
     "status": "compiled-and-fixture-tested-pc-checks-pending"
@@ -2178,7 +2178,7 @@
           "name": "owner-verify",
           "exit_code": 0,
           "seconds": 2.3,
-          "tail": "VERIFIED: all 4622 canonical upload files match the release manifest."
+          "tail": "VERIFIED: all 7445 canonical upload files match the release manifest."
         },
         {
           "name": "pack-fidelity",
@@ -2527,7 +2527,7 @@
       "loader-source-contracts": "passed"
     },
     "package": "beta-support/SEST-Beta-Features.zip f4987d6188d976acd98789a67c2f9b03e55eaf934ee654773f6100a4ca66540b with a repair receipt of 40 earlier sets",
-    "canonical_upload": "refresh_upload_manifest.py here: 7391 files match the manifest; prepare-workshop-upload.ps1 -VerifyOnly runs on the PC through Prepare-PC",
+    "canonical_upload": "refresh_upload_manifest.py here: 7445 files match the manifest; prepare-workshop-upload.ps1 -VerifyOnly runs on the PC through Prepare-PC",
     "not_run": "R16 has not run in the game",
     "not_for_posting": "PC test build only; the public MNO post waits for permissions and a default-branch capture",
     "status": "compiled-and-fixture-tested-pc-checks-pending"

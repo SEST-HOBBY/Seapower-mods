@@ -62,8 +62,11 @@ SUB_BASES = [
     naval("Greece", "home_grc_salamis", "Salamis Naval Base", 37.97, 23.545, [
         ("hn_ffg_kimon", 4), ("hn_ffg_hydra_modern", 3), ("hn_ptg_roussen", 4),
         ("hn_pg_machitis", 2), ("hn_lst_jason", 2)], yard=False),
+    # The older frigates and the Kilic II boats came with Turkish Navy Mod
+    # (31 Dec 2026): the fits its files date 2005 to 2015, all serving in 2028.
     naval("Turkey", "home_tur_golcuk", "Golcuk Naval Base", 40.72, 29.81, [
-        ("tcg_Istanbul", 3)]),
+        ("tcg_Istanbul", 3), ("tdk_ffg_barbaros_2013", 2), ("tdk_ffg_salihreis_2015", 2),
+        ("tdk_ffg_gabya_genesis", 4), ("tdk_ptg_kilic2", 4)]),
     naval("Russia", "home_rus_zaozersk", "Zaozersk (Zapadnaya Litsa)", 69.438, 32.38, [],
           yard=False, depot=False),
 ]
@@ -120,9 +123,14 @@ SUB_ADD = {
     # Singapore's Invincible class (Type 218SG), all four delivered by 2028.
     "home_sgp_changi": [("hn_ss_papanikolis_214", 4, ["RSS Invincible", "RSS Impeccable",
                                                       "RSS Illustrious", "RSS Inimitable"])],
-    "home_tur_golcuk": [("ch_ss_thomson_mlu", 4, ["TCG Gur S-357", "TCG Canakkale S-358",
-                                                  "TCG Burakreis S-359",
-                                                  "TCG Birinci Inonu S-360"])],
+    # Turkey's are Turkish Navy Mod's own Type 209/1400 hull since 31 Dec 2026,
+    # the Chilean stand-in before that, under the Preveze class's own names.
+    "home_tur_golcuk": [("tdk_ss_preveze", 4, ["S-353 Preveze", "S-354 Sakarya",
+                                               "S-355 18 Mart",
+                                               "S-356 Anafartalar"])],
+    # Taiwan's boats are Modern ROC Navy's own hulls (31 Dec 2026).
+    "home_twn_zuoying": [("roc_ssk_hai_kun", 1, ["SS-711 Hai Kun"]),
+                         ("roc_ssk_hai_lung", 2, ["SS-793 Hai Lung", "SS-794 Hai Hu"])],
     "home_egy_alexandria": [("ch_ss_thomson_mlu", 4, ["S41 (861)", "S42 (864)", "S43 (867)",
                                                       "S44 (870)"])],
     # PLA Navy: about 60 boats in 2028 - six Jin-class SSBNs at Longpo, the
@@ -232,8 +240,20 @@ MAPPINGS = {
                                       "the unmodernised 209s (Poseidon, Glavkos) are not placed"),
     ("Singapore", "hn_ss_papanikolis_214"): ("same family", "Invincible class (Type 218SG)", "Greece",
                                              "the 218SG is TKMS's larger relative of the 214"),
-    ("Turkey", "ch_ss_thomson_mlu"): ("same class", "Preveze and Gur classes (Type 209/1400)",
-                                      "Chile", ""),
+    ("RoC", "roc_ssk_hai_kun"): ("exact", "Hai Kun class", "RoC", ""),
+    ("RoC", "roc_ssk_hai_lung"): ("exact", "Hai Lung class", "RoC", ""),
+    ("RoC", "roc_ddg_keelung_class"): ("exact", "Kee Lung class (ex-Kidd)", "RoC", ""),
+    ("RoC", "roc_pfg_chengkung_I_class"): ("exact", "Cheng Kung class, late fit", "RoC", ""),
+    ("RoC", "roc_pfg_tiendan_late_class"): ("exact", "Tien Dan (Cheng Kung class), late fit", "RoC", ""),
+    ("RoC", "roc_ffg_kangding_2026"): ("exact", "Kang Ding class (La Fayette), 2026 refit", "RoC", ""),
+    ("RoC", "roc_pgg_tuojiang"): ("exact", "Tuo Chiang class", "RoC", ""),
+    ("RoC", "roc_lpd_yushan"): ("exact", "Yu Shan class", "RoC", ""),
+    ("Turkey", "tdk_ss_preveze"): ("exact", "Preveze and Gur classes (Type 209/1400)", "Turkey", ""),
+    ("Turkey", "tdk_ffg_barbaros_2013"): ("exact", "Barbaros class (MEKO 200TN Track IIA)", "Turkey", ""),
+    ("Turkey", "tdk_ffg_salihreis_2015"): ("exact", "Salihreis class (MEKO 200TN Track IIB)", "Turkey", ""),
+    ("Turkey", "tdk_ffg_gabya_genesis"): ("exact", "Gabya class (ex-Oliver Hazard Perry, GENESIS)",
+                                          "Turkey", ""),
+    ("Turkey", "tdk_ptg_kilic2"): ("exact", "Kilic II class", "Turkey", ""),
     ("Egypt", "ch_ss_thomson_mlu"): ("same class", "Type 209/1400mod", "Chile", ""),
     # Africa (africa_antarctica.py): the boats Algeria and South Africa operate.
     ("South_Africa", "ch_ss_thomson_mlu"): ("same class", "Heroine class (Type 209/1400mod)", "Chile", ""),
@@ -290,7 +310,6 @@ MISSING = [
     ("Indonesia", "Nagapasa class (the Chinese-supplied Type 039B boats of the author's scenario "
                   "stand for the force; a Type 209 would fly Chile's flag)"),
     ("Canada", "Victoria class"),
-    ("RoC", "Hai Lung and Hai Kun classes"),
     ("Sweden", "Gotland, Sodermanland and A26 classes"),
     ("Netherlands", "Walrus class"),
     ("North_Korea", "Sang-O and Sinpo classes"),

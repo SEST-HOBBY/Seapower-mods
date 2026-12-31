@@ -159,7 +159,7 @@ internal static class F11CombatCosts
 	private static void StandAside(Assembly tracker, string hash)
 	{
 		if (!aside.Add(tracker)) return;
-		if (Array.IndexOf(AuthorImages.CombatCosts, hash) < 0)
+		if (!AuthorFit.FitsFile("CombatCosts", "F11 campaign costs", AnchorChain.BetaAssemblyPolicy.OriginalLocation(tracker), hash))
 		{
 			Api.Log("A second Combat Cost Tracker " + hash + " is not reviewed and keeps its own F11 panel; untick one of the two in the Mod Manager.");
 			return;
@@ -217,7 +217,13 @@ internal static class F11CombatCosts
 			}
 			if (!attached)
 			{
-				int choice = ChooseTracker(hashes, started, AuthorImages.CombatCosts);
+				// A tracker newer than this MNO counts as known when the code MNO
+				// touches in it is unchanged (AuthorFit.cs); it ranks as the newest.
+				var known = new System.Collections.Generic.List<string>(AuthorImages.CombatCosts);
+				for (int i = 0; i < hashes.Length; i++)
+					if (!known.Contains(hashes[i]) && AuthorFit.FitsFile("CombatCosts", "F11 campaign costs", AnchorChain.BetaAssemblyPolicy.OriginalLocation(found[i]), hashes[i]))
+						known.Add(hashes[i]);
+				int choice = ChooseTracker(hashes, started, known.ToArray());
 				if (choice < 0)
 				{
 					// A tracker version MNO has not seen: MNO's window needs nothing

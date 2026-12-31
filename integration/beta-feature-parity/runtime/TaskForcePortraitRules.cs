@@ -118,4 +118,34 @@ internal static class TaskForcePortraitRules
         foreach (char c in face.File) { hash ^= c; hash *= 16777619; }
         return women[(int)(hash % (uint)women.Count)];
     }
+
+    // A whole name in one box (the campaign's start page): its first word,
+    // and the name with another first word.
+    internal static string FirstOf(string whole)
+    {
+        string name = (whole ?? "").Trim();
+        int gap = name.IndexOf(' ');
+        return gap < 0 ? name : name.Substring(0, gap);
+    }
+
+    internal static string WithFirst(string whole, string first)
+    {
+        string name = (whole ?? "").Trim();
+        int gap = name.IndexOf(' ');
+        return gap < 0 ? first : first + name.Substring(gap);
+    }
+
+    // Two spellings of one campaign file: the game normalises the one it keeps.
+    internal static bool SamePath(string a, string b)
+    {
+        string N(string p)
+        {
+            if (string.IsNullOrWhiteSpace(p)) return null;
+            string full;
+            try { full = System.IO.Path.GetFullPath(p.Trim()); } catch { full = p.Trim(); }
+            return full.Replace('\\', '/').TrimEnd('/');
+        }
+        string x = N(a), y = N(b);
+        return x != null && y != null && string.Equals(x, y, StringComparison.OrdinalIgnoreCase);
+    }
 }

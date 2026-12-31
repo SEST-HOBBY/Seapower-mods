@@ -1,0 +1,1 @@
+Kang Ding stage20: user-supplied kang_ding_class.glb and JJI54555065309_obj.rar; source author/licence not yet identified. Local/private integration only; no publication performed. Native Sea Power MK75, Mk15, Mk32 and AIM-9M; existing project HF2 and L70 assets; stage20 includes the reviewed DRBV26 donor detail. Research and build tools remain outside runtime.

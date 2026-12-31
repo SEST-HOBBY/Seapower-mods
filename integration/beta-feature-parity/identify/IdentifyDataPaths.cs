@@ -43,7 +43,7 @@ namespace Sest.IdentifyDataPaths
                 if (!GameBuilds.IsReviewed(game))
                     Debug.Log("[SEST Identify Paths] game build " + GameBuilds.Name(game) + " is not in MNO's reviewed list; starting behind its own guard.");
                 if (matches.Length != 1 ||
-                    Array.IndexOf(AuthorImages.IdentifyExpanded, Hash(identifySource)) < 0 ||
+                    !Fits(runtime, identifySource) ||
                     new DirectoryInfo(Path.GetDirectoryName(identifySource)).Name != "3790594162" ||
                     Hash(typeof(Harmony).Assembly.Location) != HarmonyHash)
                 {
@@ -63,6 +63,17 @@ namespace Sest.IdentifyDataPaths
                 try { new Harmony(HarmonyId).UnpatchSelf(); } catch { }
                 Debug.LogWarning("[SEST Identify Paths] inactive: " + e.GetBaseException().Message);
             }
+        }
+
+        // A listed image, or one SEST Runtime Fixes finds unchanged in the two
+        // getters patched here (AuthorFit.cs, data/author-contracts.json).
+        private static bool Fits(Assembly runtime, string source)
+        {
+            string sha = Hash(source);
+            if (Array.IndexOf(AuthorImages.IdentifyExpanded, sha) >= 0) return true;
+            var fit = runtime.GetType("Sest.RuntimeFixes.AuthorFit", false)?.GetMethod("FitsFile", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public,
+                null, new[] { typeof(string), typeof(string), typeof(string), typeof(string) }, null);
+            return sha.Length > 0 && fit != null && fit.ReturnType == typeof(bool) && (bool)fit.Invoke(null, new object[] { "IdentifyExpanded", "data paths", source, sha });
         }
 
         internal static void ApplyPatches(Type paths, string target, string originalStreaming)

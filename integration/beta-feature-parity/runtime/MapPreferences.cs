@@ -20,8 +20,6 @@ internal static class MapPreferences
     private static int tries;
     private static bool visible=true;
     private static int lastFrame=-1;
-    private static bool Reviewed(Assembly a,string[] known) =>
-        Array.IndexOf(known, Api.FileSha256Hex(AnchorChain.BetaAssemblyPolicy.OriginalLocation(a))) >= 0;
     internal static void Install(Assembly native)
     {
         game = native;
@@ -97,7 +95,7 @@ internal static class MapPreferences
             {
                 topoAttached=true;
                 try {
-                    if (!Reviewed(a,AuthorImages.SeaPowerTopo)) throw new InvalidOperationException("Unknown Topographic Map build");
+                    if (!AuthorFit.Fits(a,"SeaPowerTopo","map style")) throw new InvalidOperationException("Unknown Topographic Map build");
                     foreach (string type in new[]{"MapSceneRef","FlatMapRef"})
                     {
                         var m=a.GetType("SeaPowerTopo.Render."+type,true).GetMethod("get_Dark",Api.All);
@@ -110,7 +108,7 @@ internal static class MapPreferences
             {
                 groupAttached=true;
                 try {
-                    if (!Reviewed(a,AuthorImages.SeaPowerSquadPanel)) throw new InvalidOperationException("Unknown Group Manager build");
+                    if (!AuthorFit.Fits(a,"SeaPowerSquadPanel","ground rows filter")) throw new InvalidOperationException("Unknown Group Manager build");
                     var t=a.GetType("SeaPowerSquadPanel.SquadRow",true);
                     var m=t.GetMethod("ApplyWindowState",Api.All,null,new[]{typeof(bool),typeof(int)},null);
                     unit=t.GetMethod("get_Unit",Api.All);
