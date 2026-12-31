@@ -7995,7 +7995,7 @@
     "usn_fury_sead": 26,
     "usn_fury_strike": 49,
     "usn_ka-3b": 118,
-    "usn_mh-60r_p2": 68,
+    "usn_mh-60r_musn": 68,
     "usn_mh-60s": 47,
     "usn_mq-25a": 86,
     "usn_mq-28n": 60,
@@ -11518,7 +11518,7 @@
       "aircraft": true
     },
     {
-      "unit": "usn_mh-60r_p2",
+      "unit": "usn_mh-60r_musn",
       "side": "blue",
       "nation": "US",
       "tier": 0,

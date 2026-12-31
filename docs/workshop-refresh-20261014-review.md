@@ -42,7 +42,7 @@ those. Nothing SEST ships was changed on the capture branch.
 ## 3. Updated mods
 
 **Euromod - Modern US Navy (3390330875)**, v611 -> v614, 16 files. New
-`usn_mh-60r_p2`, an MH-60R (Phase II) ASW helicopter with its own model folder,
+`usn_mh-60r_musn`, an MH-60R (Phase II) ASW helicopter with its own model folder,
 19 HSM squadrons dated 2026 and its own names, rostered two per ship on every
 Wasp variant with an 80-round AirTorpedo deck stock; the Wasp's deck park
 grows from 368 to 822 sections; the early Wasp moves from the late AH-1W to
@@ -247,7 +247,7 @@ and summarised here:
   27 `Type=` swaps to the undated or renamed unit of the same class across
   AUS DEF, AUS INDO-PAC ESCAv2, DARWIN US SUPPLY, NEWEST NORTHERN AUS CH
   DEFENCE, SULU SEA OFFENSIVE (both), 0 Prologue, chapters 2-5; carrier and
-  destroyer air groups `usn_mh-60r_26` -> `usn_mh-60r_p2`, `usn_mh-60r_2027`
+  destroyer air groups `usn_mh-60r_26` -> `usn_mh-60r_musn`, `usn_mh-60r_2027`
   -> `usn_mh-60r`, `usn_sh-3j_89` -> `usn_sh-3j`. Each swap is a one-line
   change and is listed in the fix log; a swapped hull keeps its name, so
   these are stand-ins of the same class, not the retired id.

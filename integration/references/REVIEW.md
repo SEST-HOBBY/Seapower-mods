@@ -670,8 +670,8 @@ A difference is a question for the unit's owner, not an error by itself: the gam
 | usn_f_35c | 6 | span_m | 13.1 | 10.67 m | +23% | mod 3413868677 | [Lockheed Martin F-35 Lightning II](https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1392031423) |
 | usn_fa_18e_rsa | 6 | max_speed_kn | 620 | 700 kn | -11% | mod 3413868677 | [Boeing F/A-18E/F Super Hornet](https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188) |
 | usn_fa_18f_rsa | 6 | max_speed_kn | 620 | 700 kn | -11% | mod 3413868677 | [Boeing F/A-18E/F Super Hornet](https://en.wikipedia.org/w/index.php?title=Boeing_F%2FA-18E%2FF_Super_Hornet&oldid=1391775188) |
-| usn_mh-60r_p2 | 6 | ceiling_ft | 19000 | 12000 ft | +58% | mod 3390330875 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
-| usn_mh-60r_p2 | 6 | max_speed_kn | 180 | 146 kn | +23% | mod 3390330875 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
+| usn_mh-60r_musn | 6 | ceiling_ft | 19000 | 12000 ft | +58% | mod 3390330875 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
+| usn_mh-60r_musn | 6 | max_speed_kn | 180 | 146 kn | +23% | mod 3390330875 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_mh-60s | 6 | ceiling_ft | 14700 | 12000 ft | +22% | mod 3390330875 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_mh-60s | 6 | max_speed_kn | 180 | 146 kn | +23% | mod 3390330875 | [Sikorsky SH-60 Seahawk](https://en.wikipedia.org/w/index.php?title=Sikorsky_SH-60_Seahawk&oldid=1389438732) |
 | usn_p-2h | 6 | ceiling_ft | 34700 | 22400 ft | +55% | base game | [Lockheed P-2 Neptune](https://en.wikipedia.org/w/index.php?title=Lockheed_P-2_Neptune&oldid=1391504113) |
