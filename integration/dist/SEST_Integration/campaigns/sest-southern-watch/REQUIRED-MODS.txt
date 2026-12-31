@@ -215,7 +215,7 @@ salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (33): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (35): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
@@ -242,12 +242,14 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3833955155    other campaigns                  Modern JMSDF Submarines
   3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
   3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
+  3866843292    other campaigns                  RORO, Coaster and Dredgers
   3859980738    other campaigns                  RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
   3628247436    other campaigns                  Sea Venom - Aquilon
   3862390939    other campaigns                  South Korean Land Unit Pack
   3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
   3836992660    other campaigns                  Swedish Armed Forces - Combined pack
   3491248180    other campaigns                  The Royal Navy
+  3865216392    other campaigns                  Turkish Navy Mod
   3672072359    other campaigns                  Ultimate Missile Workshop
   3854695894    other campaigns                  US Army Long Range Fires
   3862627016    other campaigns                  Whales & Dolphins of the World

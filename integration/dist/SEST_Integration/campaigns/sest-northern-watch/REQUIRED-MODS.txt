@@ -56,7 +56,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (215): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (217): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -197,6 +197,7 @@ shared file wins for the mods above.
   3808882954    RC-135V/W Rivet Joint
   3796706214    Real photos of airplanes and helicopters
   3769142422    Rebuilt J-16 / J-16D
+  3866843292    RORO, Coaster and Dredgers
   3455404959    Royal Australian Defence Forces
   3796113927    RQ-180 White Bat Airframe
   3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
@@ -262,6 +263,7 @@ shared file wins for the mods above.
   3395022688    Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
   3411341227    Tu-95K-22 Bear G MOD
   3715323261    Tu-95MS (X-101)
+  3865216392    Turkish Navy Mod
   3486502935    Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3470643173    Type 12 SSM-ER Anti-Ship Missile System
   3468959181    U-2 "Dragon Lady"

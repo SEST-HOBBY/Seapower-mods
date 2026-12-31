@@ -4368,7 +4368,11 @@
       "base": "home_tur_golcuk",
       "type": "Surface",
       "units": [
-        "tcg_Istanbul x3"
+        "tcg_Istanbul x3",
+        "tdk_ffg_barbaros_2013 x2",
+        "tdk_ffg_salihreis_2015 x2",
+        "tdk_ffg_gabya_genesis x4",
+        "tdk_ptg_kilic2 x4"
       ]
     },
     {
@@ -5167,7 +5171,7 @@
         28.969
       ],
       "units": [
-        "ch_ss_thomson_mlu named TCG Gur S-357"
+        "tdk_ss_preveze named S-353 Preveze"
       ]
     },
     {
@@ -5176,7 +5180,7 @@
       "base": "home_tur_golcuk",
       "type": "Surface",
       "units": [
-        "ch_ss_thomson_mlu x3 named TCG Canakkale S-358; TCG Burakreis S-359; TCG Birinci Inonu S-360"
+        "tdk_ss_preveze x3 named S-354 Sakarya; S-355 18 Mart; S-356 Anafartalar"
       ]
     },
     {
@@ -6765,6 +6769,13 @@
     "hn_pg_machitis": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
     "hn_pg_tolmi": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
     "hn_ptg_roussen": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
+    "tdk_fs_burak": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_dogan": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kartal": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kartal_77": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kilic": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_kilic2": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
+    "tdk_ptg_ruzgar": "home_tur_golcuk, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis",
     "swe_fsg_visby_v5": "home_swe_karlskrona, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern",
     "swe_fsg_visby_v6": "home_swe_karlskrona, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern",
     "ko_opv": "home_kor_jinhae, wpac_yokosuka_naval_base",
@@ -7270,6 +7281,11 @@
     "spa_ef2000": 125,
     "swe_fsg_visby_v6": 39,
     "tcg_Istanbul": 111,
+    "tdk_ffg_barbaros_2013": 120,
+    "tdk_ffg_gabya_genesis": 137,
+    "tdk_ffg_salihreis_2015": 120,
+    "tdk_ptg_kilic2": 35,
+    "tdk_ss_preveze": 68,
     "tha_cvl_chakri_naruebet": 277,
     "tha_f-16c": 110,
     "tha_ff_053HT": 83,
@@ -7845,9 +7861,18 @@
     "swe_loyaleye": 139,
     "swe_s100b": 231,
     "swe_s100d": 231,
+    "tdk_ab212": 32,
+    "tdk_s-2e": 56,
+    "tdk_s70b": 68,
     "tha_ab212": 32,
     "tha_S-70B-7_Seahawk": 56,
     "thai_a330_mrtt": 100,
+    "tuaf_f-104g": 31,
+    "tuaf_f-104s": 31,
+    "tuaf_f-16c_b40": 110,
+    "tuaf_f-16c_b50": 110,
+    "tuaf_f-16c_late": 110,
+    "tuaf_f-4e": 46,
     "tur_a400m_airdroop-para": 46,
     "tur_a400m_tankers": 92,
     "tw_m2k-5di": 110,
@@ -8567,6 +8592,35 @@
     "swe_norrkoping": 19,
     "swe_norrkoping_r": 21,
     "swe_stockholm": 27,
+    "tdk_dd_alcitepe": 124,
+    "tdk_dd_gearing": 124,
+    "tdk_dd_gearing_75": 124,
+    "tdk_dd_gearing_84": 124,
+    "tdk_dd_gearing_85": 124,
+    "tdk_dd_gearing_fram2": 124,
+    "tdk_dd_gearing_fram2_74": 124,
+    "tdk_dd_gearing_fram2_77": 124,
+    "tdk_dd_gearing_fram2_80": 124,
+    "tdk_dd_gearing_harpoon": 124,
+    "tdk_dd_zafer": 118,
+    "tdk_dd_zafer_77": 118,
+    "tdk_dd_zafer_79": 118,
+    "tdk_dm_muavenet": 118,
+    "tdk_dm_muavenet_83": 118,
+    "tdk_ff_berk": 120,
+    "tdk_ff_muavenet": 137,
+    "tdk_ffg_barbaros": 120,
+    "tdk_ffg_gabya": 137,
+    "tdk_ffg_salihreis": 120,
+    "tdk_ffg_yavuz": 111,
+    "tdk_fs_burak": 63,
+    "tdk_ptg_dogan": 31,
+    "tdk_ptg_kartal": 18,
+    "tdk_ptg_kartal_77": 18,
+    "tdk_ptg_kilic": 35,
+    "tdk_ptg_ruzgar": 31,
+    "tdk_ss_atilay": 62,
+    "tdk_ss_guppy": 96,
     "tha_aor_chula": 19,
     "tha_ff_053HT_H": 83,
     "tha_ff_cannon": 73,
@@ -15987,7 +16041,274 @@
       "tier": 0
     },
     {
+      "unit": "tdk_dd_zafer",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_dd_zafer_77",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_dd_zafer_79",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_dm_muavenet",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_dm_muavenet_83",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ff_berk",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ffg_barbaros",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ffg_barbaros_2013",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ffg_salihreis",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ffg_salihreis_2015",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ffg_yavuz",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_fs_burak",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_dogan",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kartal",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kartal_77",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kilic",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_kilic2",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ptg_ruzgar",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ss_atilay",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ss_guppy",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_ss_preveze",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tdk_dd_alcitepe",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_75",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_84",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_85",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2_74",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2_77",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_fram2_80",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_dd_gearing_harpoon",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ff_muavenet",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_gabya",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ffg_gabya_genesis",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tdk_ab212",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tdk_s-2e",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tdk_s70b",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-104g",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-104s",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "tuaf_f-16c",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-16c_b40",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-16c_b50",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-16c_late",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "tuaf_f-4e",
       "side": "blue",
       "nation": "Turkey",
       "tier": 0,
@@ -21465,23 +21786,33 @@
       ],
       "China": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Indonesia": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Iran": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "North_Korea": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Pakistan": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ],
       "Russia": [
         "civ_ms_amra",
@@ -21489,7 +21820,9 @@
       ],
       "Vietnam": [
         "civ_ms_bulk",
-        "civ_ms_freighter_a"
+        "civ_ms_freighter_a",
+        "civ_aster_vehicle_220_red",
+        "civ_xinghai_ferry_179_red"
       ]
     },
     "escorts": {
@@ -22044,6 +22377,7 @@
       }
     ],
     "merchants": [
+      "civ_aster_vehicle_220_blue",
       "civ_ms_amra",
       "civ_ms_bulk",
       "civ_ms_c8",
@@ -22052,7 +22386,8 @@
       "civ_ms_ritina",
       "civ_ms_roro_a",
       "civ_ms_seabee",
-      "civ_ms_sealift_pacific"
+      "civ_ms_sealift_pacific",
+      "civ_xinghai_ferry_179_blue"
     ],
     "fishing": {
       "China": [

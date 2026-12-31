@@ -221,6 +221,61 @@
         "CurrentYearCost": "350000",
         "Category": "ASM"
       },
+      "tdk_agm-114k": {
+        "WeaponCosts": "24000",
+        "CurrentYearCost": "56000",
+        "Category": "ATGM"
+      },
+      "tdk_fim-92": {
+        "WeaponCosts": "14000",
+        "CurrentYearCost": "52000",
+        "Category": "SAM"
+      },
+      "tdk_hydra": {
+        "WeaponCosts": "250",
+        "CurrentYearCost": "1800",
+        "Category": "Rocket"
+      },
+      "tdk_lau-3a_g": {
+        "WeaponCosts": "3500",
+        "CurrentYearCost": "18000",
+        "Category": "Other"
+      },
+      "tdk_lau-3a_r": {
+        "WeaponCosts": "3500",
+        "CurrentYearCost": "18000",
+        "Category": "Other"
+      },
+      "tdk_lau-3a_s": {
+        "WeaponCosts": "3500",
+        "CurrentYearCost": "18000",
+        "Category": "Other"
+      },
+      "tdk_rgm-84l": {
+        "WeaponCosts": "965000",
+        "CurrentYearCost": "1830000",
+        "Category": "ASM"
+      },
+      "tuaf_f16_agm-65d": {
+        "WeaponCosts": "33000",
+        "CurrentYearCost": "110000",
+        "Category": "ASM"
+      },
+      "tuaf_f16_agm-88": {
+        "WeaponCosts": "245000",
+        "CurrentYearCost": "790000",
+        "Category": "ARM"
+      },
+      "tuaf_f16_aim-9x": {
+        "WeaponCosts": "295000",
+        "CurrentYearCost": "535000",
+        "Category": "AAM"
+      },
+      "tuaf_f16_som-j": {
+        "WeaponCosts": "940000",
+        "CurrentYearCost": "1750000",
+        "Category": "ASM"
+      },
       "uav_gbu-49": {
         "WeaponCosts": "28000",
         "CurrentYearCost": "45000",
@@ -2928,10 +2983,90 @@
         "CurrentYearCost": "90",
         "Category": "Gun"
       },
+      "tdk_cal_25mm_kbb": {
+        "WeaponCosts": "65",
+        "CurrentYearCost": "65",
+        "Category": "Gun"
+      },
+      "tdk_f104_tank": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "tdk_f104_tank_1800": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
       "text_small_bomb": {
         "WeaponCosts": "1236",
         "CurrentYearCost": "1236",
         "Category": "Bomb"
+      },
+      "tuaf_f16_aim-120b": {
+        "WeaponCosts": "535000",
+        "CurrentYearCost": "1200000",
+        "Category": "AAM"
+      },
+      "tuaf_f16_aim-120d": {
+        "WeaponCosts": "960000",
+        "CurrentYearCost": "1360000",
+        "Category": "AAM"
+      },
+      "tuaf_f16_alq-184": {
+        "WeaponCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Pod"
+      },
+      "tuaf_f16_anaaq-33": {
+        "WeaponCosts": "3000000",
+        "CurrentYearCost": "3000000",
+        "Category": "Pod"
+      },
+      "tuaf_f16_anasq-213": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "tuaf_f16_gbu-31": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "tuaf_f16_gbu-31v3": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "tuaf_f16_gbu-32": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "tuaf_f16_gbu-54": {
+        "WeaponCosts": "50000",
+        "CurrentYearCost": "50000",
+        "Category": "Bomb"
+      },
+      "tuaf_f16_gbu-54_double": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "tuaf_f16_tank_300": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "tuaf_f16_tank_370": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "tuaf_f16_tank_600": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
       },
       "uae_shehab": {
         "WeaponCosts": "5000",
@@ -4109,6 +4244,16 @@
         "CurrentYearCost": "800000000",
         "Category": "FFG"
       },
+      "civ_aster_vehicle_220_blue": {
+        "VesselCosts": "100000000",
+        "CurrentYearCost": "114246669",
+        "Category": "Merchant"
+      },
+      "civ_aster_vehicle_220_red": {
+        "VesselCosts": "100000000",
+        "CurrentYearCost": "114246669",
+        "Category": "Merchant"
+      },
       "civ_ms_adventure_of_the_seas": {
         "VesselCosts": "500000000",
         "CurrentYearCost": "1046635368",
@@ -4217,6 +4362,56 @@
       "civ_ms_wonder_of_the_seas": {
         "VesselCosts": "1350000000",
         "CurrentYearCost": "1870401061",
+        "Category": "Merchant"
+      },
+      "civ_sand_dredger_1": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "civ_sand_dredger_2": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "civ_sand_dredger_3": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "civ_sand_dredger_4": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "civ_shunhai_coaster_1": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "civ_shunhai_coaster_2": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "civ_shunhai_coaster_3": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "civ_shunhai_coaster_4": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "civ_xinghai_ferry_179_blue": {
+        "VesselCosts": "62875000",
+        "CurrentYearCost": "94760231",
+        "Category": "Merchant"
+      },
+      "civ_xinghai_ferry_179_red": {
+        "VesselCosts": "62875000",
+        "CurrentYearCost": "94760231",
         "Category": "Merchant"
       },
       "ger_ffg_meko_a-400_amd": {
@@ -4568,6 +4763,186 @@
         "VesselCosts": "320000000",
         "CurrentYearCost": "650000000",
         "Category": "FFG"
+      },
+      "tdk_dd_alcitepe": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_75": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_84": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_85": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_fram2": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_fram2_74": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_fram2_77": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_fram2_80": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_gearing_harpoon": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_zafer": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      },
+      "tdk_dd_zafer_77": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      },
+      "tdk_dd_zafer_79": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      },
+      "tdk_dm_muavenet": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      },
+      "tdk_dm_muavenet_83": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      },
+      "tdk_ff_berk": {
+        "VesselCosts": "78000000",
+        "CurrentYearCost": "713000000",
+        "Category": "FF"
+      },
+      "tdk_ff_muavenet": {
+        "VesselCosts": "78000000",
+        "CurrentYearCost": "713000000",
+        "Category": "FF"
+      },
+      "tdk_ffg_barbaros": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      },
+      "tdk_ffg_barbaros_2013": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      },
+      "tdk_ffg_gabya": {
+        "VesselCosts": "172000000",
+        "CurrentYearCost": "951000000",
+        "Category": "FFG"
+      },
+      "tdk_ffg_gabya_genesis": {
+        "VesselCosts": "172000000",
+        "CurrentYearCost": "951000000",
+        "Category": "FFG"
+      },
+      "tdk_ffg_salihreis": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      },
+      "tdk_ffg_salihreis_2015": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      },
+      "tdk_ffg_yavuz": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      },
+      "tdk_fs_burak": {
+        "VesselCosts": "85000000",
+        "CurrentYearCost": "218000000",
+        "Category": "FS"
+      },
+      "tdk_ms_samsun": {
+        "VesselCosts": "3000000",
+        "CurrentYearCost": "20000000",
+        "Category": "MSC"
+      },
+      "tdk_ms_seymen": {
+        "VesselCosts": "3000000",
+        "CurrentYearCost": "20000000",
+        "Category": "MSC"
+      },
+      "tdk_ptg_dogan": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      },
+      "tdk_ptg_kartal": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      },
+      "tdk_ptg_kartal_77": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      },
+      "tdk_ptg_kilic": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      },
+      "tdk_ptg_kilic2": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      },
+      "tdk_ptg_ruzgar": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      },
+      "tdk_ss_atilay": {
+        "VesselCosts": "49000000",
+        "CurrentYearCost": "406000000",
+        "Category": "SS"
+      },
+      "tdk_ss_guppy": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "120000000",
+        "Category": "SS"
+      },
+      "tdk_ss_preveze": {
+        "VesselCosts": "49000000",
+        "CurrentYearCost": "406000000",
+        "Category": "SS"
       },
       "tha_aor_chula": {
         "VesselCosts": "600000000",
@@ -6135,9 +6510,21 @@
         "AircraftCosts": "12000000",
         "CurrentYearCost": "25000000"
       },
+      "tdk_s-2e": {
+        "AircraftCosts": "1800000",
+        "CurrentYearCost": "18600000"
+      },
       "tha_s-70b-7_seahawk": {
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
+      },
+      "tuaf_f-104g": {
+        "AircraftCosts": "1420000",
+        "CurrentYearCost": "16042162"
+      },
+      "tuaf_f-104s": {
+        "AircraftCosts": "1420000",
+        "CurrentYearCost": "16042162"
       },
       "uk_a400m_rd": {
         "AircraftCosts": "150000000",
@@ -6611,6 +6998,14 @@
         "AircraftCosts": "75000000",
         "CurrentYearCost": "75000000"
       },
+      "tdk_ab212": {
+        "AircraftCosts": "1900000",
+        "CurrentYearCost": "11200000"
+      },
+      "tdk_s70b": {
+        "AircraftCosts": "33800000",
+        "CurrentYearCost": "56200000"
+      },
       "tha_ab212": {
         "AircraftCosts": "1900000",
         "CurrentYearCost": "11200000"
@@ -6618,6 +7013,22 @@
       "tha_f-16c": {
         "AircraftCosts": "18800000",
         "CurrentYearCost": "60000000"
+      },
+      "tuaf_f-16c_b40": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      },
+      "tuaf_f-16c_b50": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      },
+      "tuaf_f-16c_late": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      },
+      "tuaf_f-4e": {
+        "AircraftCosts": "3300000",
+        "CurrentYearCost": "37500000"
       },
       "usa_dj01705": {
         "AircraftCosts": "30000000",
@@ -8709,6 +9120,11 @@
         "LandCosts": "5000000",
         "CurrentYearCost": "5000000",
         "Category": "Installation"
+      },
+      "tdk_airbase": {
+        "LandCosts": "250000000",
+        "CurrentYearCost": "250000000",
+        "Category": "Airbase"
       },
       "tgt_ammo_depot_small": {
         "LandCosts": "5000000",
@@ -19530,6 +19946,99 @@
     },
     {
       "kind": "aircraft",
+      "target": "tdk_ab212",
+      "origin": "completion",
+      "source": "mm_ab212",
+      "basis": "design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "1900000",
+        "CurrentYearCost": "11200000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "1900000",
+        "current": "11200000",
+        "category": "Aircraft",
+        "source": "mm_ab212",
+        "basis": "design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "5600000",
+        "current_high": "22400000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "tdk_s-2e",
+      "source": "usn_s-2e",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same S-2E Tracker airframe (the mod's own donor)",
+      "fields": {
+        "AircraftCosts": "1800000",
+        "CurrentYearCost": "18600000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "tdk_s70b",
+      "origin": "completion",
+      "source": "dk_mh-60r",
+      "basis": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "33800000",
+        "CurrentYearCost": "56200000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "33800000",
+        "current": "56200000",
+        "category": "Aircraft",
+        "source": "dk_mh-60r",
+        "basis": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "28100000",
+        "current_high": "112400000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "tha_ab212",
       "origin": "completion",
       "source": "mm_ab212",
@@ -19620,6 +20129,230 @@
         "AircraftCosts": "11300000",
         "CurrentYearCost": "36500000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "tuaf_f-104g",
+      "source": null,
+      "origin": "estimate",
+      "basis": "F-104G: flyaway cost USD 1.42M in the type's cost table",
+      "fields": {
+        "AircraftCosts": "1420000",
+        "CurrentYearCost": "16042162"
+      },
+      "estimate": {
+        "historical": "1420000",
+        "historical_year": "1960",
+        "historical_method": "published price",
+        "current": "16042162",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,420,000 USD (1960). Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 16.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Lockheed F-104 Starfighter, costs table, F-104G flyaway (raw wikitext read 31 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "tuaf_f-104s",
+      "source": null,
+      "origin": "estimate",
+      "basis": "F-104S: no separate price in the table; the F-104G flyaway cost USD 1.42M is used, a lower bound for the later Italian-built S",
+      "fields": {
+        "AircraftCosts": "1420000",
+        "CurrentYearCost": "16042162"
+      },
+      "estimate": {
+        "historical": "1420000",
+        "historical_year": "1960",
+        "historical_method": "published price",
+        "current": "16042162",
+        "current_year": "1960",
+        "current_method": "CPI conversion",
+        "note": "Historical: 1,420,000 USD (1960). Current: x 334.4 / 29.6 (policy CPI anchors, 1960) = 16.0M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Lockheed F-104 Starfighter, costs table, F-104G flyaway (raw wikitext read 31 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "tuaf_f-16c_b40",
+      "origin": "completion",
+      "source": "tuaf_f-16c",
+      "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "18800000",
+        "current": "60000000",
+        "category": "Aircraft",
+        "source": "tuaf_f-16c",
+        "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "30000000",
+        "current_high": "120000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "tuaf_f-16c_b50",
+      "origin": "completion",
+      "source": "tuaf_f-16c",
+      "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "18800000",
+        "current": "60000000",
+        "category": "Aircraft",
+        "source": "tuaf_f-16c",
+        "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "30000000",
+        "current_high": "120000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "tuaf_f-16c_late",
+      "origin": "completion",
+      "source": "tuaf_f-16c",
+      "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "18800000",
+        "CurrentYearCost": "60000000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "18800000",
+        "current": "60000000",
+        "category": "Aircraft",
+        "source": "tuaf_f-16c",
+        "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "30000000",
+        "current_high": "120000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "tuaf_f-4e",
+      "origin": "completion",
+      "source": "rok_f4e",
+      "basis": "design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "3300000",
+        "CurrentYearCost": "37500000"
+      },
+      "completion": {
+        "model": "fighter",
+        "historical": "3300000",
+        "current": "37500000",
+        "category": "Aircraft",
+        "source": "rok_f4e",
+        "basis": "design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "18750000",
+        "current_high": "75000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -37727,6 +38460,48 @@
     },
     {
       "kind": "land",
+      "target": "tdk_airbase",
+      "origin": "completion",
+      "source": null,
+      "basis": "abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded",
+      "fields": {
+        "LandCosts": "250000000",
+        "CurrentYearCost": "250000000",
+        "Category": "Airbase"
+      },
+      "completion": {
+        "model": "airbase",
+        "historical": "250000000",
+        "current": "250000000",
+        "category": "Airbase",
+        "source": null,
+        "basis": "abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "62500000",
+        "current_high": "1000000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "tgt_ammo_depot_small",
       "origin": "completion",
       "source": null,
@@ -48172,6 +48947,76 @@
     },
     {
       "kind": "vessel",
+      "target": "civ_aster_vehicle_220_blue",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship",
+      "fields": {
+        "VesselCosts": "100000000",
+        "CurrentYearCost": "114246669",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2022",
+        "historical_method": "comparable recent purchase",
+        "current": "114246669",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "About USD 1bn / 10 ships = 100,000,000 (2022). Current: x 334.4 / 292.7 (policy CPI anchors, 2022) = 114.2M"
+      },
+      "sources": [
+        {
+          "title": "Riviera Maritime Media, CSSC makes PCTC newbuilding splash at SMM with US$1bn Ray Car Carriers order (2022) - search excerpt",
+          "url": "https://www.rivieramm.com/news-content-hub/cssc-makes-pctc-newbuilding-splash-at-smm-with-us1bn-ray-car-carriers-order-89876"
+        },
+        {
+          "title": "Seatrade Maritime, Cosco Shipping Specialized Carriers in $1.2bn ultra-large PCTC order (upper comparator: 11,000 CEU at up to USD 134.2M a ship) - search excerpt",
+          "url": "https://www.seatrade-maritime.com/maritime-transportation/cosco-shipping-specialized-carriers-in-1-2bn-ultra-large-pctc-order"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_aster_vehicle_220_red",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship",
+      "fields": {
+        "VesselCosts": "100000000",
+        "CurrentYearCost": "114246669",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2022",
+        "historical_method": "comparable recent purchase",
+        "current": "114246669",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "About USD 1bn / 10 ships = 100,000,000 (2022). Current: x 334.4 / 292.7 (policy CPI anchors, 2022) = 114.2M"
+      },
+      "sources": [
+        {
+          "title": "Riviera Maritime Media, CSSC makes PCTC newbuilding splash at SMM with US$1bn Ray Car Carriers order (2022) - search excerpt",
+          "url": "https://www.rivieramm.com/news-content-hub/cssc-makes-pctc-newbuilding-splash-at-smm-with-us1bn-ray-car-carriers-order-89876"
+        },
+        {
+          "title": "Seatrade Maritime, Cosco Shipping Specialized Carriers in $1.2bn ultra-large PCTC order (upper comparator: 11,000 CEU at up to USD 134.2M a ship) - search excerpt",
+          "url": "https://www.seatrade-maritime.com/maritime-transportation/cosco-shipping-specialized-carriers-in-1-2bn-ultra-large-pctc-order"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
       "target": "civ_fv_fishingboat_c_armed_mg",
       "origin": "completion",
       "source": null,
@@ -49139,6 +49984,316 @@
         {
           "title": "Wikipedia, Symphony of the Seas (read 19 Dec 2026)",
           "url": "https://en.wikipedia.org/wiki/Symphony_of_the_Seas"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_sand_dredger_1",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "fields": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_sand_dredger_2",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "fields": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_sand_dredger_3",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "fields": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_sand_dredger_4",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+      "fields": {
+        "VesselCosts": "13000000",
+        "CurrentYearCost": "13000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "13000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "13000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (12,000 t / 18,000 t)^(2/3) = 12.8M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_shunhai_coaster_1",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "fields": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_shunhai_coaster_2",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "fields": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_shunhai_coaster_3",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "fields": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_shunhai_coaster_4",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+      "fields": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "6000000",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "6000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "6000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "16.8M x (3,900 t / 18,000 t)^(2/3) = 6.1M, rounded; 18,000 t is an assumed loaded displacement for the 13,500 dwt comparator; no order year in the excerpt, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Seacon adds to growing orderbook (13,500 dwt general cargo ship for close to USD 16.8M) - search excerpt",
+          "url": "https://splash247.com/seacon-adds-to-growing-orderbook/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_xinghai_ferry_179_blue",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship",
+      "fields": {
+        "VesselCosts": "62875000",
+        "CurrentYearCost": "94760231",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "62875000",
+        "historical_year": "2011",
+        "historical_method": "comparable recent purchase",
+        "current": "94760231",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "USD 251.5M / 4 ships = 62,875,000 (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 94.8M"
+      },
+      "sources": [
+        {
+          "title": "Offshore Energy, China: Huanghai Shipbuilding Announces Ro-Ro Construction Contract (2011) - search excerpt",
+          "url": "https://www.offshore-energy.biz/?p=148081"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "civ_xinghai_ferry_179_red",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship",
+      "fields": {
+        "VesselCosts": "62875000",
+        "CurrentYearCost": "94760231",
+        "Category": "Merchant"
+      },
+      "estimate": {
+        "historical": "62875000",
+        "historical_year": "2011",
+        "historical_method": "comparable recent purchase",
+        "current": "94760231",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "USD 251.5M / 4 ships = 62,875,000 (2011). Current: x 334.4 / 221.88 (policy CPI anchors, 2011 interpolated between 2010 and 2015) = 94.8M"
+      },
+      "sources": [
+        {
+          "title": "Offshore Energy, China: Huanghai Shipbuilding Announces Ro-Ro Construction Contract (2011) - search excerpt",
+          "url": "https://www.offshore-energy.biz/?p=148081"
         },
         {
           "title": "SEST combat-cost policy CPI anchors",
@@ -52427,6 +53582,438 @@
         "VesselCosts": "320000000",
         "CurrentYearCost": "650000000",
         "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_alcitepe",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_75",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_84",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_85",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_fram2",
+      "source": "usn_dd_gearing_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_fram2_74",
+      "source": "usn_dd_gearing_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_fram2_77",
+      "source": "usn_dd_gearing_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_fram2_80",
+      "source": "usn_dd_gearing_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_gearing_harpoon",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_zafer",
+      "source": "ara_dd_sumner_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate",
+      "fields": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_zafer_77",
+      "source": "ara_dd_sumner_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate",
+      "fields": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_zafer_79",
+      "source": "ara_dd_sumner_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate",
+      "fields": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dm_muavenet",
+      "source": "ara_dd_sumner_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate",
+      "fields": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dm_muavenet_83",
+      "source": "ara_dd_sumner_fram2",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate",
+      "fields": {
+        "VesselCosts": "19000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DDH"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ff_berk",
+      "source": "usn_ff_garcia",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Berk class, built on the mod's Garcia donor hull; a US-design escort of the same decade, no separate Berk price found",
+      "fields": {
+        "VesselCosts": "78000000",
+        "CurrentYearCost": "713000000",
+        "Category": "FF"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ff_muavenet",
+      "source": "usn_ff_knox_84",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Muavenet class, ex-US Knox-class frigates (the mod's own donor)",
+      "fields": {
+        "VesselCosts": "78000000",
+        "CurrentYearCost": "713000000",
+        "Category": "FF"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_barbaros",
+      "source": "ran_ffh_anzac",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
+      "fields": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_barbaros_2013",
+      "source": "ran_ffh_anzac",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
+      "fields": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_gabya",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Gabya class, ex-US Oliver Hazard Perry frigates (the mod's own donor); no premium for the GENESIS refit",
+      "fields": {
+        "VesselCosts": "172000000",
+        "CurrentYearCost": "951000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_gabya_genesis",
+      "source": "usn_ffg_oliver_hazard_perry",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Gabya class, ex-US Oliver Hazard Perry frigates (the mod's own donor); no premium for the GENESIS refit",
+      "fields": {
+        "VesselCosts": "172000000",
+        "CurrentYearCost": "951000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_salihreis",
+      "source": "ran_ffh_anzac",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
+      "fields": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_salihreis_2015",
+      "source": "ran_ffh_anzac",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
+      "fields": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ffg_yavuz",
+      "source": "ran_ffh_anzac",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
+      "fields": {
+        "VesselCosts": "320000000",
+        "CurrentYearCost": "650000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_fs_burak",
+      "source": "ara_fs_drummond",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Burak class, ex-French D'Estienne d'Orves (A69) avisos, the same class as the Drummond (the mod's own donor)",
+      "fields": {
+        "VesselCosts": "85000000",
+        "CurrentYearCost": "218000000",
+        "Category": "FS"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ms_samsun",
+      "source": "usn_msc_adjutant",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: coastal minesweepers on the Adjutant-class donor hull",
+      "fields": {
+        "VesselCosts": "3000000",
+        "CurrentYearCost": "20000000",
+        "Category": "MSC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ms_seymen",
+      "source": "usn_msc_adjutant",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: coastal minesweepers on the Adjutant-class donor hull",
+      "fields": {
+        "VesselCosts": "3000000",
+        "CurrentYearCost": "20000000",
+        "Category": "MSC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ptg_dogan",
+      "source": "fgs_ptg_tiger",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound",
+      "fields": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ptg_kartal",
+      "source": "fgs_ptg_tiger",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Kartal class, Luerssen Jaguar-type fast attack craft; German fast attack craft family proxy, low confidence",
+      "fields": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ptg_kartal_77",
+      "source": "fgs_ptg_tiger",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Kartal class, Luerssen Jaguar-type fast attack craft; German fast attack craft family proxy, low confidence",
+      "fields": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ptg_kilic",
+      "source": "fgs_ptg_tiger",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound",
+      "fields": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ptg_kilic2",
+      "source": "fgs_ptg_tiger",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound",
+      "fields": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ptg_ruzgar",
+      "source": "fgs_ptg_tiger",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Luerssen FPB 57 and FPB 62 missile boats; Luerssen fast attack craft family proxy from the smaller Tiger class, a lower bound",
+      "fields": {
+        "VesselCosts": "10000000",
+        "CurrentYearCost": "35000000",
+        "Category": "FAC"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ss_atilay",
+      "source": "fgs_ss_type_209-1200",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Type 209 submarines (Atilay 209/1200, Preveze 209/1400); the author's Type 209 estimate, a lower bound for the larger Preveze",
+      "fields": {
+        "VesselCosts": "49000000",
+        "CurrentYearCost": "406000000",
+        "Category": "SS"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ss_guppy",
+      "source": "usn_ss_balao_guppy_ii",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Balao GUPPY IIA boats (the mod's own donor)",
+      "fields": {
+        "VesselCosts": "6000000",
+        "CurrentYearCost": "120000000",
+        "Category": "SS"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_ss_preveze",
+      "source": "fgs_ss_type_209-1200",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: Type 209 submarines (Atilay 209/1200, Preveze 209/1400); the author's Type 209 estimate, a lower bound for the larger Preveze",
+      "fields": {
+        "VesselCosts": "49000000",
+        "CurrentYearCost": "406000000",
+        "Category": "SS"
       }
     },
     {
@@ -77222,6 +78809,216 @@
     },
     {
       "kind": "weapon",
+      "target": "tdk_agm-114k",
+      "source": "usa_agm-114k",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same AGM-114K Hellfire II round",
+      "fields": {
+        "WeaponCosts": "24000",
+        "CurrentYearCost": "56000",
+        "Category": "ATGM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_cal_25mm_kbb",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "65",
+        "CurrentYearCost": "65",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "65",
+        "current": "65",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "33",
+        "current_high": "130",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_f104_tank",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_f104_tank_1800",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_fim-92",
+      "source": "usa_fim-92",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same FIM-92 Stinger round",
+      "fields": {
+        "WeaponCosts": "14000",
+        "CurrentYearCost": "52000",
+        "Category": "SAM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_hydra",
+      "source": "usn_hydra",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same Hydra 70 rocket",
+      "fields": {
+        "WeaponCosts": "250",
+        "CurrentYearCost": "1800",
+        "Category": "Rocket"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_lau-3a_g",
+      "source": "usn_lau-3a",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same LAU-3/A rocket pod",
+      "fields": {
+        "WeaponCosts": "3500",
+        "CurrentYearCost": "18000",
+        "Category": "Other"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_lau-3a_r",
+      "source": "usn_lau-3a",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same LAU-3/A rocket pod",
+      "fields": {
+        "WeaponCosts": "3500",
+        "CurrentYearCost": "18000",
+        "Category": "Other"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_lau-3a_s",
+      "source": "usn_lau-3a",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same LAU-3/A rocket pod",
+      "fields": {
+        "WeaponCosts": "3500",
+        "CurrentYearCost": "18000",
+        "Category": "Other"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tdk_rgm-84l",
+      "source": "usn_rgm-84l",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same RGM-84L Harpoon Block II round",
+      "fields": {
+        "WeaponCosts": "965000",
+        "CurrentYearCost": "1830000",
+        "Category": "ASM"
+      }
+    },
+    {
+      "kind": "weapon",
       "target": "text_small_bomb",
       "origin": "completion",
       "source": null,
@@ -77244,6 +79041,600 @@
         "confidence": "rough model",
         "current_low": "618",
         "current_high": "2472",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_agm-65d",
+      "source": "usaf_agm-65d",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same AGM-65D Maverick round",
+      "fields": {
+        "WeaponCosts": "33000",
+        "CurrentYearCost": "110000",
+        "Category": "ASM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_agm-88",
+      "source": "usn_agm-88",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same AGM-88 HARM round",
+      "fields": {
+        "WeaponCosts": "245000",
+        "CurrentYearCost": "790000",
+        "Category": "ARM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_aim-120b",
+      "origin": "completion",
+      "source": "eu_aim-120b",
+      "basis": "design/family/role catalog comparator eu_aim-120b; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "535000",
+        "CurrentYearCost": "1200000",
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "aam",
+        "historical": "535000",
+        "current": "1200000",
+        "category": "AAM",
+        "source": "eu_aim-120b",
+        "basis": "design/family/role catalog comparator eu_aim-120b; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "600000",
+        "current_high": "2400000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_aim-120d",
+      "origin": "completion",
+      "source": "ac_aim-120d",
+      "basis": "design/family/role catalog comparator ac_aim-120d; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "960000",
+        "CurrentYearCost": "1360000",
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "aam",
+        "historical": "960000",
+        "current": "1360000",
+        "category": "AAM",
+        "source": "ac_aim-120d",
+        "basis": "design/family/role catalog comparator ac_aim-120d; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "680000",
+        "current_high": "2720000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_aim-9x",
+      "source": "usa_aim-9x_air",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same AIM-9X round",
+      "fields": {
+        "WeaponCosts": "295000",
+        "CurrentYearCost": "535000",
+        "Category": "AAM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_alq-184",
+      "origin": "completion",
+      "source": null,
+      "basis": "electronic-warfare pod hardware proxy",
+      "fields": {
+        "WeaponCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "ew_pod",
+        "historical": "8000000",
+        "current": "8000000",
+        "category": "Pod",
+        "source": null,
+        "basis": "electronic-warfare pod hardware proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000000",
+        "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_anaaq-33",
+      "origin": "completion",
+      "source": null,
+      "basis": "electro-optical targeting/reconnaissance pod hardware proxy",
+      "fields": {
+        "WeaponCosts": "3000000",
+        "CurrentYearCost": "3000000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "sensor_pod",
+        "historical": "3000000",
+        "current": "3000000",
+        "category": "Pod",
+        "source": null,
+        "basis": "electro-optical targeting/reconnaissance pod hardware proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "1500000",
+        "current_high": "6000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_anasq-213",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_gbu-31",
+      "origin": "completion",
+      "source": "usn_gbu-31v1",
+      "basis": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "28000",
+        "current": "45000",
+        "category": "ASM",
+        "source": "usn_gbu-31v1",
+        "basis": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "22500",
+        "current_high": "90000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_gbu-31v3",
+      "origin": "completion",
+      "source": "usn_gbu-31v1",
+      "basis": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "28000",
+        "current": "45000",
+        "category": "ASM",
+        "source": "usn_gbu-31v1",
+        "basis": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "22500",
+        "current_high": "90000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_gbu-32",
+      "origin": "completion",
+      "source": "b-2_gbu_32",
+      "basis": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "ASM"
+      },
+      "completion": {
+        "model": "asm",
+        "historical": "28000",
+        "current": "45000",
+        "category": "ASM",
+        "source": "b-2_gbu_32",
+        "basis": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "22500",
+        "current_high": "90000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_gbu-54",
+      "origin": "completion",
+      "source": null,
+      "basis": "guided bomb complete-round proxy including guidance kit and body",
+      "fields": {
+        "WeaponCosts": "50000",
+        "CurrentYearCost": "50000",
+        "Category": "Bomb"
+      },
+      "completion": {
+        "model": "guided_bomb",
+        "historical": "50000",
+        "current": "50000",
+        "category": "Bomb",
+        "source": null,
+        "basis": "guided bomb complete-round proxy including guidance kit and body",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "25000",
+        "current_high": "100000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_gbu-54_double",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_som-j",
+      "source": "tuaf_som-j",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: same SOM-J round as the F-16C mod's",
+      "fields": {
+        "WeaponCosts": "940000",
+        "CurrentYearCost": "1750000",
+        "Category": "ASM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_tank_300",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_tank_370",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "tuaf_f16_tank_600",
+      "origin": "completion",
+      "source": null,
+      "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+      "fields": {
+        "WeaponCosts": "25000",
+        "CurrentYearCost": "25000",
+        "Category": "Fuel tank"
+      },
+      "completion": {
+        "model": "fuel_tank",
+        "historical": "25000",
+        "current": "25000",
+        "category": "Fuel tank",
+        "source": null,
+        "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "12500",
+        "current_high": "50000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -87577,36 +89968,36 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2668,
-      "historical_known": 2668,
-      "current_known": 2668,
+      "eligible": 2695,
+      "historical_known": 2695,
+      "current_known": 2695,
       "sest_eligible": 191,
       "sest_historical_known": 191,
       "sest_current_known": 191,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1154,
-      "historical_known": 1154,
-      "current_known": 1154,
+      "eligible": 1202,
+      "historical_known": 1202,
+      "current_known": 1202,
       "sest_eligible": 52,
       "sest_historical_known": 52,
       "sest_current_known": 52,
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1072,
-      "historical_known": 1072,
-      "current_known": 1072,
+      "eligible": 1081,
+      "historical_known": 1081,
+      "current_known": 1081,
       "sest_eligible": 81,
       "sest_historical_known": 81,
       "sest_current_known": 81,
       "unknown": []
     },
     "land": {
-      "eligible": 637,
-      "historical_known": 637,
-      "current_known": 637,
+      "eligible": 638,
+      "historical_known": 638,
+      "current_known": 638,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -130750,6 +133141,288 @@
       },
       {
         "kind": "weapon",
+        "id": "tdk_agm-114k",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_agm-114k.ini",
+        "category": "ATGM",
+        "type": "Missile",
+        "historical": "24000",
+        "current": "56000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usa_agm-114k",
+          "current": "reviewed catalog mapping: usa_agm-114k"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usa_agm-114k; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_cal_25mm_kbb",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_cal_25mm_kbb.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "65",
+        "current": "65",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "65",
+          "current": "65",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "33",
+          "current_high": "130",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "33",
+        "current_high": "130"
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_f104_tank",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_f104_tank.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_f104_tank_1800",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_f104_tank_1800.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_fim-92",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_fim-92.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "14000",
+        "current": "52000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usa_fim-92",
+          "current": "reviewed catalog mapping: usa_fim-92"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usa_fim-92; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_hydra",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_hydra.ini",
+        "category": "Rocket",
+        "type": "AerialRocket",
+        "historical": "250",
+        "current": "1800",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_hydra",
+          "current": "reviewed catalog mapping: usn_hydra"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_hydra; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_lau-3a_g",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_lau-3a_g.ini",
+        "category": "Other",
+        "type": "Container",
+        "historical": "3500",
+        "current": "18000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_lau-3a",
+          "current": "reviewed catalog mapping: usn_lau-3a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_lau-3a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_lau-3a_r",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_lau-3a_r.ini",
+        "category": "Other",
+        "type": "Container",
+        "historical": "3500",
+        "current": "18000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_lau-3a",
+          "current": "reviewed catalog mapping: usn_lau-3a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_lau-3a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_lau-3a_s",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_lau-3a_s.ini",
+        "category": "Other",
+        "type": "Container",
+        "historical": "3500",
+        "current": "18000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_lau-3a",
+          "current": "reviewed catalog mapping: usn_lau-3a"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_lau-3a; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tdk_rgm-84l",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tdk_rgm-84l.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "965000",
+        "current": "1830000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_rgm-84l",
+          "current": "reviewed catalog mapping: usn_rgm-84l"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_rgm-84l; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "text_small_bomb",
         "owner": "3789188689",
         "path": "mods-source/3789188689/ammunition/text_small_bomb.ini",
@@ -130809,6 +133482,596 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_agm-65d",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_agm-65d.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "33000",
+        "current": "110000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usaf_agm-65d",
+          "current": "reviewed catalog mapping: usaf_agm-65d"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usaf_agm-65d; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_agm-88",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_agm-88.ini",
+        "category": "ARM",
+        "type": "Missile",
+        "historical": "245000",
+        "current": "790000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_agm-88",
+          "current": "reviewed catalog mapping: usn_agm-88"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_agm-88; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_aim-120b",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_aim-120b.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "535000",
+        "current": "1200000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator eu_aim-120b; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator eu_aim-120b; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "aam",
+          "historical": "535000",
+          "current": "1200000",
+          "category": "AAM",
+          "source": "eu_aim-120b",
+          "basis": "design/family/role catalog comparator eu_aim-120b; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "600000",
+          "current_high": "2400000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "600000",
+        "current_high": "2400000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_aim-120d",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_aim-120d.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "960000",
+        "current": "1360000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator ac_aim-120d; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator ac_aim-120d; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "aam",
+          "historical": "960000",
+          "current": "1360000",
+          "category": "AAM",
+          "source": "ac_aim-120d",
+          "basis": "design/family/role catalog comparator ac_aim-120d; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "680000",
+          "current_high": "2720000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "680000",
+        "current_high": "2720000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_aim-9x",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_aim-9x.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "295000",
+        "current": "535000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usa_aim-9x_air",
+          "current": "reviewed catalog mapping: usa_aim-9x_air"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usa_aim-9x_air; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_alq-184",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_alq-184.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "8000000",
+        "current": "8000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "electronic-warfare pod hardware proxy",
+          "current": "electronic-warfare pod hardware proxy"
+        },
+        "completion": {
+          "model": "ew_pod",
+          "historical": "8000000",
+          "current": "8000000",
+          "category": "Pod",
+          "source": null,
+          "basis": "electronic-warfare pod hardware proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000000",
+          "current_high": "16000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000000",
+        "current_high": "16000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_anaaq-33",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_anaaq-33.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "3000000",
+        "current": "3000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "electro-optical targeting/reconnaissance pod hardware proxy",
+          "current": "electro-optical targeting/reconnaissance pod hardware proxy"
+        },
+        "completion": {
+          "model": "sensor_pod",
+          "historical": "3000000",
+          "current": "3000000",
+          "category": "Pod",
+          "source": null,
+          "basis": "electro-optical targeting/reconnaissance pod hardware proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "1500000",
+          "current_high": "6000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "1500000",
+        "current_high": "6000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_anasq-213",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_anasq-213.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_gbu-31",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_gbu-31.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "28000",
+        "current": "45000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "28000",
+          "current": "45000",
+          "category": "ASM",
+          "source": "usn_gbu-31v1",
+          "basis": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "22500",
+          "current_high": "90000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "22500",
+        "current_high": "90000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_gbu-31v3",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_gbu-31v3.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "28000",
+        "current": "45000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "28000",
+          "current": "45000",
+          "category": "ASM",
+          "source": "usn_gbu-31v1",
+          "basis": "design/family/role catalog comparator usn_gbu-31v1; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "22500",
+          "current_high": "90000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "22500",
+        "current_high": "90000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_gbu-32",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_gbu-32.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "28000",
+        "current": "45000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "asm",
+          "historical": "28000",
+          "current": "45000",
+          "category": "ASM",
+          "source": "b-2_gbu_32",
+          "basis": "design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "22500",
+          "current_high": "90000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "22500",
+        "current_high": "90000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_gbu-54",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_gbu-54.ini",
+        "category": "Bomb",
+        "type": "Bomb",
+        "historical": "50000",
+        "current": "50000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "guided bomb complete-round proxy including guidance kit and body",
+          "current": "guided bomb complete-round proxy including guidance kit and body"
+        },
+        "completion": {
+          "model": "guided_bomb",
+          "historical": "50000",
+          "current": "50000",
+          "category": "Bomb",
+          "source": null,
+          "basis": "guided bomb complete-round proxy including guidance kit and body",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "25000",
+          "current_high": "100000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "25000",
+        "current_high": "100000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_gbu-54_double",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_gbu-54_double.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_som-j",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_som-j.ini",
+        "category": "ASM",
+        "type": "Missile",
+        "historical": "940000",
+        "current": "1750000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: tuaf_som-j",
+          "current": "reviewed catalog mapping: tuaf_som-j"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: tuaf_som-j; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_tank_300",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_tank_300.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_tank_370",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_tank_370.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
+      },
+      {
+        "kind": "weapon",
+        "id": "tuaf_f16_tank_600",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/ammunition/tuaf_f16_tank_600.ini",
+        "category": "Fuel tank",
+        "type": "Fueltank",
+        "historical": "25000",
+        "current": "25000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "current": "external reusable fuel-tank hardware proxy, excluding fuel contents"
+        },
+        "completion": {
+          "model": "fuel_tank",
+          "historical": "25000",
+          "current": "25000",
+          "category": "Fuel tank",
+          "source": null,
+          "basis": "external reusable fuel-tank hardware proxy, excluding fuel contents",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "12500",
+          "current_high": "50000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "12500",
+        "current_high": "50000"
       },
       {
         "kind": "weapon",
@@ -163790,6 +167053,54 @@
       },
       {
         "kind": "vessel",
+        "id": "civ_aster_vehicle_220_blue",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_aster_vehicle_220_blue.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "100000000",
+        "current": "114246669",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship",
+          "current": "SEST checked research: Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship; original reference-year basis retained",
+        "historical_reference_year": "2022",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_aster_vehicle_220_red",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_aster_vehicle_220_red.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "100000000",
+        "current": "114246669",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship",
+          "current": "SEST checked research: Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 9,200-car carrier of 220 m; no price for a ship of that size is published. Comparator: Ray Car Carriers' 2022 order of ten 8,200 CEU ships at Guangzhou Shipyard International for about USD 1bn, USD 100M a ship; a lower bound for the larger ship; original reference-year basis retained",
+        "historical_reference_year": "2022",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "civ_fv_aswtrawler",
         "owner": "3485917612",
         "path": "mods-source/3485917612/vessels/civ_fv_aswtrawler.ini",
@@ -165851,6 +169162,246 @@
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
         "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_sand_dredger_1",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_sand_dredger_1.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "13000000",
+        "current": "13000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+          "current": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_sand_dredger_2",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_sand_dredger_2.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "13000000",
+        "current": "13000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+          "current": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_sand_dredger_3",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_sand_dredger_3.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "13000000",
+        "current": "13000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+          "current": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_sand_dredger_4",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_sand_dredger_4.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "13000000",
+        "current": "13000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence",
+          "current": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 127 m Chinese sand dredger; Chinese dredger prices are not published. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; dredging gear and sand not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_shunhai_coaster_1",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_shunhai_coaster_1.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "6000000",
+        "current": "6000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+          "current": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_shunhai_coaster_2",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_shunhai_coaster_2.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "6000000",
+        "current": "6000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+          "current": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_shunhai_coaster_3",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_shunhai_coaster_3.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "6000000",
+        "current": "6000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+          "current": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_shunhai_coaster_4",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_shunhai_coaster_4.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "6000000",
+        "current": "6000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence",
+          "current": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 88 m Chinese coaster; no price published for a ship of this size. Model estimate scaled by displacement from a 13,500 dwt general cargo ship ordered for close to USD 16.8M; deck cargo not priced; low confidence; original reference-year basis retained",
+        "historical_reference_year": "2026",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_xinghai_ferry_179_blue",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_xinghai_ferry_179_blue.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "62875000",
+        "current": "94760231",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship",
+          "current": "SEST checked research: Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship; original reference-year basis retained",
+        "historical_reference_year": "2011",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "civ_xinghai_ferry_179_red",
+        "owner": "3866843292",
+        "path": "mods-source/3866843292/vessels/civ_xinghai_ferry_179_red.ini",
+        "category": "Merchant",
+        "type": "Vessel",
+        "historical": "62875000",
+        "current": "94760231",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship",
+          "current": "SEST checked research: Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Invented 178.8 m Chinese ferry; same length as the four 178.8 m by 28 m ro-ro ships Bohai Ferry ordered from Huanghai Shipbuilding in 2011 for about USD 251.5M, USD 62.9M a ship; original reference-year basis retained",
+        "historical_reference_year": "2011",
         "current_low": null,
         "current_high": null
       },
@@ -180134,6 +183685,870 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_alcitepe",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_alcitepe.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_75",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_75.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_84",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_84.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_85",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_85.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_fram2",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing_fram2",
+          "current": "reviewed catalog mapping: usn_dd_gearing_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_fram2_74",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2_74.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing_fram2",
+          "current": "reviewed catalog mapping: usn_dd_gearing_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_fram2_77",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2_77.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing_fram2",
+          "current": "reviewed catalog mapping: usn_dd_gearing_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_fram2_80",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2_80.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing_fram2",
+          "current": "reviewed catalog mapping: usn_dd_gearing_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_gearing_harpoon",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_harpoon.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_zafer",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_zafer.ini",
+        "category": "DDH",
+        "type": "Vessel",
+        "historical": "19000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
+          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_zafer_77",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_zafer_77.ini",
+        "category": "DDH",
+        "type": "Vessel",
+        "historical": "19000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
+          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_zafer_79",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_zafer_79.ini",
+        "category": "DDH",
+        "type": "Vessel",
+        "historical": "19000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
+          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dm_muavenet",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dm_muavenet.ini",
+        "category": "DDH",
+        "type": "Vessel",
+        "historical": "19000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
+          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dm_muavenet_83",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dm_muavenet_83.ini",
+        "category": "DDH",
+        "type": "Vessel",
+        "historical": "19000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
+          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ff_berk",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ff_berk.ini",
+        "category": "FF",
+        "type": "Vessel",
+        "historical": "78000000",
+        "current": "713000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_ff_garcia",
+          "current": "reviewed catalog mapping: usn_ff_garcia"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_ff_garcia; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ff_muavenet",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ff_muavenet.ini",
+        "category": "FF",
+        "type": "Vessel",
+        "historical": "78000000",
+        "current": "713000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_ff_knox_84",
+          "current": "reviewed catalog mapping: usn_ff_knox_84"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_ff_knox_84; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_barbaros",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_barbaros.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "320000000",
+        "current": "650000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_ffh_anzac",
+          "current": "reviewed catalog mapping: ran_ffh_anzac"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_barbaros_2013",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_barbaros_2013.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "320000000",
+        "current": "650000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_ffh_anzac",
+          "current": "reviewed catalog mapping: ran_ffh_anzac"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_gabya",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_gabya.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "172000000",
+        "current": "951000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_ffg_oliver_hazard_perry",
+          "current": "reviewed catalog mapping: usn_ffg_oliver_hazard_perry"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_ffg_oliver_hazard_perry; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_gabya_genesis",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_gabya_genesis.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "172000000",
+        "current": "951000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_ffg_oliver_hazard_perry",
+          "current": "reviewed catalog mapping: usn_ffg_oliver_hazard_perry"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_ffg_oliver_hazard_perry; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_salihreis",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_salihreis.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "320000000",
+        "current": "650000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_ffh_anzac",
+          "current": "reviewed catalog mapping: ran_ffh_anzac"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_salihreis_2015",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_salihreis_2015.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "320000000",
+        "current": "650000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_ffh_anzac",
+          "current": "reviewed catalog mapping: ran_ffh_anzac"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ffg_yavuz",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ffg_yavuz.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "320000000",
+        "current": "650000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ran_ffh_anzac",
+          "current": "reviewed catalog mapping: ran_ffh_anzac"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_fs_burak",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_fs_burak.ini",
+        "category": "FS",
+        "type": "Vessel",
+        "historical": "85000000",
+        "current": "218000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_fs_drummond",
+          "current": "reviewed catalog mapping: ara_fs_drummond"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_fs_drummond; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ms_samsun",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ms_samsun.ini",
+        "category": "MSC",
+        "type": "Vessel",
+        "historical": "3000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_msc_adjutant",
+          "current": "reviewed catalog mapping: usn_msc_adjutant"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_msc_adjutant; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ms_seymen",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ms_seymen.ini",
+        "category": "MSC",
+        "type": "Vessel",
+        "historical": "3000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_msc_adjutant",
+          "current": "reviewed catalog mapping: usn_msc_adjutant"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_msc_adjutant; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ptg_dogan",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ptg_dogan.ini",
+        "category": "FAC",
+        "type": "Vessel",
+        "historical": "10000000",
+        "current": "35000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ptg_tiger",
+          "current": "reviewed catalog mapping: fgs_ptg_tiger"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ptg_tiger; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ptg_kartal",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ptg_kartal.ini",
+        "category": "FAC",
+        "type": "Vessel",
+        "historical": "10000000",
+        "current": "35000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ptg_tiger",
+          "current": "reviewed catalog mapping: fgs_ptg_tiger"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ptg_tiger; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ptg_kartal_77",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ptg_kartal_77.ini",
+        "category": "FAC",
+        "type": "Vessel",
+        "historical": "10000000",
+        "current": "35000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ptg_tiger",
+          "current": "reviewed catalog mapping: fgs_ptg_tiger"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ptg_tiger; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ptg_kilic",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ptg_kilic.ini",
+        "category": "FAC",
+        "type": "Vessel",
+        "historical": "10000000",
+        "current": "35000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ptg_tiger",
+          "current": "reviewed catalog mapping: fgs_ptg_tiger"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ptg_tiger; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ptg_kilic2",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ptg_kilic2.ini",
+        "category": "FAC",
+        "type": "Vessel",
+        "historical": "10000000",
+        "current": "35000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ptg_tiger",
+          "current": "reviewed catalog mapping: fgs_ptg_tiger"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ptg_tiger; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ptg_ruzgar",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ptg_ruzgar.ini",
+        "category": "FAC",
+        "type": "Vessel",
+        "historical": "10000000",
+        "current": "35000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ptg_tiger",
+          "current": "reviewed catalog mapping: fgs_ptg_tiger"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ptg_tiger; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ss_atilay",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ss_atilay.ini",
+        "category": "SS",
+        "type": "Submarine",
+        "historical": "49000000",
+        "current": "406000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ss_type_209-1200",
+          "current": "reviewed catalog mapping: fgs_ss_type_209-1200"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ss_type_209-1200; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ss_guppy",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ss_guppy.ini",
+        "category": "SS",
+        "type": "Submarine",
+        "historical": "6000000",
+        "current": "120000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_ss_balao_guppy_ii",
+          "current": "reviewed catalog mapping: usn_ss_balao_guppy_ii"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_ss_balao_guppy_ii; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_ss_preveze",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_ss_preveze.ini",
+        "category": "SS",
+        "type": "Submarine",
+        "historical": "49000000",
+        "current": "406000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fgs_ss_type_209-1200",
+          "current": "reviewed catalog mapping: fgs_ss_type_209-1200"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fgs_ss_type_209-1200; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -210600,6 +215015,106 @@
       },
       {
         "kind": "aircraft",
+        "id": "tdk_ab212",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tdk_ab212.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "1900000",
+        "current": "11200000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "1900000",
+          "current": "11200000",
+          "category": "Aircraft",
+          "source": "mm_ab212",
+          "basis": "design/family/role catalog comparator mm_ab212; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "5600000",
+          "current_high": "22400000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "5600000",
+        "current_high": "22400000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "tdk_s-2e",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tdk_s-2e.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "1800000",
+        "current": "18600000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_s-2e",
+          "current": "reviewed catalog mapping: usn_s-2e"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_s-2e; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "tdk_s70b",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tdk_s70b.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "33800000",
+        "current": "56200000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "33800000",
+          "current": "56200000",
+          "category": "Aircraft",
+          "source": "dk_mh-60r",
+          "basis": "design/family/role catalog comparator dk_mh-60r; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "28100000",
+          "current_high": "112400000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "28100000",
+        "current_high": "112400000"
+      },
+      {
+        "kind": "aircraft",
         "id": "tha_ab212",
         "owner": "3711297532",
         "path": "mods-source/3711297532/aircraft/tha_ab212.ini",
@@ -210724,6 +215239,54 @@
       },
       {
         "kind": "aircraft",
+        "id": "tuaf_f-104g",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tuaf_f-104g.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "1420000",
+        "current": "16042162",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: F-104G: flyaway cost USD 1.42M in the type's cost table",
+          "current": "SEST checked research: F-104G: flyaway cost USD 1.42M in the type's cost table"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: F-104G: flyaway cost USD 1.42M in the type's cost table; original reference-year basis retained",
+        "historical_reference_year": "1960",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "tuaf_f-104s",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tuaf_f-104s.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "1420000",
+        "current": "16042162",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: F-104S: no separate price in the table; the F-104G flyaway cost USD 1.42M is used, a lower bound for the later Italian-built S",
+          "current": "SEST checked research: F-104S: no separate price in the table; the F-104G flyaway cost USD 1.42M is used, a lower bound for the later Italian-built S"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: F-104S: no separate price in the table; the F-104G flyaway cost USD 1.42M is used, a lower bound for the later Italian-built S; original reference-year basis retained",
+        "historical_reference_year": "1960",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "tuaf_f-16c",
         "owner": "3758320372",
         "path": "mods-source/3758320372/aircraft/tuaf_f-16c.ini",
@@ -210745,6 +215308,158 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "tuaf_f-16c_b40",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tuaf_f-16c_b40.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "18800000",
+        "current": "60000000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "18800000",
+          "current": "60000000",
+          "category": "Aircraft",
+          "source": "tuaf_f-16c",
+          "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "30000000",
+          "current_high": "120000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "30000000",
+        "current_high": "120000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "tuaf_f-16c_b50",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tuaf_f-16c_b50.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "18800000",
+        "current": "60000000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "18800000",
+          "current": "60000000",
+          "category": "Aircraft",
+          "source": "tuaf_f-16c",
+          "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "30000000",
+          "current_high": "120000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "30000000",
+        "current_high": "120000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "tuaf_f-16c_late",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tuaf_f-16c_late.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "18800000",
+        "current": "60000000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "18800000",
+          "current": "60000000",
+          "category": "Aircraft",
+          "source": "tuaf_f-16c",
+          "basis": "design/family/role catalog comparator tuaf_f-16c; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "30000000",
+          "current_high": "120000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "30000000",
+        "current_high": "120000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "tuaf_f-4e",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/aircraft/tuaf_f-4e.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "3300000",
+        "current": "37500000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "fighter",
+          "historical": "3300000",
+          "current": "37500000",
+          "category": "Aircraft",
+          "source": "rok_f4e",
+          "basis": "design/family/role catalog comparator rok_f4e; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "18750000",
+          "current_high": "75000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "18750000",
+        "current_high": "75000000"
       },
       {
         "kind": "aircraft",
@@ -233326,6 +238041,44 @@
       },
       {
         "kind": "land",
+        "id": "tdk_airbase",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/land_units/tdk_airbase.ini",
+        "category": "Airbase",
+        "type": "Airbase",
+        "historical": "250000000",
+        "current": "250000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded",
+          "current": "abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded"
+        },
+        "completion": {
+          "model": "airbase",
+          "historical": "250000000",
+          "current": "250000000",
+          "category": "Airbase",
+          "source": null,
+          "basis": "abstract airfield's fixed infrastructure replacement proxy; aircraft, weapons, removable vehicles and fuel excluded",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "62500000",
+          "current_high": "1000000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "62500000",
+        "current_high": "1000000000"
+      },
+      {
+        "kind": "land",
         "id": "tgt_ammo_depot_small",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/tgt_ammo_depot_small.ini",
@@ -242708,49 +247461,49 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1468,
+      "weapon": 1500,
       "vessel": 218,
-      "aircraft": 254,
-      "land": 1247
+      "aircraft": 266,
+      "land": 1249
     },
-    "known_fields_preserved": 7875,
+    "known_fields_preserved": 7999,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 73,
-      "Gun": 282,
-      "ASM": 439,
-      "AAM": 283,
-      "Rocket": 43,
-      "Pod": 270,
-      "SAM": 342,
-      "ATGM": 47,
+      "Gun": 283,
+      "ASM": 445,
+      "AAM": 286,
+      "Rocket": 44,
+      "Pod": 274,
+      "SAM": 343,
+      "ATGM": 48,
       "Ignore": 32,
-      "Other": 79,
+      "Other": 82,
       "Land Attack": 91,
-      "Fuel tank": 82,
-      "Bomb": 137,
-      "ARM": 50,
+      "Fuel tank": 87,
+      "Bomb": 138,
+      "ARM": 51,
       "ASW": 72,
       "Torpedo": 241,
       "Sonobuoy": 16,
       "Sonobuoys": 59,
       "ICBM": 8,
-      "SS": 59,
+      "SS": 62,
       "Fishing": 23,
       "AO": 16,
       "CVL": 20,
-      "Merchant": 79,
-      "DD": 37,
-      "FF": 45,
-      "FS": 20,
-      "FFG": 140,
+      "Merchant": 91,
+      "DD": 47,
+      "FF": 47,
+      "FS": 21,
+      "FFG": 147,
       "LHD": 12,
       "LPA": 1,
       "LPD": 6,
       "LSD": 2,
       "LSM": 3,
       "LST": 11,
-      "MSC": 9,
+      "MSC": 11,
       "MSO": 3,
       "OPV": 7,
       "PG": 2,
@@ -242759,13 +247512,13 @@
       "SSK": 33,
       "RAFT": 8,
       "CL": 3,
-      "DDH": 11,
+      "DDH": 16,
       "DDG": 218,
       "CV": 31,
       "LPH": 8,
       "PTG": 28,
       "AGI": 6,
-      "FAC": 41,
+      "FAC": 47,
       "CVN": 17,
       "LC": 12,
       "SSBN": 23,
@@ -242804,14 +247557,14 @@
       "SSGN": 13,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1070,
+      "Aircraft": 1079,
       "Installation": 43,
       "AAA": 19,
       "Radar": 72,
       "Armour": 42,
       "Vehicle": 142,
       "SAM platform": 129,
-      "Airbase": 54,
+      "Airbase": 55,
       "Missile site": 70,
       "Oil rig": 4,
       "Bridge": 3,
