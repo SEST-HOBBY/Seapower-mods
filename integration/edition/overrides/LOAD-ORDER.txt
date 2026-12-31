@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.20 - standard load order
+MODERN NAVAL OPERATIONS 1.2.21 - standard load order
 
 215 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The

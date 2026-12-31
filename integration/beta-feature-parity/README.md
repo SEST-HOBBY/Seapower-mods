@@ -944,6 +944,25 @@ autosave of 30 Dec named `usn_mh-60r_p2` and no longer loaded the day after.
 - `tests/SaveUnitRenamesTests.cs` checks the rules, and the owner's real save
   when its path is given. The hook has not been seen in the game.
 
+
+### A rename nobody has listed (`UnitRenameGuard`)
+
+The same hook class also reads the campaign itself: a prefix on
+`CampaignDefinition.FromText` applies the listed pairs to `campaign.json`, and
+then looks for unlisted renames (`SaveUnitRenameRules.Derive`). A unit named
+after `"unit"` (a save: `"UnitIni"`) that the game no longer has goes to
+
+1. the one unit with the same name plus one part that the text does not name
+   yet (`rnn_ddg_zeven` to `rnn_ddg_zeven_2024`);
+2. else, for aircraft only, the one such unit with another last part
+   (`usn_mh-60r_p2` to `usn_mh-60r_musn`); a ship's last part is her class;
+3. else the plain type where the game has it.
+
+Nothing is found: the name stays and DCM refuses as before. More than
+`Most(n)` names missing (3, or one in 200): a mod is off, nothing is replaced.
+What was found for a campaign is kept for its saves in the same session.
+`UnitRenameGuard=0` leaves only the listed pairs. Not run in the game.
+
 ## Nuclear weapons in GCO (`runtime/WorldNuclear.cs`, `runtime/NuclearRules.cs`)
 
 The owner's rule (26 Dec 2026): "Locked until the war escalates". Without it

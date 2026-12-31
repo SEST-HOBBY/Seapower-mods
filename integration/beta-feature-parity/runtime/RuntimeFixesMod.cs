@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.31.0";
+	internal const string Version = "1.32.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -312,7 +312,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// old names are read as the new ones (SaveUnitRenames.cs); pairs written
 			// there (old>new, commas between) are added to the list. Binds DCM on its
 			// own, never throws into it.
-			SaveUnitRenames.Start(assembly, Policy.TextOption(lines, "SaveUnitRenames", "1"));
+			SaveUnitRenames.Start(assembly, Policy.TextOption(lines, "SaveUnitRenames", "1"), Policy.TextOption(lines, "UnitRenameGuard", "1"));
 			// Default on: WorldNuclear=0 in [Runtime] lets the nuclear missiles
 			// of a Global Command Operations campaign be fired as Dynamic
 			// Campaign Mod fires any land-attack missile, from the first day. On,

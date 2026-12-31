@@ -1,3 +1,21 @@
+MNO 1.2.21 | WHAT CHANGED (Runtime 1.32.0)
+Fixed: a saved GCO game from before a mod renamed a unit loads again. Load showed the loading
+screen and went back to GCO's menu ("this game has no usn_mh-60r_p2"). The save is read with
+the unit's new name, and the next save has it.
+A unit that its author renames no longer stops GCO from opening. Modern US Navy renamed a
+helicopter three times in a week, and each time GCO would not load until MNO was updated. Now
+the campaign and its saves are read with the unit's new name, found by its name, and
+Player.log says so. A ship is never replaced by another class (UnitRenameGuard=0 turns this
+off).
+Loading screens follow your nation: while a scenario, a campaign mission, a GCO battle or a
+saved game loads, the picture is a real photograph of the forces of the nation you play, from
+the MNO Gallery. 411 photographs for 33 nations. The menus, and nations the Gallery has no
+photographs of, keep the general set (NationLoadingScreens=0 turns this off).
+Global Command Operations, fixed fleet: a new FLEET choice on the start page, off unless you
+take it. With it no warship of 1,000 t or more is built during the war, and every ship the
+enemy sends out is one he began with: a ship sunk stays sunk.
+DUTCH
+
 MNO 1.2.20 | WHAT CHANGED (Runtime 1.31.0)
 Fixed: aircraft could not drop some mods' guided bombs. An F-15EX with GBU-31s flew over its
 target and turned away without releasing, because the bomb's seeker saw only one nautical
@@ -143,6 +161,14 @@ WorldNeutralsJoinAt sets the opinion needed).
 Campaign saves after a mod renames a unit: a save of Dynamic Campaign Mod made before the
 rename still loads; its old unit names are read as the new ones, and the next save has them
 (SaveUnitRenames=0 turns this off; SaveUnitRenames=old>new adds a pair).
+A unit renamed by its author and not yet listed: a campaign of Dynamic Campaign Mod that
+names a unit the game no longer has is read with the unit's new name, where one unit of the
+same name with another last part is new to the campaign (an aircraft), or has one more part,
+or is the plain type. So are its saves. Player.log names each one. With more than a few
+units missing a mod is off, and nothing is replaced (UnitRenameGuard=0 turns this off).
+Loading screens by nation: a mission, a GCO battle or a saved game loads under a photograph
+of the nation you play, from the MNO Gallery (Gallery/loading_nations.tsv lists them;
+NationLoadingScreens=0 turns this off).
 Global Command Operations, the world moves on while you fight: after a battle you play, the
 clock, ships, aircraft, missiles, repairs and the enemy are further on by the time it took. A
 new contact on the way stops the clock there (WorldMovesOn=0 turns this off).

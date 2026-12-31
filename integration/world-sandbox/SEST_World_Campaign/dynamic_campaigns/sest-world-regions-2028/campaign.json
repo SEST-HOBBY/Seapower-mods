@@ -10682,6 +10682,7 @@
     "ger_fsg_k130_batch1_late": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "ger_fsg_k130_batch2": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "ger_fsg_k130_batch2_late": "home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
+    "rnn_mcm_alkmaar": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_mcm_city": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "rnn_usv_12m": "home_nld_den_helder, home_deu_wilhelmshaven, home_dnk_frederikshavn, home_nor_haakonsvern, home_swe_karlskrona",
     "hn_pcc_antoniou": "home_grc_salamis, home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_tur_golcuk",
@@ -11711,6 +11712,7 @@
     "rn_wessex_has3": 25,
     "rn_wessex_hu5": 15,
     "rn_wildcat": 61,
+    "rnn_uav_skeldar": 121,
     "rnzaf_a-4_kahu": 30,
     "rnzaf_a-4gk": 30,
     "rnzaf_a-4k": 45,
@@ -12475,10 +12477,20 @@
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
+    "rnn_ao_den_helder": 139,
+    "rnn_ao_karel": 160,
+    "rnn_ddg_zeven_2024": 178,
+    "rnn_ffg_hol_mlu": 129,
     "rnn_ffg_karel": 118,
     "rnn_ffg_karel_mlu": 118,
     "rnn_ffg_Van_Galen": 189,
+    "rnn_lpd_johan": 355,
+    "rnn_lpd_johan_old": 355,
+    "rnn_lpd_rotterdam": 294,
+    "rnn_lpd_rotterdam_old": 294,
+    "rnn_mcm_alkmaar": 35,
     "rnn_ssk_orka": 118,
+    "rnn_ssk_orka_vls": 126,
     "rnn_usv_12m": 5,
     "rnzn_ff_leander_batch1": 108,
     "rnzn_ff_leander_batch2": 115,
@@ -19504,6 +19516,12 @@
       "tier": 1
     },
     {
+      "unit": "rnn_mcm_alkmaar",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 0
+    },
+    {
       "unit": "rnn_mcm_city",
       "side": "blue",
       "nation": "Netherlands",
@@ -19522,7 +19540,25 @@
       "tier": 0
     },
     {
+      "unit": "rnn_ao_den_helder",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ao_karel",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
       "unit": "rnn_ddg_zeven",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ddg_zeven_2024",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 2
@@ -19544,6 +19580,42 @@
       "side": "blue",
       "nation": "Netherlands",
       "tier": 2
+    },
+    {
+      "unit": "rnn_ffg_hol_mlu",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_ssk_orka_vls",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 2
+    },
+    {
+      "unit": "rnn_lpd_johan",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 4
+    },
+    {
+      "unit": "rnn_lpd_johan_old",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 4
+    },
+    {
+      "unit": "rnn_lpd_rotterdam",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 3
+    },
+    {
+      "unit": "rnn_lpd_rotterdam_old",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 3
     },
     {
       "unit": "nl_nh90",
@@ -19582,6 +19654,13 @@
     },
     {
       "unit": "otan_a330_mrtt",
+      "side": "blue",
+      "nation": "Netherlands",
+      "tier": 3,
+      "aircraft": true
+    },
+    {
+      "unit": "rnn_uav_skeldar",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 3,
@@ -25345,7 +25424,11 @@
       "wp_bdk_ivan_rogov": 2,
       "wp_bdk_ivan_rogov90s": 2,
       "wp_bdk_ivan_rogov_90": 2,
-      "rfn_lha_11780": 2
+      "rfn_lha_11780": 2,
+      "rnn_lpd_rotterdam": 2,
+      "rnn_lpd_rotterdam_old": 2,
+      "rnn_lpd_johan": 2,
+      "rnn_lpd_johan_old": 2
     },
     "defences": {
       "US": [

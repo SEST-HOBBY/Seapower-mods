@@ -402,7 +402,8 @@ run ui-without-contact-log mono "$out/UiWithoutContactLogTests.exe" "$flat" "$ou
 run price-factory-caching mono "$out/CatalogueRuntimeTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$out/SEST.ContactsFix.dll"
 run cost-rows-and-sest-catalog-fallback mono "$out/CostRowsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run cost-board mono "$out/CostBoardTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
-run save-unit-renames mono "$out/SaveUnitRenamesTests.exe"
+run save-unit-renames mono "$out/SaveUnitRenamesTests.exe" --dcm "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run identify-path-detours mono "$out/PathTests.exe" "$ws/3790594162/IdentifyExpanded.dll"
 echo "$passed passed, $failed failed"
 [ $failed -eq 0 ]

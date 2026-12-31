@@ -8635,8 +8635,8 @@
     "aircraft": 14
    },
    "blue Netherlands": {
-    "ships": 12,
-    "aircraft": 6
+    "ships": 22,
+    "aircraft": 7
    },
    "blue Greece": {
     "ships": 19,
@@ -9452,6 +9452,7 @@
   "rn_wessex_has3": "Role ASW, catalogue price USD 6.7M (x0.65)",
   "rn_wessex_hu5": "Role Transport, catalogue price USD 6.7M (x0.65)",
   "rn_wildcat": "Role ASW, catalogue price USD 45.0M (x1.57)",
+  "rnn_uav_skeldar": "Role AEW, catalogue price USD 2.0M (x0.50)",
   "rnzaf_a-4_kahu": "Role Fighter, second generation",
   "rnzaf_a-4gk": "Role Fighter, second generation",
   "rnzaf_a-4k": "Role Bomber, catalogue price USD 12.5M (x0.57)",
@@ -10217,10 +10218,20 @@
   "rn_ssn_trafalgar": "Displacement 5200 t",
   "rn_ssn_valiant": "Displacement 4500 t",
   "rn_ssn_warspite": "Displacement 6000 t",
+  "rnn_ao_den_helder": "Displacement 22595 t, auxiliary x0.32",
+  "rnn_ao_karel": "Displacement 27800 t, auxiliary x0.32",
+  "rnn_ddg_zeven_2024": "Displacement 6050 t",
+  "rnn_ffg_hol_mlu": "Displacement 3750 t",
   "rnn_ffg_karel": "Displacement 3320 t",
   "rnn_ffg_karel_mlu": "Displacement 3320 t",
   "rnn_ffg_Van_Galen": "Displacement 6650 t",
+  "rnn_lpd_johan": "Displacement 16800 t",
+  "rnn_lpd_johan_old": "Displacement 16800 t",
+  "rnn_lpd_rotterdam": "Displacement 12750 t",
+  "rnn_lpd_rotterdam_old": "Displacement 12750 t",
+  "rnn_mcm_alkmaar": "Displacement 543 t",
   "rnn_ssk_orka": "Displacement 3300 t",
+  "rnn_ssk_orka_vls": "Displacement 3650 t",
   "rnn_usv_12m": "Displacement 16 t",
   "rnzn_ff_leander_batch1": "Displacement 2900 t",
   "rnzn_ff_leander_batch2": "Displacement 3200 t",
@@ -10625,8 +10636,8 @@
    "Air": 112
   },
   "patrols": 50,
-  "catalogue": 1837,
-  "values": 1843,
+  "catalogue": 1848,
+  "values": 1854,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34
