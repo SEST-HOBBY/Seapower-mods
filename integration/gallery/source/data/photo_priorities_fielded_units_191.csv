@@ -68,7 +68,7 @@ usaf_b-52g,aircraft,usaf_b-52g,1,,b52g,family_or_component_reference,BC,P2,WEAK 
 usaf_f-16a,aircraft,F-16A,1,,f16a,family_or_component_reference,CB,P2,WEAK PHOTO,3416372890,3416372890,3416372890,3416372890
 usaf_rq-180,aircraft,RQ-180 “White Bat”,1,,,photo_gap,,,NO PHOTO,3796113927,3796113927,3796113927,3796113927
 wp_an_tpy_2,land_units,AN/TPY-2,1,,tpy2,family_or_component_reference,CA,P2,WEAK PHOTO,3683253079,3683253079,3683253079,
-wp_rkr_kirov_improved,vessels,Kirov-class (Improved),1,,,photo_gap,,,NO PHOTO,SEST_Integration,SEST_Integration,3406985435,
+wp_rkr_pyotr_veliky,vessels,Kirov-class (Improved),1,,,photo_gap,,,NO PHOTO,SEST_Integration,SEST_Integration,3406985435,
 wp_scud_9k72,land_units,SCUD-B,1,,scud,family_or_component_reference,CC,P2,WEAK PHOTO,3461519690,3461519690,,
 wp_sejjil_tel,land_units,Sejjil,1,,,photo_gap,,,NO PHOTO,3551676319,3551676319,3551676319,
 wp_ss-26_tel,land_units,SS-26 TEL,1,,,photo_gap,,,NO PHOTO,3408662804,3408662804,3408662804,

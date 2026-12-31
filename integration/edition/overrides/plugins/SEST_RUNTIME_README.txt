@@ -26,6 +26,9 @@ GCO's tutorial: clearer wording in the lessons.
 Euromod Modern Dutch Navy's update of 30 December: the De Zeven Provincien class shows her
 author's new model again (MNO's rearming copy was the old file), the helicopter lists of the
 Dutch frigates follow the author's, and the new Dutch ships are in GCO.
+Kirov-class (Pyotr Velikiy Upgrade), rewritten by its author on 31 December: the improved
+Kirov that GCO and Southern Watch's Return Passage named is gone, and GCO would not open. MNO
+follows her to the author's new Pyotr Velikiy (wp_rkr_pyotr_veliky), in old saves too.
 
 MNO 1.2.20 | WHAT CHANGED (Runtime 1.31.0)
 Fixed: aircraft could not drop some mods' guided bombs. An F-15EX with GBU-31s flew over its

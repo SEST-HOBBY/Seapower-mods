@@ -368,7 +368,6 @@ internal static class UnitYearsTable
         { "wp_mi-8t", 1967 },
         { "wp_mi-8tv", 1967 },
         { "wp_mig-35", 2019 },
-        { "wp_rkr_kirov_improved", 1984 },
         { "wp_su-25", 1981 },
         { "wp_su-25sm3", 2018 },
         { "wp_su-30sm2", 2022 },

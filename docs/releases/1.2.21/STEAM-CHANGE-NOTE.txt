@@ -1,4 +1,5 @@
 Modern Naval Operations 1.2.21 | Old GCO saves load again, loading screens by nation, strike planner fixes
+- Fixed: GCO did not load after the Kirov-class (Pyotr Velikiy Upgrade) mod's update of 31 December, which replaced its improved Kirov by three new ships. MNO follows her to the author's new Pyotr Velikiy in GCO, in Southern Watch's Return Passage and in old saves.
 - Fixed: a GCO save from before a mod renamed one of its units would not load (Load showed the loading screen, then GCO's menu again). MNO now reads such saves with the new names. SaveUnitRenames=0 in plugins\sest_runtime.ini turns it off.
 - New guard: when a mod's author renames a unit that GCO names, GCO still loads. MNO finds the new name where it can and says so in Player.log. UnitRenameGuard=0 turns it off.
 - Loading screens follow your nation: a mission, a GCO battle or a saved game loads with a real photo of the navy you play. NationLoadingScreens=0 turns it off.

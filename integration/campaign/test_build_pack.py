@@ -7996,7 +7996,7 @@ class RussianRegistration(unittest.TestCase):
         self.assertIn("mods-source", winner.parts)
 
     def test_a_hull_the_rule_leaves_soviet_still_reads_soviet(self):
-        for uid in ("wp_ssn_akula", "ru_cv_kuznetsov", "wp_rkr_kirov_improved", "wp_em_sovremenny"):
+        for uid in ("wp_ssn_akula", "ru_cv_kuznetsov", "wp_rkr_pyotr_veliky", "wp_em_sovremenny"):
             self.assertEqual(bp.pick_nation(uid, "Variant1"), "Soviet", uid)
 
     def test_the_pashin_registers_russia_in_its_own_file(self):

@@ -18,6 +18,8 @@ internal static class SaveUnitRenameRules
         new KeyValuePair<string, string>("usn_sh-60b_late", "usn_sh-60b_musn"),
         new KeyValuePair<string, string>("usn_sh-60b_y2k", "usn_sh-60b_musn"),
         new KeyValuePair<string, string>("usn_mh-60r_p2", "usn_mh-60r_musn"),
+        // Kirov-class (Pyotr Velikiy Upgrade) (3406985435), 31 Dec 2026: one improved Kirov became three ships.
+        new KeyValuePair<string, string>("wp_rkr_kirov_improved", "wp_rkr_pyotr_veliky"),
     };
 
     // "old>new,old>new"; what is no such pair is left out.
