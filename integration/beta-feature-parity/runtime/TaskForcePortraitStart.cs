@@ -154,10 +154,12 @@ internal static class TaskForceStartFace
             HorizontalAlignment = HorizontalAlignment.Left, ClipToBounds = true };
         frame.MouseLeftButtonUp += (sender, args) => { Turned(pick, 1); args.Handled = true; };
         frame.MouseRightButtonUp += (sender, args) => { Turned(pick, -1); args.Handled = true; };
-        var count = new TextBlock { FontSize = 12f, Foreground = text, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+        // The panel is 82 wide: two 18 wide arrows leave 46 for "26 / 26" (about
+        // 34 at this size). With 26 wide arrows the right one covered the count.
+        var count = new TextBlock { FontSize = 11f, Foreground = text, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         Button Turn(string face, int step, HorizontalAlignment side)
         {
-            var b = new Button { Content = face, Width = 26f, Height = 22f, Padding = new Thickness(0f), FontSize = 12f, Focusable = false, HorizontalAlignment = side,
+            var b = new Button { Content = face, Width = 18f, MinWidth = 18f, Height = 22f, Padding = new Thickness(0f), FontSize = 12f, Focusable = false, HorizontalAlignment = side,
                 ToolTip = step > 0 ? "Next face" : "Previous face" };
             b.Click += (sender, args) => { Turned(pick, step); args.Handled = true; };
             return b;

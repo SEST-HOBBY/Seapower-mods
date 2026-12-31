@@ -242,7 +242,7 @@ internal static class TaskForcePortrait
         count = new TextBlock { FontSize = 12f, Foreground = text, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         Button Turn(string face, int step, HorizontalAlignment side)
         {
-            var b = new Button { Content = face, Width = 30f, Height = 22f, Padding = new Thickness(0f), FontSize = 12f, Focusable = false, HorizontalAlignment = side,
+            var b = new Button { Content = face, Width = 24f, MinWidth = 24f, Height = 22f, Padding = new Thickness(0f), FontSize = 12f, Focusable = false, HorizontalAlignment = side,
                 ToolTip = step > 0 ? "Next face" : "Previous face" };
             b.Click += (sender, args) => { Turned(state, step); args.Handled = true; };
             return b;

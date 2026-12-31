@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "f1a757c512b6e3a4524f21f5929252d2227a621ac1421d085cbc8240092c9165",
-    "SEST.ContactsFix.dll": "86e81f8822a583648f22d1ba2e098bf41caab6bf21e89f74841c56e21c972c82",
-    "SEST.IdentifyDataPaths.dll": "351627593ee2b42c32fa40099a087c247673e973f48deb41ad9fae8ef9c1749a"
+    "SEST.RuntimeFixes.dll": "93d60f614132e956c83cb4f48cdb622c06f0504137e6c375695c19a96b159469",
+    "SEST.ContactsFix.dll": "e5de6dce52114f55b41cda0f46e92cf1b0823b03e41c1bf4682f1fc36a837a40",
+    "SEST.IdentifyDataPaths.dll": "703ddd9a8a96ec9ff50bc712b7f2a89cda4d5a36e388103e4f47ffbe72325150"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -243,9 +243,9 @@
     "integration/beta-feature-parity/runtime/TacticalRules.cs": "eaa9b3f65ec9d514a09e617e6d64d92824a68921b59bdc0d327160a999c6ce64",
     "integration/beta-feature-parity/runtime/TacviewBridge.cs": "32de9c45d4f978476d0be2504b6de845599b2876749de7c8500613a712f6a41d",
     "integration/beta-feature-parity/runtime/TaskForceDebrief.cs": "447119f59ba71963becd452a4389ec6630e7f0d50daf8f2df1e28fc8c9f02050",
-    "integration/beta-feature-parity/runtime/TaskForcePortrait.cs": "4bcd27d8e00b725e44c45c077bd272917c2afbb8542bba5a9b993a68845a103a",
+    "integration/beta-feature-parity/runtime/TaskForcePortrait.cs": "48998b63c65ffe374c77c3181e71e9ba9a9c957b19e7c0a4df0aa76a9eb01bba",
     "integration/beta-feature-parity/runtime/TaskForcePortraitRules.cs": "dab0faf4795c88ad981564cecf6ed8f091f00d2f176c483e7a5aec6ee526efdd",
-    "integration/beta-feature-parity/runtime/TaskForcePortraitStart.cs": "77a8be9f1d69ff029a2d07993d0ab81d6c45d9436ec1cf1e4baca50eeabdedb1",
+    "integration/beta-feature-parity/runtime/TaskForcePortraitStart.cs": "730e8d17cc5f87f0699c164da89860a8ee2983fbdf3915d2a53392e44dc41cd5",
     "integration/beta-feature-parity/runtime/TerrainClearance.cs": "b4349ddfd276758c2dcfc199f7818a8b22469615ee212f35886c550510539f4b",
     "integration/beta-feature-parity/runtime/TerrainLookup.cs": "9e98c32e643e4f9b060abd22f3210b6ec32c3978d2f4811b436de8085b005c7a",
     "integration/beta-feature-parity/runtime/ToolUi.cs": "3c81f49ec9ea8c76c41850a64431993e131a159ce2f7e40a30dd02ac8096380e",
