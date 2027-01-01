@@ -93,6 +93,7 @@ internal static class DcmContracts
         ["the GCO score"] = new string[] { },
         ["GCO's neutral countries"] = new string[] { },
         ["the GCO nuclear rules"] = new string[] { },
+        ["the GCO satellites"] = new string[] { },
         ["the GCO land war"] = new string[] {
             "DynamicCampaignMod.Core.Sim.LandBattle::Wave",
             "DynamicCampaignMod.Core.Sim.LandBattle::ProduceFor",
@@ -134,6 +135,8 @@ internal static class DcmContracts
             "DynamicCampaignMod.Core.Sim.WeatherModel::Grid",
             "DynamicCampaignMod.Core.Sim.WeatherModel::At",
         },
+        ["the GCO calm pace"] = new string[] { },
+        ["the GCO battle shapes"] = new string[] { },
     };
 
     // Feature -> those methods' fingerprints in each image the feature was
@@ -244,6 +247,12 @@ internal static class DcmContracts
             new Row("1.0.6"),
             new Row("1.0.7"),
         },
+        ["the GCO satellites"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
         ["the GCO land war"] = new Row[] {
             new Row("1.0.4", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
             new Row("1.0.5", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
@@ -345,6 +354,18 @@ internal static class DcmContracts
             new Row("1.0.5", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
             new Row("1.0.6", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
             new Row("1.0.7", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
+        },
+        ["the GCO calm pace"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO battle shapes"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
         },
     };
 

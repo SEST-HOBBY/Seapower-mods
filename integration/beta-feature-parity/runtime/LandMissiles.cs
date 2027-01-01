@@ -54,6 +54,8 @@ internal static class LandMissiles
         Api.LogFailure("GCO land-based missiles stopped; submarines keep theirs", ex);
     }
 
+    internal static void Ready(Assembly a) { if (view == null) Bind(a); } // for WorldSpace.cs
+
     private static void Bind(Assembly a)
     {
         Type D(string n) => Api.Type(a, Core + n);

@@ -203,6 +203,8 @@ static class BuilderNuclearTests
             return i;
         }
         object ours = Silo("blue", Base("blue", 0), 990001), theirs = Silo("red", Base("red", 0), 990002);
+        int Counted(string side) => (int)R("BuilderNuclear").GetMethod("Built", All).Invoke(null, new object[] { state, side, "IsSilo" });
+        Check(Counted("blue") >= 1 && Counted("red") >= 1, "GCO's satellites count what stands, by the add-on's word for it");
         string Refused(object silo, bool mirv = false) => (string)Call(B("Nuclear"), "Refusal", state, silo, mirv, -1);
         string locked = (string)R("BuilderNuclear").GetField("Locked", All).GetValue(null);
         bool Fire(object silo, object at, bool mirv = false)

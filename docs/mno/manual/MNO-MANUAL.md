@@ -107,7 +107,7 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 | Bases | 279 |
 | Force groups | 399 |
 | Patrol routes | 68 |
-| Recruitment (shipyard) entries | 2043 |
+| Recruitment (shipyard) entries | 2040 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 71: 55 at sea (task force or submarine), 8 at naval bases and 8 at air bases, for 22 navies across every theatre |
@@ -308,6 +308,9 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | Debrief runtime ribbons (Red Line) | On | Built and tested in automated checks, awaiting PC confirmation |
 | GCO Fly Out (Career restationing) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.5, awaiting PC confirmation. `WorldRestation=0` removes it |
 | GCO base access (Career) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBaseAccess=0` turns it off |
+| GCO satellites | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldSpace=0` turns them off |
+| GCO calm pace and situation board | By choice, on GCO's first page or F11, Situation | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldCalm=0` removes the choice |
+| GCO battles with an aim and a size limit | In calm campaigns | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBattleShapes=0` turns them off |
 | GCO start chart base names | On | Built and tested in automated checks (all 71 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
@@ -329,7 +332,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Campaign totals require the stable beta.** Mission costs and campaign totals are separate.
 
-**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with four tabs:
+**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with these tabs (GCO also has **Land war**, **Nuclear**, **Space** and **Situation**):
 
 | Tab | What it shows |
 |---|---|
@@ -345,6 +348,12 @@ Keep a copy of your changes, as a Steam update may replace this file.
 **Nuclear weapons (GCO).** Both sides start conventional, and all nuclear missiles are locked. A side's missiles are released when it is losing badly (war will down to 30 % of the start and below the enemy's) or when the other side has fired nuclear missiles at it. Yours are then ordered from the menu of a ballistic missile submarine at sea: **Nuclear strike on base**. A hit wrecks the base for about a month, with most aircraft on the ground and most ships in port. It costs you too: 300 points and most of the goodwill of every neutral country for using them first, 50 points for each missile, and the enemy answers in kind about three hours later. An enemy that is losing may fire first. You get an alert for every release, launch at you and impact; F11 shows whose weapons are released. Aircraft never carry nuclear weapons in GCO (`WorldNuclear=0` under `[Runtime]` removes these rules). In missions and the editor nuclear weapons can be used as the scenario allows; their blast now follows the yield of the real warhead and weakens with distance (`NuclearBlast=0` turns the weakening off). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
 A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the same report.
+
+**Satellites (GCO).** F11, **Space** shows what satellites do for both sides, and gives the orders your rank allows. Radar, camera and signals satellites find ships; communications bring you their reports and keep some missiles informed in flight; navigation keeps land-attack missiles accurate; warning satellites see nuclear missiles coming. A task force's commander gets what lies within 500 nm of his own forces, and may ask for one look a day at a place; the theatre's commander sees the world. Stop the enemy's in steps: jam them, strike his ground stations (in the strike menus beside the bases), and once you are down to 60 % of your war will and behind, or he did it first, shoot them down with a ship that carries SM-3 or a battery ashore. An enemy whose radar and signals satellites are mostly gone no longer knows where your ships are. **The enemy has to find our ships**, on the same page, makes that the rule from the start. `WorldSpace=0` turns all of it off.
+
+**A calmer war (GCO).** Press **Pace** on GCO's first page until it says *Calm*, then start a new game. The clock now stops for ships against ships, carriers, landings and large air battles. Your commanders settle the rest. They may lose aircraft without asking, but never knowingly a ship, and every fight they settle stands in the battle reports and in one summary a day. For six hours after a contact you were asked about, only the most important ones come to you. The enemy plans his large attacks further apart, HQ gives one order at a time, and the war begins around your own sea before it reaches the others. A Career that starts with a task force begins one rank up, with a task group of two or three forces; submarine, air base and naval base starts stay as they are.
+
+F11, **Situation** shows up to three fights that may come next, from what your side knows. The right arrow on **This fight is** takes one, the left arrow leaves it to its commander. **Satellite look** has a satellite look again at the place where the enemy was last seen, out of the looks a day your rank allows on the **Space** tab; below it stands how well each side's satellites see the sea. In Calm, what satellites find is part of the daily summary. **Pace** and **Battles** change the rules in a running campaign. *Compact* battles hold about 15 ships and aircraft a side and have an aim: bring the convoy through, win the surface action, break the raid, break the barrier. Those in contact always take part, however many they are.
 
 In a mission, F11 opens the mission's cost windows.
 

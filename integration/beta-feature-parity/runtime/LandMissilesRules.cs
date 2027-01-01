@@ -16,16 +16,15 @@ namespace Sest.RuntimeFixes;
 // The numbers are MNO's own: one ready unit each, not a country's whole force,
 // so that the war stays a naval one. France and Britain have no such missiles:
 // theirs are aboard submarines.
-internal sealed class MissileSite
+internal sealed class MissileSite : StrikeSite
 {
-    internal readonly string Id, Nation, Name, Round;
-    internal readonly int Missiles, Order;
+    internal readonly string Round;
+    internal readonly int Missiles;
     internal readonly bool Mobile;
-    internal readonly double Lat, Lon;
 
-    private MissileSite(int number, string id, string nation, string name, bool mobile, string round, int missiles, double lat, double lon)
+    private MissileSite(int number, string id, string nation, string name, bool mobile, string round, int missiles, double lat, double lon) : base(-9000 - number, id, nation, name, lat, lon)
     {
-        Order = -9000 - number; Mobile = mobile; Id = id; Nation = nation; Name = name; Round = round; Missiles = missiles; Lat = lat; Lon = lon;
+        Mobile = mobile; Round = round; Missiles = missiles;
     }
 
     // Saves keep the ids, and a strike under way the number: never change one.
@@ -55,6 +54,11 @@ internal sealed class MissileSite
     internal double Each => Mobile ? LauncherWeight : SiloWeight;
     internal string Things(int n) => Mobile ? (n == 1 ? "launcher" : "launchers") : n == 1 ? "silo" : "silos";
 
+    internal override string Label => "missile site";
+    internal override string Kind => "nuclear missile site, " + WorldSidesRules.Name(Nation);
+    internal override string Done => "missiles destroyed";
+    internal override string Effect => "Every " + Things(1) + " destroyed is one nuclear missile the enemy cannot fire.";
+
     // Of what is left there. roll, 0 to 1, settles the part of a missile over.
     internal int Destroyed(double weight, double roll, int left)
     {
@@ -79,12 +83,12 @@ internal sealed class MissileSite
         return gone < left && hours >= 0.5 ? what + ", no launch from there for " + hours.ToString("0", CultureInfo.InvariantCulture) + " h" : what;
     }
 
-    private static readonly Regex Done = new Regex(@"^(?:(?<gone>\d+) (?<what>silos?|launchers?) (?:was|were) destroyed|no (?:silo|launcher) was destroyed)(?:, the last of them)?(?:, no launch from there for (?<hours>\d+) h)?$", RegexOptions.CultureInvariant);
+    private static readonly Regex ended = new Regex(@"^(?:(?<gone>\d+) (?<what>silos?|launchers?) (?:was|were) destroyed|no (?:silo|launcher) was destroyed)(?:, the last of them)?(?:, no launch from there for (?<hours>\d+) h)?$", RegexOptions.CultureInvariant);
 
     internal static bool Read(string done, out int gone, out int hours)
     {
         gone = hours = 0;
-        var m = Done.Match(done ?? "");
+        var m = ended.Match(done ?? "");
         if (!m.Success) return false;
         if (m.Groups["gone"].Success) gone = int.Parse(m.Groups["gone"].Value, CultureInfo.InvariantCulture);
         if (m.Groups["hours"].Success) hours = int.Parse(m.Groups["hours"].Value, CultureInfo.InvariantCulture);

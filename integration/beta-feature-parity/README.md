@@ -1196,6 +1196,99 @@ checked against the game's code; no blast has been seen in the game yet.
 simulation without Unity, with stand-in units and an all-sea map, through a save
 and a load.
 
+## Satellites in GCO (`runtime/SpaceRules.cs`, `runtime/SpaceOrbits.cs`, `runtime/SpaceStations.cs`, `runtime/WorldSpace.cs`, `runtime/SpacePage.cs`)
+
+The owner (1 Jan 2027): "realism and believable style of information flow", "emphasis
+on the satellite system and potential upgrades to it in terms of constellations and
+the access to information", and "tactical anti-satellite weapons in a similar sense
+to the escalation for nuclear war".
+
+DCM gives each side one KH-11 in any year (a RORSAT and an EORSAT to a Soviet one),
+about one daylight look at a place in six days, and its AI plans on the truth. In
+GCO, instead:
+
+- **Six services.** Radar, camera and signals satellites fly low; communications,
+  navigation and missile warning fly far out. Each side has the 2028 satellites of its
+  countries and a few bought from companies. The numbers are MNO's own estimates of
+  what matters to a war at sea, not a count of everything in orbit.
+- **Passes.** The satellites of a service fly as up to three groups with a swath of
+  their own together; cameras need daylight and no heavy cloud. Contacts go through
+  DCM's own reports, with the place and time of the look. Routine passes are not told:
+  one message in six hours, and only when something new was found.
+- **Access by rank.** A task force's commander gets what lies within 500 nm of his own
+  forces, 40 minutes after the look; the theatre's commander everything after 8. Every
+  commander may ask for a look at an enemy base or a contact's last known place, one
+  to six a day.
+- **Ground stations.** 41 real ones, struck from the same menus as a base (numbers
+  -9101 to -9299, never change one). 2,000 of warhead weight closes one for ten days.
+- **What losing them does.** Radar and signals under 40 % of the start: that AI side
+  no longer knows where our ships are (`Knowledge.Truth` and `Thin` say no).
+  Navigation: cruise missiles do down to 70 % of their damage. Communications: reports
+  take up to three times as long, and missiles with a satellite link get no updates in
+  a battle. Warning: no early warning of nuclear missiles, and that side's own are
+  released at 45 % war will instead of 30 %.
+- **Steps.** Jamming from the first day (12 hours, from the command of a sector). New
+  satellites from real launch sites for DCM's points. Shooting satellites down once a
+  side is at 60 % war will and behind, or the other has done it: from batteries ashore
+  or ships with SM-3; the first costs war will and score, and fragments go on hitting
+  everybody's. After nuclear release, a warhead set off in orbit, a what-if. What a
+  Career officer may not order, headquarters does.
+- **An enemy that has to find you.** A switch on the F11 page, off at first
+  (`WorldSpaceEnemyLooks=1` turns it on for new campaigns).
+- **With other mods.** Missile sites, nuclear rules, the score and the satellite-linked
+  missile families are MNO's own. The Construction Extension (Workshop 3849094699) is
+  optional: its satellites fly along, its jammers, warning radars and anti-satellite
+  sites count, and those sites wait until both sides' weapons are released
+  (`BuiltSpace.cs`, by reflection; none of its code or data is here).
+- The rules, orbits and stations use no game or DCM type. The record is kept with the
+  score (`mno-space/1`), so a running campaign begins with full fleets.
+- Not in it: the burst in orbit and fragments do not hit satellites the Construction
+  Extension launched, and the map has no mark for ground stations.
+- Off: `WorldSpace=0`; parts of it: `WorldSpaceStations`, `SpaceWeapons`,
+  `SpaceNuclearBurst`. Tested in DCM's own simulation (`tests/WorldSpaceTests.cs`,
+  with the real Construction Extension under `MNO_CONSTRUCTION`), not in the game.
+
+## A calmer GCO (`runtime/CalmRules.cs`, `runtime/WorldCalm.cs`, `runtime/WorldSituation.cs`, `runtime/SituationPage.cs`, `runtime/WorldBattleSize.cs`)
+
+The owner's wish of 1 January 2027: keep the overview, the planning and dropping into
+a battle "after maybe assessing a broader situational scope", with less happening at
+once, a style between the theatre commander and one ship's commander, and battles that
+are "more efficient". All of it is a choice; the pace of before stays beside it.
+
+- **Which contacts stop the clock.** `CalmPlay.Stops`, asked before DCM's
+  `CommandBattles.LeaveToCommanders`. What does not stop it is settled by DCM's own
+  count (`CommandBattles.Settle`), unless a trial of that count has us losing a ship or
+  seeing one half wrecked: then the player is asked after all. After a contact he was
+  asked about, six hours in which only carriers, landings and his own picks are.
+- **Less news.** Economy, production and supply notes go to the log, one decision memo
+  a day, one order from HQ at a time below fleet command, and a summary every morning.
+- **The enemy.** DCM's `Rhythm.Table` is slowed while a calm campaign asks for it and
+  put back for any other. At the start each sea opens in its turn, the player's first.
+- **The start.** A Career with a task force begins as task group commander, through
+  DCM's own promotion paper. Submarine, air base and naval base starts do not change.
+- **The board.** F11, Situation: three coming fights at most, from the side's own
+  contact reports (none older than 12 hours), never from what only the game knows. A
+  choice there is about one fight, these groups of ours against those of his: another
+  enemy of the same group is asked about as ever, the choice is used up when the two
+  have met, and it is forgotten after two days (`CalmPlay.Pick`). Left to the commanders
+  at DCM's own pace, its report and messages come as they do there.
+- **In line with the satellites.** The board says how well each side's satellites see
+  the sea and whether the enemy knows where our ships are, and orders a satellite look
+  at a coming fight, out of the same looks a day by rank as F11, Space. In a calm
+  campaign what satellites find goes into the morning summary instead of messages of
+  its own. With `WorldSpace=0` the board has none of this.
+- **Battles.** In "Compact" campaigns about 15 ships and aircraft a side join, one
+  carrier group and one airfield each; whoever is in contact always does. Four kinds
+  get an objective and a briefing line: convoy escort, surface action, raid on a base,
+  submarine barrier. The enemy is placed at most one hour's sailing from where the
+  campaign has him, and losses go back to the campaign as before.
+- `CalmRules.cs` uses no game or DCM type; the record is kept with the score
+  (`mno-calm/1`). A campaign from before plays on as it did until the page is changed.
+- Not in it: groups that arrive during a battle. What DCM's count says before a fight
+  is settled is a forecast, not a promise.
+- Off: `WorldCalm=0`, `WorldBattleShapes=0`; `WorldCalmChosen=1` has the first page
+  say "Calm". Tested in DCM's own simulation (`tests/WorldCalmTests.cs`), not in the game.
+
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 
 Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.

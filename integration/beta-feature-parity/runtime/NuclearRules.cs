@@ -56,7 +56,9 @@ internal sealed class NuclearRules
 
     internal bool Open(string side) => !Never && side != null && Released.ContainsKey(side);
 
-    internal static bool Losing(double will, double start, double enemy) => start > 0 && will <= LosingShare * start && will < enemy;
+    internal static bool Losing(double will, double start, double enemy) => LosingAt(LosingShare, will, start, enemy);
+    // share: more than LosingShare for a side that no longer sees missiles coming (SpaceRules.cs).
+    internal static bool LosingAt(double share, double will, double start, double enemy) => start > 0 && will <= share * start && will < enemy;
 
     // True the first time.
     internal bool Release(string side, string why, DateTime at)
