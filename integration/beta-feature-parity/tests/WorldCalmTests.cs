@@ -161,13 +161,19 @@ static class WorldCalmTests
         Check(Call(p, "Digest", at.AddHours(48)) == null && ((IList)Get(p, "Days")).Count == 1, "nothing to say, nothing said");
 
         // The board's choice, and the record.
-        Call(p, "Choose", 7, 1, at); Check(((IDictionary)Get(p, "Taken")).Contains(7), "taken");
-        Call(p, "Choose", 8, -1, at); Check(((IDictionary)Get(p, "Left")).Contains(8), "left");
+        int[] I(params int[] ids) => ids;
+        string Is(int ours, int theirs) => (string)Call(p, "Choice", I(ours), I(theirs));
+        Call(p, "Choose", I(7), I(70), 1, at); Call(p, "Choose", I(8, 9), I(80, 81), -1, at);
+        Check(Is(7, 70) == "yours" && Is(8, 81) == "left to the commanders" && Is(7, 80) == "decided when it comes" && Is(8, 70) == "decided when it comes", "a decision is about the two that were shown");
+        bool Leaves(int[] ours, int[] theirs) => Call(p, "Leaves", ours, theirs) != null;
+        Check(Leaves(I(8), I(80)) && Leaves(I(8, 9), I(80, 81)) && !Leaves(I(8), I(80, 99)) && !Leaves(I(8, 5), I(80)) && !Leaves(I(8), I()) && !Leaves(I(), I(80)), "a stranger on either side makes it another fight");
         string text = Json(Call(p, "Save"));
         object back = Call(play, "Load", Call(R("StormSidecar"), "ParseJson", text));
         Check(Json(Call(back, "Save")) == text && text.Length > 200, "all of it is saved and read again");
-        Call(p, "Choose", 7, 1, at); Call(p, "Choose", 7, 1, at); Check(!((IDictionary)Get(p, "Taken")).Contains(7) && !((IDictionary)Get(p, "Left")).Contains(7), "and round again");
-        Call(p, "Forget", at.AddHours(49)); Check(((IDictionary)Get(p, "Left")).Count == 0, "two days, then it is forgotten");
+        Call(p, "Choose", I(7), I(70), 1, at); Call(p, "Choose", I(7), I(70), 1, at); Check(Is(7, 70) == "decided when it comes", "and round again");
+        Call(p, "Forget", at.AddHours(47), true); Check(Is(8, 80) != "decided when it comes", "kept while they have not met"); Call(p, "Forget", at.AddHours(49), false); Check(((IList)Get(p, "Picks")).Count == 0, "two days, then it is forgotten");
+        var before = (Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", text); before.Remove("picks"); before["taken"] = new Dictionary<string, object> { ["7"] = "2028-05-01T07:00:00" }; before["left"] = new Dictionary<string, object>();
+        Check((bool)Get(Call(play, "Load", before), "Calm") && ((IList)Get(Call(play, "Load", before), "Picks")).Count == 0, "a decision of the older record, without an enemy, is dropped and the rest is kept");
         var later = (Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", text); later["format"] = "mno-calm/2"; Check(Call(play, "Load", later) == null, "a later version's record is left alone");
 
         // Who joins.
@@ -335,18 +341,18 @@ static class WorldCalmTests
         // Taken and left on the board.
         Each(Get(state, "TaskForces")).Where(f => (string)Get(f, "SideId") == "red").ToList().ForEach(f => ((IList)Get(state, "TaskForces")).Remove(f));
         ships = Put(state, "red", "Red group", Destroyer, 3, a + 0.8, o);
-        int id = (int)Get(lead, "Id");
-        Call(p, "Choose", id, 1, Now(state)); Check(!Leave(sim, Engage(sim, state, lead, ships)), "a fight he took is his, in the quiet hours too");
-        Call(p, "Choose", id, 1, Now(state)); Check(Leave(sim, Engage(sim, state, lead, ships)), "a fight he left is settled, whatever it costs");
-        Call(p, "Choose", id, 1, Now(state));
+        int[] Id(object of) => new[] { (int)Get(of, "Id") };
+        void Choose(object ours, object theirs, int step) => Call(p, "Choose", Id(ours), Id(theirs), step, Now(state));
+        Choose(lead, ships, 1); Check(!Leave(sim, Engage(sim, state, lead, ships)), "a fight he took is his, in the quiet hours too");
+        Choose(lead, ships, 1); Check(Leave(sim, Engage(sim, state, lead, ships)), "a fight he left is settled, whatever it costs");
 
         // Another command's.
         object other = Put(state, "blue", "Other group", Destroyer, 2, a + 10, o + 30), foe = Put(state, "red", "Foe", Destroyer, 2, a + 10.7, o + 30);
         Call(Get(state, "Command"), "Sync", state);
         bool His(object e) => (bool)Call(T("Core.Sim.CommandBattles"), "PlayersBattle", state, e);
         object theirs = Engage(sim, state, other, foe); Check(!His(theirs), "another command's battle");
-        Call(p, "Choose", Get(other, "Id"), 1, Now(state)); Check(His(theirs) && !Leave(sim, theirs), "taken on the board it is the player's");
-        Call(p, "Choose", Get(other, "Id"), -1, Now(state)); Check(!His(theirs) && Leave(sim, theirs), "and without that its own commander's");
+        Choose(other, foe, 1); Check(His(theirs) && !Leave(sim, theirs), "taken on the board it is the player's");
+        Choose(other, foe, -1); Check(!His(theirs) && Leave(sim, theirs), "and without that its own commander's");
 
         // The board.
         Clear(state);
@@ -368,7 +374,7 @@ static class WorldCalmTests
         object ask = Each(Get(space, "Asks")).Single();
         Check((string)Get(ask, "Place") == "c:" + Get(seen, "Id") && Math.Abs((double)Get(ask, "Lat") - (a + 2.5)) < 1e-6 && lines.Any(l => l.StartsWith("Satellite pictures of them on ")) && (string)Call(R("SituationPage"), "Signature", state) != before, "a look at the place he was last seen");
         object watch = R("WorldSpace").GetField("day", All).GetValue(null);
-        void Found() { Set(watch, "Told", Now(state).AddHours(-7)); Set(watch, "Warned", Now(state).AddHours(-13)); Set(watch, "New", 3); Set(watch, "Under", 2); Set(watch, "Newest", "06:00"); R("WorldSpace").GetMethod("Digest", All).Invoke(null, new object[] { state, Now(state) }); }
+        void Found() { Set(space, "ToldAt", Now(state).AddHours(-7)); Set(space, "WarnedAt", Now(state).AddHours(-13)); Set(space, "New", 3); Set(space, "Under", 2); Set(space, "Newest", "06:00"); R("WorldSpace").GetMethod("Digest", All).Invoke(null, new object[] { state, Now(state) }); }
         if (watch == null) { watch = New(R("WorldSpace").GetField("day", All).FieldType); R("WorldSpace").GetField("day", All).SetValue(null, watch); }
         int Told() => Each(messages()).Count(m => ((string)Get(m, "Text")).Contains("atellites"));
         int had = Told(); Found();
@@ -382,6 +388,55 @@ static class WorldCalmTests
         Check(Json(Call(Get(back, "Calm"), "Save")) == Json(Call(p, "Save")), "it travels with the score");
         var old = (Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", Json(Call(score, "Save"))); old.Remove("calm");
         Check(!(bool)Get(Get(Call(score.GetType(), "Load", old), "Calm"), "Calm"), "a save from before plays as it did");
+    }
+
+    // The review of 1.2.25 (1 Jan 2027): what a decision on the board may not do.
+    static void Decisions()
+    {
+        R("WorldCalm").GetField("Chosen", All).SetValue(null, true);
+        object state = Begin(Start("gco_us_luzon_strait"), out object sim), p = Play(state); Runs(); Clear(state);
+        object lead = Surface(state); double a = (double)Get(Get(lead, "Position"), "Lat"), o = (double)Get(Get(lead, "Position"), "Lon");
+        object b = Put(state, "red", "B", Destroyer, 3, a + 0.8, o), c = Put(state, "red", "C", Destroyer, 3, a - 0.8, o + 3);
+        void Known(params object[] groups)
+        {
+            var contacts = (IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts"); contacts.Clear();
+            foreach (object g in groups) { object x = New(T("Core.State.Contact")); Set(x, "MoverId", Get(g, "Id")); Set(x, "SideId", "red"); Set(x, "Count", 3); Set(x, "Position", Get(g, "Position")); Set(x, "LastSeen", Now(state)); Set(x, "Name", Get(g, "Name")); contacts[Get(g, "Id")] = x; }
+        }
+        void Reload()
+        {
+            object score = Call(R("WorldScore"), "ScoreOf", state);
+            Set(score, "Calm", Get(Call(score.GetType(), "Load", Call(R("StormSidecar"), "ParseJson", Json(Call(score, "Save")))), "Calm")); p = Play(state);
+        }
+        foreach (bool calm in new[] { true, false })
+        {
+            string pace = calm ? "calm" : "as now";
+            Set(p, "Calm", calm); Set(p, "Asked", default(DateTime)); Known(b); Draw(sim, state); arrows["This fight is"](-1); Draw(sim, state); Check(shown["This fight is"] == "left to the commanders", "left: " + shown["This fight is"]);
+            Reload();
+            Check(!Leave(sim, Engage(sim, state, lead, c)), pace + ": leaving the fight with B decides nothing about C");
+            var said = Each(Get(state, "Messages")).Count; var had = new HashSet<object>(Each(Get(state, "Reports")));
+            Check(Leave(sim, Engage(sim, state, lead, b)), pace + ": the one he left is settled");
+            var news = Each(Get(state, "Messages")).Skip(said).ToList(); var papers = Each(Get(state, "Reports")).Where(r => !had.Contains(r)).ToList();
+            Console.WriteLine("  " + pace + ": " + papers.Count + " reports, seen " + string.Join(",", papers.Select(r => Get(r, "Seen"))) + "; " + string.Join(" / ", news.Select(m => Get(m, "Level") + " " + Get(m, "Text"))));
+            if (!calm) Check(papers.Count > 0 && papers.All(r => !(bool)Get(r, "Seen")) && Get(p, "Tally") is IDictionary t && !t.Contains("fights"), "at DCM's pace its report and messages come as DCM has them");
+            foreach (object g in Each(Get(state, "TaskForces")).Where(f => (string)Get(f, "SideId") == "red").ToList()) ((IList)Get(state, "TaskForces")).Remove(g);
+            b = Put(state, "red", "B", Destroyer, 3, a + 0.8, o); c = Put(state, "red", "C", Destroyer, 3, a - 0.8, o + 3);
+            ((IDictionary)Get(p, "Tally")).Clear();
+        }
+        // Taken, in the quiet hours after another contact.
+        object other = Put(state, "blue", "Other group", Destroyer, 2, a + 10, o + 30), near = Put(state, "red", "Near", Destroyer, 2, a + 10.7, o + 30), third = Put(state, "red", "Third", Destroyer, 2, a + 9.3, o + 33);
+        Call(Get(state, "Command"), "Sync", state);
+        bool His(object e) => (bool)Call(T("Core.Sim.CommandBattles"), "PlayersBattle", state, e);
+        Set(p, "Calm", true); Known(near); Draw(sim, state); arrows["This fight is"](1); Reload();
+        object there = Get(near, "Position"); Set(near, "Position", Point(a + 30, o + 30));
+        Check(!His(Engage(sim, state, other, third)), "no other fight of that group is his"); Set(near, "Position", there);
+        Check(His(Engage(sim, state, other, near)), "the fight he took is");
+        Check(!Leave(sim, Engage(sim, state, other, near)) && His(Engage(sim, state, other, near)), "and it stops the clock");
+        Call(sim, "Advance", Now(state).AddMinutes(1)); Set(state, "PendingEngagement", null); Call(sim, "Advance", Now(state).AddMinutes(1)); Runs();
+        Check(!His(Engage(sim, state, other, near)), "decided once, not for the two days after");
+        // Leaving the calm pace with a day half told.
+        Set(p, "Calm", true); ((IDictionary)Get(p, "Tally")).Clear(); Call(p, "Count", "fights", 2); ((List<string>)Get(p, "Days")).Clear();
+        Known(); Draw(sim, state); arrows["Pace"](1);
+        Check(((IDictionary)Get(p, "Tally")).Count == 0 && ((List<string>)Get(p, "Days")).Single().Contains("settled 2 small fights"), "what was counted is told when he leaves the calm pace");
     }
 
     static void Shapes()
@@ -524,7 +579,7 @@ static class WorldCalmTests
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
         if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
-        FirstPage(); Starts(); Contacts(); Shapes(); War();
+        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); War();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
 }
