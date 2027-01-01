@@ -837,6 +837,16 @@ player to a base in one step. DCM opens one by a quick double-click on a symbol 
 - `tests/BaseListTests.cs` gathers and searches the list in GCO for both sides. The
   window and the clicks need the UI library and are only seen in the game.
 
+`runtime/FlightStores.cs` (rules in `FlightStoresRules.cs`) brings aircraft that have
+fired into a battle with what is left. DCM counts a flight's rounds, but a battle's
+file names only the loadout, which the game hangs up whole, so a flight on its way
+home was armed again. A postfix on `MissionWriter.WriteUnit` adds the game's own
+`LoadedAmmunitions` line for the hardpoints that are not full, each aircraft with
+DCM's share of the flight's rounds; guns, chaff and drop tanks stay, and a full
+flight's battle is DCM's file byte for byte. Rearming stays DCM's, after landing,
+with its time and from the base's stock. `FlightStores=0` leaves it out
+(`tests/FlightStoresTests.cs`).
+
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
 file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the
