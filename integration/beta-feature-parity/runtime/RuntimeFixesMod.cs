@@ -369,6 +369,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Needs WorldScore, which keeps its record.
 			WorldCalm.Chosen = WorldCalm.Usual = Policy.TextOption(lines, "WorldCalmChosen", "0") == "1";
 			if (Policy.TextOption(lines, "WorldCalm", "1") == "1") WorldCalm.Start(assembly);
+			// Default on: WorldZones=0 in [Runtime] takes the action zones off F11,
+			// Situation (WorldZones.cs, ZoneRules.cs). Needs WorldCalm, whose page
+			// shows them, and WorldScore, which keeps their record.
+			if (Policy.TextOption(lines, "WorldZones", "1") == "1") WorldZones.Start(assembly);
 			// Default on: WorldBattleShapes=0 leaves GCO's battles as large as
 			// Dynamic Campaign Mod makes them, and without an aim of their own,
 			// also where a campaign has "Compact" (WorldBattleSize.cs).

@@ -1289,6 +1289,36 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
 - Off: `WorldCalm=0`, `WorldBattleShapes=0`; `WorldCalmChosen=1` has the first page
   say "Calm". Tested in DCM's own simulation (`tests/WorldCalmTests.cs`), not in the game.
 
+## Action zones in GCO (`runtime/ZoneRules.cs`, `runtime/WorldZones.cs`)
+
+The owner's wish of 1 January 2027: a sandbox of "different action zones", with escalation,
+enemy capability and chance in them, and the freedom to "pick and choose which ones you
+want to engage in and how". They stand first on F11, Situation.
+
+- **A zone** is a place within 600 nm of the player's forces: a supply lane, open sea, a base of
+  ours or a port of his. It says what threatens it and how strong he is said to be, which is
+  right six times in ten. A satellite look confirms it.
+- **What to do with it.** Take it, leave it to the other commanders, or let it go; after 72 hours
+  it has passed. Taken, there are up to two ways in: sink him, or hold the area, cover the lane,
+  guard the base or raid his lanes. Only ways DCM itself finds the player's forces fit for are
+  offered (`Admiralty.Fits`).
+- **The enemy is real.** GCO has no patterns to make new groups from, and MNO makes up no ships: his
+  group comes out of his own fleet within 1,200 nm, either one at sea on patrol or ships that lie in one
+  port, put together as DCM's own screens do it (`Orders.FormTaskForce`). Once the zone is
+  taken or left to others it patrols there by DCM's own patrol task, and goes back to DCM's commanders when the zone is over. A
+  zone is only reported where somebody of his could come, and the strength on the page is that
+  group's, against the player's strongest group at sea. Submarines are counted.
+- **The order** is one of DCM's own, so its progress, points and deadline are DCM's. Harder zones pay more.
+- **Escalation.** Submarines and small groups first, then stronger ones, carrier groups, and everything in
+  company: by the days since the first zone, by what he was let have, and by satellites or nuclear
+  weapons being released. Losing or passing a zone makes him stronger in those waters, a win weaker.
+- **Settings** on the same page: how many at a time (off to four), his strength, what he may send,
+  how it escalates, and how often a new one comes. On with three in a campaign begun as "Calm"; off in any other
+  until asked for.
+- `ZoneRules.cs` uses no game or DCM type; the record is kept with the score (`mno-zones/1`). The
+  same campaign draws the same zones.
+- Off: `WorldZones=0`; it needs `WorldCalm`. Tested in DCM's own simulation, not in the game.
+
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 
 Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.

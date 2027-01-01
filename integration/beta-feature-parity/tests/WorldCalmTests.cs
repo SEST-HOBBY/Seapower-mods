@@ -203,7 +203,7 @@ static class WorldCalmTests
     static object Surface(object state) => Each(Get(state, "TaskForces")).First(f => (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && !Each(Get(f, "Ships")).Any(h => Sub((string)Get(h, "UnitIni"))));
     static object Play(object state) => Get(Call(R("WorldScore"), "ScoreOf", state), "Calm");
     static DateTime Now(object state) => (DateTime)Get(state, "Now");
-    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
+    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace", "WorldZones" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
     static string Player(object state) => (string)Get(state, "PlayerSideId");
     static string Enemy(object state) => Player(state) == "blue" ? "red" : "blue";
 
@@ -527,6 +527,139 @@ static class WorldCalmTests
         }
     }
 
+    // ---- Action zones (ZoneRules.cs, WorldZones.cs) ----------------------------------
+
+    static object Zones(object state) => Get(Call(R("WorldScore"), "ScoreOf", state), "Zones");
+    static T1 Rule<T1>(string name, params object[] args) => (T1)R("ActionZones").GetMethod(name, All).Invoke(null, args);
+
+    static void ZoneRules()
+    {
+        Type type = R("ActionZones"); var at = new DateTime(2028, 5, 1);
+        object all = New(type);
+        Check((int)Get(all, "Count") == 0 && !(bool)Call(all, "Wants", at), "none until they are asked for");
+        int Power(object of, string region, int stage, double roll, double more) => (int)Call(of, "PowerAt", region, stage, roll, more);
+        string Foe(object of, string place, int stage, double roll) => (string)Call(of, "FoeAt", place, stage, roll);
+        var rolls = Enumerable.Range(0, 1000).Select(i => Rule<double>("Roll", "a seed", i, "power")).ToList();
+        Check(rolls.All(r => r >= 0 && r < 1) && Math.Abs(rolls.Average() - 0.5) < 0.04 && rolls.Distinct().Count() > 990, "the dice are even: " + rolls.Average());
+        Check(Rule<double>("Roll", "a seed", 3, "power") == rolls[3] && Rule<double>("Roll", "b seed", 3, "power") != rolls[3], "the same zone again after loading, another in another campaign");
+        var powers = rolls.GroupBy(r => Power(all, "x", 0, r, 0.99)).ToDictionary(g => g.Key, g => g.Count());
+        Check(powers.Count == 4 && powers[1] > powers[3] && powers[3] > 50, "every strength comes up: " + string.Join(", ", powers.OrderBy(x => x.Key).Select(x => x.Value)));
+        Set(all, "Strength", 1); Check(rolls.All(r => Power(all, "x", 0, r, 0.99) == 0), "light when he asks for light"); Set(all, "Strength", 0);
+        ((Dictionary<string, int>)Get(all, "Pressure"))["x"] = 2;
+        Check(Power(all, "x", 0, 0.01, 0.5) == 1 && Power(all, "y", 0, 0.01, 0.5) == 0 && Power(all, "x", 0, 0.999, 0) == 3, "stronger where he was let have his way, and no more than the most");
+        Set(all, "Growth", 1); Check(Power(all, "x", 0, 0.01, 0) == 0, "unless the player wants no escalation"); Set(all, "Growth", 0);
+        foreach (string place in new[] { "lane", "sea", "base", "port" })
+            foreach (double r in rolls.Take(200))
+            {
+                Check(Foe(all, place, 0, r) != "capital", "no carrier at the first stage");
+                Set(all, "Sender", 1); Check(Foe(all, place, 3, r) != "capital", "no carriers"); Set(all, "Sender", 2); Check(Foe(all, place, 3, r) != "submarine", "ships only");
+                Set(all, "Sender", 3); Check(Foe(all, place, 3, r) == "submarine", "submarines only"); Set(all, "Sender", 0);
+            }
+        Check(rolls.Any(r => Foe(all, "sea", 2, r) == "capital"), "carrier groups later");
+        int Stage(DateTime now, bool space, bool nuclear) => (int)Call(all, "StageAt", now, space, nuclear);
+        Set(all, "First", at); ((Dictionary<string, int>)Get(all, "Pressure")).Clear();
+        Check(Stage(at, false, false) == 0 && Stage(at.AddDays(6), false, false) == 1 && Stage(at, true, true) == 2 && Stage(at.AddDays(60), true, true) == 3, "the war rises by days, satellites and the nuclear release");
+        Set(all, "Growth", 2); Check(Stage(at, false, false) == 3, "or everything from the start"); Set(all, "Growth", 0);
+        Check(Rule<int>("ReportOf", 1, 0.3) == 1 && Rule<int>("ReportOf", 1, 0.7) == 2 && Rule<int>("ReportOf", 1, 0.9) == 0 && Rule<int>("ReportOf", 3, 0.7) == 3, "a first report may be a step off");
+        Check(Rule<int>("Turn", 0, -1, 4) == 3, "rows turn round");
+
+        // Drawn, ended, and kept with the save.
+        Call(all, "Begin"); Type spot = type.GetNestedType("Spot", All);
+        var spots = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(spot));
+        for (int i = 0; i < 6; i++) { object s = New(spot); Set(s, "Place", i % 2 == 0 ? "sea" : "base"); Set(s, "Ref", i % 2 == 0 ? null : "b" + i); Set(s, "Name", "spot " + i); Set(s, "Region", "r" + i); Set(s, "Lat", 10.0 + 5 * i); Set(s, "Lon", 120.0); Set(s, "Nm", 200.0); spots.Add(s); }
+        for (int i = 0; i < 3; i++) { Check((bool)Call(all, "Wants", at), "three at once at first"); Call(all, "Add", Call(all, "Draw", type.GetMethod("Choose", All).Invoke(all, new object[] { spots, "seed", 0 }), "seed", 0, at, 0), at); }
+        var made = Each(Get(all, "Zones"));
+        Check(!(bool)Call(all, "Wants", at.AddDays(9)) && made.Select(z => Get(z, "Where")).Distinct().Count() == 3 && made.Select(z => Get(z, "Name")).Distinct().Count() == 3, "three places, three names, no fourth");
+        foreach (object z in made) { string text = Rule<string>("Title", z) + ". " + Rule<string>("Briefing", z); Console.WriteLine("  " + text); Check(!text.Contains("  ") && text.Length < 420, "words: " + text); }
+        string kept = Json(Call(all, "Save"));
+        object back = type.GetMethod("Load", All).Invoke(null, new[] { rt.GetType("Sest.RuntimeFixes.StormSidecar").GetMethod("ParseJson", All).Invoke(null, new object[] { kept }) });
+        Check(Json(Call(back, "Save")) == kept, "kept with the save");
+        object Ends(string how) => Enum.Parse(type.GetNestedType("Outcome", All), how);
+        Call(all, "End", made[0], Ends("Passed"), at); Call(all, "End", made[1], Ends("Lost"), at);
+        Check(((Dictionary<string, int>)Get(all, "Pressure")).Count == 2 && (int)Get(all, "Passed") == 1 && (int)Get(all, "Lost") == 1, "what he was let have is remembered by its waters");
+        Check(!(bool)Call(all, "Wants", at.AddHours(6)) && (bool)Call(all, "Wants", at.AddDays(1)), "a breath, then the next");
+    }
+
+    static void Hours10(object sim, object state, double hours, Func<bool> until = null)
+    {
+        for (var end = Now(state).AddHours(hours); Now(state) < end && (until == null || !until());)
+        {
+            object met = Get(state, "PendingEngagement");
+            if (met != null) { Call(Get(sim, "Battles"), "Part", met); Set(state, "PendingEngagement", null); }
+            Set(state, "PendingMerge", null);
+            var was = Now(state); Call(sim, "Advance", was.AddMinutes(20)); Runs();
+            if (Now(state) <= was) throw new Exception("the clock stands still at " + was);
+        }
+    }
+    static object GroupOf(object state, object zone) => Each(Get(state, "TaskForces")).FirstOrDefault(f => (int)Get(f, "Id") == (int)Get(zone, "Group"));
+    static object OrderOf(object state, object zone) => Each(Get(state, "AdmiraltyOrders")).FirstOrDefault(o => (int)Get(o, "Id") == (int)Get(zone, "Order"));
+
+    static void ZonesOpen()
+    {
+        int all = 0, with = 0;
+        foreach (string id in new[] { "gco_us_luzon_strait", "gco_us_kola", "gco_us_navbase_souda" }.Concat(Each(Get(Get(definition, "careerStarts"), "starts")).Where(s => Get(s, "kind").ToString() == "Air").Select(s => (string)Get(s, "id")).Take(1)))
+        {
+            R("WorldCalm").GetField("Chosen", All).SetValue(null, true);
+            object state = Begin(Start(id), out object sim);
+            Hours10(sim, state, 1);
+            var zones = Each(Get(Zones(state), "Zones")); all++; if (zones.Count > 0) with++;
+            Console.WriteLine("  " + id + ": " + zones.Count);
+            foreach (object z in zones) Console.WriteLine("    " + Get(z, "Name") + ", " + Get(z, "Place") + ", " + Get(z, "Where") + ", " + Get(z, "Foe") + ", power " + Get(z, "Power") + ", " + ((double)Get(z, "Nm")).ToString("0") + " nm, " + string.Join("/", (List<string>)Get(z, "Ways")));
+            Check(zones.All(z => (double)Get(z, "Nm") <= 600 && ((List<string>)Get(z, "Ways")).Count > 0), "within reach, with a way in");
+        }
+        Check(with == all, "every kind of start has zones");
+        object now = Begin(Start("gco_us_luzon_strait"), out object s2); Hours10(s2, now, 1);
+        Check(Each(Get(Zones(now), "Zones")).Count == 0 && !Each(Get(now, "Messages")).Any(m => ((string)Get(m, "Text")).Contains("action zone")), "as now: none");
+        Draw(s2, now); Check(shown["Action zones"] == "off", "the page offers them"); arrows["Action zones"](1); Draw(s2, now); arrows["Action zones"](1);
+        Hours10(s2, now, 1.5); Check(Each(Get(Zones(now), "Zones")).Count == 2, "two when he asks for two");
+    }
+
+    static void ZonesPlay()
+    {
+        R("WorldCalm").GetField("Chosen", All).SetValue(null, true);
+        object state = Begin(Start("gco_us_luzon_strait"), out object sim);
+        object all = Zones(state); Set(all, "Strength", 2); Set(all, "Growth", 2);
+        Hours10(sim, state, 1);
+        var zones = Each(Get(all, "Zones")); Check(zones.Count == 3, "three zones");
+        Draw(sim, state); foreach (string l in lines) Console.WriteLine("    | " + l); foreach (var x in shown) Console.WriteLine("    > " + x.Key + ": " + x.Value);
+        int before = Each(Get(state, "TaskForces")).Count;
+        arrows["Look first"](1); Check(Get(zones[0], "Look") is DateTime look && look > Now(state), "a satellite is turned to it");
+        arrows["Take it"](1); arrows["Or not'"](1); string passed = (string)Get(zones[2], "Region"); arrows["Or not''"](-1);
+        object mine = zones[0], others = zones[1];
+        Check(Get(mine, "Phase").ToString() == "Taken" && Get(others, "Phase").ToString() == "Left" && (int)Get(all, "Passed") == 1 && ((Dictionary<string, int>)Get(all, "Pressure"))[passed] == 1, "one taken, one left to others, one let go");
+        Hours10(sim, state, 40, () => GroupOf(state, mine) != null && OrderOf(state, mine) != null);
+        object group = GroupOf(state, mine), order = OrderOf(state, mine);
+        Console.WriteLine("  mine: phase " + Get(mine, "Phase") + ", group " + Get(mine, "Group") + " " + (group != null) + ", order " + Get(mine, "Order") + ", way " + Get(mine, "Way") + ", foe " + Get(mine, "Foe") + ", at " + Now(state) + ", since " + Get(mine, "Since") + "; still there " + Each(Get(all, "Zones")).Contains(mine));
+        foreach (string l in (List<string>)Get(all, "Ended")) Console.WriteLine("    . " + l);
+        Check(group != null && order != null, "his group is at sea and the order is given");
+        Check((string)Get(group, "SideId") == Enemy(state) && Get(order, "Status").ToString() == "Active" && (int)Get(order, "TargetId") == (int)Get(group, "Id"), "one of DCM's own orders, against it");
+        object spot = Point((double)Get(mine, "Lat"), (double)Get(mine, "Lon"));
+        double Off() => GroupOf(state, mine) is object g ? (double)Call(T("Core.Geo.GeoPoint"), "DistanceNm", Get(g, "Position"), spot) : double.NaN;
+        double first = Off(), ours = Each(Get(state, "TaskForces")).Where(f => (string)Get(f, "SideId") == Player(state)).Min(f => (double)Call(T("Core.Geo.GeoPoint"), "DistanceNm", Get(f, "Position"), Get(group, "Position")));
+        Console.WriteLine("  taken: " + Get(order, "Title") + " | " + Each(Get(group, "Ships")).Count + " ships, " + first.ToString("0") + " nm from the zone, " + ours.ToString("0") + " nm from our nearest, " + Get(order, "RewardPoints") + " points, due " + Get(order, "Deadline"));
+        Check(Each(Get(Play(state), "Picks")).Any(k => !(bool)Get(k, "Left") && ((List<int>)Get(k, "Theirs")).Contains((int)Get(group, "Id"))), "his contacts are put to the player");
+        object header = New(T("Core.State.CampaignSave").GetNestedType("Header", All));
+        foreach (var (name, value) in new[] { ("CampaignId", (string)Get(definition, "id")), ("CampaignName", "test"), ("ModVersion", "1.0.7") }) Set(header, name, value);
+        string text = (string)Call(T("Core.State.CampaignSave"), "Write", state, header);
+        var read = new object[] { text, definition, null, null }; object again = T("Core.State.CampaignSave").GetMethod("Read", All).Invoke(null, read);
+        Check(again != null && Json(Call(Zones(again), "Save")) == Json(Call(all, "Save")), "saved and read back: " + read[3]);
+        // He is on his way: the order of his course stands. The rest of the way is cut short, a day of this campaign takes minutes here.
+        Hours10(sim, state, 12, () => (bool)Get(GroupOf(state, mine), "AtSea")); Console.WriteLine("  at sea after " + (Now(state) - (DateTime)Get(mine, "Since")).TotalHours.ToString("0.0") + " hours");
+        Hours10(sim, state, 2); double sailed = Off(); Check(sailed < first - 15, "he sails for the zone: " + first.ToString("0") + " nm, " + sailed.ToString("0") + " nm later");
+        var course = (IList)Get(GroupOf(state, mine), "Route"); Check(course.Count > 0, "with a course");
+        course.Clear();
+        object end = spot; double dy = (double)Get(end, "Lat") - (double)Get(Get(GroupOf(state, mine), "Position"), "Lat"), dx = (double)Get(end, "Lon") - (double)Get(Get(GroupOf(state, mine), "Position"), "Lon"), part = 1 - 80 / Off();
+        Set(GroupOf(state, mine), "Position", Point((double)Get(Get(GroupOf(state, mine), "Position"), "Lat") + dy * part, (double)Get(Get(GroupOf(state, mine), "Position"), "Lon") + dx * part));
+        Hours10(sim, state, 9, () => (bool)Get(mine, "There") || !Each(Get(all, "Zones")).Contains(mine));
+        Console.WriteLine("  after " + (Now(state) - (DateTime)Get(mine, "Since")).TotalHours.ToString("0") + " hours: " + Off().ToString("0") + " nm from the zone, there " + Get(mine, "There") + "; the other's group: " + (GroupOf(state, others) != null));
+        Check((bool)Get(mine, "There"), "he comes to the zone");
+        Draw(sim, state); foreach (string l in lines.Take(14)) Console.WriteLine("    | " + l);
+        if (!Each(Get(all, "Zones")).Contains(mine)) return;
+        Set(order, "Progress", 99.0); Hours10(sim, state, 3, () => (int)Get(all, "Won") > 0);
+        Check((int)Get(all, "Won") == 1 && !Each(Get(all, "Zones")).Contains(mine), "carried out: won. " + Get(order, "Status"));
+        foreach (string l in (List<string>)Get(all, "Ended")) Console.WriteLine("    . " + l);
+    }
+
     sealed class Store : RealProxy
     {
         internal Store() : base(T("UI.Saves.ISaveStore")) { }
@@ -565,13 +698,13 @@ static class WorldCalmTests
         rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         dcm = Assembly.LoadFrom(Path.GetFullPath(args[2]));
         string file = Path.GetFullPath(args[3]);
-        Rules();
+        Rules(); ZoneRules();
         if (dcm.GetType("DynamicCampaignMod.UI.Start.StartFirstPage", false) == null)
         {
             Console.WriteLine("World calm: " + checks + " rule checks passed; this older Dynamic Campaign Mod is not run.");
             return;
         }
-        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm);
+        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm);
         Check((bool)R("WorldCalm").GetProperty("Running", All).GetValue(null, null) && (bool)R("WorldBattleSize").GetProperty("Running", All).GetValue(null, null), "both installed"); Runs();
         definition = Call(T("Core.Data.CampaignDefinition"), "Load", file);
         object map = Call(T("Core.Geo.Heightmap"), "Made", Get(definition, "bounds"), (Func<double, double, short>)((a, o) => -2000));
@@ -579,7 +712,7 @@ static class WorldCalmTests
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
         if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
-        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); War();
+        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); War();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
 }
