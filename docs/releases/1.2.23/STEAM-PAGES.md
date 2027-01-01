@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.23
 
-Prepared 1 January 2027, not posted yet. The change note is `STEAM-CHANGE-NOTE.txt`.
+Posted 1 January 2027. The change note is `STEAM-CHANGE-NOTE.txt`.
 
 Required Items: 247 mods and MNO Loader (248). Collection: the same with MNO itself (249). Joined: 3867242907, 3866773268, 3866809813, 3866888270, 3866232414, 3822142534, 3865462532, 3866076288, 3864671243, 3864663633, 3866050661, 3865502006, 3867328938, 3867190309, 3867192260, 3857812671, 3847338228, 3847282320, 3831513138, 3865829224, 3865843567, 3838821266, 3865836907, 3866847655, 3866850054, 3865487639, 3865486915, 3866639824, 3865255771, 3687145109. Left: 3784474738.
 
@@ -283,6 +283,35 @@ Required Items: 247 mods and MNO Loader (248). Collection: the same with MNO its
 
     Preview photograph: No 75 Squadron F-35A at RAAF Base Tindal, July 2023. U.S. Air Force photo by Senior Airman J. Michael Peña, public domain, via Wikimedia Commons.
     Banner photograph: USS Arleigh Burke (DDG 51) in the Mediterranean Sea. U.S. Navy photograph by Journalist 2nd Class Patrick Reilly, public domain; Navy photograph 030313-N-0115R-077, via Wikimedia Commons.
+
+## 08 Pinned topic "Load order: use "MNO recommended order""
+
+    [b]Install in 5 steps[/b]
+    [olist]
+    [*]On the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url], press [b]Subscribe to all[/b]. Wait until Steam has finished downloading.
+    [*]Start Sea Power, open the [b]Mod Manager[/b], click [b]Keel[/b], then [b]Open Folder[/b]. Close the game.
+    [*]In that folder, run [b]KeelSetup.exe[/b]. Click [b]Install[/b], wait for "Done.", close it. ("Unknown publisher" is expected.)
+    [*]Start the game. Keel asks about MNO Loader: press [b]Trust[/b]. Exit and start the game again.
+    [*][b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to [b]MNO recommended order[/b] > [b]Accept[/b]. Restart the game.
+    [/olist]
+    [b]Ready when[/b] Keel's card is at the bottom left of the main menu.
+    [b]No Keel card?[/b] Do step 3 again. [b]No question about Trust?[/b] Close News and start any scenario: it shows on the loading screen.
+    Keel setup on video, by its author: [url=https://youtu.be/2_3t80ni4OE]youtu.be/2_3t80ni4OE[/url]
+
+    The profile switches off every mod it does not list. Want others too? Tick them at the bottom before you press Accept.
+    Then leave the order alone: ignore the red [b]![/b] beside MNO and never press [b]Sort[/b]. The fix behind the ! and Sort both put other mods above MNO.
+
+    [b]No "MNO recommended order" in the list?[/b] Then add it by hand:
+    [olist]
+    [*]In the [b]Mod Manager[/b], click [b]Modern Naval Operations[/b], then [b]Open Folder[/b], and open [b]LOAD-ORDER.txt[/b]. It always holds the list of the version you have. Close the game.
+    [*]Press [b]Windows key + R[/b], paste this line and press Enter:
+    [code]notepad "%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\usersettings.ini"[/code]
+    [*]At the very end of that file, on a new line, paste everything in LOAD-ORDER.txt from [b]LoadOrderProfile_MNO recommended order[/b] (with its square brackets) to the last line. Save and close.
+    [*]Start the game and load the profile MNO recommended order.
+    [/olist]
+    Pasted a list from here before? Press [b]Delete[/b] next to MNO recommended order in the Mod Manager and close the game first: the game reads only the first one.
+
+    [b]Older profiles called "MNO 1.x"?[/b] Press [b]Delete[/b] next to them in the Mod Manager. They switch off mods that joined since.
 
 ## 09 Topic "Mod list: what MNO needs and what changed"
 

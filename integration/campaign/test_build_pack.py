@@ -3659,12 +3659,13 @@ class RequiredModsLists(unittest.TestCase):
                 self.assertEqual(sorted(needed - listed), [])
 
     def test_the_files_dependencies_are_required(self):
-        # Anchorchain Expansion's eu_nulka_hatches (the Anzacs and Hobarts)
-        # and the US Submarines' Virginia animation and sonars (Approaches'
-        # Virginia, once usn_ssn_virginia_2027). Red Line's Y-9FQ needed the Y-8/Y-9
+        # The US Submarines' Virginia animation and sonars (Approaches'
+        # Virginia, once usn_ssn_virginia_2027). Euromod - Anchorchain
+        # Expansion Pack was here until it left the Workshop (1.2.23): no list
+        # may name it. Red Line's Y-9FQ needed the Y-8/Y-9
         # family's [KQT-8] until that mod left the Workshop on 12 Nov 2026;
         # SEST Collection Fixes defines it since.
-        want = {"sest-southern-reach": ["3784474738", "3433957933"]}
+        want = {"sest-southern-reach": ["3433957933"]}
         lists = self.lists()
         if "sest-red-line" in lists:
             self.assertNotIn("3637954857", lists["sest-red-line"].read_text(encoding="utf-8"))
@@ -3681,7 +3682,7 @@ class RequiredModsLists(unittest.TestCase):
         # The standalone J-8, J-11 and Y-8/Y-9 family left the Workshop and
         # the owner's subscriptions on 12 Nov 2026: the PLAAF Aircraft Pack
         # carries the J-8 and J-11, the PLAN Pack the Y-8/Y-9 family.
-        gone = ("3433577445", "3436170138", "3637954857")
+        gone = ("3433577445", "3436170138", "3637954857", "3784474738")
         order = (bp.ROOT / "data" / "load-order.tokens.txt").read_text(encoding="utf-8")
         for i in gone:
             with self.subTest(order=i):
