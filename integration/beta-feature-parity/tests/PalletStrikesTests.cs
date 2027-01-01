@@ -161,6 +161,12 @@ static class PalletStrikesTests
             { "mno_rd_box_cj20_6", "6 plaaf_cj-20 85 > 520" }, { "mno_rd_box_akf98_6", "6 plaaf_yj-98 85 > 550" }, { "mno_rd_box_kh101_4", "4 KH-101 85 > 496" },
         };
         foreach (var e in expected) Check(boxes.TryGetValue(e.Key, out string got) && got == e.Value, e.Key + " holds " + e.Value + ": " + got);
+        // The strike planner's timing (owner's play test, 1 January 2027: boxes of LRASM at 75 to 118 nm read "flight 0:40").
+        object lrasm = read.Invoke(null, new object[] { Reader("usaf_rd_box158c6") });
+        double out6 = Convert.ToDouble(Get(lrasm, "Release")), flight = Convert.ToDouble(Call(lrasm, "Flight", 118.0, 595.0));
+        Check(out6 > 10 && out6 < 30, "the last LRASM has left its box after " + out6 + " s");
+        Check(Math.Abs(flight - (out6 + 118.0 / 595 * 3600)) < 0.01 && flight > 700, "a box at 118 nm needs " + flight + " s to the hit, not the box's 40 s");
+        Check((double)R("PalletBox").GetMethod("Speed", All).Invoke(null, new object[] { Reader("usn_agm-158c-3") }) == 595, "the round's own speed is read from its file");
         Check(files.Count > 1000 && !boxes.ContainsKey("wp_r-500"), "a missile that sheds chaff is not a box (" + files.Count + " files)");
         // Another mod's box is welcome, but it is to be looked at once.
         Check(boxes.Count == expected.Count, "and nobody else's missile is taken for one: " + string.Join(", ", boxes.Keys.Except(expected.Keys)));

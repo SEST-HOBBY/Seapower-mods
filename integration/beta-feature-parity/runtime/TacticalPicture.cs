@@ -279,6 +279,16 @@ internal static class TacticalPicture
             double kt = shooter.getVelocityInKnots();
             r.Flight = r.FlyFlight = kt > 1 ? e.KinematicRange * TacticalRules.NmPerUnit / kt * 3600 : double.NaN;
         }
+        else if (Pallet(ammoId, out var box, out double roundKnots))
+        {
+            // A pallet box (owner's play test, 1 January 2027: four boxes of
+            // LRASM at 75 to 118 nm all read "flight 0:40"): the game answers
+            // for the box, which sinks under its parachute and is gone after
+            // 40 s. Its rounds do the flying, and all of them go for the box's target.
+            r.Weapon += " (" + box.Count + " missiles)";
+            r.Flight = box.Flight(nm, roundKnots);
+            r.FlyFlight = box.Flight(r.FlyNm * StrikeRules.LaunchShare, roundKnots);
+        }
         else if (ap._type == Ammunition.Type.Missile && e.TimeOfFlight > 0 && e.TimeOfFlight < 36000) { r.Flight = e.TimeOfFlight; r.FlyFlight = Math.Max(least, r.Flight * StrikeRules.LaunchShare); }
         else
         {
@@ -306,6 +316,29 @@ internal static class TacticalPicture
             r.Caution = StrikeRules.Heights(ft, low, high, seeks ? e.SensorRange * TacticalRules.FeetPerUnit : 0, over);
         }
         return r;
+    }
+
+    // A box of missiles dropped from a transport, told by its own file as in
+    // PalletStrikes; asked once for each kind of ammunition.
+    private static readonly Dictionary<string, KeyValuePair<PalletBox, double>> pallets = new Dictionary<string, KeyValuePair<PalletBox, double>>();
+    private static bool Pallet(string ammoId, out PalletBox box, out double roundKnots)
+    {
+        if (!pallets.TryGetValue(ammoId, out var known))
+        {
+            PalletBox found = null;
+            double knots = 0;
+            try
+            {
+                var file = PalletStrikes.Open(ammoId);
+                found = file == null ? null : PalletBox.Read(file);
+                if (found != null) knots = PalletBox.Speed(PalletStrikes.Open(found.Round));
+                if (found != null && !found.Carries(knots)) found = null;
+            }
+            catch (Exception error) { found = null; Api.LogFailure("strike planner: " + ammoId + " could not be read as a pallet box", error); }
+            pallets[ammoId] = known = new KeyValuePair<PalletBox, double>(found, knots);
+        }
+        box = known.Key; roundKnots = known.Value;
+        return box != null;
     }
 
     // Why an aircraft in the air cannot be sent to a launch point; null if it can.
