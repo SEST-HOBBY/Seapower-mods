@@ -1,4 +1,4 @@
-# Page texts to change with 1.2.23 hotfix 1 (not posted; each needs the owner's OK)
+# Page texts to change with 1.2.23 hotfix 1 (posted 1 January 2027, 05:31 to 05:38 UTC)
 
 Only the lines below change; the rest of each page stays as in `STEAM-PAGES.md`.
 
