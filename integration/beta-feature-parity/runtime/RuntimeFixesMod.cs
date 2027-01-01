@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.35.0";
+	internal const string Version = "1.36.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -349,6 +349,30 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// rules, outside the lock and the costs (BuilderNuclear.cs).
 			BuilderNuclear.Wanted = Policy.TextOption(lines, "WorldBuilderNuclear", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
+			// Default on: WorldSpace=0 in [Runtime] leaves GCO with Dynamic
+			// Campaign Mod's one KH-11 a side (WorldSpace.cs, SpaceRules.cs).
+			// Needs WorldScore, which keeps its record. Binds DCM on its own.
+			// WorldSpaceStations=0 leaves the ground stations out of every
+			// strike; SpaceWeapons=0 keeps satellites from being shot down;
+			// SpaceNuclearBurst=0 takes out the nuclear burst in orbit.
+			// WorldSpaceEnemyLooks=1 (default 0): in campaigns begun from now on
+			// the enemy has to find the player's ships; F11, Space changes it.
+			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
+			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
+			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
+			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
+			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
+			// Default on: WorldCalm=0 in [Runtime] takes the row "Pace" off GCO's
+			// first page and the choices off F11, Situation: every contact stops
+			// the clock, as in Dynamic Campaign Mod (WorldCalm.cs, CalmRules.cs).
+			// WorldCalmChosen=1 (default 0) has the row say "Calm" from the start.
+			// Needs WorldScore, which keeps its record.
+			WorldCalm.Chosen = WorldCalm.Usual = Policy.TextOption(lines, "WorldCalmChosen", "0") == "1";
+			if (Policy.TextOption(lines, "WorldCalm", "1") == "1") WorldCalm.Start(assembly);
+			// Default on: WorldBattleShapes=0 leaves GCO's battles as large as
+			// Dynamic Campaign Mod makes them, and without an aim of their own,
+			// also where a campaign has "Compact" (WorldBattleSize.cs).
+			if (Policy.TextOption(lines, "WorldBattleShapes", "1") == "1") WorldBattleSize.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
 			if (Policy.TextOption(lines, "NuclearBlast", "1") == "1")

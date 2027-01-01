@@ -31,12 +31,14 @@ internal sealed class CampaignScore
     internal const double CoastBattle = -5, CoastWon = 10;
     internal const double FriendDay = 2;
     internal const double Ally = 50;             // a neutral country that joins the war on the side
+    internal const double SpaceFirst = -100, SpaceShot = -10;     // the side that shoots satellites down, first of all and for each
     internal const double NuclearFirst = -300, NuclearMissile = -50; // the side that uses them, first of all and for each
 
     // Opinions.
     internal const double ShipAll = 5, ShipNear = 30, BoatAll = 2, BoatNear = 10, CoastWinner = 5;
     internal const double TakenAll = 3, AbandonedAll = 1; // lives spared, with every neutral country
     internal const double NuclearFirstAll = 40, NuclearAll = 5; // the first to use them; each strike after that
+    internal const double SpaceFirstAll = 12, SpaceAll = 2; // the same for shooting satellites down: the fragments are everyone's
     internal const double StartLean = 20, Drift = 0.5, LeadPull = 50, FlagDay = 2, FlagLimit = 60;
     internal const double Friend = 40, Partner = 75;
     internal const int FriendPay = 10, PartnerPay = 20, PayLimit = 100;
@@ -50,16 +52,17 @@ internal sealed class CampaignScore
     internal sealed class Tally
     {
         // Lost and Arrived are shares of the side's own need, with the tonnes beside them.
-        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies;
+        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies, Shots, ShotFirst;
         internal double[] All
         {
-            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies };
+            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies, Shots, ShotFirst };
             set
             {
                 double V(int i) => i < value.Length ? value[i] : 0;
                 Lost = V(0); LostT = V(1); Arrived = V(2); ArrivedT = V(3); Destroyed = V(4);
                 Ships = V(5); Boats = V(6); Coast = V(7); CoastWins = V(8); FriendDays = V(9);
                 Taken = V(10); Abandoned = V(11); Nuclear = V(12); First = V(13); Allies = V(14);
+                Shots = V(15); ShotFirst = V(16);
             }
         }
     }
@@ -72,6 +75,8 @@ internal sealed class CampaignScore
     internal DateTime LastJoin;
     internal DateTime Since, Day, Watch;
     internal NuclearRules Nuclear = new NuclearRules(); // GCO's nuclear rules, kept with the score they cost
+    internal SpaceWar Space = new SpaceWar(); // satellites (SpaceRules.cs), kept with it
+    internal CalmPlay Calm = new CalmPlay();  // the calm way to play (CalmRules.cs), kept with it
     internal LandWish Land = new LandWish(); // the player's wish for free divisions (LandWarRules.cs), kept with it
 
     internal CampaignScore(DateTime now) { Since = now; Day = now.Date; Watch = now; }
@@ -99,6 +104,7 @@ internal sealed class CampaignScore
         Add("Fishing boats sunk by us: " + t.Boats, NeutralBoat * t.Boats);
         Add("Battles off neutral coasts: " + t.Coast + ", won " + t.CoastWins, CoastBattle * t.Coast + CoastWon * t.CoastWins);
         Add("Nuclear missiles used by us: " + t.Nuclear + (t.First > 0 ? ", and used first" : ""), NuclearMissile * t.Nuclear + NuclearFirst * t.First);
+        if (t.Shots > 0) Add("Satellites shot down by us: " + t.Shots + (t.ShotFirst > 0 ? ", and the first of the war" : ""), SpaceShot * t.Shots + SpaceFirst * t.ShotFirst);
         Add("Neutral countries on our side: " + t.FriendDays.ToString("0", CultureInfo.InvariantCulture) + " country-days", FriendDay * t.FriendDays);
         Add("Neutral countries that joined the war with us: " + t.Allies, Ally * t.Allies);
         return parts;
@@ -147,6 +153,18 @@ internal sealed class CampaignScore
         if (first) t.First = 1;
         foreach (string n in Opinions.Keys.ToList()) Move(n, by, -(first ? NuclearFirstAll : NuclearAll));
         Note(at, Label(by) + " used " + missiles + (missiles == 1 ? " nuclear missile" : " nuclear missiles") + " on " + where, by, NuclearMissile * missiles + (first ? NuclearFirst : 0));
+    }
+
+    // A satellite shot down. True for the first of the war.
+    internal bool SpaceUse(string by, string what, DateTime at)
+    {
+        if (!Sides.TryGetValue(by ?? "", out var t)) return false;
+        bool first = Sides.Values.All(s => s.Shots == 0);
+        t.Shots++;
+        if (first) t.ShotFirst = 1;
+        foreach (string n in Opinions.Keys.ToList()) Move(n, by, -(first ? SpaceFirstAll : SpaceAll));
+        Note(at, Label(by) + " shot down " + what, by, SpaceShot + (first ? SpaceFirst : 0));
+        return first;
     }
 
     // near: the neutral countries with a port close to the battle.
@@ -276,7 +294,7 @@ internal sealed class CampaignScore
         ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
-        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["land"] = Land.Save(),
+        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["space"] = Space.Save(), ["calm"] = Calm.Save(), ["land"] = Land.Save(),
         ["ready"] = Ready.ToDictionary(p => p.Key, p => (object)new List<object> { p.Value.Key, Text(p.Value.Value) }), ["lastJoin"] = Text(LastJoin)
     };
 
@@ -288,6 +306,8 @@ internal sealed class CampaignScore
         foreach (var p in (Dictionary<string, object>)kept["opinions"]) score.Opinions[p.Key] = (double)p.Value;
         score.Recent.AddRange(((List<object>)kept["recent"]).Cast<string>().Take(Lines));
         if (kept.TryGetValue("nuclear", out object nuclear)) score.Nuclear = NuclearRules.Load((Dictionary<string, object>)nuclear);
+        if (kept.TryGetValue("space", out object space)) score.Space = SpaceWar.Load((Dictionary<string, object>)space) ?? score.Space;
+        if (kept.TryGetValue("calm", out object calm)) score.Calm = CalmPlay.Load((Dictionary<string, object>)calm) ?? score.Calm;
         if (kept.TryGetValue("land", out object land)) score.Land = LandWish.Load((Dictionary<string, object>)land);
         if (kept.TryGetValue("ready", out object ready))
             foreach (var p in (Dictionary<string, object>)ready)

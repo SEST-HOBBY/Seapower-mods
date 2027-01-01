@@ -34,7 +34,7 @@ internal static class WorldNuclear
     private static bool ours; // inside our own launch for an AI side
     internal static bool LandSites = true; // WorldLandMissiles in sest_runtime.ini
 
-    private sealed class Strike { internal object Salvo, Spec; internal double Power; internal int Landed = -1, Destroyed; internal MissileSite Site; internal bool Theirs; }
+    private sealed class Strike { internal object Salvo, Spec; internal double Power; internal int Landed = -1, Destroyed; internal StrikeSite Site; internal bool Theirs; }
     private static Strike current;
 
     private static FieldInfo strikesState, strikesCatalog, simState, simStrikes, definitionField, definitionId, now, playerSide, taskForces, squadrons, bases, baseId, baseName, baseKind;
@@ -156,6 +156,10 @@ internal static class WorldNuclear
     internal static object StateIn(object sim) => simState.GetValue(sim);
     internal static object Strikes(object sim) => simStrikes.GetValue(sim);
     internal static bool InWorld(object state) => World(state);
+    internal static string CampaignId(object state) => definitionId.GetValue(definitionField.GetValue(state)) as string;
+    internal static bool InTutorial(object state) => CampaignId(state) == GcoCampaigns.Tutorial;
+    // For WorldSpace.cs, which asks here with these rules off too.
+    internal static void Ready(Assembly a) { if (willOn == null) Bind(a); }
     internal static bool IsNuclear(string round) => Nuclear(round);
     internal static bool Armed(object state, string side) => Carriers(state, side).Count > 0 || LandMissiles.Any(state, side) || BuilderNuclear.Any(state, side);
     // Inside the arrival of a missile that has gone off by the Construction Extension's reckoning.
@@ -277,7 +281,7 @@ internal static class WorldNuclear
             string target = salvoBase.GetValue(__0) as string, side = salvoSide.GetValue(__0) as string;
             object state = strikesState.GetValue(__instance);
             string owner = target == null ? null : ownerOf.Invoke(state, new object[] { target }) as string;
-            var site = target == null && MissileSiteStrikes.On ? MissileSite.Of((int)salvoSite.GetValue(__0)) : null;
+            var site = target == null ? MissileSiteStrikes.Site((int)salvoSite.GetValue(__0)) : null;
             if (site != null) owner = LandMissiles.SideOf(state, site.Nation);
             if ((target != null || site != null) && (owner == null || owner == side)) return; // DCM: nothing struck
             object spec = weaponOf.Invoke(strikesCatalog.GetValue(__instance), new object[] { round });
@@ -406,7 +410,7 @@ internal static class WorldNuclear
     private static bool Losing(object state, string side)
     {
         double Of(string s) => (double)will.Invoke(null, new object[] { state, s });
-        return (bool)willOn.Invoke(null, new[] { state }) && NuclearRules.Losing(Of(side), (double)willStart.Invoke(null, new object[] { state, side }), Of(CampaignScore.Other(side)));
+        return (bool)willOn.Invoke(null, new[] { state }) && NuclearRules.LosingAt(WorldSpace.Warned(state, side) ? NuclearRules.LosingShare : SpaceWar.NervousShare, Of(side), (double)willStart.Invoke(null, new object[] { state, side }), Of(CampaignScore.Other(side)));
     }
 
     private static void Turn(object sim, object state, DateTime at)
@@ -514,8 +518,11 @@ internal static class WorldNuclear
         finally { ours = false; }
     }
 
-    internal static void Warn(object state, int n, string where) =>
-        Tell(state, "Early warning: " + n + (n == 1 ? " ballistic missile" : " ballistic missiles") + " launched at " + where + ". Nuclear warheads are likely.", alert, stopInbound);
+    // A side without its warning satellites and radars hears nothing until they arrive.
+    internal static void Warn(object state, int n, string where)
+    {
+        if (WorldSpace.Warned(state, playerSide.GetValue(state) as string)) Tell(state, "Early warning: " + n + (n == 1 ? " ballistic missile" : " ballistic missiles") + " launched at " + where + ". Nuclear warheads are likely.", alert, stopInbound);
+    }
 
     private static int From(object strikes, object state, object group, List<object> targets, int missiles)
     {

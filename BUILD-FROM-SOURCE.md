@@ -30,7 +30,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 and 1.2.24 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.25 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -56,6 +56,16 @@ The output folder must be outside the repository. Compiler switches, the same in
 builds from the same inputs give the same bytes.
 
 ## Expected results
+
+### MNO 1.2.25 (built 1 January 2027, not published)
+
+SDK 8.0.428. Record: `docs/releases/1.2.25/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `b28c5d585a50b58f0a4b26273c5d5af3469efb0d742c55a756760800a023e061` |
+| `plugins/SEST.ContactsFix.dll` | `6774c4a9a48904a4c46530165f497c5d05676bd233a3e8391c8debe7342f865b` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `abacbaaed0ea077ba1378e82f4571f377739b0647d27ad4d6996f76a19e97fe8` |
 
 ### MNO Loader 1.2.5 (published 27 December 2026)
 

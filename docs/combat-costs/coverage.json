@@ -6589,52 +6589,62 @@
         "CurrentYearCost": "650000000",
         "Category": "FFG"
       },
+      "tdk_dd_adatepe": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
       "tdk_dd_alcitepe": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing": {
+      "tdk_dd_anittepe": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_75": {
+      "tdk_dd_cakmak": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_84": {
+      "tdk_dd_gayret": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_85": {
+      "tdk_dd_kilicalipasa": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_fram2": {
+      "tdk_dd_kocatepe1": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_fram2_74": {
+      "tdk_dd_kocatepe2": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_fram2_77": {
+      "tdk_dd_piyalepasa": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_fram2_80": {
+      "tdk_dd_savastepe": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
       },
-      "tdk_dd_gearing_harpoon": {
+      "tdk_dd_tinaztepe": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      },
+      "tdk_dd_yucetepe": {
         "VesselCosts": "17000000",
         "CurrentYearCost": "217000000",
         "Category": "DD"
@@ -6644,22 +6654,7 @@
         "CurrentYearCost": "217000000",
         "Category": "DDH"
       },
-      "tdk_dd_zafer_77": {
-        "VesselCosts": "19000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DDH"
-      },
-      "tdk_dd_zafer_79": {
-        "VesselCosts": "19000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DDH"
-      },
       "tdk_dm_muavenet": {
-        "VesselCosts": "19000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DDH"
-      },
-      "tdk_dm_muavenet_83": {
         "VesselCosts": "19000000",
         "CurrentYearCost": "217000000",
         "Category": "DDH"
@@ -6679,11 +6674,6 @@
         "CurrentYearCost": "650000000",
         "Category": "FFG"
       },
-      "tdk_ffg_barbaros_2013": {
-        "VesselCosts": "320000000",
-        "CurrentYearCost": "650000000",
-        "Category": "FFG"
-      },
       "tdk_ffg_gabya": {
         "VesselCosts": "172000000",
         "CurrentYearCost": "951000000",
@@ -6695,11 +6685,6 @@
         "Category": "FFG"
       },
       "tdk_ffg_salihreis": {
-        "VesselCosts": "320000000",
-        "CurrentYearCost": "650000000",
-        "Category": "FFG"
-      },
-      "tdk_ffg_salihreis_2015": {
         "VesselCosts": "320000000",
         "CurrentYearCost": "650000000",
         "Category": "FFG"
@@ -65001,6 +64986,18 @@
     },
     {
       "kind": "vessel",
+      "target": "tdk_dd_adatepe",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
       "target": "tdk_dd_alcitepe",
       "source": "usn_dd_gearing",
       "origin": "mapping",
@@ -65013,7 +65010,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing",
+      "target": "tdk_dd_anittepe",
       "source": "usn_dd_gearing",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
@@ -65025,7 +65022,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_75",
+      "target": "tdk_dd_cakmak",
       "source": "usn_dd_gearing",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
@@ -65037,7 +65034,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_84",
+      "target": "tdk_dd_gayret",
       "source": "usn_dd_gearing",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
@@ -65049,7 +65046,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_85",
+      "target": "tdk_dd_kilicalipasa",
       "source": "usn_dd_gearing",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
@@ -65061,7 +65058,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_fram2",
+      "target": "tdk_dd_kocatepe1",
       "source": "usn_dd_gearing_fram2",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
@@ -65073,7 +65070,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_fram2_74",
+      "target": "tdk_dd_kocatepe2",
       "source": "usn_dd_gearing_fram2",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
@@ -65085,7 +65082,31 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_fram2_77",
+      "target": "tdk_dd_piyalepasa",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_savastepe",
+      "source": "usn_dd_gearing",
+      "origin": "mapping",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
+      "fields": {
+        "VesselCosts": "17000000",
+        "CurrentYearCost": "217000000",
+        "Category": "DD"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "tdk_dd_tinaztepe",
       "source": "usn_dd_gearing_fram2",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
@@ -65097,19 +65118,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_gearing_fram2_80",
-      "source": "usn_dd_gearing_fram2",
-      "origin": "mapping",
-      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits",
-      "fields": {
-        "VesselCosts": "17000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DD"
-      }
-    },
-    {
-      "kind": "vessel",
-      "target": "tdk_dd_gearing_harpoon",
+      "target": "tdk_dd_yucetepe",
       "source": "usn_dd_gearing",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits",
@@ -65133,43 +65142,7 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_dd_zafer_77",
-      "source": "ara_dd_sumner_fram2",
-      "origin": "mapping",
-      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate",
-      "fields": {
-        "VesselCosts": "19000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DDH"
-      }
-    },
-    {
-      "kind": "vessel",
-      "target": "tdk_dd_zafer_79",
-      "source": "ara_dd_sumner_fram2",
-      "origin": "mapping",
-      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate",
-      "fields": {
-        "VesselCosts": "19000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DDH"
-      }
-    },
-    {
-      "kind": "vessel",
       "target": "tdk_dm_muavenet",
-      "source": "ara_dd_sumner_fram2",
-      "origin": "mapping",
-      "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate",
-      "fields": {
-        "VesselCosts": "19000000",
-        "CurrentYearCost": "217000000",
-        "Category": "DDH"
-      }
-    },
-    {
-      "kind": "vessel",
-      "target": "tdk_dm_muavenet_83",
       "source": "ara_dd_sumner_fram2",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate",
@@ -65217,18 +65190,6 @@
     },
     {
       "kind": "vessel",
-      "target": "tdk_ffg_barbaros_2013",
-      "source": "ran_ffh_anzac",
-      "origin": "mapping",
-      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
-      "fields": {
-        "VesselCosts": "320000000",
-        "CurrentYearCost": "650000000",
-        "Category": "FFG"
-      }
-    },
-    {
-      "kind": "vessel",
       "target": "tdk_ffg_gabya",
       "source": "usn_ffg_oliver_hazard_perry",
       "origin": "mapping",
@@ -65254,18 +65215,6 @@
     {
       "kind": "vessel",
       "target": "tdk_ffg_salihreis",
-      "source": "ran_ffh_anzac",
-      "origin": "mapping",
-      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
-      "fields": {
-        "VesselCosts": "320000000",
-        "CurrentYearCost": "650000000",
-        "Category": "FFG"
-      }
-    },
-    {
-      "kind": "vessel",
-      "target": "tdk_ffg_salihreis_2015",
       "source": "ran_ffh_anzac",
       "origin": "mapping",
       "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits",
@@ -108494,9 +108443,9 @@
       "unknown": []
     },
     "vessel": {
-      "eligible": 1475,
-      "historical_known": 1475,
-      "current_known": 1475,
+      "eligible": 1472,
+      "historical_known": 1472,
+      "current_known": 1472,
       "sest_eligible": 53,
       "sest_historical_known": 53,
       "sest_current_known": 53,
@@ -214764,6 +214713,30 @@
       },
       {
         "kind": "vessel",
+        "id": "tdk_dd_adatepe",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_adatepe.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "tdk_dd_alcitepe",
         "owner": "3865216392",
         "path": "mods-source/3865216392/vessels/tdk_dd_alcitepe.ini",
@@ -214788,9 +214761,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing",
+        "id": "tdk_dd_anittepe",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_anittepe.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214812,9 +214785,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_75",
+        "id": "tdk_dd_cakmak",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_75.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_cakmak.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214836,9 +214809,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_84",
+        "id": "tdk_dd_gayret",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_84.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_gayret.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214860,9 +214833,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_85",
+        "id": "tdk_dd_kilicalipasa",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_85.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_kilicalipasa.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214884,9 +214857,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_fram2",
+        "id": "tdk_dd_kocatepe1",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_kocatepe1.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214908,9 +214881,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_fram2_74",
+        "id": "tdk_dd_kocatepe2",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2_74.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_kocatepe2.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214932,9 +214905,57 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_fram2_77",
+        "id": "tdk_dd_piyalepasa",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2_77.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_piyalepasa.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_savastepe",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_savastepe.ini",
+        "category": "DD",
+        "type": "Vessel",
+        "historical": "17000000",
+        "current": "217000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_dd_gearing",
+          "current": "reviewed catalog mapping: usn_dd_gearing"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_dd_gearing; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "tdk_dd_tinaztepe",
+        "owner": "3865216392",
+        "path": "mods-source/3865216392/vessels/tdk_dd_tinaztepe.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -214956,33 +214977,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_gearing_fram2_80",
+        "id": "tdk_dd_yucetepe",
         "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_fram2_80.ini",
-        "category": "DD",
-        "type": "Vessel",
-        "historical": "17000000",
-        "current": "217000000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "reviewed catalog mapping: usn_dd_gearing_fram2",
-          "current": "reviewed catalog mapping: usn_dd_gearing_fram2"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "reviewed catalog mapping: usn_dd_gearing_fram2; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "vessel",
-        "id": "tdk_dd_gearing_harpoon",
-        "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_gearing_harpoon.ini",
+        "path": "mods-source/3865216392/vessels/tdk_dd_yucetepe.ini",
         "category": "DD",
         "type": "Vessel",
         "historical": "17000000",
@@ -215028,81 +215025,9 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_dd_zafer_77",
-        "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_zafer_77.ini",
-        "category": "DDH",
-        "type": "Vessel",
-        "historical": "19000000",
-        "current": "217000000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
-          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "vessel",
-        "id": "tdk_dd_zafer_79",
-        "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dd_zafer_79.ini",
-        "category": "DDH",
-        "type": "Vessel",
-        "historical": "19000000",
-        "current": "217000000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
-          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "vessel",
         "id": "tdk_dm_muavenet",
         "owner": "3865216392",
         "path": "mods-source/3865216392/vessels/tdk_dm_muavenet.ini",
-        "category": "DDH",
-        "type": "Vessel",
-        "historical": "19000000",
-        "current": "217000000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "reviewed catalog mapping: ara_dd_sumner_fram2",
-          "current": "reviewed catalog mapping: ara_dd_sumner_fram2"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "reviewed catalog mapping: ara_dd_sumner_fram2; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "vessel",
-        "id": "tdk_dm_muavenet_83",
-        "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_dm_muavenet_83.ini",
         "category": "DDH",
         "type": "Vessel",
         "historical": "19000000",
@@ -215196,30 +215121,6 @@
       },
       {
         "kind": "vessel",
-        "id": "tdk_ffg_barbaros_2013",
-        "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_ffg_barbaros_2013.ini",
-        "category": "FFG",
-        "type": "Vessel",
-        "historical": "320000000",
-        "current": "650000000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "reviewed catalog mapping: ran_ffh_anzac",
-          "current": "reviewed catalog mapping: ran_ffh_anzac"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "vessel",
         "id": "tdk_ffg_gabya",
         "owner": "3865216392",
         "path": "mods-source/3865216392/vessels/tdk_ffg_gabya.ini",
@@ -215271,30 +215172,6 @@
         "id": "tdk_ffg_salihreis",
         "owner": "3865216392",
         "path": "mods-source/3865216392/vessels/tdk_ffg_salihreis.ini",
-        "category": "FFG",
-        "type": "Vessel",
-        "historical": "320000000",
-        "current": "650000000",
-        "field_methods": {
-          "historical": "existing usable value preserved",
-          "current": "existing usable value preserved"
-        },
-        "field_sources": {
-          "historical": "reviewed catalog mapping: ran_ffh_anzac",
-          "current": "reviewed catalog mapping: ran_ffh_anzac"
-        },
-        "completion": null,
-        "disposition": "counted",
-        "historical_basis": "reviewed catalog mapping: ran_ffh_anzac; original reference-year basis retained",
-        "historical_reference_year": null,
-        "current_low": null,
-        "current_high": null
-      },
-      {
-        "kind": "vessel",
-        "id": "tdk_ffg_salihreis_2015",
-        "owner": "3865216392",
-        "path": "mods-source/3865216392/vessels/tdk_ffg_salihreis_2015.ini",
         "category": "FFG",
         "type": "Vessel",
         "historical": "320000000",
@@ -283265,7 +283142,7 @@
       "aircraft": 290,
       "land": 1377
     },
-    "known_fields_preserved": 8581,
+    "known_fields_preserved": 8575,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
@@ -283292,10 +283169,10 @@
       "AO": 21,
       "CVL": 20,
       "Merchant": 185,
-      "DD": 51,
+      "DD": 53,
       "FF": 52,
       "FS": 21,
-      "FFG": 182,
+      "FFG": 180,
       "LHD": 12,
       "LPA": 1,
       "LPD": 17,
@@ -283311,7 +283188,7 @@
       "SSK": 39,
       "RAFT": 8,
       "CL": 3,
-      "DDH": 16,
+      "DDH": 13,
       "DDG": 232,
       "CV": 35,
       "LPH": 8,

@@ -1,0 +1,239 @@
+{
+ "_comment": "MNO 1.2.25 as an update of MNO 1.2.24 hotfix 2, Workshop item 3849057685. files: what 1.2.25 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.24 bytes of the files replaced or removed.",
+ "format": 4,
+ "release": "1.2.25",
+ "item": "3849057685",
+ "over": "1.2.24",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "a9fe3b111dd3752d532f0bfc83ede8ce191e8fbffe4a178d29a36925ca9af1e4"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "f58f60c3497055d45252b25f3f898ea70bfb67afeafe23ce978307965b0bfed9"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "a8432b80072ff328c92946e1201489b4f69dcbabc4118f216aaa2016acaaacb3"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "8a8a004b7fe838a15a85aa5910591a2d45ba5206546c8731e5f819548cb1049f"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "13ea29c856b2baccf9087587a9bceac4b9564f12570cba1331989a20cac371ec"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "77d4667ffba9d7e45d0bceb395f18cb2364db86afd56637b7e3d24fc7ddbfb4b"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "6dc29f370ba1c664983cc71f2ecefd55c67091e62e003d7bba94fa027f42425d"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "6774c4a9a48904a4c46530165f497c5d05676bd233a3e8391c8debe7342f865b"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "abacbaaed0ea077ba1378e82f4571f377739b0647d27ad4d6996f76a19e97fe8"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "b28c5d585a50b58f0a4b26273c5d5af3469efb0d742c55a756760800a023e061"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "c9b71a34c60f052c08ad136d5dddc3b182d48f27985270bc1a397bc94647ae29"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "0e4dea74ac4686fcd5452ce47c9adadce57bf954fa7bdc80c2f2717bcb4964c8"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_adatepe_Reload_SEST.ini",
+   "sha256": "ac4b05b3ef7d066d2fefab4fac0816a36e1e444c5c15d85d442c7152717309e1"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_anittepe_Reload_SEST.ini",
+   "sha256": "6c8000461488f7b6bae722015facaafcb79a18dbaf048ea73b1985edafaa4afe"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_cakmak_Reload_SEST.ini",
+   "sha256": "947130978e28955c8a299d330a073ff93d5845e8fa485547a3e79e4e3fb0bab5"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gayret_Reload_SEST.ini",
+   "sha256": "b5686c6f6f41f7e656de3f1ebf820990d559d17ef37a8c11603e723cabe63f34"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_kilicalipasa_Reload_SEST.ini",
+   "sha256": "52c25d6819d926a3ac96e3063e2cb1ad5a151eb6bc585834de47744ad3b8f096"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_kocatepe1_Reload_SEST.ini",
+   "sha256": "07ea6a0d897dc5deb0b170c2448e9e36ccb682f33bf0683690c7e5cbbd8bf4c6"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_kocatepe2_Reload_SEST.ini",
+   "sha256": "8e491ebf97b3ba75325561d67b77e03b998c13f2b0961d8cf4086452dfcd112a"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_piyalepasa_Reload_SEST.ini",
+   "sha256": "ef96b9bccc29dcdcb2448c76cf126b750407eead7340f575cec8400d1740566a"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_savastepe_Reload_SEST.ini",
+   "sha256": "f28fe7d86fdf59b0b7aa090f0cc08a4b2d9aaaba3f2bc76a86054c6a5d69a047"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_tinaztepe_Reload_SEST.ini",
+   "sha256": "93be6aa89c80791608c1a8ceeb7796500af39e2778edf6ab0a555b1a960feb8f"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_yucetepe_Reload_SEST.ini",
+   "sha256": "2df02f1e6e7bc0a1840652cb13da7000ef6afd64203cfe817df91db69c407bce"
+  },
+  {
+   "path": "vessels_overwrite/tdk_ffg_barbaros_Reload_SEST.ini",
+   "sha256": "39389540bd2752c34117d8e810df47d87c8b44250e00f5d2968d027fdc008067"
+  },
+  {
+   "path": "vessels_overwrite/tdk_ffg_salihreis_Reload_SEST.ini",
+   "sha256": "c9bb450cb758a305246db6d8f877ac3f6562a3b235668becd1d958a29fa458f3"
+  }
+ ],
+ "delete": [
+  "vessels_overwrite/tdk_dd_gearing_75_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_84_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_85_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_fram2_74_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_fram2_77_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_fram2_80_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_fram2_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_gearing_harpoon_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_zafer_77_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dd_zafer_79_Reload_SEST.ini",
+  "vessels_overwrite/tdk_dm_muavenet_83_Reload_SEST.ini",
+  "vessels_overwrite/tdk_ffg_barbaros_2013_Reload_SEST.ini",
+  "vessels_overwrite/tdk_ffg_salihreis_2015_Reload_SEST.ini"
+ ],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "b604ac03018d08f5cc6823008514b8c2f117611e4ed631f94c14d0c91e64042d"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "796eda9152fd046bbf5a6adc54db25abeaa358ea0affbbff07c4dc102a1eb95b"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "e1a555a25c7d1653ff45ceeef70d1a9a009ad4f0833f8d265911d6113fb7a8a4"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "743a4b28d6428095c889f0e61c4859a57d83a1dad389dd416c3596c5b88602fe"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "8d50326eaa9f78874acd01c1b2f28a6656e2d1ba47215228dae29a967b2fbd34"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "2fbf9cd8a22c453b619453ca89d54fbf8755c9ef3b5df02724d3aeabd89cd439"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "b118fac0cee080cd6b5451e0e2991cf46b01051a363611d5c1c2bd74f252ea0f"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "6435ed88b8d51122980e1ce278dad2f48809ff900f59804613878dea8f3f269e"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "f6cb825e9502fe5dda11b975b67be0e9832e2729c83ff31c8540e86605772f3f"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "8a447e6f5e1c19d5fd1e2522a1f6b8d024e86458fa434dd3de9bb5d1a350f036"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "0ea050cc3c4e712ee028237bfc4a8eaf3b3ffda2ca8bbe93e7ced00c38021c4d"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_75_Reload_SEST.ini",
+   "sha256": "e87f827bdb551e50bc09938b63950b741d0f09eabe5b7b043a0afff86189d646"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_84_Reload_SEST.ini",
+   "sha256": "9c9df3790f2af4b67fb3b7c309a77ca12a3998c2531184cd7901885159758d04"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_85_Reload_SEST.ini",
+   "sha256": "b31c67e45ac64790f3ffa791ec159c6045a5249a162a418cb4ae86d5254e2406"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_Reload_SEST.ini",
+   "sha256": "5cc5368c70de9449ad0874a2a1e21602c7b2924c2d272ff2c30e932775c759f9"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_fram2_74_Reload_SEST.ini",
+   "sha256": "f1a212f7f337fcd43a852a2b8d8715e862c4d6c8a961399ea2436e1fda5c5652"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_fram2_77_Reload_SEST.ini",
+   "sha256": "3039d347a2fa8f073ee8b950b48dec08a27bda5006fdde83a4db8d1d59d2ac54"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_fram2_80_Reload_SEST.ini",
+   "sha256": "d334c18395f73785ed63aafdd8afbcd9c8959855b615b4ceae2486d67f8fb5d3"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_fram2_Reload_SEST.ini",
+   "sha256": "4bcc2eccbef9be078240f2baaaf5f3e0ecaee96e9dec204ee426bb1832ca55fa"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_gearing_harpoon_Reload_SEST.ini",
+   "sha256": "8de7549616706b69728e330c25229c91f5dc365a191bf87f5ca2b312bb2c39a1"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_zafer_77_Reload_SEST.ini",
+   "sha256": "5c8e613b049324594d8b119aa2b8f2f10f0ef5bddd94285dadaad3ed5f7892bb"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dd_zafer_79_Reload_SEST.ini",
+   "sha256": "dd77d433a9bad0ba4f501da580287cb81f566d1cee8dab448f28ab1a129bff3d"
+  },
+  {
+   "path": "vessels_overwrite/tdk_dm_muavenet_83_Reload_SEST.ini",
+   "sha256": "852a22e5584dd22254fdd083ca5bf377c9498e7f789e98228c121132dba8907c"
+  },
+  {
+   "path": "vessels_overwrite/tdk_ffg_barbaros_2013_Reload_SEST.ini",
+   "sha256": "c2eed2ce5692ef3354f4bc8a631f1178e3c7fb787e9f5e7f780d91b3ac61c0b5"
+  },
+  {
+   "path": "vessels_overwrite/tdk_ffg_barbaros_Reload_SEST.ini",
+   "sha256": "a51628d215fc01221b5cfcd442e83cda04ce6b9ecc2f454637f322dd2c951861"
+  },
+  {
+   "path": "vessels_overwrite/tdk_ffg_salihreis_2015_Reload_SEST.ini",
+   "sha256": "11bd0697d14d91ed3ed0948f3659760513b4283c376818a4548a9dc5cdd72b96"
+  },
+  {
+   "path": "vessels_overwrite/tdk_ffg_salihreis_Reload_SEST.ini",
+   "sha256": "b681993d49ecaed84e946205d5eac5a891438e626f3890778b4b02bf806fb7c3"
+  }
+ ]
+}

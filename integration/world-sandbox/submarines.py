@@ -63,9 +63,10 @@ SUB_BASES = [
         ("hn_ffg_kimon", 4), ("hn_ffg_hydra_modern", 3), ("hn_ptg_roussen", 4),
         ("hn_pg_machitis", 2), ("hn_lst_jason", 2)], yard=False),
     # The older frigates and the Kilic II boats came with Turkish Navy Mod
-    # (31 Dec 2026): the fits its files date 2005 to 2015, all serving in 2028.
+    # (31 Dec 2026), all serving in 2028. Since its update of 1 Jan 2027 the 2013 and
+    # 2015 refits of Barbaros and Salihreis are loadouts of one file each.
     naval("Turkey", "home_tur_golcuk", "Golcuk Naval Base", 40.72, 29.81, [
-        ("tcg_Istanbul", 3), ("tdk_ffg_barbaros_2013", 2), ("tdk_ffg_salihreis_2015", 2),
+        ("tcg_Istanbul", 3), ("tdk_ffg_barbaros", 2), ("tdk_ffg_salihreis", 2),
         ("tdk_ffg_gabya_genesis", 4), ("tdk_ptg_kilic2", 4)]),
     naval("Russia", "home_rus_zaozersk", "Zaozersk (Zapadnaya Litsa)", 69.438, 32.38, [],
           yard=False, depot=False),
@@ -249,8 +250,8 @@ MAPPINGS = {
     ("RoC", "roc_pgg_tuojiang"): ("exact", "Tuo Chiang class", "RoC", ""),
     ("RoC", "roc_lpd_yushan"): ("exact", "Yu Shan class", "RoC", ""),
     ("Turkey", "tdk_ss_preveze"): ("exact", "Preveze and Gur classes (Type 209/1400)", "Turkey", ""),
-    ("Turkey", "tdk_ffg_barbaros_2013"): ("exact", "Barbaros class (MEKO 200TN Track IIA)", "Turkey", ""),
-    ("Turkey", "tdk_ffg_salihreis_2015"): ("exact", "Salihreis class (MEKO 200TN Track IIB)", "Turkey", ""),
+    ("Turkey", "tdk_ffg_barbaros"): ("exact", "Barbaros class (MEKO 200TN Track IIA)", "Turkey", ""),
+    ("Turkey", "tdk_ffg_salihreis"): ("exact", "Salihreis class (MEKO 200TN Track IIB)", "Turkey", ""),
     ("Turkey", "tdk_ffg_gabya_genesis"): ("exact", "Gabya class (ex-Oliver Hazard Perry, GENESIS)",
                                           "Turkey", ""),
     ("Turkey", "tdk_ptg_kilic2"): ("exact", "Kilic II class", "Turkey", ""),

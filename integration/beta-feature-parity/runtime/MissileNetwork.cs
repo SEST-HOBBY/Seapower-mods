@@ -169,7 +169,7 @@ internal static class MissileNetwork
             missiles++;
             if (!Wants(missile, out ObjectBase target)) continue;
             if (!gathered) Gather();
-            if (missile._taskforce == null || !sides.TryGetValue(missile._taskforce, out Side side) || !Holds(side, target) || !(family.Satellite || Hears(side, missile)))
+            if (missile._taskforce == null || !sides.TryGetValue(missile._taskforce, out Side side) || !Holds(side, target) || !(family.Satellite && WorldSpace.Link(missile._taskforce) || Hears(side, missile)))
             {
                 untold.Add(missile.UniqueID);
                 continue;
