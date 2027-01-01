@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Natural Earth's roads, rivers and borders (public domain) made into one
-network that a convoy can be sent along: sest-ground-roads.bin.
+network that a convoy can be sent along (pack/roads.bin).
 
 Natural Earth draws roads for a map: lines stop short of one another at
 borders and junctions and carry no links. This joins them (a loose end goes to
@@ -11,7 +11,7 @@ nearest town.
 
     python roads.py roads <folder with the Natural Earth geojson files> <out.bin>
 
-The railways come out the same way, as sest-ground-rail.bin:
+The railways come out the same way (pack/rail.bin):
 
     python roads.py rail <folder with the Natural Earth geojson files> <out.bin>
 """
@@ -37,6 +37,7 @@ MAGIC = b"MNOROAD1"
 JOIN_KM = 7.0          # a gap this long is Natural Earth's, not the world's
 SIMPLIFY = 0.004       # degrees, about 400 m: the lengths are taken before it
 MIN_ISLAND_KM = 15.0   # a piece of road joined to nothing and shorter: left out
+PIECE_KM = 25.0        # no stretch longer: as wide as a cell of the campaign's land war
 STEP = 1e-4            # how fine a point is kept, about 11 m
 # Motorway, main road, other road, track.
 CLASS = {"Major Highway": 0, "Beltway": 0, "Bypass": 0, "Secondary Highway": 1, "Road": 2, "Track": 3}
@@ -288,6 +289,32 @@ def merged(edges):
     return out
 
 
+def pieces(edges, most=PIECE_KM):
+    """No road longer than that, so an army that stands across one place of it
+    closes that stretch, and not the whole road behind it."""
+    for kind, c, who, steep in edges:
+        whole = length(c)
+        n = math.ceil(whole / most)
+        if n <= 1:
+            yield kind, c, who, steep
+            continue
+        piece, last, sofar = [c[0]], 1, 0.0
+        for a, b in zip(c, c[1:]):
+            step = km(a, b)
+            while last < n and sofar + step >= whole * last / n:
+                t = (whole * last / n - sofar) / step if step else 0.0
+                at = (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
+                if at != piece[-1]:
+                    yield kind, [*piece, at], who, steep
+                    piece = [at]
+                last += 1
+            sofar += step
+            if b != piece[-1]:
+                piece.append(b)
+        if len(piece) > 1:
+            yield kind, piece, who, steep
+
+
 def mountains(folder: Path):
     polys = [shapely.make_valid(shape(f["geometry"])) for f in features(folder, "ne_10m_geography_regions_polys.geojson")
              if f["properties"]["FEATURECLA"] in ("Range/mtn", "Gorge", "Foothills")]
@@ -404,6 +431,8 @@ def build(folder: Path, what: str):
     edges = [e for (a, _), e in zip(pairs, edges) if total[group[a]] >= MIN_ISLAND_KM]
     print(f"{len(edges)} roads in {sum(1 for v in total.values() if v >= MIN_ISLAND_KM)} networks, "
           f"{sum(length(e[1]) for e in edges):,.0f} km", flush=True)
+    edges = list(pieces(edges))
+    print(f"{len(edges)} stretches of at most {PIECE_KM} km", flush=True)
     return countries, edges, bridges(edges, folder, towns)
 
 

@@ -162,6 +162,22 @@ internal sealed class GroundRoads
         lat = r.Lat[0]; lon = r.Lon[0];
     }
 
+    // The line of a way, leg by leg.
+    internal List<(double Lat, double Lon)> Line(Way way)
+    {
+        var line = new List<(double, double)>();
+        foreach (var leg in way.Legs)
+        {
+            var r = Roads[leg.Road]; double whole = Drawn(r), a = leg.From / r.Metres * whole, b = leg.To / r.Metres * whole, sofar = 0;
+            var inside = new List<(double, double)>();
+            for (int i = 1; i < r.Lat.Length - 1; i++) { sofar += Flat(r, i); if (sofar > Math.Min(a, b) && sofar < Math.Max(a, b)) inside.Add((r.Lat[i], r.Lon[i])); }
+            if (b < a) inside.Reverse();
+            Place(leg.Road, leg.From, out double la, out double lo); line.Add((la, lo)); line.AddRange(inside);
+            Place(leg.Road, leg.To, out la, out lo); line.Add((la, lo));
+        }
+        return line;
+    }
+
     // ---- The way ------------------------------------------------------------------------------
 
     // The quickest way between two points of the network. speed gives a road's km/h (0 = closed),
@@ -206,6 +222,29 @@ internal sealed class GroundRoads
             }
         }
         return null;
+    }
+
+    // The hours from one point to everywhere that lies within so many: asked for any spot afterwards, -1 where it is farther or closed.
+    internal Func<Spot, double> Spread(Spot from, Func<Road, double> speed, Func<Bridge, double> wait, double mostHours)
+    {
+        var hours = new Dictionary<int, double>(); var done = new HashSet<int>(); var heap = new Heap(); var start = Roads[from.Road]; double v0 = speed(start);
+        double Cost(Road r, double v, double a, double b) => Math.Abs(b - a) / 1000 / v + Waits(r, a, b, wait);
+        void Reach(int node, double h) { if (h > mostHours || hours.TryGetValue(node, out double was) && was <= h) return; hours[node] = h; heap.Push(h, node); }
+        if (v0 > 0) { Reach(start.A, Cost(start, v0, from.Along, 0)); Reach(start.B, Cost(start, v0, from.Along, start.Metres)); }
+        while (heap.Count > 0)
+        {
+            int n = heap.Pop(); if (!done.Add(n)) continue;
+            for (int i = first[n]; i < first[n + 1]; i++) { var r = Roads[links[i]]; int other = r.A == n ? r.B : r.A; double v; if (other == n || done.Contains(other) || (v = speed(r)) <= 0) continue; Reach(other, hours[n] + Cost(r, v, 0, r.Metres)); }
+        }
+        return to =>
+        {
+            var r = Roads[to.Road]; double v = speed(r), best = -1; if (v <= 0) return -1;
+            void Try(double h) { if (h <= mostHours && (best < 0 || h < best)) best = h; }
+            if (to.Road == from.Road) Try(Cost(r, v, from.Along, to.Along));
+            if (hours.TryGetValue(r.A, out double a)) Try(a + Cost(r, v, 0, to.Along));
+            if (hours.TryGetValue(r.B, out double b)) Try(b + Cost(r, v, r.Metres, to.Along));
+            return best;
+        };
     }
 
     private double Waits(Road r, double a, double b, Func<Bridge, double> wait)

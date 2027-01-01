@@ -24,7 +24,7 @@ internal static class WorldPace
     internal static bool Running => on && !stopped;
 
     private static FieldInfo battleState, battleFronts, battleHour, frontsState, frontsOf, divisions, voyages, keys, keyId, keyCells, keyName, keyOf, owner, startOwner, contact, sides, map, cells, cellId, cellIndex, cellCentre,
-        dId, dSide, dCell, dMoving, dArrives, dAttacking, dExploit, vDivision, vGroup, vFrom, vTo, vShare, vSailAfter, forceId, convoysState, openedAt, garrison;
+        dId, dSide, dCell, dMoving, dArrives, dAttacking, dExploit, dOrganisation, vDivision, vGroup, vFrom, vTo, vShare, vSailAfter, forceId, convoysState, openedAt, garrison;
     private static MethodInfo step, sailing, disembark, convoyArrived, moveHours, startMove, exploit, wear, setGarrison, fight, supplyAt, taken, cellBy, kmBetween, frontRecord;
 
     private sealed class Here
@@ -68,7 +68,7 @@ internal static class WorldPace
         frontsState = F(land, "_state", Dcm.State); keys = F(land, "Keys", Dcm.List(key)); keyOf = F(land, "KeyOf", typeof(int[])); owner = F(land, "Owner", typeof(byte[])); startOwner = F(land, "StartOwner", typeof(byte[])); contact = F(land, "Contact", typeof(bool[])); sides = F(land, "Sides", typeof(string[])); map = F(land, "Map");
         keyId = F(key, "Id", text); keyName = F(key, "Name", text); keyCells = F(key, "Cells", typeof(List<int>)); cells = F(map.FieldType, "Cells"); cellId = F(cell, "Id", text); cellIndex = F(cell, "Index", whole); cellCentre = F(cell, "Centre", Dcm.Point);
         frontsOf = F(Dcm.State, "Fronts", record); divisions = F(record, "Divisions", Dcm.List(division)); voyages = F(record, "Voyages", Dcm.List(voyage));
-        dId = F(division, "Id", text); dSide = F(division, "SideId", text); dCell = F(division, "CellId", text); dMoving = F(division, "MovingTo", text); dArrives = F(division, "ArrivesAt", date); dAttacking = F(division, "Attacking", text); dExploit = F(division, "ExploitTo", text);
+        dId = F(division, "Id", text); dSide = F(division, "SideId", text); dCell = F(division, "CellId", text); dMoving = F(division, "MovingTo", text); dArrives = F(division, "ArrivesAt", date); dAttacking = F(division, "Attacking", text); dExploit = F(division, "ExploitTo", text); dOrganisation = F(division, "Organisation", number);
         vDivision = F(voyage, "Division", division); vGroup = F(voyage, "GroupId", whole); vFrom = F(voyage, "FromBaseId", text); vTo = F(voyage, "ToBaseId", text); vShare = F(voyage, "Share", number); vSailAfter = F(voyage, "SailAfter", date);
         forceId = F(force, "Id", whole); openedAt = F(T("State.LandFrontState"), "OpenedAt", date);
         step = M(battle, "Step", none, date); sailing = M(T("AI.TroopConvoys"), "RunUnrun", none); convoysState = F(T("AI.TroopConvoys"), "_state", Dcm.State); disembark = M(battle, "Disembark", none); convoyArrived = M(land, "ConvoyArrived", none, force, number);
@@ -325,8 +325,8 @@ internal static class WorldPace
                         double share = 0; int asked = 0;
                         for (int j = 0; j < mine.Count; j += Math.Max(1, mine.Count / 12)) { share += (double)supplyAt.Invoke(h.Fronts, new object[] { mine[j], s }); asked++; }
                         var stock = h.Pace.Of(h.Ids[k], h.Sides[s]);
-                        bool spent = stock.Spent;
-                        Pace.Step(stock, share / asked, n == null || n[0] == 0 ? 0 : n[1] / n[0], h.Haul[s][k], 0, hours);
+                        bool spent = stock.Spent; // an army without supplies holds its ground: what still moves up is not an attack
+                        Pace.Step(stock, share / asked, spent || n == null || n[0] == 0 ? 0 : n[1] / n[0], h.Haul[s][k], 0, hours);
                         h.Factor[s][k] = Pace.Factor(stock);
                         if (stock.Spent != spent && h.Sides[s] == (string)Dcm.Player.GetValue(h.State))
                             Dcm.Tell(h.State, h.Sides[s], keyName.GetValue(h.Keys[k]) + (stock.Spent ? ": our army has used up its supplies and stops attacking until they are made good." : ": our army has supplies for four days again and can attack."), "Supply");
@@ -353,6 +353,14 @@ internal static class WorldPace
         }
         return n == 0 ? 0 : sum / n;
     }
+
+    // Every division that can still fight, with the ground it stands on.
+    internal static IEnumerable<(string Side, object Cell)> Standing(object state, object landMap)
+    {
+        foreach (object d in Dcm.Each(divisions.GetValue(frontsOf.GetValue(state))))
+            if (dCell.GetValue(d) is string at && (double)dOrganisation.GetValue(d) > 0 && cellBy.Invoke(landMap, new object[] { at }) is object cell) yield return ((string)dSide.GetValue(d), cell);
+    }
+    internal static string CellId(object cell) => (string)cellId.GetValue(cell);
 
     // ---- For the page -----------------------------------------------------------------------------
 

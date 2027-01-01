@@ -73,7 +73,15 @@ internal static class WorldOperations
         Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
     }
 
-    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear", "Space", "Situation" };
+    private static readonly string[] own = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear", "Space", "Situation" };
+    internal static string[] Tabs { get; private set; } = own;
+
+    // A page that another plugin of MNO's brings along: its tab stands after these.
+    internal sealed class Page { internal string Name; internal Func<object, string> Signature; internal Action<CampaignCosts.CostView, object, object, string, Action> Draw; } // view, sim, state, side, what was changed
+    private static readonly List<Page> more = new List<Page>();
+    internal static void Add(Page page) { more.Add(page); Tabs = own.Concat(more.Select(p => p.Name)).ToArray(); }
+
+    internal static void Open(string page) { int at = Array.IndexOf(Tabs, page); if (!StrategicActive || at < 0) return; shown = true; SelectTab(at); }
 
     // For the tutorial's lesson on this window: is it there, and which tab shows (-1: closed).
     internal static bool Installed => ledger != null && !stopped;
@@ -552,6 +560,9 @@ internal static class WorldOperations
             case 7:
                 b.Append('|').Append(SituationPage.Signature(state));
                 break;
+            default:
+                b.Append('|').Append(more[Tab - own.Length].Signature(state));
+                break;
         }
         return b.ToString();
     }
@@ -572,6 +583,7 @@ internal static class WorldOperations
             case 5: Nuclear(v); break;
             case 6: Space(v); break;
             case 7: Situation(v); break;
+            default: more[Tab - own.Length].Draw(v, Prop(session, "Sim"), state, side, () => { report = null; nextView = 0; }); break;
         }
         return v;
     }

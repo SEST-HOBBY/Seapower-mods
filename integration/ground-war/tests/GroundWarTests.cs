@@ -22,6 +22,8 @@ internal static class GroundWarTests
         public string SideOf(string nation) => nation != null && Sides.TryGetValue(nation, out string s) ? s : null;
         public string HolderOf(Place p) => Owner.TryGetValue(p.Id, out string s) ? s : SideOf(p.Nation);
         public string Ground(double lat, double lon, string nation) => SideOf(nation);
+        internal Func<double, double, string, bool> Line = (lat, lon, side) => false;
+        public bool Army(double lat, double lon, string side) => Line(lat, lon, side);
         public double Garrison(Place p) => p.Kind == "NavalBase" ? 3 : p.Kind == "AirBase" ? 2 : 1;
         public int Guns(double lat, double lon, string side)
         {
@@ -54,7 +56,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["rules"] = Rules, ["convoy"] = Convoy, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -69,6 +71,40 @@ internal static class GroundWarTests
         Check(places.Select(p => p.Id).Distinct().Count() == places.Count, "no id twice");
         int road = places.Count(p => s.Spot(p) != null); Console.WriteLine("  a road within " + GroundSim.OffRoadKm + " km: " + road + " of " + places.Count + "; a railway within " + GroundSim.StationKm + " km: " + places.Count(p => s.Spot(p, true) != null));
         Check(road > places.Count * 0.7, "most places have a road");
+    }
+
+    // The roads as the map draws them: all of them once, in few lines.
+    private static void Mapped()
+    {
+        var tiles = new RoadTiles(roads);
+        double Length(RoadTiles.Line l) { double km = 0; for (int i = 1; i < l.Lat.Length; i++) km += GroundRoads.Km(l.Lat[i - 1], l.Lon[i - 1], l.Lat[i], l.Lon[i]); return km; }
+        double all = 0; var whole = RoadTiles.Around(2, 0, 0, 90, 180); foreach (int q in whole) all += tiles.Of(2, q).Sum(Length);
+        double want = 0; foreach (var r in roads.Roads) for (int i = 1; i < r.Lat.Length; i++) want += GroundRoads.Km(r.Lat[i - 1], r.Lon[i - 1], r.Lat[i], r.Lon[i]);
+        Check(Math.Abs(all / want - 1) < 0.01, "every road is drawn once: " + all.ToString("#,0") + " of " + want.ToString("#,0") + " km");
+        Check(RoadTiles.Level(10, true) == -1 && RoadTiles.Level(30, true) == 0 && RoadTiles.Level(200, false) == 1 && RoadTiles.Level(200, true) == 2, "levels");
+        foreach (var (name, lat, lon) in new[] { ("Europe", 50.0, 15.0), ("the United States", 39.0, -90.0), ("Japan", 36.0, 138.0) })
+            foreach (double ppd in new[] { 22.0, 80, 150, 300 })
+            {
+                int level = RoadTiles.Level(ppd, true); var t = System.Diagnostics.Stopwatch.StartNew();
+                var lines = RoadTiles.Around(level, lat, lon, 1080 / 2 / ppd, 1920 / 2 / ppd).SelectMany(q => tiles.Of(level, q)).ToList();
+                Console.WriteLine("  " + name + " at " + ppd + " px a degree: " + lines.Count + " lines, " + lines.Sum(l => l.Lat.Length) + " points, " + t.ElapsedMilliseconds + " ms");
+                Check(lines.Count > 0 && lines.Count < GroundRoadsShown, name + " at " + ppd + ": " + lines.Count + " lines");
+            }
+    }
+    private const int GroundRoadsShown = 3000;
+
+    // An army across the roads: nothing drives through, a drop goes over it, and the supply road is closed too.
+    private static void Army()
+    {
+        var s = Sim(out var w); Place from = P(s, "Gdynia"), to = P(s, "Khrabrovo"), air = P(s, "Lask");
+        bool there = true; w.Line = (lat, lon, side) => there && side == "red" && lat > 54.2 && lat < 55.3 && lon > 19 && lon < 23.5 && GroundRoads.Km(lat, lon, to.Lat, to.Lon) > 25; // also the way round through Lithuania
+        var road = s.Look(from, to, "blue", "road", 2, 0, 0, Start);
+        Check(road.No != null && road.No.Contains("army"), "an army closes the road: " + road.No);
+        Check(s.Look(air, to, "blue", "drop", 2, 0, 1, Start).No == null, "but not the sky: " + s.Look(air, to, "blue", "drop", 2, 0, 1, Start).No);
+        Check(s.Look(air, to, "blue", "drop", 2, 0, 1, Start).Share < 0.2 || !s.Feed(to, "blue").How.Contains("road"), "behind it nothing comes by road: " + s.Feed(to, "blue").How);
+        double weak = s.Stand(to); w.Line = (lat, lon, side) => side == "red" && lat > 54.2 && lat < 55 && lon > 19 && lon < 23.5; Check(s.Stand(to) == weak + GroundSim.ArmyNear, "an army on the spot joins in");
+        w.Line = (lat, lon, side) => false;
+        Check(s.Look(from, to, "blue", "road", 2, 0, 0, Start.AddHours(7)).No == null, "once it has gone the road is open");
     }
 
     private static void Rules()

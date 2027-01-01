@@ -27,6 +27,8 @@ internal sealed class GroundWar
     internal static readonly string[] Paces = { "off", "seldom", "regularly", "often" };
     internal static readonly double[] PaceDays = { 0, 9, 5, 2.5 };
     internal int Enemy, Allies;
+    internal static readonly string[] Maps = { "off", "main roads", "all roads" };
+    internal int Map = 1; // the roads on the campaign map
 
     // ---- The record -------------------------------------------------------------------
 
@@ -60,6 +62,7 @@ internal sealed class GroundWar
     internal readonly List<Held> Places = new List<Held>();
     internal readonly Dictionary<int, Hit> Down = new Dictionary<int, Hit>();                       // bridges; a railway's from RailBridges on
     internal readonly Dictionary<string, KeyValuePair<double, DateTime>> Away = new Dictionary<string, KeyValuePair<double, DateTime>>(StringComparer.Ordinal); // by base: battalions gone, and when that was counted
+    internal readonly HashSet<string> Founded = new HashSet<string>(StringComparer.Ordinal);       // places that have become bases of the campaign
     internal readonly List<string> Ended = new List<string>();
     internal int Made, Won, Lost, Opened, Fallen;
     internal DateTime NextEnemy, NextAllies, Ticked;
@@ -87,7 +90,8 @@ internal sealed class GroundWar
     internal static int MissionsFor(int rank) => MostMissions[Math.Max(0, Math.Min(4, rank))];
 
     internal static readonly string[] ArmsWords = { "motorised infantry", "tanks and infantry" };
-    internal static string Count(double battalions) { int n = (int)Math.Round(battalions); return n <= 1 ? "one battalion" : n == 2 ? "two battalions" : n == 3 ? "three battalions" : n == 4 ? "four battalions" : n + " battalions"; }
+    private static readonly string[] Numbered = { "one", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten" };
+    internal static string Count(double battalions) { int n = Math.Max(1, (int)Math.Round(battalions)); return (n < Numbered.Length ? Numbered[n] : n.ToString()) + (n == 1 ? " battalion" : " battalions"); }
 
     // ---- Movement ------------------------------------------------------------------------------
 
@@ -180,7 +184,7 @@ internal sealed class GroundWar
 
     internal Dictionary<string, object> Save() => new Dictionary<string, object>
     {
-        ["format"] = Format, ["set"] = Numbers(Enemy, Allies), ["tally"] = Numbers(Made, Won, Lost, Opened, Fallen), ["next"] = new List<object> { T(NextEnemy), T(NextAllies), T(Ticked) }, ["ended"] = Ended.Cast<object>().ToList(),
+        ["format"] = Format, ["set"] = Numbers(Enemy, Allies, Map), ["tally"] = Numbers(Made, Won, Lost, Opened, Fallen), ["next"] = new List<object> { T(NextEnemy), T(NextAllies), T(Ticked) }, ["ended"] = Ended.Cast<object>().ToList(), ["founded"] = Founded.OrderBy(x => x, StringComparer.Ordinal).Cast<object>().ToList(),
         ["missions"] = Missions.Select(m => (object)new Dictionary<string, object>
         {
             ["n"] = Numbers(m.Id, m.Battalions, m.Arms, m.Zone, m.Turned, (int)m.Phase, m.Link, m.Passed, m.Seen ? 1 : 0, m.Own ? 1 : 0), ["at"] = Numbers(m.Strength, m.Lat, m.Lon, m.KmDone, m.KmLeft, m.HoursLeft, m.Driven, m.Wait, m.Along, m.Supply),
@@ -195,8 +199,8 @@ internal sealed class GroundWar
     {
         if (!(kept.TryGetValue("format", out object format) && format as string == Format)) return null;
         double[] set = Numbers(kept, "set"), tally = Numbers(kept, "tally"); var next = (List<object>)kept["next"];
-        var g = new GroundWar { Enemy = (int)set[0], Allies = (int)set[1], Made = (int)tally[0], Won = (int)tally[1], Lost = (int)tally[2], Opened = (int)tally[3], Fallen = (int)tally[4], NextEnemy = T(next[0]), NextAllies = T(next[1]), Ticked = T(next[2]) };
-        g.Ended.AddRange(Words(kept, "ended"));
+        var g = new GroundWar { Enemy = (int)set[0], Allies = (int)set[1], Map = (int)set[2], Made = (int)tally[0], Won = (int)tally[1], Lost = (int)tally[2], Opened = (int)tally[3], Fallen = (int)tally[4], NextEnemy = T(next[0]), NextAllies = T(next[1]), Ticked = T(next[2]) };
+        g.Ended.AddRange(Words(kept, "ended")); g.Founded.UnionWith(Words(kept, "founded"));
         foreach (Dictionary<string, object> k in (List<object>)kept["missions"])
         {
             double[] n = Numbers(k, "n"), a = Numbers(k, "at"); string[] w = Words(k, "words"); var t = ((List<object>)k["when"]).Select(T).ToArray();

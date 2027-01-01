@@ -1,0 +1,253 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Sest.RuntimeFixes;
+
+namespace Mno.Ground;
+
+// F11, Ground: troops on the way, orders for new ones, the places that are
+// held, the armies' supplies, the roads that are hit and the settings. Its
+// rows are the same as on the other pages (SpacePage.cs); WorldGround.cs
+// carries the orders out.
+internal static class GroundPage
+{
+    private static object of;             // the campaign the choices below belong to
+    private static string from, to, way, sort, said;
+    private static int men, arms, zone;
+    private static string asked; private static GroundSim.Outlook answer;
+
+    private static readonly string[] Ways = { GroundWar.Road, GroundWar.Rail, GroundWar.Drop, GroundWar.Lift };
+    private static readonly string[] WayWords = { "by road", "by rail, then by road", "dropped from the air", "flown in" };
+    private static readonly string[] Sorts = { "any", "airfield", "port", "fuel", "base" };
+    private static readonly string[] SortWords = { "any", "airfields", "ports", "fuel", "bases of the campaign" };
+    internal const int MostPlaces = 40, MostMarked = 12;
+
+    internal static void Add() => WorldOperations.Add(new WorldOperations.Page { Name = "Ground", Signature = Signature, Draw = Page });
+
+    // From the map: the page with that place as the goal, from the nearest base that has troops and a way there.
+    private static Place wanted, chosen;
+    internal static void Open(Place goal) { if (goal != null) { wanted = goal; said = null; } WorldOperations.Open("Ground"); }
+    internal static string Line(GroundSim sim, GroundWar.Mission m, DateTime at) => Head(sim, m).Replace(" | ", ": ") + "\n" + Where(sim, m, at).Replace(" | ", ", ");
+
+    private static void Here(object state)
+    {
+        if (ReferenceEquals(of, state)) return;
+        of = state; from = to = said = asked = null; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
+    }
+
+    private static string Signature(object state)
+    {
+        if (!WorldGround.Running || state == null || !(Dcm.Record(state)?.War is GroundWar w)) return "";
+        Here(state); DateTime at = Dcm.Time(state);
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, said);
+    }
+
+    private static void Page(CampaignCosts.CostView v, object sim, object state, string side, Action changed)
+    {
+        v.Notes[0] = "Roads and railways: Natural Earth. Airfields: OurAirports. Both are in the public domain.";
+        v.Notes[1] = "Troops of a base come back slowly: one battalion in " + GroundWar.RefillDays.ToString("0") + " days.";
+        string why = WorldGround.Running ? "Ground missions belong to Global Command Operations." : "Ground missions are switched off, or could not be read.";
+        WorldGround.Theatre t = null;
+        try { if (sim != null && WorldGround.Running) t = WorldGround.Of(sim); if (t != null) { Here(state); Draw(t, side, v.AddCard, v.AddDetail, v.AddChoice, changed); return; } }
+        catch (Exception ex) { WorldGround.Stop(ex); why = "The ground missions have stopped. The log says why."; }
+        v.AddDetail(CostLineKind.Body, why);
+    }
+
+    // The page as lines, and what its arrows do: for the tests that have no window.
+    internal static List<(string Text, Action<int> Arrow)> Rows(object sim, string side)
+    {
+        var rows = new List<(string, Action<int>)>(); var t = WorldGround.Of(sim); Here(t.State);
+        Draw(t, side, (name, value, note, tone) => rows.Add(("[" + name + ": " + value + ", " + note + "]", null)), (kind, text) => rows.Add(((kind == CostLineKind.Section ? "== " : "   ") + text, null)), (label, value, arrow) => rows.Add((" > " + label + ": " + value, arrow)), () => { });
+        return rows;
+    }
+
+    private static T Step<T>(IList<T> all, T now, int step)
+    {
+        int at = all.IndexOf(now);
+        return at < 0 ? all[0] : all[((at + step) % all.Count + all.Count) % all.Count];
+    }
+
+    internal static void Draw(WorldGround.Theatre t, string side, Action<string, string, string, int> card, Action<CostLineKind, string> detail, Action<string, string, Action<int>> choose, Action changed)
+    {
+        var sim = t.Sim; var war = t.War; DateTime at = Dcm.Time(t.State); int rank = WorldGround.Rank(t.State); string enemy = GroundSim.Other(side);
+        void Section(string text) => detail(CostLineKind.Section, text);
+        void Item(string text) => detail(CostLineKind.Item, text);
+        void Pick(string label, string value, Action<int> change) => choose(label, value, step => { said = null; change(step); changed(); });
+        void Do(string label, string idle, Func<string> order) => choose(label, idle, step => { said = step < 0 ? null : order(); asked = null; changed(); });
+
+        var bases = t.Within(side, SpaceWar.ReachNm(rank));
+        var ours = war.Missions.Where(m => m.Side == side).OrderByDescending(m => m.Own).ToList(); var held = war.Places.Where(h => h.Side == side).ToList();
+        int ready = (int)bases.Sum(b => Math.Floor(sim.Ready(b, at)));
+        card("Troops ready", ready == 0 ? "None" : ready.ToString(), ready == 0 ? "at the bases in your reach" : (ready == 1 ? "battalion" : "battalions") + " at " + bases.Count + (bases.Count == 1 ? " base" : " bases") + " in your reach", 0);
+        card("On the way", ours.Count == 0 ? "None" : ours.Count.ToString(), ours.Count(m => m.Own) + " on your orders, " + ours.Count(m => !m.Own) + " on others'", 1);
+        card("Places taken", held.Count == 0 ? "None" : held.Count.ToString(), held.Count(h => h.Supply < GroundWar.Short) is int thin && thin > 0 ? thin + " short of supplies" : war.Places.Count(h => h.Side == enemy) + " taken by the enemy", 2);
+        if (said != null) detail(CostLineKind.Amount, said);
+
+        if (ours.Count > 0) Section("OUR TROOPS ON THE WAY");
+        foreach (var m in ours)
+        {
+            Item(Head(sim, m)); Item(Where(sim, m, at));
+            if (m.Own && m.Phase != GroundWar.Phase.Arrived && m.Phase != GroundWar.Phase.Flying && m.Way != GroundWar.Drop || m.Own && m.Phase == GroundWar.Phase.Muster)
+                Do("Call them back", "right arrow: they turn round and go home", () => { t.Change(() => sim.Recall(m, at)); return Head(sim, m) + ": called back."; });
+        }
+
+        Section("SEND TROOPS");
+        int most = GroundWar.BattalionsFor(rank), mine = ours.Count(m => m.Own);
+        if (bases.Count == 0) detail(CostLineKind.Time, "No base of ours is in the reach of your command.");
+        else if (mine >= GroundWar.MissionsFor(rank)) detail(CostLineKind.Time, "At your rank " + (mine == 1 ? "one force goes" : mine + " forces go") + " at a time. The next can go when " + (mine == 1 ? "it has" : "one of them has") + " arrived.");
+        else
+        {
+            if (wanted != null)
+            {
+                var start0 = bases.Where(b => sim.Ready(b, at) >= 1).OrderBy(b => b.Km(wanted)).FirstOrDefault();
+                if (start0 != null) { from = start0.Id; to = wanted.Id; sort = "any"; if (way == GroundWar.Lift || start0.Km(wanted) > Reach(way)) way = start0.Km(wanted) > 700 ? GroundWar.Drop : GroundWar.Road; }
+                else said = "No base in the reach of your command has troops ready.";
+                chosen = wanted; wanted = null;
+            }
+            bool air = way == GroundWar.Drop || way == GroundWar.Lift;
+            var near = bases.Where(b => t.EnemyKm(b, side) < Reach(way) && (!air || GroundSim.Transports(b))).ToList(); // where there is somebody to go to
+            if (near.Count > 0) bases = near;
+            if (!bases.Any(b => b.Id == from))
+            {
+                var first = bases.Where(b => sim.Ready(b, at) >= 1).Take(10).Select(b => (b, goals: Goals(t, b, side, at))).Where(x => x.goals.Count > 0).OrderBy(x => x.goals[0].Far).FirstOrDefault().b;
+                from = (first ?? bases[0]).Id; to = null;
+            }
+            var start = bases.First(b => b.Id == from);
+            Pick("From", start.Name + ", " + Ready(sim, start, at) + " ready", step => { from = Step(bases.Select(b => b.Id).ToList(), from, step); to = null; });
+            Pick("How", WayWords[Array.IndexOf(Ways, way)], step => { way = Step(Ways, way, step); if (Goals(t, start, side, at).Count == 0) from = to = null; });
+            Pick("Looking for", SortWords[Array.IndexOf(Sorts, sort)], step => { sort = Step(Sorts, sort, step); to = null; });
+            var goals = Goals(t, start, side, at);
+            if (chosen != null && chosen.Id == to && !goals.Any(g => g.Place == chosen)) goals = goals.Prepend((chosen, start.Km(chosen), start.Km(chosen).ToString("#,0") + " km")).ToList();
+            if (goals.Count == 0) detail(CostLineKind.Time, way == GroundWar.Lift ? "No other runway of ours lies in the reach of the transports." : way == GroundWar.Road ? "No road goes from there to such a place of the enemy's within two days. Another base, or another way?" : "No such place of the enemy's lies within " + Reach(way).ToString("#,0") + " km of there.");
+            else
+            {
+                if (!goals.Any(g => g.Place.Id == to)) to = goals[0].Place.Id;
+                var (goal, _, far) = goals.First(g => g.Place.Id == to);
+                Pick("To", goal.Name + ", " + goal.What + ", " + far + (sim.Holder(goal) == side ? ", ours" : ""), step => to = Step(goals.Select(g => g.Place.Id).ToList(), to, step));
+                men = Math.Max(1, Math.Min(most, men));
+                Pick("How many", GroundWar.Count(men) + (most == 1 ? ", the most at your rank" : " of at most " + most), step => men = (men - 1 + step + most) % most + 1);
+                if (way == GroundWar.Road || way == GroundWar.Rail) Pick("With", GroundWar.ArmsWords[arms], step => arms = 1 - arms); else if (arms != 0) arms = 0;
+                if (way == GroundWar.Drop) Pick("Drop them", GroundWar.DropWords[zone], step => zone = (zone + step + 3) % 3);
+                var o = Ask(sim, start, goal, side, at);
+                if (o.No != null) detail(CostLineKind.Time, o.No);
+                else
+                {
+                    foreach (string line in Outlook(t, start, goal, side, o, at)) Item(line);
+                    Do("Order", "right arrow to send them", () =>
+                    {
+                        string no = null; t.Change(() => no = sim.Order(start, goal, side, way, men, arms, zone, true, at));
+                        return no ?? Cap(GroundWar.Count(men)) + " of " + start.Name + (men == 1 ? " has" : " have") + " orders for " + goal.Name + ".";
+                    });
+                }
+                // On the campaign's own map it can be struck from the air and the sea, or landed at.
+                if (goal.Kind != "fuel" && sim.Holder(goal) == enemy && !goal.Base && !war.Founded.Contains(goal.Id))
+                {
+                    if (t.Marked(enemy) >= MostMarked) detail(CostLineKind.Body, MostMarked + " such places are on the campaign map already.");
+                    else Do("Put it on the map", "right arrow: aircraft can strike it and ships land troops there", () => { t.Change(() => t.Mark(goal, enemy)); return goal.Name + " is on the campaign map now, as a base of the enemy's."; });
+                }
+            }
+        }
+
+        if (held.Count > 0) Section("PLACES WE HAVE TAKEN");
+        foreach (var h in held.OrderBy(h => h.Supply))
+        {
+            var p = sim.At(h.Place); if (p == null) continue;
+            Item(p.Name + " | " + h.Troops.ToString("0.0") + (h.Troops < 1.05 && h.Troops > 0.95 ? " battalion" : " battalions") + ", " + GroundWar.SupplyWord(h.Supply) + " (" + Math.Round(h.Supply * 100) + " %) | " + h.How);
+        }
+
+        var seen = war.Missions.Where(m => m.Side == enemy && m.Seen).ToList();
+        if (seen.Count > 0) Section("ENEMY TROOPS SEEN");
+        foreach (var m in seen) Item(Cap(GroundWar.Count(m.Battalions)) + " | probably for " + (sim.At(m.To)?.Name ?? "one of our places") + " | " + GroundRoads.Km(m.Lat, m.Lon, sim.At(m.To).Lat, sim.At(m.To).Lon).ToString("0") + " km away when last seen");
+
+        var down = war.Down.Where(d => d.Value.Until > at).OrderBy(d => d.Value.Until).ToList();
+        if (down.Count > 0) Section("BRIDGES THAT ARE DOWN");
+        foreach (var d in down.Take(12))
+        {
+            var net = d.Value.Rail ? WorldGround.Rails : WorldGround.Roads; var s = net.Spans[d.Key - (d.Value.Rail ? GroundWar.RailBridges : 0)];
+            Item((d.Value.Rail ? "Railway, " : "Road, ") + s.Name + " | costs " + Math.Round(war.WaitNow(d.Key, s.Wide, at)) + " hours | whole again about " + d.Value.Until.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        var armies = t.Armies().Where(a => a.Side == side).OrderBy(a => a.Stock.Days).ToList();
+        if (armies.Count > 0) Section("SUPPLIES OF OUR ARMIES");
+        foreach (var a in armies.Take(12)) Item(a.Name + " | " + (a.Stock.Days < 1 ? "used up" : "for " + a.Stock.Days.ToString("0") + (Math.Round(a.Stock.Days) == 1 ? " day" : " days")) + (a.Stock.Spent ? " | no attack until more has come" : a.Stock.Use > Pace.QuietUse + 0.5 ? " | attacking" : " | holding"));
+        if (armies.Count > 0) detail(CostLineKind.Body, "An attack uses up several days' supplies in one. What comes forward gets less the farther an army has gone from its own ground.");
+
+        Section("HOW THE GROUND WAR IS PLAYED");
+        void Set(string label, string[] words, int value, Action<int> set) => Pick(label, words[value], step => t.Change(() => set((value + step + words.Length) % words.Length)));
+        Set("The enemy sends troops", GroundWar.Paces, war.Enemy, n => { war.Enemy = n; if (war.NextEnemy < at) war.NextEnemy = at.AddDays(1); });
+        Set("Our other commanders send", GroundWar.Paces, war.Allies, n => { war.Allies = n; if (war.NextAllies < at) war.NextAllies = at.AddDays(1); });
+        Set("Roads on the campaign map", GroundWar.Maps, war.Map, n => war.Map = n);
+        detail(CostLineKind.Body, "A bridge that is hit never stops a column: it finds another way, or waits for a ferry or a pontoon. An army that stands across a road does stop it. A place you take becomes a base of ours, and lives on what reaches it.");
+        if (war.Ended.Count > 0) { Section("WHAT HAS HAPPENED"); foreach (string line in war.Ended) Item(line); }
+    }
+
+    private static string Ready(GroundSim sim, Place b, DateTime at) { int n = (int)Math.Floor(sim.Ready(b, at)); return n == 0 ? "nobody" : GroundWar.Count(n); }
+    private static string Cap(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
+    private static double Reach(string way) => // kilometres
+         way == GroundWar.Drop || way == GroundWar.Lift ? GroundWar.AirReachKm : way == GroundWar.Rail ? 1500 : 700;
+
+    // The nearest places that fit: by road in hours, otherwise as the crow flies. Troops flown in go where the runway is ours.
+    private static string listed; private static List<(Place Place, double Far, string Words)> goalsNow;
+    private static List<(Place Place, double Far, string Words)> Goals(WorldGround.Theatre t, Place start, string side, DateTime at)
+    {
+        string key = string.Join("|", start.Id, way, sort, arms, at.Ticks / TimeSpan.TicksPerHour / 6, t.War.Made, t.War.Places.Count, t.War.Down.Count, t.War.Founded.Count);
+        if (key == listed) return goalsNow;
+        string enemy = GroundSim.Other(side);
+        bool Fits(Place p)
+        {
+            if (p.Kind == "base" || sort != "any" && (sort == "base" ? !p.Base : p.Base || p.Kind != sort)) return false;
+            string h = t.Sim.Holder(p); return way == GroundWar.Lift ? h == side && (p.Base || t.War.At(p.Id) != null) : h == enemy || h == side && t.War.At(p.Id) != null;
+        }
+        listed = key;
+        if (way == GroundWar.Road) return goalsNow = t.Sim.Within(start, side, arms, RoadHours, at, Fits).Take(MostPlaces).Select(g => (g.Place, g.Hours, Hours(g.Hours) + " by road")).ToList();
+        double reach = Reach(way), lat = reach / 110;
+        return goalsNow = WorldGround.Places.Concat(t.Bases).Where(p => p.Id != start.Id && Math.Abs(p.Lat - start.Lat) < lat).Select(p => (p, km: start.Km(p))).Where(x => x.km < reach).OrderBy(x => x.km).Where(x => Fits(x.p)).Take(MostPlaces).Select(x => (x.p, x.km, x.km.ToString("#,0") + " km")).ToList();
+    }
+    private const double RoadHours = 48;
+
+    private static GroundSim.Outlook Ask(GroundSim sim, Place start, Place goal, string side, DateTime at)
+    {
+        string key = string.Join("|", start.Id, goal.Id, way, men, arms, zone, at.Date.AddHours(at.Hour).Ticks, sim.War.Made, sim.War.Down.Count);
+        if (key != asked) { answer = sim.Look(start, goal, side, way, men, arms, zone, at); asked = key; }
+        return answer;
+    }
+
+    private static string Hours(double h) => h < 36 ? Math.Round(h).ToString("0") + " hours" : (h / 24).ToString("0.0") + " days";
+
+    private static IEnumerable<string> Outlook(WorldGround.Theatre t, Place start, Place goal, string side, GroundSim.Outlook o, DateTime at)
+    {
+        string there = MissileSite.At(at.AddHours(o.Whole));
+        if (way == GroundWar.Road) yield return "The way | " + o.Km.ToString("#,0") + " km by road | " + Hours(o.Muster) + " to get ready, " + Hours(o.Hours) + " on the way | there " + there;
+        else if (way == GroundWar.Rail) yield return "The way | " + o.RailKm.ToString("#,0") + " km by rail to " + o.Via.Name + ", " + o.Km.ToString("#,0") + " km by road | there " + there;
+        else yield return "The way | " + o.Km.ToString("#,0") + " km by air" + (o.OffRoad > 0 ? ", " + o.OffRoad.ToString("0") + " km on foot" : "") + " | " + Hours(o.Muster) + " to get ready | there " + there;
+        if (o.Down.Count > 0) yield return "Bridges down on the way | " + string.Join("; ", o.Down.Take(3)) + (o.Down.Count > 3 ? " and " + (o.Down.Count - 3) + " more" : "");
+        if (way == GroundWar.Drop || way == GroundWar.Lift) yield return "Danger in the air | " + GroundWar.RiskWord(o.Risk);
+        if (t.Sim.Holder(goal) != side)
+        {
+            yield return "Who holds it | " + (o.Garrison < 0.4 ? "a guard" : o.Garrison < 0.75 ? "about half a battalion" : "about " + GroundWar.Count(o.Garrison)) + " | our chances are " + GroundWar.OddsWord(o.Odds);
+            yield return "What it gives | " + Gives(goal);
+            yield return "Supplies once we have it | " + (o.Share >= 0.9 ? "all it needs" : o.Share >= 0.6 ? "most of what it needs" : o.Share >= GroundWar.Short ? "half of what it needs" : "next to nothing: they have to be joined within a few days");
+        }
+    }
+
+    private static string Gives(Place p) => p.Kind == "fuel" ? WorldGround.FuelPoints + " credits a day, no longer the enemy's" : p.Base ? "a base of the enemy's, with all that stands there" :
+        p.Kind == "airfield" ? "a runway of " + p.Runway.ToString("#,0") + " m, room for " + WorldGround.Capacity(p.Runway) + " aircraft" : "a port for our ships and convoys";
+
+    private static string Head(GroundSim sim, GroundWar.Mission m) => Cap(GroundWar.Count(m.Battalions)) + (m.Arms == 1 ? ", tanks and infantry" : "") + " | " + (sim.At(m.From)?.Name ?? "") + " to " + (sim.At(m.To)?.Name ?? "") + (m.Own ? "" : " | ordered by others");
+
+    private static string Where(GroundSim sim, GroundWar.Mission m, DateTime at)
+    {
+        string what;
+        switch (m.Phase)
+        {
+            case GroundWar.Phase.Muster: what = "Getting ready, off on " + MissileSite.At(m.Leaves); break;
+            case GroundWar.Phase.Flying: what = "In the air, there in about " + Math.Max(1, Math.Round(m.HoursLeft)) + (Math.Round(m.HoursLeft) <= 1 ? " hour" : " hours"); break;
+            case GroundWar.Phase.Riding: what = "On the train to " + (sim.At(m.Via)?.Name ?? "the railhead") + ", " + m.KmLeft.ToString("#,0") + " km to go"; break;
+            case GroundWar.Phase.Arrived: case GroundWar.Phase.Fighting: what = "Before " + (sim.At(m.To)?.Name ?? "the place") + ": the attack begins"; break;
+            default: what = (m.Way == GroundWar.Drop ? "On foot, " : "On the road, ") + m.KmLeft.ToString("#,0") + " km to go, there about " + MissileSite.At(at.AddHours(m.Way == GroundWar.Drop ? m.HoursLeft : GroundWar.WithHalts(m.HoursLeft, m.Driven))); break;
+        }
+        if (m.Turned > 0) what = "Held up: the enemy's army stands across every road";
+        else if (m.Wait >= 1 && m.Phase == GroundWar.Phase.Moving) what += m.Wait <= GroundWar.RestHours && m.Driven < 0.01 ? " | halted for " + Math.Round(m.Wait) + " hours" : " | waits " + Math.Round(m.Wait) + " hours at a bridge";
+        return what + (m.Strength < m.Battalions * 0.97 ? " | " + Math.Round(100 * m.Strength / m.Battalions) + " % of their strength left" : "") + (m.Seen ? " | the enemy has seen them" : "");
+    }
+}
