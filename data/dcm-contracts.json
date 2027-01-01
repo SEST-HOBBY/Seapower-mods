@@ -131,6 +131,10 @@
    "does": "leaves nuclear missiles and loadouts out of what a side may fire until its release, then adds to the losses of a nuclear strike and to its costs, fires the AI side's answer through DCM's own strike order, and adds launches from missile sites ashore to the salvos in flight; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []
   },
+  "the GCO satellites": {
+   "does": "gives each side the satellites of its countries in place of DCM's one, works out their passes itself and hands what they see to DCM's own contact and base reports, later and only as far as the player's rank reaches; makes an AI side whose satellites are gone plan from its contacts through DCM's own question for that, lowers the weight of a missile strike without satellite navigation, and has ground stations struck through DCM's own strike order; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
+  },
   "the GCO land war": {
    "does": "sets the day a named reinforcement is counted from before DCM looks at it, raises the player's next free division through DCM's own production call, and names the port American divisions embark at; the F11 page only reads",
    "unchanged": [

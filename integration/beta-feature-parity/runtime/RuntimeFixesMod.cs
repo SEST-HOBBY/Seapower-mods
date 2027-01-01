@@ -349,6 +349,19 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// rules, outside the lock and the costs (BuilderNuclear.cs).
 			BuilderNuclear.Wanted = Policy.TextOption(lines, "WorldBuilderNuclear", "1") == "1";
 			if (Policy.TextOption(lines, "WorldNuclear", "1") == "1") WorldNuclear.Start(assembly);
+			// Default on: WorldSpace=0 in [Runtime] leaves GCO with Dynamic
+			// Campaign Mod's one KH-11 a side (WorldSpace.cs, SpaceRules.cs).
+			// Needs WorldScore, which keeps its record. Binds DCM on its own.
+			// WorldSpaceStations=0 leaves the ground stations out of every
+			// strike; SpaceWeapons=0 keeps satellites from being shot down;
+			// SpaceNuclearBurst=0 takes out the nuclear burst in orbit.
+			// WorldSpaceEnemyLooks=1 (default 0): in campaigns begun from now on
+			// the enemy has to find the player's ships; F11, Space changes it.
+			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
+			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
+			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
+			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
+			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
 			if (Policy.TextOption(lines, "NuclearBlast", "1") == "1")

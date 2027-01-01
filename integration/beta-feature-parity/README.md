@@ -1196,6 +1196,58 @@ checked against the game's code; no blast has been seen in the game yet.
 simulation without Unity, with stand-in units and an all-sea map, through a save
 and a load.
 
+## Satellites in GCO (`runtime/SpaceRules.cs`, `runtime/SpaceOrbits.cs`, `runtime/SpaceStations.cs`, `runtime/WorldSpace.cs`, `runtime/SpacePage.cs`)
+
+The owner (1 Jan 2027): "realism and believable style of information flow", "emphasis
+on the satellite system and potential upgrades to it in terms of constellations and
+the access to information", and "tactical anti-satellite weapons in a similar sense
+to the escalation for nuclear war".
+
+DCM gives each side one KH-11 in any year (a RORSAT and an EORSAT to a Soviet one),
+about one daylight look at a place in six days, and its AI plans on the truth. In
+GCO, instead:
+
+- **Six services.** Radar, camera and signals satellites fly low; communications,
+  navigation and missile warning fly far out. Each side has the 2028 satellites of its
+  countries and a few bought from companies. The numbers are MNO's own estimates of
+  what matters to a war at sea, not a count of everything in orbit.
+- **Passes.** The satellites of a service fly as up to three groups with a swath of
+  their own together; cameras need daylight and no heavy cloud. Contacts go through
+  DCM's own reports, with the place and time of the look. Routine passes are not told:
+  one message in six hours, and only when something new was found.
+- **Access by rank.** A task force's commander gets what lies within 500 nm of his own
+  forces, 40 minutes after the look; the theatre's commander everything after 8. Every
+  commander may ask for a look at an enemy base or a contact's last known place, one
+  to six a day.
+- **Ground stations.** 41 real ones, struck from the same menus as a base (numbers
+  -9101 to -9299, never change one). 2,000 of warhead weight closes one for ten days.
+- **What losing them does.** Radar and signals under 40 % of the start: that AI side
+  no longer knows where our ships are (`Knowledge.Truth` and `Thin` say no).
+  Navigation: cruise missiles do down to 70 % of their damage. Communications: reports
+  take up to three times as long, and missiles with a satellite link get no updates in
+  a battle. Warning: no early warning of nuclear missiles, and that side's own are
+  released at 45 % war will instead of 30 %.
+- **Steps.** Jamming from the first day (12 hours, from the command of a sector). New
+  satellites from real launch sites for DCM's points. Shooting satellites down once a
+  side is at 60 % war will and behind, or the other has done it: from batteries ashore
+  or ships with SM-3; the first costs war will and score, and fragments go on hitting
+  everybody's. After nuclear release, a warhead set off in orbit, a what-if. What a
+  Career officer may not order, headquarters does.
+- **An enemy that has to find you.** A switch on the F11 page, off at first
+  (`WorldSpaceEnemyLooks=1` turns it on for new campaigns).
+- **With other mods.** Missile sites, nuclear rules, the score and the satellite-linked
+  missile families are MNO's own. The Construction Extension (Workshop 3849094699) is
+  optional: its satellites fly along, its jammers, warning radars and anti-satellite
+  sites count, and those sites wait until both sides' weapons are released
+  (`BuiltSpace.cs`, by reflection; none of its code or data is here).
+- The rules, orbits and stations use no game or DCM type. The record is kept with the
+  score (`mno-space/1`), so a running campaign begins with full fleets.
+- Not in it: the burst in orbit and fragments do not hit satellites the Construction
+  Extension launched, and the map has no mark for ground stations.
+- Off: `WorldSpace=0`; parts of it: `WorldSpaceStations`, `SpaceWeapons`,
+  `SpaceNuclearBurst`. Tested in DCM's own simulation (`tests/WorldSpaceTests.cs`,
+  with the real Construction Extension under `MNO_CONSTRUCTION`), not in the game.
+
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 
 Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.

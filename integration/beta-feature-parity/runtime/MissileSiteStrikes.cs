@@ -7,7 +7,8 @@ using System.Reflection;
 
 namespace Sest.RuntimeFixes;
 
-// The missile sites of LandMissilesRules.cs as targets (owner, 27 December
+// The missile sites of LandMissilesRules.cs, and the ground stations of
+// SpaceStations.cs, as targets (owner, 27 December
 // 2026: "attacking strategic sites, such as these, to negate opponents ability
 // to utilise").
 //
@@ -22,7 +23,7 @@ internal static class MissileSiteStrikes
 {
     private const string HarmonyId = "io.github.sest-hobby.missile-site-strikes", Core = "DynamicCampaignMod.Core.", Map = "DynamicCampaignMod.UI.Map.";
     internal static bool Wanted = true; // WorldMissileSiteStrikes in sest_runtime.ini
-    private static bool on, stopped;
+    private static bool on, hooked, stopped;
 
     private static Type orderType;
     private static ConstructorInfo place;
@@ -36,11 +37,23 @@ internal static class MissileSiteStrikes
     private static readonly Dictionary<int, object> made = new Dictionary<int, object>();
 
     internal static bool On => on && !stopped && !NuclearRules.Never && LandMissiles.On;
+    private static bool Live => hooked && !stopped;
+
+    // The place a strike's number stands for, or null: no such place, or not to be struck in this game.
+    internal static StrikeSite Site(int order) => !Live || !(StrikeSite.At(order) is StrikeSite s) || !(s is MissileSite ? On : WorldSpace.Struck) ? null : s;
 
     // Asked by LandMissiles.Install.
     internal static void Install(Assembly a)
     {
         if (!Wanted) { Api.Log("GCO missile site strikes switched off"); return; }
+        on = Hook(a);
+        if (on) Api.Log("GCO missile site strikes installed: the sites can be struck like a base");
+    }
+
+    // Asked by WorldSpace.Install too, for the ground stations.
+    internal static bool Hook(Assembly a)
+    {
+        if (hooked || stopped) return !stopped;
         try
         {
             Bind(a);
@@ -56,10 +69,9 @@ internal static class MissileSiteStrikes
             Api.Postfix(airMenu, me, nameof(AfterAirMenu), HarmonyId);
             Api.Postfix(stamp, me, nameof(AfterStamp), HarmonyId);
             Api.Postfix(targetOf, me, nameof(AfterTarget), HarmonyId);
-            on = true;
-            Api.Log("GCO missile site strikes installed: the sites can be struck like a base");
+            return hooked = true;
         }
-        catch (Exception ex) { Stop(ex); }
+        catch (Exception ex) { Stop(ex); return false; }
     }
 
     private static void Stop(Exception ex)
@@ -121,7 +133,7 @@ internal static class MissileSiteStrikes
         made.Clear();
     }
 
-    private static object Order(MissileSite s)
+    private static object Order(StrikeSite s)
     {
         if (made.TryGetValue(s.Order, out object order)) return order;
         order = Activator.CreateInstance(orderType, true);
@@ -130,8 +142,7 @@ internal static class MissileSiteStrikes
         // Its time is long over, so that the Admiralty never counts a strike for it.
         Set("Deadline", DateTime.MinValue); Named("Status", "Active"); Named("Kind", "LandStrike"); Named("StrikeTarget", "CoastalMissileSite");
         Set("Id", s.Order); Set("Area", place.Invoke(new object[] { s.Lat, s.Lon }));
-        Set("SiteName", s.Name); Set("Title", "Strike " + s.Name); Set("SiteType", "nuclear missile site, " + WorldSidesRules.Name(s.Nation)); Set("SiteDid", "missiles destroyed");
-        Set("SiteEffect", "Every " + s.Things(1) + " destroyed is one nuclear missile the enemy cannot fire.");
+        Set("SiteName", s.Name); Set("Title", "Strike " + s.Name); Set("SiteType", s.Kind); Set("SiteDid", s.Done); Set("SiteEffect", s.Effect);
         return made[s.Order] = order;
     }
 
@@ -139,17 +150,17 @@ internal static class MissileSiteStrikes
 
     internal static void AfterSiteOrder(object __instance, int __0, ref object __result)
     {
-        if (!On || __result != null || !(MissileSite.Of(__0) is MissileSite s)) return;
+        if (!Live || __result != null || !(Site(__0) is StrikeSite s)) return;
         try { if (WorldNuclear.InWorld(WorldNuclear.StateOf(__instance))) __result = Order(s); }
         catch (Exception ex) { Stop(ex); }
     }
 
     internal static bool BeforeHolder(object __instance, object __0, ref string __result)
     {
-        if (!On || __0 == null) return true;
+        if (!Live || __0 == null) return true;
         try
         {
-            if (!(MissileSite.Of((int)orderId.GetValue(__0)) is MissileSite s)) return true;
+            if (!(Site((int)orderId.GetValue(__0)) is StrikeSite s)) return true;
             __result = LandMissiles.SideOf(WorldNuclear.StateOf(__instance), s.Nation);
             return false;
         }
@@ -159,21 +170,32 @@ internal static class MissileSiteStrikes
     // The strike's result, conventional or nuclear: missiles destroyed.
     internal static void AfterLanded(object __instance, object __0, double __2, object __result)
     {
-        if (!On || __0 == null || __result == null) return;
+        if (!Live || __0 == null || __result == null) return;
         try
         {
-            if (!(MissileSite.Of((int)orderId.GetValue(__0)) is MissileSite s)) return;
+            if (!(Site((int)orderId.GetValue(__0)) is StrikeSite s)) return;
             object state = WorldNuclear.StateOf(__instance);
             int? nuclear = WorldNuclear.Landing(__2);
             if (__2 <= 0) return; // DCM's words: nothing got through
-            int left = LandMissiles.Left(state, s);
+            if (s is GroundStation)
+            {
+                double down = nuclear != null ? NuclearRules.OutHours : GroundStation.OutHours(__2);
+                if (down >= 1) WorldScore.Change(state, score => score.Space.Close(s.Id, WorldNuclear.Now(state).AddHours(down)));
+                string told = GroundStation.Did(down);
+                done.SetValue(__result, told); finished.SetValue(__result, down >= 1);
+                notice.SetValue(__result, s.Name + ": " + told + ".");
+                WorldSpace.Refresh(state);
+                return;
+            }
+            var m = (MissileSite)s;
+            int left = LandMissiles.Left(state, m);
             double roll = new Random(s.Order * 7919 + (int)(WorldNuclear.Now(state).Ticks / 600000000) + (int)__2).NextDouble();
-            int gone = nuclear is int n ? s.DestroyedNuclear(n, left) : s.Destroyed(__2, roll, left);
+            int gone = nuclear is int n ? m.DestroyedNuclear(n, left) : m.Destroyed(__2, roll, left);
             if (gone > 0) WorldScore.Change(state, score => score.Nuclear.Lost[s.Id] = score.Nuclear.LostAt(s.Id) + gone);
             WorldNuclear.Destroyed(gone);
             double hours = gone >= left ? 0 : nuclear != null ? NuclearRules.OutHours : MissileSite.ShutHours(__2);
             if (hours >= 0.5) WorldScore.Change(state, score => score.Nuclear.Close(s.Id, WorldNuclear.Now(state).AddHours(hours)));
-            string what = s.Did(gone, left, hours);
+            string what = m.Did(gone, left, hours);
             done.SetValue(__result, what); finished.SetValue(__result, gone > 0);
             notice.SetValue(__result, s.Name + ": " + what + ".");
         }
@@ -193,31 +215,44 @@ internal static class MissileSiteStrikes
         return s != null && MissileSite.Read(factsDone.GetValue(told) as string, out gone, out hours) ? s : null;
     }
 
+    private static GroundStation ReportedStation(object report, out int hours)
+    {
+        hours = 0;
+        if (report == null || !(bool)siteStrike.GetValue(report) || !(facts.GetValue(report) is object told)) return null;
+        var s = GroundStation.All.FirstOrDefault(x => x.Name == strikeOn.GetValue(report) as string);
+        return s != null && GroundStation.Read(factsDone.GetValue(told) as string, out hours) ? s : null;
+    }
+
     internal static void AfterStamp(object __0, ref string __result)
     {
-        if (!On) return;
-        try { if (Reported(__0, out int gone, out int hours) is MissileSite s) __result = s.Stamp(gone, hours); }
+        if (!Live) return;
+        try
+        {
+            if (Reported(__0, out int gone, out int hours) is MissileSite s) __result = s.Stamp(gone, hours);
+            else if (ReportedStation(__0, out int down) != null) __result = GroundStation.Stamp(down);
+        }
         catch (Exception ex) { Stop(ex); }
     }
 
     internal static void AfterTarget(object __0, object __result)
     {
-        if (!On || __result == null) return;
+        if (!Live || __result == null) return;
         try
         {
-            if (!(Reported(__0, out int gone, out int hours) is MissileSite s)) return;
+            var s = Reported(__0, out int gone, out int hours);
+            if (s == null && ReportedStation(__0, out hours) == null) return;
             void Box(string label, string value, string sub)
             {
                 object box = Activator.CreateInstance(boxType, true);
                 boxLabel.SetValue(box, label); boxValue.SetValue(box, value); boxSub.SetValue(box, sub);
                 ((IList)boxes.GetValue(__result)).Add(box);
             }
-            Box(s.Things(2).ToUpperInvariant(), gone + " of " + s.Missiles, "destroyed");
-            if (hours > 0) Box("LAUNCHES", "OUT " + hours + " H", "to " + MissileSite.At(((DateTime)reportAt.GetValue(__0)).AddHours(hours)));
+            if (s != null) Box(s.Things(2).ToUpperInvariant(), gone + " of " + s.Missiles, "destroyed");
+            if (hours > 0) Box(s != null ? "LAUNCHES" : "STATION", "OUT " + hours + " H", "to " + MissileSite.At(((DateTime)reportAt.GetValue(__0)).AddHours(hours)));
             string done = (factsDone.GetValue(facts.GetValue(__0)) as string).ToUpperInvariant();
             ((List<string>)targetLines.GetValue(__result)).RemoveAll(l => l == done);
-            weightShare.SetValue(__result, Math.Min(1, (double)weightOf.GetValue(__result) / MissileSite.ShutWeight));
-            weightNote.SetValue(__result, "a " + s.Things(1) + " takes " + N(s.Each));
+            weightShare.SetValue(__result, Math.Min(1, (double)weightOf.GetValue(__result) / (s != null ? MissileSite.ShutWeight : GroundStation.OutWeight)));
+            weightNote.SetValue(__result, s != null ? "a " + s.Things(1) + " takes " + N(s.Each) : N(GroundStation.OutWeight) + " puts it out for " + N(GroundStation.OutMost) + " h");
         }
         catch (Exception ex) { Stop(ex); }
     }
@@ -232,12 +267,12 @@ internal static class MissileSiteStrikes
 
     internal static void AfterLaunch(object __instance)
     {
-        if (!On) return;
+        if (!Live) return;
         try
         {
             foreach (object salvo in WorldNuclear.Salvos(WorldNuclear.StateOf(__instance)))
             {
-                if (MissileSite.Of((int)salvoOrder.GetValue(salvo)) == null) continue;
+                if (Site((int)salvoOrder.GetValue(salvo)) == null) continue;
                 foreach (object leg in (IEnumerable)salvoRoute.GetValue(salvo)) point.SetValue(leg, Near(point.GetValue(leg), salvoFrom.GetValue(salvo)));
             }
         }
@@ -246,7 +281,7 @@ internal static class MissileSiteStrikes
 
     internal static void AfterOrder(object __0, int __1, string __result)
     {
-        if (!On || __result != null || MissileSite.Of(__1) == null) return;
+        if (!Live || __result != null || Site(__1) == null) return;
         try
         {
             object task = mission.GetValue(__0);
@@ -259,10 +294,10 @@ internal static class MissileSiteStrikes
     internal static void BeforeView(object __0, object __2, out object __state)
     {
         __state = null;
-        if (!On || __0 == null || __2 == null) return;
+        if (!Live || __0 == null || __2 == null) return;
         try
         {
-            if (!(MissileSite.Of((int)salvoOrder.GetValue(__2)) is MissileSite s) || !WorldNuclear.InWorld(__0)) return;
+            if (!(Site((int)salvoOrder.GetValue(__2)) is StrikeSite s) || !WorldNuclear.InWorld(__0)) return;
             object order = Order(s);
             ((IList)orders.GetValue(__0)).Add(order);
             __state = order;
@@ -277,16 +312,20 @@ internal static class MissileSiteStrikes
 
     // ---- The strike menus ------------------------------------------------------------
 
-    private static IEnumerable<MissileSite> Targets(object state, string side) =>
-        !WorldNuclear.InWorld(state) || WorldNuclear.Rules(state) == null || !(side == CampaignScore.Blue || side == CampaignScore.Red) ? Enumerable.Empty<MissileSite>() :
-            LandMissiles.Of(state, CampaignScore.Other(side)).Where(s => LandMissiles.Left(state, s) > 0);
+    private static IEnumerable<StrikeSite> Targets(object state, string side)
+    {
+        if (!WorldNuclear.InWorld(state) || WorldNuclear.Rules(state) == null || !(side == CampaignScore.Blue || side == CampaignScore.Red)) yield break;
+        string enemy = CampaignScore.Other(side);
+        if (On) foreach (var s in LandMissiles.Of(state, enemy).Where(s => LandMissiles.Left(state, s) > 0)) yield return s;
+        if (WorldSpace.Struck) foreach (var g in WorldSpace.StationsOf(state, enemy).OrderBy(g => g.Name, StringComparer.Ordinal)) yield return g;
+    }
 
     private static string N(double n) => n.ToString("#,0", CultureInfo.InvariantCulture);
 
-    private static void Add(object menu, object mover, object from, MissileSite s, string key, string more, Func<string> order, string tip, bool? pick, int salvo)
+    private static void Add(object menu, object mover, object from, StrikeSite s, string key, string more, Func<string> order, string tip, bool? pick, int salvo)
     {
         object target = area.GetValue(Order(s));
-        object e = entry.Invoke(null, new object[] { mover, key + s.Order, s.Name + " (missile site) · " + N((double)distance.Invoke(null, new[] { target, from })) + " nm" + more, order, tip, pick, true });
+        object e = entry.Invoke(null, new object[] { mover, key + s.Order, s.Name + " (" + s.Label + ") · " + N((double)distance.Invoke(null, new[] { target, from })) + " nm" + more, order, tip, pick, true });
         entryTarget.SetValue(e, Near(target, from)); entrySite.SetValue(e, Order(s)); entrySalvo.SetValue(e, salvo);
         ((IList)entryChildren.GetValue(menu)).Add(e);
         // Greyed with the reason where no base is in reach.
@@ -294,8 +333,10 @@ internal static class MissileSiteStrikes
     }
 
     // How many go if everything gets through.
-    private static string Hopes(MissileSite s, double weight)
+    private static string Hopes(StrikeSite site, double weight)
     {
+        if (site is GroundStation) return GroundStation.OutHours(weight) < 1 ? "This is too light to put it out of action: it takes " + N(GroundStation.Least) + " of warhead weight at least." : "If all get through, it is out of action for about " + N(GroundStation.OutHours(weight)) + " hours.";
+        var s = (MissileSite)site;
         int n = (int)(weight / s.Each);
         return n == 0 ? "This is light for the site: one " + s.Things(1) + " takes " + N(s.Each) + " of warhead weight, and this is " + N(weight) + "."
             : "If all get through, about " + Math.Min(n, s.Missiles) + " " + s.Things(n) + " are destroyed.";
@@ -303,7 +344,7 @@ internal static class MissileSiteStrikes
 
     internal static void AfterSeaMenu(object __0, object __1, object __2)
     {
-        if (!On) return;
+        if (!Live) return;
         try
         {
             object state = WorldNuclear.StateIn(__0), menu = ((IList)__2).Cast<object>().FirstOrDefault(e => entryKey.GetValue(e) as string == "seastrike");
@@ -318,7 +359,7 @@ internal static class MissileSiteStrikes
                 object at = area.GetValue(Order(s));
                 int fire = Math.Min(wanted, ((Dictionary<string, int>)loadAt.Invoke(strikes, new[] { __1, at })).Values.Sum());
                 if (fire <= 0) continue;
-                string hopes = nuclear ? "Each that gets through destroys up to " + s.DestroyedNuclear(1, s.Missiles) + " " + s.Things(2) + "." : Hopes(s, (double)salvoWeight.Invoke(strikes, new[] { __1, at, fire }));
+                string hopes = nuclear && s is MissileSite m ? "Each that gets through destroys up to " + m.DestroyedNuclear(1, m.Missiles) + " " + m.Things(2) + "." : Hopes(s, (double)salvoWeight.Invoke(strikes, new[] { __1, at, fire }));
                 Add(menu, __1, from, s, "seastrike:site:", " · fire " + fire, () => (string)orderGroup.Invoke(all, new object[] { __1, s.Order, fire }), Tip(s, hopes), null, fire);
             }
         }
@@ -327,7 +368,7 @@ internal static class MissileSiteStrikes
 
     internal static void AfterAirMenu(object __0, object __1, object __result)
     {
-        if (!On || __result == null) return;
+        if (!Live || __result == null) return;
         try
         {
             if (!(bool)strikeLoadout.Invoke(null, new[] { loadoutName.GetValue(__1) })) return;
@@ -340,6 +381,10 @@ internal static class MissileSiteStrikes
         catch (Exception ex) { Stop(ex); }
     }
 
-    private static string Tip(MissileSite s, string hopes) =>
+    // For an AI side's own order. Null when the missiles are on their way.
+    internal static string Fire(object strikes, object group, StrikeSite s, int n, Dictionary<string, int> spare) =>
+        fireSite.Invoke(strikes, new object[] { group, s.Order, n, null, spare }) as string;
+
+    private static string Tip(StrikeSite site, string hopes) => !(site is MissileSite s) ? site.Effect + " " + hopes + " The enemy's SAM sites in reach of it fire as at any strike. Settled without a battle unless enemy fighters meet your aircraft." :
         "Every " + s.Things(1) + " destroyed is one nuclear missile the enemy cannot fire, and a struck site fires none for up to " + N(MissileSite.ShutMost) + " hours. " + hopes + " The enemy's SAM sites in reach of it fire as at any strike. Settled without a battle unless enemy fighters meet your aircraft.";
 }

@@ -308,6 +308,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | Debrief runtime ribbons (Red Line) | On | Built and tested in automated checks, awaiting PC confirmation |
 | GCO Fly Out (Career restationing) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.5, awaiting PC confirmation. `WorldRestation=0` removes it |
 | GCO base access (Career) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBaseAccess=0` turns it off |
+| GCO satellites | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldSpace=0` turns them off |
 | GCO start chart base names | On | Built and tested in automated checks (all 71 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
@@ -329,7 +330,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Campaign totals require the stable beta.** Mission costs and campaign totals are separate.
 
-**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with four tabs:
+**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with these tabs (GCO also has **Land war**, **Nuclear** and **Space**):
 
 | Tab | What it shows |
 |---|---|
@@ -345,6 +346,8 @@ Keep a copy of your changes, as a Steam update may replace this file.
 **Nuclear weapons (GCO).** Both sides start conventional, and all nuclear missiles are locked. A side's missiles are released when it is losing badly (war will down to 30 % of the start and below the enemy's) or when the other side has fired nuclear missiles at it. Yours are then ordered from the menu of a ballistic missile submarine at sea: **Nuclear strike on base**. A hit wrecks the base for about a month, with most aircraft on the ground and most ships in port. It costs you too: 300 points and most of the goodwill of every neutral country for using them first, 50 points for each missile, and the enemy answers in kind about three hours later. An enemy that is losing may fire first. You get an alert for every release, launch at you and impact; F11 shows whose weapons are released. Aircraft never carry nuclear weapons in GCO (`WorldNuclear=0` under `[Runtime]` removes these rules). In missions and the editor nuclear weapons can be used as the scenario allows; their blast now follows the yield of the real warhead and weakens with distance (`NuclearBlast=0` turns the weakening off). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
 A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the same report.
+
+**Satellites (GCO).** F11, **Space** shows what satellites do for both sides, and gives the orders your rank allows. Radar, camera and signals satellites find ships; communications bring you their reports and keep some missiles informed in flight; navigation keeps land-attack missiles accurate; warning satellites see nuclear missiles coming. A task force's commander gets what lies within 500 nm of his own forces, and may ask for one look a day at a place; the theatre's commander sees the world. Stop the enemy's in steps: jam them, strike his ground stations (in the strike menus beside the bases), and once you are down to 60 % of your war will and behind, or he did it first, shoot them down with a ship that carries SM-3 or a battery ashore. An enemy whose radar and signals satellites are mostly gone no longer knows where your ships are. **The enemy has to find our ships**, on the same page, makes that the rule from the start. `WorldSpace=0` turns all of it off.
 
 In a mission, F11 opens the mission's cost windows.
 

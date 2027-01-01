@@ -115,6 +115,31 @@ internal static class BuilderNuclear
 
     // ---- What a side has, and the AI's use -------------------------------------
 
+    // For WorldSpace.cs: a side's finished and undamaged installations of a kind, by the add-on's own word for it.
+    internal static int Built(object state, string side, string what)
+    {
+        if (!On || uncounted) return 0;
+        try
+        {
+            object kept = Record(state);
+            if (kept == null) return 0;
+            if (built == null)
+            {
+                Type site = sites.FieldType.GetGenericArguments()[0];
+                damaged = site.GetField("DamagedUntil", Api.All);
+                built = WorldScore.F(site, "Built", typeof(bool));
+            }
+            int n = 0;
+            foreach (object s in (IEnumerable)sites.GetValue(kept))
+                if ((string)siteSide.GetValue(s) == side && (bool)built.GetValue(s) && !(damaged?.GetValue(s) is DateTime until && until > WorldNuclear.Now(state)) && kindOf.Invoke(null, new[] { s }) is object kind &&
+                    kind.GetType().GetProperty(what, Api.All)?.GetValue(kind, null) is bool yes && yes) n++;
+            return n;
+        }
+        catch (Exception ex) { uncounted = true; Api.LogFailure("Construction Extension's installations not counted for GCO's satellites", ex); return 0; } // the nuclear rules stay
+    }
+    private static FieldInfo built, damaged;
+    private static bool uncounted;
+
     private static object Record(object state)
     {
         var asked = new[] { state, null };
