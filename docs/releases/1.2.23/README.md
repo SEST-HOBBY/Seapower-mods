@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.23
 
-State on 1 January 2027: **built, not yet published.** The owner, 1 January 02:14 UTC: "Push new hotfix."; 02:16 UTC: "new mods to be included."; 02:40 UTC: "continue updating. push when complete." Nothing of this release has run in the game yet.
+State on 1 January 2027: **published.** MNO Loader 1.2.7 went to item 3857664985 at about 03:52 UTC and MNO 1.2.23 to item 3849057685 at about 03:55 UTC, through the game's own uploader on the owner's PC; the page texts followed by 04:12 UTC. The owner, 1 January 02:14 UTC: "Push new hotfix."; 02:16 UTC: "new mods to be included."; 02:40 UTC: "continue updating. push when complete."; card of 03:24 UTC: "Upload without the test start"; 03:38 UTC: "seapower was closed. I want everything in line and pushed." Nothing of this release had run in the game when it went up.
 
 An update of Workshop item 3849057685, over the published 1.2.22 hotfix 1. The counts are in `update.json` and `tools/tests/test_workshop_1223.py`. The three SEST plugins are built anew (Runtime 1.34.0) and SEST Menu Background goes to 1.4.0. Thirty Required Items join and one leaves (247 mods, and MNO Loader), and the load order has 249 entries.
 
@@ -47,9 +47,13 @@ Outside the game:
 
 Not seen in the game before packaging: everything above.
 
-## To publish
+## As published
 
-1. Workshop watch on the PC right before the upload.
-2. MNO Loader 1.2.7 to item 3857664985, then MNO 1.2.23 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`.
-3. Required Items and the collection 3812390790: the thirty new ones in, 3784474738 out.
-4. Item description, the pinned topics, the mod list topic and the collection description (`STEAM-PAGES.md`).
+1. The upload copy was checked by SHA-256 before the upload: 160 files of this update, 7,551 in all.
+2. The game's uploader added the thirty new Required Items from its "Required Workshop IDs" field (Player.log names each). The entry of 3784474738, which Steam showed only to the owner as "This item cannot be found", was taken out by hand.
+3. Collection 3812390790: the thirty added, 3784474738 taken out, 249 items.
+4. Posted: both item descriptions, the collection text, "Known issues in 1.2.23", "READ FIRST (1.2.23)", the mod list topic and "Load order: use "MNO recommended order"". The last one still held a list of 215 mods from 1.2.7 to paste; it now sends players to the LOAD-ORDER.txt of their own version (`STEAM-PAGES.md`).
+
+## Known after the upload
+
+- `animations/eu_nulka_hatches.ini` came only with 3784474738. MNO's `ran_ddg_hobart`, `ran_ffh_anzac` and `ran_lhd_canberra` still name it, as do many of Modern US Navy's Burkes. So it has been since 29 December 2026; what the game does without the file has not been looked at.
