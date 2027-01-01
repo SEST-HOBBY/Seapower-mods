@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "COST-COMPATIBILITY.txt",
-   "sha256": "fadaa1474d9e52cc13a991976b721092ed07ec84bdb84bd221b523653356ee24"
+   "sha256": "767b5019c4c5804f26347ac92ddde2d5dac5b16ff06df125f4b0b72b3285d7e1"
   },
   {
    "path": "CREDITS.txt",
@@ -23,19 +23,19 @@
   },
   {
    "path": "Gallery/specs.js",
-   "sha256": "0badf48adf55f44c7ddb2ab19744dd3d0488c2bd968321b221e714f8f33d94a6"
+   "sha256": "fc88062a0620e534b9d5aa46aed4c6982488ef9056694d653cf3a67e64b8aa56"
   },
   {
    "path": "LOAD-ORDER.txt",
-   "sha256": "7b5f9bcc7e5e44ae765aaf02ea89358254eb4bc7afd17cdfcc2cf092017fa65a"
+   "sha256": "5b09054b7f840079ba997134afacf4b7c0531c87b601819d61aa073f0e233feb"
   },
   {
    "path": "MOD-LIST.txt",
-   "sha256": "80f43dd8215658bc8c0048c8de300b96472f593f06f0f17a86b2168591b2bc1f"
+   "sha256": "3d3d970e37134967c71315bf2e9ea32597d1088e89d968ffb46f24a26e8a9536"
   },
   {
    "path": "REQUIRED-MODS.txt",
-   "sha256": "4621a5d072049e06511091c2ff3050242ed9889ab1c0a07ff6d8d37a41490eb1"
+   "sha256": "d36792f4d677d00d6588a5a4bd240b9780a5512d3ec59509c7bccb93302f2871"
   },
   {
    "path": "WORLD-CAMPAIGN-READ-ME.txt",
@@ -142,8 +142,28 @@
    "sha256": "2b85079fc3dca566a659faf4cc994ea87bfcdcccfae706453dcaddcd021c0eb3"
   },
   {
+   "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+   "sha256": "d96fce6fa65b3988249f6d6fb19bdb03fd776ce975ff48e2b5729ae68176badc"
+  },
+  {
    "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
-   "sha256": "f7380275c2beffb7df943d84431c7a96b6da5953d0979865a0ef3c9017ba0a5c"
+   "sha256": "5374a39a10fd75330acac96bd13a3ecaf651ee7ff0e7b9cb92b9e9060f84e11f"
+  },
+  {
+   "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+   "sha256": "26fed9ba6d4afbfb8901e8183c4dc28b046ed9fb528ba9d889a9e884508c2b66"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+   "sha256": "8b4bf9b88953271a2076429c244eeb54afd58d67d38828a681350194a5d107b4"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+   "sha256": "cc8ea930a42d4cb6878dbcccbc85036130d66ab7b7f2a25212f535a14173920e"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+   "sha256": "1a78272da41192df0751229a21c9a9e90ee108d91947dd4f011e3bc779854091"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
@@ -171,11 +191,11 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "d94f87bb63dba185cb7c0e9e7d537ddebdeb1a36b26b11097e3483ebffe640d8"
+   "sha256": "491dab23ff52e665372cfdea2d3ee82c59ded59a686e68ee65cff0cf22438d7f"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "74ad5285c33d097c42ce7ec034c08c1c9877ded265a1340111850f3832671854"
+   "sha256": "b46efb09ee22c583eac800159c00ddca8d2efa035d8d91aa6384bd33ee8ac004"
   },
   {
    "path": "plugins/SEST.MenuBackground.dll",
@@ -183,15 +203,15 @@
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "0cd0a65dfc2ee07c821d9dc2552a6dbf12a12027515317ce2115b57c333c840b"
+   "sha256": "800747b7dec0a16b6fa559fddf43a0d6a198d0941c78205373c9209a76fb3632"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "32e3975186ce2297203180e2d7add81668ba61c824105fc7a49762733ac0924b"
+   "sha256": "ae56bb85743ceff98416e08744345e52856ab76526192fa4ddba0597d2dafb74"
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "1a7eca2a54a194c6634d7e41a1237d98dcaebf9e79bbe2a64c1b956520f74c20"
+   "sha256": "9c564e0c985da1f7fcb111caa6f27c34a1bfd84bdb007c5783b3bb8e9e617c6d"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
@@ -211,7 +231,7 @@
   },
   {
    "path": "systems/sest_weapon_costs.ini",
-   "sha256": "efa5b75a5d437a2035b73ceea261bfb4ee2f517de11843c26979870e6ecabede"
+   "sha256": "d21eb03cca7f2579083411419262213e5e0f064b6fd8a2ce9197084948265a39"
   },
   {
    "path": "vessels_overwrite/fr_cg_republique_CrossDeck_SEST.ini",
@@ -733,8 +753,28 @@
    "sha256": "34e6f314b29dc4d19826fd7d8067fe330fadc3ff7bac1e2efed01d6a743bc488"
   },
   {
+   "path": "campaigns/sest-makran-line/REQUIRED-MODS.txt",
+   "sha256": "bd6db4465da3550c9199acefad29ea293c63bfe5de2c84b7239ffcea3ae8bc1a"
+  },
+  {
    "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
    "sha256": "8f9d718dcf035c00ded85d377872808fc6e47be2a412a4f253354eb693633cef"
+  },
+  {
+   "path": "campaigns/sest-red-line/REQUIRED-MODS.txt",
+   "sha256": "a38064f1b5d9b7b7fd27ec9a3ef57072ab2317a869b7bed193a726e674c59e98"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/REQUIRED-MODS.txt",
+   "sha256": "f7e9a4b07de086aac1cc55044688c1be78a0e1b9b99f60cf4b49c79e852b72af"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/REQUIRED-MODS.txt",
+   "sha256": "34128507a902a008cf9c5f14421cda91725e0c6cc07157119bc4462b1fcb14de"
+  },
+  {
+   "path": "campaigns/sest-sulu-line/REQUIRED-MODS.txt",
+   "sha256": "21676e46b815c3a549f2c8fca425cbfae8066ef31eb5b49af9414d6399fee728"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",

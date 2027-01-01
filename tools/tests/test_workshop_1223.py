@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (155, 111, 0, 7440, 7551)  # files written, new among them, removed, the 1.2.22 item, the 1.2.23 item
+COUNTS = (160, 111, 0, 7440, 7551)  # files written, new among them, removed, the 1.2.22 item, the 1.2.23 item
 before = load(ROOT / "docs/releases/1.2.22")
 older_1221 = load(ROOT / "docs/releases/1.2.21")
 older_1220 = load(ROOT / "docs/releases/1.2.20")
@@ -203,7 +203,7 @@ class UpdateTests(unittest.TestCase):
         required = rebuild.payload("REQUIRED-MODS.txt").decode("utf-8")
         for item in NEW_1222:
             self.assertIn(item, required)
-        self.assertIn("248 Workshop items.", required)
+        self.assertIn("247 Workshop items.", required)
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
         for unit in ("roc_ddg_keelung_class", "tdk_ffg_barbaros_2013", "tdk_ss_preveze"):
             self.assertIn(unit, world["values"])
@@ -230,11 +230,11 @@ class UpdateTests(unittest.TestCase):
         # above the regular item: MNO Loader runs the copy that is higher in the list.
         now, was = (rebuild.payload("LOAD-ORDER.txt").decode("utf-8").replace("\r\n", "\n"), older_1211.payload("LOAD-ORDER.txt").decode("utf-8"))
         entries = re.findall(r"^Mod\d+Directory=(\d+)$", now, re.M)
-        self.assertEqual(len(entries), 250)
+        self.assertEqual(len(entries), 249)
         self.assertLess(entries.index(UNREP_BETA), min(entries.index(CONTROLS), entries.index(UNREP)))
         rest = [item for item in entries if item != UNREP_BETA and item not in NEW_1222 + NEW_1223]
         self.assertEqual(rest, [item for item in re.findall(r"^Mod\d+Directory=(\d+)\r?$", was, re.M) if item in rest])
-        self.assertIn("[LoadOrderProfile_MNO recommended order]\nNumberOfModFiles=250\n", now)
+        self.assertIn("[LoadOrderProfile_MNO recommended order]\nNumberOfModFiles=249\n", now)
         self.assertNotIn("LoadOrderProfile_MNO 1.", now)
 
     def test_a_save_with_a_unit_of_the_mods_that_left_still_loads(self):

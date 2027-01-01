@@ -37,7 +37,15 @@ MNO Loader 1.2.7 with the fix for four plugins of the PLA aircraft expansion pac
 
 ## Checks
 
-CHECKS
+Outside the game:
+
+- `tools/build_all.py`: all 30 packs, twice; the second time without 3784474738.
+- Review tests on the shipped plugins (Dynamic Campaign Mod 1.0.7, Pop-Out Windows, both UNREP plugins): 106 groups passed, 0 failed.
+- `tools/tests`, file by file: all 118 files pass except `test_battle_briefings` (the builder's picture libraries differ in the cloud) and `test_update_release_records`' strict check (five old advisories); both fail the same way on 1.2.22. After the last changes the affected files were run again and pass.
+- MNO Loader 1.2.7: 2,161 preparer checks and 104 Keel review checks passed in PR 187's own run, on the same binaries.
+- Workshop watch on the owner's PC, 1 January about 03:15 UTC: every unit MNO names is still defined; 26 Required Items differ from their captured text files (2 rounds moved from 3820759806 to 3567228449, as before 1.2.22). Those updates were not read line by line.
+
+Not seen in the game before packaging: everything above.
 
 ## To publish
 

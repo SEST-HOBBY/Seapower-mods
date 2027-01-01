@@ -2,7 +2,7 @@
 
 Prepared 1 January 2027, not posted yet. The change note is `STEAM-CHANGE-NOTE.txt`.
 
-Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO itself (250). Joined: 3867242907, 3866773268, 3866809813, 3866888270, 3866232414, 3822142534, 3865462532, 3866076288, 3864671243, 3864663633, 3866050661, 3865502006, 3867328938, 3867190309, 3867192260, 3857812671, 3847338228, 3847282320, 3831513138, 3865829224, 3865843567, 3838821266, 3865836907, 3866847655, 3866850054, 3865487639, 3865486915, 3866639824, 3865255771, 3687145109.
+Required Items: 247 mods and MNO Loader (248). Collection: the same with MNO itself (249). Joined: 3867242907, 3866773268, 3866809813, 3866888270, 3866232414, 3822142534, 3865462532, 3866076288, 3864671243, 3864663633, 3866050661, 3865502006, 3867328938, 3867190309, 3867192260, 3857812671, 3847338228, 3847282320, 3831513138, 3865829224, 3865843567, 3838821266, 3865836907, 3866847655, 3866850054, 3865487639, 3865486915, 3866639824, 3865255771, 3687145109. Left: 3784474738.
 
 ## 01 Item description, 3849057685
 
@@ -17,7 +17,7 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
     [list]
     [*][b]30 mods join the Required Items:[/b] modern merchant, gas and fishing ships, the Royal, French, Italian and Turkish navies, US landing ships, South Africa, Angola, the Gulf states, Iran, North Korea, the Mi-28 and Boat Deck. Press Subscribe to all on the collection, then load "MNO recommended order" again. It is a large download.
     [*][b]GCO:[/b] the shipyard sells the new ships and aircraft of each nation, South Africa has its own forces, new merchant ships sail in the sea traffic.
-    [*][b]Fixed:[/b] GBU-31 and GBU-32 bombs release at every height, the MALD-N decoy uses its full range.
+    [*][b]Fixed:[/b] GBU-31 and GBU-32 bombs release at every height, missile pallets (Rapid Dragon) let out their missiles and share them over the targets, the MALD-N decoy uses its full range.
     [*][b]Strike planner (Ctrl+F8):[/b] says what is wrong, with which unit, and what would mend it.
     [/list]
     [b]New in 1.2.22:[/b] Taiwan's armed forces, the Turkish fleet at Golcuk, commander faces on the Task Force start page, Sea Lynx fix.
@@ -79,12 +79,14 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
     [b]New in 1.2.23: what to know and what to report[/b]
     [list]
     [*][b]30 new Required Items:[/b] the collection has them all. Without them GCO names units the game does not have: press Subscribe to all on the collection, wait for the downloads, then load "MNO recommended order".
+    [*][b]Euromod - Anchorchain Expansion Pack[/b] has left the list: Steam no longer offers it. MNO runs without it, with smaller nuclear explosions and plainer hull damage and smoke.
     [*][b]San Giorgio and Grado[/b] by foulraider is not in MNO yet: its Workshop item holds no ships so far.
     [*][b]Ships shown twice:[/b] the new Royal Navy and Turkish packs bring their own Type 45 and Istanbul beside Euromod's. Both stay.
     [*][b]Prices in F11:[/b] many of the new ships have rough estimates.
     [*][b]Kang Ding frigates:[/b] Taiwan's ships at Zuoying changed to Republic of China Armed Forces' model. Running games keep theirs.
     [*][b]Other authors' updates:[/b] MNO's copies of their units now take over the author's later changes. If a unit looks wrong after its mod updated, tell us and try StaleCopies=0 in plugins\sest_runtime.ini.
-    [*][b]Missile pallets (Rapid Dragon):[/b] reports of pallets that fall without releasing missiles are being looked into.
+    [*][b]GCO, missiles already fired:[/b] aircraft on their way home from a missile launch have their missiles again if a battle starts near them. A fix is ready for the next update.
+    [*][b]Missile pallets (Rapid Dragon):[/b] they release their missiles again. Tell us if one still falls without releasing any.
     [/list]
 
     [b]New in 1.2.22: what to know and what to report[/b]
@@ -103,14 +105,6 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
     [*][b]Loading screens by nation:[/b] new. NationLoadingScreens=0 in plugins\sest_runtime.ini turns them off.
     [*][b]GCO fixed fleet:[/b] a new choice at the start of a war, off unless you take it.
     [*][b]Commander photographs:[/b] 23 navies show real officers. Tell us if a face does not fit its navy.
-    [/list]
-
-    [b]New in 1.2.20: what to know and what to report[/b]
-    [list]
-    [*][b]Guided bombs:[/b] five GBU-31 and GBU-32 bombs of other mods release now. Tell us the aircraft and the loadout if one still flies over its target without dropping.
-    [*][b]Formation Manager, MNO UI:[/b] the drag edges, Sort, Find and the weapons line are new. Tell us if an edge cannot be dragged or the list jumps.
-    [*][b]See-through in popped-out windows:[/b] new. WindowSeeThrough=0 in plugins\sest_runtime.ini takes the button away.
-    [*][b]Commander faces in Task Force campaigns:[/b] new. TaskForcePortraits=0 in plugins\sest_runtime.ini turns them off.
     [/list]
 
     [b]New in 1.2.19: what to know and what to report[/b]
@@ -189,7 +183,7 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
     [*]On Default (261116), the authors' mods run as written; MNO Loader changes none of their current versions.
     [*]On stable Beta (261216b), MNO Loader adapts the author mods MNO has reviewed and holds back the few known to break the build.
     [*]On a game build MNO has not reviewed, MNO Loader adapts nothing until it is updated, and some author mods may log errors until then.
-    [*]The standard profile has 220 entries.
+    [*]The standard profile has 249 entries.
     [/list]
 
     [b]After an update[/b]
@@ -231,7 +225,7 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
 ## 04 MNO Loader description, 3857664985
 
     [h1]MNO Loader[/h1]
-    [b]Loader 1.2.6 | Companion for Modern Naval Operations 1.2.2 and later[/b]
+    [b]Loader 1.2.7 | Companion for Modern Naval Operations 1.2.2 and later[/b]
     MNO Loader is the companion item for [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]Modern Naval Operations[/url]. It is a Keel compatibility pack: it checks the installed game build and, on a build MNO has reviewed, adapts the Workshop mods MNO depends on to that build. It also holds the few mods known to break that build, and names everything else in Keel's report without stopping it.
 
     [h2]What you need[/h2]
@@ -257,8 +251,8 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
 ## 05 Collection description, 3812390790
 
     [h1]Modern Naval Operations | Required Mods[/h1]
-    [b]MNO 1.2.23 | Standard setup | 250 items[/b]
-    This collection brings together Modern Naval Operations (MNO), its companion MNO Loader and the 218 Workshop mods MNO requires. Use Subscribe to all to get the complete set in one step.
+    [b]MNO 1.2.23 | Standard setup | 249 items[/b]
+    This collection brings together Modern Naval Operations (MNO), its companion MNO Loader and the 247 Workshop mods MNO requires. Use Subscribe to all to get the complete set in one step.
 
     The original creators supply the ships, submarines, aircraft, weapons, facilities and tools. MNO adds Global Command Operations, the persistent world campaign for Dynamic Campaign Mod, and six Task Force campaigns (Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch) and the MNO Generated Forces scenarios.
 
@@ -266,12 +260,12 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
     [list]
     [*]Let Steam finish downloading every item.
     [*]Run KeelSetup.exe once: Mod Manager > Keel > Open Folder, close the game, run it, Install.
-    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last with MNO Loader 1.2.6 of 31 December). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last with MNO Loader 1.2.7 of 1 January). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
     [*]Mod Manager > Mod Profiles > Load next to "MNO recommended order" > Accept. Restart.
     [/list]
     MNO 1.2.23 runs on Sea Power 0.9.3 on Windows, in the Default Public Version (261116) or the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 or later and Dynamic Campaign Mod 1.0.7. The stable Public Beta gets the most MNO features. The [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]MNO page[/url] covers installation, saves and support in full.
 
-    [b]Updating from 1.2.21 or earlier?[/b] Five mods are new: Republic of China Armed Forces with Euromod - Cold War Dutch Navy Mod and F-16D Block 40 Barak II, Turkish Navy Mod, and RORO, Coaster and Dredgers. Press Subscribe to all again, choose Trust when Keel asks about MNO Loader, then load "MNO recommended order".
+    [b]Updating from 1.2.22 or earlier?[/b] 30 mods are new and Euromod - Anchorchain Expansion Pack has left, because Steam no longer offers it. Press Subscribe to all again, let Steam finish (it is a large download), then load "MNO recommended order" in the Mod Manager.
 
     [b]Updating from 1.2.14 or earlier?[/b] One mod is new, [CT] UNREP Beta: press Subscribe to all again, then load "MNO recommended order".
 
@@ -292,11 +286,12 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
 
 ## 09 Topic "Mod list: what MNO needs and what changed"
 
-    The 248 Workshop mods that MNO 1.2.23 needs besides MNO Loader. What each one is for and who made it: [url=https://github.com/SEST-HOBBY/Seapower-mods/blob/feature/mno-r16/docs/MOD-LIST.md]the full mod list[/url].
+    The 247 Workshop mods that MNO 1.2.23 needs besides MNO Loader. What each one is for and who made it: [url=https://github.com/SEST-HOBBY/Seapower-mods/blob/feature/mno-r16/docs/MOD-LIST.md]the full mod list[/url].
 
     [b]Changed in MNO 1.2.23[/b]
     [list]
     [*]Joined: 30 mods, marked with + below.
+    [*]Left: Euromod - Anchorchain Expansion Pack. Gone from the Workshop since 29 December 2026. MNO runs without it.
     [/list]
 
     [b]Loaders, tools and windows (11)[/b]
@@ -305,8 +300,8 @@ Required Items: 248 mods and MNO Loader (249). Collection: the same with MNO its
     [b]Campaign and resupply (7)[/b]
     [CT] TRAM; [CT] UNREP; [CT] UNREP Beta; DCM Construction Extension; DCM: Expanded Ground Forces; Dynamic Campaign Mod; RE-power: the resupply mod
 
-    [b]Shared packs and forces of several nations (15)[/b]
-    Apex Predators MIG-29A & F-16A; Boeing MQ-28A & MQ-28N Ghost Bat; Dingtools Weapon Pack; Euromod - Anchorchain Expansion Pack; Euromod - Main Pack; F-8 Crusader; Ground Upgrade: IFV; Ground Upgrade: MBT; Ground Upgrade: SPAA; Pickup truck extension; Red Storm Arsenal; Road Mobile ICBMs (Topol-M, DF-41); SAM Pack; Small and Medium-Sized UAV Series [WIP] (中小型无人机系列); Ultimate Missile Workshop
+    [b]Shared packs and forces of several nations (14)[/b]
+    Apex Predators MIG-29A & F-16A; Boeing MQ-28A & MQ-28N Ghost Bat; Dingtools Weapon Pack; Euromod - Main Pack; F-8 Crusader; Ground Upgrade: IFV; Ground Upgrade: MBT; Ground Upgrade: SPAA; Pickup truck extension; Red Storm Arsenal; Road Mobile ICBMs (Topol-M, DF-41); SAM Pack; Small and Medium-Sized UAV Series [WIP] (中小型无人机系列); Ultimate Missile Workshop
 
     [b]United States (56)[/b]
     <<E-3G>>; A-10A Thunderbolt II; A-10C; ADM-160-N MALD-N; AH-64 Apache; Air Deck Operations Upgrade - Nimitz (2000s); Anduril FQ-44 Fury US Navy Carrier Wingmen; Anduril Maritime Drones; ARRW (AGM-183); B-1B Lancer; B-2 Spirit; B-21 Raider; B-52G with AGM-86 (realistic nuke); B-52H Stratofortress; Boeing MQ-25A Stingray Carrier UAV; Boeing P-8 Poseidon; CH-53E Standalone v0.1.0; F-117 Nighthawk; F-15 EX Eagle II; F-15E StrikeEagle; F-16C Fighting Falcon (modern); F-22 Raptor; F-35C Lightning II Alt. Loadouts; F/A-18 Murder Hornet with AIM-174B; FAMM and MACE Loadouts; Flight Deck Ops; General Atomics MQ-9 Reaper; Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies); Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor; KC-135 STRATOTANKER; KC-46A Pegasus - Strategic Tanker; + Lewis B. Puller Class ESB; Lockheed AC-130 Pack; + M/V Ocean Trader; McDonnell Douglas KC-10A Extender - Strategic Tanker; MH-60R Seahawk; Modern US Airbase; Modern US Navy; MV-75 Cheyenne II; Nimitz Expanded; RC-135V/W Rivet Joint; RQ-180 White Bat Airframe; + San Antonio Class LPD; Saronic Corsair ASV; Steelfin; Terminal High Altitude Area Defense (T.H.A.A.D) System (AN/TPY-2 Radar System included); U-2 "Dragon Lady"; U.S. Navy 2027 Capabilities mod; United States Naval Aviation; US Army Long Range Fires; + US Navy - Whidbey Island-class LSD; V-22 Osprey / SV-22 2024 ASW prototype; VH-3D Marine One MOD; Virginia-, Seawolf-, and Ohio-class Submarines; YF-23 Black Widow II; 六代机补全计划 (F-47)

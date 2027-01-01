@@ -11,7 +11,7 @@
   {"id": "3499239964", "title": "[DEPRECATED] E-7A Wedgetail (Pog Frog)", "since": "1.2", "why": "deprecated by its author; MNO flies Modern RAN's raaf_e-7a (3820759806)"},
   {"id": "3403661005", "title": "[DEPRECATED] S-70B-2 Seahawk (Pog Frog)", "since": "1.2", "why": "deprecated by its author; MNO's Seahawk draws RADF's ran_S-70B-2_Seahawk (3455404959)"},
   {"id": "3380210757", "title": "Anchor Chain [superseded by KEEL]", "since": "1.2.14", "why": "Keel carries its library and starts the mods that ask for it"},
-  {"id": "3807187341", "title": "Combat Cost Tracker", "since": "1.2.14", "why": "the Euromod Anchorchain Expansion Pack (3784474738) ships the same tracker"},
+  {"id": "3807187341", "title": "Combat Cost Tracker", "since": "1.2.14", "why": "MNO has its own F11 cost window; the Euromod Anchorchain Expansion Pack that shipped the same tracker left in 1.2.23"},
   {"id": "3716049886", "title": "MORE SU-24M VARIANTS (MERGED WITH REDFOR MOD)", "since": "1.2.14", "why": "merged into THE REDFOR MOD (3732654992)"},
   {"id": "3378409795", "title": "Royal Navy Type 23 'Duke Class' Frigate [OLD]", "since": "1.2.14", "why": "replaced by Euromod - Modern British Navy (3599752717)"},
   {"id": "3373356293", "title": "Royal Navy Westland Lynx HAS.3 Kitbash [OLD]", "since": "1.2.14", "why": "replaced by MNO's own Wildcat and Euromod - Modern British Navy (3599752717)"},

@@ -820,11 +820,6 @@
    "title": "YF-23 Black Widow II"
   },
   {
-   "id": "3784474738",
-   "supplies": "required by another mod",
-   "title": "Euromod - Anchorchain Expansion Pack"
-  },
-  {
    "id": "3835527459",
    "supplies": "required by another mod",
    "title": "R.A.T.S. Keel"
@@ -23673,7 +23668,7 @@
   }
  },
  "stats": {
-  "required_items": 248,
+  "required_items": 247,
   "units_named": 4099,
   "units_from_required_items": 2347,
   "names_that_are_not_units": 212,
@@ -23842,7 +23837,6 @@
   "3526982088": "XIAN JH-7A (歼轰-7A 飞豹)",
   "3782020901": "Y-20 / KJ-3000",
   "3796349767": "YF-23 Black Widow II",
-  "3784474738": "Euromod - Anchorchain Expansion Pack",
   "3835527459": "R.A.T.S. Keel",
   "3491248180": "The Royal Navy",
   "3851022357": "[CT] TRAM",
