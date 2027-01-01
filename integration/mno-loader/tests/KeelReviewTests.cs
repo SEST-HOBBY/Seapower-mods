@@ -57,6 +57,21 @@ static class KeelReviewTests
         ("SP.UnitInit.Diagnostics.dll", "52aa9312d7b53584b5522cb2283c2ddf2499114e6f9a41ad7ca5580047731090", "locations=3, native-body=1", 1),
     };
 
+    // PLA & PLAN & PLAAF AC expansion pack: file, hash, audit, the methods
+    // the adapter may change (declaring type, method).
+    static readonly (string File, string Sha, string Audit, string[] Changed)[] PlanAc = {
+        ("GroundModuleTargetMod.dll", "b4fc72baf225441f2ed0c777eb069896990f117f48fea2d455a660b7f7e0b68f", "attack-property=1, locations=2",
+            new[] { "GroundModuleTargetMod.GmtForcedTargets::IsTrackedByPlayerAttack" }),
+        ("ModBombPhysicsMod.dll", "db8067c6aeab71c9d7aff35dd389a3bcbffb19564a1718c64e078dd38af02961",
+            "engagement-ranges=1, engagement-ranges-lookup=1, locations=2, salvo-menu-lookup=1",
+            new[] { "ModBombPhysicsMod.Patch_HardpointCheckMaxRange::Prefix", "ModBombPhysicsMod.Patch_GetMaxEngagementRanges::TargetMethod",
+                "ModBombPhysicsMod.Patch_WeaponEntrySalvoCommands::TargetMethod" }),
+        ("ModernSensorsMod.dll", "fb54c93ecdfb02669505ddaea0605ada96501adbf732125778475fcaa9fd84bb", "chaff-launch-lookup=1, locations=2",
+            new[] { "ModernSensorsMod.Patches::Apply" }),
+        ("SubAmmunitionMod.dll", "11db359c9131cf63150756428d5650a8b6948c0c23122fd5d52c91e388d185ed", "locations=2, salvo-menu-lookup=1",
+            new[] { "SubAmmunitionMod.SubAmmunitionPatches::Apply" }),
+    };
+
     const string GhostShark = "be708ae173363bcb0d78e9bf139faa0a8fe4211ef1ef37ffc7141aa559dd4269";
     const string ClmSelector = "e2ea6a7f81d218f0da82139070e9d0ea402093b9185eca2e5ea6b7dafa751b76";
     const string ClmBeta = "694e86cfd3818f9b3496a9215aa2afa2d2ae387d41625031195dc8a3042e8bc5";
@@ -416,6 +431,101 @@ static class KeelReviewTests
             Check(refused == 3, "three more plugins refuse this build by this contract and are left to (GPS guidance, MD500 hangar, air HF-3 flame): " + refused);
         }
 
+        // PLA & PLAN & PLAAF AC expansion pack (3789188689, the 30 Dec 2026
+        // update, read from the PC that day): eight plugins built for the
+        // default branch. MNO completes one call and two lookups of the bomb
+        // physics, one lookup each of the sub-munitions and the sensors, and
+        // one field read of the module targeting (KeelReview.PlanAc.cs); the
+        // other four load as published.
+        // tests/HookProbe.cs then runs the four plugins' hooks and lookups on both images.
+        string planAc = Path.Combine(images, "3789188689");
+        if (!Directory.Exists(planAc)) {
+            Console.WriteLine("NOT RUN PLA aircraft expansion pack checks: no workshop/keel-review/3789188689 images in the references folder");
+        } else {
+            var all = Directory.GetFiles(planAc, "*.dll").OrderBy(f => f, StringComparer.Ordinal).ToList();
+            Check(all.Count == 8, "the captured update has eight plugins (" + all.Count + " DLLs)");
+            foreach (string path in all) {
+                string file = Path.GetFileName(path), sha = Sha(path);
+                var expected = PlanAc.SingleOrDefault(x => x.File == file);
+                var answer = Ask(path, sha);
+                Check(!((string[])answer["Warn"]).Any(w => w.StartsWith("MNO: names ", StringComparison.Ordinal)), file + " names no missing game member as MNO loads it: " + Show(answer));
+                if (expected.File == null) {
+                    // Nothing in it meets a change of the beta: not claimed, not touched.
+                    Check(!claims.Contains(sha) && (string)answer["Decision"] == "Unchanged" && answer["Path"] == null, file + " loads as published: " + Show(answer));
+                    continue;
+                }
+                Check(sha == expected.Sha, "captured PLA pack image " + file + " is " + expected.Sha.Substring(0, 8));
+                Check(claims.Contains(expected.Sha), "MNO claims " + file);
+                Check((string)answer["Decision"] == "Use" && (string)answer["Audit"] == expected.Audit, file + " is Use with audit " + expected.Audit + ": " + Show(answer));
+                if (answer["Path"] is not string fixedPath) continue;
+                Check(fixedPath.StartsWith(cache, StringComparison.Ordinal) && Path.GetFileName(fixedPath) == file, "its fixed image is in Keel's cache folder (" + fixedPath + ")");
+                using var resolver = new DefaultAssemblyResolver();
+                foreach (string folder in new[] { managed, core, mod, planAc }) resolver.AddSearchDirectory(folder);
+                var read = new ReaderParameters { AssemblyResolver = resolver };
+                using var game = ModuleDefinition.ReadModule(native, read);
+                using var original = ModuleDefinition.ReadModule(path, read);
+                using var written = ModuleDefinition.ReadModule(fixedPath, read);
+                var writtenMethods = written.GetTypes().SelectMany(t => t.Methods).ToDictionary(m => m.FullName, StringComparer.Ordinal);
+                var differs = original.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody && !SameBody(m, writtenMethods[m.FullName])).ToList();
+                var surprises = differs.Where(m => !expected.Changed.Contains(m.DeclaringType.FullName + "::" + m.Name) &&
+                    !m.Body.Instructions.Any(i => i.Operand is MethodReference r && r.Name == "get_Location")).Select(m => m.FullName).ToList();
+                Check(surprises.Count == 0 && expected.Changed.All(c => differs.Any(m => m.DeclaringType.FullName + "::" + m.Name == c)),
+                    file + ": the named methods changed, and besides them only its reads of its own location (" + String.Join("; ", surprises.Take(4)) + ")");
+                Check(written.Assembly.Name.FullName == original.Assembly.Name.FullName, file + " keeps its assembly name and version");
+                var addedRefs = written.AssemblyReferences.Select(a => a.Name).Except(original.AssemblyReferences.Select(a => a.Name)).ToList();
+                Check(addedRefs.Contains("MNO.Compat") && addedRefs.All(n => n == "MNO.Compat" || File.Exists(Path.Combine(managed, n + ".dll"))),
+                    file + ": its only new references are MNO.Compat and the game's own Managed folder (" + String.Join(", ", addedRefs) + ")");
+                Check(written.Resources.Count == original.Resources.Count, file + " keeps its resources");
+                // Every game member the fixed image names is in this build; the published one names one that is not.
+                List<string> Missing(ModuleDefinition image) => image.GetMemberReferences()
+                    .Where(r => r.DeclaringType?.Scope?.Name == "Seapower-Scripts" && (r.DeclaringType.Resolve() == null ||
+                        r is MethodReference mr && mr.Resolve() == null || r is FieldReference fr && fr.Resolve() == null)).Select(r => r.FullName).ToList();
+                var before = Missing(original); var after = Missing(written);
+                // Two of the four fail on a compiled reference; the other two only on a lookup by name.
+                int compiled = file == "ModBombPhysicsMod.dll" || file == "GroundModuleTargetMod.dll" ? 1 : 0;
+                Check(before.Count == compiled && after.Count == 0, file + ": the published image names " + compiled + " member(s) this build lacks, the fixed one none ("
+                    + String.Join("; ", before) + " | " + String.Join("; ", after) + ")");
+                IEnumerable<Instruction> Code(string type, string method) => written.GetType(type).Methods.Single(m => m.Name == method).Body.Instructions;
+                string[] Listed(string type) => Code(type, "TargetMethod").Where(i => i.OpCode == OpCodes.Ldtoken).Select(i => ((TypeReference)i.Operand).FullName).ToArray();
+                // The types listed for one lookup inside a longer method: from the name to the lookup call.
+                string[] ListedFor(string type, string method, string name) => Code(type, method).SkipWhile(i => !(i.OpCode == OpCodes.Ldstr && Equals(i.Operand, name)))
+                    .TakeWhile(i => !(i.Operand is MethodReference r && r.DeclaringType.FullName == "HarmonyLib.AccessTools"))
+                    .Where(i => i.OpCode == OpCodes.Ldtoken).Select(i => ((TypeReference)i.Operand).FullName).ToArray();
+                // The game method with exactly the last <count> listed types as its parameters.
+                bool Finds(string type, string name, string[] listed, int count) =>
+                    game.GetType(type).Methods.Count(m => m.Name == name && m.Parameters.Count == count &&
+                        m.Parameters.Select(p => p.ParameterType.FullName).SequenceEqual(listed.Skip(listed.Length - count))) == 1;
+                if (file == "ModBombPhysicsMod.dll") {
+                    var calls = written.GetTypes().SelectMany(t => t.Methods).Where(m => m.HasBody).SelectMany(m => m.Body.Instructions.Select(i => (m, i)))
+                        .Where(p => p.i.Operand is MethodReference r && r.DeclaringType.FullName == "SeaPower.ObjectBase" && r.Name == "GetMaxEngagementRanges").ToList();
+                    Check(calls.Count == 1 && calls[0].m.FullName.Contains("Patch_HardpointCheckMaxRange::Prefix") && calls[0].i.OpCode == OpCodes.Callvirt &&
+                        ((MethodReference)calls[0].i.Operand).Parameters.Count == 7 && ((MethodReference)calls[0].i.Operand).Resolve() != null &&
+                        calls[0].i.Previous.OpCode == OpCodes.Ldc_I4 && Equals(calls[0].i.Previous.Operand, 0) && calls[0].i.Previous.Previous.OpCode == OpCodes.Newobj,
+                        "the launch range check calls the game's seven-parameter GetMaxEngagementRanges with rangeOnly false, after the six arguments it had");
+                    var ranges = Listed("ModBombPhysicsMod.Patch_GetMaxEngagementRanges");
+                    Check(ranges.Length == 8 && ranges[7] == "System.Boolean" && Finds("SeaPower.ObjectBase", "GetMaxEngagementRanges", ranges, 7),
+                        "the engagement range lookup lists the game's seven parameter types (" + String.Join(", ", ranges.Skip(1)) + ")");
+                    var salvo = Listed("ModBombPhysicsMod.Patch_WeaponEntrySalvoCommands");
+                    Check(salvo.Length == 5 && Finds("SeapowerUI.ViewModels.WeaponEntry", "GetSalvoCommands", salvo, 5),
+                        "the salvo menu lookup lists the game's five parameter types (" + String.Join(", ", salvo) + ")");
+                } else if (file == "ModernSensorsMod.dll") {
+                    var chaff = ListedFor("ModernSensorsMod.Patches", "Apply", "launchChaffEffect");
+                    Check(chaff.Length == 4 && chaff[3] == "System.Int32" && Finds("SeaPower.ChaffCloud", "launchChaffEffect", chaff, 4),
+                        "the decoy launch lookup lists the game's four parameter types (" + String.Join(", ", chaff) + ")");
+                } else if (file == "SubAmmunitionMod.dll") {
+                    var salvo = ListedFor("SubAmmunitionMod.SubAmmunitionPatches", "Apply", "GetSalvoCommands");
+                    Check(salvo.Length == 5 && Finds("SeapowerUI.ViewModels.WeaponEntry", "GetSalvoCommands", salvo, 5),
+                        "the weapon menu lookup lists the game's five parameter types (" + String.Join(", ", salvo) + ")");
+                } else {
+                    var reads = Code("GroundModuleTargetMod.GmtForcedTargets", "IsTrackedByPlayerAttack").Where(i => i.Operand is MemberReference r &&
+                        r.DeclaringType?.FullName == "SeaPower.AI" && (r.Name == "get__objectToDestroy" || r.Name == "_objectToDestroy" || r.Name == "_objectToAttack")).ToList();
+                    Check(reads.Count == 2 && reads[0].OpCode == OpCodes.Callvirt && ((MethodReference)reads[0].Operand).Name == "get__objectToDestroy" &&
+                        ((MethodReference)reads[0].Operand).Resolve() != null && reads[1].OpCode == OpCodes.Ldfld && ((FieldReference)reads[1].Operand).Name == "_objectToAttack",
+                        "the clean-up reads AI._objectToDestroy through the game's property and _objectToAttack as the field it still is");
+                }
+            }
+        }
+
         // Custom Loadout Editor (3606134711, u8.25 of 12 Dec 2026, read from the
         // PC on 19 Dec): LoadoutSelector loads LoadoutManagerBeta by path.
         // MNO fixes both together: the entry is Use with the fixed companion
@@ -571,6 +681,32 @@ static class KeelReviewTests
         Check((string)later["Decision"] == "Unchanged", "a changed MQ-28 loads as published: " + Show(later));
         Check(laterWarn.Any(w => w.Contains("has not reviewed")) && laterWarn.Any(w => w.Contains("LaunchChaff(System.Boolean)")),
             "and the report says MNO has not reviewed it and names LaunchChaff(bool): " + Show(later));
+
+        // The default branch, 0.9.3-261116 (5e9d1a19), is the build the PLA
+        // pack is made for and not one MNO adapts anything on: asked there,
+        // the four claimed plugins load as their author published them.
+        if (Directory.Exists(planAc)) {
+            var other = Activator.CreateInstance(type);
+            string otherCache = Path.Combine(scratch, "cache-default-branch");
+            Directory.CreateDirectory(otherCache);
+            begin.Invoke(other, new object[] { new Dictionary<string, object> {
+                ["GameManagedPath"] = managed, ["NativeModuleSha256"] = "5e9d1a19fb48fefdc1647eeab028021085dc3f34d6151591ec2c6865503a8b44",
+                ["CacheRoot"] = otherCache, ["ContractVersion"] = 1,
+                ["LoadedAssemblyNames"] = new[] { "BepInEx", "0Harmony", "Mono.Cecil", "Seapower-Scripts", "UnityEngine.CoreModule", "SeaPowerKeel" },
+            } });
+            Check(!(bool)type.GetProperty("BuildMatches").GetValue(other), "the default branch is not a build MNO adapts on");
+            foreach (var x in PlanAc) {
+                string dll = Path.Combine(planAc, x.File);
+                var answer = (IReadOnlyDictionary<string, object>)prepare.Invoke(other, new object[] { new Dictionary<string, object> {
+                    ["OriginalPath"] = dll, ["Sha256OfOriginal"] = x.Sha, ["Claimed"] = true,
+                    ["FolderPath"] = planAc, ["FolderLabel"] = "3789188689" } });
+                Check((string)answer["Decision"] == "Unchanged" && answer["Path"] == null && ((string)answer["Reason"]).Contains("loads as published"),
+                    x.File + " loads as published on the default branch: " + Show(answer));
+            }
+            // The pass keeps its own timing note in the cache folder; no image goes there.
+            Check((int)type.GetProperty("CacheWrites").GetValue(other) == 0 && !Directory.EnumerateDirectories(otherCache).Any()
+                && !Directory.EnumerateFiles(otherCache, "*.dll", SearchOption.AllDirectories).Any(), "and no image is written for it");
+        }
 
         Console.WriteLine("MNO Loader Keel review checks: " + (checks - failures) + "/" + checks + (failures == 0 ? " checks passed" : ""));
         return failures == 0 ? 0 : 1;
