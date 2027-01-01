@@ -35,6 +35,19 @@ static class SaveUnitRenamesTests
     static List<KeyValuePair<string, string>> Derived(string text, string member, HashSet<string> units) =>
         SaveUnitRenameRules.Derive(SaveUnitRenameRules.Named(text, member), units.Contains, units, u => SaveUnitRenameRules.Mentions(text, u), u => !u.Contains("_ddg_") && !u.Contains("_ship_"));
 
+    // A career's Burke with a battle flag fit gets the plain fit of the same name.
+    static void Fits()
+    {
+        var done = new List<string>();
+        string save = "{\"Loadout\":\"\u2265119_MSTBF\",\"Next\":{\"Loadout\": \"\u2265051sR_AABF\"},\"Escaped\":\"\\u2265125_ASWBF\"," +
+            "\"Cruiser\":\"AABF\",\"Plain\":\"\u2265119_MST\",\"Name\":\"my \u2265119_MSTBF\"}";
+        Check(SaveUnitRenameRules.PlainFits(save, done) == "{\"Loadout\":\"\u2265119_MST\",\"Next\":{\"Loadout\": \"\u2265051sR_AA\"},\"Escaped\":\"\\u2265125_ASW\"," +
+            "\"Cruiser\":\"AABF\",\"Plain\":\"\u2265119_MST\",\"Name\":\"my \u2265119_MSTBF\"}", "battle flag fits: " + SaveUnitRenameRules.PlainFits(save, null));
+        Check(done.Count == 1 && done[0].Contains("3 places"), "battle flag fits in the log: " + string.Join("; ", done));
+        done.Clear();
+        Check(ReferenceEquals(SaveUnitRenameRules.PlainFits(Piece, done), Piece) && done.Count == 0, "a save without them is the same text");
+    }
+
     static void Guard()
     {
         // The week of December 2026 as it would have gone with the guard: the campaign names the
@@ -169,6 +182,7 @@ static class SaveUnitRenamesTests
         Check(SaveUnitRenameRules.Parse("1").Count == 0 && SaveUnitRenameRules.Parse(null).Count == 0, "the plain switch adds no pair");
 
         Guard();
+        Fits();
 
         if (args.Length > 0 && args[0] == "--dcm") { WithDcm(args); args = new string[0]; }
 

@@ -94,3 +94,12 @@ Fixes of 1.2.23 and 1.2.24 seen in the game the same day, 10:52 to 11:13 UTC, wi
 - **P-8A patrols:** ten GCO hours from a save of before the fix: 27 P-8A flights prepared since carry ASW, none is empty. Two flights from before the fix still are.
 - **Citation:** "Open the citation" opens in front of the Service Record.
 
+## Hotfix 2
+
+State: **published 1 January 2027, 13:27 UTC**, on the owner's choice of 12:42 UTC ("Yes, upload it and post the texts"), through the game's uploader from the checked copy (7,574 files). The change note (`STEAM-CHANGE-NOTE-HOTFIX-2.txt`) and the "Known issues in 1.2.24" topic were read back on the Steam pages.
+
+The same update of Turkish Navy Mod (3865216392, 10:01 UTC) replaced 14 ship files that GCO named. Dynamic Campaign Mod then refuses every new campaign: "The campaign can't start: this game has no tdk_dd_gearing ...".
+
+Seven files, none new, item stays 7,574 files: the two campaign files, `sest_operations.json`, the ship prices, two text files, and `SaveUnitRenames` in `plugins/sest_runtime.ini`, which gives saved games with the old ships a ship of the same class. The plugins are those of hotfix 1. The 14 `*_Reload_SEST.ini` patches for the old ships stay in the item; 1.2.25 takes them out.
+
+Seen in the game before the upload (beta 261216b): a new GCO campaign starts, and a test save with the old ship names loads and logs the new names.

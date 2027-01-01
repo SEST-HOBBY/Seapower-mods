@@ -102,7 +102,7 @@ internal static class SaveUnitRenames
         try
         {
             var done = new List<string>();
-            __0 = Read(__0, "UnitIni", done);
+            __0 = SaveUnitRenameRules.PlainFits(Read(__0, "UnitIni", done), done);
             if (done.Count > 0) Api.Log("a save from before a unit was renamed, read with the new names: " + string.Join("; ", done));
         }
         catch (Exception ex) { Stop(ex); }
