@@ -126,6 +126,7 @@ Two runs of GCO for 30 days with nobody playing, on 1 January 2027, in DCM's own
 | Deepest push of an army | 331 km (Baltic) | 225 km (Baltic) |
 
 Before the new pace the same army went 252 km in 9 days.
+
 ## Limits
 
 - The battle has no roads, at most 60 land units in all and almost no infantry: a battalion is four vehicles.
