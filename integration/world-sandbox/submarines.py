@@ -245,7 +245,7 @@ MAPPINGS = {
     ("RoC", "roc_ddg_keelung_class"): ("exact", "Kee Lung class (ex-Kidd)", "RoC", ""),
     ("RoC", "roc_pfg_chengkung_I_class"): ("exact", "Cheng Kung class, late fit", "RoC", ""),
     ("RoC", "roc_pfg_tiendan_late_class"): ("exact", "Tien Dan (Cheng Kung class), late fit", "RoC", ""),
-    ("RoC", "roc_ffg_kangding_2026"): ("exact", "Kang Ding class (La Fayette), 2026 refit", "RoC", ""),
+    ("RoC", "roc_ffg_kangding_2016"): ("exact", "Kang Ding class (La Fayette)", "RoC", ""),
     ("RoC", "roc_pgg_tuojiang"): ("exact", "Tuo Chiang class", "RoC", ""),
     ("RoC", "roc_lpd_yushan"): ("exact", "Yu Shan class", "RoC", ""),
     ("Turkey", "tdk_ss_preveze"): ("exact", "Preveze and Gur classes (Type 209/1400)", "Turkey", ""),
@@ -256,7 +256,7 @@ MAPPINGS = {
     ("Turkey", "tdk_ptg_kilic2"): ("exact", "Kilic II class", "Turkey", ""),
     ("Egypt", "ch_ss_thomson_mlu"): ("same class", "Type 209/1400mod", "Chile", ""),
     # Africa (africa_antarctica.py): the boats Algeria and South Africa operate.
-    ("South_Africa", "ch_ss_thomson_mlu"): ("same class", "Heroine class (Type 209/1400mod)", "Chile", ""),
+    ("South_Africa", "san_ss_heroine"): ("exact", "Heroine class (Type 209/1400mod)", "South_Africa_1994", ""),
     ("Algeria", "wp_ss_improved_kilo"): ("exact", "Project 636 Kilo", "Russia", ""),
     ("Algeria", "wp_ss_kilo"): ("exact", "Project 877EKM Kilo", "Soviet", ""),
     ("South_Korea", "ch_ss_thomson_mlu"): ("same class", "Jang Bogo class, KSS-I (Type 209/1200)",

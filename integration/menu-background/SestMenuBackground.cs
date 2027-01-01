@@ -71,6 +71,20 @@
 // SEST_Integration, so its photographs are not painted over with other SEST
 // photographs.
 //
+// 1.4.0 (31 Dec 2026, owner: only MNO pictures while the game loads) asks for
+// the blocking start again, so the pack's photographs are on the first load
+// screen and Keel runs MNO Loader during the splash instead of after the load
+// screen. Run on Keel 0.10.0 that day: photo at +20 s, MNO Loader 4.4 s in
+// place of 12.6 s, game ready 26 s sooner; and Keel still does not ask an
+// untrusted player about MNO Loader on such a start (its log says "not
+// trusted yet", the mods start without the pack, Trust stays in the report).
+// So the plugin says it itself (TrustNotice, TrustNotice=1 in the ini, on
+// unless 0): while MNO Loader's file is installed, switched on and not on
+// Keel's trusted list, a line at the top of the screen sends the player to
+// Keel's report, where Keel's own Trust button is. The plugin reads Keel's
+// config and writes nothing: the answer stays the player's, given to Keel.
+// The notice comes out again when Keel asks by itself on a blocking start.
+//
 // Built by build_plugin.py against Unity's public API and Anchor Chain's
 // two public types (stubs/AnchorChain.cs).
 using System;
@@ -82,12 +96,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
+// Keel starts the plugin right before the game's first load screen and the
+// game waits for it (about a second; see 1.4.0 above).
+[assembly: AssemblyMetadata("Keel.BlockingStart", "true")]
+
 namespace Sest.MenuBackground
 {
     // Anchor Chain creates this with Activator.CreateInstance, which a Unity
     // component cannot be, so the entry point builds the component itself on
     // a GameObject that survives scene changes.
-    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.3.2")]
+    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.4.0")]
     public class MenuBackgroundMod : IAnchorChainMod
     {
         public void TriggerEntryPoint()
@@ -124,10 +142,17 @@ namespace Sest.MenuBackground
         PictureLog pictures;  // the stock-pictures log; null when off or stopped
         PictureSwap backdrops; // SEST photos in place of other backdrops; null when off or stopped
 
+        TrustNotice trust;    // the line about Keel's Trust question; null when off or not needed
+
         void Awake()
         {
             try { Configure(); }
             catch (Exception e) { film = null; Debug.LogWarning(Tag + "not started: " + e.Message); }
+            if (trust != null)
+            {
+                try { trust.Begin(gameObject, Time.realtimeSinceStartup); }
+                catch (Exception e) { trust = null; Debug.LogWarning(TrustNotice.Tag + "not started: " + e.Message); }
+            }
             SceneManager.sceneLoaded += OnSceneLoaded;
             Application.onBeforeRender += OnBeforeRender;
             // The pictures log's periodic passes cover the first ten minutes.
@@ -137,6 +162,7 @@ namespace Sest.MenuBackground
         void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
             float now = Time.realtimeSinceStartup;
+            if (trust != null && scene.name == "main-menu") trust.MenuUp(now);
             if (pictures != null)
             {
                 pictures.Schedule(now + 2f, "scene '" + scene.name + "' +2s");
@@ -149,6 +175,11 @@ namespace Sest.MenuBackground
             float now = Time.realtimeSinceStartup;
             if (now < nextScan) return;
             nextScan = now + 0.5f;
+            if (trust != null)
+            {
+                try { if (!trust.Tick(now)) trust = null; }
+                catch (Exception e) { trust = null; Debug.LogWarning(TrustNotice.Tag + "stopped: " + e.Message); }
+            }
             if (film != null)
             {
                 try
@@ -328,6 +359,10 @@ namespace Sest.MenuBackground
                 Debug.Log(Tag + "off (Enabled=0 in " + IniName + ")");
                 return;
             }
+            // The line about Keel's Trust question is on unless TrustNotice=0;
+            // it needs nothing else of the pack.
+            if (!(ini.TryGetValue("TrustNotice", out v) && v.Trim() == "0")) trust = new TrustNotice(dir);
+            else Debug.Log(TrustNotice.Tag + "off (TrustNotice=0 in " + IniName + ")");
             // The campaign map's tile guard is on unless TileGuard=0; it needs
             // nothing else of the pack.
             if (!(ini.TryGetValue("TileGuard", out v) && v.Trim() == "0")) TileGuard.Install();
@@ -401,6 +436,229 @@ namespace Sest.MenuBackground
             string p = t.name;
             for (Transform u = t.parent; u != null; u = u.parent) p = u.name + "/" + p;
             return p;
+        }
+    }
+
+    // What the Trust notice decides, without Unity (tools/tests/
+    // test_menu_trust_notice.py runs it): Keel's trusted list as its config
+    // file holds it, and the game's mod list.
+    public static class TrustNoticeRules
+    {
+        public const string PackId = "io.github.sest-hobby.mno-loader";
+        public const string LoaderWorkshopId = "3857664985";
+        public const string LoaderFile = "MNO.Preparer.dll";
+        public const string Title = "MNO Loader is waiting for your OK";
+        public const string Body = "Press Ctrl+Shift+K to open Keel's report, choose Trust beside MNO Loader, "
+            + "then exit and start the game again. Until then some mods run without MNO's fixes.";
+
+        // Keel's config line "TrustedCompatPacks = id=sha256, id=sha256": true
+        // when it lists this pack with this exact file. A commented line, no
+        // line, another hash or another pack is not trust.
+        public static bool Trusted(string[] keelConfig, string packId, string sha256)
+        {
+            if (keelConfig == null || string.IsNullOrEmpty(sha256)) return false;
+            foreach (string raw in keelConfig)
+            {
+                string line = raw.Trim();
+                if (line.Length == 0 || line[0] == '#' || line[0] == ';' || line[0] == '[') continue;
+                int eq = line.IndexOf('=');
+                if (eq <= 0 || line.Substring(0, eq).Trim() != "TrustedCompatPacks") continue;
+                foreach (string entry in line.Substring(eq + 1).Split(','))
+                {
+                    int at = entry.IndexOf('=');
+                    if (at <= 0) continue;
+                    if (string.Equals(entry.Substring(0, at).Trim(), packId, StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(entry.Substring(at + 1).Trim(), sha256, StringComparison.OrdinalIgnoreCase))
+                        return true;
+                }
+            }
+            return false;
+        }
+
+        // The game's usersettings.ini, [LoadOrder]: true when the folder is
+        // listed there and unticked ("ModNDirectory=folder,False,id"). Not
+        // listed, no flag or no file is not "switched off": on the first
+        // start after subscribing the list is empty, which is when the
+        // notice is needed. Rows past NumberOfModFiles are leftovers the
+        // game ignores.
+        public static bool SwitchedOff(string[] userSettings, string folder)
+        {
+            if (userSettings == null) return false;
+            bool inside = false, off = false, listed = false;
+            int count = int.MaxValue;
+            var rows = new List<KeyValuePair<int, string>>();
+            foreach (string raw in userSettings)
+            {
+                string line = raw.Trim();
+                if (line.StartsWith("[", StringComparison.Ordinal))
+                {
+                    // The first [LoadOrder] wins, as in the game.
+                    if (inside) break;
+                    inside = string.Equals(line, "[LoadOrder]", StringComparison.OrdinalIgnoreCase);
+                    continue;
+                }
+                int eq = line.IndexOf('=');
+                if (!inside || eq <= 0) continue;
+                string key = line.Substring(0, eq).Trim(), value = line.Substring(eq + 1).Trim();
+                int n;
+                if (key == "NumberOfModFiles") { if (int.TryParse(value, out n)) count = n; continue; }
+                if (!key.StartsWith("Mod", StringComparison.Ordinal) || !key.EndsWith("Directory", StringComparison.Ordinal)) continue;
+                if (!int.TryParse(key.Substring(3, key.Length - 12), out n)) continue;
+                rows.Add(new KeyValuePair<int, string>(n, value));
+            }
+            foreach (KeyValuePair<int, string> row in rows)
+            {
+                if (row.Key > count) continue;
+                string[] parts = row.Value.Split(',');
+                if (!string.Equals(parts[0].Trim(), folder, StringComparison.OrdinalIgnoreCase)) continue;
+                listed = true;
+                off = parts.Length > 1 && string.Equals(parts[1].Trim(), "False", StringComparison.OrdinalIgnoreCase);
+            }
+            return listed && off;
+        }
+
+        public static string Sha256(byte[] bytes)
+        {
+            using (var sha = System.Security.Cryptography.SHA256.Create())
+                return BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
+        }
+    }
+
+    // The line about Keel's Trust question (see 1.4.0 at the top). It looks
+    // at three files and writes none: MNO Loader's MNO.Preparer.dll (its
+    // SHA-256 is what Keel trusts), Keel's config and the game's mod list.
+    // Shown from the first load screen until 90 s after the main menu is up,
+    // ten minutes at most, and gone within five seconds of the player's
+    // Trust; the next start looks again.
+    public class TrustNotice
+    {
+        public const string Tag = "[SEST Trust] ";
+        readonly string loader, keelConfig, userSettings;
+        string sha; long shaLength; DateTime shaTime;
+        TrustNoticeView view;
+        GameObject host;
+        float until, nextLook;
+        bool said;
+
+        public TrustNotice(string pluginDir)
+        {
+            var tries = new List<string>();
+            // Beside the pack's own Workshop folder, else as a local mod.
+            try { tries.Add(Path.Combine(Path.Combine(Directory.GetParent(pluginDir).Parent.FullName, TrustNoticeRules.LoaderWorkshopId), TrustNoticeRules.LoaderFile)); }
+            catch (Exception) { }
+            try
+            {
+                DirectoryInfo steamapps = new DirectoryInfo(Application.dataPath).Parent.Parent.Parent;
+                tries.Add(Path.Combine(Path.Combine(Path.Combine(Path.Combine(Path.Combine(steamapps.FullName, "workshop"), "content"), "1286220"),
+                    TrustNoticeRules.LoaderWorkshopId), TrustNoticeRules.LoaderFile));
+            }
+            catch (Exception) { }
+            tries.Add(Path.Combine(Path.Combine(Application.streamingAssetsPath, "MNO-Loader"), TrustNoticeRules.LoaderFile));
+            foreach (string t in tries) if (File.Exists(t)) { loader = t; break; }
+            keelConfig = Path.Combine(Path.Combine(Path.Combine(new DirectoryInfo(Application.dataPath).Parent.FullName, "BepInEx"), "config"),
+                "dev.sewerlabs.seapowerkeel.cfg");
+            userSettings = Path.Combine(Application.persistentDataPath, "usersettings.ini");
+        }
+
+        public void Begin(GameObject on, float now)
+        {
+            host = on;
+            until = now + 600f;
+            if (loader == null) { Debug.Log(Tag + "MNO Loader is not installed; nothing to say"); until = 0f; return; }
+            Look(now);
+        }
+
+        public void MenuUp(float now) { if (until > now + 90f) until = now + 90f; }
+
+        // False when there is nothing more to do in this start.
+        public bool Tick(float now)
+        {
+            if (now >= until)
+            {
+                Hide();
+                return false;
+            }
+            if (now >= nextLook) Look(now);
+            return true;
+        }
+
+        void Look(float now)
+        {
+            nextLook = now + 5f;
+            bool waiting = Waiting();
+            if (waiting && view == null)
+            {
+                view = host.AddComponent<TrustNoticeView>();
+                if (!said) Debug.Log(Tag + "Keel's trusted list does not hold this MNO Loader (" + loader + ", SHA-256 " + sha
+                    + "): telling the player where Keel's Trust button is");
+                said = true;
+            }
+            else if (!waiting)
+            {
+                if (view != null) Debug.Log(Tag + "MNO Loader is trusted or switched off now; the line is gone");
+                else if (!said) Debug.Log(Tag + "MNO Loader is trusted or switched off; nothing to say");
+                Hide();
+                if (!said) until = 0f;
+                said = true;
+            }
+        }
+
+        bool Waiting()
+        {
+            var file = new FileInfo(loader);
+            if (!file.Exists) return false;
+            if (sha == null || file.Length != shaLength || file.LastWriteTimeUtc != shaTime)
+            {
+                sha = TrustNoticeRules.Sha256(File.ReadAllBytes(loader));
+                shaLength = file.Length;
+                shaTime = file.LastWriteTimeUtc;
+            }
+            string[] settings = File.Exists(userSettings) ? File.ReadAllLines(userSettings) : null;
+            if (TrustNoticeRules.SwitchedOff(settings, Path.GetFileName(Path.GetDirectoryName(loader)))) return false;
+            string[] config = File.Exists(keelConfig) ? File.ReadAllLines(keelConfig) : null;
+            return !TrustNoticeRules.Trusted(config, TrustNoticeRules.PackId, sha);
+        }
+
+        void Hide()
+        {
+            if (view != null) UnityEngine.Object.Destroy(view);
+            view = null;
+        }
+    }
+
+    // Draws the line; it exists only while there is something to say.
+    public class TrustNoticeView : MonoBehaviour
+    {
+        GUIStyle title, body;
+        Texture2D back;
+
+        void Awake() { useGUILayout = false; }
+
+        void OnDestroy() { if (back != null) Destroy(back); }
+
+        void OnGUI()
+        {
+            if (Event.current.type != EventType.Repaint) return;
+            float k = Mathf.Max(1f, Screen.height / 1080f);
+            if (title == null)
+            {
+                back = new Texture2D(1, 1);
+                back.SetPixel(0, 0, new Color(0.10f, 0.11f, 0.12f, 0.92f));
+                back.Apply();
+                title = new GUIStyle(GUI.skin.label) { fontStyle = FontStyle.Bold, alignment = TextAnchor.UpperLeft, wordWrap = true };
+                title.normal.textColor = new Color(0.98f, 0.76f, 0.30f);
+                body = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperLeft, wordWrap = true };
+                body.normal.textColor = new Color(0.92f, 0.92f, 0.92f);
+            }
+            title.fontSize = Mathf.RoundToInt(17f * k);
+            body.fontSize = Mathf.RoundToInt(14f * k);
+            float w = Mathf.Min(Screen.width * 0.5f, 820f * k), pad = 12f * k;
+            float h1 = title.CalcHeight(new GUIContent(TrustNoticeRules.Title), w - 2f * pad);
+            float h2 = body.CalcHeight(new GUIContent(TrustNoticeRules.Body), w - 2f * pad);
+            var box = new Rect((Screen.width - w) / 2f, 14f * k, w, h1 + h2 + 2.5f * pad);
+            GUI.DrawTexture(box, back);
+            GUI.Label(new Rect(box.x + pad, box.y + pad, w - 2f * pad, h1), TrustNoticeRules.Title, title);
+            GUI.Label(new Rect(box.x + pad, box.y + pad * 1.5f + h1, w - 2f * pad, h2), TrustNoticeRules.Body, body);
         }
     }
 

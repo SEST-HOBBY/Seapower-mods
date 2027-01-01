@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.22: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
+MODERN NAVAL OPERATIONS 1.2.23: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -122,14 +122,14 @@ round of US Army Long Range Fires (workshop 3854695894).
 The *_SEST_nuclear.ini files set blast values only and copy no
 author file.
 
-275 of the unit files here are another author's file with
+284 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 275 below
+every file of its kind in the collection, and the 284 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -329,6 +329,10 @@ listed whatever the percentage: they are still that author's.
   French Helicopter Package  (workshop 3567228449)
        98%  ammunition/usa_agm-114k.ini
 
+  French Navy, what if ?  (workshop 3822142534)
+      100%  ammunition/scx_bs1000.ini
+      100%  ammunition/scx_bs2500.ini
+
   General Atomics MQ-9 Reaper  (workshop 3503670861)
        98%  aircraft/usaf_mq-9_er.ini
        99%  aircraft/usaf_mq-9a.ini
@@ -341,6 +345,9 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_rgm-111e.ini
       100%  ammunition/usn_rim-111e-a.ini
       100%  ammunition/usn_ugm-111e.ini
+
+  IRGC Navy  (workshop 3866850054)
+      100%  ammunition/mfw_sayyad3.ini
 
   J-20 (歼-20 威龙)  (workshop 3591563716)
       100%  aircraft/plaaf_j-20a.ini
@@ -373,6 +380,10 @@ listed whatever the percentage: they are still that author's.
 
   Nimitz Expanded  (workshop 3432592449)
        99%  vessels/usn_cvn_nimitz_variants.ini
+
+  North Korean Choe Hyon Class  (workshop 3866639824)
+      100%  ammunition/kpn_hwasal-2.ini
+      100%  ammunition/kpn_supersonic_ascm.ini
 
   Pakistani Pack  (workshop 3812140001)
       100%  ammunition/plan_cm-302.ini
@@ -482,6 +493,12 @@ listed whatever the percentage: they are still that author's.
   Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)  (workshop 3468260539)
       100%  ammunition/wp_3m14k_mw.ini
       100%  ammunition/wp_3m22_mw.ini
+
+  Sea Lynx  (workshop 3455931957)
+      100%  aircraft/fr_sea_lynx_4_squadrons.ini from fr_lynx_mk4_squadrons.ini
+       99%  aircraft/fr_sea_lynx_squadrons.ini from fr_lynx_mk2_squadrons.ini
+      100%  aircraft/nl_sea_lynx_D_squadrons.ini from rnn_sh-14c_squadrons.ini
+      100%  aircraft/nl_sea_lynx_squadrons.ini from rnn_sh-14b_squadrons.ini
 
   Thailand: The Siam Shield  (workshop 3711297532)
        98%  vessels/tha_aor_chula.ini

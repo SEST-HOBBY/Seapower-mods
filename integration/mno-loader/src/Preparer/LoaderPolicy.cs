@@ -72,7 +72,7 @@ public static partial class BetaAssemblyPolicy
         bool claimed = MnoClaims().ContainsKey(hash);
         // The claims say native=*, so Keel asks on every game build: MNO
         // adapts and holds only on a build it reviewed (data/game-builds.json),
-        // except where the fault is between two mods (AnyGameBuild).
+        // except where the fault is between mods on every build (AnyGameBuild).
         bool anyBuild = AdapterFor(hash)?.AnyGameBuild == true;
         if (claimed && !pass.BuildMatches && !anyBuild)
             return MnoDecision.Make(MnoDecision.Unchanged, "MNO reviewed its adapter for this image on " + String.Join(", ", ReviewedGameBuildVersions)

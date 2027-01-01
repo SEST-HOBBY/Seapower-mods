@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.33.0";
+	internal const string Version = "1.34.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -760,12 +760,23 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// does too (MapReadouts.cs). MapReadoutsApart=0: MNO's box stands
 			// above the cursor whatever else shows, DCM's readout where it is.
 			MapReadouts.Start(assembly, Policy.TextOption(lines, "MapReadoutsApart", "1") == "1");
+			// Default on (owner, 1 Jan 2027: "open The citation button doesn't
+			// appear to work"): a citation opened from Dynamic Campaign Mod's
+			// Service Record comes up over it, not behind it (CitationFront.cs).
+			// CitationInFront=0 leaves it out. Never throws.
+			CitationFront.Start(assembly, Policy.TextOption(lines, "CitationInFront", "1") == "1");
 			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
 			// first"): MNO's unit rules (integration/unit-rules/rules.json)
 			// reach every unit as the game reads it, including mods MNO has
 			// never seen, and only add keys a unit leaves unset (UnitRules.cs,
 			// UnitRulesRules.cs). UnitRules=0 leaves the build-time patches only.
 			UnitRules.Start(assembly, Policy.TextOption(lines, "UnitRules", "1") == "1");
+			// Default on (owner, 31 Dec 2026: protection against every mod's
+			// updates): a unit MNO ships as a whole copy of its author's file
+			// gives way to the author's file once that has changed, with MNO's
+			// own changes put on top (StaleCopies.cs). StaleCopies=0 keeps
+			// MNO's copies as built.
+			StaleCopies.Start(assembly, Policy.TextOption(lines, "StaleCopies", "1") == "1");
 			// Default on (owner, 19 Dec 2026: in the mission editor "I want to
 			// see all of these bases, locations, strategic points across the
 			// globe, not just nicely shown in Europe. And the default time is
@@ -816,6 +827,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of
 			// the same kind runs, 2 runs beside it, 0 is off.
 			MnoTools.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback));
+			// Default on (owner, 1 Jan 2027): missiles leave the pallet they are
+			// dropped in although the Euromod Expansion Pack, whose plugin did
+			// that, is missing from Steam, and PalletTargets=1 shares them out
+			// over several targets (PalletRelease.cs). 0 = the game alone.
+			if (Policy.TextOption(lines, "PalletRelease", "1") == "1") PalletRelease.Start(assembly, Policy.TextOption(lines, "PalletTargets", "1") != "0");
 			// Default on (owner, 27 Dec 2026: "can we make this encyclopedia link
 			// open potentially the HTML for the gallery so that I can go onto the
 			// second screen while we're planning?"): the campaign's Encyclopedia

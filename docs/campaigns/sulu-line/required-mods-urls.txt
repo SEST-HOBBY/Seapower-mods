@@ -1,6 +1,6 @@
 Sulu Line - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-36 items, in canonical load order. NOT the Workshop item's
+35 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -13,9 +13,8 @@ list 1: the mods a mission or the roster names a file of, then 7
 that such a mod says it cannot run without (its own _info.ini, or
 data/mod-catalog.json 'requires'), each marked 'required by'.
 
-https://steamcommunity.com/sharedfiles/filedetails/?id=3784474738    # Euromod - Anchorchain Expansion Pack - required by Euromod - Modern Royal Australian Navy Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3789188689    # PLA & PLAN & PLAAF AEP
-https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
+https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
 https://steamcommunity.com/sharedfiles/filedetails/?id=3437105712    # SAM Pack - required by Euromod-HD Hyundai Export Ships Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3733719765    # PLA Land Unit Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3629144864    # Euromod - Main Pack
@@ -36,7 +35,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3806197116    # Civilian 
 https://steamcommunity.com/sharedfiles/filedetails/?id=3567228449    # French Helicopter Package - required by Euromod - Modern Royal Australian Navy Mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3526982088    # XIAN JH-7A (歼轰-7A 飞豹)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3681873198    # Pickup truck extension
-https://steamcommunity.com/sharedfiles/filedetails/?id=3455931957    # Sea Lynx
+https://steamcommunity.com/sharedfiles/filedetails/?id=3455931957    # Sea Lynx - required by The Royal Navy
 https://steamcommunity.com/sharedfiles/filedetails/?id=3497601759    # Shahed-136 Kamikaze Drone (Geran-2)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3686449681    # Iran UAV Shahed 238
 https://steamcommunity.com/sharedfiles/filedetails/?id=3549377308    # Iran Bell-212

@@ -39,6 +39,7 @@ ITEM = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 OWN = (order.MNO_LOADER, order.MNO)
 STEAM_LIMIT = 8000   # characters in one Steam discussion post
 STEAM_VERSIONS = 2   # how many versions' changes the Steam post repeats
+STEAM_JOINED = 8     # more mods than this joining at once are named, not described, in the Steam post
 GROUPS = {
     "tools": "Loaders, tools and windows",
     "campaign": "Campaign and resupply",
@@ -48,7 +49,7 @@ GROUPS = {
     "russia": "Russia and the Soviet Union",
     "china": "China",
     "pacific": "Japan, Korea, Taiwan, Australia and South-East Asia",
-    "world": "India, Pakistan, Iran, Israel and South America",
+    "world": "India, Pakistan, the Middle East, Africa and South America",
     "civil": "Civilian traffic, wildlife and scenery",
 }
 
@@ -192,13 +193,26 @@ def page(mods, past, version):
 
 def steam_post(mods, past, version):
     """A Steam discussion post: the latest changes, then every mod's name by group."""
+    for versions in range(STEAM_VERSIONS, 0, -1):
+        post = steam_text(mods, told(version, past)[:versions], version)
+        if len(post) <= STEAM_LIMIT:
+            break
+    return post
+
+
+def steam_text(mods, entries, version):
     out = [f"The {len(mods)} Workshop mods that MNO {version} needs besides MNO Loader. What each one is for and who "
            f"made it: [url={PAGE_URL}]the full mod list[/url].", ""]
-    for entry in told(version, past)[:STEAM_VERSIONS]:
-        out += [f"[b]Changed in MNO {entry[0]}[/b]", "[list]"]
-        out += [f"[*]{line}" for line in lines_of(entry)] + ["[/list]", ""]
+    marked = set()
+    for entry in entries:
+        lines = lines_of(entry)
+        if len(entry[1]) > STEAM_JOINED:
+            marked |= {mod.wid for mod in entry[1]}
+            lines = [f"Joined: {len(entry[1])} mods, marked with + below."] + lines[len(entry[1]):]
+        out += [f"[b]Changed in MNO {entry[0]}[/b]", "[list]"] + [f"[*]{line}" for line in lines] + ["[/list]", ""]
     for title, members in grouped(mods):
-        out += [f"[b]{title} ({len(members)})[/b]", "; ".join(mod.name for mod in members), ""]
+        names = (("+ " if mod.wid in marked else "") + mod.name for mod in members)
+        out += [f"[b]{title} ({len(members)})[/b]", "; ".join(names), ""]
     return "\n".join(out).rstrip("\n") + "\n"
 
 

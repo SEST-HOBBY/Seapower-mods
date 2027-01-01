@@ -114,6 +114,17 @@ class SouthernAccess(unittest.TestCase):
                          {"civ_aster_vehicle_220_red", "civ_xinghai_ferry_179_red"})
         self.assertEqual({name for name in roro if name in json.dumps(built["traffic"])},
                          {"civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"})
+        # The same for Aster Merchant Shipping (31 December 2026): container ships, gas
+        # carriers and a bulk carrier in five nations' convoys, fifteen ships in the traffic.
+        import build_dynamic_campaign as world_builder
+        aster_convoys = {"civ_box_postpanamax335", "civ_box_panamax294_medium",
+                         "civ_box_neopanamax366", "civ_tanker_bunker185", "civ_supramax",
+                         "civ_tanker_lng298", "civ_tanker_moss300", "civ_tanker_moss289"}
+        in_convoys = {n for names in built["convoys"]["merchants"].values() for n in names}
+        self.assertLessEqual(aster_convoys, in_convoys)
+        self.assertLessEqual(set(world_builder.ASTER_TRAFFIC), set(built["traffic"]["merchants"]))
+        self.assertEqual(len(world_builder.ASTER_TRAFFIC), 15)
+        roro |= aster_convoys | set(world_builder.ASTER_TRAFFIC)
 
         def without_roro(value):
             if isinstance(value, dict):

@@ -103,6 +103,15 @@ LIFT = {
     "roc_lpd_yushan": (2, "673 troops"),
     "roc_lpd_hsuhai_class": (1, "about 370 troops (Anchorage class)"),
     "roc_lst_chungho_class": (1, "as the Newport"),
+    # The amphibious ships of the mods added on 31 Dec 2026.
+    "usn_lpd_san_antonio": (2, "about 700 troops, 800 for a short voyage"),
+    "usn_lpd_san_antonio_lpd17": (2, "as the San Antonio"),
+    "usn_lsd_whidbey_island": (2, "about 400 troops, 500 for a short voyage"),
+    "usn_esb_puller": (1, "an afloat base: about 250 embarked troops"),
+    "usn_mv_ocean_trader": (1, "about 200 special forces"),
+    "rfa_bay": (2, "356 troops, 700 for a short voyage"),
+    "rn_mrss": (2, "a design study; taken as the Bay class"),
+    "rn_lhd": (2, "a what-if ship; taken as the Ocean"),
 }
 
 _CRAFT = "a landing craft: less than a battalion"
@@ -111,6 +120,7 @@ _SUPPLY = "a supply ship"
 NO_TROOPS = {
     **{f"fr_{craft}_{load}": _CRAFT for craft in ("edar", "edas")
        for load in ("afv-ifv", "apc", "artillery", "empty", "tank", "vl")},
+    "rn_lc_lcvp": _CRAFT, "usn_lc_lcvp": _CRAFT, "usn_lc_lcm8": _CRAFT,
     "ae_lsm_lsm1": _CRAFT, "ran_lsm_lsm1": _CRAFT, "usn_lsm_lsm1": _CRAFT,
     "mm_lha_garibaldi": _CARRIER, "mm_lha_garibaldi_91": _CARRIER, "mm_lha_garibaldi_94": _CARRIER,
     "plan_lha_type1143e": _CARRIER, "ran_cv_centaur_84": _CARRIER, "ran_cv_invincible": _CARRIER,

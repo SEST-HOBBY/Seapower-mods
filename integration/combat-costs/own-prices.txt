@@ -15,6 +15,7 @@
 
 # --- special cases that a family pattern below would mis-sort
 vessel|900M|2018|E||Kolkata- or Visakhapatnam-class destroyer, rough||ins_d-6
+vessel|4B|2017|E||Queen Elizabeth-class aircraft carrier, rough||rn_cv_queen_elizabeth
 vessel|700M|2018|E||Shivalik- or Nilgiri-class frigate, rough||ins_f-
 vessel|950M|2027|E||F110 frigate, rough||bonifaz
 vessel|900M|1990|E||Spruance-size missile destroyer design, rough||oldendorf|richard_morris

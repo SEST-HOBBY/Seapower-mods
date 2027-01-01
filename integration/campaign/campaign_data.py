@@ -405,9 +405,100 @@ EXCUSES = {
         "external", "Chinese car carriers, ferries, coasters and sand dredgers; the world "
         "campaign sails the car carriers and ferries as merchant traffic and in China's "
         "convoys, and no authored mission names one"),
+    "aster-merchant-shipping": (
+        "external", "modern container ships, tankers, gas carriers, bunker and offshore "
+        "vessels; the world campaign sails them in convoys and as merchant traffic, and no "
+        "authored mission names one"),
     "turkish-navy-mod": (
         "external", "the Turkish fleet from the 1960s to the 2010s, outside the authored "
         "missions' theatres; no authored mission names it"),
+    # Added on the owner's request of 31 Dec 2026 ("wanting to add the following mods").
+    "lng-containers": (
+        "external", "five classes of gas-powered container ship, from a 170 m feeder to a 400 m giant, in "
+        "thirty named ships; merchant and fishing traffic for the mission editor and "
+        "generated forces, and no authored mission names one"),
+    "cold-chain-and-tramps": (
+        "external", "seventeen working cargo ships: refrigerated ships, a bulk carrier, a fish carrier "
+        "and small coasters; merchant and fishing traffic for the mission editor and "
+        "generated forces, and no authored mission names one"),
+    "fishing-fleet": (
+        "external", "fifty unarmed fishing boats from eight nations, from 21 m trawlers to 64 m squid "
+        "jiggers; merchant and fishing traffic for the mission editor and generated forces, "
+        "and no authored mission names one"),
+    "modern-turkish-navy-2030": (
+        "external", "the Turkish Tepe-class (TF-2000) air defence destroyer in five fits and TCG Istanbul "
+        "in four, with 35 trial missions; no authored mission names it"),
+    "french-navy-what-if": (
+        "external", "a fictional French Navy (Blue Shark, SCX-26, CNLM cruiser, FDI XL and Jumbo, SeaQuest); "
+        "no authored mission names it"),
+    "future-royal-navy-pack": (
+        "external", "a modern and future Royal Navy in 20 ships: Type 26, Type 31, Type 32 and Type 83, "
+        "Dreadnought, carriers, minehunters and what-if designs; no authored mission names it"),
+    "royal-fleet-auxiliary-pack": (
+        "external", "royal Fleet Auxiliary ships: the Fleet Solid Support ships, Tide-class tankers and "
+        "Bay-class landing ships; no authored mission names it"),
+    "san-antonio-class-lpd": (
+        "external", "the US Navy's San Antonio-class amphibious transport docks, with their helicopters; "
+        "no authored mission names it"),
+    "mv-ocean-trader": (
+        "external", "m/V Ocean Trader, the converted cargo ship US special operations forces use as a "
+        "floating base; no authored mission names it"),
+    "lewis-b-puller-class-esb": (
+        "external", "the US Navy's Lewis B. Puller-class expeditionary sea bases, with UH-1Y and CH-53E "
+        "helicopters; no authored mission names it"),
+    "whidbey-island-class-lsd": (
+        "external", "the US Navy's Whidbey Island-class dock landing ship, with a modelled well deck; no "
+        "authored mission names it"),
+    "italian-helicopters": (
+        "external", "helicopters in Italian service: HH-3F Pelican, AW139, NH-500, A129 Mangusta, AW249 "
+        "Fenice and the S-64F flying crane; no authored mission names it"),
+    "italian-carrier-cavour": (
+        "external", "the Italian Navy's aircraft carrier Cavour, with ski-jump, moving lifts and HH-3F "
+        "helicopters; no authored mission names it"),
+    "hospital-and-rescue-ships": (
+        "external", "the imaginary hospital ship Macaone of the Order of Malta and the submarine rescue "
+        "ship Olterra, with their boats and helicopters; no authored mission names it"),
+    "boat-deck": (
+        "library", "the Boat Deck tab and the landing craft of the game's own landing ships; the "
+        "hospital ships need it, and no authored mission names one of its craft"),
+    "sa-navy-valour-class": (
+        "external", "the South African Navy's Valour-class frigates as built, with a realistic refit and "
+        "with two what-if fits, and the Super Lynx; no authored mission names it"),
+    "sa-navy-heroine-class": (
+        "external", "the South African Navy's three Heroine-class (Type 209/1400) submarines; no authored "
+        "mission names it"),
+    "sa-navy-strike-craft": (
+        "external", "the South African Navy's nine strike craft in two eras: Minister class (1977-1997) "
+        "and Warrior class; no authored mission names it"),
+    "sa-navy-warrior-mmipv": (
+        "external", "the South African Navy's three Warrior-class inshore patrol vessels, and a fictional "
+        "Goalkeeper version; no authored mission names it"),
+    "sa-navy-support-vessels": (
+        "external", "three South African Navy support ships with working helicopter decks, and the "
+        "Westland Wasp; no authored mission names it"),
+    "saaf-gripen-c": (
+        "external", "the JAS 39C Gripen of 2 Squadron, South African Air Force, all 17 airframes; no "
+        "authored mission names it"),
+    "saaf-oryx-and-puma": (
+        "external", "the Atlas Oryx and SA 330 Puma transport helicopters of the South African Air Force; "
+        "no authored mission names them"),
+    "gulf-navies": (
+        "external", "eighteen ships of the United Arab Emirates and Qatar in seven classes, from missile "
+        "boats to the Al Zubarah air defence corvette; no authored mission names it"),
+    "irgc-navy": (
+        "external", "thirteen vessels of Iran's Revolutionary Guard navy: Shahid Soleimani missile "
+        "catamarans and fast attack boats; no authored mission names it"),
+    "angola-ekuikui-ii-corvette": (
+        "external", "angola's Ekuikui II-class corvette with Exocet Block 3, VL MICA and two drone "
+        "helicopters; no authored mission names it"),
+    "angola-ht-100-drone": (
+        "external", "the ANAVIA HT-100 naval drone helicopter, the scout of the Angolan corvette; no "
+        "authored mission names it"),
+    "kpn-choe-hyon-class": (
+        "external", "north Korea's Choe Hyon-class destroyers, its largest surface warships; no authored "
+        "mission names it"),
+    "mi-28-havoc": (
+        "external", "the Mi-28A and Mi-28N Night Hunter attack helicopters; no authored mission names it"),
     "republic-of-china-armed-forces": (
         "external", "Taiwan's fleet, air force and army in Global Command Operations; "
         "no authored mission names it"),
@@ -3093,8 +3184,10 @@ MISSIONS.append(dict(
         # Each flight on a deck whose AircraftSupported names it: Merlin on
         # the Type 45, Wildcat on the Type 23, the Mk88 on Sachsen, the NH90
         # on Van Speijk. The FREMM lists none of them and homed all four.
+        # ASW named since 31 Dec 2026: after Euromod-Sea Lynx's rework the Mk88
+        # stands on the British HMA.8, whose first fit is Empty.
         U("blue", "euromod-german", "ger_sea_lynx_mk88", "helo",
-          name="Sachsen Flight"),
+          name="Sachsen Flight", loadout="ASW"),
         U("blue", "french-helicopter-package", "nl_nh90", "helo",
           name="Van Speijk Flight"),
         U("blue", "eurofighter-typhoon", "raf_ef2000_fgr4_late", "cap",
@@ -3291,6 +3384,8 @@ MISSIONS.append(dict(
         # hers, and the Horizon lists only its NH90.
         U("blue", "euromod-spanish-modern", "ae_lhd_juan_carlos", "group",
           name="SPS Juan Carlos I"),
+        # Since Euromod-Sea Lynx's rework of 31 Dec 2026 this id is MNO's
+        # old-name alias of the mod's fr_lynx_mk2 (legacy_units.py).
         U("blue", "sea-lynx", "fr_sea_lynx", "lift", name="Group Flight",
           alt=2000),
         # The CAP pair is back on the French Air Force mod (3 Oct, evening),
