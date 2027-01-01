@@ -32,7 +32,8 @@ internal sealed class SpaceWar
     // communications, navigation, warning. A country that is not here has none.
     private static readonly Dictionary<string, int[]> start = new Dictionary<string, int[]>(StringComparer.Ordinal)
     {
-        ["US"] = new[] { 10, 12, 10, 20, 31, 8 }, ["China"] = new[] { 12, 12, 12, 14, 35, 5 }, ["Russia"] = new[] { 2, 3, 5, 10, 24, 4 },
+        ["US"] = new[] { 10, 12, 10, 20, 31, 8 }, ["Russia"] = new[] { 2, 3, 5, 10, 24, 4 },
+        ["China"] = new[] { 24, 24, 12, 14, 35, 5 }, // radar and camera: China, below
         ["Japan"] = new[] { 3, 4, 0, 3, 7, 0 }, ["UK"] = new[] { 0, 1, 0, 6, 0, 0 }, ["France"] = new[] { 0, 5, 3, 3, 6, 0 }, ["Germany"] = new[] { 5, 1, 0, 2, 6, 0 },
         ["Italy"] = new[] { 6, 1, 0, 3, 6, 0 }, ["Spain"] = new[] { 1, 0, 0, 2, 3, 0 }, ["India"] = new[] { 4, 6, 1, 8, 7, 0 }, ["Israel"] = new[] { 2, 3, 0, 1, 0, 0 },
         ["South_Korea"] = new[] { 4, 2, 0, 2, 0, 0 }, ["Turkey"] = new[] { 0, 2, 0, 4, 0, 0 }, ["Canada"] = new[] { 3, 0, 0, 1, 0, 0 }, ["Australia"] = new[] { 0, 0, 0, 3, 0, 0 },
@@ -40,6 +41,17 @@ internal sealed class SpaceWar
         ["North_Korea"] = new[] { 0, 1, 0, 0, 0, 0 }, ["Vietnam"] = new[] { 0, 1, 0, 1, 0, 0 }, ["Indonesia"] = new[] { 0, 0, 0, 2, 0, 0 }, ["Algeria"] = new[] { 0, 2, 0, 1, 0, 0 },
         ["Thailand"] = new[] { 0, 1, 0, 1, 0, 0 }, ["Norway"] = new[] { 0, 0, 0, 1, 0, 0 }, ["Egypt"] = new[] { 0, 1, 0, 1, 0, 0 }, ["Saudi"] = new[] { 0, 0, 0, 2, 0, 0 }
     };
+    // SpaceChinaLooks in sest_runtime.ini: China's radar satellites, and as many with a camera. US reports count over 510
+    // Chinese reconnaissance satellites. With 24 both sides look at a place about equally often; with 12, as first
+    // built, the allies' small fleets gave the other side twice the looks. A campaign keeps the number it was counted
+    // with, and one begun with another number is brought to this one when it is loaded, less what it has lost.
+    internal const int ChinaFirst = 12, ChinaMost = 48;
+    internal static int China
+    {
+        get => start["China"][0];
+        set => start["China"][0] = start["China"][1] = Math.Max(1, Math.Min(ChinaMost, value));
+    }
+
     // Any side can buy pictures and lines from companies.
     private static readonly int[] bought = { 1, 2, 0, 3, 6, 0 };
 
@@ -353,7 +365,7 @@ internal sealed class SpaceWar
         Dictionary<string, object> Numbers(Dictionary<string, int> all) => all.ToDictionary(p => p.Key, p => (object)(double)p.Value);
         return new Dictionary<string, object>
         {
-            ["format"] = Format,
+            ["format"] = Format, ["china"] = (double)China,
             ["fleet"] = Fleet.ToDictionary(p => p.Key, p => (object)p.Value.Select(n => (object)(double)n).ToList()),
             ["wear"] = Wear.ToDictionary(p => p.Key, p => (object)p.Value.Select(n => (object)n).ToList()),
             ["shut"] = Dates(Shut), ["fired"] = Numbers(Fired), ["released"] = Dates(Released), ["why"] = Why.ToDictionary(p => p.Key, p => (object)p.Value),
@@ -376,6 +388,9 @@ internal sealed class SpaceWar
         List<List<object>> L(string key) => ((List<object>)kept[key]).Cast<List<object>>().ToList();
         DateTime T(object t) => CampaignScore.Time(t);
         foreach (var p in D("fleet")) { var n = ((List<object>)p.Value).Select(x => (int)(double)x).ToArray(); if (n.Length == Services) w.Fleet[p.Key] = n; }
+        int counted = kept.TryGetValue("china", out object china) ? (int)(double)china : ChinaFirst;
+        if (counted != China && w.Fleet.TryGetValue("China", out var c) && (string)kept["burst"] == "")
+            for (int s = 0; s < 2; s++) c[s] = Math.Max(0, c[s] + China - counted);
         foreach (var p in D("wear")) { var n = ((List<object>)p.Value).Cast<double>().ToArray(); if (n.Length == 3) w.Wear[p.Key] = n; }
         foreach (var p in D("shut")) w.Shut[p.Key] = T(p.Value);
         foreach (var p in D("fired")) w.Fired[p.Key] = (int)(double)p.Value;

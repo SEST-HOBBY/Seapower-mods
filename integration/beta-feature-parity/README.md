@@ -1235,6 +1235,9 @@ GCO, instead:
   Career officer may not order, headquarters does.
 - **An enemy that has to find you.** A switch on the F11 page, off at first
   (`WorldSpaceEnemyLooks=1` turns it on for new campaigns).
+  `SpaceChinaLooks=24` is the number of China's radar satellites, and as many
+  with a camera; 12 is the number MNO 1.2.25 has. A running campaign
+  follows it when loaded.
 - **With other mods.** Missile sites, nuclear rules, the score and the satellite-linked
   missile families are MNO's own. The Construction Extension (Workshop 3849094699) is
   optional: its satellites fly along, its jammers, warning radars and anti-satellite

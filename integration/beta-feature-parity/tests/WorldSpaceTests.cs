@@ -127,6 +127,20 @@ static class WorldSpaceTests
         double Level(string side, List<string> of, string s, DateTime at) => (double)Call(w, "Level", side, of, S(s), at);
         foreach (var of in new[] { west, east }) foreach (string s in new[] { "Radar", "Camera", "Comms", "Navigation" }) Check(Level(of == west ? "blue" : "red", of, s, start) > 0.99, "both blocs begin well served: " + s);
         Check((double)Call(w, "Eyes", "blue", west, start) == 1 && !(bool)Call(w, "Blind", "red", east, start) && (bool)Call(w, "Links", "blue", west, start) && (double)Call(w, "Aim", "blue", west, start) == 1, "and nothing is held back");
+        // China's radar and camera satellites, one number in sest_runtime.ini.
+        {
+            var number = rulesType.GetProperty("China", All);
+            int Has(object of, int s) => ((int[])Call(of, "Of", "China"))[s];
+            object old = New(rulesType); Check((int)number.GetValue(null) == 24 && Has(old, 0) == 24 && Has(old, 1) == 24 && Has(old, 2) == 12, "China begins with 24 radar and 24 camera satellites");
+            ((int[])Call(old, "Of", "China"))[0] -= 3;
+            object Again(Action<Dictionary<string, object>> with) { var kept = (Dictionary<string, object>)Call(old, "Save"); with(kept); return Call(rulesType, "Load", kept); }
+            Check(Has(Again(k => { }), 0) == 21 && Has(Again(k => { }), 1) == 24, "a saved game keeps its losses and is not topped up twice");
+            object older = Again(k => { k.Remove("china"); foreach (int i in new[] { 0, 1 }) { var f = (List<object>)((Dictionary<string, object>)k["fleet"])["China"]; f[i] = (double)f[i] - 12; } });
+            Check(Has(older, 0) == 21 && Has(older, 1) == 24 && Has(older, 2) == 12, "a campaign from before the change gets the new number, less what it lost");
+            number.SetValue(null, 12); object undone = Again(k => k["china"] = 24.0);
+            Check(Has(New(rulesType), 1) == 12 && Has(undone, 0) == 9 && Has(undone, 1) == 12, "and 12 in the ini takes it back");
+            number.SetValue(null, 24);
+        }
         var small = new List<string> { "Vietnam" };
         Check((double)Call(w, "Eyes", "blue", small, start) == 1 && (bool)Call(w, "Warned", "blue", small, start), "a country that had little is not blind for it");
 
