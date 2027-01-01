@@ -76,6 +76,7 @@ STUB_SUFFIX = "_SEST_review"
 # whose fits it does not have (MNO 1.2.13 to 1.2.16).
 EXCLUDE = (OUT, ROOT / "integration" / "stat-fixes" / "SEST_Stat_Fixes",
            ROOT / "integration" / "raaf-f-35a-jatm" / "SEST_RAAF_F-35A_JATM")
+CATALOG_SUFFIX = "_Catalog_SEST.ini"    # the stubs of collection-fixes/build_patch.py CATALOG_ROOM
 SKIP_SUFFIXES = ("_squadrons", "_variants", "_shared", "shared_settings")
 MAX_HEAVIER = 1.35
 RESERVED = ("Empty", "Ferry")   # a section NAME containing these adds the loadout (LoadLoadouts)
@@ -112,17 +113,26 @@ def split_list(v):
     return [x.strip() for x in (v or "").split(",") if x.strip()]
 
 
+def file_list(path):
+    """AvailableLoadouts as one file gives it, or None when it has none."""
+    for name, pairs in parse(path):
+        if name == "WeaponSystems":
+            for k, v in pairs:
+                if k.lower() == "availableloadouts":
+                    return split_list(v)
+    return None
+
+
 def own_list(eff):
-    """AvailableLoadouts as the unit's own files (not its extends) give it."""
-    for f in eff.files:
-        if f in eff.extends:
-            continue
-        for name, pairs in parse(f):
-            if name == "WeaponSystems":
-                for k, v in pairs:
-                    if k.lower() == "availableloadouts":
-                        return split_list(v)
-    return []
+    """AvailableLoadouts as the unit's own files (not its extends) give it,
+    without the name SEST Collection Fixes took off on purpose (CATALOG_ROOM:
+    the game numbers 4,032 unit classes at most, and each name is one)."""
+    own = next((found for f in eff.files if f not in eff.extends and (found := file_list(f)) is not None), [])
+    for f in eff.extends:
+        if str(f).endswith(CATALOG_SUFFIX):
+            kept = file_list(f) or []
+            own = [x for x in own if x in kept]
+    return own
 
 
 def n_systems(eff):
