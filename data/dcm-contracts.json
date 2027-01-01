@@ -184,6 +184,10 @@
    "does": "moves the missiles on the campaign map along their route by the hours a played battle took, with the campaign's own movement, never to the target itself",
    "unchanged": []
   },
+  "campaign missiles in battles": {
+   "does": "puts a strike's missiles into a battle the player fights where they pass, and cuts the strike on the campaign map by what the battle did to it before the result is brought in",
+   "unchanged": []
+  },
   "missiles dropped in pallets": {
    "does": "gives a pallet box the facts of the round inside it, turns the boxes a flight releases and those already on their way into their rounds, and leaves a box alone whose speed is not the one in its file",
    "unchanged": []

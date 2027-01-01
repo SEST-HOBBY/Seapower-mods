@@ -852,7 +852,20 @@ clock itself on by those hours, by DCM's own `CampaignSim.Advance`, between the
 battle and the campaign map (postfix on `BrokenObjectsWatch.AfterBattle`). Those who
 fought hold still meanwhile, what counts from the battle's end is moved on too, and
 the clock stops at a new contact; missiles then fly the rest by `SalvosFlyOn`.
-`WorldMovesOn=0` leaves it out (`tests/WorldMovesOnTests.cs`). `runtime/DecoyRounds.cs` takes the warhead off a
+`WorldMovesOn=0` leaves it out (`tests/WorldMovesOnTests.cs`). `runtime/BattleSalvos.cs`
+(rules in `BattleSalvoRules.cs`) puts a strike's missiles into a battle the player
+fights where they pass: DCM builds a battle from ships, aircraft and bases only and
+settles `CampaignState.Salvos` by its own dice on arrival. A strike of either side
+whose line to its target comes within `BattleSalvosNm` (120) of the battle's centre
+is placed as the game's own missiles at the minute the campaign has them there, by
+the call the game's developer console uses (`DevModeUtils.createAmmunitionObjectInstance`,
+`Container_Launch` without a launcher), at most `BattleSalvosMax` (36) a battle, one
+for one. A prefix on `BattleExit.Leave` cuts the strike's `Count` by what was lost,
+and by all that entered when its target base stood in the battle (they struck it
+there and DCM books that with the battle); the rest flies on and arrives by DCM's
+rules. Nuclear and lofted ballistic missiles stay on the map. Nothing is kept in a
+save: a missile's place at a minute follows from its line, so a battle loaded again
+puts them back. `BattleSalvos=0` leaves it out (`tests/BattleSalvosTests.cs`). `runtime/DecoyRounds.cs` takes the warhead off a
 missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and gave
 it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
 missiles and the decoys are in `tests/PalletStrikesTests.cs`.

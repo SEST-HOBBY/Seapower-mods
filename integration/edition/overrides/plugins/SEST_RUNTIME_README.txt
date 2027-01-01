@@ -318,6 +318,13 @@ Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the 
 at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
 turns this off). Missiles in flight on the campaign map fly on by the time your battle took
 (SalvosFlyOn=0 turns this off).
+A strike's missiles in your battles: missiles on the campaign map whose way to their target
+passes a battle you fight (within 120 nm of it) fly through that battle as real missiles, yours
+and the enemy's. They can be shot down, and if their target stands in the battle they strike it
+there. Afterwards the strike on the campaign map is smaller by exactly that. At most 36 missiles
+are put into one battle; the rest of a strike is settled on the campaign map as before. Nuclear
+and ballistic missiles stay on the campaign map (BattleSalvos=0 turns this off; BattleSalvosNm
+and BattleSalvosMax set the distance and the number).
 Aircraft groups on the map: zoomed out, a formation's aircraft share their leader's symbol
 with a count. The entry is under Layers and waits while Group Manager runs
 (AircraftGrouping, AircraftGroupingPixels).

@@ -404,6 +404,18 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// On, its clock runs on by the time the battle took before the
 			// campaign map comes back (WorldMovesOn.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldMovesOn", "1") == "1") WorldMovesOn.Start(assembly);
+			// Default on: BattleSalvos=0 in [Runtime] leaves a strike's missiles on
+			// the campaign map while a battle is fought where they pass, as Dynamic
+			// Campaign Mod has it. On, those that cross within BattleSalvosNm of the
+			// battle's centre fly through it as the game's own missiles, at most
+			// BattleSalvosMax of them, and the strike on the campaign map is cut by
+			// what the battle did to it (BattleSalvos.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "BattleSalvos", "1") == "1")
+			{
+				if (int.TryParse(Policy.TextOption(lines, "BattleSalvosNm", "120"), out int salvoNm)) BattleSalvos.RadiusNm = Math.Max(20, Math.Min(400, salvoNm));
+				if (int.TryParse(Policy.TextOption(lines, "BattleSalvosMax", "36"), out int salvoMax)) BattleSalvos.Limit = Math.Max(1, Math.Min(200, salvoMax));
+				BattleSalvos.Start(assembly);
+			}
 			// Default on: SteadyHelm=0 in [Runtime] leaves a ship without a waypoint
 			// circling with its rudder over after it dodged another ship, as in the
 			// game (SteadyHelm.cs).
