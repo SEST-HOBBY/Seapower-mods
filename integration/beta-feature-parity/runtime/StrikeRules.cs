@@ -156,6 +156,85 @@ internal static class StrikeRules
         return new[] { d, f - d, h - f, 1 - h };
     }
 
+    // ---- What is wrong, and what the player can do about it (owner, 1 January
+    // 2027: the planner "is a little bit bad for letting you know if there's a
+    // problem with the strike or the units involved").
+
+    // Why a unit cannot take part, as the plan's lines say it.
+    internal const string TooClose = "too close", BehindLand = "behind land", NoGuidance = "no guidance there", Short = " nm short", NoFuel = "not enough fuel to fly there",
+        NoRounds = "no rounds left", Landed = "no longer in the air", Lost = "unit lost", TargetGone = "target gone", TargetUnseen = "target no longer on the plot", Stopped = "stopped", GivenUp = "the unit gave the order up",
+        Landing = "it is landing", Refuelling = "it is taking fuel", NoOrders = "it takes no new course now";
+
+    // What would mend it. "" when there is nothing to advise.
+    internal static string Advice(string issue, bool air)
+    {
+        if (string.IsNullOrEmpty(issue)) return "";
+        if (issue.Contains(Landing)) return "Add it again once it is back in the air.";
+        if (issue.Contains(Refuelling)) return "Start once it has left the tanker, or take it out of the plan.";
+        if (issue.Contains(NoOrders)) return "It is on its way home or out of your hands: take it out of the plan.";
+        if (issue == TooClose) return "Open the range, or choose a weapon with a shorter least range.";
+        if (issue == BehindLand) return air ? "Land is in the way: fly it to where the line to the target is clear." : "Land is in the way: move it until the line to the target is clear, or use an aircraft.";
+        if (issue == NoGuidance) return "The weapon carries that far, but nothing guides it there: close in, or switch on the radar that guides it.";
+        if (issue == NoFuel) return "Refuel it first, or use an aircraft that is nearer.";
+        if (issue == NoRounds) return "Take the line out, or choose another weapon.";
+        if (issue == Landed) return "Launch it again, then add it.";
+        if (issue == TargetUnseen) return "Find the target again, then start a new plan.";
+        if (issue == GivenUp) return "The game's message log says why.";
+        if (issue.EndsWith(Short, StringComparison.Ordinal)) return air ? "Fly it nearer, or choose a weapon that carries farther." : "Move it nearer, or choose a weapon that carries farther.";
+        return "";
+    }
+
+    // An order is given and no round goes: the game's own word for what its
+    // launcher is doing (WeaponSystem.EngageState, by its name, the same on the
+    // default version and the public beta). True for what the player should
+    // hear about, false for the steps every launch goes through. `low` and
+    // `high` are the heights in feet the weapon can be released between.
+    internal static bool Held(string state, bool air, double low, double high, out string why, out string fix)
+    {
+        why = fix = "";
+        switch (state)
+        {
+            case "LauncherTooHigh": why = "it is too high to release" + (high > 0 && !double.IsNaN(high) ? " (above " + Feet(high) + ")" : ""); fix = high > 0 && !double.IsNaN(high) ? "Bring it below " + Feet(high) + "." : "Bring it lower."; return true;
+            case "LauncherTooLow": why = "it is too low to release" + (low > 0 && !double.IsNaN(low) ? " (below " + Feet(low) + ")" : ""); fix = low > 0 && !double.IsNaN(low) ? "Bring it above " + Feet(low) + "." : "Bring it higher."; return true;
+            case "SpeedTooLow": why = "it is too slow to release"; fix = "Speed it up."; return true;
+            case "SpeedTooHigh": why = "it is too fast to release"; fix = "Slow it down."; return true;
+            case "TargetTooClose": why = "the target is too close"; fix = "Open the range."; return true;
+            case "TargetTooFar": case "TargetTooFarToOpenSystem": case "MissileCanNotReachTarget": why = "the target is still too far for the launcher"; fix = air ? "It closes in by itself; a bomb is released only a few miles out." : "Move it nearer."; return true;
+            case "NoLOSToTarget": why = "it has no clear line to the target"; fix = air ? "Land or cloud is in the way: change its height or its side of the target." : "Land is in the way: move it."; return true;
+            case "TargetIsBeyondFCRHorizon": why = "the target is below its fire-control radar's horizon"; fix = air ? "Climb or close in." : "Close in."; return true;
+            case "TargetIsNotDetectableByFCR": case "TargetIsNotDetectableBySearchSensor": why = "its own radar does not hold the target"; fix = "Switch its radar on, or close in."; return true;
+            case "LaserCantPaintTarget": why = "its laser cannot mark the target"; fix = "Close in, or get under the cloud."; return true;
+            case "TVSeekerCantSeeTarget": why = "the weapon's camera cannot see the target"; fix = "Close in; at night or in bad weather use another weapon."; return true;
+            case "NotInRearAspect": why = "the weapon needs the target's tail"; fix = "Bring it in behind the target."; return true;
+            case "TargetIsNotInFiringArcs": why = "the target is outside the launcher's arc"; fix = air ? "Point it at the target." : "Turn the unit so that the launcher bears."; return true;
+            case "TargetIsNotInVerticalArc": why = "the target is too far off its nose for the weapon's seeker"; fix = "Fly it lower, or begin the run from farther out."; return true;
+            case "Offline": why = "the launcher is out of action"; fix = "Choose another weapon or unit."; return true;
+            default: return false;
+        }
+    }
+
+    internal static string Feet(double ft) => (Math.Round(ft / 100) * 100).ToString("#,0") + " ft";
+
+    // A held order is said after this many seconds, and called out after these.
+    internal const double HoldShown = 8, Stalled = 120;
+
+    // An aircraft outside the heights its weapon can be released between, and a
+    // guided bomb too high above the target for its seeker ever to find it
+    // (`seeker` is how far the seeker sees, `over` the height over the target,
+    // both in feet). "" when all is well.
+    internal static string Heights(double now, double low, double high, double seeker, double over)
+    {
+        if (double.IsNaN(now)) return "";
+        if (seeker > 0 && over >= seeker) return "it is too high for the weapon's seeker to find the target: fly it below " + Feet(seeker * 0.9) + " over the target";
+        if (high > 0 && now > high) return "it is above the weapon's release height (" + Feet(high) + "): bring it down before its order, or it may not release";
+        if (low > 0 && now < low) return "it is below the weapon's release height (" + Feet(low) + "): bring it up before its order, or it may not release";
+        return "";
+    }
+
+    // One sentence for the player: who, with what, what is wrong, what to do.
+    internal static string Sentence(string who, string weapon, string what, string fix) =>
+        who + (string.IsNullOrEmpty(weapon) ? "" : ", " + weapon) + ": " + what + "." + (string.IsNullOrEmpty(fix) ? "" : " " + fix);
+
     // ---- Words of the unit list.
 
     // "4 in range", "38 nm short", "4 can fly there".

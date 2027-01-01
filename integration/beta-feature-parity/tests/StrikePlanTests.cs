@@ -70,7 +70,7 @@ namespace SeaPower
 
 namespace Sest.RuntimeFixes
 {
-    internal sealed class ReachRow { internal ObjectBase Shooter; internal string AmmoId, Weapon = "", Issue = ""; internal int Rounds; internal double RangeNm, Bearing, MaxNm, Flight = double.NaN, FlyNm, LeastNm, FlyFlight; internal bool InRange, CanFly, NoFuel; internal StrikeRules.Leg Way; }
+    internal sealed class ReachRow { internal ObjectBase Shooter; internal string AmmoId, Weapon = "", Issue = "", Caution = ""; internal int Rounds; internal double RangeNm, Bearing, MaxNm, Flight = double.NaN, FlyNm, LeastNm, FlyFlight; internal bool InRange, CanFly, NoFuel; internal StrikeRules.Leg Way; }
     internal static class ContactsWindow { internal static ObjectBase Chosen; }
     internal static class CampaignCosts { internal static CombatPrices Catalogue() => new CombatPrices(); }
     internal sealed class CombatPrices { internal int Read(string a, string b, string c) => 1; }
@@ -88,6 +88,13 @@ namespace Sest.RuntimeFixes
         internal static bool Armed(ObjectBase o) => Ours(o);
         internal static bool Placed(ObjectBase o) => true;
         internal static bool Routes(ObjectBase o) => true;
+        // What the stand-in's launchers say, what its aircraft's heights are, and what went into the message log.
+        internal static Dictionary<ObjectBase, string> Launcher = new Dictionary<ObjectBase, string>();
+        internal static Dictionary<ObjectBase, double> Height = new Dictionary<ObjectBase, double>();
+        internal static List<string> Told = new List<string>();
+        internal static string Holding(ObjectBase u, string id, ObjectBase target) => Launcher.TryGetValue(u, out string s) ? s : null;
+        internal static void Heights(ObjectBase u, string id, out double now, out double low, out double high) { now = Height.TryGetValue(u, out double h) ? h : double.NaN; low = 500; high = 30000; }
+        internal static void Tell(ObjectBase u, string text) => Told.Add((u == null ? "" : u.DisplayNameShort + ": ") + text);
         internal static Dictionary<string, double[]> Weapons = new Dictionary<string, double[]>();      // reach nm, knots
         internal static List<ReachRow> Reach(ObjectBase u, Vehicle v) => u.Ammo.Keys.Select(k => Shot(u, v, k)).Where(r => r != null && r.Rounds > 0).ToList();
         internal static int Asked;
@@ -98,7 +105,8 @@ namespace Sest.RuntimeFixes
             TacticalRules.Polar(v.Object.Course, v.Object.Knots, out double ve, out double vn);
             double nm = Math.Sqrt(e * e + n * n);
             var r = new ReachRow { Shooter = u, AmmoId = id, Weapon = id, Rounds = u.getAmmunitionAmountByName(id), RangeNm = nm, Bearing = TacticalRules.Bearing(e, n), MaxNm = reach, FlyNm = reach, InRange = nm <= reach, Flight = TacticalRules.Intercept(e, n, ve, vn, speed), FlyFlight = reach * StrikeRules.LaunchShare / speed * 3600 };
-            if (!r.InRange) { r.Issue = "short"; r.CanFly = u.IsAirUnit && StrikeRules.FlyIn(e, n, ve, vn, reach, 0, u.Knots, u.Course, out r.Way); }
+            if (Height.TryGetValue(u, out double ft)) r.Caution = StrikeRules.Heights(ft, 500, 30000, 0, ft);
+            if (!r.InRange) { r.Issue = TacticalRules.Range(nm - reach) + StrikeRules.Short; r.CanFly = u.IsAirUnit && StrikeRules.FlyIn(e, n, ve, vn, reach, 0, u.Knots, u.Course, out r.Way); }
             return r;
         }
     }
@@ -123,6 +131,8 @@ namespace Sest.RuntimeFixes
         internal static bool Has(ObjectBase u) => Inside(u);
         internal static void Out(ObjectBase u) => Remove(legs.Where(l => l.Shooter == u).ToList());
         internal static string States => string.Join(" ", legs.Select(l => l.State));
+        internal static string Troubles => string.Join(" | ", Problems(out _));
+        internal static bool Grave { get { Problems(out bool bad); return bad; } }
     }
 }
 
@@ -147,7 +157,7 @@ static class StrikePlanTests
 
     static void New(double at = 1000)
     {
-        StrikePlanner.Reset(); StrikePlanner.Order(false, true); world.Clear(); shots.Clear(); TacticalPicture.Seen.Clear(); GameTime.missionElapsedTime = at; step = 0.5;
+        StrikePlanner.Reset(); StrikePlanner.Order(false, true); world.Clear(); shots.Clear(); TacticalPicture.Seen.Clear(); TacticalPicture.Launcher.Clear(); TacticalPicture.Height.Clear(); TacticalPicture.Told.Clear(); GameTime.missionElapsedTime = at; step = 0.5;
         TacticalPicture.Weapons = new Dictionary<string, double[]> { ["long"] = new double[] { 300, 500 }, ["short"] = new double[] { 60, 600 } };
     }
 
@@ -251,7 +261,81 @@ static class StrikePlanTests
     {
         ShipAndAircraft(); Wingman(); Flight(); TwoTargets(); InTurn(); Stopped(); TakenOver(); TargetGone(); Guided(); NoTargetYet(); Drifts(); Fast(); BeginLater(); HitLater(); TooSoon(); Armed(); Moving();
         ReviewChecks();
+        Troubles();
         Console.WriteLine("Strike planner's plan: " + checks + " checks passed in a stand-in world (hits together, launch points, set times, old routes and formations back, stop, player's own orders, one round for one order, the hold of a guiding aircraft, a closed plan at rest); not the game.");
+    }
+
+    // Owner, 1 January 2027: the planner says what is wrong with a strike or
+    // its units, who it is, and what would mend it; in the game's log too.
+    static void Troubles()
+    {
+        // An order the launcher holds: said on the line, then called out, and the reason stays when the unit gives up.
+        New();
+        var ship = Unit("ship", 0, 0, 0, 0, false, "long"); var enemy = Enemy("enemy", 0, 100);
+        Plan(enemy, ship);
+        Check(StrikePlanner.Troubles == "", "nothing wrong with a ship in range: " + StrikePlanner.Troubles);
+        Start();
+        Run(60, () => ship._currentEngageTasks.Count == 1);
+        ship._currentEngageTasks[0].Next = 1e9; TacticalPicture.Launcher[ship] = "AligningLauncher";
+        Run(20); Check(StrikePlanner.Troubles == "", "a launcher that is getting ready is no problem: " + StrikePlanner.Troubles);
+        TacticalPicture.Launcher[ship] = "TargetIsNotInFiringArcs";
+        Run(4); Check(StrikePlanner.Troubles == "", "a short hold is not said yet");
+        Run(10); Check(StrikePlanner.Troubles == "ship, long: ordered, but the target is outside the launcher's arc. Turn the unit so that the launcher bears." && !StrikePlanner.Grave, "a held order names the unit, the reason and the remedy: " + StrikePlanner.Troubles);
+        Check(TacticalPicture.Told.Count == 0, "no message for a short hold");
+        Run(130); Check(TacticalPicture.Told.Count == 1 && TacticalPicture.Told[0].StartsWith("ship: Strike on enemy, long: ordered ") && TacticalPicture.Told[0].Contains("no round has gone: the target is outside the launcher's arc. Turn the unit") && StrikePlanner.Grave && StrikePlanner.Running, "after two minutes the game's log has it: " + string.Join(" / ", TacticalPicture.Told));
+        ship._currentEngageTasks.Clear(); TacticalPicture.Launcher.Clear();
+        Run(120, () => !StrikePlanner.Running);
+        Check(StrikePlanner.States == "NotFired" && StrikePlanner.Troubles == "ship, long: not fired, the target is outside the launcher's arc. Turn the unit so that the launcher bears.", "a line that did not fire says why: " + StrikePlanner.Troubles);
+        Check(TacticalPicture.Told.Count == 1, "and the log is told once only");
+
+        // An aircraft above its weapon's release height: warned of in the plan, named while it holds, quiet once it has dropped.
+        New();
+        var jet = Unit("jet", 0, 0, 0, 450, true, "short"); enemy = Enemy("enemy", 0, 40);
+        TacticalPicture.Height[jet] = 35000;
+        Plan(enemy, jet);
+        Check(StrikePlanner.Troubles == "jet, short: it is above the weapon's release height (30,000 ft): bring it down before its order, or it may not release." && !StrikePlanner.Grave, "height warned of while planning: " + StrikePlanner.Troubles);
+        Start();
+        Run(60, () => jet._currentEngageTasks.Count == 1);
+        jet._currentEngageTasks[0].Next = 1e9; TacticalPicture.Launcher[jet] = "LauncherTooHigh";
+        Run(12); Check(StrikePlanner.Troubles == "jet, short: ordered, but it is too high to release (above 30,000 ft). Bring it below 30,000 ft.", "too high to release: " + StrikePlanner.Troubles);
+        TacticalPicture.Height[jet] = 20000; TacticalPicture.Launcher.Clear(); jet._currentEngageTasks[0].Next = 0;
+        Run(60, () => !StrikePlanner.Running);
+        Check(shots.Count == 1 && StrikePlanner.States == "Away" && StrikePlanner.Troubles == "" && TacticalPicture.Told.Count == 0, "brought down, it drops and nothing is wrong: " + StrikePlanner.Troubles);
+
+        // Left out at Start: said by name in the window; by the clock, in the game's log too.
+        foreach (bool later in new[] { false, true })
+        {
+            New();
+            ship = Unit("ship", 0, 0, 0, 0, false, "long"); var far = Unit("far", 0, -450, 0, 0, false, "long"); enemy = Enemy("enemy", 0, 100);
+            Plan(enemy, ship); Plan(enemy, far);
+            Check(StrikePlanner.Troubles == "far, long: 250 nm short. Move it nearer, or choose a weapon that carries farther." && StrikePlanner.Grave, "out of range while planning: " + StrikePlanner.Troubles);
+            if (later) StrikePlanner.When(StrikeStart.Begin, 1600);
+            Start();
+            Run(2000, () => !StrikePlanner.Running && !StrikePlanner.Armed);
+            Check(shots.Count == 1 && StrikePlanner.States == "Away LeftOut" && StrikePlanner.Troubles == "far, long: left out, 250 nm short. Move it nearer, or choose a weapon that carries farther.", "left out, with the reason: " + StrikePlanner.Troubles);
+            Check(TacticalPicture.Told.Count == (later ? 1 : 0) && (!later || TacticalPicture.Told[0] == "far: Strike on enemy, long: left out, 250 nm short. Move it nearer, or choose a weapon that carries farther."), "the log hears of it only when the clock started the plan: " + string.Join(" / ", TacticalPicture.Told));
+        }
+        New();
+        var lone = Unit("far", 0, -450, 0, 0, false, "long"); enemy = Enemy("enemy", 0, 100);
+        Plan(enemy, lone); Start();
+        Check(!StrikePlanner.Running && StrikePlanner.Message == "None of these units can take part now. far, long: 250 nm short. Move it nearer, or choose a weapon that carries farther.", "nothing can start, and why: " + StrikePlanner.Message);
+
+        // A stopped line is the player's own doing.
+        New();
+        ship = Unit("ship", 0, 0, 0, 0, false, "long"); enemy = Enemy("enemy", 0, 100);
+        Plan(enemy, ship); Start(); Run(3); StrikePlanner.Do("Stop"); Run(200);
+        Check(StrikePlanner.Troubles == "" && TacticalPicture.Told.Count == 0, "Stop is no problem: " + StrikePlanner.Troubles);
+
+        // The words.
+        Check(!StrikeRules.Held("FirerateDelay", false, 0, 0, out _, out _) && !StrikeRules.Held("Launch", true, 0, 0, out _, out _) && !StrikeRules.Held("a state of a later game version", true, 0, 0, out _, out _), "steps of a launch and unknown words are no problem");
+        foreach (string state in new[] { "LauncherTooHigh", "LauncherTooLow", "SpeedTooLow", "SpeedTooHigh", "TargetTooClose", "TargetTooFar", "TargetTooFarToOpenSystem", "MissileCanNotReachTarget", "NoLOSToTarget", "TargetIsBeyondFCRHorizon", "TargetIsNotDetectableByFCR", "TargetIsNotDetectableBySearchSensor", "LaserCantPaintTarget", "TVSeekerCantSeeTarget", "NotInRearAspect", "TargetIsNotInFiringArcs", "TargetIsNotInVerticalArc", "Offline" })
+            foreach (bool air in new[] { false, true })
+                Check(StrikeRules.Held(state, air, 500, 30000, out string why, out string fix) && why.Length > 10 && fix.EndsWith("."), state + " has a reason and a remedy");
+        Check(StrikeRules.Heights(25000, 500, 40000, 6076, 25000).Contains("too high for the weapon's seeker") && StrikeRules.Heights(25000, 500, 40000, 6076, 25000).Contains("5,500 ft"), "a guided bomb too high for its seeker: " + StrikeRules.Heights(25000, 500, 40000, 6076, 25000));
+        Check(StrikeRules.Heights(3000, 500, 40000, 6076, 3000) == "" && StrikeRules.Heights(double.NaN, 500, 40000, 0, 0) == "" && StrikeRules.Heights(200, 500, 40000, 0, 200).Contains("below"), "heights within bounds say nothing");
+        foreach (string issue in new[] { StrikeRules.TooClose, StrikeRules.BehindLand, StrikeRules.NoGuidance, "41" + StrikeRules.Short, StrikeRules.NoFuel, StrikeRules.NoRounds, StrikeRules.Landed, StrikeRules.TargetUnseen, StrikeRules.GivenUp, "41" + StrikeRules.Short + ", " + StrikeRules.Landing, "41" + StrikeRules.Short + ", " + StrikeRules.Refuelling, "41" + StrikeRules.Short + ", " + StrikeRules.NoOrders })
+            Check(StrikeRules.Advice(issue, true).EndsWith(".") && StrikeRules.Advice(issue, false).EndsWith("."), "advice for: " + issue);
+        Check(StrikeRules.Advice("", true) == "" && StrikeRules.Advice(StrikeRules.Stopped, false) == "", "nothing to advise where nothing is wrong");
     }
 
     static void ShipAndAircraft()
