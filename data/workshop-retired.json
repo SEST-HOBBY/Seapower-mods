@@ -18,6 +18,7 @@
   {"id": "3819427362", "title": "Contact Log", "since": "1.2.14", "why": "replaced by MNO's own contacts window"},
   {"id": "3806686336", "title": "Coordinated Strike Tool", "since": "1.2.14", "why": "replaced by MNO's own strike planner"},
   {"id": "3768036424", "title": "Better TacMap", "since": "1.2.14", "why": "replaced by MNO's own map layers"},
-  {"id": "3818251045", "title": "Group Manager", "since": "1.2.14", "why": "replaced by MNO's Formation Manager layout and aircraft groups"}
+  {"id": "3818251045", "title": "Group Manager", "since": "1.2.14", "why": "replaced by MNO's Formation Manager layout and aircraft groups"},
+  {"id": "3784474738", "title": "Euromod - Anchorchain Expansion Pack", "since": "1.2.23", "why": "gone from the Workshop since 29 December 2026; MNO runs without it"}
  ]
 }

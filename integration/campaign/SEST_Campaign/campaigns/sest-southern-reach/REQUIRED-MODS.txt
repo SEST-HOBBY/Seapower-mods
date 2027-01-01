@@ -6,7 +6,7 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (77): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (76): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a unit the player can buy        <<E-3G>>
   3459682829    a model a unit draws             A-10C
@@ -80,12 +80,10 @@ across every campaign in the pack.
   3486502935    a unit a mission places          Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3606774881    a unit the player can buy        U.S. Navy 2027 Capabilities mod
   3737267013    a unit a mission places          United States Naval Aviation
-  3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
-                                                   asked for by: ADM-160-N MALD-N, Euromod - Modern Royal Australian Navy Mod, Modern US Navy
   3559495372    required by another mod          Lockheed AC-130 Pack
                                                    asked for by: FAMM and MACE Loadouts
   3835527459    required by another mod          R.A.T.S. Keel
-                                                   asked for by: ADM-160-N MALD-N, Boeing MQ-28A & MQ-28N Ghost Bat, Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV, Type 003 Fujian / Type 004 CVN Aircraft Carriers
+                                                   asked for by: ADM-160-N MALD-N, Boeing MQ-28A & MQ-28N Ghost Bat, PLA & PLAN & PLAAF AEP, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV, Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3434072450    required by another mod          Sukhoi Flanker Family (苏霍伊侧卫家族)
                                                    asked for by: THE REDFOR MOD
   3433957933    required by another mod          Virginia-, Seawolf-, and Ohio-class Submarines

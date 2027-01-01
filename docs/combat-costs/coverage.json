@@ -4657,16 +4657,6 @@
         "CurrentYearCost": "5000",
         "Category": "Pod"
       },
-      "usn_w76_mk4": {
-        "WeaponCosts": "492823",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "usn_w88_mk5": {
-        "WeaponCosts": "781699",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
       "usn_walleye1": {
         "WeaponCosts": "50000",
         "CurrentYearCost": "50000",
@@ -4894,16 +4884,6 @@
       },
       "wp_ss-27": {
         "WeaponCosts": "955443",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "wp_ss-n-12_350kt": {
-        "WeaponCosts": "2000000",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "wp_ss-n-19_500kt": {
-        "WeaponCosts": "2000000",
         "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
@@ -104856,90 +104836,6 @@
     },
     {
       "kind": "weapon",
-      "target": "usn_w76_mk4",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "492823",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "492823",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 1980,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "usn_w88_mk5",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "781699",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "781699",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 1990,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "usn_walleye1",
       "origin": "completion",
       "source": null,
@@ -106956,90 +106852,6 @@
     },
     {
       "kind": "weapon",
-      "target": "wp_ss-n-12_350kt",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "2000000",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "2000000",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
-      "target": "wp_ss-n-19_500kt",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
-      "fields": {
-        "WeaponCosts": "2000000",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "2000000",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
-    },
-    {
-      "kind": "weapon",
       "target": "wp_ss-n-27a_ship_mw",
       "origin": "completion",
       "source": null,
@@ -108673,9 +108485,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2869,
-      "historical_known": 2869,
-      "current_known": 2869,
+      "eligible": 2865,
+      "historical_known": 2865,
+      "current_known": 2865,
       "sest_eligible": 199,
       "sest_historical_known": 199,
       "sest_current_known": 199,
@@ -178510,82 +178322,6 @@
       },
       {
         "kind": "weapon",
-        "id": "usn_w76_mk4",
-        "owner": "3784474738",
-        "path": "mods-source/3784474738/ammunition/usn_w76_mk4.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "492823",
-        "current": "2000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
-        },
-        "completion": {
-          "model": "asm",
-          "historical": "492823",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 1980,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 1980,
-        "current_low": "1000000",
-        "current_high": "4000000"
-      },
-      {
-        "kind": "weapon",
-        "id": "usn_w88_mk5",
-        "owner": "3784474738",
-        "path": "mods-source/3784474738/ammunition/usn_w88_mk5.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "781699",
-        "current": "2000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
-        },
-        "completion": {
-          "model": "asm",
-          "historical": "781699",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 1990,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 1990,
-        "current_low": "1000000",
-        "current_high": "4000000"
-      },
-      {
-        "kind": "weapon",
         "id": "usn_walleye1",
         "owner": "3606134711",
         "path": "mods-source/3606134711/ammunition/usn_walleye1.ini",
@@ -187318,44 +187054,6 @@
       },
       {
         "kind": "weapon",
-        "id": "wp_ss-n-12_350kt",
-        "owner": "3784474738",
-        "path": "mods-source/3784474738/ammunition/wp_ss-n-12_350kt.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "2000000",
-        "current": "2000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
-        },
-        "completion": {
-          "model": "asm",
-          "historical": "2000000",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "1000000",
-        "current_high": "4000000"
-      },
-      {
-        "kind": "weapon",
         "id": "wp_ss-n-12b",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/wp_ss-n-12b.ini",
@@ -187473,44 +187171,6 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
-      },
-      {
-        "kind": "weapon",
-        "id": "wp_ss-n-19_500kt",
-        "owner": "3784474738",
-        "path": "mods-source/3784474738/ammunition/wp_ss-n-19_500kt.ini",
-        "category": "ASM",
-        "type": "Missile",
-        "historical": "2000000",
-        "current": "2000000",
-        "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
-        },
-        "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
-        },
-        "completion": {
-          "model": "asm",
-          "historical": "2000000",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
-        "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "1000000",
-        "current_high": "4000000"
       },
       {
         "kind": "weapon",
@@ -283600,7 +283260,7 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1798,
+      "weapon": 1790,
       "vessel": 318,
       "aircraft": 290,
       "land": 1377
@@ -283610,7 +283270,7 @@
       "Ballistic": 28,
       "Decoy": 79,
       "Gun": 310,
-      "ASM": 479,
+      "ASM": 475,
       "AAM": 305,
       "Rocket": 48,
       "Pod": 286,

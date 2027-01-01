@@ -6,7 +6,7 @@ units its roster sells with their variants and rounds. The pack-level
 REQUIRED-MODS.txt two folders up, at the pack's root, is the union
 across every campaign in the pack.
 
-1. HARD REQUIRED (28): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
+1. HARD REQUIRED (26): a mission or the roster names a file of theirs, or a mod above says it cannot run without them.
 
   3781062859    a model a unit draws             <<E-3G>>
   3602046770    a model a unit draws             Boeing P-8 Poseidon
@@ -31,12 +31,8 @@ across every campaign in the pack.
   3434072450    a unit a mission places          Sukhoi Flanker Family (苏霍伊侧卫家族)
   3732654992    a unit a mission places          THE REDFOR MOD
   3606774881    a weapon a loadout hangs         U.S. Navy 2027 Capabilities mod
-  3784474738    required by another mod          Euromod - Anchorchain Expansion Pack
-                                                   asked for by: Euromod - Modern Royal Australian Navy Mod
   3567228449    required by another mod          French Helicopter Package
                                                    asked for by: Euromod - Modern Royal Australian Navy Mod
-  3835527459    required by another mod          R.A.T.S. Keel
-                                                   asked for by: Euromod - Anchorchain Expansion Pack
   3737267013    required by another mod          United States Naval Aviation
                                                    asked for by: Euromod - Modern Royal Australian Navy Mod, Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
   3433957933    required by another mod          Virginia-, Seawolf-, and Ohio-class Submarines
@@ -56,7 +52,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (250): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (251): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -211,6 +207,7 @@ shared file wins for the mods above.
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
   3399699218    Project 2498 Zyetseth Class Assault Vessel
+  3835527459    R.A.T.S. Keel
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
   3843495110    RAN / Echidna SRT-01

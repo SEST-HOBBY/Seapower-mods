@@ -6,7 +6,6 @@
 # the patch silently does nothing. Keep them blocked at the top and reordering
 # the workshop mods below can never break them. tools/check_load_order.py enforces this.
 SEST_Integration
-3784474738
 3789188689
 3606134711
 3843688859
