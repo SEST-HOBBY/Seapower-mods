@@ -56,6 +56,21 @@ internal static class SaveUnitRenameRules
         return save;
     }
 
+    // U.S. Navy 2027's battle flag fits, which MNO takes off the Arleigh Burkes'
+    // lists (BATTLE_FLAG_SHIPS in integration/collection-fixes/build_patch.py).
+    // DCM counts a ship's full load by the fit's name on that list. For a name it
+    // does not find it takes the ship's Default fit, which leaves the aft
+    // launchers out. So a career's ship with "≥119_MSTBF" is read with "≥119_MST":
+    // the same weapons.
+    internal static string PlainFits(string save, List<string> done)
+    {
+        if (string.IsNullOrEmpty(save) || save.IndexOf("BF\"", StringComparison.Ordinal) < 0) return save;
+        int count = 0;
+        save = Regex.Replace(save, "\"((?:\u2265|\\\\u2265)[0-9]{3}(?:sR)?_(?:AA|MST|ASW))BF\"", m => { count++; return "\"" + m.Groups[1].Value + "\""; });
+        if (count > 0) done?.Add("the battle flag fits of U.S. Navy 2027's Arleigh Burkes are now the plain ones (" + count + " places)");
+        return save;
+    }
+
     // --- A rename nobody has listed yet (UnitRenameGuard) -------------------
     //
     // Modern US Navy renamed a helicopter three times in one week of December
