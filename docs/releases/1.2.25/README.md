@@ -40,7 +40,8 @@ On the owner's PC (beta 261216b, Keel 0.10.0, Dynamic Campaign Mod 1.0.7), about
 
 - 130 code mods run, 3 with errors, all three from Republic of China Armed Forces as on 1.2.24.
 - The Pace row switches between "As now" and "Calm" and is remembered. A new campaign in Calm starts at Luzon Strait; F11 shows Situation and Space with their contents; fast forward runs and stops at a decision.
-- The final plugins: the game starts to its main menu. Nothing further was looked at with them.
+- With the four review fixes: a Career in Calm starts off Fujairah, the situation board names a coming fight, Space shows both sides, fast forward stops at a decision.
+- The final build, with the Battle Flag loadouts off: the game starts, no `[SEST Catalog]` warning, a Flight I and a Flight IIA Burke of 2027 offer Default, AA, MST and ASW only, and a Career with one of them starts. No battle was played.
 
 ## To see in the game
 
