@@ -8,7 +8,7 @@ running both had a modern task force whose own oilers carried no fuel for
 from public figures and MNO's own supply allowances: no file, value or
 comment of [CT] UNREP's is copied. Only the section and key names are its
 format (what [CT] UNREP reads), which is what lets the two mods work
-together. MIT, like the rest of MNO's code and data.
+together. Licence: LICENSE.md, section 1.
 
 integration/replenishment/build_patch.py writes one
 vessels_overwrite/<unit>_UNREP_SEST.ini per ship (path()), an #!extend file
@@ -240,7 +240,7 @@ def render(unit, clone):
         "",
         f"# SEST Replenishment At Sea: [CT] UNREP fitting for the {clone['class_name']}.",
         "# Read only by AGM-114's [CT] UNREP (Workshop 3817593145); the game ignores these",
-        "# sections. MNO's own figures (MIT), not part of [CT] UNREP. While [CT] UNREP runs,",
+        "# sections. MNO's own figures, not part of [CT] UNREP. While [CT] UNREP runs,",
         "# SEST Runtime Fixes leaves MNO's own supply system off this ship (UnrepHandoff).",
         "",
     ]

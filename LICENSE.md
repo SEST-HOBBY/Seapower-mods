@@ -3,14 +3,47 @@
 This repository holds original code and tooling, original campaign content, compatibility overrides of
 other authors' Workshop mods, and third-party imagery. Each part is under its own terms.
 
-## 1. Original code and tooling: MIT License
+## 1. Original code, data and tooling: all rights reserved
 
-All original scripts, build and verification tooling, C# plugins and runtime bridges, SETUP, and
-technical documentation created for this repository are licensed under the MIT License (see
-[`LICENSE-MIT`](LICENSE-MIT)), unless a file or folder states otherwise.
+Copyright (c) 2026-2027 SocRefleX27 / SEST-DEV. All rights reserved.
 
-Files that came from other projects keep their own notices. For example, the Anchor Chain fork in
-`integration/beta-anchorchain/` keeps its MIT notice (`integration/beta-anchorchain/LICENSE.md`).
+This covers all original scripts, build and verification tooling, C# plugins and runtime bridges, SETUP,
+unit and weapon data, and technical documentation created for this repository, unless a file or folder
+states otherwise. The source is public so that it can be read and checked. It is not open source: copying,
+changing, sharing or reusing any of it, in another mod or anywhere else, needs SEST-DEV's written
+permission first. Ask by opening an issue in this repository.
+
+These uses need no further permission:
+
+- Players may install MNO and MNO Loader from the Steam Workshop and play with them, including the adapted
+  files they write on the player's own PC.
+- Anyone may read the source here, and build it privately to check it against the Workshop files.
+- Triassic Games, MicroProse and Valve may host and distribute MNO and MNO Loader through the Steam
+  Workshop, and inspect, build, run and test them, including to check published mods against their source.
+- Anyone may publish videos, streams, screenshots and reviews of MNO being played, including monetised
+  ones.
+
+Nothing here limits rights the law gives you, or GitHub's own terms for public repositories, which let
+GitHub users view and fork a repository on GitHub.
+
+MNO is provided "as is", without warranty of any kind, express or implied. As far as the law allows,
+SEST-DEV is not liable for any claim or damage arising from it or its use.
+
+Files that came from other projects keep their own notices. The Anchor Chain code in
+`integration/beta-anchorchain/` stays under its MIT notice (`integration/beta-anchorchain/LICENSE.md`).
+SEST-DEV's own files and changes in that folder are under this section from this change on.
+
+### Earlier versions stay under MIT
+
+Until January 2027 this section was the MIT License. Any copy published with that notice, in this
+repository or on the Steam Workshop (for example MNO 1.2.24 and MNO Loader 1.2.8), stays available under
+MIT to anyone who has it; this change does not take that back. The old text is kept in
+[`docs/licences/LICENSE-MIT-EARLIER-VERSIONS.txt`](docs/licences/LICENSE-MIT-EARLIER-VERSIONS.txt).
+Everything added or changed after it is under the terms above only.
+
+The copyright line inside MNO Loader's two DLLs (`integration/mno-loader/src/*/AssemblyInfo.cs`) still
+says MIT, because the source must match the published MNO Loader 1.2.8. It changes with the next MNO
+Loader build. Later versions are under this section whatever that line says.
 
 ## 2. Original missions, campaigns and artwork: CC BY-NC-ND 4.0
 
