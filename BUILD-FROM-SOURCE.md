@@ -4,7 +4,7 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 1 January 2027: Modern Naval Operations 1.2.24 (built, not yet published; 1.2.23 hotfix 1 is on Steam)
+State of 1 January 2027: Modern Naval Operations 1.2.24 (published)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.8 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -66,15 +66,15 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 | `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
 | `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
 
-### MNO 1.2.24 (built 1 January 2027, not yet published)
+### MNO 1.2.24 (published 1 January 2027)
 
 SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.24/build-receipt.json`.
 
 | File | SHA-256 |
 |---|---|
-| `plugins/SEST.RuntimeFixes.dll` | `2ab035a12eb1bf02726b04d6dc877cbee7d7e8f81dd85c1ebd4d824213027f9b` |
-| `plugins/SEST.ContactsFix.dll` | `3b164873fec28b6230481163ce17a15611720d0f331eb56f309db2a6908533a0` |
-| `plugins/SEST.IdentifyDataPaths.dll` | `9c980667bc047acfd35ffe32a3a8b3551b0688a61de13eb35d4737b56bf8025a` |
+| `plugins/SEST.RuntimeFixes.dll` | `f6cb825e9502fe5dda11b975b67be0e9832e2729c83ff31c8540e86605772f3f` |
+| `plugins/SEST.ContactsFix.dll` | `c7bf5e273947db42af4c9a2fb65e3e86f52b6a7fe9b368209d08779b29cc8759`; with hotfix 1 `6435ed88b8d51122980e1ce278dad2f48809ff900f59804613878dea8f3f269e` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f` |
 
 ### MNO Loader 1.2.8 (published 1 January 2027)
 
@@ -285,13 +285,13 @@ The item was updated three more times on 23 December 2026: commit
 source changed between the published commit and the last of them, and the build receipt is the same, so
 the three files above are still the ones in the item.
 
-### SEST.MenuBackground.dll (1.4.0, last changed 31 December 2026, commit 714b1b9d)
+### SEST.MenuBackground.dll (1.4.1, last changed 1 January 2027 for MNO 1.2.24 hotfix 1)
 
-Shipped file: SHA-256 `f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c361241b`,
+Shipped file: SHA-256 `568c6f028b47247cf26d2f75eb26604fbe431e84ebe6dfcd61259245f07d10c1`,
 committed in the repository as a binary. It was built with Mono's `mcs`, which writes a new module
 id into every build, so a rebuild has the same code and different bytes.
 
-MNO 1.2.24 ships that file. A coming update may build it with Roslyn instead, which is
+MNO 1.2.24 hotfix 1 ships that file; 1.2.23 and 1.2.24 shipped 1.4.0 (`f9dad783`, commit 714b1b9d). A coming update may build it with Roslyn instead, which is
 deterministic:
 
 ```bash

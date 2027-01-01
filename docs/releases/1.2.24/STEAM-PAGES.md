@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.24
 
-Prepared 1 January 2027, not posted yet. The change note is `STEAM-CHANGE-NOTE.txt`.
+Posted 1 January 2027, 09:44 to 09:53 UTC. The change note is `STEAM-CHANGE-NOTE.txt`.
 
 Required Items (247 mods and MNO Loader) and the collection (249 items) do not change. The load order topic and the MNO Loader description need no change either.
 
@@ -82,7 +82,6 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [*][b]GCO, aircraft that have fired:[/b] a battle already loaded, or saved from inside, keeps the weapons it had. The next one is right.
     [*][b]GCO Career, base access:[/b] new, and only in Careers started with 1.2.24 or later. Tell us if the first jobs are too long or too easy. WorldBaseAccess=0 opens every base.
     [*][b]MNO Generated Forces:[/b] all 22 missions have new unit lists. If a unit looks wrong or is missing, tell us the mission and the unit.
-    [*][b]GCO Career, naval base starts:[/b] the start page lists them as task forces.
     [/list]
 
     [b]New in 1.2.23: what to know and what to report[/b]
@@ -102,18 +101,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [list]
     [*][b]Five new Required Items:[/b] Republic of China Armed Forces, Euromod - Cold War Dutch Navy Mod, F-16D Block 40 Barak II, Turkish Navy Mod and RORO, Coaster and Dredgers. Without them GCO names units the game does not have: press Subscribe to all on the collection, then load "MNO recommended order".
     [*][b]Republic of China Armed Forces on the public beta:[/b] its MD500 Hangar, GPS Glide Guidance, Air HF3 Flame and Land Visuals plugins switch themselves off there and Keel lists three of them as errors. That is expected; the mod's units work without them. On the Default version all of them run.
-    [*][b]Two Taiwans in the editor:[/b] Modern Republic of China (Taiwan) Navy and Republic of China Armed Forces both stay, so some classes show twice in unit lists.
-    [*][b]Commander face on the Task Force start page:[/b] new. Tell us if the face you chose is not the one on the Service Record.
     [*][b]Other authors' updates:[/b] MNO's add-ons to their mods now keep running when the parts they touch are unchanged. AuthorNewVersions=0 in plugins\sest_runtime.ini brings back the old rule.
-    [/list]
-
-    [b]New in 1.2.21: what to know and what to report[/b]
-    [list]
-    [*][b]Kirov-class (Pyotr Velikiy Upgrade):[/b] its update of 31 December stopped GCO from loading on 1.2.20. Fixed. Its new Admiral Nakhimov and Frunze are not in GCO yet.
-    [*][b]Old GCO saves:[/b] a save from before a mod renamed a unit loads again. If one still returns to GCO's menu, send the save and Player.log.
-    [*][b]Loading screens by nation:[/b] new. NationLoadingScreens=0 in plugins\sest_runtime.ini turns them off.
-    [*][b]GCO fixed fleet:[/b] a new choice at the start of a war, off unless you take it.
-    [*][b]Commander photographs:[/b] 23 navies show real officers. Tell us if a face does not fit its navy.
     [/list]
 
     [b]New in 1.2.19: what to know and what to report[/b]
@@ -131,6 +119,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [b]Still open from earlier versions[/b]
     [list]
     [*][b]Six separate Swedish mods:[/b] they duplicate the Swedish Armed Forces - Combined pack. Leave them unticked.
+    [*][b]Old GCO saves:[/b] if one returns to GCO's menu, send the save and Player.log.
     [*][b]LRASM at long range:[/b] about one infrared-seeker AGM-158C in five still flies past a group that turned.
     [*][b]Ship deployment:[/b] if a battle fails after leaving port, keep the save and the generated mission and note your departure base and ships.
     [*][b]Missing hull or gun:[/b] report it with a screenshot and the variant.

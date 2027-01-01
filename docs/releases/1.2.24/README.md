@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.24
 
-State on 1 January 2027: **built, tested, its three new parts seen working in the game, not published.** The owner, 1 January 03:38 UTC: "seapower was closed. I want everything in line and pushed." That covers this branch and its pull request. The Steam upload waits for the owner's own yes. See *In the game* below.
+State on 1 January 2027: **published** to Workshop item 3849057685 at 09:44 UTC through the game's uploader, on the owner's choice of 09:29 UTC ("Yes, upload it and post the texts"). Its three new parts were seen working in the game before that. See *In the game* below.
 
 An update of Workshop item 3849057685 over the published 1.2.23 hotfix 1. The counts are in `update.json` and `tools/tests/test_workshop_1224.py`. The three SEST plugins are built anew (Runtime 1.35.0). Required Items, load order (249 entries) and MNO Loader (1.2.8, from 1.2.23 hotfix 1) stay as they are.
 
@@ -55,8 +55,42 @@ Outside the game:
 
 Not seen in the game: the P-8A patrol loadouts in GCO, the other Generated Forces missions, the lids, the score fix. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
 
-## To publish, after the owner's yes
+## Published, 1 January 2027
 
-1. Workshop watch on the PC right before the upload.
-2. MNO 1.2.24 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`. MNO Loader, Required Items and the collection's list do not change.
-3. Item description, the pinned topics, the mod list topic and the collection description (`STEAM-PAGES.md`).
+1. Workshop watch on the PC, 09:30 UTC: no Required Item is missing and every unit MNO names is still defined. AGM-114M and AGM-114R now come from 3567228449 instead of 3820759806, as seen since 31 December. Two Required Items had updated on 1 January and were installed: Euromod-South Korea Navy and Modern US Navy.
+2. The upload copy was the installed item: 7,556 files. 56 of them differ from the repository's list, as before: 55 carry the game's own `[Measured]` block, the other is `gco_briefing/manifest.json`. Its hashes were the same before and after the upload.
+3. Posted by 09:53 UTC: item description, change note, "Known issues in 1.2.24", "READ FIRST (1.2.24)", the mod list topic and the collection description. The public pages were read back and match `STEAM-PAGES.md`. MNO Loader, Required Items, the collection's list and the load order topic did not change.
+4. "Known issues" was shortened before posting: a Steam topic holds 8,000 characters. The 1.2.21 part went, and a few lines that say nothing new.
+
+## Hotfix 1
+
+State: **published 1 January 2027, 11:38 UTC**, uploaded by the owner through the game from the checked copy (7,574 files); Steam lists 938.668 MB. The owner posted the change note (`STEAM-CHANGE-NOTE-HOTFIX-1.txt`) and the Known issues text; both read back from the public pages at 11:48 UTC and are word for word right.
+
+At 10:01 UTC on 1 January Steam brought an update of Turkish Navy Mod (3865216392) with new destroyers, and the game stopped on its loading screen: "The unit catalog contains 4040 classes, but classification supports at most 4032". The load order on the PC was the standard 249 entries without extras, so everyone with the full list is affected. Both game builds have the limit (`UnitMetadataProvider`, `ClassInfoUtils.BitCapacity`). It counts every unit file (3,459 that day) and one class per named loadout of a warship with several.
+
+Two parts, 20 files (18 new), item 7,574 files:
+
+| What | Why both are needed |
+|---|---|
+| `vessels_overwrite/*_Catalog_SEST.ini`: 18 names off the loadout lists of 18 ships (`CATALOG_ROOM` in `integration/collection-fixes/build_patch.py`) | After a start that did not finish, Keel 0.10.0 starts no mod early, and a start over the limit never finishes. A player already stuck can only be helped by data. |
+| SEST Menu Background 1.4.1, `CatalogGuard`: over the limit, the last warships get no classes of their own for their loadouts | Keeps later mod updates from doing it again. It is silent under the limit. SEST.ContactsFix pins the menu plugin's hash and is built again. |
+
+About 4,022 of 4,032 are used with the 18 names off. That is little room for a start the guard cannot help; the next update should free more.
+
+Nothing in MNO's missions, campaigns or GCO's force list names one of the 18, nor did a save on the PC. The ship's own file keeps the loadout's keys, and the game reads the name a mission gives without checking the list (read in its code, not tried). HMAS Choules' Galicia and Castilla stay: Southern Watch 03 uses Galicia.
+
+Seen in the game, 10:24 to 10:55 UTC (beta 261216b, Keel 0.10.0, 249 entries):
+
+- The plugin alone after a start that did not finish: not started, same message.
+- The data files after a start that did not finish, Ignore pressed: main menu, all mods on.
+- The plugin alone after a good start, 4,040 classes: "3459 unit files, limit 4032: the last 2 warships ...", main menu.
+- The 20 final files together, after a good start: main menu, and no line from the guard, so the list fits by itself.
+- MNO Gallery opened from the main menu, then EXIT with the browser open (it had been open before): Steam went back to Play.
+
+Fixes of 1.2.23 and 1.2.24 seen in the game the same day, 10:52 to 11:13 UTC, with the hotfix in:
+
+- **Pallets:** a C-17A let 18 AGM-158C-3 out of two boxes. With four hostile ships identified near the one aimed at, both boxes shared over the four, and all four sank. With the other three not identified yet, all 18 went for the ship aimed at, as designed.
+- **GBU-31:** an F-15EX (Quicksink) dropped its four at a ship from 20,000 ft and sank it.
+- **P-8A patrols:** ten GCO hours from a save of before the fix: 27 P-8A flights prepared since carry ASW, none is empty. Two flights from before the fix still are.
+- **Citation:** "Open the citation" opens in front of the Service Record.
+
