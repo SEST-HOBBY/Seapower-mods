@@ -55,7 +55,7 @@ Global Command Operations has 275 bases, 392 forces and 67 patrols and land fron
 | Group aircraft on the map | Layers menu: "MNO - Group aircraft when zoomed out". On at first on the beta, off at first on the default version. Off while Group Manager is on |
 | Destroyed bases in every mission | A line in the mission when an air base, port, bridge, oil rig or other fixed site is destroyed or a runway is out, with whose it was and its name. The report at the end and a campaign's debrief list them too |
 | Struck bases in GCO | "RUNWAY OUT 48 H" on the battle report's front page, and a yellow mark with the hours left on the campaign map; hover over the base for the time. Messages about strikes open their report |
-| Missile pallets in a battle | Rapid Dragon and MNO's own pallets let out their missiles without the Euromod Expansion Pack, and share them over the strike plan's targets or the hostile ships near the one attacked; right-click the aircraft to switch to one target |
+| Missile pallets in a battle | Rapid Dragon and MNO's own pallets let out their missiles without the Euromod Expansion Pack, and share them over the strike plan's targets or the hostile ships or land targets near the one attacked; right-click the aircraft to switch to one target |
 | Missile pallets in GCO | Rapid Dragon and MNO's own pallets cross the campaign map at the missiles' own speed, and every missile in a box counts |
 | Missiles in flight and battles | Missiles on the campaign map fly on by the time your battle took, instead of waiting where they were |
 | The world moves on while you fight | After a battle you fight, the campaign clock, ships, aircraft, repairs and the enemy have moved on by the time it took |

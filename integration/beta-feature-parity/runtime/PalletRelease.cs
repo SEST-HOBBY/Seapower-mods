@@ -20,9 +20,10 @@ namespace Sest.RuntimeFixes;
 //    the same aircraft, so its guidance, flight, hits and score are the game's.
 // 2. Owner, same day: "I would like them to go to different targets if
 //    possible". The player's boxes share their missiles out: a strike plan's
-//    over the plan's targets, any other over the hostile ships near the one
-//    aimed at. Also when the plugin does the launching. The right-click menu
-//    of the aircraft switches it (StrikeMenu.cs).
+//    over the plan's targets, any other over the hostile ships (or, for a
+//    target on land, land targets) near the one aimed at. Also when the plugin
+//    does the launching. The right-click menu of the aircraft switches it
+//    (StrikeMenu.cs).
 //
 // Original code. A box is told by its own file (PalletStrikesRules.cs). On any
 // fault the boxes fall as they do in the game alone, with one line in the log.
@@ -31,7 +32,7 @@ internal static class PalletRelease
     private const string HarmonyId = "io.github.sest-hobby.pallet-release";
     private const float Metre = 1 / 67.2f;              // the game's length unit is 67.2 m
     private const float NoseDown = 60;                  // degrees as a missile leaves the hanging box
-    internal const double Near = 10;                    // nm round the ship aimed at
+    internal const double Near = 10;                    // nm round the target aimed at
     private const double Beside = 60;                   // m; a missile launched this near a box is from it
 
     private sealed class Falling
@@ -40,6 +41,7 @@ internal static class PalletRelease
         internal ObjectBase From, Aimed;
         internal PalletBox Kind;
         internal string AmmoId;
+        internal AmmunitionParameters Round;            // what its missiles may attack
         internal int Out = -1, Shown = -1;              // -1: not looked at yet
         internal bool Theirs;                           // the plugin drives it
         internal GameObject Part;
@@ -209,31 +211,37 @@ internal static class PalletRelease
         if (TacticalPicture.Alive(aimed)) among.Add(aimed);
         if (Share && TacticalPicture.Playing && f.From != null && f.From._taskforce == TacticalPicture.Side && aimed != null)
             foreach (var o in StrikePlanner.Targets(f.From, f.AmmoId, aimed) ?? Around(aimed))
-                if (!among.Contains(o) && Fits(f.Box, o)) among.Add(o);
+                if (!among.Contains(o) && Fits(f, o)) among.Add(o);
         if (among.Count == 0) return null;
         var t = among[PalletBox.Next(among.Select(o => sent.TryGetValue(o, out int n) ? n : 0).ToList())];
         sent[t] = (sent.TryGetValue(t, out int had) ? had : 0) + 1;
         return t;
     }
 
-    private static bool Fits(Missile box, ObjectBase o)
+    // Within reach of the box and a target for its missiles: a box of land-attack
+    // missiles takes a ship where the missiles in it do not.
+    private static bool Fits(Falling f, ObjectBase o)
     {
-        if (TacticalPicture.Contact(o) == null || !box.DoesAmmoMatchTarget(null, o, false)) return false;
+        var box = f.Box;
+        f.Round = f.Round ?? new AmmunitionParameters(f.Kind.Round, 0, null);
+        if (TacticalPicture.Contact(o) == null || !box.DoesAmmoMatchTarget(f.Round, o, out _, false)) return false;
         double units = (o.transform.position - box.transform.position).magnitude;
         return units >= box._ap._launchRangesInUnity.x && units <= box._ap._launchRangesInUnity.y;
     }
 
-    // Hostile ships the player's side holds near the one aimed at, nearest
-    // first. Unknown and neutral contacts never.
+    // Hostile ships the player's side holds near the ship aimed at, or hostile
+    // land targets near the land target aimed at (owner, 1 January 2027: "both
+    // land and anti-ship"), nearest first. Unknown and neutral contacts never.
     private static IEnumerable<ObjectBase> Around(ObjectBase aimed)
     {
         var v = TacticalPicture.Contact(aimed);
-        if (v == null || !TacticalPicture.Kind(v, out var kind) || kind != ContactKind.Surface) return new ObjectBase[0];
+        bool land = aimed is LandUnit;                  // a base or battery: others on land, never a ship
+        if (v == null || (!land && (!TacticalPicture.Kind(v, out var what) || what != ContactKind.Surface))) return new ObjectBase[0];
         var o = new List<KeyValuePair<double, ObjectBase>>();
         foreach (var p in TacticalPicture.Side.PlottingTable.LocalVehicles)
         {
             if (p.Key == null || ReferenceEquals(p.Key, aimed) || TacticalPicture.Contact(p.Key) == null || (ContactSide)(int)p.Value.CurrentRelationship() != ContactSide.Hostile) continue;
-            if (!TacticalPicture.Kind(p.Value, out kind) || kind != ContactKind.Surface) continue;
+            if (land ? !(p.Key is LandUnit) : !TacticalPicture.Kind(p.Value, out var kind) || kind != ContactKind.Surface) continue;
             double nm = (p.Key.transform.position - aimed.transform.position).magnitude * TacticalRules.NmPerUnit;
             if (nm <= Near) o.Add(new KeyValuePair<double, ObjectBase>(nm, p.Key));
         }
