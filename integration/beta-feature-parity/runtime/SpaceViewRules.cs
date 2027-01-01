@@ -100,6 +100,7 @@ internal sealed class SpaceCraft
     internal bool Near;             // its looks reach the player's forces soon: drawn in full, the others faint
     internal string Blind;          // why it sees nothing where it is: "night below", "cloud below"
     internal bool Hears;            // a signals group with a radiating group of the other side under it
+    internal double Level = 1;      // of its service for its side: jammed, without stations, shot down
     internal DateTime? Waiting;     // pictures of its last look reach the player then
     internal List<SpaceVector> Beam; // the way its pictures take to the ground, while they are sent
 }
@@ -125,13 +126,14 @@ internal sealed class SpaceShip
     internal int Ships;             // 0: not known
     internal SpaceService By;
     internal DateTime Seen;
+    internal double Nm;             // from the force the map speaks of
 }
 
-// A ballistic missile on its way, as the warning satellites see it: the heat of
-// its launch. They see nothing else, and no ships.
+// The launch of a ballistic or as fast a missile, as the warning satellites see
+// it: by its heat. They see no slower missile, and no ships.
 internal sealed class SpaceLaunch
 {
-    internal const double Minutes = 45;
+    internal const double Minutes = 45, Knots = 1950; // the slowest ballistic missile of MNO's lists does 2,000, the fastest nuclear cruise missile 1,890
     internal bool Ours;
     internal double Lat, Lon;
     internal DateTime At;
@@ -220,7 +222,11 @@ internal static class SpaceViewRules
         double wide = Math.Min(camera.Width, camera.Height) / Math.Max(1e-9, camera.Scale) * Nm, cones = Math.Max(0, Math.Min(1, (wide - 500) / 900));
         if (scene != null)
         {
-            if (choice.Ships && choice.Hours <= 0) foreach (var s in scene.Ships.OrderByDescending(s => s.Seen)) Ship(p, camera, at, s, choice);
+            if (choice.Ships && choice.Hours <= 0) {
+                // A campaign has fifty of them: each has its brackets, the nearest their words.
+                int told = 0;
+                foreach (var s in scene.Ships.OrderBy(s => s.Nm).ThenByDescending(s => s.Seen)) if (Ship(p, camera, at, s, choice, told < ShipWords)) told++;
+            }
             if (choice.Passes) Passes(p, camera, at, scene, choice);
         }
         foreach (var c in crafts)
@@ -279,18 +285,21 @@ internal static class SpaceViewRules
     // ---- Ships -----------------------------------------------------------------------
 
     // Brackets round the place, and by which satellites and when.
-    private static void Ship(SpacePicture p, SpaceCamera camera, DateTime at, SpaceShip s, SpaceViewChoice choice)
+    internal const int ShipWords = 10;
+    private static bool Ship(SpacePicture p, SpaceCamera camera, DateTime at, SpaceShip s, SpaceViewChoice choice, bool words)
     {
         double hours = (at - s.Seen).TotalHours;
-        if (hours < -0.02 || hours > SpaceShip.Hours || !choice.Shows(s.By) || !(s.Ours ? choice.Theirs : choice.Ours) || !s.Ours && choice.Mode == SpaceViewMode.Threats) return;
-        if (!camera.Project(SpaceVector.At(s.Lat, s.Lon), out double x, out double y) || x < 0 || y < 0 || x > camera.Width || y > camera.Height) return;
+        if (hours < -0.02 || hours > SpaceShip.Hours || !choice.Shows(s.By) || !(s.Ours ? choice.Theirs : choice.Ours) || !s.Ours && choice.Mode == SpaceViewMode.Threats) return false;
+        if (!camera.Project(SpaceVector.At(s.Lat, s.Lon), out double x, out double y) || x < 0 || y < 0 || x > camera.Width || y > camera.Height) return false;
         var ink = s.Ours ? SpaceInk.Theirs : SpaceInk.Ours; // whose satellites
         double alpha = 1 - 0.6 * Math.Max(0, hours) / SpaceShip.Hours;
         const double R = SpacePicture.Bracket, L = 5;
         p.Kept.Add(new[] { x, y });
         foreach (int i in new[] { -1, 1 }) foreach (int j in new[] { -1, 1 })
             p.Line(ink, alpha, 1.8f, new List<double> { x + i * (R - L), y + j * R, x + i * R, y + j * R, x + i * R, y + j * (R - L) });
-        { string text = Words(s, at); p.Label(ink, x - text.Length * 3.1 - 4, y + R + 3, text); } // under it: names stand beside the map's symbols
+        if (!words) return false;
+        string text = Words(s, at);
+        return p.Label(ink, x - text.Length * 3.1 - 4, y + R + 3, text); // under it: names stand beside the map's symbols
     }
 
     internal static string Words(SpaceShip s, DateTime now)
@@ -548,6 +557,7 @@ internal static class SpaceViewRules
         };
         if (c.Satellites == 1) lines[1] = lines[1].Replace("they see", "it sees");
         if (c.Blind != null) lines.Add("sees nothing now: " + c.Blind);
+        if (c.Level < 0.8) lines.Add("service " + SpaceWar.Words(c.Level) + ": some of its looks come to nothing");
         if (c.Orbit.Service == SpaceService.Signals) lines.Add(c.Hears ? "hears radars below it now" : "finds only who radiates");
         if (next != null) lines.Add("over " + whose + " " + When(next.At, now));
         else lines.Add("not over " + whose + " before " + Clock(until, now));
@@ -607,7 +617,7 @@ internal static class SpaceViewRules
     }
 
     // The lines of the panel for one force.
-    internal static List<string> Panel(string name, List<SpaceOver> enemy, List<SpaceOver> ours, DateTime now)
+    internal static List<string> Panel(string name, List<SpaceOver> enemy, List<SpaceOver> ours, DateTime now, bool knows = false)
     {
         DateTime to = now.AddHours(AheadHours);
         var lines = new List<string> { "Enemy looks at " + name };
@@ -619,6 +629,7 @@ internal static class SpaceViewRules
         Gap(enemy, now, to, out a, out b);
         lines.Add("Longest gap, radiating: " + Span(a, b, now));
         lines.Add(ours.Count == 0 ? "No satellite of ours over it in that time" : "Ours next: " + Clock(ours[0].At, now) + "  " + Name(ours[0].Orbit.Service).Replace(" satellites", ""));
+        if (knows) lines.Add("He knows where your ships are without them (F11, Space)");
         return lines;
     }
     private static string Span(DateTime a, DateTime b, DateTime now) => Clock(a, now) + " to " + Clock(b, now);

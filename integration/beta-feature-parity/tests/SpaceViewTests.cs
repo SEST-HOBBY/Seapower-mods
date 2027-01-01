@@ -174,6 +174,12 @@ static class SpaceViewTests
         var seen = new SpaceShip { Ours = true, Lat = la, Lon = lo, By = SpaceService.Radar, Seen = start };
         Check(With(new SpaceViewChoice { Mode = SpaceViewMode.Threats }, seen).Labels.Single().Text == "seen by enemy radar 03:00Z" && With(all, seen).Labels[0].Ink == SpaceInk.Theirs, "ours the enemy saw");
 
+        var fleet = Enumerable.Range(0, 60).Select(i => new SpaceShip { Lat = 2 + i % 10 * 4, Lon = 100 + i / 10 * 9, Ships = 2, By = SpaceService.Radar, Seen = start, Nm = i }).ToArray();
+        var busy = SpaceViewRules.Draw(camera, start, no, none, all, new SpaceScene { Ships = fleet });
+        Check(busy.Kept.Count > 30 && busy.Labels.Count == SpaceViewRules.ShipWords, "sixty groups have brackets, the nearest words: " + busy.Kept.Count + ", " + busy.Labels.Count);
+        Check(SpaceViewRules.Panel("TF 70", new List<SpaceOver>(), new List<SpaceOver>(), start, true).Last().StartsWith("He knows") && !SpaceViewRules.Panel("TF 70", new List<SpaceOver>(), new List<SpaceOver>(), start).Last().StartsWith("He knows"), "told when hiding from satellites changes nothing");
+        var jammed = crafts[0]; jammed.Level = 0.3; Check(SpaceViewRules.Words(jammed, start, null, "TF 70", 20, start).Contains("service poor"), "a jammed service says so"); jammed.Level = 1;
+
         var launch = new SpaceScene { Launches = new[] { new SpaceLaunch { Lat = la, Lon = lo, At = start } } };
         var far = new[] { new SpaceFar { Nation = "US", Ours = true, Satellites = 8, Level = 1 } };
         Check(SpaceViewRules.Draw(camera, start.AddMinutes(5), no, far, all, launch).Labels.Single().Text == "missile launch 03:00Z" && SpaceViewRules.Draw(camera, start.AddMinutes(50), no, far, all, launch).Labels.Count == 0, "a launch, while it is hot");

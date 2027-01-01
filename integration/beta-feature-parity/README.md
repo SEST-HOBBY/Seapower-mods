@@ -1281,11 +1281,15 @@ finds ships.
 - **Ships** ("the ship should show for some satellites"): blue brackets round a group
   whose last report is a satellite's (contact source, place, time and count as they
   stand), with the ships for a camera or radar and only "radiates" for a listener. Red
-  brackets round a group of ours that an enemy pass saw, written where the pass is flown
-  (`WorldSpace.Flown`). Six hours each.
+  brackets round a group the player commands that an enemy pass saw, written where the pass is flown
+  (`WorldSpace.Flown`). Six hours each. A campaign
+  has fifty of them, so the ten nearest to the chosen group have words.
 - **Launches:** all a warning satellite shows. An amber mark where a ballistic missile of
-  the campaign was launched, for 45 minutes; the enemy's only while our early warning
-  works (`WorldSpace.Warned`). No cruise missiles, no ships.
+  the campaign was launched, for 45 minutes: told by its speed (`SpaceLaunch.Knots`), so
+  no cruise missile, nuclear or not. The enemy's only while warning satellites of ours
+  work; ground radars alone do not show it.
+- **When hiding changes nothing:** unless the campaign has "The enemy has to find our
+  ships", or is blinded, it knows where they are. The panel says so.
 - **Not drawn as finding ships:** the far satellites. The rules have a number for them
   and no place, and the words under the cursor say so.
 - **The bar** at the lower left: off, threats only or all; cameras, radar, signals;

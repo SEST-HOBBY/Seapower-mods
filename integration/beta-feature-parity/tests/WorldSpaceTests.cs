@@ -314,14 +314,19 @@ static class WorldSpaceTests
         Console.WriteLine("  ships on the map: " + theirsFound + " groups our satellites found, " + mineSeen + " of ours the enemy's saw");
         Check(theirsFound == fresh.Count && mineSeen > 0, "the map's ships are the reports themselves, no more and no fewer: " + theirsFound + " of " + fresh.Count + ", " + mineSeen);
         Check(marked.Where(m => !(bool)Get(m, "Ours")).All(m => fresh.Any(c => (double)Get(Get(c, "Position"), "Lat") == (double)Get(m, "Lat") && (DateTime)Get(c, "LastSeen") == (DateTime)Get(m, "Seen") && (int)Get(c, "Count") == (int)Get(m, "Ships") && ((string)Get(c, "Source")).Contains(Get(m, "By") + " satellites"))), "where and when they were seen, and by which satellites");
-        Check(marked.Where(m => (bool)Get(m, "Ours")).All(m => Each(Get(state, "TaskForces")).Any(f => (string)Get(f, "SideId") == "blue" && (double)Get(Get(f, "Position"), "Lat") == (double)Get(m, "Lat"))), "ours stand where they are");
+        Check(marked.Where(m => (bool)Get(m, "Ours")).All(m => Each(Get(state, "TaskForces")).Any(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (double)Get(Get(f, "Position"), "Lat") == (double)Get(m, "Lat"))), "ours are his own, and stand where they are");
         Check(((ICollection)Get(sight, "Launches")).Count == 0, "no launch, nothing from the warning satellites");
-        foreach (bool heavy in new[] { true, false })
+        foreach (var (round, knots, hot1) in new[] { ("usn_trident", 12000.0, true), ("pla_df-21d", 6000.0, true), ("wp_as-15_nuclear", 550.0, false), ("test_cruise", 480.0, false) })
         {
             object salvo = Activator.CreateInstance(T("Core.State.Salvo"), true); var salvos = (IList)Get(state, "Salvos");
-            Set(salvo, "SideId", "red"); Set(salvo, "Weapon", heavy ? ((IDictionary)R("NuclearWeaponsData").GetField("Weapons", All).GetValue(null)).Keys.Cast<string>().First() : "test_cruise"); Set(salvo, "LaunchedAt", Now().AddMinutes(-5)); Set(salvo, "LaunchedFrom", Get(Hostile(), "Position"));
-            salvos.Add(salvo); object hot = Sight(); salvos.Remove(salvo);
-            Check(((ICollection)Get(hot, "Launches")).Count == (heavy ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile");
+            Set(salvo, "SideId", "red"); Set(salvo, "Weapon", round); Set(salvo, "SpeedKnots", knots); Set(salvo, "LaunchedAt", Now().AddMinutes(-5)); Set(salvo, "LaunchedFrom", Get(Hostile(), "Position"));
+            salvos.Add(salvo); object hot = Sight();
+            var fleet0 = (IDictionary)Get(w, "Fleet"); var kept0 = fleet0.Keys.Cast<object>().ToDictionary(k => k, k => ((Array)fleet0[k]).Clone());
+            foreach (object k in kept0.Keys) ((Array)fleet0[k]).SetValue(Convert.ChangeType(0, ((Array)fleet0[k]).GetType().GetElementType()), 5);
+            Check(((ICollection)Get(Sight(), "Launches")).Count == 0, "and nobody sees it without warning satellites");
+            foreach (object k in kept0.Keys) Array.Copy((Array)kept0[k], (Array)fleet0[k], ((Array)kept0[k]).Length);
+            salvos.Remove(salvo);
+            Check(((ICollection)Get(hot, "Launches")).Count == (hot1 ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile: " + round);
         }
         int pending = 0, arrived = 0, loose = 0;
         for (int i = 0; i < 36; i++)
