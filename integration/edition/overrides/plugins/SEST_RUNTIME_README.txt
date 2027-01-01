@@ -422,6 +422,11 @@ Map): the same rule. An update of one of them used to switch MNO's add-on to it 
 MNO followed. Now the add-on keeps running when the parts of that mod it touches are
 unchanged; when they changed, that one add-on stands down with the reason in the log and
 the mod runs as its author made it (AuthorNewVersions=0 brings back the old rule).
+Units MNO ships as a copy of another mod's file (184 of them: the author's file with MNO's
+lines put in, such as a supply ship's stores or a repaired ammunition name): when the author
+later changes such a unit, MNO's old copy used to hide the change until an MNO update. Now
+the author's new file is used and MNO's own lines are put on top of it. Player.log names
+each unit this happens to (StaleCopies=0 keeps MNO's copies as built).
 Mod Manager: MNO lists its own load order under Mod Profiles as "MNO recommended order".
 Press Load, then Accept; nothing to paste into usersettings.ini. It always holds the list
 of the MNO you have installed, and your own profiles stay as they are (LoadOrderOffer=0
