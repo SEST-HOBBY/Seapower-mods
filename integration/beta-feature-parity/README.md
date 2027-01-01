@@ -1248,6 +1248,38 @@ GCO, instead:
   `SpaceNuclearBurst`. Tested in DCM's own simulation (`tests/WorldSpaceTests.cs`,
   with the real Construction Extension under `MNO_CONSTRUCTION`), not in the game.
 
+## A calmer GCO (`runtime/CalmRules.cs`, `runtime/WorldCalm.cs`, `runtime/WorldSituation.cs`, `runtime/SituationPage.cs`, `runtime/WorldBattleSize.cs`)
+
+The owner's wish of 1 January 2027: keep the overview, the planning and dropping into
+a battle "after maybe assessing a broader situational scope", with less happening at
+once, a style between the theatre commander and one ship's commander, and battles that
+are "more efficient". All of it is a choice; the pace of before stays beside it.
+
+- **Which contacts stop the clock.** `CalmPlay.Stops`, asked before DCM's
+  `CommandBattles.LeaveToCommanders`. What does not stop it is settled by DCM's own
+  count (`CommandBattles.Settle`), unless a trial of that count has us losing a ship or
+  seeing one half wrecked: then the player is asked after all. After a contact he was
+  asked about, six hours in which only carriers, landings and his own picks are.
+- **Less news.** Economy, production and supply notes go to the log, one decision memo
+  a day, one order from HQ at a time below fleet command, and a summary every morning.
+- **The enemy.** DCM's `Rhythm.Table` is slowed while a calm campaign asks for it and
+  put back for any other. At the start each sea opens in its turn, the player's first.
+- **The start.** A Career with a task force begins as task group commander, through
+  DCM's own promotion paper. Submarine, air base and naval base starts do not change.
+- **The board.** F11, Situation: three coming fights at most, from the side's own
+  contact reports (none older than 12 hours), never from what only the game knows.
+- **Battles.** In "Compact" campaigns about 15 ships and aircraft a side join, one
+  carrier group and one airfield each; whoever is in contact always does. Four kinds
+  get an objective and a briefing line: convoy escort, surface action, raid on a base,
+  submarine barrier. The enemy is placed at most one hour's sailing from where the
+  campaign has him, and losses go back to the campaign as before.
+- `CalmRules.cs` uses no game or DCM type; the record is kept with the score
+  (`mno-calm/1`). A campaign from before plays on as it did until the page is changed.
+- Not in it: groups that arrive during a battle. What DCM's count says before a fight
+  is settled is a forecast, not a promise.
+- Off: `WorldCalm=0`, `WorldBattleShapes=0`; `WorldCalmChosen=1` has the first page
+  say "Calm". Tested in DCM's own simulation (`tests/WorldCalmTests.cs`), not in the game.
+
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 
 Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.

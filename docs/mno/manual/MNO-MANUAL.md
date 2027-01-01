@@ -309,6 +309,8 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | GCO Fly Out (Career restationing) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.5, awaiting PC confirmation. `WorldRestation=0` removes it |
 | GCO base access (Career) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBaseAccess=0` turns it off |
 | GCO satellites | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldSpace=0` turns them off |
+| GCO calm pace and situation board | By choice, on GCO's first page or F11, Situation | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldCalm=0` removes the choice |
+| GCO battles with an aim and a size limit | In calm campaigns | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBattleShapes=0` turns them off |
 | GCO start chart base names | On | Built and tested in automated checks (all 71 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |
 
@@ -330,7 +332,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Campaign totals require the stable beta.** Mission costs and campaign totals are separate.
 
-**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with these tabs (GCO also has **Land war**, **Nuclear** and **Space**):
+**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with these tabs (GCO also has **Land war**, **Nuclear**, **Space** and **Situation**):
 
 | Tab | What it shows |
 |---|---|
@@ -348,6 +350,10 @@ Keep a copy of your changes, as a Steam update may replace this file.
 A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the same report.
 
 **Satellites (GCO).** F11, **Space** shows what satellites do for both sides, and gives the orders your rank allows. Radar, camera and signals satellites find ships; communications bring you their reports and keep some missiles informed in flight; navigation keeps land-attack missiles accurate; warning satellites see nuclear missiles coming. A task force's commander gets what lies within 500 nm of his own forces, and may ask for one look a day at a place; the theatre's commander sees the world. Stop the enemy's in steps: jam them, strike his ground stations (in the strike menus beside the bases), and once you are down to 60 % of your war will and behind, or he did it first, shoot them down with a ship that carries SM-3 or a battery ashore. An enemy whose radar and signals satellites are mostly gone no longer knows where your ships are. **The enemy has to find our ships**, on the same page, makes that the rule from the start. `WorldSpace=0` turns all of it off.
+
+**A calmer war (GCO).** Press **Pace** on GCO's first page until it says *Calm*, then start a new game. The clock now stops for ships against ships, carriers, landings and large air battles. Your commanders settle the rest. They may lose aircraft without asking, but never knowingly a ship, and every fight they settle stands in the battle reports and in one summary a day. For six hours after a contact you were asked about, only the most important ones come to you. The enemy plans his large attacks further apart, HQ gives one order at a time, and the war begins around your own sea before it reaches the others. A Career that starts with a task force begins one rank up, with a task group of two or three forces; submarine, air base and naval base starts stay as they are.
+
+F11, **Situation** shows up to three fights that may come next, from what your side knows. The right arrow on **This fight is** takes one, the left arrow leaves it to its commander. **Pace** and **Battles** change the rules in a running campaign. *Compact* battles hold about 15 ships and aircraft a side and have an aim: bring the convoy through, win the surface action, break the raid, break the barrier. Those in contact always take part, however many they are.
 
 In a mission, F11 opens the mission's cost windows.
 

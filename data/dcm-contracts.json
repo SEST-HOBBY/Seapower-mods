@@ -226,6 +226,14 @@
     "Core.Sim.WeatherModel::Grid",
     "Core.Sim.WeatherModel::At"
    ]
+  },
+  "the GCO calm pace": {
+   "does": "decides, before DCM stops the clock for a contact, whether the player's side settles it by DCM's own count as its commanders do; holds back news, memos and further orders, swaps DCM's table of the enemy's pace while a calm campaign asks for it and puts it back for every other, offers the first promotion through DCM's own paper at a calm Career's start, and adds rows to GCO's first page; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
+  },
+  "the GCO battle shapes": {
+   "does": "takes the farthest groups and airfields off DCM's own lists of who joins a battle once about fifteen ships and aircraft a side are in it, never one in contact; moves the enemy's groups by at most an hour's sailing before DCM places them, and adds one objective and one briefing section to the finished plan; every member is checked by name and type first, and it switches itself off on a fault",
+   "unchanged": []
   }
  },
  "images": {

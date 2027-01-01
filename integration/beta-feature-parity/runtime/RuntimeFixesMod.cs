@@ -362,6 +362,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
 			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
 			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
+			// Default on: WorldCalm=0 in [Runtime] takes the row "Pace" off GCO's
+			// first page and the choices off F11, Situation: every contact stops
+			// the clock, as in Dynamic Campaign Mod (WorldCalm.cs, CalmRules.cs).
+			// WorldCalmChosen=1 (default 0) has the row say "Calm" from the start.
+			// Needs WorldScore, which keeps its record.
+			WorldCalm.Chosen = WorldCalm.Usual = Policy.TextOption(lines, "WorldCalmChosen", "0") == "1";
+			if (Policy.TextOption(lines, "WorldCalm", "1") == "1") WorldCalm.Start(assembly);
+			// Default on: WorldBattleShapes=0 leaves GCO's battles as large as
+			// Dynamic Campaign Mod makes them, and without an aim of their own,
+			// also where a campaign has "Compact" (WorldBattleSize.cs).
+			if (Policy.TextOption(lines, "WorldBattleShapes", "1") == "1") WorldBattleSize.Start(assembly);
 			// Default on: NuclearBlast=0 in [Runtime] leaves a nuclear round's
 			// damage the same all over its radius (NuclearBlast.cs).
 			if (Policy.TextOption(lines, "NuclearBlast", "1") == "1")

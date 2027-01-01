@@ -73,7 +73,7 @@ internal static class WorldOperations
         Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
     }
 
-    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear", "Space" };
+    internal static readonly string[] Tabs = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear", "Space", "Situation" };
 
     // For the tutorial's lesson on this window: is it there, and which tab shows (-1: closed).
     internal static bool Installed => ledger != null && !stopped;
@@ -549,6 +549,9 @@ internal static class WorldOperations
             case 6:
                 b.Append('|').Append(SpacePage.Signature(state));
                 break;
+            case 7:
+                b.Append('|').Append(SituationPage.Signature(state));
+                break;
         }
         return b.ToString();
     }
@@ -568,6 +571,7 @@ internal static class WorldOperations
             case 4: LandWar(v); break;
             case 5: Nuclear(v); break;
             case 6: Space(v); break;
+            case 7: Situation(v); break;
         }
         return v;
     }
@@ -788,6 +792,15 @@ internal static class WorldOperations
         v.Notes[0] = "Satellites in low orbits can be shot down. Those far out can only be jammed or lose their ground stations.";
         v.Notes[1] = "Numbers of satellites and missiles are MNO's own estimates for 2028.";
         if (!SpacePage.Page(state, side, v.AddCard, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
+            v.AddDetail(CostLineKind.Body, reason);
+    }
+
+    // SituationPage.cs has the page.
+    private static void Situation(CampaignCosts.CostView v)
+    {
+        v.Notes[0] = "The board shows what our side knows. What nobody has seen is not on it.";
+        v.Notes[1] = "A fight you take stops the clock when it comes. What you decide here holds for two days.";
+        if (!SituationPage.Page(Prop(session, "Sim"), state, v.AddCard, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
             v.AddDetail(CostLineKind.Body, reason);
     }
 

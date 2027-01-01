@@ -89,12 +89,69 @@ internal static class WorldTutorial
     internal static void Hook()
     {
         Api.Postfix(firstPage, typeof(WorldTutorial), nameof(AfterFirstPage), HarmonyId);
-        Api.Hooks(setLook, typeof(WorldTutorial), nameof(BeforeLook), null, HarmonyId);
+        Lift();
         Widen(strikeDone, nameof(AfterStrikeDone), "the strike lesson ends when the aircraft are home");
         Widen(coverLaneDone, nameof(AfterCoverLaneDone), "the supply lesson counts one lane only");
         if (!marks) return;
         try { Api.Postfix(noteLessons, typeof(WorldTutorial), nameof(AfterNotes), HarmonyId); }
         catch (Exception ex) { marks = false; Api.LogFailure("GCO tutorial: the lessons on the weather window, the ice and F11 are left out", ex); }
+    }
+
+    // ------------------------------------------------ rows of MNO's other features
+
+    private static bool lifted;
+    private static readonly List<Action<Page>> rows = new List<Action<Page>>();
+
+    private static void Lift()
+    {
+        if (lifted) return;
+        Api.Hooks(setLook, typeof(WorldTutorial), nameof(BeforeLook), null, HarmonyId);
+        lifted = true;
+    }
+
+    // GCO's first page, handed to a feature that has a row of its own there.
+    internal sealed class Page
+    {
+        internal object Of;
+
+        internal object Add(int at, string name, string line, Action press)
+        {
+            var list = (IList)plates.GetValue(Of, null);
+            object plate = Activator.CreateInstance(plateType, true);
+            plateName.SetValue(plate, name, null);
+            plateLine.SetValue(plate, line, null);
+            plateEnabled.SetValue(plate, true, null);
+            plateCommand.SetValue(plate, new DelegateCommand(_ =>
+            {
+                try { if ((bool)free.Invoke(Of, null)) press(); }
+                catch (Exception ex) { Api.LogFailure("GCO's first page: the row " + name, ex); }
+            }), null);
+            list.Insert(Math.Min(at, list.Count), plate);
+            return plate;
+        }
+
+        internal void Say(object plate, string line) => plateLine.SetValue(plate, line, null);
+    }
+
+    // With or without the tutorial itself. False: a DCM without that page.
+    internal static bool Rows(Assembly a, Action<Page> row)
+    {
+        if (firstPage == null && !Bind(a)) return false;
+        Api.Postfix(firstPage, typeof(WorldTutorial), nameof(AfterFirstPageRows), HarmonyId + ".rows");
+        Lift();
+        rows.Add(row);
+        return true;
+    }
+
+    internal static void AfterFirstPageRows(object __instance)
+    {
+        try
+        {
+            if (!GcoCampaigns.IsWorld(IdOf(pageCampaign.GetValue(__instance)))) return;
+            var page = new Page { Of = __instance };
+            foreach (var row in rows) row(page);
+        }
+        catch (Exception ex) { Api.LogFailure("GCO's first page: a row was left out", ex); }
     }
 
     private static void Widen(MethodInfo check, string postfix, string without)
@@ -290,10 +347,10 @@ internal static class WorldTutorial
     }
 
     // Prefix on StartFirstPage.set_Look: the campaign's name stands above four
-    // rows; a fifth moves it up by one.
+    // rows; each further one moves it up by one.
     internal static void BeforeLook(object __instance, object __0)
     {
-        if (stopped || __0 == null) return;
+        if (stopped && rows.Count == 0 || __0 == null) return;
         try
         {
             int more = ((IList)plates.GetValue(__instance, null))?.Count - 4 ?? 0;

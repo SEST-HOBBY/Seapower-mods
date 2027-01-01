@@ -1,0 +1,69 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Sest.RuntimeFixes;
+
+// F11, Situation: the fights that are coming, which of them the player takes,
+// and the calm pace. WorldSituation.cs reads them, WorldCalm.cs acts on them.
+internal static class SituationPage
+{
+    internal static string Signature(object state)
+    {
+        if (!(WorldCalm.Play(state) is CalmPlay p)) return "";
+        DateTime at = WorldCalm.Now(state);
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, p.Calm, p.Compact, p.Asked.Ticks, string.Join(",", p.Taken.Keys), string.Join(",", p.Left.Keys), p.Days.Count == 0 ? "" : p.Days[0], p.Tally.Values.Sum());
+    }
+
+    // False with the reason where there is no such page.
+    internal static bool Page(object sim, object state, Action<string, string, string, int> card, Action<CostLineKind, string> summary, Action<CostLineKind, string> detail, Action<string, string, Action<int>> choose, Action changed, out string reason)
+    {
+        reason = "The situation board belongs to Global Command Operations.";
+        if (state == null || !WorldNuclear.InWorld(state)) return false;
+        reason = "The calm pace of this campaign is switched off, or could not be read.";
+        if (sim == null || !(WorldCalm.Play(state) is CalmPlay p)) return false;
+        try { Draw(sim, state, p, card, detail, choose, changed); return true; }
+        catch (Exception ex) { WorldCalm.Stop(ex); return false; }
+    }
+
+    private static void Draw(object sim, object state, CalmPlay p, Action<string, string, string, int> card, Action<CostLineKind, string> detail, Action<string, string, Action<int>> choose, Action changed)
+    {
+        DateTime at = WorldCalm.Now(state);
+        void Section(string text) => detail(CostLineKind.Section, text);
+        void Item(string text) => detail(CostLineKind.Item, text);
+        void Change(Action<CalmPlay> how) { WorldScore.Change(state, s => how(s.Calm)); changed(); }
+
+        var board = WorldSituation.Board(sim, state);
+        card("Coming fights", board.Count == 0 ? "None" : board.Count.ToString(), board.Count == 0 ? "nothing known near our ships" : "the ones that matter most", 0);
+        card("Yours", p.Taken.Count.ToString(), "taken on this board", 1);
+        card("Pace", p.Calm ? "Calm" : "As now", p.Calm && p.Quiet(at) ? "quiet until " + p.Asked.AddHours(CalmPlay.GapHours).ToString("HH:mm") + " UTC" : p.Calm ? "only what matters stops the clock" : "every contact stops the clock", 2);
+
+        for (int i = 0; i < board.Count; i++)
+        {
+            var c = board[i];
+            Section((i + 1) + ". " + c.Group.ToUpperInvariant() + (string.IsNullOrEmpty(c.Place) ? "" : ", " + c.Place.ToUpperInvariant()));
+            Item("Ours: " + c.Ours + " | " + c.Who);
+            Item("Against: " + c.Theirs + " | " + c.Nm.ToString("0") + " nm away, " + c.Seen);
+            Item("It could come " + BattleShape.When(c.Hours) + " | a " + BattleShape.Size(c.Units) + " battle");
+            choose("This fight is", CalmPlay.Choice(p, c.Id), step => Change(x => x.Choose(c.Id, step, at)));
+        }
+        if (board.Count == 0) detail(CostLineKind.Body, "No enemy ship or submarine that we know of is within " + WorldSituation.LookNm.ToString("0") + " nm of our ships at sea. Look again in some hours.");
+
+        Section("HOW THIS CAMPAIGN IS PLAYED");
+        choose("Pace", p.Calm ? "Calm" : "As now", step => Change(x => x.Calm = !x.Calm));
+        detail(CostLineKind.Body, p.Calm
+            ? "Ships against ships, carriers, landings and large air battles stop the clock. Commanders settle the small ones: they may lose aircraft without asking you, but never knowingly a ship. For " + CalmPlay.GapHours.ToString("0") + " hours after each contact you were asked about, only the most important ones come to you."
+            : "Every contact of your own forces stops the clock, as Dynamic Campaign Mod has it.");
+        choose("Battles", p.Compact ? "Compact" : "As now", step => Change(x => x.Compact = !x.Compact));
+        detail(CostLineKind.Body, p.Compact
+            ? "About " + BattleShape.MostASide + " ships and aircraft a side join, with one carrier group and one airfield each. Those in contact always do. Convoy escorts, surface actions, raids on a base and submarine barriers have an aim of their own."
+            : "Everyone within reach joins, as Dynamic Campaign Mod has it.");
+
+        if (p.Days.Count > 0 || p.Tally.Count > 0)
+        {
+            Section("WHAT YOUR COMMANDERS SETTLED");
+            if (p.Summary() is string today) detail(CostLineKind.Body, "So far today: " + today);
+            foreach (string day in p.Days) detail(CostLineKind.Body, day);
+        }
+    }
+}
