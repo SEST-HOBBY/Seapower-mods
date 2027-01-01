@@ -727,7 +727,8 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Default on (owner, 30 Dec 2026: a battle at half speed): the J-15, J-16
 			// and CV16/CV17 mods no longer repeat a search that finds nothing and a
 			// log line every frame, nor the Z-20 add-on its search of the whole
-			// scene every second (ModRepeats.cs). ModRepeats=0 leaves them be.
+			// scene every second; the AC-130's guns no longer search every plugin for
+			// a mod that is not there at the first altitude order (ModRepeats.cs). ModRepeats=0 leaves them be.
 			ModRepeats.Start(assembly, Policy.TextOption(lines, "ModRepeats", "1") == "1");
 			// Default on (the same battle): missiles, bombs and torpedoes that
 			// nobody has fired are called once in 32 steps (IdleWeapons.cs).

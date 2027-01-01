@@ -4744,10 +4744,10 @@
    "unit": "usn_p-8a",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft_overwrite/usn_p-8a_SEST_aar.ini",
-    "aircraft_overwrite/usn_p-8a_SEST_stat.ini"
+    "aircraft_overwrite/usn_p-8a_SEST_review.ini"
    ]
   },
   "aircraft/usn_p8": {
@@ -4764,10 +4764,10 @@
    "unit": "usn_p8_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft_overwrite/usn_p8_2027_SEST_aar.ini",
-    "aircraft_overwrite/usn_p8_2027_SEST_stat.ini"
+    "aircraft_overwrite/usn_p8_2027_SEST_review.ini"
    ]
   },
   "aircraft/usn_p_8a": {

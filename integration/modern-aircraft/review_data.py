@@ -328,3 +328,9 @@ LOADOUTS += PACIFIC_LOADOUTS + review_f47.LOADOUTS
 UNIT_KEYS = {**PACIFIC_KEYS, **review_f47.UNIT_KEYS}
 FLIGHT_DATA |= review_f47.FLIGHT_DATA
 DESCRIPTIONS, FILES = review_f47.DESCRIPTIONS, review_f47.FILES
+
+# The loadout that leads a unit's list. Dynamic Campaign Mod sends a maritime patrol aircraft out
+# with its "Recon" loadout and, if it has none, with the first one listed.
+_PATROL = ("Dynamic Campaign Mod gives a patrol aircraft without a Recon loadout the first one "
+           "listed, and this file lists Empty first, so its patrols flew without torpedoes or sonobuoys.")
+FIRST_LOADOUT = {"usn_p-8a": ("ASW", _PATROL), "usn_p8_2027": ("ASW", _PATROL)}

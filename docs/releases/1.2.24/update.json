@@ -14,6 +14,10 @@
    "sha256": "796eda9152fd046bbf5a6adc54db25abeaa358ea0affbbff07c4dc102a1eb95b"
   },
   {
+   "path": "Gallery/specs.js",
+   "sha256": "e1a555a25c7d1653ff45ceeef70d1a9a009ad4f0833f8d265911d6113fb7a8a4"
+  },
+  {
    "path": "LOAD-ORDER.txt",
    "sha256": "743a4b28d6428095c889f0e61c4859a57d83a1dad389dd416c3596c5b88602fe"
   },
@@ -24,6 +28,14 @@
   {
    "path": "_info.ini",
    "sha256": "2fbf9cd8a22c453b619453ca89d54fbf8755c9ef3b5df02724d3aeabd89cd439"
+  },
+  {
+   "path": "aircraft_overwrite/usn_p-8a_SEST_review.ini",
+   "sha256": "6eb18bf179cf44acf28864df8f07460f19b88f9dd9b4a4ed823184f70de1a419"
+  },
+  {
+   "path": "aircraft_overwrite/usn_p8_2027_SEST_review.ini",
+   "sha256": "cfed694fb77439be8465f42eb1bf065dc1f695ee5a3c457bc31d829d187115a0"
   },
   {
    "path": "animations/eu_nulka_hatches.ini",
@@ -127,15 +139,15 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "3b164873fec28b6230481163ce17a15611720d0f331eb56f309db2a6908533a0"
+   "sha256": "c7bf5e273947db42af4c9a2fb65e3e86f52b6a7fe9b368209d08779b29cc8759"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "9c980667bc047acfd35ffe32a3a8b3551b0688a61de13eb35d4737b56bf8025a"
+   "sha256": "f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "2ab035a12eb1bf02726b04d6dc877cbee7d7e8f81dd85c1ebd4d824213027f9b"
+   "sha256": "f6cb825e9502fe5dda11b975b67be0e9832e2729c83ff31c8540e86605772f3f"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
@@ -143,7 +155,7 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "d84702759d6117a6cb3108022a774e5746f8dc4b4e5898c5886cf8aa451b3f7b"
+   "sha256": "bece91d8d372f457c60519ae3060a157dcaebef959a7904a4fb0a7656d30885f"
   }
  ],
  "delete": [],
@@ -155,6 +167,10 @@
   {
    "path": "DISTRIBUTION-SCOPE.txt",
    "sha256": "f202aab5b0731005c1b4f767540c34915aff44caac14807b2e9c51e707e219cd"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "d534928880d5c8ace9040a0ecc139fab7f835f2b97c46cef506ff110792a91f2"
   },
   {
    "path": "LOAD-ORDER.txt",

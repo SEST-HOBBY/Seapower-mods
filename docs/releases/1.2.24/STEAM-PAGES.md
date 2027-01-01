@@ -18,6 +18,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [*][b]GCO, strikes in battles:[/b] missiles on the campaign map that pass a battle you play fly through it, yours and the enemy's. Shoot them down and the strike is smaller.
     [*][b]GCO, aircraft that have fired[/b] come into the next battle with the weapons they have left.
     [*][b]GCO Career, base access:[/b] at an air base, a naval base or in a submarine your allies' bases are closed at first. Help a host nation and it opens one to you. Eight new starts at naval bases. Careers already begun are not changed.
+    [*][b]Fixed:[/b] the freeze at the first altitude order of a battle, and US P-8A patrols in GCO without torpedoes.
     [/list]
     [b]New in 1.2.23:[/b] 30 mods joined (merchant ships, the Royal, French, Italian and Turkish navies, South Africa and more), missile pallets and GBU-31 fixed, clearer strike planner. Coming from 1.2.22 or earlier? Press Subscribe to all on the collection, then load "MNO recommended order".
 
@@ -77,7 +78,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
 
     [b]New in 1.2.24: what to know and what to report[/b]
     [list]
-    [*][b]GCO, strikes in battles:[/b] new. Tell us if the game stops for a moment when the missiles appear, or if they fly past their target. A strike that hits a base inside a battle does no runway or stock damage beyond the units it destroys. Turn it off with BattleSalvos=0 in plugins\sest_runtime.ini.
+    [*][b]GCO, strikes in battles:[/b] new. Tell us if the game stops for a moment when the missiles appear, or if they fly past their target. Many missiles over a crowded base slow the game down for a short time, above all at x5. A strike that hits a base inside a battle does no runway or stock damage beyond the units it destroys. Turn it off with BattleSalvos=0 in plugins\sest_runtime.ini.
     [*][b]GCO, aircraft that have fired:[/b] a battle already loaded, or saved from inside, keeps the weapons it had. The next one is right.
     [*][b]GCO Career, base access:[/b] new, and only in Careers started with 1.2.24 or later. Tell us if the first jobs are too long or too easy. WorldBaseAccess=0 opens every base.
     [*][b]MNO Generated Forces:[/b] all 22 missions have new unit lists. If a unit looks wrong or is missing, tell us the mission and the unit.
@@ -119,7 +120,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [list]
     [*][b]Strike planner (Ctrl+F8):[/b] new. Tell us if a unit fires late, if hits come far apart, or if an aircraft does not go back to its route. Aircraft on deck must be launched by you. A plan that waits for its time is not kept in a saved game.
     [*][b]Slow battles:[/b] below 30 frames a second the clock now keeps up better, at a few frames less. ClockCatchUp=0 in plugins\sest_runtime.ini gives the old behaviour.
-    [*][b]PLA & PLAN & PLAAF AEP on the public beta:[/b] its update of 30 December was made for the default game version. MNO takes its broken range check out, so its new bomb physics is partly off there until its author updates it.
+    [*][b]PLA & PLAN & PLAAF AEP on the public beta:[/b] the pack is made for the default game version. MNO Loader 1.2.7 and later make its bomb physics, decoys, sub-munition menu and module targeting work on the beta too. Tell us if one of its glide bombs is not offered or does not release.
     [/list]
 
     [b]Keel and MNO Loader[/b]

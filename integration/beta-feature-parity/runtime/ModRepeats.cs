@@ -30,6 +30,13 @@ namespace Sest.RuntimeFixes;
 //    In a battle MNO lets it look when a helicopter with a Z-20's rotor parts
 //    has joined, and otherwise once in five minutes. Elsewhere (Encyclopedia,
 //    menus) it looks each second as before.
+//  - The AC-130's gun plugin (3559495372, HelicopterDoorGunner) asks Harmony for two types of another
+//    mod, Realistic Combat, the first time the player gives any aircraft an
+//    altitude. Without that mod Harmony goes through every type of every plugin
+//    twice: the game stood still for 3.7 seconds (owner, 1 Jan 2027: "When
+//    selecting your altitude, the game freezes"). MNO asks each plugin for the
+//    two names, which takes no time, and when none has them it marks the search
+//    as made. With Realistic Combat there the plugin looks for itself.
 //
 // Nothing that a unit does changes. The plugins are found by assembly name in
 // any version, their methods by name and shape; one that MNO does not know is
@@ -74,7 +81,7 @@ internal static class ModRepeats
 			Api.Log("repeated work of the J-15, J-16 and carrier mods: left as it is (ModRepeats=0)");
 			return;
 		}
-		waiting.UnionWith(new[] { "J15Systems", "J16Systems", "CV16", "CV17", "Z20RotorVisualSync" });
+		waiting.UnionWith(new[] { "J15Systems", "J16Systems", "CV16", "CV17", "Z20RotorVisualSync", "HelicopterDoorGunner" });
 		TryBind();
 		if (waiting.Count == 0) return;
 		AppDomain.CurrentDomain.AssemblyLoad += Loaded;
@@ -115,6 +122,7 @@ internal static class ModRepeats
 				if (target != null) Hook(target);
 				waiting.Remove(name);
 				Api.Log("repeated work of " + name + ": " + (target == null ? "not in this version, or not known to MNO; left as it is"
+					: IsPartner(target) ? "its search for Realistic Combat is left out when that mod is not there"
 					: IsScan(target) ? "its search of the whole scene is made in a battle only when a Z-20 joins"
 					: IsSearch(target) ? "a search for nozzle petals that found none is not made again at once" : "its line for a hidden carrier is left out"));
 			}
@@ -131,15 +139,19 @@ internal static class ModRepeats
 
 	private static bool IsScan(MethodInfo target) => target.Name == "Update";
 
+	private static bool IsPartner(MethodInfo target) => target.Name == "Lookup";
+
 	private static void Hook(MethodInfo target)
 	{
-		if (IsScan(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforeScan), null, HarmonyId);
+		if (IsPartner(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforePartner), null, HarmonyId);
+		else if (IsScan(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforeScan), null, HarmonyId);
 		else if (IsSearch(target)) Api.Hooks(target, typeof(ModRepeats), nameof(BeforeSearch), nameof(AfterSearch), HarmonyId);
 		else Api.Hooks(target, typeof(ModRepeats), nameof(BeforeLine), null, HarmonyId);
 	}
 
-	// Transform[] FindPetals(object), void DamageProbe.Emit(string, unit, string)
-	// or void Z20RotorVisualDiscovery.Update() with its float _nextScan.
+	// Transform[] FindPetals(object), void DamageProbe.Emit(string, unit, string),
+	// void Z20RotorVisualDiscovery.Update() with its float _nextScan, or static
+	// void GunshipHost.Lookup() with its static bool _looked.
 	internal static MethodInfo Target(Assembly plugin)
 	{
 		Type[] types;
@@ -147,7 +159,7 @@ internal static class ModRepeats
 		catch (ReflectionTypeLoadException error) { types = error.Types; }
 		return types.Where(t => t != null && !t.ContainsGenericParameters)
 			.SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly))
-			.FirstOrDefault(m => m.IsStatic ? IsPetals(m) || IsProbe(m) : IsRotors(m));
+			.FirstOrDefault(m => m.IsStatic ? IsPetals(m) || IsProbe(m) || IsLookup(m) : IsRotors(m));
 	}
 
 	private static bool IsPetals(MethodInfo method)
@@ -159,6 +171,18 @@ internal static class ModRepeats
 	{
 		return method.DeclaringType.Name == "DamageProbe" && method.Name == "Emit" && method.ReturnType == typeof(void)
 			&& Takes(method, typeof(string), typeof(SeaPower.ObjectBase), typeof(string));
+	}
+
+	private static readonly string[] partner = { "RealisticCombat.AircraftModuleDamage", "RealisticCombat.RealisticCombatMod" };
+
+	// Only while it looks for these two types and no others: a version that also
+	// looks for something else is left alone.
+	private static bool IsLookup(MethodInfo method)
+	{
+		return method.DeclaringType.Name == "GunshipHost" && method.Name == "Lookup" && method.ReturnType == typeof(void) && Takes(method)
+			&& method.DeclaringType.GetField("_looked", BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic)?.FieldType == typeof(bool)
+			&& HarmonyLib.PatchProcessor.ReadMethodBody(method).Select(i => i.Value as string).Where(s => s != null && s.Contains("."))
+				.Distinct().OrderBy(s => s, StringComparer.Ordinal).SequenceEqual(partner);
 	}
 
 	private static bool IsRotors(MethodInfo method)
@@ -204,6 +228,25 @@ internal static class ModRepeats
 
 	// Prefix on the carriers' DamageProbe.Emit.
 	public static bool BeforeLine(string __0) => __0 != HiddenLine;
+
+	// Prefix on GunshipHost.Lookup, which looks once, while _looked is false. Asked
+	// at that moment, not at the start, so the order of the plugins is no matter.
+	public static bool BeforePartner(ref bool ____looked)
+	{
+		if (failed != 0 || ____looked) return true;
+		try
+		{
+			foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
+				if (!assembly.IsDynamic && partner.Any(name => assembly.GetType(name, false) != null)) return true;
+			____looked = true;
+			return false;
+		}
+		catch (Exception error)
+		{
+			Fail(error);
+			return true;
+		}
+	}
 
 	// Aircraft of the battle that is on, null outside one. The tests set their own.
 	internal static Func<List<SeaPower.ObjectBase>> Battle = () =>

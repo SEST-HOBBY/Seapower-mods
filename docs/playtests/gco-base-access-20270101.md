@@ -1,7 +1,7 @@
 # GCO base access: play test
 
 For MNO 1.2.24. Checked in the cloud on Dynamic Campaign Mod 1.0.7's own code and the game's own
-sea map; never seen on a screen. Start a **new** Career each time: careers already begun are not changed.
+sea map. Seen in the game on 1 January 2027: step 8, and a refused course as in step 3. Start a **new** Career each time: careers already begun are not changed.
 
 | # | Do this | You should see |
 |---|---|---|

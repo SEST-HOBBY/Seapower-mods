@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "2ab035a12eb1bf02726b04d6dc877cbee7d7e8f81dd85c1ebd4d824213027f9b",
-    "SEST.ContactsFix.dll": "3b164873fec28b6230481163ce17a15611720d0f331eb56f309db2a6908533a0",
-    "SEST.IdentifyDataPaths.dll": "9c980667bc047acfd35ffe32a3a8b3551b0688a61de13eb35d4737b56bf8025a"
+    "SEST.RuntimeFixes.dll": "f6cb825e9502fe5dda11b975b67be0e9832e2729c83ff31c8540e86605772f3f",
+    "SEST.ContactsFix.dll": "c7bf5e273947db42af4c9a2fb65e3e86f52b6a7fe9b368209d08779b29cc8759",
+    "SEST.IdentifyDataPaths.dll": "f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -180,7 +180,7 @@
     "integration/beta-feature-parity/runtime/MnoTools.cs": "61f42782fb200111eace550bece5e95fcd4e39f258e7fea5df5eb498654c7079",
     "integration/beta-feature-parity/runtime/MnoToolsRules.cs": "1eb31e451ff5774fc2f1a066e3ba9231f23c926497cfc8986beafb2010c5e3aa",
     "integration/beta-feature-parity/runtime/MnoWindow.cs": "bc6cf391fa93191a95363ad163690992b0e3a40f0ab463dc1695f90287b77f69",
-    "integration/beta-feature-parity/runtime/ModRepeats.cs": "2d4e1b372272f0a706475ab630653c01034a521854c277e6c1ad9ae90801f3c0",
+    "integration/beta-feature-parity/runtime/ModRepeats.cs": "48e45b99e7c75e2543c29cc87c15a47d2baa32eb8975dc3bc54fa4dbcce4c418",
     "integration/beta-feature-parity/runtime/ModifierRegistry.cs": "cd343b723f56d0b486e2a744ff33907ce71c73196d56ab611a58636ee095ca4c",
     "integration/beta-feature-parity/runtime/NationLoading.cs": "1d704a7857afff9d7918e5e53498719a5d83fd11991462878e9610de0c1609bc",
     "integration/beta-feature-parity/runtime/NationLoadingRules.cs": "665a0135f14cda7542e247724f67722de31ab7f93dace54c99eb4728af74390f",
@@ -210,7 +210,7 @@
     "integration/beta-feature-parity/runtime/RegionalWatch.cs": "8be2f0ed3e9c2d2cf4e05775eb1f266b8d56da83800b4a0a080f6474a8a545b8",
     "integration/beta-feature-parity/runtime/ResupplyMenu.cs": "59a0202eebfba66061e6b641b51c6271e1c05376a776b2d7e06d79a982cfeb3f",
     "integration/beta-feature-parity/runtime/ResupplyRules.cs": "d6a34001751ad8d37f2deea07263fc54913521bfbd402b400272734da93b664b",
-    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "2f45d1e162e567c5eb4f4896cf37b7331d27ba3aeb6690e36f1dd0e5e373905c",
+    "integration/beta-feature-parity/runtime/RuntimeFixesMod.cs": "70f1a56141769c8b1bdef7fd6f8850d0fb2ebc6afb2a1d7369a306a523830d26",
     "integration/beta-feature-parity/runtime/SalvoSelect.cs": "bee2823bfec5f02aa63b8234c69fedac155da5aea1c79f2207cfc133f97e0743",
     "integration/beta-feature-parity/runtime/SalvoSelectRules.cs": "865e4b7d8a9ce8603896024c461b4c54c5e17d469d35c943dcc5de465c40ee95",
     "integration/beta-feature-parity/runtime/SalvosFlyOn.cs": "e187c7cb4125792e16d5db278247f77fba7e981f8283a55f1d0094a356eed0fb",
