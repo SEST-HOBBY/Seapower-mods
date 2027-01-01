@@ -61,7 +61,7 @@ sys.path.insert(0, str(ROOT / "integration"))
 sys.path.insert(0, str(HERE))
 from common.effective_ini import (_ci_files, effective, layer_roots, parse,  # noqa: E402
                                   provider_of, winning)
-from review_data import DESCRIPTIONS, FILES, FLIGHT_DATA, LOADOUTS, UNIT_KEYS  # noqa: E402
+from review_data import DESCRIPTIONS, FILES, FIRST_LOADOUT, FLIGHT_DATA, LOADOUTS, UNIT_KEYS  # noqa: E402
 sys.path.insert(0, str(ROOT / "integration" / "world-sandbox"))
 from own_aircraft import OWN, OWN_ROUNDS  # noqa: E402
 
@@ -310,7 +310,15 @@ def review_unit(rel, recipes, problems):
         notes.append(f"AvailableLoadouts: {by}'s patch repeats the list without "
                      f"{len(restored)} of this unit's own loadouts ({', '.join(restored)}); "
                      "the list here is the unit's own plus the patch's.")
-    if restored or recipes:
+    lead = FIRST_LOADOUT.get(aid) if rel.startswith("aircraft/") else None
+    if lead and lead[0] not in union:
+        problems.append(f"{aid}: FIRST_LOADOUT names {lead[0]}, which it does not have")
+    elif lead and union[0] != lead[0]:
+        union = [lead[0]] + [x for x in union if x != lead[0]]
+        notes.append(f"AvailableLoadouts: {lead[0]} comes first. {lead[1]}")
+    else:
+        lead = None
+    if restored or recipes or lead:
         ws_keys.append(("AvailableLoadouts", ",".join(union + new_keys)))
     for r in recipes:
         if r.get("year"):
@@ -453,9 +461,9 @@ def main():
     dup = sorted({k for k in keys if keys.count(k) > 1})
     if dup:
         problems.append(f"duplicate loadout keys: {dup}")
-    for aid in {**FLIGHT_DATA, **UNIT_KEYS}:
+    for aid in {**FLIGHT_DATA, **UNIT_KEYS, **FIRST_LOADOUT}:
         if f"aircraft/{aid}.ini".lower() not in unit_files("aircraft"):
-            problems.append(f"FLIGHT_DATA or UNIT_KEYS names {aid}, which no layer ships")
+            problems.append(f"FLIGHT_DATA, UNIT_KEYS or FIRST_LOADOUT names {aid}, which no layer ships")
 
     stubs, reports = {}, []
     for kind in ("aircraft", "vessels"):

@@ -1,5 +1,7 @@
 # Campaign strikes inside GCO battles: play test
 
+Seen in the game on 1 January 2027: 24 friendly and 12 enemy missiles flew into one battle, 9 were shot down, and both closing messages were right.
+
 State: built and tested outside the game (109 checks against Dynamic Campaign
 Mod 1.0.7 and the members of game builds 261116 and 261216b). Not yet run in
 the game. Switch: `BattleSalvos=1` in `plugins/sest_runtime.ini` (`0` = off).

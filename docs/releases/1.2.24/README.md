@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.24
 
-State on 1 January 2027: **built and tested outside the game, not published.** The owner, 1 January 03:38 UTC: "seapower was closed. I want everything in line and pushed." That covers this branch and its pull request. The Steam upload waits for the owner's own yes. Nothing of this release has run in the game.
+State on 1 January 2027: **built, tested, its three new parts seen working in the game, not published.** The owner, 1 January 03:38 UTC: "seapower was closed. I want everything in line and pushed." That covers this branch and its pull request. The Steam upload waits for the owner's own yes. See *In the game* below.
 
 An update of Workshop item 3849057685 over the published 1.2.23 hotfix 1. The counts are in `update.json` and `tools/tests/test_workshop_1224.py`. The three SEST plugins are built anew (Runtime 1.35.0). Required Items, load order (249 entries) and MNO Loader (1.2.8, from 1.2.23 hotfix 1) stay as they are.
 
@@ -18,6 +18,8 @@ Never publish this folder, the update files or the development tree as a whole W
 | Missiles still in their pallet or box stay on the campaign map (196 and the pallet handling together) | this branch |
 | The GCO score is read from a save in which the Construction Extension's own part follows it | this branch |
 | `animations/eu_nulka_hatches.ini`: lids of the Nulka launchers, made from Euromod - Main Pack's file. It was only in the Anchorchain pack that left in 1.2.23. Without it the game logs an error for each such ship and launches through closed lids; nothing else depends on it (read in the game's code) | this branch |
+| No freeze at the first altitude order: the AC-130 mod's search for Realistic Combat is made only with that mod there | PR 202 |
+| US P-8A patrols in GCO fly with ASW first in their loadout list. Dynamic Campaign Mod gives a patrol aircraft without a `Recon` loadout the first one listed, and both files listed `Empty` first | `FIRST_LOADOUT` in `integration/modern-aircraft/review_data.py` |
 
 Choices that are not the owner's and can be changed: the 120 nautical miles and 36 missiles of PR 196 (`BattleSalvosNm`, `BattleSalvosMax`), and the reach, number of bases and length of the jobs of PR 200.
 
@@ -37,7 +39,16 @@ Outside the game:
 - A new test, `gco-together` (73 checks), runs all nine GCO additions at once on Dynamic Campaign Mod's own code: a strike, a battle, leaving it, saving, loading. It also loads a career of the owner's from 31 December (177 groups, 137 flights, one strike): every base stays open, nothing is added to the save, and it is the same after being written again.
 - `tools/tests`: all 119 test files pass except `test_battle_briefings` (the builder's picture libraries differ in the cloud) and `test_update_release_records`' strict check (five old advisories), as in 1.2.23. The checks of the release gates pass. They were run again with 1.2.23 hotfix 1 taken in; the plugins' sources did not change with it.
 
-Not seen in the game: everything above. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
+## In the game
+
+1 January 2027, 07:49 to 08:25 UTC, on the owner's PC while it was free, with separate saves (beta 261216b, Keel 0.10.0, Dynamic Campaign Mod 1.0.7), before PR 202 and the P-8 change were taken in:
+
+- Strikes: 24 JASSM-ER for a base outside the battle and 12 CJ-20 for Camp Lemonnier flew in at their times. Patriots shot down 9 CJ-20, 3 reached the base. Both closing messages had the right numbers, and the 24 were settled by the campaign afterwards.
+- Aircraft that have fired: a Rafale pair and a P-8A came in with exactly what was left.
+- Base access: Souda Bay start, allied bases closed, a course to Salamis refused with its message, Greece's job first, the F11 block right. Carrying the job out was not played.
+- Speed: while the 24 missiles were over the crowded coast of Djibouti, the game's fixed step rose from 3 to 17 ms (8 frames a second at x5) for about a minute.
+
+Not seen in the game: the Generated Forces missions, the lids, the score fix. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
 
 ## To publish, after the owner's yes
 

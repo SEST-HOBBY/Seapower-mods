@@ -1,5 +1,7 @@
 # Play test: aircraft that have fired (FlightStores)
 
+Seen in the game on 1 January 2027: a Rafale pair and a P-8A came into a battle with what they had left.
+
 Owner's report, 1 January 2027: aircraft coming back from a missile launch had new missiles.
 The campaign had them down as empty; the battle's file gave them their whole loadout again.
 Not run in the game yet.
