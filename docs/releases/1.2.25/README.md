@@ -1,0 +1,34 @@
+# Modern Naval Operations 1.2.25
+
+State on 1 January 2027: **built, not published, never run in the game.** It waits for the owner's play test. Nothing goes to Steam without the owner's yes.
+
+An update of Workshop item 3849057685 over the published 1.2.24. It writes 11 files, adds none and removes none. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes.
+
+Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed item with these files laid over it.
+
+## What is in it
+
+| What | Source |
+|---|---|
+| GCO satellites for 2028, ground stations, the steps of a war in orbit (F11, Space) | PR 203, commit 39e25a6b2 |
+| Calm pace (a row on GCO's first page), the situation board (F11, Situation), battles of about 15 a side with an aim | PR 203, commit 84f004860 |
+| Runtime 1.36.0; ContactsFix and IdentifyDataPaths are built again because they pin its hash | this branch |
+
+Choices that are not the owner's and can be changed: Calm is offered beside the old pace and is not chosen by itself (`WorldCalmChosen=0`); commanders may lose aircraft, never knowingly a ship; 15 ships and aircraft a side; the satellite numbers and what each rank sees; the enemy does not have to find our ships at first (`WorldSpaceEnemyLooks=0`). Satellites come to campaigns already begun, the calm pace does not.
+
+## Files
+
+`update.json` (format 4) names the files with their SHA-256 and the bytes they replace. `build-receipt.json` names the sources and references of the three plugins (.NET SDK 8.0.428; the same tools rebuilt 1.2.24's published plugins byte for byte before this build).
+
+    python3 docs/releases/1.2.25/rebuild.py --check
+    python3 docs/releases/1.2.25/rebuild.py --item-list FILE
+
+## Checks outside the game
+
+- Review tests on the plugins' sources (Dynamic Campaign Mod 1.0.7, game 261216b): 112 groups passed, 0 failed. `builder-nuclear-real` did not run: it needs the Construction Extension's own folder.
+- The owner's Kadena career of 31 December, loaded with everything on: 177 groups, 137 flights, every base open.
+- The same save replayed for three campaign hours with stand-in units: the clock stops for 12 contacts as now and for 1 in Calm.
+
+## To see in the game
+
+`docs/playtests/gco-calm-20270101.md` and `docs/playtests/gco-satellites-20270101.md`. Not measured yet: frame rate and length of a 15 a side battle. Battles with many missiles over a crowded base were 4 to 8 frames a second in 1.2.24.

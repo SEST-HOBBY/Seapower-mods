@@ -1,0 +1,100 @@
+{
+ "_comment": "MNO 1.2.25 as an update of the published MNO 1.2.24 Workshop item 3849057685. files: what 1.2.25 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.24 bytes of the files replaced or removed.",
+ "format": 4,
+ "release": "1.2.25",
+ "item": "3849057685",
+ "over": "1.2.24",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "a9fe3b111dd3752d532f0bfc83ede8ce191e8fbffe4a178d29a36925ca9af1e4"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "f58f60c3497055d45252b25f3f898ea70bfb67afeafe23ce978307965b0bfed9"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "8a8a004b7fe838a15a85aa5910591a2d45ba5206546c8731e5f819548cb1049f"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "13ea29c856b2baccf9087587a9bceac4b9564f12570cba1331989a20cac371ec"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "77d4667ffba9d7e45d0bceb395f18cb2364db86afd56637b7e3d24fc7ddbfb4b"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "6dc29f370ba1c664983cc71f2ecefd55c67091e62e003d7bba94fa027f42425d"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "e0b8548ffe74a8ed29b9c4106cc57a8f00dfbffe71cf649010ac4c8584b62b04"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "04d8f2a9732c5a2b16431023d2e7e4a5fcefeb7a88a511e8b1eb1ae51a6ff005"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "7e2dae6a65066dc3b3d08bcf820fc27de487387d1f1c8cd11406e1dea02cd6fa"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "c9b71a34c60f052c08ad136d5dddc3b182d48f27985270bc1a397bc94647ae29"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "0e4dea74ac4686fcd5452ce47c9adadce57bf954fa7bdc80c2f2717bcb4964c8"
+  }
+ ],
+ "delete": [],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "b604ac03018d08f5cc6823008514b8c2f117611e4ed631f94c14d0c91e64042d"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "796eda9152fd046bbf5a6adc54db25abeaa358ea0affbbff07c4dc102a1eb95b"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "743a4b28d6428095c889f0e61c4859a57d83a1dad389dd416c3596c5b88602fe"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "8d50326eaa9f78874acd01c1b2f28a6656e2d1ba47215228dae29a967b2fbd34"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "2fbf9cd8a22c453b619453ca89d54fbf8755c9ef3b5df02724d3aeabd89cd439"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "b118fac0cee080cd6b5451e0e2991cf46b01051a363611d5c1c2bd74f252ea0f"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "c7bf5e273947db42af4c9a2fb65e3e86f52b6a7fe9b368209d08779b29cc8759"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "f6cb825e9502fe5dda11b975b67be0e9832e2729c83ff31c8540e86605772f3f"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "8a447e6f5e1c19d5fd1e2522a1f6b8d024e86458fa434dd3de9bb5d1a350f036"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "bece91d8d372f457c60519ae3060a157dcaebef959a7904a4fb0a7656d30885f"
+  }
+ ]
+}

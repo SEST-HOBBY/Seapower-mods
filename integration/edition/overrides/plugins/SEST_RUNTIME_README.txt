@@ -1,3 +1,21 @@
+MNO 1.2.25 | WHAT CHANGED (Runtime 1.36.0)
+Global Command Operations, a calmer war: press Pace on the first page until it says Calm, then
+start a new game. The clock stops for ships against ships, carriers, landings and large air
+battles; your commanders settle the small contacts and may lose aircraft, but never knowingly a
+ship. One summary a day, one HQ order at a time, the enemy's large attacks further apart. A
+Career that starts with a task force begins with a task group of two or three forces. Campaigns
+already begun keep their pace until you change it on F11, Situation (WorldCalm=0 takes the
+choice away).
+F11, Situation: up to three fights that may come next, from what your side knows. Take one, also
+outside your command, or leave it to its commander.
+Battles in a calm campaign hold about 15 ships and aircraft a side and have an aim: escort a
+convoy, win a surface action, break a raid or a submarine barrier (WorldBattleShapes=0 turns
+this off).
+F11, Space: each side has the satellites and ground stations of its countries for 2028. What they see
+reaches you by rank. You may ask for a look at a place, jam the enemy's, strike his stations, launch
+new ones, and shoot satellites down once the war has escalated. Running campaigns get them too
+(WorldSpace=0 brings back Dynamic Campaign Mod's one satellite a side).
+
 MNO 1.2.24 | WHAT CHANGED (Runtime 1.35.0)
 A strike's missiles in your battles: missiles on the campaign map whose way to their target
 passes a battle you fight (within 120 nm of it) fly through that battle as real missiles, yours
