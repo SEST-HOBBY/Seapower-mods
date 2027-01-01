@@ -64,7 +64,7 @@ Not seen in the game: the P-8A patrol loadouts in GCO, the other Generated Force
 
 ## Hotfix 1
 
-State: **built and seen in the game, not published.** It waits for the owner's answer.
+State: **published 1 January 2027, 11:38 UTC**, uploaded by the owner through the game from the checked copy (7,574 files); Steam lists 938.668 MB. The entry went up without its change note; `STEAM-CHANGE-NOTE-HOTFIX-1.txt` and the Known issues line are still to be pasted on the pages.
 
 At 10:01 UTC on 1 January Steam brought an update of Turkish Navy Mod (3865216392) with new destroyers, and the game stopped on its loading screen: "The unit catalog contains 4040 classes, but classification supports at most 4032". The load order on the PC was the standard 249 entries without extras, so everyone with the full list is affected. Both game builds have the limit (`UnitMetadataProvider`, `ClassInfoUtils.BitCapacity`). It counts every unit file (3,459 that day) and one class per named loadout of a warship with several.
 
@@ -86,4 +86,11 @@ Seen in the game, 10:24 to 10:55 UTC (beta 261216b, Keel 0.10.0, 249 entries):
 - The plugin alone after a good start, 4,040 classes: "3459 unit files, limit 4032: the last 2 warships ...", main menu.
 - The 20 final files together, after a good start: main menu, and no line from the guard, so the list fits by itself.
 - MNO Gallery opened from the main menu, then EXIT with the browser open (it had been open before): Steam went back to Play.
+
+Fixes of 1.2.23 and 1.2.24 seen in the game the same day, 10:52 to 11:13 UTC, with the hotfix in:
+
+- **Pallets:** a C-17A let 18 AGM-158C-3 out of two boxes. With four hostile ships identified near the one aimed at, both boxes shared over the four, and all four sank. With the other three not identified yet, all 18 went for the ship aimed at, as designed.
+- **GBU-31:** an F-15EX (Quicksink) dropped its four at a ship from 20,000 ft and sank it.
+- **P-8A patrols:** ten GCO hours from a save of before the fix: 27 P-8A flights prepared since carry ASW, none is empty. Two flights from before the fix still are.
+- **Citation:** "Open the citation" opens in front of the Service Record.
 
