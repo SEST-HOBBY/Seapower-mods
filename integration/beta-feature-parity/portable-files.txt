@@ -38,6 +38,7 @@ IcebergField.cs
 IniSaveRules.cs
 InventoryLedger.cs
 LandWarRules.cs
+LauncherShareRules.cs
 LoadOrderOfferRules.cs
 LoadoutMergeRules.cs
 LocalWeatherPolicy.cs
@@ -48,10 +49,12 @@ MissionEndRules.cs
 MissionStormRules.cs
 MissionWeatherMapRules.cs
 MissionWeatherRules.cs
+OwnAirLoadsRules.cs
 PalletStrikesRules.cs
 PlacedWeatherRules.cs
 Policy.cs
 RegionalWatch.cs
+SavedLoadoutsRules.cs
 SeaIceMapRules.cs
 SeaIceModel.cs
 SeaIceRules.cs

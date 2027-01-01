@@ -779,6 +779,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// for it, not only the highest mod's list (LoadoutMerge.cs,
 			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
 			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
+			// Default on (owner, 1 Jan 2027: saved and swappable loadouts for
+			// ships and aircraft, in GCO, the campaigns, scenarios and the
+			// mission editor). LauncherShare=0 leaves launchers of one kind
+			// under several names apart, as the game has them (LauncherShare.cs);
+			// SavedLoadouts=0 takes the saved ship loadouts out of the stores
+			// editors (SavedLoadouts.cs); OwnAircraftLoadouts=0 takes the
+			// player's own aircraft loadouts out (OwnAirLoads.cs). Each binds on
+			// its own and never throws.
+			if (Policy.TextOption(lines, "LauncherShare", "1") == "1") LauncherShare.Start(assembly);
+			if (Policy.TextOption(lines, "SavedLoadouts", "1") == "1") SavedLoadouts.Start();
+			if (Policy.TextOption(lines, "OwnAircraftLoadouts", "1") == "1") OwnAirLoads.Start(assembly);
 			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
 			// campaign's task force planner and in battle): R.A.T.S. Topographic
 			// Map also draws on the planning maps (campaign Task Force map, DCM's

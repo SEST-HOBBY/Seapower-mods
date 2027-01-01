@@ -868,6 +868,18 @@ flight's battle is DCM's file byte for byte. Rearming stays DCM's, after landing
 with its time and from the base's stock. `FlightStores=0` leaves it out
 (`tests/FlightStoresTests.cs`).
 
+`runtime/LauncherShare.cs` (table and rules in `LauncherShareRules.cs`) lets vertical
+launchers that are one launcher under several names take each other's missiles. It widens
+the one list every stores editor asks, keeps guided missiles to ships with the fire control,
+pools a ship's only launcher of a kind, and in the battle lends a swapped cell the sensors
+of a launcher that carries that kind as built. `runtime/SavedLoadouts.cs` adds the line of
+saved ship loadouts to the game's stores editor (mission editor, Task Force campaigns) and
+DCM's; `runtime/OwnAirLoads.cs` and `OwnAirLoadsView.cs` make a player's own aircraft
+loadout one more loadout in the game's memory of the aircraft's file, so that everything
+that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the screen.
+`LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
+(`tests/LoadoutFlexTests.cs`).
+
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
 file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the

@@ -28,6 +28,14 @@ Missiles still in their pallet or box stay on the campaign map until they are le
 Aircraft that have fired come into your next battle with the weapons they have left, yours and
 the enemy's, instead of a whole new loadout. They rearm after landing, from the base's stock
 (FlightStores=0 turns this off).
+Loadouts you can swap and save. Ships: vertical launchers that are one launcher under several
+names take each other's missiles, where the ship has the fire control (LauncherShare=0 turns
+this off). Above the launchers in the mission editor, in Task Force campaigns and in Global
+Command Operations stands a line to save a ship's loadout under a name and to load it again,
+for sister classes too (SavedLoadouts=0). Aircraft: the button "Own..." beside the list of
+loadouts on a flight deck, in the mission editor and in Global Command Operations makes a
+loadout of your own from what that aircraft already hangs at each place (OwnAircraftLoadouts=0).
+Deleted ones stay known to your saves.
 Global Command Operations, base access: a Career that begins at an air base, at a naval
 base or in a submarine has its allies' bases closed. Host nations near you ask for help
 first; each job done opens a base to you or puts it under your command. A damaged group or
