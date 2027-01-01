@@ -474,15 +474,19 @@ internal static class WorldSpace
     private static void Digest(object state, DateTime at)
     {
         if (at < day.Told || at < day.Warned) { day.Told = day.Warned = at; }
+        // A calm campaign has both in its daily summary (CalmRules.cs).
+        var calm = WorldCalm.Calm(state);
         if (at >= day.Told.AddHours(DigestHours))
         {
             // Nothing new is no message.
-            if (day.New > 0) Tell(state, "Satellites, last " + DigestHours.ToString("0") + " hours: " + (day.New == 1 ? "one group located that we had lost or not seen before" : day.New + " groups located that we had lost or not seen before") + ", the latest at " + day.Newest + ".", contactKindMessage, notice);
+            if (day.New > 0 && calm != null) calm.Count("located", day.New);
+            else if (day.New > 0) Tell(state, "Satellites, last " + DigestHours.ToString("0") + " hours: " + (day.New == 1 ? "one group located that we had lost or not seen before" : day.New + " groups located that we had lost or not seen before") + ", the latest at " + day.Newest + ".", contactKindMessage, notice);
             day.Told = at; day.New = day.Found = day.Passed = 0;
         }
         if (at >= day.Warned.AddHours(WarnHours))
         {
-            if (day.Under > 0) Tell(state, "Enemy satellites looked at our forces at sea " + (day.Under == 1 ? "once" : day.Under + " times") + " in the last " + WarnHours.ToString("0") + " hours.", contactKindMessage, routine);
+            if (day.Under > 0 && calm != null) calm.Count("looked at", day.Under);
+            else if (day.Under > 0) Tell(state, "Enemy satellites looked at our forces at sea " + (day.Under == 1 ? "once" : day.Under + " times") + " in the last " + WarnHours.ToString("0") + " hours.", contactKindMessage, routine);
             day.Warned = at; day.Under = 0;
         }
     }

@@ -197,7 +197,7 @@ static class WorldCalmTests
     static object Surface(object state) => Each(Get(state, "TaskForces")).First(f => (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && !Each(Get(f, "Ships")).Any(h => Sub((string)Get(h, "UnitIni"))));
     static object Play(object state) => Get(Call(R("WorldScore"), "ScoreOf", state), "Calm");
     static DateTime Now(object state) => (DateTime)Get(state, "Now");
-    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
+    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
     static string Player(object state) => (string)Get(state, "PlayerSideId");
     static string Enemy(object state) => Player(state) == "blue" ? "red" : "blue";
 
@@ -358,6 +358,22 @@ static class WorldCalmTests
         Check(lines.Any(l => System.Text.RegularExpressions.Regex.IsMatch(l, "^Against: 4 ships \\| 1[0-9][0-9] nm away, last seen 2 hours ago")) && !lines.Any(l => l.Contains("8 ships")), "the board shows what is known, and no more");
         string signed = (string)Call(R("SituationPage"), "Signature", state);
         arrows["This fight is"](1); Draw(sim, state); Check(shown["This fight is"] == "yours" && (string)Call(R("SituationPage"), "Signature", state) != signed, "taken with one press");
+        // With the satellites: a look at him from here, out of the same looks as on the Space page.
+        object space = Call(R("WorldSpace"), "War", state);
+        Check(lines.Any(l => l.StartsWith("Our satellites over the sea | good")) && lines.Any(l => l.StartsWith("The enemy's | good | he knows where our ships are")), "who can see whom");
+        Check(shown["Satellite look"].StartsWith("2 looks left today"), "a task group's commander has two looks a day");
+        arrows["Satellite look"](-1); Check(((IList)Get(space, "Asks")).Count == 0, "the left arrow orders nothing");
+        string before = (string)Call(R("SituationPage"), "Signature", state);
+        arrows["Satellite look"](1); Draw(sim, state);
+        object ask = Each(Get(space, "Asks")).Single();
+        Check((string)Get(ask, "Place") == "c:" + Get(seen, "Id") && Math.Abs((double)Get(ask, "Lat") - (a + 2.5)) < 1e-6 && lines.Any(l => l.StartsWith("Satellite pictures of them on ")) && (string)Call(R("SituationPage"), "Signature", state) != before, "a look at the place he was last seen");
+        object watch = R("WorldSpace").GetField("day", All).GetValue(null);
+        void Found() { Set(watch, "Told", Now(state).AddHours(-7)); Set(watch, "Warned", Now(state).AddHours(-13)); Set(watch, "New", 3); Set(watch, "Under", 2); Set(watch, "Newest", "06:00"); R("WorldSpace").GetMethod("Digest", All).Invoke(null, new object[] { state, Now(state) }); }
+        if (watch == null) { watch = New(R("WorldSpace").GetField("day", All).FieldType); R("WorldSpace").GetField("day", All).SetValue(null, watch); }
+        int Told() => Each(messages()).Count(m => ((string)Get(m, "Text")).Contains("atellites"));
+        int had = Told(); Found();
+        Check(Told() == had && ((string)Call(p, "Summary")).Contains("Satellites located 3 groups that we had lost or not seen before. Enemy satellites looked at our forces at sea 2 times."), "what satellites find is in the daily summary");
+        Set(p, "Calm", false); Found(); Check(Told() == had + 2, "as now: their own messages"); Set(p, "Calm", true); Runs();
         arrows["Pace"](1); Draw(sim, state); Check(shown["Pace"] == "As now" && !(bool)Get(p, "Calm"), "the pace can be changed"); arrows["Pace"](1);
         ((IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts")).Clear(); Draw(sim, state); Check(!arrows.ContainsKey("This fight is"), "an empty board");
 
@@ -500,7 +516,7 @@ static class WorldCalmTests
             Console.WriteLine("World calm: " + checks + " rule checks passed; this older Dynamic Campaign Mod is not run.");
             return;
         }
-        Call(R("WorldScore"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm);
+        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm);
         Check((bool)R("WorldCalm").GetProperty("Running", All).GetValue(null, null) && (bool)R("WorldBattleSize").GetProperty("Running", All).GetValue(null, null), "both installed"); Runs();
         definition = Call(T("Core.Data.CampaignDefinition"), "Load", file);
         object map = Call(T("Core.Geo.Heightmap"), "Made", Get(definition, "bounds"), (Func<double, double, short>)((a, o) => -2000));

@@ -144,7 +144,7 @@ internal static class WorldCalm
     internal static DateTime Now(object state) => (DateTime)now.GetValue(state);
 
     internal static CalmPlay Play(object state) => !Running || state == null || !WorldNuclear.InWorld(state) || WorldNuclear.InTutorial(state) ? null : WorldScore.ScoreOf(state)?.Calm;
-    private static CalmPlay Calm(object state) => Play(state) is CalmPlay p && p.Calm ? p : null;
+    internal static CalmPlay Calm(object state) => Play(state) is CalmPlay p && p.Calm ? p : null;
 
     // ---- GCO's first page ------------------------------------------------------
 
@@ -179,6 +179,7 @@ internal static class WorldCalm
         Api.Log("GCO calm pace: a new campaign begins with it");
     }
 
+    internal static double[] Spot(object point) => new[] { (double)positionLat.GetValue(point), (double)positionLon.GetValue(point) };
     internal static double Miles(object a, object b) => WorldScore.Miles((double)positionLat.GetValue(a), (double)positionLon.GetValue(a), (double)positionLat.GetValue(b), (double)positionLon.GetValue(b));
 
     // Postfix on CareerStarts.Apply(sim, start, nation, pick): null = the Career has begun.

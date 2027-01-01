@@ -1268,6 +1268,11 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
   DCM's own promotion paper. Submarine, air base and naval base starts do not change.
 - **The board.** F11, Situation: three coming fights at most, from the side's own
   contact reports (none older than 12 hours), never from what only the game knows.
+- **In line with the satellites.** The board says how well each side's satellites see
+  the sea and whether the enemy knows where our ships are, and orders a satellite look
+  at a coming fight, out of the same looks a day by rank as F11, Space. In a calm
+  campaign what satellites find goes into the morning summary instead of messages of
+  its own. With `WorldSpace=0` the board has none of this.
 - **Battles.** In "Compact" campaigns about 15 ships and aircraft a side join, one
   carrier group and one airfield each; whoever is in contact always does. Four kinds
   get an objective and a briefing line: convoy escort, surface action, raid on a base,
