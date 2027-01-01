@@ -203,7 +203,7 @@ static class WorldCalmTests
     static object Surface(object state) => Each(Get(state, "TaskForces")).First(f => (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && !Each(Get(f, "Ships")).Any(h => Sub((string)Get(h, "UnitIni"))));
     static object Play(object state) => Get(Call(R("WorldScore"), "ScoreOf", state), "Calm");
     static DateTime Now(object state) => (DateTime)Get(state, "Now");
-    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace", "WorldZones" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
+    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace", "WorldZones", "WorldSkip" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
     static string Player(object state) => (string)Get(state, "PlayerSideId");
     static string Enemy(object state) => Player(state) == "blue" ? "red" : "blue";
 
@@ -675,6 +675,73 @@ static class WorldCalmTests
         }
     }
 
+    // ---- Forward a day (WorldSkip.cs) -------------------------------------------------
+
+    static int saved;
+    static void Saved(string name, bool a, bool b, bool c) { saved++; Check(name.StartsWith("Autosave before going forward a day"), name); }
+    static object run; static string refuse; static object skipped;
+    static string Go<K>(K target, DateTime? until, int operation)
+    {
+        if (refuse != null) return refuse;
+        object options = New(T("Game.Session.ModOptions"));
+        var a = new object[] { skipped, Call(options, "FastForwardStops"), target, until, operation, null };
+        run = T("Core.Sim.FastForward").GetMethod("Start", All).Invoke(null, a);
+        return (string)a[5];
+    }
+
+    static void Skip()
+    {
+        var skip = R("WorldSkip"); Check((bool)skip.GetProperty("Running", All).GetValue(null, null), "forward a day is installed");
+        object state = Theatre(out object sim); skipped = sim; var at = Now(state);
+        skip.GetField("autosave", All).SetValue(null, typeof(WorldCalmTests).GetMethod("Saved", All)); // DCM's own needs the game
+        Type target = T("Core.Sim.FastForwardTarget"), stop = T("Core.State.FastForwardStop"), menuType = T("UI.TopBar.FastForwardMenuViewModel");
+        var go = Delegate.CreateDelegate(typeof(Func<,,,>).MakeGenericType(target, typeof(DateTime?), typeof(int), typeof(string)), typeof(WorldCalmTests).GetMethod("Go", All).MakeGenericMethod(target));
+        T("Game.Session.ModOptions").GetField("_current", All).SetValue(null, New(T("Game.Session.ModOptions"))); // its file is in the game's folder
+        object menu = menuType.GetConstructors(All).Single().Invoke(new[] { sim, go });
+        DateTime? Left() => (DateTime?)Call(skip, "Unfinished", state);
+        void Press(bool on) => Call(skip, "Run", menu, on);
+        object Kind(string name) => Enum.Parse(stop, name);
+        void End(string why) => T("Core.Sim.FastForward").GetMethod("End", All).Invoke(run, new object[] { Kind(why), why, null, 0, null });
+        bool Runs2() => (bool)Get(run, "Running");
+        object Offered(string type, string kindField, string kind, string list, double hours)
+        {
+            object o = New(T("Core.State." + type)); Set(o, "SideId", "blue"); Set(o, "Offered", Now(state)); Set(o, "OfferLapses", Now(state).AddHours(hours));
+            Set(o, "Status", Enum.Parse(T("Core.State.OrderStatus"), "Offered")); Set(o, kindField, Enum.Parse(Field(o, kindField).FieldType, kind)); ((IList)Get(state, list)).Add(o); return o;
+        }
+        DateTime Lapses(object o) => (DateTime)Get(o, "OfferLapses");
+
+        refuse = "A contact waits for you: settle it first."; Press(false);
+        Check((string)Get(menu, "Refusal") == refuse && Left() == null && saved == 0, "DCM's refusal is shown, and nothing begins");
+        refuse = null;
+        object early = Offered("AdmiraltyOrder", "Kind", "HuntSubmarine", "AdmiraltyOrders", 12); Press(false);
+        Check(Get(menu, "Refusal") == null && run != null && (DateTime?)Get(run, "Until") == at.AddHours(24) && saved == 1 && Left() == at.AddHours(24), "the same hour tomorrow, with an autosave");
+        Check(Lapses(early) == at.AddHours(36), "an offer already made is still open then");
+        ((IList)Get(state, "AdmiraltyOrders")).Remove(early);
+
+        Call(run, "Run", 1e9, null, 3); Check(Runs2() && Now(state) == at.AddMinutes(3), "DCM's own run, a minute a step");
+        End("AdmiraltyOffer"); Check(Runs2(), "an offer does not stop it");
+        object hunt = Offered("AdmiraltyOrder", "Kind", "HuntSubmarine", "AdmiraltyOrders", 12), raid = Offered("AdmiraltyOperation", "Template", "ConvoyRun", "Operations", 12), other = Offered("AdmiraltyOrder", "Kind", "HuntSubmarine", "AdmiraltyOrders", 12);
+        Set(other, "SideId", "red"); End("AdmiraltyOffer");
+        Check(Runs2() && Lapses(hunt) == at.AddHours(36) && Lapses(raid) == at.AddHours(36) && Lapses(other) == at.AddMinutes(3).AddHours(12), "the offers wait for the player, the enemy's are left alone");
+        object stops = Get(run, "_stops"), plain = Call(New(T("Game.Session.ModOptions")), "FastForwardStops");
+        foreach (object k in Enum.GetValues(stop))
+            Check((bool)Call(stops, "Stops", k) == ((bool)Call(plain, "Stops", k) && k.ToString() != "Award" && k.ToString() != "News"), "what stops it: " + k);
+        Check((bool)Call(plain, "Stops", Kind("Award")), "DCM's own fast-forward is as it was");
+        object defend = Offered("AdmiraltyOrder", "Kind", "DefendBase", "AdmiraltyOrders", 12); End("AdmiraltyOffer");
+        Check(!Runs2() && Lapses(defend) == at.AddMinutes(3).AddHours(12), "a base to defend cannot wait");
+        ((IList)Get(state, "AdmiraltyOrders")).Remove(defend);
+        Check(Left() == at.AddHours(24), "the rest of the day is offered"); Press(true);
+        Check(Runs2() && (DateTime?)Get(run, "Until") == at.AddHours(24) && saved == 1, "go on to the same hour, without another autosave");
+        object rescue = Offered("AdmiraltyOrder", "Kind", "HuntSubmarine", "AdmiraltyOrders", 5); End("AdmiraltyOffer"); Check(!Runs2() && Lapses(rescue) < at.AddHours(6), "nor can an offer with little time");
+        foreach (string list in new[] { "AdmiraltyOrders", "Operations" }) foreach (object o in new[] { hunt, raid, other, rescue }) if (((IList)Get(state, list)).GetType().GetGenericArguments()[0] == o.GetType()) ((IList)Get(state, list)).Remove(o);
+        Press(true); End("BaseLost"); Check(!Runs2() && Left() == at.AddHours(24), "a lost base stops it");
+        // DCM's own run: every offer stops it.
+        Go(Enum.Parse(target, "Date"), at.AddHours(24), 0); Offered("AdmiraltyOrder", "Kind", "HuntSubmarine", "AdmiraltyOrders", 12); End("AdmiraltyOffer"); Check(!Runs2(), "DCM's own fast-forward stops for an offer");
+        var was = Now(state); Set(state, "Now", at.AddHours(24)); Check(Left() == null, "nothing to go on to once the hour has come"); Set(state, "Now", was);
+        object elsewhere = Theatre(out object _); Check(Call(skip, "Unfinished", elsewhere) == null, "nor in another campaign");
+        Check((bool)skip.GetProperty("Running", All).GetValue(null, null), "without a fault"); Runs();
+    }
+
     static void FirstPage()
     {
         object gco = definition;
@@ -704,7 +771,7 @@ static class WorldCalmTests
             Console.WriteLine("World calm: " + checks + " rule checks passed; this older Dynamic Campaign Mod is not run.");
             return;
         }
-        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm);
+        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm); Call(R("WorldSkip"), "Install", dcm);
         Check((bool)R("WorldCalm").GetProperty("Running", All).GetValue(null, null) && (bool)R("WorldBattleSize").GetProperty("Running", All).GetValue(null, null), "both installed"); Runs();
         definition = Call(T("Core.Data.CampaignDefinition"), "Load", file);
         object map = Call(T("Core.Geo.Heightmap"), "Made", Get(definition, "bounds"), (Func<double, double, short>)((a, o) => -2000));
@@ -712,7 +779,7 @@ static class WorldCalmTests
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
         if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
-        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); War();
+        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Skip(); War();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
 }
