@@ -34,24 +34,112 @@
    "sha256": "0d450729934b96c1b1a8e3734823b0e56afb4e7fe83e47879a5054b55f8d6f82"
   },
   {
+   "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
+   "sha256": "c1272f6d965b9edaee17551f0014a22e39a57b18a7459dd48374be9bd13d6751"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Convoy escort.ini",
+   "sha256": "58063293388878ae4caeae591ad408a42c037d723cab27d075e8014c3ce908dc"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Submarine barrier.ini",
+   "sha256": "57666789077bc3663ad524669076ef8d439431e53b4e1d61b26d848fcbcdeb99"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Surface action.ini",
+   "sha256": "519d2c2904224174407d233ebb7fe83ffd6c90d362e9d47e27b9188654bf2e9b"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Air raid.ini",
+   "sha256": "ed1440d797658001f03280ea8c7f8fa6cd8f502ace32c4c08e37025d814cde3d"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Convoy escort.ini",
+   "sha256": "664f48b25b521dc75eb3c424697170df8b5e1b3016558b3ee41b0f12009c10c1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Submarine barrier.ini",
+   "sha256": "26331183302678a12ec2038764b43cd42a4c36df02ac22910f8967f6a9b72efc"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Surface action.ini",
+   "sha256": "06c46c7b6e2ef9c5fc2a2c69dd67dd587dd4dec263af1036202243ef6b33c920"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Air raid.ini",
+   "sha256": "4b1dd947079ed69a7b9481db7d5f038b1a42afb3372f4dad9794d0fe1491e39f"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Convoy escort.ini",
+   "sha256": "56999415a415789255a2d47451d6f9eb6e88ff095aac8a263d0304c0449ebe58"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Submarine barrier.ini",
+   "sha256": "6a0d5d77969a415737f7560b776403ef8c2341c0ee214c522b244781c56521a6"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Surface action.ini",
+   "sha256": "7f35b6e817101f800de2b273be8f4283abe63ea4cf3f1d437e91aeaf032e0cdc"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Air raid.ini",
+   "sha256": "e679bd7f2c5d58a3551f96116fa02e085b168bc42978e9b9e93d4ad36f603ac8"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Convoy escort.ini",
+   "sha256": "76fa976a24b1be6c3b552f7490c997077567836665fa03bc10e417dcf3c293b3"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Submarine barrier.ini",
+   "sha256": "d878f942abcfe8d6f2b496802228181f948b386c36500b3dee99d2a9be156cb9"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Surface action.ini",
+   "sha256": "09b2a301a343105abc7f9f870f9771b774c60b750bb9ed5340d3b0702c9f6a54"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Convoy escort.ini",
+   "sha256": "42ffb59c2ce4c4a263c1530fb97a6fd84768e39b1e5f5223fbbfeaec3efe42ba"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Surface action.ini",
+   "sha256": "d04e79218d99cdead40262d4368adb29b4f9b5e920ac055e299b28fee399ede1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Air raid.ini",
+   "sha256": "abcdf5f8bc72eaeffa5d6ac887a159beeacaef5f4e357c80852dc2c71d6f89f1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Convoy escort.ini",
+   "sha256": "3449b26bd47191a6810df49df8878cfffe6dcd8f55242a7d0851d688888ded2a"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Submarine barrier.ini",
+   "sha256": "df1ae60cd3102c9dae2638f1b993f4f9225b8114994f14d49f086633799093e5"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Surface action.ini",
+   "sha256": "c1a653f862ea96c255551ac996c7a8973be0bd3be20eda0a379a13c66358e7a7"
+  },
+  {
    "path": "plugins/README.txt",
    "sha256": "b118fac0cee080cd6b5451e0e2991cf46b01051a363611d5c1c2bd74f252ea0f"
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "fac0402667df909245aac87c4d601bcc45d0efe0cdfb49c7d4248d398409830f"
+   "sha256": "3b164873fec28b6230481163ce17a15611720d0f331eb56f309db2a6908533a0"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "501dcc548f06b3a0005fc86bb708d792557fa7e3f93a3b331ab46239d7a86614"
+   "sha256": "9c980667bc047acfd35ffe32a3a8b3551b0688a61de13eb35d4737b56bf8025a"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "89a9f0b8f0cc6d731bc1a060d93c3adb0347085e24473dcb1171257eab9ae3b1"
+   "sha256": "2ab035a12eb1bf02726b04d6dc877cbee7d7e8f81dd85c1ebd4d824213027f9b"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "6a83983c54a6fb69966a62f820e8960c17fb0e9b7bfc0023726ab733e44efc36"
+   "sha256": "8a447e6f5e1c19d5fd1e2522a1f6b8d024e86458fa434dd3de9bb5d1a350f036"
   },
   {
    "path": "plugins/sest_runtime.ini",
@@ -83,6 +171,94 @@
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
    "sha256": "0287e56008259250e5d3c66be0a481cf766740c29945fe7a18b9f107b27d5893"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
+   "sha256": "e9edc660dc180d6740b1afae38d46aaeea89294bcc7205b930c50a9240cc12fa"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Convoy escort.ini",
+   "sha256": "79c9b73379779a895398d60b580e1e8b74b7cffd027e4277be0e56eb297b1d91"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Submarine barrier.ini",
+   "sha256": "f0f113a086e9a1c5b168610b2943f00fe40fd2a8315c15227e7e6b6d52129eb5"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Surface action.ini",
+   "sha256": "3ea86ba52801b5de5cb652bdbdd52d8fd5018dc867006f6907249c7b963371ef"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Air raid.ini",
+   "sha256": "61134bf01004f7acd2c6cf865e5185a951a4862232bd16ed335f3749279df939"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Convoy escort.ini",
+   "sha256": "22a8b6ca9fea35cbc2fd6fbaab98a48aed8db66cdf9bc39ce04c38935a683a5a"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Submarine barrier.ini",
+   "sha256": "56cdf52bd2b07b182220e7cbf1702cba6fcc61726adbda3102e78cac12fc36d7"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Surface action.ini",
+   "sha256": "424fc489484306d8d2a103f95d77de0edcaa092fe431bd5aa1035a555af26cab"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Air raid.ini",
+   "sha256": "4709674fafa03ae93d735b3507b59c896aceed2bb50106bb5d9d4fc9649ac92b"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Convoy escort.ini",
+   "sha256": "2c3857d1c1a70fe27e16470c5a8694c56f3e5ed356b514e91c2dc964dfffb11d"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Submarine barrier.ini",
+   "sha256": "f183ce00358059b56a6c2d08d586c7e768ae83b9864fcefbcbc8f0e198f11870"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Surface action.ini",
+   "sha256": "220e9bb3237db01d1cea8ea92df01cc2f59e58b2c5b33865ff6c1ebe63fd4c88"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Air raid.ini",
+   "sha256": "1579cacee8fa1c84d52e83d572c8c1f8d201ce163f1c7a195862aa60a1876792"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Convoy escort.ini",
+   "sha256": "44e46dfe97990de351437fd2bc383d2201a00d12d7b7c5a61e1de39f892a97f0"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Submarine barrier.ini",
+   "sha256": "29a135000f1722731b144d63c38f7e06a576a03346238c85c9a76e5b617d70c1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Surface action.ini",
+   "sha256": "950530cd8f159583c8efbe2b73f6c48a6656967bd6068e19cf54d31133799efa"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Convoy escort.ini",
+   "sha256": "e86dbba9457ceff50f47d0402df835ef97f2e5b826dd5b1c5c9eae7ad9a4c316"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Surface action.ini",
+   "sha256": "1432da079a713db9fbd02071b29a7762aaa092dc2a876b6354189785e4fd234f"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Air raid.ini",
+   "sha256": "6ee8cd7be338fc78f6ee5255f527f6571867c430b50826a352601b0d2b200274"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Convoy escort.ini",
+   "sha256": "7f8a4b3604fdb927f91b949228231b763ce374797119af766628946cf09a323e"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Submarine barrier.ini",
+   "sha256": "d34f16de188a31c04482039bbc39e8a933539385a7c8d7327cd24c68144979d0"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Surface action.ini",
+   "sha256": "06c54714b05b9ecb4a66088ce16e64306e919ba63d615a08c1fac6638f6aef42"
   },
   {
    "path": "plugins/README.txt",

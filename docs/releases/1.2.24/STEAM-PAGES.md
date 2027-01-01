@@ -80,6 +80,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [*][b]GCO, strikes in battles:[/b] new. Tell us if the game stops for a moment when the missiles appear, or if they fly past their target. A strike that hits a base inside a battle does no runway or stock damage beyond the units it destroys. Turn it off with BattleSalvos=0 in plugins\sest_runtime.ini.
     [*][b]GCO, aircraft that have fired:[/b] a battle already loaded, or saved from inside, keeps the weapons it had. The next one is right.
     [*][b]GCO Career, base access:[/b] new, and only in Careers started with 1.2.24 or later. Tell us if the first jobs are too long or too easy. WorldBaseAccess=0 opens every base.
+    [*][b]MNO Generated Forces:[/b] all 22 missions have new unit lists. If a unit looks wrong or is missing, tell us the mission and the unit.
     [*][b]GCO Career, naval base starts:[/b] the start page lists them as task forces.
     [/list]
 

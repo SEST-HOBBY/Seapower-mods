@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (13, 1, 0, 7553, 7554)  # files written, new among them, removed, the 1.2.23 item, the 1.2.24 item
+COUNTS = (35, 1, 0, 7553, 7554)  # files written, new among them, removed, the 1.2.23 item, the 1.2.24 item
 before = load(ROOT / "docs/releases/1.2.23")
 older_1222 = load(ROOT / "docs/releases/1.2.22")
 older_1221 = load(ROOT / "docs/releases/1.2.21")
@@ -185,6 +185,15 @@ class UpdateTests(unittest.TestCase):
             self.assertEqual(len(moves), 16, name)
             for move in moves:
                 self.assertIn(f"[{move}]", lids)
+
+    def test_the_generated_forces_missions_are_todays(self):
+        # They are not in the combined pack, so from 1.2.6 to 1.2.23 no update carried their changes.
+        item, folder = rebuild.expected(), ROOT / "integration/generated-forces"
+        missions = sorted((folder / "missions").rglob("*.ini"))
+        self.assertEqual(len(missions), 23)
+        for path in missions:
+            name = path.relative_to(folder).as_posix()
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), item[name], name)
 
     def test_the_naval_base_starts_are_in(self):
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))

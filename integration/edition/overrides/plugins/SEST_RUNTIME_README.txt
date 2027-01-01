@@ -16,6 +16,8 @@ first; each job done opens a base to you or puts it under your command. A damage
 one short of fuel may always enter port. Careers already begun are not changed
 (WorldBaseAccess=0 leaves every base open).
 New Career starts at eight naval bases; the start page lists them as task forces.
+MNO Generated Forces: the four Luzon Strait missions draw Republic of China Armed Forces' Kang Ding
+frigates instead of the poorer older model, and all 22 missions draw from the units of today's mods.
 Decoy launchers (Nulka) on Hobart, Anzac, Canberra and the modern US destroyers and cruisers open
 their lids again. The file for it came with a pack that left the Workshop.
 Fixed: in a saved game with the Construction Extension on, the score and results MNO keeps for

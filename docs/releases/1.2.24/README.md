@@ -13,6 +13,8 @@ Never publish this folder, the update files or the development tree as a whole W
 | Campaign strikes fly through battles fought on their way | PR 196 |
 | Aircraft that have fired come into a battle with what they have left | PR 198 |
 | Base access as a goal of air base, naval base and submarine Careers; eight naval base starts (71 starts) | PR 200 |
+| The Luzon Strait missions of MNO Generated Forces draw Republic of China Armed Forces' Kang Ding class | commit 4be403b5 (PR 194's branch) |
+| All 22 Generated Forces missions as the builder writes them today. The published ones were still those of 1.2.5: they are not in `integration/dist`, so no later update noticed they had changed | this branch |
 | Missiles still in their pallet or box stay on the campaign map (196 and the pallet handling together) | this branch |
 | The GCO score is read from a save in which the Construction Extension's own part follows it | this branch |
 | `animations/eu_nulka_hatches.ini`: lids of the Nulka launchers, made from Euromod - Main Pack's file. It was only in the Anchorchain pack that left in 1.2.23. Without it the game logs an error for each such ship and launches through closed lids; nothing else depends on it (read in the game's code) | this branch |

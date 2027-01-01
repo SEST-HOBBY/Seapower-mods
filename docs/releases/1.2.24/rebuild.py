@@ -16,6 +16,7 @@ Where a file's bytes come from:
   the three plugins     BUILT_PLUGINS, the output of integration/mno-loader/build-keel-mods.sh
   update/               the plugin list, worked out on the published one
   the edition's texts   integration/edition/overrides
+  missions/             integration/generated-forces
   everything else       integration/dist/SEST_Integration, the builders' output
 
 --check needs no plugins: it checks every other file, the manifest and that
@@ -87,7 +88,8 @@ def payload(name, plugins=None):
     """The bytes of one update file, or None for a plugin when no built folder is given."""
     if Path(name).name in PLUGINS:
         return None if plugins is None else (plugins / Path(name).name).read_bytes()
-    for folder in (HERE / 'update', ROOT / 'integration/edition/overrides', ROOT / 'integration/dist/SEST_Integration'):
+    for folder in (HERE / 'update', ROOT / 'integration/edition/overrides', ROOT / 'integration/dist/SEST_Integration',
+                   ROOT / 'integration/generated-forces'):
         if (folder / name).is_file():
             return (folder / name).read_bytes()
     raise FileNotFoundError(name)

@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "89a9f0b8f0cc6d731bc1a060d93c3adb0347085e24473dcb1171257eab9ae3b1",
-    "SEST.ContactsFix.dll": "fac0402667df909245aac87c4d601bcc45d0efe0cdfb49c7d4248d398409830f",
-    "SEST.IdentifyDataPaths.dll": "501dcc548f06b3a0005fc86bb708d792557fa7e3f93a3b331ab46239d7a86614"
+    "SEST.RuntimeFixes.dll": "2ab035a12eb1bf02726b04d6dc877cbee7d7e8f81dd85c1ebd4d824213027f9b",
+    "SEST.ContactsFix.dll": "3b164873fec28b6230481163ce17a15611720d0f331eb56f309db2a6908533a0",
+    "SEST.IdentifyDataPaths.dll": "9c980667bc047acfd35ffe32a3a8b3551b0688a61de13eb35d4737b56bf8025a"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -129,8 +129,8 @@
     "integration/beta-feature-parity/runtime/GameBuilds.cs": "ea74ad9c14f8370d4092bf4ec9181b93644fdcf2dc7c7ad061ec55a5c90c1ea3",
     "integration/beta-feature-parity/runtime/GcoCampaigns.cs": "a24892dcb1e4d2147912bc0c9493a26776c3b72222b7ea373f4931830cd8190c",
     "integration/beta-feature-parity/runtime/GeneratedForces.cs": "632e93b4f3e29acfd10323caec8df2f96d92c4bae090d723ea62ff396a01b362",
-    "integration/beta-feature-parity/runtime/GeneratedForcesData.g.cs": "74499fbfafe01624cf076c3094bc800bbac23dcbfffe194931f91ebbef907292",
-    "integration/beta-feature-parity/runtime/GeneratedForcesRules.cs": "1d2bd431452f649c992ea61829be7d8c6c840dfca4ef5a2ee80646aa8ab44bb8",
+    "integration/beta-feature-parity/runtime/GeneratedForcesData.g.cs": "c09d53bc18af835c1d582d0e6103c42537e0f2e2255ef24537ebc6295c0039e0",
+    "integration/beta-feature-parity/runtime/GeneratedForcesRules.cs": "e44ee1981cc9f1015c77ffd3eadfabce2d9cfa7af88b3acad07942aa2ab63a4e",
     "integration/beta-feature-parity/runtime/GroundCard.cs": "7b1edad4868f60aa09cc73426667475cf1c6aee185055021b7063854e05b1424",
     "integration/beta-feature-parity/runtime/GroundNames.cs": "c935fa7235f7095a907b50dd0787a49ba736512d02a8124fa108fa65fcef0398",
     "integration/beta-feature-parity/runtime/GroundOrderLine.cs": "5d220f8713b71c4ba39cf9e1b2a67583d6523f9e6f3d445cc97ade870ecab587",
