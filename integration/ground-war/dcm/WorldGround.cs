@@ -26,7 +26,8 @@ internal static partial class WorldGround
 
     private static FieldInfo sidesOf, sideId, sideNations, simInvasions, simFronts, map, cellNeighbours, owners, squadrons, squadronSide, squadronBase, airframes, taskForces, moverSide, moverPosition, capturedAt, points, mode, bounds, westOf,
         bId, bName, bSide, bNation, bKind, bLat, bLon, bIncome, bCapacity, bNotObjective, bWeight, bField, fUnit, fHeading, fLat, fLon;
-    private static MethodInfo cellAt, cellOwner, capture, garrisonUnits, setOwner, read, stops, rankIndex, isPlayerSide, commands, hisBase;
+    private static PropertyInfo session;
+    private static MethodInfo cellAt, cellOwner, capture, garrisonUnits, lostAt, setOwner, read, stops, rankIndex, isPlayerSide, commands, hisBase, careerOn;
     private static object airBase, port, minor, landed, attacked;
     private static Type groundUnits, fieldType;
 
@@ -59,11 +60,12 @@ internal static partial class WorldGround
         bNotObjective = F(b, "notObjectiveFor", typeof(List<string>)); bWeight = F(b, "weight", Dcm.Maybe(weight)); bField = F(b, "field", fieldType); fUnit = F(fieldType, "unit", text); fHeading = F(fieldType, "heading", typeof(double?)); fLat = F(fieldType, "lat", typeof(double?)); fLon = F(fieldType, "lon", typeof(double?));
         airBase = Enum.Parse(kind, "AirBase"); port = Enum.Parse(kind, "Port"); minor = Enum.Parse(weight, "Minor"); landed = Enum.Parse(stop, "LandingAshore"); attacked = Enum.Parse(stop, "BaseAttacked");
         cellNeighbours = F(cell, "Neighbours", cell.MakeArrayType()); cellAt = M(landMap, "CellAt", cell, number, number); cellOwner = M(land, "OwnerOf", text, cell);
-        capture = M(invasions, "Capture", none, b, text, groundUnits, invasions.GetNestedType("FrontFall", Api.All) ?? throw new MissingMemberException(invasions.FullName, "FrontFall"), T("State.TaskForce")); garrisonUnits = M(invasions, "GarrisonUnits", typeof(List<string>), b);
+        capture = M(invasions, "Capture", none, b, text, groundUnits, invasions.GetNestedType("FrontFall", Api.All) ?? throw new MissingMemberException(invasions.FullName, "FrontFall"), T("State.TaskForce")); garrisonUnits = M(invasions, "GarrisonUnits", typeof(List<string>), b); lostAt = M(invasions, "LostAt", typeof(Dictionary<string, int>), b);
         setOwner = M(Dcm.State, "SetOwner", none, text, text); isPlayerSide = M(Dcm.State, "IsPlayerSide", typeof(bool), text); stops = M(message, "Stops", message, stop, typeof(bool)); rankIndex = M(T("Sim.PlayerCommander"), "RankIndex", whole, Dcm.State);
         Type mover = T("State.Mover"); taskForces = F(Dcm.State, "TaskForces", Dcm.List(T("State.TaskForce"))); moverSide = F(mover, "SideId", text); moverPosition = F(mover, "Position", Dcm.Point);
-        commands = M(T("Sim.Career"), "Commands", typeof(bool), Dcm.State, mover); hisBase = M(T("Sim.CommandMarkers"), "HisBase", typeof(bool), Dcm.State, text);
+        commands = M(T("Sim.Career"), "Commands", typeof(bool), Dcm.State, mover); careerOn = M(T("Sim.Career"), "On", typeof(bool), Dcm.State); hisBase = M(T("Sim.CommandMarkers"), "HisBase", typeof(bool), Dcm.State, text);
         var header = save.GetNestedType("Header", Api.All) ?? throw new MissingMemberException(save.FullName, "Header");
+        session = Api.Type(a, "DynamicCampaignMod.Game.Session.CampaignSession").GetProperty("Sim", Api.All) ?? throw new MissingMemberException("CampaignSession", "Sim");
         BindGates(a);
         read = M(save, "Read", Dcm.State, text, Dcm.Definition, header.MakeByRefType(), text.MakeByRefType());
     }
@@ -166,7 +168,12 @@ internal static partial class WorldGround
         public double Garrison(Place p)
         {
             if (garrison.TryGetValue(p.Id, out double n)) return n;
-            int units = defined.TryGetValue(p.Id, out object b) ? ((List<string>)garrisonUnits.Invoke(simInvasions.GetValue(Game), new[] { b })).Count : 4;
+            int units = 4;
+            if (defined.TryGetValue(p.Id, out object b))
+            {
+                object invasions = simInvasions.GetValue(Game); var there = WorldAttack.Plain(() => (List<string>)garrisonUnits.Invoke(invasions, new[] { b })); var gone = Gone(b);
+                units = there.GroupBy(u => u).Sum(g => Math.Max(0, g.Count() - (gone.TryGetValue(g.Key, out int fell) ? fell : 0)));
+            }
             return garrison[p.Id] = Math.Max(0.5, units / 4.0); // four or five vehicles stand for a battalion in DCM
         }
         public int Guns(double lat, double lon, string side)
@@ -175,7 +182,23 @@ internal static partial class WorldGround
             foreach (var f in fields) if (Math.Abs(f.Lat - lat) < 4.6 && GroundRoads.Km(lat, lon, f.Lat, f.Lon) < 500) { if (f.Side == side) ours++; else theirs++; }
             return theirs == 0 ? 0 : Math.Max(1, Math.Min(6, 1 + theirs - ours / 2)); // ours keep some of them busy, never all
         }
-        public bool Handles(GroundWar.Mission m, Place at) => false;
+        public bool Handles(GroundWar.Mission m, Place at) => WorldAttack.Raise(this, m, at);
+        internal readonly HashSet<int> Raised = new HashSet<int>();   // the missions whose battle was put to the player
+        // DCM's record of a place, as a base of whoever holds it now.
+        internal object Real(Place p, GroundWar.Mission m)
+        {
+            if (!defined.ContainsKey(p.Id)) { string side = HolderOf(p) ?? GroundSim.Other(m.Side); Found(this, p, side, Runs(p, side, null)); }
+            return defined.TryGetValue(p.Id, out object b) ? b : null;
+        }
+        internal Dictionary<string, int> Gone(object b) => (Dictionary<string, int>)lostAt.Invoke(simInvasions.GetValue(Game), new[] { b });
+        internal void Counted(Place p) => garrison.Remove(p.Id);
+        // Under the player's command: every place of a theatre commander's side; in a career his own bases, and what lies nearest to one of them.
+        internal bool His(Place p)
+        {
+            if (!(bool)careerOn.Invoke(null, new[] { State })) return true;
+            string id = p.Base || defined.ContainsKey(p.Id) && (bool)hisBase.Invoke(null, new object[] { State, p.Id }) ? p.Id : bases.Where(b => owner.TryGetValue(b.Id, out string s) && s == Player).OrderBy(b => b.Km(p)).FirstOrDefault()?.Id;
+            return id != null && (bool)hisBase.Invoke(null, new object[] { State, id });
+        }
 
         public void Captured(Place p, string side, GroundWar.Mission m)
         {
@@ -196,7 +219,7 @@ internal static partial class WorldGround
         {
             if (!(bool)isPlayerSide.Invoke(State, new object[] { side })) return;
             object said = Dcm.Tell(State, side, what, "Landing", true, Dcm.Spot(lat, AsDrawn(lon)));
-            if (stop) stops.Invoke(said, new[] { what.StartsWith("The enemy", StringComparison.Ordinal) || what.StartsWith("Enemy", StringComparison.Ordinal) ? attacked : landed, false });
+            if (stop && (Sim.About?.Own == true || at == null || His(at))) stops.Invoke(said, new[] { what.StartsWith("The enemy", StringComparison.Ordinal) || what.StartsWith("Enemy", StringComparison.Ordinal) ? attacked : landed, false });
         }
 
         // GCO counts its longitudes as its map is drawn: some lie beyond 180.
@@ -295,7 +318,13 @@ internal static partial class WorldGround
     }
 
     // The one that has been set up for this campaign already; null: none yet.
-    internal static Theatre With(object state) { lock (theatres) return state != null && theatres.TryGetValue(state, out var t) ? t : null; }
+    internal static object Current; // the state of the campaign that runs
+    internal static Theatre With(object state)
+    {
+        lock (theatres) if (state != null && theatres.TryGetValue(state, out var t)) return t;
+        object game = state == null ? null : session.GetValue(null); // a saved game that is just loaded: no hour has passed yet
+        return game != null && ReferenceEquals(Dcm.SimState.GetValue(game), state) ? Of(game) : null;
+    }
 
     // A campaign that has just begun has commanders of both sides who send troops now and then; one that was
     // already under way goes on as it was until the player turns them on (F11, Ground).
@@ -312,6 +341,7 @@ internal static partial class WorldGround
         try
         {
             object state = Dcm.SimState.GetValue(__instance);
+            Current = state;
             if (Dcm.Pending.GetValue(state) != null || !(Of(__instance) is Theatre t)) return;
             DateTime now = Dcm.Time(state);
             if (t.War.Ticked != default && now < t.War.Ticked.AddHours(1) && now >= t.War.Ticked) return;

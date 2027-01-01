@@ -17,6 +17,8 @@ namespace Mno.Ground;
 //   GroundVehicles=0     Dynamic Campaign Mod's own vehicles in battles ashore
 //   GroundMissions=0     no troops by road, rail and air, no page on F11
 //   GroundMap=0          no roads on the campaign's globe
+//   GroundGates=0        straits, canals and satellite stations give their holder nothing
+//   GroundBattles=0      the commanders settle every battle for a place
 [ACPlugin("io.github.sest-hobby.ground-war", "MNO Ground War", Plugin.Version, null, new[] { "io.github.sest-hobby.runtime-fixes" })]
 public sealed class Plugin : IAnchorChainMod
 {
@@ -40,6 +42,7 @@ public sealed class Plugin : IAnchorChainMod
             if (!Wanted("GroundMissions")) return;
             WorldGround.WantGates = Wanted("GroundGates");
             WorldGround.Start(game);
+            if (Wanted("GroundBattles")) WorldAttack.Start(game);
             GroundPage.Add();
             if (Wanted("GroundMap")) Map(game);
         }

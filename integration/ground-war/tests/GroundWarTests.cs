@@ -58,7 +58,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); gates = Gate.Read(File.ReadAllText(Path.Combine(pack, "gates.tsv"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -73,6 +73,91 @@ internal static class GroundWarTests
         Check(places.Select(p => p.Id).Distinct().Count() == places.Count, "no id twice");
         int road = places.Count(p => s.Spot(p) != null); Console.WriteLine("  a road within " + GroundSim.OffRoadKm + " km: " + road + " of " + places.Count + "; a railway within " + GroundSim.StationKm + " km: " + places.Count(p => s.Spot(p, true) != null));
         Check(road > places.Count * 0.7, "most places have a road");
+    }
+
+    // Nobody plays: where the commanders of both sides send troops in a month.
+    private static void Spread()
+    {
+        var where = new SortedDictionary<string, int[]>(StringComparer.Ordinal); int all = 0, most = 0; double longest = 0;
+        for (int i = 0; i < 6; i++)
+        {
+            var s = Sim(out var w, "spread" + i, 2, 2); var seen = new HashSet<int>(); var clock = System.Diagnostics.Stopwatch.StartNew();
+            for (int h = 0; h <= 720; h += 6) { double was = clock.Elapsed.TotalMilliseconds; s.Step(Start.AddHours(h)); longest = Math.Max(longest, clock.Elapsed.TotalMilliseconds - was);
+                foreach (var m in w.War.Missions) if (seen.Add(m.Id)) { var to = s.At(m.To); string key = GroundWar.Area(to.Lat, to.Lon) + ", " + m.Side; if (!where.TryGetValue(key, out var n)) where[key] = n = new int[2]; n[m.Way == GroundWar.Drop ? 1 : 0]++; all++; } most = Math.Max(most, w.War.Missions.Count); }
+        }
+        foreach (var p in where) Console.WriteLine("  " + p.Key + ": " + p.Value[0] + " by road, " + p.Value[1] + " from the air"); Console.WriteLine("  " + all + " missions in six months, at most " + most + " at once, six hours in " + longest.ToString("0") + " ms at most");
+        Check(where.Keys.Select(k => k.Split(',')[0]).Distinct().Count() >= 6, "the war on land goes round the world");
+    }
+
+    // The battle for a place: who is in it, where they start, and that it comes out as the commander would have had it.
+    private static void Attacked()
+    {
+        var army = Battalion.Read(File.ReadAllText(Path.Combine(folder, "battalions.tsv"))); int tanks = 0;
+        foreach (var b in army.Where(b => !b.Landing))
+        {
+            var column = GroundAttack.Vehicles(b, GroundWar.Road, 0, 0); var heavy = GroundAttack.Vehicles(b, GroundWar.Road, 1, 1); var drop = GroundAttack.Vehicles(b, GroundWar.Drop, 0, 0);
+            string Role(string unit) => b.Units.First(u => u.Unit == unit).Role;
+            Check(column.Count == b.Vehicles.Sum(v => v.Count) + 1 && column.Contains(b.Support.Unit), b.Name + ": the whole battalion and its guns");
+            Check(drop.Count == 4 && (drop.All(u => Role(u) != "Tank" && Role(u) != "Artillery") || b.Vehicles.All(v => v.Role == "Tank" || v.Role == "Artillery")), b.Name + ": nothing heavy by parachute");
+            if (heavy.Count(u => Role(u) == "Tank") > b.Vehicles.Where(v => v.Role == "Tank").Sum(v => v.Count)) tanks++;
+        }
+        Check(tanks > 30, "an armoured column has more tanks: " + tanks + " nations");
+        Check(GroundAttack.Standing(5, 1) == 5 && GroundAttack.Standing(5, 0.5) == 3 && GroundAttack.Standing(5, 0.05) == 1, "a battered battalion has fewer vehicles");
+        Check(GroundAttack.Garrison(0.15) == 1 && GroundAttack.Garrison(2) == 8 && GroundAttack.Garrison(40) == GroundAttack.MostVehicles, "a strip has a platoon, a base its battalions, and the battle stays small");
+        // On the road they come by, that far out, and never on the far side of the place.
+        var s = Sim(out var w); int near = 0, all = 0;
+        foreach (var from in w.All.Where((b, i) => i % 9 == 0)) foreach (var to in places.Where(p => p.Nation == from.Nation && from.Km(p) < 300).Take(3))
+        {
+            var way = s.Way(from, to, w.SideOf(from.Nation), 0); if (way == null || way.Km < 15) continue;
+            var line = roads.Line(way); var at = GroundAttack.Start(line, to.Lat, to.Lon, from.Lat, from.Lon, 6); all++;
+            double off = GroundRoads.Km(at.Lat, at.Lon, to.Lat, to.Lon), road = Enumerable.Range(1, line.Count - 1).Min(i => Enumerable.Range(0, 21).Min(k => GroundRoads.Km(line[i].Lat + (line[i - 1].Lat - line[i].Lat) * k / 20, line[i].Lon + (line[i - 1].Lon - line[i].Lon) * k / 20, at.Lat, at.Lon))), end = GroundRoads.Km(line.Last().Lat, line.Last().Lon, to.Lat, to.Lon); if (Math.Abs(off - 6) < 0.1 && (road < 0.5 || Math.Abs(end - 6 - GroundRoads.Km(line.Last().Lat, line.Last().Lon, at.Lat, at.Lon)) < 0.3)) near++; else if (from.Km(to) > 8) Console.WriteLine("  " + from.Name + " > " + to.Name + ": " + off.ToString("0.0") + " km out, " + road.ToString("0.0") + " km off the road");
+        }
+        Console.WriteLine("  start points: " + near + " of " + all + " six kilometres out on the road"); Check(all > 40 && near >= all * 0.95, "they start on the road they came by");
+        var (la, lo) = GroundAttack.Start(null, 10, 179.99, 10, -179, 6); Check(Math.Abs(GroundAttack.Bearing(10, 179.99, 10, -179) - 90) < 1 && Math.Abs(GroundRoads.Km(la, lo, 10, 179.99) - 6) < 0.1, "across the date line too");
+        // Settled by the commander, or left where it stands by the player: the same.
+        int same = 0, guns = 0, hurt = 0, n = 0;
+        foreach (string seed in Enumerable.Range(0, 200).Select(i => "a" + i))
+        {
+            GroundWar.Mission M() => new GroundWar.Mission { Id = 1, Side = "blue", Nation = "Poland", From = P(s, "Gdynia").Id, To = P(s, "Khrabrovo").Id, Way = GroundWar.Road, Battalions = 2, Strength = 1.8, Arms = 1 };
+            s = Sim(out w, seed); var goal = P(s, "Khrabrovo"); var m = M(); var rest = s.Rest(m, goal, 1, 1, 0, 0); var alone = s.Fight(M(), goal); n++;
+            if (rest.Taken == alone.Taken && Math.Abs(rest.Attackers - alone.Attackers) < 1e-9 && Math.Abs(rest.Defenders - alone.Defenders) < 1e-9) same++;
+            s = Sim(out w, seed); if (s.Rest(M(), goal, 1, 1, 0.5, 0).Taken) guns++; if (s.Rest(M(), goal, 0.5, 1, 0, 0).Taken) hurt++; if (alone.Taken) n += 1000;
+        }
+        int won = n / 1000; n %= 1000; Console.WriteLine("  of " + n + " attacks: " + same + " the same both ways, won " + won + ", with a cruiser's guns " + guns + ", after half the column was lost " + hurt);
+        Check(same == n && guns > won && hurt < won && hurt > 0, "the battle and the commander settle alike; guns help, losses tell");
+        // A garrison that beat them off is weaker for some days; who holds the place later does not inherit that.
+        s = Sim(out w); var at2 = P(s, "Khrabrovo"); double whole = s.Stand(at2); w.War.Wear(at2.Id, 0.5, Start); s.Step(Start); s.Step(Start.AddHours(1)); double half = s.Stand(at2); s.Step(Start.AddDays(5)); double later = s.Stand(at2); for (int d = 6; d < 13; d++) s.Step(Start.AddDays(d));
+        Check(Math.Abs(half / whole - 0.5) < 0.02 && later > half && Math.Abs(s.Stand(at2) - whole) < 1e-6, "its losses are made good within ten days: " + half + " " + later + " " + whole);
+        var kept = GroundWar.Load(w.War.Save()); Check(kept.Worn.Count == w.War.Worn.Count && kept.Ask == 2, "kept with the game"); var old = w.War.Save(); old.Remove("worn"); ((List<object>)old["set"]).RemoveAt(3); Check(GroundWar.Load(old) is GroundWar g && g.Ask == 2 && g.Worn.Count == 0, "a game saved before that loads");
+    }
+
+    // The owner's plan of 1 January 2027: something to take near every base, and roads through the narrow places of the world.
+    private static void Reached()
+    {
+        var s = Sim(out var w); int before = 0, near = 0, road = 0, air = 0, any = 0; var none = new List<string>();
+        var all = w.All.Concat(places).ToList();
+        foreach (var b in w.All)
+        {
+            bool Foe(Place p) => p.Nation[0] == '~' || w.SideOf(p.Nation) != w.SideOf(b.Nation);
+            if (w.All.Any(p => Foe(p) && b.Km(p) <= 400)) before++;
+            var goals = all.Where(p => Foe(p) && b.Km(p) <= 400).ToList(); if (goals.Count > 0) near++;
+            bool drive = false; var from = s.Spot(b);
+            if (from != null && goals.Count > 0) { var far = roads.Spread(from.Value, r => 60, x => 0, 10); drive = goals.Any(p => s.Spot(p) is GroundRoads.Spot to && far(to) * 60 <= 600); }
+            bool fly = all.Any(p => Foe(p) && b.Km(p) <= GroundWar.AirReachKm) && all.Any(x => x.Base && GroundSim.Transports(x) && w.SideOf(x.Nation) == w.SideOf(b.Nation) && x.Km(b) < 400);
+            if (drive) road++; if (fly) air++; if (drive || fly) any++; else none.Add(b.Name);
+        }
+        Console.WriteLine("  of " + w.All.Count + " bases: " + before + " had an enemy base within 400 km, " + near + " now have a place to take there, " + road + " by road within 600 km, " + air + " by air from a runway within 400 km, " + (w.All.Count - any) + " nothing" + (none.Count > 0 ? ": " + string.Join(", ", none.Take(12)) : ""));
+        Check(near > before && road > 60 && any > w.All.Count * 0.8, "most bases have something to take");   // the rest lie deep in their own side's land
+        foreach (var (name, a, b, c, d, most) in new[] {
+            ("Suwalki gap, Warsaw to Kaunas", 52.23, 21.01, 54.90, 23.90, 1.4), ("Kola, Kirkenes to Murmansk", 69.72, 30.05, 68.97, 33.08, 2.0), ("north Norway, Tromso to Kirkenes", 69.65, 18.96, 69.72, 30.05, 2.2),
+            ("Karelia, Saint Petersburg to Murmansk", 59.94, 30.31, 68.97, 33.08, 1.5), ("Hormuz, Bandar Abbas to Shiraz", 27.18, 56.27, 29.61, 52.53, 1.7), ("Zagros, Baghdad to Hamadan", 33.31, 44.37, 34.80, 48.52, 1.5), ("Gulf head, Kuwait to Basra", 29.37, 47.98, 30.51, 47.78, 1.5),
+            ("Suez, Cairo to Suez", 30.04, 31.24, 29.97, 32.55, 1.4), ("Sinai, Suez to El Arish", 29.97, 32.55, 31.13, 33.80, 2.2), ("Red Sea, Port Sudan to Suakin", 19.62, 37.22, 19.10, 37.33, 1.5), ("Panama, Panama City to Colon", 8.98, -79.52, 9.36, -79.90, 1.9),
+            ("Korea, Seoul to Pyongyang", 37.57, 126.98, 39.02, 125.75, 1.6), ("Korea, Seoul to Busan", 37.57, 126.98, 35.18, 129.08, 1.5), ("Caribbean, Havana to Guantanamo", 23.11, -82.37, 20.14, -75.21, 1.5), ("North Africa, Tripoli to Benghazi", 32.89, 13.19, 32.12, 20.07, 1.8) })
+        {
+            var x = roads.Nearest(a, b, 30); var y = roads.Nearest(c, d, 30); var way = x == null || y == null ? null : roads.Find(x.Value, y.Value, r => 60, q => 0);
+            double straight = GroundRoads.Km(a, b, c, d); Console.WriteLine("  " + name + ": " + (way == null ? "no road" : Math.Round(way.Km) + " km by road, " + Math.Round(straight) + " straight, " + way.Crossed.Count + " bridges"));
+            Check(way != null && way.Km < straight * most, name);
+        }
     }
 
     // The roads as the map draws them: all of them once, in few lines.

@@ -89,6 +89,14 @@ internal static class WorldBattalions
         catch (Exception ex) { Stop(ex); return null; }
     }
 
+    // The battalion a column of ours is made of: its nation's, else its side's first that the game has every vehicle of.
+    internal static Battalion Army(string nation, string side)
+    {
+        if (!Running) return null;
+        string[] first = side == GroundSim.Blue ? new[] { "US", "UK" } : new[] { "Russia", "China" };
+        return new[] { nation }.Concat(first).Select(n => Battalion.Of(battalions, n, false)).FirstOrDefault(b => b != null && Mix(b.Nation, null, false) != null);
+    }
+
     private static object Make(Battalion b)
     {
         string[] units = b.Units.Select(u => u.Unit).Distinct().ToArray();

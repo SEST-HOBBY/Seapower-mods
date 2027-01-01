@@ -36,10 +36,11 @@ internal sealed partial class GroundSim
     internal readonly GroundWar War;
     private readonly Dictionary<string, Place> byId = new Dictionary<string, Place>(StringComparer.Ordinal);
     private DateTime now;
+    internal GroundWar.Mission About;                      // the mission that is being told of; null: none
 
     internal GroundSim(GroundRoads roads, GroundRoads rails, IReadOnlyList<Place> places, IWorld world, GroundWar war)
     {
-        Roads = roads; Rails = rails; Places = places.Where(p => p.Kind != "base").ToList(); World = world; War = war;
+        now = war.Ticked; Roads = roads; Rails = rails; Places = places.Where(p => p.Kind != "base").ToList(); World = world; War = war;
         foreach (var p in Places) byId[p.Id] = p;
         foreach (var b in world.Bases) byId[b.Id] = b;
         foreach (var p in places.Where(p => p.Kind == "base")) if (byId.TryGetValue(p.Id, out var b)) b.Road = p.Road;
@@ -211,7 +212,7 @@ internal sealed partial class GroundSim
     // as many as such a place is worth to its country: a platoon at a strip, a battalion at a large airport.
     // Where an army stands on that ground, it joins in.
     internal const double ArmyNear = 3;
-    internal double Stand(Place p) => War.At(p.Id)?.Troops ?? Own(p) + (World.Army(p.Lat, p.Lon, Holder(p)) ? ArmyNear : 0);
+    internal double Stand(Place p) => War.At(p.Id)?.Troops ?? Own(p) * (1 - War.WornNow(p.Id, now)) + (World.Army(p.Lat, p.Lon, Holder(p)) ? ArmyNear : 0);
     private double Own(Place p) => (p.Base ? World.Garrison(p) : p.Kind == "fuel" ? 0.8 : p.Kind == "port" ? 0.5 + 0.1 * p.Worth : Math.Max(0.15, Math.Min(1.2, 0.2 * (p.Worth - 1))));
 
     // Where they still have to go, as a line on the map.
@@ -279,7 +280,8 @@ internal sealed partial class GroundSim
         {
             now = War.Ticked = War.Ticked.AddHours(1);
             War.Mend(now);
-            foreach (var m in War.Missions.ToList()) Move(m);
+            foreach (var m in War.Missions.ToList()) { About = m; Move(m); }
+            About = null;
             if (now.Hour % 6 == 0) foreach (var h in War.Places.ToList()) Live(h);
             if (now.Hour == 5) foreach (string side in new[] { Blue, Red }) Strike(side);
             Think(Red); Think(Blue);
@@ -316,7 +318,7 @@ internal sealed partial class GroundSim
                 if (m.Link < 0 ? Walk(m, target) : Drive(m, target, Roads)) Arrive(m, target);
                 return;
             case GroundWar.Phase.Arrived:
-                if (!World.Handles(m, target)) Fight(m, target, Roll("fight " + m.Id), Roll("cost " + m.Id));
+                if (!World.Handles(m, target)) Fight(m, target);
                 return;
         }
     }
@@ -459,6 +461,15 @@ internal sealed partial class GroundSim
 
     internal double Defence(Place target, string side, bool warned) => GroundWar.Defence(Stand(target) * (warned ? 1.25 : 1), War.At(target.Id)?.Supply ?? 1);
 
+    // What the battle left standing of both, each a part of what it began with, fights on by the same rules; guns of
+    // ships off the coast count for their side. Nothing lost and no guns: what the commander would have got.
+    internal GroundWar.Settled Rest(GroundWar.Mission m, Place target, double attackers, double defenders, double ours, double theirs)
+    {
+        var s = GroundWar.Settle(GroundWar.Attack(m.Strength * attackers, m.Arms, m.Supply) * (1 + ours), Defence(target, Other(m.Side), m.Seen) * defenders * (1 + theirs), Roll("fight " + m.Id), Roll("cost " + m.Id));
+        s.Attackers *= attackers; s.Defenders *= defenders;
+        return s;
+    }
+    internal GroundWar.Settled Fight(GroundWar.Mission m, Place target) => Fight(m, target, Roll("fight " + m.Id), Roll("cost " + m.Id));
     internal GroundWar.Settled Fight(GroundWar.Mission m, Place target, double roll, double spread)
     {
         double attack = GroundWar.Attack(m.Strength, m.Arms, m.Supply);
@@ -468,15 +479,16 @@ internal sealed partial class GroundSim
     }
 
     // What a fight leaves behind, whoever fought it.
-    internal void Settle(GroundWar.Mission m, Place target, GroundWar.Settled s)
+    // counted: the campaign keeps the losses of its own garrison itself.
+    internal void Settle(GroundWar.Mission m, Place target, GroundWar.Settled s, bool counted = false)
     {
-        string foe = Holder(target) ?? Other(m.Side);
+        string foe = Holder(target) ?? Other(m.Side); About = m;
         War.Missions.Remove(m);
         m.Strength *= s.Attackers;
         if (s.Taken)
         {
             War.Won++;
-            War.Places.RemoveAll(h => h.Place == target.Id);
+            War.Places.RemoveAll(h => h.Place == target.Id); War.Worn.Remove(target.Id);
             World.Captured(target, m.Side, m);
             if (World.SideOf(target.Nation) == m.Side) { if (At(m.From) is Place own && Holder(own) == m.Side) GiveBack(own, m.Strength); } // back in its own country's hands
             else
@@ -494,7 +506,7 @@ internal sealed partial class GroundSim
             return;
         }
         War.Lost++;
-        if (War.At(target.Id) is GroundWar.Held h) h.Troops *= s.Defenders;
+        if (War.At(target.Id) is GroundWar.Held h) h.Troops *= s.Defenders; else if (!counted) War.Wear(target.Id, 1 - s.Defenders, now);
         if (m.Strength > 0.1 && m.Way != GroundWar.Drop && At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m.Strength);
         World.Tell(m.Side, "The attack on " + target.Name + " has failed" + (m.Strength > 0.1 && m.Way != GroundWar.Drop ? "; what is left goes home." : "; nobody came back."), target, target.Lat, target.Lon, m.Own);
         World.Tell(foe, "The enemy has attacked " + target.Name + " and was thrown back.", target, target.Lat, target.Lon, m.Seen);
@@ -550,7 +562,7 @@ internal sealed partial class GroundSim
         int pace = side == Red ? War.Enemy : War.Allies;
         if (pace == 0 || now < (side == Red ? War.NextEnemy : War.NextAllies)) return;
         double days = GroundWar.PaceDays[pace] * (0.7 + 0.6 * Roll("pace " + side + now.Ticks / TimeSpan.TicksPerHour));
-        bool sent = War.Missions.Count(m => m.Side == side && !m.Own) < pace && Send(side);
+        bool sent = War.Missions.Count(m => m.Side == side && !m.Own) <= pace && Send(side);
         DateTime next = now.AddHours(Math.Round(24 * (sent ? days : Math.Min(days, 1.5))));
         if (side == Red) War.NextEnemy = next; else War.NextAllies = next;
     }
@@ -571,20 +583,21 @@ internal sealed partial class GroundSim
             foreach (var b in from) if (Math.Abs(b.Lat - p.Lat) < 4.1 && b.Km(p) is double d && d < km) { km = d; near = b; }
             if (near == null) continue;
             double lost = War.At(p.Id) != null && World.SideOf(p.Nation) == side ? 4 : 1; // what was ours comes first
-            wishes.Add((p.Worth * lost * Key(p) / (1 + km / 120) * (0.6 + 0.8 * Roll("wish " + stamp + p.Id)), near, p));
+            wishes.Add((p.Worth * lost * Key(p) * War.Turn(side, p, now) / (1 + km / 120) * (0.6 + 0.8 * Roll("wish " + stamp + p.Id)), near, p));
         }
-        foreach (var (score, b, p) in wishes.OrderByDescending(w => w.score).Take(10))
+        bool Gone(Place p) { War.Sent[side + "|" + GroundWar.Area(p.Lat, p.Lon)] = now; return true; }
+        foreach (var (score, b, p) in wishes.OrderByDescending(w => w.score).Take(40))
         {
             double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
             int n = 1; while (n < most && GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.65) n++;
             if (GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.5) continue;
-            if (Way(b, p, side, arms, PlanHours) != null) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return true; continue; }
+            if (Way(b, p, side, arms, PlanHours) != null) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return Gone(p); continue; }
             // No road: a drop from the air, where few guns are and somebody can reach them afterwards, and not every time.
             if (!Transports(b) || n > 2 || War.Missions.Any(m => m.Side == side && !m.Own && m.Way == GroundWar.Drop) || Roll("drop " + stamp + p.Id) < 0.4) continue;
             int zone = World.Guns(p.Lat, p.Lon, side) > 1 ? 2 : 1;
             if (GroundWar.AirRisk(World.Guns(p.Lat, p.Lon, side), zone) > 0.2 || Feed(p, side).Share < GroundWar.Short) continue;
             if (GroundWar.Chance(GroundWar.Attack(n, 0, 1), garrison) < 0.55) continue;
-            if (Order(b, p, side, GroundWar.Drop, n, 0, zone, false, now) == null) return true;
+            if (Order(b, p, side, GroundWar.Drop, n, 0, zone, false, now) == null) return Gone(p);
         }
         return false;
     }

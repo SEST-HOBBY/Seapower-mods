@@ -112,6 +112,8 @@ internal static class GroundPage
                 chosen = wanted; wanted = null;
             }
             bool air = way == GroundWar.Drop || way == GroundWar.Lift;
+            // Nobody in reach by road from here: the page opens on the air drop.
+            if (from == null && way == GroundWar.Road && !bases.Any(b => t.EnemyKm(b, side) < Reach(way)) && bases.Any(b => GroundSim.Transports(b) && t.EnemyKm(b, side) < Reach(GroundWar.Drop))) { way = GroundWar.Drop; air = true; }
             var near = bases.Where(b => t.EnemyKm(b, side) < Reach(way) && (!air || GroundSim.Transports(b))).ToList(); // where there is somebody to go to
             if (near.Count > 0) bases = near;
             if (!bases.Any(b => b.Id == from))
@@ -126,7 +128,12 @@ internal static class GroundPage
             var goals = Goals(t, start, side, at);
             if (chosen != null && chosen.Id == to && !goals.Any(g => g.Place == chosen)) goals = goals.Prepend((chosen, start.Km(chosen), start.Km(chosen).ToString("#,0") + " km")).ToList();
             if (goals.Count == 0) detail(CostLineKind.Time, way == GroundWar.Lift ? "No other runway of ours lies in the reach of the transports." : way == GroundWar.Road ? "No road goes from there to such a place of the enemy's within two days. Another base, or another way?" : "No such place of the enemy's lies within " + Reach(way).ToString("#,0") + " km of there.");
-            else
+            if (goals.Count == 0 && way != GroundWar.Lift && sort == "any")
+            {
+                var front = t.Bases.Where(b => sim.Holder(b) == side && b.Id != start.Id && t.EnemyKm(b, side) < Reach(GroundWar.Road) && sim.Spot(b) != null).OrderBy(b => b.Km(start)).FirstOrDefault();
+                if (front != null) detail(CostLineKind.Body, "Our nearest base with the enemy in reach by road is " + front.Name + ", " + front.Km(start).ToString("#,0") + " km from there.");
+            }
+            if (goals.Count > 0)
             {
                 if (!goals.Any(g => g.Place.Id == to)) to = goals[0].Place.Id;
                 var (goal, _, far) = goals.First(g => g.Place.Id == to);
@@ -208,6 +215,7 @@ internal static class GroundPage
         void Set(string label, string[] words, int value, Action<int> set) => Pick(label, words[value], step => t.Change(() => set((value + step + words.Length) % words.Length)));
         Set("The enemy sends troops", GroundWar.Paces, war.Enemy, n => { war.Enemy = n; if (war.NextEnemy < at) war.NextEnemy = at.AddDays(1); });
         Set("Our other commanders send", GroundWar.Paces, war.Allies, n => { war.Allies = n; if (war.NextAllies < at) war.NextAllies = at.AddDays(1); });
+        if (WorldAttack.Running) Set("Battles for a place are fought by", GroundWar.Asks, war.Ask, n => war.Ask = n);
         Set("Roads on the campaign map", GroundWar.Maps, war.Map, n => war.Map = n);
         detail(CostLineKind.Body, "A bridge that is hit never stops a column: it finds another way, or waits for a ferry or a pontoon. An army that stands across a road does stop it. A place you take becomes a base of ours, and lives on what reaches it.");
         if (war.Ended.Count > 0) { Section("WHAT HAS HAPPENED"); foreach (string line in war.Ended) Item(line); }
