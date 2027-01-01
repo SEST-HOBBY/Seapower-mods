@@ -55,6 +55,20 @@ Backtest on the versions at hand (31 December 2026): Topographic Map 1.8.1 to
 releases) and Combat Cost Tracker 0.8.0 to the Expansion Pack's 0.8.2 changed
 the methods MNO touches, so those would still have waited for a review.
 
+Whole copies of other authors' unit files (`runtime/StaleCopies.cs`,
+`StaleCopyRules.cs`): `tools/build_copy_manifest.py` records each copy in
+`runtime/CopiesData.g.cs` (Workshop item, fingerprint of the author's file it
+was made from, MNO's changes key by key). In the game, when the author's file
+right below MNO's copy no longer has that fingerprint, `FileManager.GetFile`
+answers with the author's file and MNO's changes are put on the data
+`IniHandler.open` read from it. Run the tool after the packs are rebuilt or
+mods-source is taken in, before the Runtime is built (`tools/tests/
+test_copy_manifest.py` fails otherwise). Not covered: files with `#!`
+directives and files that only share a name with a captured one (`--report`
+lists them). `StaleCopies=0` turns it off. A change keyed by a numbered section
+(`WeaponSystem9`) follows the number, as a key-level patch would, so an author
+who renumbers a hull's systems still needs a rebuild.
+
 - Keel 0.9.0 loads the SEST plugins through the MNO Loader compat pack
   (`integration/mno-loader`), one claim per adapted image; the player trusts
   the pack in game.

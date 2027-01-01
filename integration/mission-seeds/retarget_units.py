@@ -96,6 +96,14 @@ RETARGET = {
     "rn_type23_refit": "rn_ff_type23",
     "rn_lynx": "rn_sea_lynx_has3",
     "wp_su-24sm3": "wp_su-24m2",
+    # Euromod-Sea Lynx (3455931957), 31 Dec 2026 "Complete rework of the mod":
+    # see legacy_units.py LEGACY_AIRCRAFT_ALIASES.
+    "de_sea_lynx_mk88": "rn_sea_lynx_mk8",
+    "fr_sea_lynx": "fr_lynx_mk2",
+    "fr_sea_lynx_4": "fr_lynx_mk4",
+    "nl_sea_lynx": "rnn_sh-14b",
+    "nl_sea_lynx_D": "rnn_sh-14c",
+    "rn_sea_lynx": "rn_lynx_has",
 }
 
 # (retired unit id, its variant) -> the variant of the RETARGET replacement

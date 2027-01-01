@@ -1,0 +1,61 @@
+// An example for code mods (C#, an Anchor Chain plugin). Rename to .cs in your own project and reference BoatDeck.dll.
+// Nothing here is needed for ships: everything a ship maker needs is a text section, see README.md.
+// Call everything from the main thread during a mission, for example from your plugin's update.
+
+using BoatDeck;
+using SeaPower;
+using UnityEngine;
+
+public static class MyBoatDeckUse
+{
+    public static void Start()
+    {
+        // Events. Several mods can listen to each of these.
+        Api.BoatLaunched += (ship, boat) => Debug.Log(boat.getName() + " is in the water");
+        Api.BoatRecovered += (ship, boat) => Debug.Log(boat.getName() + " is being taken aboard " + ship.getName());
+        Api.BoatCalledBack += (ship, boat) => Debug.Log(boat.getName() + " is heading back");
+        Api.LaunchAnimationStarted += (ship, boat, animation) => Debug.Log("launch animation " + animation);
+        Api.RecoveryAnimationStarted += (ship, boat, animation) => Debug.Log("recovery animation " + animation);
+
+        // Hooks. Each holds one function, so keep the one that was there and hand on to it for ships that are not yours.
+
+        // Have boats meet "my_ship" 50 m off its port side instead of at the launch point.
+        var meetingPointBefore = Api.MeetingPoint;
+        Api.MeetingPoint = (ship, boat, boatDecksPoint) =>
+        {
+            if (ship.getObjectIniName() == "my_ship")
+                return ship.transform.position - ship.transform.right * (50f * 0.0148809375f);   // 50 m in model units
+            return meetingPointBefore?.Invoke(ship, boat, boatDecksPoint);                           // null: Boat Deck's
+        };
+
+        // Steer submarines yourself; leave everything else to Boat Deck.
+        var steerBefore = Api.SteerBoat;
+        Api.SteerBoat = (ship, boat, meetingPoint) =>
+        {
+            if (boat is Submarine)
+            {
+                // give the boat its orders here, for example a waypoint and a depth
+                return true;                                       // true: Boat Deck does not steer it
+            }
+            return steerBefore?.Invoke(ship, boat, meetingPoint) ?? false;
+        };
+    }
+
+    // Orders, for example from your own button.
+    public static void LaunchAll(ObjectBase ship)
+    {
+        var deck = Api.GetDeck(ship);                              // null when the ship has no boats
+        if (deck == null) return;
+        foreach (var type in deck.Boats)
+            for (int i = 0; i < type.Ready; i++)
+                Api.Launch(ship, type.Id);                         // with a load: Api.Launch(ship, type.Id, "Troops")
+    }
+
+    public static void BringEveryoneHome(ObjectBase ship)
+    {
+        var deck = Api.GetDeck(ship);
+        if (deck == null) return;
+        foreach (var boat in deck.AtSea())                         // own boats in the water, nearest first
+            if (!Api.IsReturning(ship, boat)) Api.Return(ship, boat);   // steers it to the ship and recovers it
+    }
+}

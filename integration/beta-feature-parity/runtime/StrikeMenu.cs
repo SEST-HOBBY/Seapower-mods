@@ -15,7 +15,7 @@ namespace Sest.RuntimeFixes;
 internal static class StrikeMenu
 {
     private const string HarmonyId = "io.github.sest-hobby.strike-menu";
-    internal const string Own = "Add to strike", Contact = "Plan a strike";
+    internal const string Own = "Add to strike", Contact = "Plan a strike", Shared = "Pallets: share over targets", OneTarget = "Pallets: all at one target";
     private static bool stopped;
 
     internal static HookPlan[] Plan(Assembly game)
@@ -41,6 +41,7 @@ internal static class StrikeMenu
             if (!TacticalPicture.Playing) return;
             if (TacticalPicture.Armed(unit))
             {
+                Pallets(unit, menu);
                 if (Has(menu, Own)) return;
                 var flight = unit.Formation == null ? new List<ObjectBase>() : unit.Formation.Stations.Select(s => s?.UnitObject).Where(TacticalPicture.Armed).ToList();
                 if (flight.Count < 2) { menu.Add(Item(Own, () => StrikePlanner.Join(new[] { unit }))); return; }
@@ -50,6 +51,17 @@ internal static class StrikeMenu
             else if (TacticalPicture.Contact(unit) is Vehicle v && TacticalPicture.Kind(v, out var kind) && kind != ContactKind.Missile && kind != ContactKind.Torpedo && kind != ContactKind.Buoy && !Has(menu, Contact)) menu.Add(Item(Contact, () => StrikePlanner.Plan(unit)));
         }
         catch (Exception ex) { Stop(ex); }
+    }
+
+    // An aircraft with missile pallets: one target for each box, or shared out.
+    private static void Pallets(ObjectBase unit, TrulyObservableCollection<ContextMenuItem> menu)
+    {
+        if (!PalletRelease.On || Has(menu, Shared) || Has(menu, OneTarget) || !unit.GetAllAvailableAmmoSorted().Any(a => a.Value > 0 && PalletRelease.Kind(a.Key) != null)) return;
+        menu.Add(Item(PalletRelease.Share ? OneTarget : Shared, () =>
+        {
+            PalletRelease.Share = !PalletRelease.Share;
+            TacticalPicture.Tell(unit, PalletRelease.Share ? "Missile pallets now share their missiles over several targets: the strike plan's, or hostile ships or land targets like the one you attack within " + PalletRelease.Near + " nm of it." : "All missiles of a pallet now go for the one target you attack.");
+        }));
     }
 
     private static bool Has(TrulyObservableCollection<ContextMenuItem> menu, string title) => menu.Any(i => i?.Label is string label && label == title);

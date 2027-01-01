@@ -1,0 +1,3 @@
+MNO Loader 1.2.8 | for MNO 1.2.23 hotfix 1
+- The Ghost Shark editor is now fixed on the Default Public Version (261116) too. There its failed patch also stopped the SCX ships of French Navy, what if ? and the JMSDF Akizuki launcher, with a message at every start.
+- What to do: start the game once. Keel tells you that MNO Loader changed; press Trust, then quit the game completely (EXIT in the main menu) and start it again. Reloading through the Mods menu is not enough.

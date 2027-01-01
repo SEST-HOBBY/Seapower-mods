@@ -5842,6 +5842,8 @@
   "rn_sea_lynx_mk8": "lynx_hma8",
   "rn_sea_vixen": "sea_vixen",
   "rn_ssbn_vanguard": "vanguard_class",
+  "rn_type23": "type23",
+  "rn_type23_refit": "type23",
   "rn_wildcat": "wildcat",
   "rnn_ddg_zeven": "zeven",
   "rnn_ddg_zeven_mlu": "zeven",
@@ -6345,6 +6347,7 @@
   "wp_ssn_victor3_imp": "red_victor3",
   "wp_su-24m2": "su24",
   "wp_su-24mp": "red_su24mp",
+  "wp_su-24sm3": "su24",
   "wp_su-25": "su25",
   "wp_su-25sm3": "red_su25sm3",
   "wp_su-27": "su27",
@@ -6429,7 +6432,6 @@
   ],
   "Germany": [
    "a400m_luftwaffe",
-   "lynx_mk88a",
    "nh90_germany"
   ],
   "Greece": [

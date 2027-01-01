@@ -89,6 +89,8 @@ class RegionalExpansionTest(unittest.TestCase):
                          + AFRICA_PATROLS)
         # MNO's own aircraft for the nations that joined after the original's purchase list was made.
         joined = {uid: a for uid, a in own_aircraft.OWN.items() if a["nation"] in africa_antarctica.NATION_SIDE}
+        # And those nations' own hulls from mods added later (africa_antarctica.OWN_UNITS).
+        joined.update({uid: {"nation": nation} for uid, (_, nation) in africa_antarctica.OWN_UNITS.items()})
         self.assertEqual({r["unit"]: r["nation"] for r in self.variant["catalogue"] if r["unit"] in joined},
                          {uid: a["nation"] for uid, a in joined.items()})
         self.assertEqual(len(self.variant["catalogue"]), len(self.original["catalogue"]) - len(lacks) + len(joined))

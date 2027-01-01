@@ -69,9 +69,9 @@ STAND_INS = {
         "usaf_f-5e": ("in service", "F-5E Tiger II"),
     },
     "South_Africa": {
-        "ran_ffh_anzac": ("closest type", "Valour class (MEKO A-200SAN); the Anzac is a MEKO 200"),
-        "ch_ss_thomson_mlu": ("same class", "Heroine class (Type 209/1400mod)"),
-        "mr_gripen_jas39c": ("in service", "JAS 39C Gripen"),
+        "san_valour": ("in service", "Valour class (MEKO A-200SAN)"),
+        "san_ss_heroine": ("in service", "Heroine class (Type 209/1400mod)"),
+        "saaf_gripen_c": ("in service", "JAS 39C Gripen, 2 Squadron"),
         "usaf_c-130": ("in service", "C-130BZ Hercules"),
     },
     "Nigeria": {
@@ -96,7 +96,7 @@ NATION_UNITS = {
                 "escorts": "ae_ffg_descubierta", "airlifts": "usaf_c-130"},
     "South_Africa": {"garrisons": ["usa_spa_m109a2"], "airDefence": ["nato_aaa_gdf"],
                      "troops": ["rn_mbt_mk13", "uk_ifv_fv510"],
-                     "escorts": "ran_ffh_anzac", "airlifts": "usaf_c-130"},
+                     "escorts": "san_valour", "airlifts": "usaf_c-130"},
     "Nigeria": {"garrisons": ["wp_mlrs_bm-21"], "airDefence": ["fr_sam_roland_launcher"],
                 "troops": ["wp_mbt_t-72a", "wp_mbt_t-55"],
                 "escorts": "phl_ff_hamilton", "airlifts": "usaf_c-130"},
@@ -230,6 +230,15 @@ ANTARCTIC_AIRFIELDS = ("ant_us_phoenix", "ant_uk_rothera", "ant_chl_marsh", "ant
                        "ant_chn_zhongshan")
 
 
+# South Africa's own ships and aircraft (Boon's mods): unit -> (the type whose GCO
+# price it takes, nation).
+OWN_UNITS = {
+    "san_valour": ("ran_ffh_anzac", "South_Africa"),
+    "san_ss_heroine": ("ch_ss_thomson_mlu", "South_Africa"),
+    "saaf_gripen_c": ("mr_gripen_jas39c", "South_Africa"),
+}
+
+
 def _force(name, base, kind, units, at=None, cargo=None):
     force = {"name": name, "base": base, "type": kind, "units": units}
     if at:
@@ -263,14 +272,14 @@ FORCES = [
     _force("Meknes Air Base F-5E Tiger II", "afr_mar_meknes", "Air", ["usaf_f-5e x8"]),
     # South Africa
     _force("Naval Base Simon's Town harbour", "afr_zaf_simons_town", "Surface",
-           ["ran_ffh_anzac x2 named SAS Amatola (F145); SAS Spioenkop (F147)"]),
+           ["san_valour x2 named SAS Amatola F145; SAS Spioenkop F147"]),
     _force("Naval Base Simon's Town submarines", "afr_zaf_simons_town", "Surface",
-           ["ch_ss_thomson_mlu named SAS Manthatisi (S101)"]),
+           ["san_ss_heroine named SAS Manthatisi S101"]),
     _force("South African Cape patrol", "afr_zaf_simons_town", "Surface",
-           ["ran_ffh_anzac named SAS Mendi (F148)"], at=[-35.3, 18.9]),
+           ["san_valour named SAS Mendi F148"], at=[-35.3, 18.9]),
     _force("Naval Base Durban harbour", "afr_zaf_durban", "Surface",
-           ["ran_ffh_anzac named SAS Isandlwana (F146)"]),
-    _force("Air Force Base Makhado Gripen C", "afr_zaf_makhado", "Air", ["mr_gripen_jas39c x10"]),
+           ["san_valour named SAS Isandlwana F146"]),
+    _force("Air Force Base Makhado Gripen C", "afr_zaf_makhado", "Air", ["saaf_gripen_c x10"]),
     _force("Air Force Base Waterkloof C-130BZ", "afr_zaf_waterkloof", "Air", ["usaf_c-130 x2"]),
     # Nigeria
     _force("Western Naval Command (Lagos) harbour", "afr_nga_lagos", "Surface",
@@ -355,6 +364,11 @@ def apply(world):
         if a["nation"] in NATION_SIDE:
             new["values"][uid] = new["values"][a["base"]]
             new["catalogue"].append(dict(rows[a["base"]], unit=uid, side=NATION_SIDE[a["nation"]], nation=a["nation"]))
+    # The nations' own hulls from mods that joined after the purchase list: each at the
+    # price of the type that stood in for it before.
+    for uid, (like, nation) in OWN_UNITS.items():
+        new["values"][uid] = new["values"][like]
+        new["catalogue"].append(dict(rows[like], unit=uid, side=NATION_SIDE[nation], nation=nation))
     bases = {b["id"]: b for b in new["bases"]}
     for b in BASES:
         if b["id"] in bases:
