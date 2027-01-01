@@ -26,6 +26,7 @@
 # contacts window, strike planner and map tools, resupply at sea from the
 # right-click menu, the mouse wheel in menus, and the
 # MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle,
+# a citation opened from DCM's Service Record over it,
 # the commander's face in the game's Task Force campaigns, and loading screens by the player's nation.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
 # its features decide for themselves (runtime/DcmFit.cs), and those that stand
@@ -194,6 +195,7 @@ t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$bet
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
+t CitationFrontTests "$here/CitationFrontTests.cs"
 t TaskForcePortraitTests "$here/TaskForcePortraitTests.cs" "$beta/runtime/TaskForcePortraitRules.cs"
 t NationLoadingTests "$here/NationLoadingTests.cs" "$beta/runtime/NationLoadingRules.cs"
 t MapCursorNotesTests "$here/MapCursorNotesTests.cs" "$beta/runtime/MapCursorRules.cs"
@@ -367,6 +369,7 @@ run resupply-menu mono "$out/ResupplyMenuTests.exe" "$flat" "$out/SEST.RuntimeFi
 run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini"
 run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run citation-front mono "$out/CitationFrontTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm"
 run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/gco_commanders" "$root/integration/dist/SEST_Integration/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run loading-screens-by-nation mono "$out/NationLoadingTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
