@@ -66,6 +66,16 @@
         "CurrentYearCost": "160000",
         "Category": "Bomb"
       },
+      "fr_vl_mica_ng_em": {
+        "WeaponCosts": "1500000",
+        "CurrentYearCost": "1700000",
+        "Category": "AAM"
+      },
+      "fr_vl_mica_ng_ir": {
+        "WeaponCosts": "1500000",
+        "CurrentYearCost": "1700000",
+        "Category": "AAM"
+      },
       "fury_aim120d": {
         "WeaponCosts": "960000",
         "CurrentYearCost": "1360000",
@@ -280,6 +290,21 @@
         "WeaponCosts": "680000",
         "CurrentYearCost": "2000000",
         "Category": "Torpedo"
+      },
+      "scx_bs1000": {
+        "WeaponCosts": "3000000",
+        "CurrentYearCost": "3500000",
+        "Category": "Land Attack"
+      },
+      "scx_bs2500": {
+        "WeaponCosts": "3000000",
+        "CurrentYearCost": "3500000",
+        "Category": "Land Attack"
+      },
+      "scx_mistral": {
+        "WeaponCosts": "14000",
+        "CurrentYearCost": "52000",
+        "Category": "SAM"
       },
       "sest_agr-30": {
         "WeaponCosts": "70000",
@@ -854,6 +879,11 @@
         "WeaponCosts": "8000000",
         "CurrentYearCost": "8000000",
         "Category": "Pod"
+      },
+      "fr_cal_40ctas_gpr_ab": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
       },
       "fr_cr10pr_pod": {
         "WeaponCosts": "5000",
@@ -2844,6 +2874,16 @@
         "Category": "Gun"
       },
       "san_vulcano_glr": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "scx_em380_dart": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "scx_laser": {
         "WeaponCosts": "90",
         "CurrentYearCost": "90",
         "Category": "Gun"
@@ -5488,6 +5528,76 @@
         "VesselCosts": "540000",
         "CurrentYearCost": "4600000",
         "Category": "Fishing"
+      },
+      "fr_cg_republique": {
+        "VesselCosts": "743000000",
+        "CurrentYearCost": "3020000000",
+        "Category": "CGN"
+      },
+      "fr_fdi_jumbo": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      },
+      "fr_fdi_xl": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      },
+      "fr_fdi_xl_aaw": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      },
+      "fr_fdi_xl_asmd": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      },
+      "fr_fdi_xl_strike": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      },
+      "fr_ffg_blueshark": {
+        "VesselCosts": "864000000",
+        "CurrentYearCost": "1261000000",
+        "Category": "FFG"
+      },
+      "fr_ffg_blueshark_mdcn": {
+        "VesselCosts": "864000000",
+        "CurrentYearCost": "1261000000",
+        "Category": "FFG"
+      },
+      "fr_ffg_blueshark_strike": {
+        "VesselCosts": "864000000",
+        "CurrentYearCost": "1261000000",
+        "Category": "FFG"
+      },
+      "fr_scx": {
+        "VesselCosts": "839000000",
+        "CurrentYearCost": "1355000000",
+        "Category": "DDG"
+      },
+      "fr_scx_b2": {
+        "VesselCosts": "839000000",
+        "CurrentYearCost": "1355000000",
+        "Category": "DDG"
+      },
+      "fr_scx_b3": {
+        "VesselCosts": "839000000",
+        "CurrentYearCost": "1355000000",
+        "Category": "DDG"
+      },
+      "fr_usv_seaquest_l": {
+        "VesselCosts": "1000000",
+        "CurrentYearCost": "2000000",
+        "Category": "USV"
+      },
+      "fr_usv_seaquest_m": {
+        "VesselCosts": "1000000",
+        "CurrentYearCost": "2000000",
+        "Category": "USV"
       },
       "ger_ffg_meko_a-400_amd": {
         "VesselCosts": "3464000000",
@@ -57325,6 +57435,174 @@
     },
     {
       "kind": "vessel",
+      "target": "fr_cg_republique",
+      "source": "wp_rkr_kirov",
+      "origin": "mapping",
+      "basis": "fictional nuclear missile cruiser: the author's Kirov figure",
+      "fields": {
+        "VesselCosts": "743000000",
+        "CurrentYearCost": "3020000000",
+        "Category": "CGN"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_fdi_jumbo",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "origin": "mapping",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure",
+      "fields": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_fdi_xl",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "origin": "mapping",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure",
+      "fields": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_fdi_xl_aaw",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "origin": "mapping",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure",
+      "fields": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_fdi_xl_asmd",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "origin": "mapping",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure",
+      "fields": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_fdi_xl_strike",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "origin": "mapping",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure",
+      "fields": {
+        "VesselCosts": "479000000",
+        "CurrentYearCost": "689000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_ffg_blueshark",
+      "source": "fr_ffg_aquitaine_aaw",
+      "origin": "mapping",
+      "basis": "fictional trimaran frigate: the author's Aquitaine air defence figure",
+      "fields": {
+        "VesselCosts": "864000000",
+        "CurrentYearCost": "1261000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_ffg_blueshark_mdcn",
+      "source": "fr_ffg_aquitaine",
+      "origin": "mapping",
+      "basis": "fictional trimaran frigate: the author's Aquitaine figure",
+      "fields": {
+        "VesselCosts": "864000000",
+        "CurrentYearCost": "1261000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_ffg_blueshark_strike",
+      "source": "fr_ffg_aquitaine",
+      "origin": "mapping",
+      "basis": "fictional trimaran frigate: the author's Aquitaine figure",
+      "fields": {
+        "VesselCosts": "864000000",
+        "CurrentYearCost": "1261000000",
+        "Category": "FFG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_scx",
+      "source": "fr_ddg_horizon",
+      "origin": "mapping",
+      "basis": "fictional destroyer: the author's Horizon figure",
+      "fields": {
+        "VesselCosts": "839000000",
+        "CurrentYearCost": "1355000000",
+        "Category": "DDG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_scx_b2",
+      "source": "fr_ddg_horizon",
+      "origin": "mapping",
+      "basis": "fictional destroyer: the author's Horizon figure",
+      "fields": {
+        "VesselCosts": "839000000",
+        "CurrentYearCost": "1355000000",
+        "Category": "DDG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_scx_b3",
+      "source": "fr_ddg_horizon",
+      "origin": "mapping",
+      "basis": "fictional destroyer: the author's Horizon figure",
+      "fields": {
+        "VesselCosts": "839000000",
+        "CurrentYearCost": "1355000000",
+        "Category": "DDG"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_usv_seaquest_l",
+      "source": "rnn_usv_12m",
+      "origin": "mapping",
+      "basis": "fictional unmanned ship: the author's unmanned surface vessel figure",
+      "fields": {
+        "VesselCosts": "1000000",
+        "CurrentYearCost": "2000000",
+        "Category": "USV"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_usv_seaquest_m",
+      "source": "rnn_usv_12m",
+      "origin": "mapping",
+      "basis": "fictional unmanned ship: the author's unmanned surface vessel figure",
+      "fields": {
+        "VesselCosts": "1000000",
+        "CurrentYearCost": "2000000",
+        "Category": "USV"
+      }
+    },
+    {
+      "kind": "vessel",
       "target": "ger_ffg_MEKO_A-400_AMD",
       "source": "ger_ffg_f127",
       "origin": "mapping",
@@ -68905,6 +69183,48 @@
     },
     {
       "kind": "weapon",
+      "target": "fr_cal_40ctas_gpr_ab",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "90",
+        "current": "90",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "45",
+        "current_high": "180",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "fr_CR10PR_pod",
       "origin": "completion",
       "source": null,
@@ -69949,6 +70269,30 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "weapon",
+      "target": "fr_vl_mica_ng_em",
+      "source": "fr_mica-ng-em",
+      "origin": "mapping",
+      "basis": "same MICA NG round",
+      "fields": {
+        "WeaponCosts": "1500000",
+        "CurrentYearCost": "1700000",
+        "Category": "AAM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "fr_vl_mica_ng_ir",
+      "source": "fr_mica-ng-ir",
+      "origin": "mapping",
+      "basis": "same MICA NG round",
+      "fields": {
+        "WeaponCosts": "1500000",
+        "CurrentYearCost": "1700000",
+        "Category": "AAM"
+      }
     },
     {
       "kind": "weapon",
@@ -86380,6 +86724,126 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "weapon",
+      "target": "scx_bs1000",
+      "source": "usa_prsm",
+      "origin": "mapping",
+      "basis": "fictional ballistic missile: the author's PrSM figure",
+      "fields": {
+        "WeaponCosts": "3000000",
+        "CurrentYearCost": "3500000",
+        "Category": "Land Attack"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "scx_bs2500",
+      "source": "usa_prsm",
+      "origin": "mapping",
+      "basis": "fictional ballistic missile: the author's PrSM figure",
+      "fields": {
+        "WeaponCosts": "3000000",
+        "CurrentYearCost": "3500000",
+        "Category": "Land Attack"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "scx_em380_dart",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "90",
+        "current": "90",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "45",
+        "current_high": "180",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "scx_laser",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "90",
+        "current": "90",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "45",
+        "current_high": "180",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "scx_mistral",
+      "source": "fr_mistral_f3",
+      "origin": "mapping",
+      "basis": "Mistral 3 round",
+      "fields": {
+        "WeaponCosts": "14000",
+        "CurrentYearCost": "52000",
+        "Category": "SAM"
+      }
     },
     {
       "kind": "weapon",
@@ -105575,18 +106039,18 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2859,
-      "historical_known": 2859,
-      "current_known": 2859,
-      "sest_eligible": 197,
-      "sest_historical_known": 197,
-      "sest_current_known": 197,
+      "eligible": 2867,
+      "historical_known": 2867,
+      "current_known": 2867,
+      "sest_eligible": 199,
+      "sest_historical_known": 199,
+      "sest_current_known": 199,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1396,
-      "historical_known": 1396,
-      "current_known": 1396,
+      "eligible": 1410,
+      "historical_known": 1410,
+      "current_known": 1410,
       "sest_eligible": 53,
       "sest_historical_known": 53,
       "sest_current_known": 53,
@@ -111622,6 +112086,44 @@
       },
       {
         "kind": "weapon",
+        "id": "fr_cal_40ctas_gpr_ab",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/ammunition/fr_cal_40ctas_gpr_ab.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "90",
+        "current": "90",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "90",
+          "current": "90",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "45",
+          "current_high": "180",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "45",
+        "current_high": "180"
+      },
+      {
+        "kind": "weapon",
         "id": "fr_cal_40mm",
         "owner": "3736147136",
         "path": "mods-source/3736147136/ammunition/fr_cal_40mm.ini",
@@ -114472,6 +114974,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "fr_vl_mica_ng_em",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/ammunition/fr_vl_mica_ng_em.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "1500000",
+        "current": "1700000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_mica-ng-em",
+          "current": "reviewed catalog mapping: fr_mica-ng-em"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_mica-ng-em; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "fr_vl_mica_ng_ir",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/ammunition/fr_vl_mica_ng_ir.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "1500000",
+        "current": "1700000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_mica-ng-ir",
+          "current": "reviewed catalog mapping: fr_mica-ng-ir"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_mica-ng-ir; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -144704,6 +145254,154 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "scx_bs1000",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/scx_bs1000.ini",
+        "category": "Land Attack",
+        "type": "Missile",
+        "historical": "3000000",
+        "current": "3500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usa_prsm",
+          "current": "reviewed catalog mapping: usa_prsm"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usa_prsm; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "scx_bs2500",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/scx_bs2500.ini",
+        "category": "Land Attack",
+        "type": "Missile",
+        "historical": "3000000",
+        "current": "3500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usa_prsm",
+          "current": "reviewed catalog mapping: usa_prsm"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usa_prsm; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "scx_em380_dart",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/ammunition/scx_em380_dart.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "90",
+        "current": "90",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "90",
+          "current": "90",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "45",
+          "current_high": "180",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "45",
+        "current_high": "180"
+      },
+      {
+        "kind": "weapon",
+        "id": "scx_laser",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/ammunition/scx_laser.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "90",
+        "current": "90",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "90",
+          "current": "90",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "45",
+          "current_high": "180",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "45",
+        "current_high": "180"
+      },
+      {
+        "kind": "weapon",
+        "id": "scx_mistral",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/ammunition/scx_mistral.ini",
+        "category": "SAM",
+        "type": "Missile",
+        "historical": "14000",
+        "current": "52000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_mistral_f3",
+          "current": "reviewed catalog mapping: fr_mistral_f3"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_mistral_f3; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -193152,6 +193850,30 @@
       },
       {
         "kind": "vessel",
+        "id": "fr_cg_republique",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_cg_republique.ini",
+        "category": "CGN",
+        "type": "Vessel",
+        "historical": "743000000",
+        "current": "3020000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: wp_rkr_kirov",
+          "current": "reviewed catalog mapping: wp_rkr_kirov"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: wp_rkr_kirov; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "fr_cvn_charles-de-gaulle",
         "owner": "3567256221",
         "path": "mods-source/3567256221/vessels/fr_cvn_charles-de-gaulle.ini",
@@ -193536,6 +194258,126 @@
       },
       {
         "kind": "vessel",
+        "id": "fr_fdi_jumbo",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_fdi_jumbo.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "479000000",
+        "current": "689000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h",
+          "current": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_fdi_xl",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_fdi_xl.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "479000000",
+        "current": "689000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h",
+          "current": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_fdi_xl_aaw",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_fdi_xl_aaw.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "479000000",
+        "current": "689000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h",
+          "current": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_fdi_xl_asmd",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_fdi_xl_asmd.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "479000000",
+        "current": "689000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h",
+          "current": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_fdi_xl_strike",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_fdi_xl_strike.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "479000000",
+        "current": "689000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h",
+          "current": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_fdi_amiral_ronarc'h; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "fr_ffg_aquitaine_asw",
         "owner": "3567256221",
         "path": "mods-source/3567256221/vessels/fr_ffg_aquitaine_asw.ini",
@@ -193602,6 +194444,78 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_ffg_blueshark",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_ffg_blueshark.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "864000000",
+        "current": "1261000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_ffg_aquitaine_aaw",
+          "current": "reviewed catalog mapping: fr_ffg_aquitaine_aaw"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_ffg_aquitaine_aaw; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_ffg_blueshark_mdcn",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_ffg_blueshark_mdcn.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "864000000",
+        "current": "1261000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_ffg_aquitaine",
+          "current": "reviewed catalog mapping: fr_ffg_aquitaine"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_ffg_aquitaine; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_ffg_blueshark_strike",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_ffg_blueshark_strike.ini",
+        "category": "FFG",
+        "type": "Vessel",
+        "historical": "864000000",
+        "current": "1261000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_ffg_aquitaine",
+          "current": "reviewed catalog mapping: fr_ffg_aquitaine"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_ffg_aquitaine; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -193800,6 +194714,78 @@
       },
       {
         "kind": "vessel",
+        "id": "fr_scx",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_scx.ini",
+        "category": "DDG",
+        "type": "Vessel",
+        "historical": "839000000",
+        "current": "1355000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_ddg_horizon",
+          "current": "reviewed catalog mapping: fr_ddg_horizon"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_ddg_horizon; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_scx_b2",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_scx_b2.ini",
+        "category": "DDG",
+        "type": "Vessel",
+        "historical": "839000000",
+        "current": "1355000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_ddg_horizon",
+          "current": "reviewed catalog mapping: fr_ddg_horizon"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_ddg_horizon; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_scx_b3",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_scx_b3.ini",
+        "category": "DDG",
+        "type": "Vessel",
+        "historical": "839000000",
+        "current": "1355000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: fr_ddg_horizon",
+          "current": "reviewed catalog mapping: fr_ddg_horizon"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: fr_ddg_horizon; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "fr_ss_agosta",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/vessels/fr_ss_agosta.ini",
@@ -193962,6 +194948,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_usv_seaquest_l",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_usv_seaquest_l.ini",
+        "category": "USV",
+        "type": "Vessel",
+        "historical": "1000000",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: rnn_usv_12m",
+          "current": "reviewed catalog mapping: rnn_usv_12m"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: rnn_usv_12m; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_usv_seaquest_m",
+        "owner": "3822142534",
+        "path": "mods-source/3822142534/vessels/fr_usv_seaquest_m.ini",
+        "category": "USV",
+        "type": "Vessel",
+        "historical": "1000000",
+        "current": "2000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: rnn_usv_12m",
+          "current": "reviewed catalog mapping: rnn_usv_12m"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: rnn_usv_12m; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -278144,25 +279178,25 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1788,
+      "weapon": 1794,
       "vessel": 318,
       "aircraft": 282,
       "land": 1377
     },
-    "known_fields_preserved": 8413,
+    "known_fields_preserved": 8451,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
-      "Gun": 307,
+      "Gun": 310,
       "ASM": 479,
-      "AAM": 302,
+      "AAM": 304,
       "Rocket": 48,
       "Pod": 285,
-      "SAM": 377,
+      "SAM": 378,
       "ATGM": 54,
       "Ignore": 32,
       "Other": 83,
-      "Land Attack": 91,
+      "Land Attack": 93,
       "Fuel tank": 96,
       "Bomb": 139,
       "ARM": 51,
@@ -278179,7 +279213,7 @@
       "DD": 51,
       "FF": 52,
       "FS": 21,
-      "FFG": 174,
+      "FFG": 182,
       "LHD": 12,
       "LPA": 1,
       "LPD": 17,
@@ -278196,16 +279230,18 @@
       "RAFT": 8,
       "CL": 3,
       "DDH": 16,
-      "DDG": 229,
+      "DDG": 232,
       "CV": 35,
       "LPH": 8,
       "PTG": 34,
       "AGI": 6,
       "FAC": 52,
+      "CGN": 16,
       "CVN": 18,
       "LC": 19,
       "SSBN": 24,
       "SSN": 72,
+      "USV": 16,
       "FSG": 12,
       "TUG": 1,
       "AKL": 1,
@@ -278225,7 +279261,6 @@
       "LSH": 1,
       "PB": 8,
       "UUV": 8,
-      "USV": 14,
       "MCM": 1,
       "PGG": 3,
       "M": 1,
@@ -278234,7 +279269,6 @@
       "BB": 2,
       "BBG": 2,
       "DLG": 2,
-      "CGN": 15,
       "CLG": 1,
       "LCS": 2,
       "LKA": 1,

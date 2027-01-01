@@ -10792,6 +10792,8 @@
     "ran_opv_arafura": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
     "ran_pb_attack": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
     "ran_pb_fremantle": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
+    "fr_usv_seaquest_l": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
+    "fr_usv_seaquest_m": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "fr_ffg_lafayette_version_opv": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "fr_ffg_lafayette_version_opv_modernized": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "ita_fs_ppx": "home_ita_taranto, home_fra_toulon, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
@@ -12376,6 +12378,7 @@
     "fgs_ptg_tiger": 21,
     "fgs_ss_type_205": 31,
     "fgs_ss_type_206": 33,
+    "fr_cg_republique": 595,
     "fr_cvn_charles-de-gaulle": 665,
     "fr_edar_afv-ifv": 18,
     "fr_edar_apc": 18,
@@ -12390,15 +12393,28 @@
     "fr_edas_tank": 13,
     "fr_edas_vl": 13,
     "fr_fdi_amiral_ronarc'h": 145,
+    "fr_fdi_jumbo": 152,
+    "fr_fdi_xl": 156,
+    "fr_fdi_xl_aaw": 156,
+    "fr_fdi_xl_asmd": 156,
+    "fr_fdi_xl_strike": 156,
     "fr_ffg_aquitaine_modernized_asw": 180,
+    "fr_ffg_blueshark": 167,
+    "fr_ffg_blueshark_mdcn": 167,
+    "fr_ffg_blueshark_strike": 167,
     "fr_ffg_flor\u00e9al": 130,
     "fr_ffg_lafayette_version_opv": 130,
     "fr_ffg_lafayette_version_opv_modernized": 130,
+    "fr_scx": 306,
+    "fr_scx_b2": 306,
+    "fr_scx_b3": 306,
     "fr_ss_agosta": 77,
     "fr_ss_daphne": 54,
     "fr_ss_psm3g": 5,
     "fr_ssn_rubis": 195,
     "fr_ssn_suffren_dds": 163,
+    "fr_usv_seaquest_l": 21,
+    "fr_usv_seaquest_m": 16,
     "fra_cv_clemenceau_60_deck_parkings": 558,
     "fra_cv_clemenceau_60_low": 558,
     "fra_cv_clemenceau_70_deck_parkings": 558,
@@ -17504,6 +17520,18 @@
       "tier": 0
     },
     {
+      "unit": "fr_usv_seaquest_l",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0
+    },
+    {
+      "unit": "fr_usv_seaquest_m",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0
+    },
+    {
       "unit": "fr_ddg_horizon",
       "side": "blue",
       "nation": "France",
@@ -17511,6 +17539,36 @@
     },
     {
       "unit": "fr_fdi_amiral_ronarc'h",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_fdi_jumbo",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_fdi_xl",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_fdi_xl_aaw",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_fdi_xl_asmd",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_fdi_xl_strike",
       "side": "blue",
       "nation": "France",
       "tier": 2
@@ -17529,6 +17587,24 @@
     },
     {
       "unit": "fr_ffg_aquitaine_modernized_asw",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_ffg_blueshark",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_ffg_blueshark_mdcn",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_ffg_blueshark_strike",
       "side": "blue",
       "nation": "France",
       "tier": 2
@@ -17582,10 +17658,34 @@
       "tier": 4
     },
     {
+      "unit": "fr_scx",
+      "side": "blue",
+      "nation": "France",
+      "tier": 4
+    },
+    {
+      "unit": "fr_scx_b2",
+      "side": "blue",
+      "nation": "France",
+      "tier": 4
+    },
+    {
+      "unit": "fr_scx_b3",
+      "side": "blue",
+      "nation": "France",
+      "tier": 4
+    },
+    {
       "unit": "fr_ssbn_triomphant",
       "side": "blue",
       "nation": "France",
       "tier": 4
+    },
+    {
+      "unit": "fr_cg_republique",
+      "side": "blue",
+      "nation": "France",
+      "tier": 5
     },
     {
       "unit": "fr_cvn_charles-de-gaulle",

@@ -424,6 +424,9 @@ EXCUSES = {
     "modern-turkish-navy-2030": (
         "external", "the Turkish Tepe-class (TF-2000) air defence destroyer in five fits and TCG Istanbul "
         "in four, with 35 trial missions; no authored mission names it"),
+    "french-navy-what-if": (
+        "external", "a fictional French Navy (Blue Shark, SCX-26, CNLM cruiser, FDI XL and Jumbo, SeaQuest); "
+        "no authored mission names it"),
     "future-royal-navy-pack": (
         "external", "a modern and future Royal Navy in 20 ships: Type 26, Type 31, Type 32 and Type 83, "
         "Dreadnought, carriers, minehunters and what-if designs; no authored mission names it"),

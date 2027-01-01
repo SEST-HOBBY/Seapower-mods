@@ -231,7 +231,7 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (63):
+In the collection for other campaigns and scenarios (64):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
@@ -252,6 +252,7 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
 3434693420    other campaigns                  F-15J Peace Eagle
 3591820675    other campaigns                  F-8 Crusader
+3822142534    other campaigns                  French Navy, what if ?
 3865462532    other campaigns                  Future Royal Navy Warships Complete Pack
 3505388387    other campaigns                  General Dynamics F-16D Block 40 Barak II
 3412480633    other campaigns                  Ground Upgrade: IFV

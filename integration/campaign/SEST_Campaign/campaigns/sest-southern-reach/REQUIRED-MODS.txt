@@ -115,7 +115,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (189): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (190): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -170,6 +170,7 @@ shared file wins for the mods above.
   3673703427    Fattah-1
   3672497668    Fattah-2
   3758943352    French Air Force
+  3822142534    French Navy, what if ?
   3865462532    Future Royal Navy Warships Complete Pack
   3505388387    General Dynamics F-16D Block 40 Barak II
   3461044389    Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)

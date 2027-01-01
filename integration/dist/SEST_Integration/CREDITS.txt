@@ -117,14 +117,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-255 of the unit files here are another author's file with
+257 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 255 below
+every file of its kind in the collection, and the 257 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -305,6 +305,10 @@ listed whatever the percentage: they are still that author's.
 
   French Helicopter Package  (workshop 3567228449)
        98%  ammunition/usa_agm-114k.ini
+
+  French Navy, what if ?  (workshop 3822142534)
+      100%  ammunition/scx_bs1000.ini
+      100%  ammunition/scx_bs2500.ini
 
   General Atomics MQ-9 Reaper  (workshop 3503670861)
        98%  aircraft/usaf_mq-9_er.ini

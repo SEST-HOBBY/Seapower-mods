@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2859 | 2859 | 2859 |
-| vessel | 1396 | 1396 | 1396 |
+| weapon | 2867 | 2867 | 2867 |
+| vessel | 1410 | 1410 | 1410 |
 | aircraft | 1132 | 1132 | 1132 |
 | land | 702 | 702 | 702 |
 
-Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No acquisition-point field was used as USD.
+Preserved 8451 pre-existing usable price fields. Filled 3771 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -233,6 +233,7 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `fr_cal_27mm` | Gun | 5.4 | 46 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_cal_30mm` | Gun | 7.2 | 62 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_cal_30x113mm` | Gun | 7.2 | 62 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_cal_40ctas_gpr_ab` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `fr_cal_40mm` | Gun | 18 | 150 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_cal_40mm_oet_chr` | Gun | 18 | 150 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_cal_40mm_oflt` | Gun | 18 | 150 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -338,6 +339,8 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `fr_targeting_pod` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `fr_tv-ct_cldp` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `fr_type155_sneb` | Other | 3500 | 18000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_vl_mica_ng_em` | AAM | 1500000 | 1700000 | historical: existing usable value preserved (reviewed catalog mapping: fr_mica-ng-em); current: existing usable value preserved (reviewed catalog mapping: fr_mica-ng-em) | counted |
+| `fr_vl_mica_ng_ir` | AAM | 1500000 | 1700000 | historical: existing usable value preserved (reviewed catalog mapping: fr_mica-ng-ir); current: existing usable value preserved (reviewed catalog mapping: fr_mica-ng-ir) | counted |
 | `fr_vt-1` | SAM | 33000 | 275000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fra_R440` | SAM | 33000 | 275000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `Fs` | Ignore | 0 | 0 | historical: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition); current: rough model (non-procured helper, simulated process, personnel or transfer; cost included in its parent or not a material acquisition) | included or non-procured |
@@ -1383,6 +1386,11 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `scalp-eg` | Land Attack | 960000 | 1750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `scn_nasams_aim120c7` | SAM | 835000 | 1380000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `scn_nasams_aim9x` | SAM | 295000 | 535000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `scx_bs1000` | Land Attack | 3000000 | 3500000 | historical: existing usable value preserved (reviewed catalog mapping: usa_prsm); current: existing usable value preserved (reviewed catalog mapping: usa_prsm) | counted |
+| `scx_bs2500` | Land Attack | 3000000 | 3500000 | historical: existing usable value preserved (reviewed catalog mapping: usa_prsm); current: existing usable value preserved (reviewed catalog mapping: usa_prsm) | counted |
+| `scx_em380_dart` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
+| `scx_laser` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
+| `scx_mistral` | SAM | 14000 | 52000 | historical: existing usable value preserved (reviewed catalog mapping: fr_mistral_f3); current: existing usable value preserved (reviewed catalog mapping: fr_mistral_f3) | counted |
 | `se_kepd_350_LQS` | ASM | 940000 | 1750000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `sest_agr-30` | ATGM | 70000 | 150000 | historical: existing usable value preserved (SEST checked research: AGR-30 Redback is fictional: a seeker and role comparison with the AGM-114L Longbow Hellfire, whose catalog pair (usa_agm-114l, reference 1998) is copied; not a published price; low confidence); current: existing usable value preserved (SEST checked research: AGR-30 Redback is fictional: a seeker and role comparison with the AGM-114L Longbow Hellfire, whose catalog pair (usa_agm-114l, reference 1998) is copied; not a published price; low confidence) | counted |
 | `sest_agr-30_pod` | Pod | 25000 | 25000 | historical: rough model (seven-tube reusable rocket-pod hardware, excluding its rockets; PB2020 LAU-68 comparator rounded to 2026); current: rough model (seven-tube reusable rocket-pod hardware, excluding its rockets; PB2020 LAU-68 comparator rounded to 2026) | counted |
@@ -3134,6 +3142,7 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `fgs_ss_type_205` | SS | 24000000 | 254000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fgs_ss_type_206` | SS | 24000000 | 254000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fgs_ss_type_209-1200` | SS | 49000000 | 406000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_cg_republique` | CGN | 743000000 | 3020000000 | historical: existing usable value preserved (reviewed catalog mapping: wp_rkr_kirov); current: existing usable value preserved (reviewed catalog mapping: wp_rkr_kirov) | counted |
 | `fr_cvn_charles-de-gaulle` | CVN | 1800000000 | 4520000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_cvn_charles-de-gaulle_late` | CVN | 1800000000 | 4520000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ddg_horizon` | DDG | 839000000 | 1355000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3150,9 +3159,17 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `fr_edas_tank` | LC | 4500000 | 6000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_edas_vl` | LC | 4500000 | 6000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_fdi_amiral_ronarc'h` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_fdi_jumbo` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h); current: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h) | counted |
+| `fr_fdi_xl` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h); current: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h) | counted |
+| `fr_fdi_xl_aaw` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h); current: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h) | counted |
+| `fr_fdi_xl_asmd` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h); current: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h) | counted |
+| `fr_fdi_xl_strike` | FFG | 479000000 | 689000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h); current: existing usable value preserved (reviewed catalog mapping: fr_fdi_amiral_ronarc'h) | counted |
 | `fr_ffg_aquitaine_asw` | FFG | 864000000 | 1261000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ffg_aquitaine_modernized_aaw` | FFG | 864000000 | 1261000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ffg_aquitaine_modernized_asw` | FFG | 864000000 | 1261000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_ffg_blueshark` | FFG | 864000000 | 1261000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_ffg_aquitaine_aaw); current: existing usable value preserved (reviewed catalog mapping: fr_ffg_aquitaine_aaw) | counted |
+| `fr_ffg_blueshark_mdcn` | FFG | 864000000 | 1261000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_ffg_aquitaine); current: existing usable value preserved (reviewed catalog mapping: fr_ffg_aquitaine) | counted |
+| `fr_ffg_blueshark_strike` | FFG | 864000000 | 1261000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_ffg_aquitaine); current: existing usable value preserved (reviewed catalog mapping: fr_ffg_aquitaine) | counted |
 | `fr_ffg_floréal` | FF | 110000000 | 260000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ffg_lafayette_modernized` | FFG | 397000000 | 847000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ffg_lafayette_version_opv` | FFG | 397000000 | 847000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3161,6 +3178,9 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `fr_raft_fm` | RAFT | 10000 | 30000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_raft_sof_black` | RAFT | 10000 | 30000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_raft_sof_bme` | RAFT | 10000 | 30000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_scx` | DDG | 839000000 | 1355000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_ddg_horizon); current: existing usable value preserved (reviewed catalog mapping: fr_ddg_horizon) | counted |
+| `fr_scx_b2` | DDG | 839000000 | 1355000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_ddg_horizon); current: existing usable value preserved (reviewed catalog mapping: fr_ddg_horizon) | counted |
+| `fr_scx_b3` | DDG | 839000000 | 1355000000 | historical: existing usable value preserved (reviewed catalog mapping: fr_ddg_horizon); current: existing usable value preserved (reviewed catalog mapping: fr_ddg_horizon) | counted |
 | `fr_ss_agosta` | SS | 24000000 | 254000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ss_daphne` | SS | 24000000 | 254000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ss_psm3g` | SS | 1900000 | 7600000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -3168,6 +3188,8 @@ Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No 
 | `fr_ssn_rubis` | SSN | 343000000 | 1153000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ssn_suffren` | SSN | 1919000000 | 2484000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_ssn_suffren_dds` | SSN | 1919000000 | 2484000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_usv_seaquest_l` | USV | 1000000 | 2000000 | historical: existing usable value preserved (reviewed catalog mapping: rnn_usv_12m); current: existing usable value preserved (reviewed catalog mapping: rnn_usv_12m) | counted |
+| `fr_usv_seaquest_m` | USV | 1000000 | 2000000 | historical: existing usable value preserved (reviewed catalog mapping: rnn_usv_12m); current: existing usable value preserved (reviewed catalog mapping: rnn_usv_12m) | counted |
 | `fra_cv_clemenceau_60_deck_parkings` | CV | 154000000 | 1726000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fra_cv_clemenceau_60_low` | CV | 154000000 | 1726000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fra_cv_clemenceau_70_deck_parkings` | CV | 154000000 | 1726000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

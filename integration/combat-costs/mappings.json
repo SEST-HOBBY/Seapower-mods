@@ -725,6 +725,31 @@
       "target": "sov_mi28_9m120",
       "source": "wp_9m114",
       "basis": "Mi-28 Havoc: 9M120 Ataka, the successor of the 9M114 Shturm on the same launcher; the author's Shturm figure, a lower bound"
+    },
+    {
+      "target": "fr_vl_mica_ng_em",
+      "source": "fr_mica-ng-em",
+      "basis": "same MICA NG round"
+    },
+    {
+      "target": "fr_vl_mica_ng_ir",
+      "source": "fr_mica-ng-ir",
+      "basis": "same MICA NG round"
+    },
+    {
+      "target": "scx_mistral",
+      "source": "fr_mistral_f3",
+      "basis": "Mistral 3 round"
+    },
+    {
+      "target": "scx_bs1000",
+      "source": "usa_prsm",
+      "basis": "fictional ballistic missile: the author's PrSM figure"
+    },
+    {
+      "target": "scx_bs2500",
+      "source": "usa_prsm",
+      "basis": "fictional ballistic missile: the author's PrSM figure"
     }
   ],
   "aircraft": [
@@ -8727,6 +8752,76 @@
       "source": "civ_fv_sidetrawler",
       "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
       "category": "Fishing"
+    },
+    {
+      "target": "fr_ffg_blueshark",
+      "source": "fr_ffg_aquitaine_aaw",
+      "basis": "fictional trimaran frigate: the author's Aquitaine air defence figure"
+    },
+    {
+      "target": "fr_ffg_blueshark_mdcn",
+      "source": "fr_ffg_aquitaine",
+      "basis": "fictional trimaran frigate: the author's Aquitaine figure"
+    },
+    {
+      "target": "fr_ffg_blueshark_strike",
+      "source": "fr_ffg_aquitaine",
+      "basis": "fictional trimaran frigate: the author's Aquitaine figure"
+    },
+    {
+      "target": "fr_scx",
+      "source": "fr_ddg_horizon",
+      "basis": "fictional destroyer: the author's Horizon figure"
+    },
+    {
+      "target": "fr_scx_b2",
+      "source": "fr_ddg_horizon",
+      "basis": "fictional destroyer: the author's Horizon figure"
+    },
+    {
+      "target": "fr_scx_b3",
+      "source": "fr_ddg_horizon",
+      "basis": "fictional destroyer: the author's Horizon figure"
+    },
+    {
+      "target": "fr_cg_republique",
+      "source": "wp_rkr_kirov",
+      "basis": "fictional nuclear missile cruiser: the author's Kirov figure"
+    },
+    {
+      "target": "fr_usv_seaquest_l",
+      "source": "rnn_usv_12m",
+      "basis": "fictional unmanned ship: the author's unmanned surface vessel figure"
+    },
+    {
+      "target": "fr_usv_seaquest_m",
+      "source": "rnn_usv_12m",
+      "basis": "fictional unmanned ship: the author's unmanned surface vessel figure"
+    },
+    {
+      "target": "fr_fdi_jumbo",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl_aaw",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl_asmd",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl_strike",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
     }
   ],
   "land": [
