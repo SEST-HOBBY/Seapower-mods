@@ -5652,6 +5652,16 @@
       "basis": "SAAF JAS 39C Gripen: the author's JAS 39C figure"
     },
     {
+      "target": "saaf_oryx",
+      "source": "ara_puma_pna",
+      "basis": "Atlas Oryx, a Puma derivative: the author's Puma figure"
+    },
+    {
+      "target": "saaf_puma",
+      "source": "ara_puma_pna",
+      "basis": "SA 330 Puma: the author's Puma figure"
+    },
+    {
       "target": "rn_f-35c_mw",
       "source": "usn_f-35c",
       "basis": "Royal Navy F-35C of the what-if catapult carrier: the author's F-35C figure"

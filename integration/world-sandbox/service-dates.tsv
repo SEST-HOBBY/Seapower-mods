@@ -271,3 +271,10 @@ year	what	units	source	words in the source
 1998	in service	rnn_lpd_rotterdam rnn_lpd_rotterdam_old	https://en.wikipedia.org/w/index.php?title=Rotterdam-class_landing_platform_dock&oldid=1387488984	HNLMS Rotterdam was commissioned in 1998 and HNLMS Johan de Witt in 2007.
 2007	in service	rnn_lpd_johan rnn_lpd_johan_old	https://en.wikipedia.org/w/index.php?title=Rotterdam-class_landing_platform_dock&oldid=1387488984	HNLMS Rotterdam was commissioned in 1998 and HNLMS Johan de Witt in 2007.
 2024	planned	rnn_uav_skeldar	https://en.wikipedia.org/w/index.php?title=UMS_Skeldar_V-200&oldid=1372875365	The Royal Netherlands Navy and Belgian Navy will use the V-200 on their future MCMV's (mine countermeasure vessels), of which the first will be operational in 2024.
+2017	in service	rn_cv_queen_elizabeth rn_cv_qe_custom	https://en.wikipedia.org/w/index.php?title=HMS_Queen_Elizabeth_(R08)&oldid=1390289200	commissioned on 7 December 2017 and entered service in 2020
+2015	type in service	rn_f-35b	https://en.wikipedia.org/w/index.php?title=Lockheed_Martin_F-35_Lightning_II&oldid=1394223856	introduction = F-35B: 31 July 2015 (USMC)
+2014	in service	rn_merlin_hma	https://en.wikipedia.org/w/index.php?title=AgustaWestland_AW101&oldid=1393250100	The HM2 achieved IOC on 30 June 2014
+2021	in service	rn_merlin_aew	https://en.wikipedia.org/w/index.php?title=AgustaWestland_AW101&oldid=1393250100	While Crowsnest was deployed with the UK carrier strike group in 2021
+1989	in service	rn_mhc_sandown	https://en.wikipedia.org/w/index.php?title=Sandown-class_minehunter&oldid=1392136777	commissioned into Royal Navy service on 9 June 1989
+0	none	rn_cv_queen_elizabeth_catobar rn_cv_qe_mlu rn_cvn_king_george rn_f-35c_mw		never built (the authors' what-if catapult carriers and the F-35C that would fly from them)
+0	none	rn_lc_lcvp usn_lc_lcvp usn_lc_lcm8		landing craft carried by the mods' dock ships; no year looked up (1 Jan 2027)

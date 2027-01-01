@@ -117,14 +117,14 @@ paint) of a round shipped by:
   Type 003 Fujian / Type 004 CVN Aircraft Carriers  (workshop 3486502935)
       plan_pl-10, plan_pl-15
 
-252 of the unit files here are another author's file with
+255 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file
 override - there is no way to alter one line of somebody's
 aircraft without shipping the whole aircraft - so this is how a
 patch has to work, and this list is what it patches.
 
 Measured, not declared: every shipped unit file is diffed against
-every file of its kind in the collection, and the 252 below
+every file of its kind in the collection, and the 255 below
 came back 90% or more alike. The percentage is how much of the
 file is unchanged.
 Files carried for a mod that was removed from the Workshop are
@@ -319,6 +319,9 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_rim-111e-a.ini
       100%  ammunition/usn_ugm-111e.ini
 
+  IRGC Navy  (workshop 3866850054)
+      100%  ammunition/mfw_sayyad3.ini
+
   J-20 (歼-20 威龙)  (workshop 3591563716)
       100%  aircraft/plaaf_j-20a.ini
 
@@ -350,6 +353,10 @@ listed whatever the percentage: they are still that author's.
 
   Nimitz Expanded  (workshop 3432592449)
        99%  vessels/usn_cvn_nimitz_variants.ini
+
+  North Korean Choe Hyon Class  (workshop 3866639824)
+      100%  ammunition/kpn_hwasal-2.ini
+      100%  ammunition/kpn_supersonic_ascm.ini
 
   Pakistani Pack  (workshop 3812140001)
       100%  ammunition/plan_cm-302.ini

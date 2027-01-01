@@ -4250,11 +4250,13 @@ RU_AIRCRAFT = {
                                     "Russian tactical reconnaissance UAV)", None),
     "usn_orlan10705": (ALL_SOVIET, "the Orlan-10, the Special Technology Center's UAV for the "
                                    "Russian armed forces", None),
+    "sov_mi28n": (ALL_SOVIET, "the Mi-28N, in Russian service from 2009 (its own ServiceDate)", None),
 }
 # Every other non-stock aircraft whose winning squadrons file registers a
 # squadron Soviet, with the reason; the game's own aircraft are left as the
 # game ships them (no stub touches a stock id).
 RU_AIRCRAFT_LEFT_SOVIET = {
+    "sov_mi28a": "the Mi-28A, the Soviet prototype of 1989 (its own ServiceDate)",
     "wp_ka-52k": ("the author's alt-history Soviet Ka-52K of 1985 (its own ServiceDate): no "
                   "such helicopter existed, so it is fictional and stays Soviet"),
     "wp_ka-52k_1991": ("the author's alt-history Soviet Ka-52K of 1991 (its own ServiceDate): "

@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2858 | 2858 | 2858 |
+| weapon | 2859 | 2859 | 2859 |
 | vessel | 1396 | 1396 | 1396 |
-| aircraft | 1130 | 1130 | 1130 |
+| aircraft | 1132 | 1132 | 1132 |
 | land | 702 | 702 | 702 |
 
-Preserved 8409 pre-existing usable price fields. Filled 3763 missing fields. No acquisition-point field was used as USD.
+Preserved 8413 pre-existing usable price fields. Filled 3765 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1367,6 +1367,7 @@ Preserved 8409 pre-existing usable price fields. Filled 3763 missing fields. No 
 | `saaf_aim_120c` | AAM | 565000 | 1200000 | historical: existing usable value preserved (reviewed catalog mapping: usaf_aim-120c); current: existing usable value preserved (reviewed catalog mapping: usaf_aim-120c) | counted |
 | `saaf_bk27_27mm` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `saaf_iris_t` | AAM | 400000 | 400000 | historical: existing usable value preserved (reviewed catalog mapping: eu_iris-t); current: existing usable value preserved (reviewed catalog mapping: eu_iris-t) | counted |
+| `saaf_mag_oryx_762` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
 | `saaf_meteor` | AAM | 2800000 | 2800000 | historical: existing usable value preserved (reviewed catalog mapping: eu_meteor); current: existing usable value preserved (reviewed catalog mapping: eu_meteor) | counted |
 | `saaf_rbs15_gungnir` | ASM | 985000 | 3070000 | historical: existing usable value preserved (reviewed catalog mapping: swe_rbs15_mk4); current: existing usable value preserved (reviewed catalog mapping: swe_rbs15_mk4) | counted |
 | `san_cal_30mm_mpds` | Gun | 90 | 90 | historical: rough model (per-projectile calibre-band replacement estimate, not cost per burst); current: rough model (per-projectile calibre-band replacement estimate, not cost per burst) | counted |
@@ -5031,6 +5032,8 @@ Preserved 8409 pre-existing usable price fields. Filled 3763 missing fields. No 
 | `rs_a330_mrtt` | Aircraft | 180000000 | 230000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `S-70B-2_Seahawk` | Aircraft | 11300000 | 36500000 | historical: existing usable value preserved (reviewed catalog mapping: ran_s-70b-2_seahawk); current: existing usable value preserved (reviewed catalog mapping: ran_s-70b-2_seahawk) | counted |
 | `saaf_gripen_c` | Aircraft | 40000000 | 61000000 | historical: existing usable value preserved (reviewed catalog mapping: mr_gripen_jas39c); current: existing usable value preserved (reviewed catalog mapping: mr_gripen_jas39c) | counted |
+| `saaf_oryx` | Aircraft | 1200000 | 11200000 | historical: existing usable value preserved (reviewed catalog mapping: ara_puma_pna); current: existing usable value preserved (reviewed catalog mapping: ara_puma_pna) | counted |
+| `saaf_puma` | Aircraft | 1200000 | 11200000 | historical: existing usable value preserved (reviewed catalog mapping: ara_puma_pna); current: existing usable value preserved (reviewed catalog mapping: ara_puma_pna) | counted |
 | `saaf_super_lynx_mk64` | Aircraft | 4100000 | 22500000 | historical: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote) | counted |
 | `saaf_wasp` | Aircraft | 260000 | 2800000 | historical: existing usable value preserved (reviewed catalog mapping: rn_wasp); current: existing usable value preserved (reviewed catalog mapping: rn_wasp) | counted |
 | `se_jas-39` | Aircraft | 6700000 | 45800000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

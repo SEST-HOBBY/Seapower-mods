@@ -472,6 +472,9 @@ EXCUSES = {
     "saaf-gripen-c": (
         "external", "the JAS 39C Gripen of 2 Squadron, South African Air Force, all 17 airframes; no "
         "authored mission names it"),
+    "saaf-oryx-and-puma": (
+        "external", "the Atlas Oryx and SA 330 Puma transport helicopters of the South African Air Force; "
+        "no authored mission names them"),
     "gulf-navies": (
         "external", "eighteen ships of the United Arab Emirates and Qatar in seven classes, from missile "
         "boats to the Al Zubarah air defence corvette; no authored mission names it"),
@@ -489,9 +492,6 @@ EXCUSES = {
         "mission names it"),
     "mi-28-havoc": (
         "external", "the Mi-28A and Mi-28N Night Hunter attack helicopters; no authored mission names it"),
-    "queen-elizabeth-catobar": (
-        "external", "hMS Queen Elizabeth and HMS Prince of Wales, as built and in a what-if catapult "
-        "version; no authored mission names it"),
     "republic-of-china-armed-forces": (
         "external", "Taiwan's fleet, air force and army in Global Command Operations; "
         "no authored mission names it"),

@@ -2808,6 +2808,11 @@
         "CurrentYearCost": "90",
         "Category": "Gun"
       },
+      "saaf_mag_oryx_762": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
       "san_cal_30mm_mpds": {
         "WeaponCosts": "90",
         "CurrentYearCost": "90",
@@ -8310,6 +8315,14 @@
       "saaf_gripen_c": {
         "AircraftCosts": "40000000",
         "CurrentYearCost": "61000000"
+      },
+      "saaf_oryx": {
+        "AircraftCosts": "1200000",
+        "CurrentYearCost": "11200000"
+      },
+      "saaf_puma": {
+        "AircraftCosts": "1200000",
+        "CurrentYearCost": "11200000"
       },
       "saaf_wasp": {
         "AircraftCosts": "260000",
@@ -22189,6 +22202,28 @@
       "fields": {
         "AircraftCosts": "40000000",
         "CurrentYearCost": "61000000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "saaf_oryx",
+      "source": "ara_puma_pna",
+      "origin": "mapping",
+      "basis": "Atlas Oryx, a Puma derivative: the author's Puma figure",
+      "fields": {
+        "AircraftCosts": "1200000",
+        "CurrentYearCost": "11200000"
+      }
+    },
+    {
+      "kind": "aircraft",
+      "target": "saaf_puma",
+      "source": "ara_puma_pna",
+      "origin": "mapping",
+      "basis": "SA 330 Puma: the author's Puma figure",
+      "fields": {
+        "AircraftCosts": "1200000",
+        "CurrentYearCost": "11200000"
       }
     },
     {
@@ -85952,6 +85987,48 @@
     },
     {
       "kind": "weapon",
+      "target": "saaf_mag_oryx_762",
+      "origin": "completion",
+      "source": null,
+      "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+      "fields": {
+        "WeaponCosts": "90",
+        "CurrentYearCost": "90",
+        "Category": "Gun"
+      },
+      "completion": {
+        "model": "projectile",
+        "historical": "90",
+        "current": "90",
+        "category": "Gun",
+        "source": null,
+        "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "45",
+        "current_high": "180",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "saaf_meteor",
       "source": "eu_meteor",
       "origin": "mapping",
@@ -105498,12 +105575,12 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2858,
-      "historical_known": 2858,
-      "current_known": 2858,
-      "sest_eligible": 194,
-      "sest_historical_known": 194,
-      "sest_current_known": 194,
+      "eligible": 2859,
+      "historical_known": 2859,
+      "current_known": 2859,
+      "sest_eligible": 197,
+      "sest_historical_known": 197,
+      "sest_current_known": 197,
       "unknown": []
     },
     "vessel": {
@@ -105516,9 +105593,9 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1130,
-      "historical_known": 1130,
-      "current_known": 1130,
+      "eligible": 1132,
+      "historical_known": 1132,
+      "current_known": 1132,
       "sest_eligible": 81,
       "sest_historical_known": 81,
       "sest_current_known": 81,
@@ -122160,8 +122237,8 @@
       {
         "kind": "weapon",
         "id": "kpn_hwasal-2",
-        "owner": "3866639824",
-        "path": "mods-source/3866639824/ammunition/kpn_hwasal-2.ini",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/kpn_hwasal-2.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "1876196",
@@ -122274,8 +122351,8 @@
       {
         "kind": "weapon",
         "id": "kpn_supersonic_ascm",
-        "owner": "3866639824",
-        "path": "mods-source/3866639824/ammunition/kpn_supersonic_ascm.ini",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/kpn_supersonic_ascm.ini",
         "category": "ASM",
         "type": "Missile",
         "historical": "2000000",
@@ -123564,8 +123641,8 @@
       {
         "kind": "weapon",
         "id": "mfw_sayyad3",
-        "owner": "3866850054",
-        "path": "mods-source/3866850054/ammunition/mfw_sayyad3.ini",
+        "owner": "SEST_Replenishment",
+        "path": "integration/replenishment/SEST_Replenishment/ammunition/mfw_sayyad3.ini",
         "category": "SAM",
         "type": "Missile",
         "historical": "2500000",
@@ -144134,6 +144211,44 @@
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "saaf_mag_oryx_762",
+        "owner": "3865836907",
+        "path": "mods-source/3865836907/ammunition/saaf_mag_oryx_762.ini",
+        "category": "Gun",
+        "type": "Projectile",
+        "historical": "90",
+        "current": "90",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "current": "per-projectile calibre-band replacement estimate, not cost per burst"
+        },
+        "completion": {
+          "model": "projectile",
+          "historical": "90",
+          "current": "90",
+          "category": "Gun",
+          "source": null,
+          "basis": "per-projectile calibre-band replacement estimate, not cost per burst",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "45",
+          "current_high": "180",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "45",
+        "current_high": "180"
       },
       {
         "kind": "weapon",
@@ -241591,6 +241706,54 @@
       },
       {
         "kind": "aircraft",
+        "id": "saaf_oryx",
+        "owner": "3865836907",
+        "path": "mods-source/3865836907/aircraft/saaf_oryx.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "1200000",
+        "current": "11200000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_puma_pna",
+          "current": "reviewed catalog mapping: ara_puma_pna"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_puma_pna; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
+        "id": "saaf_puma",
+        "owner": "3865836907",
+        "path": "mods-source/3865836907/aircraft/saaf_puma.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "1200000",
+        "current": "11200000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ara_puma_pna",
+          "current": "reviewed catalog mapping: ara_puma_pna"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ara_puma_pna; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "saaf_super_lynx_mk64",
         "owner": "3847338228",
         "path": "mods-source/3847338228/aircraft/saaf_super_lynx_mk64.ini",
@@ -277981,16 +278144,16 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1786,
+      "weapon": 1788,
       "vessel": 318,
       "aircraft": 282,
       "land": 1377
     },
-    "known_fields_preserved": 8409,
+    "known_fields_preserved": 8413,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
-      "Gun": 306,
+      "Gun": 307,
       "ASM": 479,
       "AAM": 302,
       "Rocket": 48,
@@ -278078,7 +278241,7 @@
       "SEPTAR": 2,
       "SSGN": 13,
       "T-AKR": 1,
-      "Aircraft": 1128,
+      "Aircraft": 1130,
       "Installation": 43,
       "AAA": 22,
       "Radar": 79,
