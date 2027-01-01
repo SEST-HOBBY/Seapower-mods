@@ -4,9 +4,9 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 1 January 2027: Modern Naval Operations 1.2.24 (built, not yet published; 1.2.23 is on Steam)
+State of 1 January 2027: Modern Naval Operations 1.2.24 (built, not yet published; 1.2.23 hotfix 1 is on Steam)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
-MNO Loader 1.2.7 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+MNO Loader 1.2.8 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
 
 ## What ships
@@ -76,7 +76,7 @@ SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.24/build-receipt.
 | `plugins/SEST.ContactsFix.dll` | `3b164873fec28b6230481163ce17a15611720d0f331eb56f309db2a6908533a0` |
 | `plugins/SEST.IdentifyDataPaths.dll` | `9c980667bc047acfd35ffe32a3a8b3551b0688a61de13eb35d4737b56bf8025a` |
 
-### MNO Loader 1.2.8 (built 1 January 2027, not published yet)
+### MNO Loader 1.2.8 (published 1 January 2027)
 
 SDK 8.0.428. For MNO 1.2.23 hotfix 1, whose three plugins are 1.2.23's. Record: `docs/releases/1.2.23/loader-1.2.8-build-receipt.json`.
 
