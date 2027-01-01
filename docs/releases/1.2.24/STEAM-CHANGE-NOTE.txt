@@ -5,4 +5,4 @@ Modern Naval Operations 1.2.24 | GCO: strikes fly through your battles, aircraft
 - GCO Career, eight new starts at naval bases: Souda Bay, Yokosuka, Clyde, Kure, Severomorsk, Qingdao, Yulin and Bandar Abbas. The start page lists them as task forces.
 - Fixed: with the Construction Extension on, MNO's score of a saved GCO game could not be read after a load and began again.
 - Fixed: the lids of the Nulka decoy launchers on Hobart, Anzac, Canberra and modern US destroyers and cruisers open again.
-- What to do: nothing. No mod joined or left, the load order is the same and MNO Loader stays 1.2.7. Saved games continue.
+- What to do: nothing. No mod joined or left, the load order is the same and MNO Loader stays 1.2.8. Saved games continue.

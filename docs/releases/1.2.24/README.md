@@ -2,9 +2,9 @@
 
 State on 1 January 2027: **built and tested outside the game, not published.** The owner, 1 January 03:38 UTC: "seapower was closed. I want everything in line and pushed." That covers this branch and its pull request. The Steam upload waits for the owner's own yes. Nothing of this release has run in the game.
 
-An update of Workshop item 3849057685 over the published 1.2.23. The counts are in `update.json` and `tools/tests/test_workshop_1224.py`. The three SEST plugins are built anew (Runtime 1.35.0). Required Items, load order (249 entries) and MNO Loader (1.2.7) stay as they are.
+An update of Workshop item 3849057685 over 1.2.23 hotfix 1, which is built but not yet published either. The counts are in `update.json` and `tools/tests/test_workshop_1224.py`. The three SEST plugins are built anew (Runtime 1.35.0). Required Items, load order (249 entries) and MNO Loader (1.2.8, from 1.2.23 hotfix 1) stay as they are. If 1.2.24 goes up before that hotfix, it carries the hotfix's four files with it: then `systems/sensors.ini`, `Gallery/specs.js`, `aircraft_overwrite/saaf_gripen_c_litening_SEST.ini` and `language_en/systemgroups.ini` must go up too, and MNO Loader 1.2.8 first.
 
-Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.23 item with these files laid over it.
+Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.23 hotfix 1 item with these files laid over it.
 
 ## What is in it
 
@@ -33,12 +33,12 @@ Outside the game:
 - `tools/build_all.py --from-scratch`: all 30 packs, equal to the committed output. The lid file came after that run; its pack and the combined pack were built again.
 - Review tests on the plugins (Dynamic Campaign Mod 1.0.7, Pop-Out Windows, both UNREP plugins, game 261216b, members of 261116): 110 groups passed, 0 failed.
 - A new test, `gco-together` (73 checks), runs all nine GCO additions at once on Dynamic Campaign Mod's own code: a strike, a battle, leaving it, saving, loading. It also loads a career of the owner's from 31 December (177 groups, 137 flights, one strike): every base stays open, nothing is added to the save, and it is the same after being written again.
-- `tools/tests`: all 119 test files pass except `test_battle_briefings` (the builder's picture libraries differ in the cloud) and `test_update_release_records`' strict check (five old advisories), as in 1.2.23. The checks of the release gates pass.
+- `tools/tests`: all 119 test files pass except `test_battle_briefings` (the builder's picture libraries differ in the cloud) and `test_update_release_records`' strict check (five old advisories), as in 1.2.23. The checks of the release gates pass. They were run again with 1.2.23 hotfix 1 taken in; the plugins' sources did not change with it.
 
 Not seen in the game: everything above. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
 
 ## To publish, after the owner's yes
 
 1. Workshop watch on the PC right before the upload.
-2. MNO 1.2.24 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`. MNO Loader, Required Items and the collection's list do not change.
+2. MNO 1.2.24 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`, after 1.2.23 hotfix 1 and MNO Loader 1.2.8. Required Items and the collection's list do not change.
 3. Item description, the pinned topics, the mod list topic and the collection description (`STEAM-PAGES.md`).

@@ -28,6 +28,17 @@ Not in it: GCO strikes flying through battles (PR 196), San Giorgio and Grado (3
 
 MNO Loader 1.2.7 with the fix for four plugins of the PLA aircraft expansion pack on the public beta (PR 187) goes up with it, on the owner's choice of 1 January 02:52 UTC ("Yes, both"). Its change note is `STEAM-CHANGE-NOTE-LOADER.txt`, its receipt `loader-build-receipt.json`.
 
+## Hotfix 1
+
+State on 1 January 2027: **built, not published**; it needs the owner's word. Two messages at the start of 1.2.23 on the owner's PC (beta 0.9.3-261216b, 1 January 04:20 UTC):
+
+- "Malformed view arcs 360.0 in file virtual_sensors.ini in system Litening". SAAF Gripen (3838821266) defines the sensor `Litening` as a laser designator, six other Required Items as a camera. The game merges the records key by key: the camera stays and the designator's `ViewArcs=360.0` is left in it. The cameras work as before (the game falls back to its all-round default); the Gripen's designator is not found and falls back to 10 nm by day. MNO gives the camera view arcs it can read and the Gripen's designator a name of its own with its author's values, and a display name for it (`build_litening` in `integration/collection-fixes/build_patch.py`).
+- `HarmonyException ... WeaponSystemLauncher::OnUpdate` named for ScxSystems.dll. The cause is the Ghost Shark editor's transpiler, which fails on the game's current method and then takes every later mod on that method down with it. On the beta MNO Loader repairs it, but not in the session in which the player presses Trust and only reloads through the Mods menu: after a full restart SCX, Ghost Shark and Dynamic Campaign Mod all ran (Keel report of 04:34 UTC). On the default 0.9.3-261116 MNO Loader 1.2.7 did not repair it at all, so there it fails at every start. MNO Loader 1.2.8 repairs it on both (`loader-1.2.8-build-receipt.json`).
+
+Four files over the published 1.2.23: `systems/sensors.ini`, `Gallery/specs.js` (the sheet's sensor list), and the new `aircraft_overwrite/saaf_gripen_c_litening_SEST.ini` and `language_en/systemgroups.ini`; the item goes from 7,551 to 7,553 files. `update.json` holds them; the published bytes before this hotfix are in commit cc97bc11f.
+
+Checked outside the game: all packs rebuilt; MNO Loader's preparer and Keel review tests; the repaired transpiler against the game files of both builds (17 of 17 each; the published one fails on both). Not run in the game. Texts: `STEAM-CHANGE-NOTE-HOTFIX-1.txt`, `STEAM-CHANGE-NOTE-LOADER-1.2.8.txt`, `STEAM-PAGES-HOTFIX-1.md`.
+
 ## Files
 
 `update.json` (format 4) names the files with their SHA-256 and the bytes they replace. `build-receipt.json` names the sources and references of the three plugins (.NET SDK 8.0.428; the same tools rebuilt 1.2.22's published plugins and MNO Loader 1.2.6 byte for byte before this build).

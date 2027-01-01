@@ -68,13 +68,22 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 
 ### MNO 1.2.24 (built 1 January 2027, not yet published)
 
-SDK 8.0.428. With MNO Loader 1.2.7. Record: `docs/releases/1.2.24/build-receipt.json`.
+SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.24/build-receipt.json`.
 
 | File | SHA-256 |
 |---|---|
 | `plugins/SEST.RuntimeFixes.dll` | `89a9f0b8f0cc6d731bc1a060d93c3adb0347085e24473dcb1171257eab9ae3b1` |
 | `plugins/SEST.ContactsFix.dll` | `fac0402667df909245aac87c4d601bcc45d0efe0cdfb49c7d4248d398409830f` |
 | `plugins/SEST.IdentifyDataPaths.dll` | `501dcc548f06b3a0005fc86bb708d792557fa7e3f93a3b331ab46239d7a86614` |
+
+### MNO Loader 1.2.8 (built 1 January 2027, not published yet)
+
+SDK 8.0.428. For MNO 1.2.23 hotfix 1, whose three plugins are 1.2.23's. Record: `docs/releases/1.2.23/loader-1.2.8-build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
+| `MNO.Preparer.dll` | `6cabdb8a1933007ad5a8db962be60cf4bfdea538c8465e01783e78cf4df09713` |
 
 ### MNO 1.2.23 (published 1 January 2027)
 

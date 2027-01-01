@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (13, 1, 0, 7551, 7552)  # files written, new among them, removed, the 1.2.23 item, the 1.2.24 item
+COUNTS = (13, 1, 0, 7553, 7554)  # files written, new among them, removed, the 1.2.23 item, the 1.2.24 item
 before = load(ROOT / "docs/releases/1.2.23")
 older_1222 = load(ROOT / "docs/releases/1.2.22")
 older_1221 = load(ROOT / "docs/releases/1.2.21")
@@ -369,7 +369,7 @@ class PublishedItemTests(unittest.TestCase):
         self.assertEqual((len(older.expected()), len(older_126.expected()), len(older_127.expected()), len(older_128.expected()),
                           len(older_129.expected()), len(older_1210.expected()), len(older_1211.expected()),
                           len(older_1212.expected()), len(older_1213.expected()), len(older_1214.expected()), len(older_1215.expected()), len(older_1216.expected()), len(older_1217.expected()), len(older_1218.expected()), len(older_1219.expected()), len(older_1220.expected()), len(older_1221.expected()), len(older_1222.expected()), len(before.expected())),
-                         (6574, 6574, 6580, 6577, 6577, 6937, 6917, 6931, 7081, 7101, 7378, 7378, 7510, 7395, 7395, 7400, 7375, 7440, 7551))
+                         (6574, 6574, 6580, 6577, 6577, 6937, 6917, 6931, 7081, 7101, 7378, 7378, 7510, 7395, 7395, 7400, 7375, 7440, 7553))
 
     def test_the_126_to_1220_files_keep_their_published_bytes(self):
         for release in (older_126, older_127, older_128, older_129, older_1210, older_1211, older_1212, older_1213, older_1214, older_1215, older_1216, older_1217, older_1218, older_1219, older_1220, older_1221, older_1222, before):

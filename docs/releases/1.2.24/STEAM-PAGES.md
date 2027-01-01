@@ -85,6 +85,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
 
     [b]New in 1.2.23: what to know and what to report[/b]
     [list]
+    [*][b]Messages at the start about "Scx" or "Litening":[/b] fixed with 1.2.23 hotfix 1 and MNO Loader 1.2.8. Let Steam update both, press Trust when Keel asks, then quit the game completely and start it again.
     [*][b]30 new Required Items:[/b] the collection has them all. Without them GCO names units the game does not have: press Subscribe to all on the collection, wait for the downloads, then load "MNO recommended order".
     [*][b]Euromod - Anchorchain Expansion Pack[/b] has left the list: Steam no longer offers it. MNO runs without it, with smaller nuclear explosions and plainer hull damage and smoke.
     [*][b]San Giorgio and Grado[/b] by foulraider is not in MNO yet: its Workshop item holds no ships so far.
@@ -176,7 +177,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [*]On the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url], press [b]Subscribe to all[/b]. Wait until Steam has finished downloading.
     [*]Start Sea Power, open the [b]Mod Manager[/b], click [b]Keel[/b], then [b]Open Folder[/b]. Close the game.
     [*]In that folder, run [b]KeelSetup.exe[/b]. Click [b]Install[/b], wait for "Done.", close it. ("Unknown publisher" is expected.)
-    [*]Start the game. Keel asks about MNO Loader: press [b]Trust[/b]. Exit and start the game again.
+    [*]Start the game. Keel asks about MNO Loader: press [b]Trust[/b]. Then [b]quit the game completely[/b] (EXIT in the main menu) and start it again. Reloading through the Mods menu is not enough.
     [*][b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to [b]MNO recommended order[/b] > [b]Accept[/b]. Restart the game.
     [/olist]
     [b]Ready when[/b] Keel's card is at the bottom left of the main menu.
@@ -186,7 +187,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [b]Game versions[/b]
     MNO 1.2.24 targets Sea Power 0.9.3 on Windows, both the Default Public Version (261116) and the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 or later and Dynamic Campaign Mod 1.0.7.
     [list]
-    [*]On Default (261116), the authors' mods run as written; MNO Loader changes none of their current versions.
+    [*]On Default (261116), the authors' mods run as written, except RAN Ghost Shark: MNO Loader fixes one patch of it that also stopped other mods.
     [*]On stable Beta (261216b), MNO Loader adapts the author mods MNO has reviewed and holds back the few known to break the build.
     [*]On a game build MNO has not reviewed, MNO Loader adapts nothing until it is updated, and some author mods may log errors until then.
     [*]The standard profile has 249 entries.
@@ -196,7 +197,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     Steam updates MNO by itself. 1.2.24 needs nothing from you. Coming from 1.2.22 or earlier, where thirty mods were not in yet, do these three steps once:
     [olist]
     [*]Press [b]Subscribe to all[/b] on the [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790]Required Mods collection[/url]. Wait for the downloads (about 4 GB).
-    [*]Start the game. Keel asks about MNO Loader: press [b]Trust[/b], exit and start again.
+    [*]Start the game. Keel asks about MNO Loader: press [b]Trust[/b], then [b]quit the game completely[/b] and start it again.
     [*][b]Mod Manager[/b] > [b]Mod Profiles[/b] > [b]Load[/b] next to [b]MNO recommended order[/b] > [b]Accept[/b]. Restart.
     [/olist]
     [b]Delete old MNO profiles.[/b] Under Mod Profiles, press [b]Delete[/b] next to any profile an older MNO left behind, such as "MNO 1.2" or "MNO 1.2.11". Loading one switches off every mod that joined since. From 1.2.14 on, MNO marks them "outdated" and shows its own version behind "MNO recommended order". It never deletes a profile by itself.
@@ -240,7 +241,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [list]
     [*]Let Steam finish downloading every item.
     [*]Run KeelSetup.exe once: Mod Manager > Keel > Open Folder, close the game, run it, Install.
-    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last with MNO Loader 1.2.7 of 1 January). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, exit and start the game again.
+    [*]Start the game. When Keel asks whether to trust MNO Loader, choose Trust (again after each MNO Loader update, last with MNO Loader 1.2.8 of 1 January). If the question is not on the main menu, close News and start any scenario: it shows on the loading screen. After Trust, quit the game completely and start it again.
     [*]Mod Manager > Mod Profiles > Load next to "MNO recommended order" > Accept. Restart.
     [/list]
     MNO 1.2.24 runs on Sea Power 0.9.3 on Windows, in the Default Public Version (261116) or the stable Public Beta (261216b), with R.A.T.S. Keel 0.9.0 or later and Dynamic Campaign Mod 1.0.7. The stable Public Beta gets the most MNO features. The [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685]MNO page[/url] covers installation, saves and support in full.

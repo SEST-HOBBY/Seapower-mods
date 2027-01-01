@@ -1,0 +1,5 @@
+Modern Naval Operations 1.2.23 hotfix 1 | No more "Malformed view arcs" message at the start
+- Fixed: the message "Malformed view arcs 360.0 ... in system Litening" at every start. The South African Gripen and six other mods use the same name for two different sensors.
+- Fixed with it: the South African Gripen's laser designator works to its author's 15 nm, by day and night. It had fallen back to 10 nm by day.
+- MNO Loader 1.2.8 comes with this update. It fixes the "Scx" message and the French SCX ships' missing missile, gun and laser code on the Default Public Version.
+- What to do: start the game once. When Keel asks about MNO Loader, press Trust, then quit the game completely and start it again.
