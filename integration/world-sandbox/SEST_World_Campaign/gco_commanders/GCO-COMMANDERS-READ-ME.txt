@@ -22,7 +22,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-42 painted portraits for 6 navies, 12 of them of women: SocRefleX27 /
+35 painted portraits for 5 navies, 10 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's
@@ -978,6 +978,23 @@ name and face go together.
       C. Edy, U.S. Navy, Public domain (US government work)
       (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
       https://commons.wikimedia.org/wiki/File:NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_(7453706).jpg,
+      cropped and scaled to 384 x 480.
+  mno_moroccan_01.png: photograph of Berrada Gouzi, Royal Moroccan Navy
+      by Amine.ouhammou, Public domain (released by its author)
+      (https://commons.wikimedia.org/wiki/Template:PD-self). From
+      https://commons.wikimedia.org/wiki/File:RADM_Berrada_Gouzi.jpg,
+      cropped and scaled to 384 x 480.
+  mno_moroccan_02.png: photograph of Mohamed Tahin, Royal Moroccan Navy
+      by Mass Communication Specialist 2nd Class Daemon Pellegran, U.S.
+      Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:AMFS_2026_gift_exchange_between_U_S_,_Royal_Moroccan_Navy_(9822392).jpg,
+      cropped and scaled to 384 x 480.
+  mno_moroccan_03.png: photograph of Mounir Tamim, Royal Moroccan Navy
+      by Cpl. Garrett Gillespie, U.S. Marine Corps, Public domain (US
+      government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://www.dvidshub.net/image/9829655/marforeur-af-commander-commandant-royal-moroccan-navy-diving-school-discuss-maritime-security-amfs-2026,
       cropped and scaled to 384 x 480.
 
 The photographs show real officers, used only as likenesses. A

@@ -62,6 +62,7 @@ EXTERNAL_KEYS = {"id", "title", "author", "workshop", "assembly", "folder", "swi
 # crop is a derivative). The owner, 16 Dec 2026: real licensed photos only.
 LICENCES = {
     "Public domain (US government work)": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
+    "Public domain (released by its author)": "https://commons.wikimedia.org/wiki/Template:PD-self",
     "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
     "CC BY 2.5 in": "https://creativecommons.org/licenses/by/2.5/in/deed.en",

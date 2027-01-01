@@ -3459,6 +3459,60 @@
    "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_%287453706%29.jpg/3840px-NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_%287453706%29.jpg"
   },
   {
+   "file": "mno_moroccan_01.png",
+   "navy": "moroccan",
+   "from": 2007,
+   "kind": "photograph",
+   "subject": "Berrada Gouzi, Royal Moroccan Navy",
+   "credit": "Amine.ouhammou",
+   "licence": "Public domain (released by its author)",
+   "source": "https://commons.wikimedia.org/wiki/File:RADM_Berrada_Gouzi.jpg",
+   "sourceSha256": "682702fee0c26fb97d8b69eeb5a6f57a5b02affd39ae3d9a2448ecf1f1549753",
+   "crop": [
+    206,
+    122,
+    696,
+    870
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/RADM_Berrada_Gouzi.jpg/960px-RADM_Berrada_Gouzi.jpg"
+  },
+  {
+   "file": "mno_moroccan_02.png",
+   "navy": "moroccan",
+   "from": 2026,
+   "kind": "photograph",
+   "subject": "Mohamed Tahin, Royal Moroccan Navy",
+   "credit": "Mass Communication Specialist 2nd Class Daemon Pellegran, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:AMFS_2026_gift_exchange_between_U_S_,_Royal_Moroccan_Navy_(9822392).jpg",
+   "sourceSha256": "9c6d8c8336d0945a3a342ffb04ea7646c3ecf160ab801d699efb8a5bbed08af4",
+   "crop": [
+    2124,
+    520,
+    840,
+    1050
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/AMFS_2026_gift_exchange_between_U_S_%2C_Royal_Moroccan_Navy_%289822392%29.jpg/3840px-AMFS_2026_gift_exchange_between_U_S_%2C_Royal_Moroccan_Navy_%289822392%29.jpg"
+  },
+  {
+   "file": "mno_moroccan_03.png",
+   "navy": "moroccan",
+   "from": 2026,
+   "kind": "photograph",
+   "subject": "Mounir Tamim, Royal Moroccan Navy",
+   "credit": "Cpl. Garrett Gillespie, U.S. Marine Corps",
+   "licence": "Public domain (US government work)",
+   "source": "https://www.dvidshub.net/image/9829655/marforeur-af-commander-commandant-royal-moroccan-navy-diving-school-discuss-maritime-security-amfs-2026",
+   "sourceSha256": "802a04c843f016022b8f0b7f72776fda446d7339e3d6a4424402729ec9eba020",
+   "crop": [
+    1266,
+    106,
+    452,
+    565
+   ],
+   "sourceFile": "https://d1ldvf68ux039x.cloudfront.net/thumbs/photos/2607/9829655/2000w_q95.jpg"
+  },
+  {
    "file": "mno_uae_02.jpg",
    "navy": "uae",
    "kind": "painting",
@@ -3636,113 +3690,6 @@
    "crop": [
     1564,
     1028,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_01.jpg",
-   "navy": "moroccan",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    18,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_02.jpg",
-   "navy": "moroccan",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    405,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_03.jpg",
-   "navy": "moroccan",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    791,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_04.jpg",
-   "navy": "moroccan",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    1178,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_05.jpg",
-   "navy": "moroccan",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    1564,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_06.jpg",
-   "navy": "moroccan",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    1950,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_moroccan_07.jpg",
-   "navy": "moroccan",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    2337,
-    523,
     364,
     455
    ]
@@ -5304,14 +5251,6 @@
     "Maha",
     "Dalal",
     "Hessa"
-   ]
-  },
-  "moroccan": {
-   "first": [
-    "Salma",
-    "Houda",
-    "Samira",
-    "Karima"
    ]
   }
  },
