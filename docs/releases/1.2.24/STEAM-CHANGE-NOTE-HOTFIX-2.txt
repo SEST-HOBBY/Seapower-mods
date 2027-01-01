@@ -1,0 +1,5 @@
+Modern Naval Operations 1.2.24 hotfix 2 | New GCO campaigns start again
+- Fixed: "The campaign can't start: this game has no tdk_dd_gearing ..." in Global Command Operations. An update of Turkish Navy Mod on 1 January replaced 14 of the ships GCO named.
+- GCO now has that mod's ships of today: eleven destroyers of the Tepe class, each with her own name, and the Barbaros and Salihreis frigates at Golcuk.
+- Saved GCO games that hold the earlier ships load: each gets a ship of the same class.
+- Nothing else changes: same mods, same load order, MNO Loader stays 1.2.8.
