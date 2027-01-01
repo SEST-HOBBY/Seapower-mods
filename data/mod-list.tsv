@@ -2,7 +2,6 @@
 # into the list players see. Names come from LOAD-ORDER.txt. Columns, separated by tabs:
 #   Workshop id, group (tools/make_mod_list.py GROUPS), MNO version it joined in ('-' = since 1.0 or 1.1),
 #   author as shown on Steam, what it is for (one or two short sentences for a player)
-3784474738	shared	-	Chevron 9	Shared code of the Euromod packs: hull damage, missile stages, smoke and well decks.
 3789188689	china	-	misaka	Chinese missiles for the fleet and shore batteries: DF-15, DF-21, DF-26, YJ-18, YJ-20, HHQ-9C, HQ-19 and more.
 3606134711	tools	-	L963	Lets you build and save your own aircraft and ship loadouts.
 3843688859	tools	-	Kanalratte (R.A.T.S.)	The shared part that every R.A.T.S. mod needs.

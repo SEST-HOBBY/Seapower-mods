@@ -41,7 +41,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (264): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (263): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -97,7 +97,6 @@ shared file wins for the mods above.
   3493115616    EMAD
   3555361900    Etendard Family Jets
   3587877691    Eurofighter Typhoon
-  3784474738    Euromod - Anchorchain Expansion Pack
   3786522899    Euromod - Cold War Dutch Navy Mod
   3630495619    Euromod - Cold War Spanish Navy
   3599752717    Euromod - Modern British Navy

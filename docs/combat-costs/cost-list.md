@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2869 | 2869 | 2869 |
+| weapon | 2865 | 2865 | 2865 |
 | vessel | 1475 | 1475 | 1475 |
 | aircraft | 1136 | 1136 | 1136 |
 | land | 702 | 702 | 702 |
 
-Preserved 8581 pre-existing usable price fields. Filled 3783 missing fields. No acquisition-point field was used as USD.
+Preserved 8581 pre-existing usable price fields. Filled 3775 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -2454,8 +2454,6 @@ Preserved 8581 pre-existing usable price fields. Filled 3783 missing fields. No 
 | `usn_ugm_109e` | ASM | 2430000 | 3000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ugm_109e_tactical` | Land Attack | 733000 | 2590000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_ugm_84d` | ASM | 760000 | 2370000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `usn_w76_mk4` | ASM | 492823 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
-| `usn_w88_mk5` | ASM | 781699 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `usn_walleye1` | Bomb | 50000 | 50000 | historical: rough model (guided bomb complete-round proxy including guidance kit and body); current: rough model (guided bomb complete-round proxy including guidance kit and body) | counted |
 | `usn_walleye2` | Bomb | 120000 | 360000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usn_zuni` | Rocket | 1100 | 6500 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -2793,13 +2791,11 @@ Preserved 8581 pre-existing usable price fields. Filled 3783 missing fields. No 
 | `wp_ss-26` | ASM | 2000000 | 2400000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-27` | ASM | 955443 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `wp_ss-n-12` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `wp_ss-n-12_350kt` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `wp_ss-n-12b` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-14a` | ASW | 250000 | 1500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-14b` | ASW | 250000 | 1500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-16` | ASW | 900000 | 1500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-19` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
-| `wp_ss-n-19_500kt` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `wp_ss-n-2` | ASM | 155000 | 1650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-22` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `wp_ss-n-22b` | ASM | 1930000 | 3650000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
