@@ -191,7 +191,7 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "f484e17b814c1b955fe816e66b8f1b6f68b99879730aa82bcea15d1dce561041"
+   "sha256": "1a7eca2a54a194c6634d7e41a1237d98dcaebf9e79bbe2a64c1b956520f74c20"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
