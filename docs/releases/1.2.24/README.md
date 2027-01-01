@@ -87,3 +87,10 @@ Seen in the game, 10:24 to 10:55 UTC (beta 261216b, Keel 0.10.0, 249 entries):
 - The 20 final files together, after a good start: main menu, and no line from the guard, so the list fits by itself.
 - MNO Gallery opened from the main menu, then EXIT with the browser open (it had been open before): Steam went back to Play.
 
+Fixes of 1.2.23 and 1.2.24 seen in the game the same day, 10:52 to 11:13 UTC, with the hotfix in:
+
+- **Pallets:** a C-17A let 18 AGM-158C-3 out of two boxes. With four hostile ships identified near the one aimed at, both boxes shared over the four, and all four sank. With the other three not identified yet, all 18 went for the ship aimed at, as designed.
+- **GBU-31:** an F-15EX (Quicksink) dropped its four at a ship from 20,000 ft and sank it.
+- **P-8A patrols:** ten GCO hours from a save of before the fix: 29 P-8A flights prepared since carry ASW, none is empty. Two of the older flights in that save still are.
+- **Citation:** "Open the citation" opens in front of the Service Record.
+
