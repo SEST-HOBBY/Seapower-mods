@@ -32,6 +32,15 @@ static class GalleryLinkTests
         Check(address == "file:///games/Program%20Files%20(x86)/workshop/3849057685/Gallery/gallery.html", "the address is escaped: " + address);
         Check(GalleryLinkRules.Page("pack") == Path.Combine("pack", "Gallery", "gallery.html"), "the page is in the pack's Gallery folder");
 
+        Func<string, string> plain = name => null, proton = name => name == "STEAM_COMPAT_DATA_PATH" ? "/home/deck/compatdata/1286220" : null, wine = name => name == "WINEPREFIX" ? "/home/me/.wine" : "";
+        Check(GalleryLinkRules.OutsideGame("1", true, plain), "on Windows the browser is started outside the game");
+        Check(!GalleryLinkRules.OutsideGame("0", true, plain) && !GalleryLinkRules.OutsideGame("", true, plain), "GalleryOutside=0 leaves it to the game");
+        Check(!GalleryLinkRules.OutsideGame("1", false, plain) && !GalleryLinkRules.OutsideGame("1", true, proton) && !GalleryLinkRules.OutsideGame("1", true, wine), "off Windows and under Proton or Wine the game opens the page");
+        Check(GalleryLinkRules.Shell("C:\\Windows").EndsWith("explorer.exe") && GalleryLinkRules.Shell("C:\\Windows").StartsWith("C:\\Windows"), "the shell is Windows' own, by its full path");
+        Check(GalleryLinkRules.ShellArguments("C:\\Program Files (x86)\\Steam\\Gallery\\gallery.html") == "\"C:\\Program Files (x86)\\Steam\\Gallery\\gallery.html\"", "the page's path is one argument");
+        Check(new[] { GalleryLinkRules.Opened(true, false), GalleryLinkRules.Opened(false, true), GalleryLinkRules.Opened(false, false) }.Distinct().Count() == 3
+            && GalleryLinkRules.Opened(false, false).Contains("Steam") && GalleryLinkRules.Opened(false, true).StartsWith("gallery opened: "), "each way of opening has its own log line");
+
         foreach (var (text, fine) in new[] { ("Ctrl+F1", true), ("Alt+G", true), ("F4", true), ("G", false), ("Shift+G", false), ("Shift+F2", true), ("F", false), ("Fish", false) })
             Check(GalleryLinkRules.Usable(MnoToolsRules.Parse(text, k => true)) == fine, "GalleryKey=" + text + (fine ? " is taken" : " would be typed"));
         Check(GalleryLinkRules.Tip("Ctrl+F1").EndsWith("(Ctrl+F1)") && !GalleryLinkRules.Tip(null).Contains("("), "the tooltip names the key only when there is one");

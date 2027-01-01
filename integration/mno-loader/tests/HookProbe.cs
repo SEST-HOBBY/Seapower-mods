@@ -19,6 +19,17 @@
 //   settings  Controls & Settings can register a settings page
 //   inventory UNREP's supply inventory type starts
 //   decoys    UNREP's bridges count and refill both halves of a split decoy
+//   own-targets  not a check, a way to count: a patch class that looks its
+//             one target up itself (TargetMethod) is counted by what that
+//             lookup returns, and "does not attach" when it returns nothing
+//   members   the runtime finds every member the image names in the game
+//             and in the other assemblies it references
+//   finds:<type>::<method>:<name>  the lookup of <name> that this method of
+//             the plugin makes (AccessTools.Method with a type and a list of
+//             parameter types, as its image has them) finds a game method
+//   jit:<type>::<method>  Mono can compile that method of the plugin against
+//             this game build (a method that names a member the build does
+//             not have cannot be compiled, and throws where it is called)
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -47,10 +58,12 @@ static class HookProbe
     {
         var plugin = Assembly.LoadFrom(Path.GetFullPath(args[0]));
         var bad = new List<string>();
+        ownTargets = args.Skip(3).Any(a => a.TrimStart('!') == "own-targets");
         int good = Hooks(plugin, bad);
         Check(good == Int32.Parse(args[1]) && bad.Count == Int32.Parse(args[2]),
             good + " hooks attach and " + bad.Count + " do not, expected " + args[1] + " and " + args[2] + ": " + String.Join("; ", bad));
         foreach (string arg in args.Skip(3)) {
+            if (arg.TrimStart('!') == "own-targets") continue;
             bool fails = arg[0] == '!';
             string error = null;
             try { Run(arg.TrimStart('!'), plugin); }
@@ -136,7 +149,26 @@ static class HookProbe
                 RuntimeHelpers.RunClassConstructor(plugin.GetType("UNREP.SupplyInventory", true).TypeHandle);
                 break;
             case "decoys": Decoys(); break;
-            default: throw new ArgumentException("unknown check " + check);
+            case "members": {
+                // Each row of the image's member reference table, resolved by
+                // Mono itself, as its compiler resolves them when it meets them.
+                var missing = new List<string>();
+                using (var image = Mono.Cecil.ModuleDefinition.ReadModule(plugin.Location))
+                    foreach (var named in image.GetMemberReferences()) {
+                        try { plugin.ManifestModule.ResolveMember(named.MetadataToken.ToInt32()); }
+                        catch (Exception e) when (e is MissingMemberException || e is TypeLoadException) { missing.Add(named.FullName); }
+                        // A reference written inside a generic type or method
+                        // needs that type's arguments; none of these plugins has one into the game.
+                        catch (ArgumentException) { Require(!named.FullName.Contains("SeaPower"), "not resolved without its generic context: " + named.FullName); }
+                    }
+                Require(missing.Count == 0, missing.Count + " not found: " + String.Join("; ", missing.Take(3)));
+                break;
+            }
+            default:
+                if (check.StartsWith("finds:", StringComparison.Ordinal)) { Finds(plugin, check.Substring(6)); break; }
+                if (!check.StartsWith("jit:", StringComparison.Ordinal)) throw new ArgumentException("unknown check " + check);
+                Compile(plugin, check.Substring(4));
+                break;
         }
     }
 
@@ -188,7 +220,41 @@ static class HookProbe
         Require((int)Bridge("UnrepDecoysLoaded", launcher, "x~chaff") == 6, "full");
     }
 
+    static MethodInfo Named(Assembly plugin, string name)
+    {
+        int at = name.IndexOf("::", StringComparison.Ordinal);
+        var found = plugin.GetType(name.Substring(0, at), true).GetMethods(Any | BindingFlags.DeclaredOnly).Where(m => m.Name == name.Substring(at + 2)).ToList();
+        Require(found.Count == 1, found.Count + " methods named " + name);
+        return found[0];
+    }
+
+    // typeof(T), "name", new Type[] { typeof(A), ... }, null, AccessTools.Method:
+    // the image's own arguments, given to Harmony's own lookup.
+    static void Finds(Assembly plugin, string where)
+    {
+        int at = where.LastIndexOf(':');
+        string name = where.Substring(at + 1);
+        var code = PatchProcessor.GetOriginalInstructions(Named(plugin, where.Substring(0, at)));
+        var sites = Enumerable.Range(2, code.Count - 2).Where(n => code[n].opcode == OpCodes.Ldstr && Equals(code[n].operand, name)).ToList();
+        Require(sites.Count == 1 && code[sites[0] - 2].opcode == OpCodes.Ldtoken && code[sites[0] + 2].opcode == OpCodes.Newarr, sites.Count + " lookups of " + name);
+        var types = new List<Type>();
+        int next = sites[0] + 3;
+        for (; code[next].opcode == OpCodes.Dup; next += 5) {
+            Require(code[next + 2].opcode == OpCodes.Ldtoken && code[next + 4].opcode == OpCodes.Stelem_Ref, "another kind of list");
+            types.Add((Type)code[next + 2].operand);
+        }
+        Require(code[next].opcode == OpCodes.Ldnull && (code[next + 1].operand as MethodInfo)?.DeclaringType == typeof(AccessTools), "another kind of lookup");
+        var found = AccessTools.Method((Type)code[sites[0] - 2].operand, name, types.ToArray());
+        Require(found != null, "no " + name + "(" + String.Join(", ", types.Select(t => t.Name)) + ") in this game build");
+    }
+
+    // Asking for the method's entry point makes Mono compile it now, as the
+    // first call in the game would.
+    static void Compile(Assembly plugin, string name) => Named(plugin, name).MethodHandle.GetFunctionPointer();
+
     static bool Skip() => false;
+
+    static bool ownTargets;
 
     static int Hooks(Assembly plugin, List<string> bad)
     {
@@ -200,15 +266,23 @@ static class HookProbe
             var several = new List<MethodBase>();
             var targets = type.GetMethods(Any).FirstOrDefault(m => m.Name == "TargetMethods" || m.GetCustomAttributes(typeof(HarmonyTargetMethods), false).Any());
             if (targets != null) several.AddRange((IEnumerable<MethodBase>)targets.Invoke(null, new object[targets.GetParameters().Length]));
+            // A class that looks its one target up itself (TargetMethod): the
+            // lookup is the plugin's own code, and null is "no such game method".
+            var single = type.GetMethods(Any).FirstOrDefault(m => m.Name == "TargetMethod" || m.GetCustomAttributes(typeof(HarmonyTargetMethod), false).Any());
+            bool looksUp = ownTargets && single != null && several.Count == 0;
+            MethodBase lookedUp = null;
+            string lookupError = null;
+            if (looksUp) try { lookedUp = (MethodBase)single.Invoke(null, new object[single.GetParameters().Length]); } catch (Exception e) { lookupError = Inner(e); }
             foreach (var patch in type.GetMethods(Any | BindingFlags.DeclaredOnly)) {
                 bool Is(string kind) => patch.Name == kind || patch.GetCustomAttributes(false).Any(a => a.GetType().Name == "Harmony" + kind);
                 bool transpiler = Is("Transpiler");
                 if (!transpiler && !Is("Prefix") && !Is("Postfix") && !Is("Finalizer")) continue;
                 var info = HarmonyMethod.Merge(new[] { shared }.Concat(HarmonyMethodExtensions.GetFromMethod(patch)).ToList());
-                foreach (var target in several.Count > 0 && info.methodName == null ? several : new List<MethodBase> { Target(info) }) {
+                foreach (var target in several.Count > 0 && info.methodName == null ? several :
+                    new List<MethodBase> { looksUp && info.methodName == null ? lookedUp : Target(info) }) {
                     string name = type.Name + "." + patch.Name + " on " + info.declaringType?.Name + "." + info.methodName;
                     try {
-                        string wrong = target == null ? "no such game method" : transpiler ? Transpile(patch, target) : WrongArgument(patch, target);
+                        string wrong = target == null ? lookupError ?? "no such game method" : transpiler ? Transpile(patch, target) : WrongArgument(patch, target);
                         if (wrong == null) good++; else bad.Add(name + ": " + wrong);
                     }
                     catch (Exception e) { bad.Add(name + ": " + Inner(e)); }

@@ -635,6 +635,121 @@
       "target": "tdk_hydra",
       "source": "usn_hydra",
       "basis": "Turkish Navy Mod: same Hydra 70 rocket"
+    },
+    {
+      "target": "mfw_aster30",
+      "source": "mbda_aster_30",
+      "basis": "Gulf Navies: same Aster 30 round"
+    },
+    {
+      "target": "mfw_vl_mica",
+      "source": "fr_mica-ir_vls",
+      "basis": "Gulf Navies and the Angolan corvette: VL MICA; the author's VL MICA IR figure"
+    },
+    {
+      "target": "mfw_mistral3",
+      "source": "fr_mistral_f3",
+      "basis": "Angolan corvette: same Mistral 3 round"
+    },
+    {
+      "target": "mfw_mu90",
+      "source": "fr_mu90_ship",
+      "basis": "Gulf Navies: same MU90 torpedo"
+    },
+    {
+      "target": "mfw_rim116",
+      "source": "usn_rim-116c",
+      "basis": "Same RIM-116 Rolling Airframe Missile round; Block 2 figure"
+    },
+    {
+      "target": "lpd17_rim-116c",
+      "source": "usn_rim-116c",
+      "basis": "Same RIM-116 Rolling Airframe Missile round; Block 2 figure"
+    },
+    {
+      "target": "mfw_kowsar",
+      "source": "ir_kowsar",
+      "basis": "IRGC Navy: same Kowsar round"
+    },
+    {
+      "target": "lpd17_nulka",
+      "source": "usn_mk234_nulka",
+      "basis": "San Antonio class: same Nulka decoy"
+    },
+    {
+      "target": "lpd17_nulka_adap",
+      "source": "usn_mk234_nulka_adap",
+      "basis": "San Antonio class: same Nulka decoy"
+    },
+    {
+      "target": "san_dm2a4",
+      "source": "ger_dm2a4",
+      "basis": "SA Navy: same DM2A4 torpedo (the author's what-if fit)"
+    },
+    {
+      "target": "san_sut264",
+      "source": "ger_sut_264",
+      "basis": "SA Navy Heroine class: same SUT 264 torpedo"
+    },
+    {
+      "target": "san_skerpioen",
+      "source": "is_gabriel_2",
+      "basis": "SA Navy Skerpioen: the licence-built Gabriel Mk 2; the author's Gabriel 2 figure"
+    },
+    {
+      "target": "saaf_iris_t",
+      "source": "eu_iris-t",
+      "basis": "SAAF Gripen: same IRIS-T round"
+    },
+    {
+      "target": "saaf_meteor",
+      "source": "eu_meteor",
+      "basis": "SAAF Gripen: same Meteor round (a fit South Africa does not have)"
+    },
+    {
+      "target": "saaf_aim_120c",
+      "source": "usaf_aim-120c",
+      "basis": "SAAF Gripen: same AIM-120C round (a fit South Africa does not have)"
+    },
+    {
+      "target": "saaf_rbs15_gungnir",
+      "source": "swe_rbs15_mk4",
+      "basis": "SAAF Gripen: RBS 15 Gungnir is the RBS 15 Mk 4; the author's figure"
+    },
+    {
+      "target": "am_aim-92",
+      "source": "usa_aim-92",
+      "basis": "Italian helicopters: same air-to-air Stinger round"
+    },
+    {
+      "target": "sov_mi28_9m120",
+      "source": "wp_9m114",
+      "basis": "Mi-28 Havoc: 9M120 Ataka, the successor of the 9M114 Shturm on the same launcher; the author's Shturm figure, a lower bound"
+    },
+    {
+      "target": "fr_vl_mica_ng_em",
+      "source": "fr_mica-ng-em",
+      "basis": "same MICA NG round"
+    },
+    {
+      "target": "fr_vl_mica_ng_ir",
+      "source": "fr_mica-ng-ir",
+      "basis": "same MICA NG round"
+    },
+    {
+      "target": "scx_mistral",
+      "source": "fr_mistral_f3",
+      "basis": "Mistral 3 round"
+    },
+    {
+      "target": "scx_bs1000",
+      "source": "usa_prsm",
+      "basis": "fictional ballistic missile: the author's PrSM figure"
+    },
+    {
+      "target": "scx_bs2500",
+      "source": "usa_prsm",
+      "basis": "fictional ballistic missile: the author's PrSM figure"
     }
   ],
   "aircraft": [
@@ -5555,6 +5670,96 @@
       "target": "idaf_f-16i_sufa",
       "source": "usaf_f-16c_blk40",
       "basis": "F-16D Barak II: F-16D Block 40 and F-16I; the F-16C Block 40 figure, a lower bound for the F-16I"
+    },
+    {
+      "target": "saaf_gripen_c",
+      "source": "mr_gripen_jas39c",
+      "basis": "SAAF JAS 39C Gripen: the author's JAS 39C figure"
+    },
+    {
+      "target": "saaf_oryx",
+      "source": "ara_puma_pna",
+      "basis": "Atlas Oryx, a Puma derivative: the author's Puma figure"
+    },
+    {
+      "target": "saaf_puma",
+      "source": "ara_puma_pna",
+      "basis": "SA 330 Puma: the author's Puma figure"
+    },
+    {
+      "target": "rn_f-35c_mw",
+      "source": "usn_f-35c",
+      "basis": "Royal Navy F-35C of the what-if catapult carrier: the author's F-35C figure"
+    },
+    {
+      "target": "am_hh-3f",
+      "source": "usaf_hh-3",
+      "basis": "Italian HH-3F Pelican: the author's HH-3 figure"
+    },
+    {
+      "target": "am_hh-3f_sar",
+      "source": "usaf_hh-3",
+      "basis": "Italian HH-3F Pelican: the author's HH-3 figure"
+    },
+    {
+      "target": "smom_hh-3f",
+      "source": "usaf_hh-3",
+      "basis": "Italian HH-3F Pelican: the author's HH-3 figure"
+    },
+    {
+      "target": "am_hh-139",
+      "source": "gre_ab212",
+      "basis": "Italian AW139: a medium twin of the AB 212's class; the author's AB 212 figure; comparator, not a published price"
+    },
+    {
+      "target": "cg_aw139",
+      "source": "gre_ab212",
+      "basis": "Italian AW139: a medium twin of the AB 212's class; the author's AB 212 figure; comparator, not a published price"
+    },
+    {
+      "target": "vvf_aw139",
+      "source": "gre_ab212",
+      "basis": "Italian AW139: a medium twin of the AB 212's class; the author's AB 212 figure; comparator, not a published price"
+    },
+    {
+      "target": "am_nh-500e",
+      "source": "spa_md500",
+      "basis": "Italian NH-500 (licence-built MD 500): the author's MD 500 figure"
+    },
+    {
+      "target": "am_nh-500md",
+      "source": "spa_md500",
+      "basis": "Italian NH-500 (licence-built MD 500): the author's MD 500 figure"
+    },
+    {
+      "target": "am_a129",
+      "source": "usmc_ah-1z",
+      "basis": "Italian A129 Mangusta and AW249 Fenice attack helicopters: priced as the AH-1Z, the nearest priced attack helicopter of their weight; comparator, not a published price; a lower bound for the AW249"
+    },
+    {
+      "target": "am_aw249",
+      "source": "usmc_ah-1z",
+      "basis": "Italian A129 Mangusta and AW249 Fenice attack helicopters: priced as the AH-1Z, the nearest priced attack helicopter of their weight; comparator, not a published price; a lower bound for the AW249"
+    },
+    {
+      "target": "vvf_s-64f",
+      "source": "usmc_ch-53d",
+      "basis": "Italian Fire Service S-64F flying crane: priced as the CH-53D, the nearest priced heavy-lift helicopter; comparator, not a published price"
+    },
+    {
+      "target": "saaf_wasp",
+      "source": "rn_wasp",
+      "basis": "SAAF Westland Wasp: the author's Wasp figure"
+    },
+    {
+      "target": "mga_ht-100",
+      "source": "fr_camcopters",
+      "basis": "Small uncrewed helicopter (ANAVIA HT-100; Peregrine, the Royal Navy's Camcopter S-100): the author's Camcopter figure"
+    },
+    {
+      "target": "rn_peregrine",
+      "source": "fr_camcopters",
+      "basis": "Small uncrewed helicopter (ANAVIA HT-100; Peregrine, the Royal Navy's Camcopter S-100): the author's Camcopter figure"
     }
   ],
   "vessel": [
@@ -7551,6 +7756,1586 @@
       ]
     },
     {
+      "target": "civ_box_feeder135",
+      "category": "Merchant",
+      "basis": "Invented 900 TEU feeder of 135 m; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 1,100 TEU price of September 2008, USD 27.5M; low confidence",
+      "estimate": {
+        "historical": "24000000",
+        "historical_year": "2008",
+        "historical_method": "model estimate",
+        "current": "38414704",
+        "current_year": "2008",
+        "current_method": "CPI conversion",
+        "note": "27.5M x (900 / 1,100)^(2/3) = 24.1M (2008), rounded; current: x 334.4 / 208.9 (policy CPI anchors, interpolated for 2008) = 38.4M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feeder135_light",
+      "category": "Merchant",
+      "basis": "Invented 900 TEU feeder of 135 m; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 1,100 TEU price of September 2008, USD 27.5M; low confidence. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "24000000",
+        "historical_year": "2008",
+        "historical_method": "model estimate",
+        "current": "38414704",
+        "current_year": "2008",
+        "current_method": "CPI conversion",
+        "note": "27.5M x (900 / 1,100)^(2/3) = 24.1M (2008), rounded; current: x 334.4 / 208.9 (policy CPI anchors, interpolated for 2008) = 38.4M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feeder135_medium",
+      "category": "Merchant",
+      "basis": "Invented 900 TEU feeder of 135 m; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 1,100 TEU price of September 2008, USD 27.5M; low confidence. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "24000000",
+        "historical_year": "2008",
+        "historical_method": "model estimate",
+        "current": "38414704",
+        "current_year": "2008",
+        "current_method": "CPI conversion",
+        "note": "27.5M x (900 / 1,100)^(2/3) = 24.1M (2008), rounded; current: x 334.4 / 208.9 (policy CPI anchors, interpolated for 2008) = 38.4M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feeder160",
+      "category": "Merchant",
+      "basis": "Invented 1,500 TEU feeder of 160 m with deck cranes; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 1,100 TEU price of September 2008, USD 27.5M; cranes not priced; low confidence",
+      "estimate": {
+        "historical": "34000000",
+        "historical_year": "2008",
+        "historical_method": "model estimate",
+        "current": "54420831",
+        "current_year": "2008",
+        "current_method": "CPI conversion",
+        "note": "27.5M x (1,500 / 1,100)^(2/3) = 33.8M (2008), rounded; current: x 334.4 / 208.9 (policy CPI anchors, interpolated for 2008) = 54.4M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feeder160_light",
+      "category": "Merchant",
+      "basis": "Invented 1,500 TEU feeder of 160 m with deck cranes; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 1,100 TEU price of September 2008, USD 27.5M; cranes not priced; low confidence. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "34000000",
+        "historical_year": "2008",
+        "historical_method": "model estimate",
+        "current": "54420831",
+        "current_year": "2008",
+        "current_method": "CPI conversion",
+        "note": "27.5M x (1,500 / 1,100)^(2/3) = 33.8M (2008), rounded; current: x 334.4 / 208.9 (policy CPI anchors, interpolated for 2008) = 54.4M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feeder160_medium",
+      "category": "Merchant",
+      "basis": "Invented 1,500 TEU feeder of 160 m with deck cranes; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 1,100 TEU price of September 2008, USD 27.5M; cranes not priced; low confidence. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "34000000",
+        "historical_year": "2008",
+        "historical_method": "model estimate",
+        "current": "54420831",
+        "current_year": "2008",
+        "current_method": "CPI conversion",
+        "note": "27.5M x (1,500 / 1,100)^(2/3) = 33.8M (2008), rounded; current: x 334.4 / 208.9 (policy CPI anchors, interpolated for 2008) = 54.4M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feedermax215",
+      "category": "Merchant",
+      "basis": "Invented 2,700 TEU container ship of 215 m with deck cranes; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 3,500 TEU price at the end of 2007, USD 63M; cranes not priced; low confidence",
+      "estimate": {
+        "historical": "53000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "86738120",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "63M x (2,700 / 3,500)^(2/3) = 53.0M (2007); current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 86.7M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feedermax215_light",
+      "category": "Merchant",
+      "basis": "Invented 2,700 TEU container ship of 215 m with deck cranes; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 3,500 TEU price at the end of 2007, USD 63M; cranes not priced; low confidence. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "53000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "86738120",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "63M x (2,700 / 3,500)^(2/3) = 53.0M (2007); current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 86.7M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_feedermax215_medium",
+      "category": "Merchant",
+      "basis": "Invented 2,700 TEU container ship of 215 m with deck cranes; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 3,500 TEU price at the end of 2007, USD 63M; cranes not priced; low confidence. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "53000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "86738120",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "63M x (2,700 / 3,500)^(2/3) = 53.0M (2007); current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 86.7M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_neopanamax366",
+      "category": "Merchant",
+      "basis": "Invented 13,000 TEU container ship of 366 m. Clarksons' April 2013 price for a 13,500 TEU ship, USD 106M; Seaspan's five 14,000 TEU ships of January 2013 came to about USD 120M each, an upper comparator",
+      "estimate": {
+        "historical": "106000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "154490934",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of 2013, the year before the ship's service date; current: x 334.4 / 229.4 (policy CPI anchors, interpolated for 2013) = 154.5M"
+      },
+      "sources": [
+        {
+          "title": "gCaptain / Bloomberg, Clarkson data: a 13,500 TEU ship at USD 106M in April 2013 - search excerpt",
+          "url": "https://gcaptain.com/hhi-ends-china-slump-with-containership-order/"
+        },
+        {
+          "title": "MarineLink, Korean shipyard wins US$600-million Seaspan order (five 14,000 TEU ships, January 2013; upper comparator USD 120M a ship) - search excerpt",
+          "url": "https://www.marinelink.com/news/usmillion-shipyard350751"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_neopanamax366_light",
+      "category": "Merchant",
+      "basis": "Invented 13,000 TEU container ship of 366 m. Clarksons' April 2013 price for a 13,500 TEU ship, USD 106M; Seaspan's five 14,000 TEU ships of January 2013 came to about USD 120M each, an upper comparator. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "106000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "154490934",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of 2013, the year before the ship's service date; current: x 334.4 / 229.4 (policy CPI anchors, interpolated for 2013) = 154.5M"
+      },
+      "sources": [
+        {
+          "title": "gCaptain / Bloomberg, Clarkson data: a 13,500 TEU ship at USD 106M in April 2013 - search excerpt",
+          "url": "https://gcaptain.com/hhi-ends-china-slump-with-containership-order/"
+        },
+        {
+          "title": "MarineLink, Korean shipyard wins US$600-million Seaspan order (five 14,000 TEU ships, January 2013; upper comparator USD 120M a ship) - search excerpt",
+          "url": "https://www.marinelink.com/news/usmillion-shipyard350751"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_neopanamax366_medium",
+      "category": "Merchant",
+      "basis": "Invented 13,000 TEU container ship of 366 m. Clarksons' April 2013 price for a 13,500 TEU ship, USD 106M; Seaspan's five 14,000 TEU ships of January 2013 came to about USD 120M each, an upper comparator. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "106000000",
+        "historical_year": "2013",
+        "historical_method": "published price",
+        "current": "154490934",
+        "current_year": "2013",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of 2013, the year before the ship's service date; current: x 334.4 / 229.4 (policy CPI anchors, interpolated for 2013) = 154.5M"
+      },
+      "sources": [
+        {
+          "title": "gCaptain / Bloomberg, Clarkson data: a 13,500 TEU ship at USD 106M in April 2013 - search excerpt",
+          "url": "https://gcaptain.com/hhi-ends-china-slump-with-containership-order/"
+        },
+        {
+          "title": "MarineLink, Korean shipyard wins US$600-million Seaspan order (five 14,000 TEU ships, January 2013; upper comparator USD 120M a ship) - search excerpt",
+          "url": "https://www.marinelink.com/news/usmillion-shipyard350751"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_panamax294",
+      "category": "Merchant",
+      "basis": "Invented 4,500 TEU container ship of 294 m; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 3,500 TEU price at the end of 2007, USD 63M; low confidence",
+      "estimate": {
+        "historical": "74000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "121106054",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "63M x (4,500 / 3,500)^(2/3) = 74.5M (2007), rounded; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 121.1M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_panamax294_light",
+      "category": "Merchant",
+      "basis": "Invented 4,500 TEU container ship of 294 m; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 3,500 TEU price at the end of 2007, USD 63M; low confidence. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "74000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "121106054",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "63M x (4,500 / 3,500)^(2/3) = 74.5M (2007), rounded; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 121.1M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_panamax294_medium",
+      "category": "Merchant",
+      "basis": "Invented 4,500 TEU container ship of 294 m; no price for that size in the sources read. Model estimate scaled by capacity from Clarksons' 3,500 TEU price at the end of 2007, USD 63M; low confidence. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "74000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "121106054",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "63M x (4,500 / 3,500)^(2/3) = 74.5M (2007), rounded; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 121.1M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Clarksons September 2008: a 3,500 TEU ship USD 67M against USD 63M at the end of 2007; a 1,100 TEU ship unchanged at USD 27.5M - search excerpt",
+          "url": "https://en.portnews.ru/news/12560"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_postpanamax335",
+      "category": "Merchant",
+      "basis": "Invented 8,000 TEU container ship of 335 m; no price for that size in the sources read. Model estimate scaled by capacity from UNCTAD's average 6,500 TEU price of 2007, USD 97M; low confidence",
+      "estimate": {
+        "historical": "111000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "181659081",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "97M x (8,000 / 6,500)^(2/3) = 111.4M (2007), rounded; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 181.7M"
+      },
+      "sources": [
+        {
+          "title": "UNCTAD Review of Maritime Transport 2011, table 3.1 Representative newbuilding prices 2003-2010 (container gearless 6,500 TEU: 97 in 2007, 108 in 2008) - search excerpt",
+          "url": "https://unctad.org/node/12865"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_postpanamax335_light",
+      "category": "Merchant",
+      "basis": "Invented 8,000 TEU container ship of 335 m; no price for that size in the sources read. Model estimate scaled by capacity from UNCTAD's average 6,500 TEU price of 2007, USD 97M; low confidence. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "111000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "181659081",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "97M x (8,000 / 6,500)^(2/3) = 111.4M (2007), rounded; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 181.7M"
+      },
+      "sources": [
+        {
+          "title": "UNCTAD Review of Maritime Transport 2011, table 3.1 Representative newbuilding prices 2003-2010 (container gearless 6,500 TEU: 97 in 2007, 108 in 2008) - search excerpt",
+          "url": "https://unctad.org/node/12865"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_postpanamax335_medium",
+      "category": "Merchant",
+      "basis": "Invented 8,000 TEU container ship of 335 m; no price for that size in the sources read. Model estimate scaled by capacity from UNCTAD's average 6,500 TEU price of 2007, USD 97M; low confidence. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "111000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "181659081",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "97M x (8,000 / 6,500)^(2/3) = 111.4M (2007), rounded; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 181.7M"
+      },
+      "sources": [
+        {
+          "title": "UNCTAD Review of Maritime Transport 2011, table 3.1 Representative newbuilding prices 2003-2010 (container gearless 6,500 TEU: 97 in 2007, 108 in 2008) - search excerpt",
+          "url": "https://unctad.org/node/12865"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_ulcv400",
+      "category": "Merchant",
+      "basis": "Invented 24,000 TEU container ship of 400 m. Comparator: megamax ships of that size ordered in 2020, which the trade press puts USD 103M below Evergreen's 2024 price of USD 267.3M",
+      "estimate": {
+        "historical": "164000000",
+        "historical_year": "2020",
+        "historical_method": "comparable recent purchase",
+        "current": "211907264",
+        "current_year": "2020",
+        "current_method": "CPI conversion",
+        "note": "267.3M - 103M = 164.3M (2020), rounded; current: x 334.4 / 258.8 (policy CPI anchors) = 211.9M"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Evergreen sets world record price with latest megamax orders (USD 267.3M a ship in 2024, USD 103M more than similar ships ordered in 2020) - search excerpt",
+          "url": "https://splash247.com/evergreen-sets-world-record-price-with-latest-megamax-orders/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_ulcv400_light",
+      "category": "Merchant",
+      "basis": "Invented 24,000 TEU container ship of 400 m. Comparator: megamax ships of that size ordered in 2020, which the trade press puts USD 103M below Evergreen's 2024 price of USD 267.3M. This entry: light load; same ship, same price",
+      "estimate": {
+        "historical": "164000000",
+        "historical_year": "2020",
+        "historical_method": "comparable recent purchase",
+        "current": "211907264",
+        "current_year": "2020",
+        "current_method": "CPI conversion",
+        "note": "267.3M - 103M = 164.3M (2020), rounded; current: x 334.4 / 258.8 (policy CPI anchors) = 211.9M"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Evergreen sets world record price with latest megamax orders (USD 267.3M a ship in 2024, USD 103M more than similar ships ordered in 2020) - search excerpt",
+          "url": "https://splash247.com/evergreen-sets-world-record-price-with-latest-megamax-orders/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_box_ulcv400_medium",
+      "category": "Merchant",
+      "basis": "Invented 24,000 TEU container ship of 400 m. Comparator: megamax ships of that size ordered in 2020, which the trade press puts USD 103M below Evergreen's 2024 price of USD 267.3M. This entry: medium load; same ship, same price",
+      "estimate": {
+        "historical": "164000000",
+        "historical_year": "2020",
+        "historical_method": "comparable recent purchase",
+        "current": "211907264",
+        "current_year": "2020",
+        "current_method": "CPI conversion",
+        "note": "267.3M - 103M = 164.3M (2020), rounded; current: x 334.4 / 258.8 (policy CPI anchors) = 211.9M"
+      },
+      "sources": [
+        {
+          "title": "Splash247, Evergreen sets world record price with latest megamax orders (USD 267.3M a ship in 2024, USD 103M more than similar ships ordered in 2020) - search excerpt",
+          "url": "https://splash247.com/evergreen-sets-world-record-price-with-latest-megamax-orders/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_ahts110",
+      "category": "Merchant",
+      "basis": "Invented large anchor handler of 110 m. Comparator: DOF's large anchor handlers ordered at Aker Yards for about NOK 750M a vessel, delivered 2009-2010",
+      "estimate": {
+        "historical": "128000000",
+        "historical_year": "2007",
+        "historical_method": "comparable recent purchase",
+        "current": "209480742",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "NOK 750M at about 5.86 NOK to the dollar (2007 average, SEST's own conversion) = 128M; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 209.5M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Aker Yards to build anchor handling supply vessels for DOF (about NOK 750M a vessel, delivery 2009-2010) - search excerpt",
+          "url": "https://en.portnews.ru/news/3235"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_ahts110_traffic",
+      "category": "Merchant",
+      "basis": "Invented large anchor handler of 110 m. Comparator: DOF's large anchor handlers ordered at Aker Yards for about NOK 750M a vessel, delivered 2009-2010. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "128000000",
+        "historical_year": "2007",
+        "historical_method": "comparable recent purchase",
+        "current": "209480742",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "NOK 750M at about 5.86 NOK to the dollar (2007 average, SEST's own conversion) = 128M; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 209.5M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Aker Yards to build anchor handling supply vessels for DOF (about NOK 750M a vessel, delivery 2009-2010) - search excerpt",
+          "url": "https://en.portnews.ru/news/3235"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_csov90",
+      "category": "Merchant",
+      "basis": "Invented construction service operation vessel of 90 m for wind farms. Comparator: Rem Offshore's two 85 m ships ordered at VARD in August 2021 for EUR 100M, USD 118M",
+      "estimate": {
+        "historical": "59000000",
+        "historical_year": "2021",
+        "historical_method": "comparable recent purchase",
+        "current": "72802952",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "USD 118M / 2 = 59M (2021); current: x 334.4 / 271.0 (policy CPI anchors) = 72.8M"
+      },
+      "sources": [
+        {
+          "title": "MarineLink, VARD inks $118m deal for pair of CSOVs (Rem Offshore, August 2021; EUR 100M for two 85 m ships) - search excerpt",
+          "url": "https://www.marinelink.com/news/vard-inks-m-deal-pair-csovs-489698"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_csov90_traffic",
+      "category": "Merchant",
+      "basis": "Invented construction service operation vessel of 90 m for wind farms. Comparator: Rem Offshore's two 85 m ships ordered at VARD in August 2021 for EUR 100M, USD 118M. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "59000000",
+        "historical_year": "2021",
+        "historical_method": "comparable recent purchase",
+        "current": "72802952",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "USD 118M / 2 = 59M (2021); current: x 334.4 / 271.0 (policy CPI anchors) = 72.8M"
+      },
+      "sources": [
+        {
+          "title": "MarineLink, VARD inks $118m deal for pair of CSOVs (Rem Offshore, August 2021; EUR 100M for two 85 m ships) - search excerpt",
+          "url": "https://www.marinelink.com/news/vard-inks-m-deal-pair-csovs-489698"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_csv",
+      "category": "Merchant",
+      "basis": "Invented dive support vessel of 107 m; no price for a ship of her kind in the sources read. Model estimate: the about NOK 750M of a large offshore vessel of the same length ordered by DOF at Aker Yards, taken as it stands; the diving plant is not priced; low confidence",
+      "estimate": {
+        "historical": "128000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "209480742",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "NOK 750M at about 5.86 NOK to the dollar (2007 average, SEST's own conversion) = 128M; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 209.5M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Aker Yards to build anchor handling supply vessels for DOF (about NOK 750M a vessel, delivery 2009-2010) - search excerpt",
+          "url": "https://en.portnews.ru/news/3235"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_csv_traffic",
+      "category": "Merchant",
+      "basis": "Invented dive support vessel of 107 m; no price for a ship of her kind in the sources read. Model estimate: the about NOK 750M of a large offshore vessel of the same length ordered by DOF at Aker Yards, taken as it stands; the diving plant is not priced; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "128000000",
+        "historical_year": "2007",
+        "historical_method": "model estimate",
+        "current": "209480742",
+        "current_year": "2007",
+        "current_method": "CPI conversion",
+        "note": "NOK 750M at about 5.86 NOK to the dollar (2007 average, SEST's own conversion) = 128M; current: x 334.4 / 204.3 (policy CPI anchors, interpolated for 2007) = 209.5M"
+      },
+      "sources": [
+        {
+          "title": "PortNews, Aker Yards to build anchor handling supply vessels for DOF (about NOK 750M a vessel, delivery 2009-2010) - search excerpt",
+          "url": "https://en.portnews.ru/news/3235"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_sov93",
+      "category": "Merchant",
+      "basis": "Invented service operation vessel of 93 m for wind farms; no price for a ship of her kind in the sources read. Model estimate: the USD 59M of a construction service operation vessel of similar size, taken as it stands; helicopter deck not priced; low confidence",
+      "estimate": {
+        "historical": "59000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "72802952",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "USD 118M / 2 = 59M (2021); current: x 334.4 / 271.0 (policy CPI anchors) = 72.8M"
+      },
+      "sources": [
+        {
+          "title": "MarineLink, VARD inks $118m deal for pair of CSOVs (Rem Offshore, August 2021; EUR 100M for two 85 m ships) - search excerpt",
+          "url": "https://www.marinelink.com/news/vard-inks-m-deal-pair-csovs-489698"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_offshore_sov93_traffic",
+      "category": "Merchant",
+      "basis": "Invented service operation vessel of 93 m for wind farms; no price for a ship of her kind in the sources read. Model estimate: the USD 59M of a construction service operation vessel of similar size, taken as it stands; helicopter deck not priced; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "59000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "72802952",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "USD 118M / 2 = 59M (2021); current: x 334.4 / 271.0 (policy CPI anchors) = 72.8M"
+      },
+      "sources": [
+        {
+          "title": "MarineLink, VARD inks $118m deal for pair of CSOVs (Rem Offshore, August 2021; EUR 100M for two 85 m ships) - search excerpt",
+          "url": "https://www.marinelink.com/news/vard-inks-m-deal-pair-csovs-489698"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_supramax",
+      "category": "Merchant",
+      "basis": "Invented geared bulk carrier of about 58,000 dwt, service date 2012. Clarksons' March 2012 price for a 57,000 dwt newbuilding, USD 25.5M",
+      "estimate": {
+        "historical": "25500000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "37787822",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 225.7 (policy CPI anchors, interpolated for 2012) = 37.8M"
+      },
+      "sources": [
+        {
+          "title": "eShipTrading, Clarkson Hellas S&P weekly bulletin (March 2012: a 57,000 dwt newbuilding at USD 25.5M) - search excerpt",
+          "url": "https://www.eshiptrading.com/newsxq-1311.html"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_supramax_ballast",
+      "category": "Merchant",
+      "basis": "Invented geared bulk carrier of about 58,000 dwt, service date 2012. Clarksons' March 2012 price for a 57,000 dwt newbuilding, USD 25.5M. This entry: in ballast; same ship, same price",
+      "estimate": {
+        "historical": "25500000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "37787822",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 225.7 (policy CPI anchors, interpolated for 2012) = 37.8M"
+      },
+      "sources": [
+        {
+          "title": "eShipTrading, Clarkson Hellas S&P weekly bulletin (March 2012: a 57,000 dwt newbuilding at USD 25.5M) - search excerpt",
+          "url": "https://www.eshiptrading.com/newsxq-1311.html"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_supramax_ballast_traffic",
+      "category": "Merchant",
+      "basis": "Invented geared bulk carrier of about 58,000 dwt, service date 2012. Clarksons' March 2012 price for a 57,000 dwt newbuilding, USD 25.5M. This entry: in ballast, the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "25500000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "37787822",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 225.7 (policy CPI anchors, interpolated for 2012) = 37.8M"
+      },
+      "sources": [
+        {
+          "title": "eShipTrading, Clarkson Hellas S&P weekly bulletin (March 2012: a 57,000 dwt newbuilding at USD 25.5M) - search excerpt",
+          "url": "https://www.eshiptrading.com/newsxq-1311.html"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_supramax_traffic",
+      "category": "Merchant",
+      "basis": "Invented geared bulk carrier of about 58,000 dwt, service date 2012. Clarksons' March 2012 price for a 57,000 dwt newbuilding, USD 25.5M. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "25500000",
+        "historical_year": "2012",
+        "historical_method": "published price",
+        "current": "37787822",
+        "current_year": "2012",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 225.7 (policy CPI anchors, interpolated for 2012) = 37.8M"
+      },
+      "sources": [
+        {
+          "title": "eShipTrading, Clarkson Hellas S&P weekly bulletin (March 2012: a 57,000 dwt newbuilding at USD 25.5M) - search excerpt",
+          "url": "https://www.eshiptrading.com/newsxq-1311.html"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker100",
+      "category": "Merchant",
+      "basis": "Coastal LNG bunker vessel of about 5,800 m3; no price in the sources read. Model estimate scaled by capacity from Fratelli Cosulich's LNG bunkering vessel of over 8,000 m3, about USD 45M; low confidence",
+      "estimate": {
+        "historical": "36000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "44422140",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "45M x (5,800 / 8,000)^(2/3) = 36.3M, rounded; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 44.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker100_traffic",
+      "category": "Merchant",
+      "basis": "Coastal LNG bunker vessel of about 5,800 m3; no price in the sources read. Model estimate scaled by capacity from Fratelli Cosulich's LNG bunkering vessel of over 8,000 m3, about USD 45M; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "36000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "44422140",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "45M x (5,800 / 8,000)^(2/3) = 36.3M, rounded; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 44.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker120",
+      "category": "Merchant",
+      "basis": "Harbour LNG bunker vessel of about 7,500 m3; her own price is not in the sources read. Comparator: Fratelli Cosulich's LNG bunkering vessel of over 8,000 m3 ordered at CIMC SOE for about USD 45M",
+      "estimate": {
+        "historical": "45000000",
+        "historical_year": "2021",
+        "historical_method": "comparable recent purchase",
+        "current": "55527675",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Contract price of a ship of nearly the same size; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 55.5M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker120_traffic",
+      "category": "Merchant",
+      "basis": "Harbour LNG bunker vessel of about 7,500 m3; her own price is not in the sources read. Comparator: Fratelli Cosulich's LNG bunkering vessel of over 8,000 m3 ordered at CIMC SOE for about USD 45M. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "45000000",
+        "historical_year": "2021",
+        "historical_method": "comparable recent purchase",
+        "current": "55527675",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Contract price of a ship of nearly the same size; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 55.5M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker130",
+      "category": "Merchant",
+      "basis": "LNG bunker vessel of 14,000 m3 delivered in 2024; no price in the sources read. Model estimate scaled by capacity from Korea Line's 18,000 m3 LNG bunkering ship, USD 62.7M; low confidence",
+      "estimate": {
+        "historical": "53000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "65399262",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "62.7M x (14,000 / 18,000)^(2/3) = 53.0M; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 65.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Korea Line orders LNG bunkering ship at Hyundai Mipo (18,000 m3, 69.7 billion won, USD 62.7M) - search excerpt",
+          "url": "https://lngprime.com/asia/korea-line-orders-lng-bunkering-ship-at-hyundai-mipo/18384"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker130_traffic",
+      "category": "Merchant",
+      "basis": "LNG bunker vessel of 14,000 m3 delivered in 2024; no price in the sources read. Model estimate scaled by capacity from Korea Line's 18,000 m3 LNG bunkering ship, USD 62.7M; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "53000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "65399262",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "62.7M x (14,000 / 18,000)^(2/3) = 53.0M; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 65.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Korea Line orders LNG bunkering ship at Hyundai Mipo (18,000 m3, 69.7 billion won, USD 62.7M) - search excerpt",
+          "url": "https://lngprime.com/asia/korea-line-orders-lng-bunkering-ship-at-hyundai-mipo/18384"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker136",
+      "category": "Merchant",
+      "basis": "LNG bunker vessel of about 18,600 m3 modelled on a ship of 2020; her own price is not in the sources read. Comparator: Korea Line's 18,000 m3 LNG bunkering ship ordered at Hyundai Mipo for 69.7 billion won, USD 62.7M",
+      "estimate": {
+        "historical": "62700000",
+        "historical_year": "2021",
+        "historical_method": "comparable recent purchase",
+        "current": "77368561",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Contract price of a ship of the same size; the excerpt gives no order year, priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 77.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Korea Line orders LNG bunkering ship at Hyundai Mipo (18,000 m3, 69.7 billion won, USD 62.7M) - search excerpt",
+          "url": "https://lngprime.com/asia/korea-line-orders-lng-bunkering-ship-at-hyundai-mipo/18384"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker136_traffic",
+      "category": "Merchant",
+      "basis": "LNG bunker vessel of about 18,600 m3 modelled on a ship of 2020; her own price is not in the sources read. Comparator: Korea Line's 18,000 m3 LNG bunkering ship ordered at Hyundai Mipo for 69.7 billion won, USD 62.7M. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "62700000",
+        "historical_year": "2021",
+        "historical_method": "comparable recent purchase",
+        "current": "77368561",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "Contract price of a ship of the same size; the excerpt gives no order year, priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 77.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Korea Line orders LNG bunkering ship at Hyundai Mipo (18,000 m3, 69.7 billion won, USD 62.7M) - search excerpt",
+          "url": "https://lngprime.com/asia/korea-line-orders-lng-bunkering-ship-at-hyundai-mipo/18384"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker185",
+      "category": "Merchant",
+      "basis": "Gas carrier and bunker vessel of about 30,000 m3; no price in the sources read. Model estimate scaled by capacity from Korea Line's 18,000 m3 LNG bunkering ship, USD 62.7M; low confidence",
+      "estimate": {
+        "historical": "88000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "108587454",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "62.7M x (30,000 / 18,000)^(2/3) = 88.1M, rounded; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 108.6M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Korea Line orders LNG bunkering ship at Hyundai Mipo (18,000 m3, 69.7 billion won, USD 62.7M) - search excerpt",
+          "url": "https://lngprime.com/asia/korea-line-orders-lng-bunkering-ship-at-hyundai-mipo/18384"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_bunker185_traffic",
+      "category": "Merchant",
+      "basis": "Gas carrier and bunker vessel of about 30,000 m3; no price in the sources read. Model estimate scaled by capacity from Korea Line's 18,000 m3 LNG bunkering ship, USD 62.7M; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "88000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "108587454",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "62.7M x (30,000 / 18,000)^(2/3) = 88.1M, rounded; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 108.6M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Korea Line orders LNG bunkering ship at Hyundai Mipo (18,000 m3, 69.7 billion won, USD 62.7M) - search excerpt",
+          "url": "https://lngprime.com/asia/korea-line-orders-lng-bunkering-ship-at-hyundai-mipo/18384"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_icebunker100",
+      "category": "Merchant",
+      "basis": "Ice-class LNG bunker vessel of about 5,800 m3; no price in the sources read. Model estimate scaled by capacity from Fratelli Cosulich's LNG bunkering vessel of over 8,000 m3, about USD 45M; the ice strengthening is not priced; low confidence",
+      "estimate": {
+        "historical": "36000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "44422140",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "45M x (5,800 / 8,000)^(2/3) = 36.3M, rounded; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 44.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_icebunker100_traffic",
+      "category": "Merchant",
+      "basis": "Ice-class LNG bunker vessel of about 5,800 m3; no price in the sources read. Model estimate scaled by capacity from Fratelli Cosulich's LNG bunkering vessel of over 8,000 m3, about USD 45M; the ice strengthening is not priced; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "36000000",
+        "historical_year": "2021",
+        "historical_method": "model estimate",
+        "current": "44422140",
+        "current_year": "2021",
+        "current_method": "CPI conversion",
+        "note": "45M x (5,800 / 8,000)^(2/3) = 36.3M, rounded; priced as of 2021; current: x 334.4 / 271.0 (policy CPI anchors) = 44.4M"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_lng298",
+      "category": "Merchant",
+      "basis": "Gas carrier of about 180,000 m3 modelled on a Japanese ship of 2019. Clarksons' 2019 price for a 174,000 m3 LNG carrier, about USD 185M; the nearest size with a published price",
+      "estimate": {
+        "historical": "185000000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "243137871",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 254.4 (policy CPI anchors, interpolated for 2019) = 243.1M"
+      },
+      "sources": [
+        {
+          "title": "Asia Economy, LNG ships starting to drive price surge (Clarksons: a 174,000 m3 LNG carrier about USD 185M in 2019) - search excerpt",
+          "url": "https://www.asiae.co.kr/en/article/2021072111360026944"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_lng298_traffic",
+      "category": "Merchant",
+      "basis": "Gas carrier of about 180,000 m3 modelled on a Japanese ship of 2019. Clarksons' 2019 price for a 174,000 m3 LNG carrier, about USD 185M; the nearest size with a published price. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "185000000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "243137871",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 254.4 (policy CPI anchors, interpolated for 2019) = 243.1M"
+      },
+      "sources": [
+        {
+          "title": "Asia Economy, LNG ships starting to drive price surge (Clarksons: a 174,000 m3 LNG carrier about USD 185M in 2019) - search excerpt",
+          "url": "https://www.asiae.co.kr/en/article/2021072111360026944"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_methanol100",
+      "category": "Merchant",
+      "basis": "Methanol bunker tanker of about 100 m; no price for her or for a ship of her kind in the sources read. SEST's own estimate, placed below the about USD 45M of a gas bunker vessel of similar size because she needs no insulated tanks; low confidence",
+      "estimate": {
+        "historical": "25000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "25000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "No calculation behind it; no order year, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_methanol100_traffic",
+      "category": "Merchant",
+      "basis": "Methanol bunker tanker of about 100 m; no price for her or for a ship of her kind in the sources read. SEST's own estimate, placed below the about USD 45M of a gas bunker vessel of similar size because she needs no insulated tanks; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "25000000",
+        "historical_year": "2026",
+        "historical_method": "model estimate",
+        "current": "25000000",
+        "current_year": "2026",
+        "current_method": "model estimate",
+        "note": "No calculation behind it; no order year, so priced as of 2026"
+      },
+      "sources": [
+        {
+          "title": "LNG Prime, Italy's Fratelli Cosulich orders LNG bunkering vessel at CIMC SOE (over 8,000 m3, about USD 45M) - search excerpt",
+          "url": "https://lngprime.com/vessels/italys-fratelli-cosulich-orders-lng-bunkering-vessel-at-cimc-soe/19502"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_moss289",
+      "category": "Merchant",
+      "basis": "Spherical tank gas carrier of about 145,000 m3, the common size of the 2000s; no price for the type in the sources read. Model estimate scaled by capacity from Clarksons' 2019 price for a 174,000 m3 LNG carrier, about USD 185M; low confidence",
+      "estimate": {
+        "historical": "164000000",
+        "historical_year": "2019",
+        "historical_method": "model estimate",
+        "current": "215538437",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "185M x (145,000 / 174,000)^(2/3) = 163.8M, rounded; 2019 is the benchmark's year, not the ship's; current: x 334.4 / 254.4 (policy CPI anchors, interpolated for 2019) = 215.5M"
+      },
+      "sources": [
+        {
+          "title": "Asia Economy, LNG ships starting to drive price surge (Clarksons: a 174,000 m3 LNG carrier about USD 185M in 2019) - search excerpt",
+          "url": "https://www.asiae.co.kr/en/article/2021072111360026944"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_moss289_traffic",
+      "category": "Merchant",
+      "basis": "Spherical tank gas carrier of about 145,000 m3, the common size of the 2000s; no price for the type in the sources read. Model estimate scaled by capacity from Clarksons' 2019 price for a 174,000 m3 LNG carrier, about USD 185M; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "164000000",
+        "historical_year": "2019",
+        "historical_method": "model estimate",
+        "current": "215538437",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "185M x (145,000 / 174,000)^(2/3) = 163.8M, rounded; 2019 is the benchmark's year, not the ship's; current: x 334.4 / 254.4 (policy CPI anchors, interpolated for 2019) = 215.5M"
+      },
+      "sources": [
+        {
+          "title": "Asia Economy, LNG ships starting to drive price surge (Clarksons: a 174,000 m3 LNG carrier about USD 185M in 2019) - search excerpt",
+          "url": "https://www.asiae.co.kr/en/article/2021072111360026944"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_moss300",
+      "category": "Merchant",
+      "basis": "Spherical tank gas carrier of about 177,000 m3 completed in 2013; no price for the ship or her type in the sources read. Model estimate: Clarksons' 2019 price for a 174,000 m3 LNG carrier, about USD 185M, taken as it stands; low confidence",
+      "estimate": {
+        "historical": "185000000",
+        "historical_year": "2019",
+        "historical_method": "model estimate",
+        "current": "243137871",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Same size class as the benchmark; 2019 is the benchmark's year, not the ship's; current: x 334.4 / 254.4 (policy CPI anchors, interpolated for 2019) = 243.1M"
+      },
+      "sources": [
+        {
+          "title": "Asia Economy, LNG ships starting to drive price surge (Clarksons: a 174,000 m3 LNG carrier about USD 185M in 2019) - search excerpt",
+          "url": "https://www.asiae.co.kr/en/article/2021072111360026944"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_moss300_traffic",
+      "category": "Merchant",
+      "basis": "Spherical tank gas carrier of about 177,000 m3 completed in 2013; no price for the ship or her type in the sources read. Model estimate: Clarksons' 2019 price for a 174,000 m3 LNG carrier, about USD 185M, taken as it stands; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "185000000",
+        "historical_year": "2019",
+        "historical_method": "model estimate",
+        "current": "243137871",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Same size class as the benchmark; 2019 is the benchmark's year, not the ship's; current: x 334.4 / 254.4 (policy CPI anchors, interpolated for 2019) = 243.1M"
+      },
+      "sources": [
+        {
+          "title": "Asia Economy, LNG ships starting to drive price surge (Clarksons: a 174,000 m3 LNG carrier about USD 185M in 2019) - search excerpt",
+          "url": "https://www.asiae.co.kr/en/article/2021072111360026944"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_qflex315",
+      "category": "Merchant",
+      "basis": "Q-Flex gas carrier of about 210,000 m3; no price for the type alone in the sources read. Model estimate scaled by capacity from the about USD 300M a ship of Nakilat's September 2006 order, taken as the Q-Max figure; low confidence",
+      "estimate": {
+        "historical": "256000000",
+        "historical_year": "2006",
+        "historical_method": "model estimate",
+        "current": "428589166",
+        "current_year": "2006",
+        "current_method": "CPI conversion",
+        "note": "300M x (210,000 / 266,000)^(2/3) = 256.3M (2006), rounded; current: x 334.4 / 199.7 (policy CPI anchors, interpolated for 2006) = 428.6M"
+      },
+      "sources": [
+        {
+          "title": "Zawya, Qatar: Nakilat inks $3bn deal for 10 liquefied natural gas carriers (22 September 2006; about USD 300M a ship) - search excerpt",
+          "url": "https://www.zawya.com/en/business/qatar-nakilat-inks-3bn-deal-for-10-liquefied-natural-gas-carriers-byxsc22g"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_qflex315_traffic",
+      "category": "Merchant",
+      "basis": "Q-Flex gas carrier of about 210,000 m3; no price for the type alone in the sources read. Model estimate scaled by capacity from the about USD 300M a ship of Nakilat's September 2006 order, taken as the Q-Max figure; low confidence. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "256000000",
+        "historical_year": "2006",
+        "historical_method": "model estimate",
+        "current": "428589166",
+        "current_year": "2006",
+        "current_method": "CPI conversion",
+        "note": "300M x (210,000 / 266,000)^(2/3) = 256.3M (2006), rounded; current: x 334.4 / 199.7 (policy CPI anchors, interpolated for 2006) = 428.6M"
+      },
+      "sources": [
+        {
+          "title": "Zawya, Qatar: Nakilat inks $3bn deal for 10 liquefied natural gas carriers (22 September 2006; about USD 300M a ship) - search excerpt",
+          "url": "https://www.zawya.com/en/business/qatar-nakilat-inks-3bn-deal-for-10-liquefied-natural-gas-carriers-byxsc22g"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_qmax345",
+      "category": "Merchant",
+      "basis": "Q-Max gas carrier of about 266,000 m3. Nakilat's September 2006 order of seven Q-Flex and three Q-Max ships, which its chief executive put at about USD 300M a ship",
+      "estimate": {
+        "historical": "300000000",
+        "historical_year": "2006",
+        "historical_method": "published price",
+        "current": "502252929",
+        "current_year": "2006",
+        "current_method": "CPI conversion",
+        "note": "A figure for the mixed order; the larger Q-Max will have cost somewhat more than the average; current: x 334.4 / 199.7 (policy CPI anchors, interpolated for 2006) = 502.3M"
+      },
+      "sources": [
+        {
+          "title": "Zawya, Qatar: Nakilat inks $3bn deal for 10 liquefied natural gas carriers (22 September 2006; about USD 300M a ship) - search excerpt",
+          "url": "https://www.zawya.com/en/business/qatar-nakilat-inks-3bn-deal-for-10-liquefied-natural-gas-carriers-byxsc22g"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_qmax345_traffic",
+      "category": "Merchant",
+      "basis": "Q-Max gas carrier of about 266,000 m3. Nakilat's September 2006 order of seven Q-Flex and three Q-Max ships, which its chief executive put at about USD 300M a ship. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "300000000",
+        "historical_year": "2006",
+        "historical_method": "published price",
+        "current": "502252929",
+        "current_year": "2006",
+        "current_method": "CPI conversion",
+        "note": "A figure for the mixed order; the larger Q-Max will have cost somewhat more than the average; current: x 334.4 / 199.7 (policy CPI anchors, interpolated for 2006) = 502.3M"
+      },
+      "sources": [
+        {
+          "title": "Zawya, Qatar: Nakilat inks $3bn deal for 10 liquefied natural gas carriers (22 September 2006; about USD 300M a ship) - search excerpt",
+          "url": "https://www.zawya.com/en/business/qatar-nakilat-inks-3bn-deal-for-10-liquefied-natural-gas-carriers-byxsc22g"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_vlcc333",
+      "category": "Merchant",
+      "basis": "Invented very large crude carrier of 333 m, service date 2011. Clarksons' value of a new VLCC on 28 October 2011, USD 100M",
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "150712097",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark for a new ship of the type in the ship's service year; current: x 334.4 / 221.9 (policy CPI anchors, interpolated for 2011) = 150.7M"
+      },
+      "sources": [
+        {
+          "title": "TradeWinds, New VLs at nine numbers (Clarksons last valued a new VLCC at USD 100M on 28 October 2011) - search excerpt",
+          "url": "https://www.tradewindsnews.com/tankers/new-vls-at-nine-numbers/1-1-335607"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_vlcc333_ballast",
+      "category": "Merchant",
+      "basis": "Invented very large crude carrier of 333 m, service date 2011. Clarksons' value of a new VLCC on 28 October 2011, USD 100M. This entry: in ballast; same ship, same price",
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "150712097",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark for a new ship of the type in the ship's service year; current: x 334.4 / 221.9 (policy CPI anchors, interpolated for 2011) = 150.7M"
+      },
+      "sources": [
+        {
+          "title": "TradeWinds, New VLs at nine numbers (Clarksons last valued a new VLCC at USD 100M on 28 October 2011) - search excerpt",
+          "url": "https://www.tradewindsnews.com/tankers/new-vls-at-nine-numbers/1-1-335607"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_vlcc333_traffic",
+      "category": "Merchant",
+      "basis": "Invented very large crude carrier of 333 m, service date 2011. Clarksons' value of a new VLCC on 28 October 2011, USD 100M. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "100000000",
+        "historical_year": "2011",
+        "historical_method": "published price",
+        "current": "150712097",
+        "current_year": "2011",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark for a new ship of the type in the ship's service year; current: x 334.4 / 221.9 (policy CPI anchors, interpolated for 2011) = 150.7M"
+      },
+      "sources": [
+        {
+          "title": "TradeWinds, New VLs at nine numbers (Clarksons last valued a new VLCC at USD 100M on 28 October 2011) - search excerpt",
+          "url": "https://www.tradewindsnews.com/tankers/new-vls-at-nine-numbers/1-1-335607"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_vlcc336",
+      "category": "Merchant",
+      "basis": "Invented LNG dual fuel very large crude carrier of 336 m, service date 2022. Poten's assessed VLCC contract price of August 2022, USD 119M; the excerpt does not say whether that covers the gas fuel plant, for which Gibson gives about USD 19M more, so this is a lower bound",
+      "estimate": {
+        "historical": "119000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "135953536",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 292.7 (policy CPI anchors) = 136.0M"
+      },
+      "sources": [
+        {
+          "title": "MarineLog / Poten, MOL orders 6 large LNG-fueled vessels (August 2022: VLCC contract price assessed at USD 119M) - search excerpt",
+          "url": "https://www.marinelog.com/legal-safety/shipping/mol-orders-6-large-lng-fueled-vessels/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_vlcc336_ballast",
+      "category": "Merchant",
+      "basis": "Invented LNG dual fuel very large crude carrier of 336 m, service date 2022. Poten's assessed VLCC contract price of August 2022, USD 119M; the excerpt does not say whether that covers the gas fuel plant, for which Gibson gives about USD 19M more, so this is a lower bound. This entry: in ballast; same ship, same price",
+      "estimate": {
+        "historical": "119000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "135953536",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 292.7 (policy CPI anchors) = 136.0M"
+      },
+      "sources": [
+        {
+          "title": "MarineLog / Poten, MOL orders 6 large LNG-fueled vessels (August 2022: VLCC contract price assessed at USD 119M) - search excerpt",
+          "url": "https://www.marinelog.com/legal-safety/shipping/mol-orders-6-large-lng-fueled-vessels/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_tanker_vlcc336_traffic",
+      "category": "Merchant",
+      "basis": "Invented LNG dual fuel very large crude carrier of 336 m, service date 2022. Poten's assessed VLCC contract price of August 2022, USD 119M; the excerpt does not say whether that covers the gas fuel plant, for which Gibson gives about USD 19M more, so this is a lower bound. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "119000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "135953536",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "Broker benchmark of the ship's service year; current: x 334.4 / 292.7 (policy CPI anchors) = 136.0M"
+      },
+      "sources": [
+        {
+          "title": "MarineLog / Poten, MOL orders 6 large LNG-fueled vessels (August 2022: VLCC contract price assessed at USD 119M) - search excerpt",
+          "url": "https://www.marinelog.com/legal-safety/shipping/mol-orders-6-large-lng-fueled-vessels/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "uk_rfa_proteus",
+      "category": "Merchant",
+      "basis": "RFA Proteus, bought second-hand by the UK Ministry of Defence in 2023 as the offshore vessel Topaz Tangaroa (built 2019). Purchase price GBP 70M; one source gives GBP 65M. The conversion that followed is not included",
+      "estimate": {
+        "historical": "87000000",
+        "historical_year": "2023",
+        "historical_method": "published price",
+        "current": "95480144",
+        "current_year": "2023",
+        "current_method": "CPI conversion",
+        "note": "GBP 70M at about 1.24 dollars to the pound (2023 average, SEST's own conversion) = 86.8M, rounded; current: x 334.4 / 304.7 (policy CPI anchors) = 95.5M"
+      },
+      "sources": [
+        {
+          "title": "Ships Monthly, UK MoD purchases commercial vessel for conversion to ocean surveillance ship (GBP 70M) - search excerpt",
+          "url": "https://shipsmonthly.com/news/uk-mod-purchases-commercial-vessel-for-conversion-to-ocean-surveillance-ship"
+        },
+        {
+          "title": "RINA Warship Technology, RFA to operate MROS seabed warfare platform (gives GBP 65M, USD 79M) - search excerpt",
+          "url": "https://rina.org.uk/publications/warship-technology/rfa-to-operate-mros-seabed-warfare-platform"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "uk_rfa_proteus_traffic",
+      "category": "Merchant",
+      "basis": "RFA Proteus, bought second-hand by the UK Ministry of Defence in 2023 as the offshore vessel Topaz Tangaroa (built 2019). Purchase price GBP 70M; one source gives GBP 65M. The conversion that followed is not included. This entry: the mod's hidden copy for traffic; same ship, same price",
+      "estimate": {
+        "historical": "87000000",
+        "historical_year": "2023",
+        "historical_method": "published price",
+        "current": "95480144",
+        "current_year": "2023",
+        "current_method": "CPI conversion",
+        "note": "GBP 70M at about 1.24 dollars to the pound (2023 average, SEST's own conversion) = 86.8M, rounded; current: x 334.4 / 304.7 (policy CPI anchors) = 95.5M"
+      },
+      "sources": [
+        {
+          "title": "Ships Monthly, UK MoD purchases commercial vessel for conversion to ocean surveillance ship (GBP 70M) - search excerpt",
+          "url": "https://shipsmonthly.com/news/uk-mod-purchases-commercial-vessel-for-conversion-to-ocean-surveillance-ship"
+        },
+        {
+          "title": "RINA Warship Technology, RFA to operate MROS seabed warfare platform (gives GBP 65M, USD 79M) - search excerpt",
+          "url": "https://rina.org.uk/publications/warship-technology/rfa-to-operate-mros-seabed-warfare-platform"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
       "target": "tdk_dd_alcitepe",
       "source": "usn_dd_gearing",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
@@ -7899,6 +9684,724 @@
           "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
+    },
+    {
+      "target": "san_valour",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_lucas_majozi",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_sidi_barrani",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_el_wak",
+      "source": "ran_ffh_anzac",
+      "basis": "SA Navy Valour class: MEKO A-200SAN frigate, priced as the MEKO 200 family's Anzac; comparator, not a published price; no premium for the refit or what-if fits",
+      "category": "FFG"
+    },
+    {
+      "target": "san_ss_heroine",
+      "source": "type_209",
+      "basis": "SA Navy Heroine class: Type 209/1400 Mod; the author's Type 209 figure",
+      "category": "SSK"
+    },
+    {
+      "target": "san_ss_heroine_s107",
+      "source": "type_209",
+      "basis": "SA Navy Heroine class: Type 209/1400 Mod; the author's Type 209 figure",
+      "category": "SSK"
+    },
+    {
+      "target": "san_ptg_minister",
+      "source": "ins_ptg_saar_4",
+      "basis": "SA Navy strike craft: built to the Sa'ar 4 (Reshef) design; the author's Sa'ar 4 figure",
+      "category": "PTG"
+    },
+    {
+      "target": "san_ptg_warrior",
+      "source": "ins_ptg_saar_4",
+      "basis": "SA Navy strike craft: built to the Sa'ar 4 (Reshef) design; the author's Sa'ar 4 figure",
+      "category": "PTG"
+    },
+    {
+      "target": "san_ipv_warrior",
+      "source": "rn_opv_river_batch2",
+      "basis": "SA Navy Warrior-class inshore patrol vessel, about 1,000 t: the nearest priced modern patrol ship, River Batch 2, an upper bound for a ship half its size; comparator, not a published price; no premium for the fictional Goalkeeper fit",
+      "category": "OPV"
+    },
+    {
+      "target": "san_ipv_warrior_gk",
+      "source": "rn_opv_river_batch2",
+      "basis": "SA Navy Warrior-class inshore patrol vessel, about 1,000 t: the nearest priced modern patrol ship, River Batch 2, an upper bound for a ship half its size; comparator, not a published price; no premium for the fictional Goalkeeper fit",
+      "category": "OPV"
+    },
+    {
+      "target": "san_drakensberg",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "san_drakensberg_rooivalk",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "san_outeniqua",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "san_tafelberg",
+      "source": "rn_ao_leaf",
+      "basis": "SA Navy support ships: fleet replenishment ships of 12,500 to 27,000 t, priced as the author's Leaf-class support tanker; comparator, not a published price",
+      "category": "AO"
+    },
+    {
+      "target": "rfa_tide",
+      "source": "rn_ao_leaf",
+      "basis": "Royal Fleet Auxiliary Tide class: fast fleet tanker, priced as the author's Leaf-class support tanker; comparator, not a published price; a lower bound for a modern double-hulled tanker",
+      "category": "AO"
+    },
+    {
+      "target": "rfa_fss",
+      "source": "jmsdf_aoe_mashu",
+      "basis": "Royal Fleet Auxiliary Fleet Solid Support ship (Resurgent class), about 39,000 t: priced as the Mashu-class fast combat support ship; comparator, not a published price",
+      "category": "AOE"
+    },
+    {
+      "target": "rfa_bay",
+      "source": "ae_lsd_galicia",
+      "basis": "Royal Fleet Auxiliary Bay class: the same Enforcer design family as Galicia; the author's Galicia figure",
+      "category": "LSD"
+    },
+    {
+      "target": "rn_cv_qe_custom",
+      "source": "rn_cv_queen_elizabeth",
+      "basis": "Queen Elizabeth-class hull; the author's Queen Elizabeth figure, no invented premium for catapults or a mid-life update",
+      "category": "CV"
+    },
+    {
+      "target": "rn_cv_qe_mlu",
+      "source": "rn_cv_queen_elizabeth",
+      "basis": "Queen Elizabeth-class hull; the author's Queen Elizabeth figure, no invented premium for catapults or a mid-life update",
+      "category": "CV"
+    },
+    {
+      "target": "rn_cv_queen_elizabeth_catobar",
+      "source": "rn_cv_queen_elizabeth",
+      "basis": "Queen Elizabeth-class hull; the author's Queen Elizabeth figure, no invented premium for catapults or a mid-life update",
+      "category": "CV"
+    },
+    {
+      "target": "rn_ddg_t45_std",
+      "source": "rn_ddg_type45_26",
+      "basis": "Future Royal Navy pack: Type 45 hull; the author's Type 45 (2026 refit) figure, no premium for the lengthened what-if",
+      "category": "DDG"
+    },
+    {
+      "target": "rn_ddg_t45_ext",
+      "source": "rn_ddg_type45_26",
+      "basis": "Future Royal Navy pack: Type 45 hull; the author's Type 45 (2026 refit) figure, no premium for the lengthened what-if",
+      "category": "DDG"
+    },
+    {
+      "target": "rn_ffg_type26_aaw",
+      "source": "rn_ffg_type_26",
+      "basis": "Future Royal Navy pack: Type 26 hull; the author's Type 26 figure, no premium for the air defence fit",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type26_asw",
+      "source": "rn_ffg_type_26",
+      "basis": "Future Royal Navy pack: Type 26 hull; the author's Type 26 figure, no premium for the air defence fit",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type31",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type31_mk41",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type32",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_ffg_type32_b2",
+      "source": "hdms_iver_huitfeldt",
+      "basis": "Future Royal Navy pack: Type 31 (Arrowhead 140) and the what-if Type 32 on the same hull, a development of the Iver Huitfeldt class; the author's Iver Huitfeldt figure",
+      "category": "FFG"
+    },
+    {
+      "target": "rn_mrss",
+      "source": "ae_lpd_galicia",
+      "basis": "Future Royal Navy pack: Multi-Role Support Ship, a what-if amphibious ship of 29,500 t; priced as the Galicia-class LPD, a lower bound for its size; comparator, not a published price",
+      "category": "LPD"
+    },
+    {
+      "target": "rn_usv_t91",
+      "source": "rn_opv_river_batch2",
+      "basis": "Future Royal Navy pack: what-if Type 91 uncrewed missile ship of 3,400 t; priced as a River Batch 2 patrol ship for want of any priced large uncrewed ship; comparator, not a published price; low confidence",
+      "category": "USV"
+    },
+    {
+      "target": "rn_mhc_sandown",
+      "source": "knm_fs_sleipner",
+      "basis": "Sandown-class minehunter, 600 t: priced as the smallest priced corvette in the catalogue; comparator, not a published price; low confidence",
+      "category": "MSC"
+    },
+    {
+      "target": "usn_lpd_san_antonio_lpd17",
+      "source": "usn_lpd_sanantonio",
+      "basis": "San Antonio class: the author's San Antonio figure",
+      "category": "LPD"
+    },
+    {
+      "target": "usn_esb_puller",
+      "source": "ae_lpd_galicia",
+      "basis": "Lewis B. Puller-class expeditionary sea base: a tanker hull fitted as a naval base ship; priced as the Galicia-class LPD; comparator, not a published price",
+      "category": "Other"
+    },
+    {
+      "target": "ita_cvh_cavour",
+      "source": "ita_lhd_trieste",
+      "basis": "Italian carrier Cavour, 27,900 t: priced as the author's Trieste, the Italian Navy's other large aviation ship; comparator, not a published price",
+      "category": "CVH"
+    },
+    {
+      "target": "qen_ffl_al_zubarah",
+      "source": "ger_fsg_k130_batch2",
+      "basis": "Gulf Navies: corvettes of 1,650 to 3,250 t (Doha, Gowind 2500 and Abu Dhabi classes), priced as the K130 corvette; comparator, not a published price; a lower bound for the Aster 30 ship",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_ffl_bani_yas",
+      "source": "ger_fsg_k130_batch2",
+      "basis": "Gulf Navies: corvettes of 1,650 to 3,250 t (Doha, Gowind 2500 and Abu Dhabi classes), priced as the K130 corvette; comparator, not a published price; a lower bound for the Aster 30 ship",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_fsg_abu_dhabi",
+      "source": "ger_fsg_k130_batch2",
+      "basis": "Gulf Navies: corvettes of 1,650 to 3,250 t (Doha, Gowind 2500 and Abu Dhabi classes), priced as the K130 corvette; comparator, not a published price; a lower bound for the Aster 30 ship",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_fsg_baynunah",
+      "source": "knm_fs_sleipner",
+      "basis": "Gulf Navies: missile corvettes of 680 to 930 t (Baynunah, Falaj 3), priced as the smallest priced corvette in the catalogue; comparator, not a published price",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_fsg_falaj3",
+      "source": "knm_fs_sleipner",
+      "basis": "Gulf Navies: missile corvettes of 680 to 930 t (Baynunah, Falaj 3), priced as the smallest priced corvette in the catalogue; comparator, not a published price",
+      "category": "FSG"
+    },
+    {
+      "target": "uaen_ptg_falaj2",
+      "source": "fgs_ptg_tiger",
+      "basis": "Gulf Navies: Falaj 2 missile boat, 550 t; the author's fast attack craft figure; comparator, not a published price",
+      "category": "PTG"
+    },
+    {
+      "target": "mga_fsg_br71_mk2",
+      "source": "knm_fs_sleipner",
+      "basis": "Angolan Combattante BR71 Mk II, 900 t: priced as the smallest priced corvette in the catalogue; comparator, not a published price",
+      "category": "FSG"
+    },
+    {
+      "target": "irgcn_fsg_shahid_soleimani",
+      "source": "ir_ptg_combattante_ii",
+      "basis": "IRGC Navy: Shahid Soleimani missile catamaran, 600 t; the author's figure for Iran's Combattante II missile boats; comparator, not a published price",
+      "category": "PTG"
+    },
+    {
+      "target": "irgcn_ptg_zolfaghar",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptg_bavar",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptg_bavar_late",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptt_peykaap",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "irgcn_ptg_ashura",
+      "source": "ir_ptg_peykaap_2",
+      "basis": "IRGC Navy: fast boats of 8.5 to 18.4 m; the author's Peykaap II figure, an upper bound for the 8.5 m Ashura",
+      "category": "FAC"
+    },
+    {
+      "target": "kpn_ddg_choe_hyon",
+      "source": "wp_skr_admiral_gorshkov",
+      "basis": "North Korean Choe Hyon class, 5,000 t with vertical launchers: priced as the Admiral Gorshkov class of the same size; comparator, not a published price; no price for the ship is published",
+      "category": "DDG"
+    },
+    {
+      "target": "usn_lc_lcm8",
+      "source": "civ_fv_fishingboat_a",
+      "basis": "Landing craft of about 100 t: priced as the author's small steel fishing boat; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "smom_lc_lcm8",
+      "source": "civ_fv_fishingboat_a",
+      "basis": "Landing craft of about 100 t: priced as the author's small steel fishing boat; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "usn_lc_lcvp",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "rn_lc_lcvp",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "smom_cb_esculapio",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "smom_gommone",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "mm_motolancia",
+      "source": "civ_fv_dhow",
+      "basis": "Boat of 3 to 16 t carried aboard a ship: priced as the author's dhow, the smallest powered craft in the catalogue; comparator, not a published price",
+      "category": "LC"
+    },
+    {
+      "target": "cct_coaster_40",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Cold Chain and Tramps: 40 m coaster of 880 t; priced as the author's largest fishing boat; comparator, not a published price",
+      "category": "Merchant"
+    },
+    {
+      "target": "cct_reefer_83",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Cold Chain and Tramps: small cargo ship of 3,800 to 4,800 t; priced as the author's deep-sea trawler, the nearest priced small merchant hull; comparator, not a published price",
+      "category": "Merchant"
+    },
+    {
+      "target": "cct_sideloader_82",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Cold Chain and Tramps: small cargo ship of 3,800 to 4,800 t; priced as the author's deep-sea trawler, the nearest priced small merchant hull; comparator, not a published price",
+      "category": "Merchant"
+    },
+    {
+      "target": "civ_id_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_my_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_ph_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_1",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_2",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_3",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_4",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fishing_5",
+      "source": "civ_fv_fishingboat_b",
+      "basis": "Fishing Fleet: coastal fishing boat of 21 to 30 m; the author's fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_1",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_2",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_3",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_4",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_5",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_6",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_7",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_8",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_9",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_10",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_11",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_12",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_13",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_14",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_15",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_zhexing_trawler_16",
+      "source": "civ_fv_fishingboat_d",
+      "basis": "Fishing Fleet: 42 m Chinese steel trawler of 430 t; the author's largest fishing boat figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_cn_jigger_64",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_jp_jigger_64",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_kr_jigger_64",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_id_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_qiongxing_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_th_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_vn_fallnet_61",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_yuejing_freezer_63",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "civ_yuexing_trawler_63",
+      "source": "civ_fv_sidetrawler",
+      "basis": "Fishing Fleet: distant-water fishing vessel of 61 to 64 m and 1,150 to 1,500 t; the author's deep-sea trawler figure",
+      "category": "Fishing"
+    },
+    {
+      "target": "fr_ffg_blueshark",
+      "source": "fr_ffg_aquitaine_aaw",
+      "basis": "fictional trimaran frigate: the author's Aquitaine air defence figure"
+    },
+    {
+      "target": "fr_ffg_blueshark_mdcn",
+      "source": "fr_ffg_aquitaine",
+      "basis": "fictional trimaran frigate: the author's Aquitaine figure"
+    },
+    {
+      "target": "fr_ffg_blueshark_strike",
+      "source": "fr_ffg_aquitaine",
+      "basis": "fictional trimaran frigate: the author's Aquitaine figure"
+    },
+    {
+      "target": "fr_scx",
+      "source": "fr_ddg_horizon",
+      "basis": "fictional destroyer: the author's Horizon figure"
+    },
+    {
+      "target": "fr_scx_b2",
+      "source": "fr_ddg_horizon",
+      "basis": "fictional destroyer: the author's Horizon figure"
+    },
+    {
+      "target": "fr_scx_b3",
+      "source": "fr_ddg_horizon",
+      "basis": "fictional destroyer: the author's Horizon figure"
+    },
+    {
+      "target": "fr_cg_republique",
+      "source": "wp_rkr_kirov",
+      "basis": "fictional nuclear missile cruiser: the author's Kirov figure"
+    },
+    {
+      "target": "fr_usv_seaquest_l",
+      "source": "rnn_usv_12m",
+      "basis": "fictional unmanned ship: the author's unmanned surface vessel figure"
+    },
+    {
+      "target": "fr_usv_seaquest_m",
+      "source": "rnn_usv_12m",
+      "basis": "fictional unmanned ship: the author's unmanned surface vessel figure"
+    },
+    {
+      "target": "fr_fdi_jumbo",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl_aaw",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl_asmd",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_fdi_xl_strike",
+      "source": "fr_fdi_amiral_ronarc'h",
+      "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
     }
   ],
   "land": [

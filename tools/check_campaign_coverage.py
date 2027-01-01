@@ -852,6 +852,21 @@ def main():
                     credits[token] = (how, detail, f.stem)
 
             note(bp.owner(f"{kind_dir}/{uid}.ini"), "unit", uid)
+            # An alias file (#!alias <kind>/<id>.ini) makes the game read the
+            # named file too: an old unit name MNO keeps alive still reaches
+            # the mod that holds the real unit (Sea Lynx rework, 31 Dec 2026).
+            seen, text = {uid}, bp.read(path)
+            while True:
+                m = re.match(r"\s*#!alias\s+(\w+)/([^\s/]+)\.ini", text)
+                if not m or m.group(2) in seen:
+                    break
+                seen.add(m.group(2))
+                note(bp.owner(f"{m.group(1)}/{m.group(2)}.ini"), "alias",
+                     f"{uid} / {m.group(2)}")
+                _, target = bp.unit_file(m.group(2))
+                if target is None:
+                    break
+                text = bp.read(target)
 
             want = keys.get("VariantReference")
             if want:

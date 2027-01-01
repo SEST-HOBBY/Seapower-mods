@@ -157,12 +157,17 @@ HOME_BASES = [
     air("RoC", "home_twn_hsinchu", "Hsinchu Air Base", 24.818, 120.939, 230, [
         ("tw_m2k-5ei", 12, "Mirage 2000-5EI")]),
     # Taiwan's fleet and air force are Republic of China Armed Forces' units
-    # (31 Dec 2026, the owner's decision); the Kang Ding class of 2026 and the
-    # submarines (submarines.py) stay Modern ROC Navy's. The three air bases
-    # stand on that mod's own airfields, modelled on the real ones.
+    # (31 Dec 2026, the owner's decision); the submarines (submarines.py) stay
+    # Modern ROC Navy's. The Kang Ding class is Republic of China Armed Forces'
+    # own model too (1 Jan 2027): Modern ROC Navy's 2026 refit is the French La
+    # Fayette hull with stock launchers set on it, which the owner found poor.
+    # It gives up the refit's TC-2N cells for the Sea Chaparral fit the class
+    # still mostly carries. roc_ffg_kangding_2026 stays in the catalogue, so a
+    # save that holds one still loads. The three air bases stand on that mod's
+    # own airfields, modelled on the real ones.
     naval("RoC", "home_twn_zuoying", "Zuoying Naval Base", 22.7, 120.27, [
         ("roc_ddg_keelung_class", 2), ("roc_pfg_chengkung_I_class", 3),
-        ("roc_pfg_tiendan_late_class", 1), ("roc_ffg_kangding_2026", 2), ("roc_pgg_tuojiang", 4),
+        ("roc_pfg_tiendan_late_class", 1), ("roc_ffg_kangding_2016", 2), ("roc_pgg_tuojiang", 4),
         ("roc_lpd_yushan", 1)]),
     air("RoC", "home_twn_hualien", "Hualien Air Base", 24.023, 121.618, 30, [
         ("roc_f-16v", 12)], field="roc_ab_rcyu"),

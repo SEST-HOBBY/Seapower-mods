@@ -67,7 +67,29 @@ B2_WIKI = ("Northrop B-2 Spirit, specifications (Wikipedia): maximum speed 550 k
            "cruise 487 kn at 40,000 ft (Mach 0.85)",
            "https://en.wikipedia.org/wiki/Northrop_B-2_Spirit")
 
+MALD_WIKI = ("ADM-160 MALD, specifications (Wikipedia): range 500 nmi (MALD), 486 nmi "
+             "(MALD-J); ADM-160B about 920 km with loiter over the target, more than "
+             "45 min at altitude",
+             "https://en.wikipedia.org/wiki/ADM-160_MALD")
+
 FLIGHT_DATA = {
+    # 1 Jan 2027: the owner's "mald doesn't seem to have fuel".
+    "usn_adm-160n_uav": {
+        "set": {
+            "RangeMeasurement": "ToDry",
+        },
+        "why": (
+            "The decoy is a one-way store, but its file names no RangeMeasurement, so the "
+            "beta game measures its 500 nmi as a crewed jet's range (SAC: five minutes at "
+            "power before take-off, then a landing reserve of 5 % plus 20 minutes of "
+            "loiter). The game's own range code then keeps 7.9 kg of its 45 kg as a "
+            "reserve, takes 6.6 kg for a take-off it never makes, and stretches the flight "
+            "to dry tanks to 1,255 km (678 nmi), which is the distance the MALD-N plugin "
+            "lets it fly. ToDry (flown to dry tanks, no allowances) puts the reserve at 0 "
+            "and the flight at the author's 500 nmi, the published MALD figure. The "
+            "default game build does not read the key."),
+        "sources": [MALD_WIKI],
+    },
     # 25 Dec 2026: the B-21 that never joined the tanker in Long Way Home.
     "usaf_b-21_raider": {
         "set": {

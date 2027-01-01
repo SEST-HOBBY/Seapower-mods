@@ -1,0 +1,52 @@
+#!extend vessels/their_ship.ini
+# A boat on davits that swings out and is lowered into the water, and lifted back the same way.
+# Two files work together: this one (copy to vessels_overwrite/your_name.ini) and boat_on_davits_animations.txt
+# (copy to animations/my_ship_davits.ini). In your own ship's file, leave out the first line and call the
+# section [BoatDeck] instead of [DefaultBoatDeck].
+#
+# How to find the numbers: open the ship's model in a 3D program, or read the Position of a nearby submodel in the
+# ship's file. Model units: 1 unit = 67.2 m, so metres x 0.01488 = units. Y 0 is the waterline.
+
+[DefaultBoatDeck]
+Boat1=usn_lc_lcvp
+Boat1_Count=2
+Boat1_Loadout=Troops
+
+# The models that show the stowed boats, one per boat. Boats leave from the end of the list.
+Boat1_Parts=MyDavitBoat_1,MyDavitBoat_2
+
+# One animation per part, in the same order. The real boat appears where the launch animation leaves the part.
+Boat1_LaunchAnimations=Lower_MyDavitBoat_1,Lower_MyDavitBoat_2
+Boat1_RecoveryAnimations=Raise_MyDavitBoat_1,Raise_MyDavitBoat_2
+
+# The file with these animations, from any mod's animations/ folder, without .ini.
+# Boat Deck adds it to the ship by itself: do not write an [Animations] section in an overlay.
+AnimationFiles=my_ship_davits
+
+# The two stowed boats. New submodels for someone else's ship: a [Submodels] list takes any key name.
+# (If the ship uses [Models] with NumberOfSubModels instead, raise that number and add SubModelN= lines.)
+[Submodels]
+MyDavitBoat_1=MyDavitBoat_1
+MyDavitBoat_2=MyDavitBoat_2
+
+# IsVisible=False: players without Boat Deck do not see boats that never move. Boat Deck shows them.
+# The model here is Boat Deck's own LCVP; use any model you like.
+[MyDavitBoat_1]
+IsVisible=False
+ResourcesMeshFolder=assets/models/vessels/boatdeck/
+RootMesh=usn_lcvp.obj
+Mesh=usn_lcvp
+ResourcesMaterialFolder=ships/usn_lcm8/
+Material=usn_lcm8_mat
+Position=-0.12,0.18,-0.05
+Rotation=0,0,0
+
+[MyDavitBoat_2]
+IsVisible=False
+ResourcesMeshFolder=assets/models/vessels/boatdeck/
+RootMesh=usn_lcvp.obj
+Mesh=usn_lcvp
+ResourcesMaterialFolder=ships/usn_lcm8/
+Material=usn_lcm8_mat
+Position=0.12,0.18,-0.05
+Rotation=0,0,0

@@ -1,0 +1,27 @@
+#!extend vessels/their_ship.ini
+# Adds boats to a ship from another mod without changing that mod's files.
+# Copy this file into vessels_overwrite/ of your own mod, change its ending to .ini and fill in your names.
+# Only the Boat lines are needed; every other line can be left out and then has the default given in README.md.
+
+[DefaultBoatDeck]
+MaxSpeed=8
+LaunchTime=90
+Boat1=my_patrol_boat
+Boat1_Count=2
+Boat2=my_mini_submarine
+Boat2_Count=1
+Boat2_LaunchTime=240
+
+# Where the boats appear: just astern unless you give launch points (model units, like weapon positions).
+#LaunchPoint1=0,0,-1.5
+#LaunchPoint1_Heading=180
+#LaunchPoint1_Area=30,60
+
+# Recovery: boats that are called back steer themselves to the ship. These are the defaults.
+#Rendezvous=True
+#AlongsideDistance=60
+#RendezvousSpeed=0
+#RendezvousAvoidance=False
+#Boat1_MeetingPoint=0,0,-1.5
+
+# Animations: see boat_on_davits_*.txt and well_deck_*.txt in this folder.

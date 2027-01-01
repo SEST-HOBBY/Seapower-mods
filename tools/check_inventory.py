@@ -44,10 +44,18 @@ def audit(root):
     kept = sorted(uncaptured & (set(groups["manifest"]) | set(groups["folders"])))
     if kept:
         problems.append(f"the catalogue says these are not captured, but mods-source has them: {', '.join(kept)}")
+    # A retired mod whose files the builders still read (price lists, references)
+    # stays in mods-source and the manifest, and never in the catalogue's installed
+    # set or the order. It must be named in data/workshop-retired.json.
+    retired_file = root / "data/workshop-retired.json"
+    retired = ({i["id"] for i in json.loads(retired_file.read_text(encoding="utf-8-sig"))["items"]}
+               if retired_file.exists() else set())
+    left = {m["workshop_id"] for m in catalog["mods"] if m.get("status") == "unsubscribed"} & retired
     for name in ("folders", "catalog", "order"):
         expected = set(groups["manifest"])
         if name != "folders":
             expected |= uncaptured & set(groups["catalog"])
+            expected -= left
         actual = set(groups[name])
         if actual != expected:
             problems.append(f"{name}: missing={sorted(expected - actual)}; extra={sorted(actual - expected)}")

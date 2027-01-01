@@ -44,9 +44,35 @@ LEGACY_HULL_SHIPS = {
 # before the rename keep their helicopters through an alias.
 LEGACY_AIRCRAFT_ALIASES = {"usn_hh-60": "usn_hh-60h", "rn_lynx": "rn_sea_lynx_has3",
                            "wp_su-24sm3": "wp_su-24m2"}
+# Euromod-Sea Lynx (3455931957) was reworked whole on 31 Dec 2026 ("Update 1.3:
+# Complete rework of the mod!"): its six helicopters went and new ones came
+# under other names. Campaigns, saves, other mods' flight decks and Euromod -
+# Modern German Navy's own ger_sea_lynx_mk88 (an alias of de_sea_lynx_mk88)
+# still name the old ids, so each lives on as the helicopter it is now. The
+# rework has no German Lynx: the Mk 88A is a Super Lynx like the Royal Navy's
+# HMA.8 of Euromod - Modern British Navy, which also keeps the old loadout
+# names (ASW, AntiShip, Empty).
+LEGACY_AIRCRAFT_ALIASES |= {
+    "de_sea_lynx_mk88": "rn_sea_lynx_mk8",
+    "fr_sea_lynx": "fr_lynx_mk2",
+    "fr_sea_lynx_4": "fr_lynx_mk4",
+    "nl_sea_lynx": "rnn_sh-14b",
+    "nl_sea_lynx_D": "rnn_sh-14c",
+    "rn_sea_lynx": "rn_lynx_has",
+}
+# A retired aircraft that stands on another nation's airframe: its squadrons
+# keep its own nation and years, and it keeps its own name.
+LEGACY_OPERATOR = {
+    "de_sea_lynx_mk88": {
+        "nation": "Germany", "years": "1981|2026",
+        "names": ("Type=ASW Helicopter\nDefault=Sea Lynx MK88A,Sea Lynx MK88A\n"
+                  "Squadron1=Marinefliegergeschwader 5\nCallsigns=Squadron1,Phantom\n"),
+    },
+}
 # Old ids that MNO's world campaign itself sold (until 1.2.13), so a running
 # career may own them: they keep a value, the one of the unit they are now.
-SOLD_BEFORE = ("rn_type23", "rn_type23_refit", "rn_lynx", "wp_su-24sm3")
+SOLD_BEFORE = ("rn_type23", "rn_type23_refit", "rn_lynx", "wp_su-24sm3",
+               "de_sea_lynx_mk88", "fr_sea_lynx", "fr_sea_lynx_4", "nl_sea_lynx", "nl_sea_lynx_D", "rn_sea_lynx")
 # How many squadrons a retired aircraft had, where the new one has fewer: a
 # saved "Squadron4" must still exist, so the new ones are counted round again.
-LEGACY_SQUADRONS = {"rn_lynx": 4}
+LEGACY_SQUADRONS = {"rn_lynx": 4, "rn_sea_lynx": 2}

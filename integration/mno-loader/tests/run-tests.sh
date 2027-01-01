@@ -166,7 +166,9 @@ if [ -d "$refs/workshop/keel-review" ]; then
     fi
     # [CT] UNREP, [CT] Controls & Settings and Alpine's six parts: the hooks
     # and start-up checks of the published image fail as on the PC, those of
-    # the image the review above wrote pass (tests/HookProbe.cs).
+    # the image the review above wrote pass (tests/HookProbe.cs). The same
+    # for four plugins of the PLA aircraft expansion pack, whose failures
+    # were read from the two game builds and not seen on the PC.
     # <item>/<file>|<source hash, short>|<hooks that attach, that do not> published|fixed|<checks>
     while IFS='|' read -r image short before after probe; do
         image="$refs/workshop/keel-review/$image"; name=$(basename "$image" .dll)
@@ -186,6 +188,10 @@ if [ -d "$refs/workshop/keel-review" ]; then
 3819522350/K5KrakenContactStrike.dll|10d4e9fd|8 0|8 0|contract
 3804868806/AlpineSeaPower.dll|01b7d62b|6 1|6 1|contract
 3810611344/BellSystemsFixtureTilt.dll|ec57f1dc|11 2|13 0|contract lapse
+3789188689/ModBombPhysicsMod.dll|db8067c6|17 2|19 0|own-targets members jit:ModBombPhysicsMod.Patch_HardpointCheckMaxRange::Prefix
+3789188689/GroundModuleTargetMod.dll|b4fc72ba|6 0|6 0|own-targets members
+3789188689/ModernSensorsMod.dll|fb54c93e|0 0|0 0|finds:ModernSensorsMod.Patches::Apply:launchChaffEffect
+3789188689/SubAmmunitionMod.dll|11db359c|23 0|23 0|finds:SubAmmunitionMod.SubAmmunitionPatches::Apply:GetSalvoCommands
 IMAGES
 else
     echo "NOT RUN keel-review: no workshop/keel-review images in the references folder"

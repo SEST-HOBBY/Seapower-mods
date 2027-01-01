@@ -25,6 +25,9 @@ namespace Sest.RuntimeFixes;
 //   their own (GalleryButtons.cs); the game's encyclopedia keeps its places.
 // - GalleryKey (Ctrl+F1) opens it on all of them, and on screens without a
 //   button, such as Dynamic Campaign Mod's start pages; not in a battle.
+// - The browser is started by Windows' shell, not by the game, so that Steam
+//   does not count it as the game (GalleryOutside=0: by the game, as before).
+//   Every opening leaves one log line.
 // - With two or more screens the browser's window is moved off the game's
 //   (GalleryWindow.cs). GalleryScreen=0 leaves it where the browser opens it.
 //
@@ -40,7 +43,7 @@ internal static class GalleryLink
 {
     private const string HarmonyId = "io.github.sest-hobby.gallery-link";
     private static string page, tip, key;
-    private static bool toOtherScreen, dcmStopped, keyStopped;
+    private static bool toOtherScreen, outside, dcmStopped, keyStopped;
     private static MnoToolsRules.Chord chord;
     private static KeyCode code;
     private static float opened = -10f;
@@ -73,6 +76,8 @@ internal static class GalleryLink
             if (!File.Exists(file)) { Api.Log("gallery link not installed: MNO's Gallery folder is not there; the game's encyclopedia is as it was"); return; }
             page = file;
             toOtherScreen = option("GalleryScreen", "1") == "1";
+            // GalleryOutside=0 in sest_runtime.ini: the game starts the browser itself, as before 1 Jan 2027.
+            outside = GalleryLinkRules.OutsideGame(option("GalleryOutside", "1"), Application.platform == RuntimePlatform.WindowsPlayer, System.Environment.GetEnvironmentVariable);
             string wanted = option("GalleryKey", "Ctrl+F1");
             chord = MnoTools.Key(wanted, "GalleryKey", out code);
             if (chord != null && !GalleryLinkRules.Usable(chord))
@@ -213,8 +218,10 @@ internal static class GalleryLink
                 try { screen = GalleryWindow.GameScreen(); up = GalleryWindow.BringUp(); }
                 catch (Exception ex) { toOtherScreen = false; Api.LogFailure("the gallery opens where the browser puts it", ex); }
             }
-            if (!up) Application.OpenURL(GalleryLinkRules.Address(page));
+            bool byShell = !up && outside && StartOutside();
+            if (!up && !byShell) Application.OpenURL(GalleryLinkRules.Address(page));
             opened = Time.unscaledTime;
+            Api.Log(GalleryLinkRules.Opened(up, byShell));
             if (toOtherScreen)
             {
                 try { GalleryWindow.KeepOff(screen); }
@@ -223,5 +230,26 @@ internal static class GalleryLink
             return true;
         }
         catch (Exception ex) { Api.LogFailure("the gallery could not be opened", ex); return false; }
+    }
+
+    // False = the shell could not be started, and the game opens the page itself
+    // from then on. The shell's own program ends as soon as it has passed the page on.
+    private static bool StartOutside()
+    {
+        try
+        {
+            var shell = new System.Diagnostics.ProcessStartInfo(GalleryLinkRules.Shell(System.Environment.GetFolderPath(System.Environment.SpecialFolder.Windows)), GalleryLinkRules.ShellArguments(page))
+            {
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+            using (System.Diagnostics.Process started = System.Diagnostics.Process.Start(shell)) return started != null;
+        }
+        catch (Exception ex)
+        {
+            outside = false;
+            Api.LogFailure("the gallery is opened by the game itself", ex);
+            return false;
+        }
     }
 }
