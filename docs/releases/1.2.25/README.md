@@ -13,7 +13,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | What | Source |
 |---|---|
 | GCO satellites for 2028, ground stations, the steps of a war in orbit (F11, Space) | PR 203, commit 39e25a6b2 |
-| Calm pace (a row on GCO's first page), the situation board (F11, Situation), battles of about 15 a side with an aim | PR 203, commit 84f004860 |
+| Calm pace (a row on GCO's first page), the situation board (F11, Situation), battles of about 15 a side with an aim | PR 203, commits 84f004860 and afbd0b40d |
 | `Gallery/specs.js`: the 18 loadout names 1.2.24 hotfix 1 took off leave the Gallery too | this branch |
 | Runtime 1.36.0; ContactsFix and IdentifyDataPaths are built again because they pin its hash | this branch |
 
