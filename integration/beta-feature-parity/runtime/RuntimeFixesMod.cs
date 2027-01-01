@@ -748,6 +748,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// does too (MapReadouts.cs). MapReadoutsApart=0: MNO's box stands
 			// above the cursor whatever else shows, DCM's readout where it is.
 			MapReadouts.Start(assembly, Policy.TextOption(lines, "MapReadoutsApart", "1") == "1");
+			// Default on (owner, 1 Jan 2027: "open The citation button doesn't
+			// appear to work"): a citation opened from Dynamic Campaign Mod's
+			// Service Record comes up over it, not behind it (CitationFront.cs).
+			// CitationInFront=0 leaves it out. Never throws.
+			CitationFront.Start(assembly, Policy.TextOption(lines, "CitationInFront", "1") == "1");
 			// Default on (owner card, 19 Dec 2026: "Self-maintaining base
 			// first"): MNO's unit rules (integration/unit-rules/rules.json)
 			// reach every unit as the game reads it, including mods MNO has
