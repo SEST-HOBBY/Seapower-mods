@@ -43,7 +43,8 @@ at a named place with a first order of DCM's own kinds (hold, intercept,
 defend, coverLane), shaped as Dynamic Campaign Mod's own campaigns write them.
 An air base start (DCM 1.0.5, kind "air") gives the player a field of the
 side's instead of ships: it names the field and no place, and its first order
-covers the nearest of the side's lanes. Every navy gets starts in each theatre
+covers the nearest of the side's lanes. A naval base start gives ships and the
+port they work from (NAVAL_STARTS below). Every navy gets starts in each theatre
 it fights in (owner, 16 Dec 2026: "more options"), and the same zones are the
 ones the SEST runtime's restationing offers once the campaign has begun
 (integration/beta-feature-parity/runtime/WorldRestation.cs). DCM's Career
@@ -492,6 +493,56 @@ CAREER_STARTS = [
 ]
 
 
+# Naval base starts: (id, name, nations, difficulty, lat, lon, port, title, briefing).
+# Dynamic Campaign Mod knows no start of the kind and refuses a "base" on a start
+# at sea, so each is a task force start off its port, with "_navbase_" in its id
+# and a first order that guards that port. The SEST runtime reads both and puts
+# the port under the player's command (runtime/WorldBaseAccess.cs); without it
+# the start plays as the task force start it is.
+NAVAL_STARTS = [
+    ("gco_us_navbase_souda", "Souda Bay naval base", ["US"], "medium", 35.7, 24.2, "med_souda_bay_nsa",
+     "Guard Souda Bay",
+     "Souda Bay on Crete is the 6th Fleet's forward base in the eastern Mediterranean, and you command it and the "
+     "ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that "
+     "it is not attacked. Expect Russian submarines from Tartus and Tobruk, and aircraft from Libya."),
+    ("gco_us_navbase_yokosuka", "Yokosuka naval base", ["US"], "medium", 34.9, 139.6, "wpac_yokosuka_naval_base",
+     "Guard Yokosuka",
+     "Yokosuka is the 7th Fleet's main base and the home of its forward carrier, and you command it and the ships "
+     "that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is "
+     "not attacked. Expect submarines off Sagami Bay and long-range bombers."),
+    ("gco_uk_navbase_clyde", "Clyde naval base (Faslane)", ["UK"], "easy", 55.4, -5.1, "home_uk_faslane",
+     "Guard the Clyde",
+     "Faslane on the Clyde is the home of the Royal Navy's submarines, and you command it and the ships that work "
+     "from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not "
+     "attacked. Expect Northern Fleet submarines in the North Channel."),
+    ("gco_jp_navbase_kure", "Kure naval base", ["Japan"], "medium", 33.7, 132.3, "home_jpn_kure",
+     "Guard Kure",
+     "Kure, on the Inland Sea, is the JMSDF's base for its largest ships and its submarines, and you command it and "
+     "the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see "
+     "that it is not attacked. Expect submarines in the Bungo Channel, and missiles and aircraft from the west."),
+    ("gco_ru_navbase_severomorsk", "Severomorsk naval base", ["Russia"], "easy", 69.5, 33.7, "home_rus_severomorsk",
+     "Guard Severomorsk",
+     "Severomorsk is the Northern Fleet's main base, and you command it and the ships that work from it. Keep a "
+     "ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect NATO "
+     "submarines off the Kola inlet and cruise missiles."),
+    ("gco_cn_navbase_qingdao", "Qingdao naval base", ["China"], "medium", 35.8, 120.9, "home_chn_qingdao",
+     "Guard Qingdao's harbour",
+     "Qingdao is the Northern Theatre Navy's main base, and you command it and the ships that work from it. Keep a "
+     "ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect South "
+     "Korean and American submarines, and aircraft from Osan and Kunsan."),
+    ("gco_cn_navbase_yulin", "Yulin naval base (Hainan)", ["China"], "medium", 17.9, 109.6, "chn_hainan_yulin_naval_base",
+     "Guard Yulin",
+     "Yulin on Hainan is the Southern Theatre Navy's base for its submarines and carriers, and you command it and "
+     "the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see "
+     "that it is not attacked. Expect American submarines and carrier aircraft."),
+    ("gco_ir_navbase_bandar_abbas", "Bandar Abbas naval base", ["Iran"], "hard", 26.9, 56.2, "home_irn_bandar_abbas",
+     "Guard Bandar Abbas",
+     "Bandar Abbas on the Strait of Hormuz is the navy's main base, and you command it and the ships that work from "
+     "it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. "
+     "Expect the US 5th Fleet out of Bahrain and aircraft from Al Dhafra."),
+]
+
+
 # Air base starts (DCM 1.0.5): (id, name, nations, difficulty, field, first order).
 # The field is an air base of the nations' side; the start takes its place.
 AIR_STARTS = [
@@ -572,6 +623,9 @@ def career_starts():
     starts = [{"id": sid, "name": name, "nations": list(nations), "kind": kind, "difficulty": diff,
                "lat": lat, "lon": lon, "firstOrder": dict(order)}
               for sid, name, nations, kind, diff, lat, lon, order in CAREER_STARTS]
+    starts += [{"id": sid, "name": name, "nations": list(nations), "kind": "tf", "difficulty": diff,
+                "lat": lat, "lon": lon, "firstOrder": _defend(title, briefing, port, 60, 12, 2)}
+               for sid, name, nations, diff, lat, lon, port, title, briefing in NAVAL_STARTS]
     starts += [{"id": sid, "name": name, "nations": list(nations), "kind": "air", "difficulty": diff,
                 "base": field, "firstOrder": dict(order)}
                for sid, name, nations, diff, field, order in AIR_STARTS]
@@ -681,6 +735,9 @@ def check(world, is_water=None, step=1.0, regions=None, bounds=None, inland=None
                 bad.append(f"career start {s['id']}: {lat}, {lon} outside the bounds")
             elif is_water and is_water(lat, lon) is False:
                 bad.append(f"career start {s['id']}: {lat}, {lon} is land")
+        if "_navbase_" in s["id"] and (s["kind"] != "tf" or o["kind"] != "defend" or bases.get(o["base"], {}).get("kind") != "NavalBase"
+                                       or bases[o["base"]]["nation"] not in s["nations"]):
+            bad.append(f"career start {s['id']}: a naval base start is a task force start that guards a naval base of its nation")
         if o["kind"] == "defend":
             x = bases.get(o["base"])
             if x is None or x["side"] != side:

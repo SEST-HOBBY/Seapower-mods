@@ -160,6 +160,12 @@
    "does": "with the start page's choice taken: refuses orders and requests for warships, leaves out the ships of allied deliveries, and makes the enemy's new groups of ships he began with and has not lost; without the choice nothing, and a fault switches it off",
    "unchanged": []
   },
+  "GCO base access": {
+   "does": "in a Career begun at an air base, a naval base or in a submarine: closes the allies' ports and fields to the player's own groups and squadrons until he has carried out an order for the host nation, made with FirstOrder; puts bases so earned under his post after each sync of the command tree; a fault switches it off and every base is open",
+   "unchanged": [
+    "Core.Sim.Admiralty::FirstOrder"
+   ]
+  },
   "GCO ship prices": {
    "does": "raises the price of a bare hull where DCM's own is below a quarter of the ship's standard weapons, and the points a Career gives for ships at its start by the same quarter; never lowers a price, changes nothing already bought or saved, and switches itself off on a fault",
    "unchanged": []

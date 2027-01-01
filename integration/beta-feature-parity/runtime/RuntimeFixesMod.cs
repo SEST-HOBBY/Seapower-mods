@@ -240,6 +240,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				if (int.TryParse(Policy.TextOption(lines, "FixedFleetSmallCraftTons", "1000"), out int craft)) WorldFixedFleet.SmallCraftTonnes = Math.Max(0, Math.Min(20000, craft));
 				WorldFixedFleet.Start(assembly);
 			}
+			// Default on: WorldBaseAccess=0 in [Runtime] leaves every port and field of
+			// the side open from the first day in Global Command Operations. With it a
+			// Career begun at an air base, a naval base or in a submarine has its
+			// allies' bases closed until it has done a job for the country that owns
+			// them (WorldBaseAccess.cs, rules in BaseAccessRules.cs).
+			if (Policy.TextOption(lines, "WorldBaseAccess", "1") == "1") WorldBaseAccess.Start(assembly);
 			// Default on: WorldTutorial=0 in [Runtime] leaves out GCO's lessons,
 			// the "Tutorial" row on its first page (WorldTutorial.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldTutorial", "1") == "1") WorldTutorial.Start(assembly);

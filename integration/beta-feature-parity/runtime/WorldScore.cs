@@ -562,6 +562,7 @@ internal static class WorldScore
             lines.Add("Counted since " + s.Since.ToString("d MMMM yyyy", System.Globalization.CultureInfo.InvariantCulture) + ".");
             lines.AddRange(WorldNuclear.Report(state, side));
             lines.AddRange(WorldFixedFleet.Report(state, side));
+            lines.AddRange(WorldBaseAccess.Report(state));
             if (s.Recent.Count > 0) { lines.Add("#WHAT COUNTED LATELY"); lines.AddRange(s.Recent); }
             lines.AddRange(WorldNeutrals.Report(state, side));
             if (s.Opinions.Count == 0) return lines;
