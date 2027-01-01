@@ -353,6 +353,13 @@ internal static partial class StrikePlanner
         dirty = true;
     }
 
+    // The targets a pallet box that has just left this unit may share its
+    // missiles over (PalletRelease.cs): the plan's. Null when no line of the
+    // plan ordered it, so that a drop by hand is not taken for the plan's.
+    internal static List<ObjectBase> Targets(ObjectBase shooter, string ammoId, ObjectBase aimed) =>
+        legs.Any(l => ReferenceEquals(l.Shooter, shooter) && l.AmmoId == ammoId && ReferenceEquals(l.Aim.Object, aimed) && (l.State == StrikeState.Ordered || l.State == StrikeState.Firing || l.State == StrikeState.Away))
+            ? aims.Where(a => !a.Gone).Select(a => a.Object).ToList() : null;
+
     private static void Follow(Leg l)
     {
         if (l.State != StrikeState.Ordered && l.State != StrikeState.Firing) return;

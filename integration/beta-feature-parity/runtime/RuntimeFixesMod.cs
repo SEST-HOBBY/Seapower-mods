@@ -804,6 +804,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// map layers (MnoTools.cs). 1 stands aside while the author's mod of
 			// the same kind runs, 2 runs beside it, 0 is off.
 			MnoTools.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback));
+			// Default on (owner, 1 Jan 2027): missiles leave the pallet they are
+			// dropped in although the Euromod Expansion Pack, whose plugin did
+			// that, is missing from Steam, and PalletTargets=1 shares them out
+			// over several targets (PalletRelease.cs). 0 = the game alone.
+			if (Policy.TextOption(lines, "PalletRelease", "1") == "1") PalletRelease.Start(assembly, Policy.TextOption(lines, "PalletTargets", "1") != "0");
 			// Default on (owner, 27 Dec 2026: "can we make this encyclopedia link
 			// open potentially the HTML for the gallery so that I can go onto the
 			// second screen while we're planning?"): the campaign's Encyclopedia

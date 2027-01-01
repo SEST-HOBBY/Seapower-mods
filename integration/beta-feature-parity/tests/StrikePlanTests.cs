@@ -199,6 +199,20 @@ static class StrikePlanTests
 
     static void ReviewChecks()
     {
+        // A pallet box shares its missiles over the plan's targets, but only a box the plan ordered.
+        {
+            New();
+            var truck = Unit("truck", 0, 0, 0, 300, true, "long");
+            var one = Enemy("one", 0, 100); var two = Enemy("two", 5, 100); var three = Enemy("three", 10, 100);
+            Plan(one, truck); Plan(two, truck);
+            Check(StrikePlanner.Targets(truck, "long", one) == null, "before its order the plan has no say in a drop by hand");
+            Start();
+            Run(300, () => shots.Count == 2);
+            Check(StrikePlanner.Targets(truck, "long", one).SequenceEqual(new[] { one, two }), "a box of the plan may go for both targets");
+            Check(StrikePlanner.Targets(truck, "long", three) == null && StrikePlanner.Targets(truck, "short", one) == null && StrikePlanner.Targets(one, "long", one) == null, "another target, weapon or aircraft is not the plan's");
+            TacticalPicture.Seen.Remove(two); Run(2);
+            Check(StrikePlanner.Targets(truck, "long", one).SequenceEqual(new[] { one }), "a target gone from the plot takes none");
+        }
         New();
         var ship = Unit("ship", 0, 0, 0, 0, false, "long");
         var a = Enemy("a", 0, 100);
