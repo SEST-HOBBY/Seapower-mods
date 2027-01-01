@@ -48,7 +48,12 @@ Outside the game:
 - Base access: Souda Bay start, allied bases closed, a course to Salamis refused with its message, Greece's job first, the F11 block right. Carrying the job out was not played.
 - Speed: while the 24 missiles were over the crowded coast of Djibouti, the game's fixed step rose from 3 to 17 ms (8 frames a second at x5) for about a minute.
 
-Not seen in the game: the Generated Forces missions, the lids, the score fix. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
+09:04 to 09:14 UTC, with the final plugins (Runtime f6cb825e):
+
+- Altitude: in *Luzon Strait - Submarine barrier* a P-8A got two altitude orders. No freeze of seconds (longest frame in that half minute 0.6 s, cause not looked at), and no "Could not find type named" line in the log.
+- The mission drew a US group with a Cheng Kung class frigate and ran; it was left after half a minute.
+
+Not seen in the game: the P-8A patrol loadouts in GCO, the other Generated Forces missions, the lids, the score fix. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
 
 ## To publish, after the owner's yes
 
