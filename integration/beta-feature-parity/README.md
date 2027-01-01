@@ -769,6 +769,27 @@ on. A fault or `WorldFixedFleet=0` leaves DCM's own behaviour.
 `tests/WorldFixedFleetTests.cs` checks the ledger alone and the adapter on
 DCM's own Order, Ask, Sunk, Write and Read.
 
+`runtime/WorldBaseAccess.cs` with `runtime/BaseAccessRules.cs` is GCO's base
+access, for a Career begun at an air base, in a submarine or at a naval base
+(`_navbase_` in the start's id: a task force start to DCM, whose first order's
+base is the port it commands). The rules are host free, with a versioned saved
+form (`mno-base-access/1`, save member `SestAccess`, written before MNO's other
+members): which base is closed, which host asks next (distance plus half its
+distance from the enemy), for which job, and how long it may take. The adapter
+has `Admiralty.FirstOrder` make each job from a start written in memory, after
+DCM's own `Written` and `Fits` have agreed to it, so DCM judges and pays it.
+`Admiralty.CareerRoom` holds HQ's ordinary offers while a host waits;
+`Missions.PortsOf`, `Missions.ReturnToPort`, `Orders.SetCourse` and
+`Rebases.Choices` keep the player's own groups and squadrons out of a closed
+base, except a group with damage or under 30 % fuel; `CommandTree.SyncSectors`
+resets every base's superior at each sync, so earned bases are put back under
+the player's post after it. From a sector's command up all bases are open.
+Aircraft landing short of fuel and refuelling stops are not gated, and neither
+are the side's other commanders. A save without the member has every base open.
+A fault or `WorldBaseAccess=0` leaves DCM's own behaviour.
+`tests/WorldBaseAccessTests.cs` begins every such start through DCM's own code;
+with `SEST_HEIGHTMAP` set to the game's `lowres.raw` it runs on the real coasts.
+
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
 broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request

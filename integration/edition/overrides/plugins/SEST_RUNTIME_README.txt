@@ -224,6 +224,11 @@ take it. With it no warship is built during the war (aircraft, troops and craft 
 1,000 t are), and every ship the enemy sends out is one he began with: a ship sunk stays
 sunk. A saved game keeps what it began with (WorldFixedFleet=0 takes the choice away;
 FixedFleetSmallCraftTons sets the 1,000 t).
+Global Command Operations, base access: a Career that begins at an air base, at a naval
+base or in a submarine has its allies' bases closed. Host nations near you ask for help
+first; each job done opens a base to you or puts it under your command. A damaged group or
+one short of fuel may always enter port. Careers already begun are not changed
+(WorldBaseAccess=0 leaves every base open).
 Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
 AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
 a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same

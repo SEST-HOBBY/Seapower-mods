@@ -339,6 +339,7 @@ internal static class WorldRestation
         sim.GetType().GetField("FlagshipId", Api.All).SetValue(sim, flagshipGroupId.Invoke(null, new[] { state }));
         if (!ReferenceEquals(now, z.Node))
             return "HQ could not give you that post" + (now == null ? ": you wait at HQ for one." : ".");
+        WorldBaseAccess.Moved(state, start);
         if (GiveOrders)
         {
             try { firstOrder.Invoke(V(sim, "Admiralty"), new[] { start }); }

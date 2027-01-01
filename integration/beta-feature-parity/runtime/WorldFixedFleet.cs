@@ -246,11 +246,12 @@ internal static class WorldFixedFleet
     }
 
     // The ledger's text in a save, or null: from its key to the brace that closes it.
-    internal static string Member(string save)
+    internal static string Member(string save) => Member(save, Key);
+    internal static string Member(string save, string key)
     {
-        int at = save == null ? -1 : save.LastIndexOf(Key, StringComparison.Ordinal);
+        int at = save == null ? -1 : save.LastIndexOf(key, StringComparison.Ordinal);
         if (at < 0) return null;
-        int from = at + Key.Length, depth = 0;
+        int from = at + key.Length, depth = 0;
         bool quoted = false;
         for (int i = from; i < save.Length; i++)
         {

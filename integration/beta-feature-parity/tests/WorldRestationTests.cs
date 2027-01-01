@@ -190,7 +190,7 @@ static class WorldRestationTests
                 dropped += was.Count - now.Count;
             }
         }
-        Check(charts == 63, "All 63 GCO starts were charted (" + charts + ")");
+        Check(charts == 71, "All 71 GCO starts were charted (" + charts + ")");
         Check(before > 0, "DCM's own charts have base names across each other (" + before + " crossings), as the owner's screenshot shows");
         Check(left == 0, "After the postfix no kept base name crosses another, a kept square or the chosen start's label (" + worst + ")");
 
@@ -296,8 +296,8 @@ static class WorldRestationTests
         var zones = ((IEnumerable)Call(hook, "Zones", new[] { typeof(object), typeof(object) }, state, catalog)).Cast<object>().ToList();
         Func<object, string> zid = z => (string)Get(Get(z, "Start"), "id");
         int us = zones.TakeWhile(z => (string)Get(z, "Nation") == "US").Count();
-        Check(us == 10 && zones.Skip(us).All(z => (string)Get(z, "Nation") != "US") && zones.All(z => (string)Get(z, "Nation") != "Russia" && (string)Get(z, "Nation") != "China"),
-              "Ten US zones first, then allied zones only (" + zones.Count + " in all)");
+        Check(us == 12 && zones.Skip(us).All(z => (string)Get(z, "Nation") != "US") && zones.All(z => (string)Get(z, "Nation") != "Russia" && (string)Get(z, "Nation") != "China"),
+              "Twelve US zones first, then allied zones only (" + zones.Count + " in all)");
         object eastMed = zones.Single(z => zid(z) == "gco_us_east_med");
         Check(ReferenceEquals(Get(eastMed, "Node"), nodeOf(nearSurface)) && ((string)Get(eastMed, "Take")).StartsWith("Fly out: take command of TG East Med (4 ships, ", StringComparison.Ordinal),
               "The eastern Mediterranean zone offers the nearest US surface group, not the submarines or the French group: " + Get(eastMed, "Take") + Get(eastMed, "Refused"));

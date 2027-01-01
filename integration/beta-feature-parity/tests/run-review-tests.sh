@@ -12,7 +12,8 @@
 # in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
 # prices and the points for ships at the start of a Career; GCO's fixed fleet
-# (the fleet ledger, no warships built, the enemy's groups from his reserve); GCO's land war
+# (the fleet ledger, no warships built, the enemy's groups from his reserve); allied
+# bases earned by jobs for the host nation in a Career (every such start); GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
 # Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
@@ -134,6 +135,7 @@ t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 t WorldHullPricesTests "$here/WorldHullPricesTests.cs"
 t WorldFixedFleetTests "$here/WorldFixedFleetTests.cs" "$beta/runtime/FleetLedgerRules.cs"
+t WorldBaseAccessTests "$here/WorldBaseAccessTests.cs" "$beta/runtime/BaseAccessRules.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -310,6 +312,8 @@ run world-unit-lists mono "$out/WorldUnitListsTests.exe" "$flat" "$out/SEST.Runt
 run world-hull-prices mono "$out/WorldHullPricesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-fixed-fleet mono "$out/WorldFixedFleetTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-base-access mono "$out/WorldBaseAccessTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
