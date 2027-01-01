@@ -22,9 +22,13 @@ internal static class WorldSituation
         internal int Units;
         internal double Nm, Hours, Weight;
         internal object At;
+        internal int Target;                 // the nearest enemy we know of: what a satellite look is for
+        internal object TargetAt;
+        internal string TargetName;
+        internal double Old;                 // hours since he was seen
     }
 
-    private static FieldInfo taskForces, now, playerSide, moverSide, moverId, moverName, moverPosition, ships, convoy, intelContacts, seen, position, contactKind, contactCount, contactSide, contactName, contactSpeed, messageSide, simBattles, simCatalog, hullUnit;
+    private static FieldInfo taskForces, now, playerSide, moverSide, moverId, moverName, moverPosition, ships, convoy, intelContacts, seen, position, contactKind, contactCount, contactSide, contactName, contactSpeed, messageSide, simBattles, simCatalog, hullUnit, contactMover;
     private static PropertyInfo atSea;
     private static MethodInfo intelOf, isSubmarine, commands, rankIndex, where, isCapital, commandOf;
     private static Type bound;
@@ -40,7 +44,7 @@ internal static class WorldSituation
         moverSide = F(mover, "SideId", text); moverId = F(mover, "Id", whole); moverName = F(mover, "Name", text); moverPosition = F(mover, "Position", point); ships = F(force, "Ships", typeof(List<>).MakeGenericType(hull)); convoy = F(force, "Convoy");
         atSea = force.GetProperty("AtSea", Api.All);
         if (atSea?.PropertyType != typeof(bool)) throw new MissingMemberException(force.FullName, "AtSea");
-        intelContacts = F(intel, "Contacts", typeof(SortedDictionary<,>).MakeGenericType(whole, contact)); seen = F(contact, "LastSeen", typeof(DateTime)); position = F(contact, "Position", point); contactKind = F(contact, "Kind"); contactCount = F(contact, "Count", whole);
+        intelContacts = F(intel, "Contacts", typeof(SortedDictionary<,>).MakeGenericType(whole, contact)); contactMover = F(contact, "MoverId", whole); seen = F(contact, "LastSeen", typeof(DateTime)); position = F(contact, "Position", point); contactKind = F(contact, "Kind"); contactCount = F(contact, "Count", whole);
         contactSide = F(contact, "SideId", text); contactName = F(contact, "Name", text); contactSpeed = F(contact, "SpeedKnots", typeof(double)); messageSide = F(D("State.SideMessage"), "SideId", text); simBattles = F(sim, "Battles", battles); simCatalog = F(sim, "Catalog");
         intelOf = M(state, "IntelOf", intel, text); commands = M(D("Sim.Career"), "Commands", typeof(bool), state, mover); commandOf = M(D("Sim.Career"), "CommandOf", text, state, mover); rankIndex = M(D("Sim.PlayerCommander"), "RankIndex", whole, state);
         where = M(battles, "Where", text, point); isCapital = M(D("Sim.BattleImportance"), "IsCapital", typeof(bool), D("Data.IUnitCatalog"), hull);
@@ -54,6 +58,7 @@ internal static class WorldSituation
     internal static object Forces(object state) { Ready(state); return taskForces.GetValue(state); }
     internal static object Position(object mover) => moverPosition.GetValue(mover);
     internal static string MessageSide(object message) => messageSide == null ? null : messageSide.GetValue(message) as string;
+    internal static string Side(object state) { Ready(state); return playerSide.GetValue(state) as string; }
     internal static int Rank(object state) { Ready(state); return (int)rankIndex.Invoke(null, new[] { state }); }
 
     private static string Names(int ships, int submarines) => string.Join(" and ", new[] { ships == 0 ? null : CalmPlay.Number(ships, "ship"), submarines == 0 ? null : CalmPlay.Number(submarines, "submarine") }.Where(x => x != null));
@@ -82,6 +87,7 @@ internal static class WorldSituation
             double hours = BattleShape.HoursTo(near[0].nm, 20 + Math.Min(25, (double)contactSpeed.GetValue(near[0].c))), old = (at - (DateTime)seen.GetValue(near[0].c)).TotalHours;
             cases.Add(new Case
             {
+                Target = (int)contactMover.GetValue(near[0].c), TargetAt = position.GetValue(near[0].c), TargetName = contactName.GetValue(near[0].c) as string, Old = old,
                 Id = (int)moverId.GetValue(f), Group = moverName.GetValue(f) as string, His = his, Capital = capital, Convoy = merchants, Nm = near[0].nm, Hours = hours, At = here, Units = hulls.Count + surface + subs,
                 Ours = Names(hulls.Count - boats, boats) + (merchants ? ", a convoy" : capital ? ", with a carrier or capital ship" : ""), Who = his ? "your command" : commandOf.Invoke(null, new[] { state, f }) as string ?? "another commander",
                 Theirs = Names(surface, subs),

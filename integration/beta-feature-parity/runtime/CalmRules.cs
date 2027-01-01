@@ -138,6 +138,9 @@ internal sealed class CalmPlay
         if (N("fights") > 0)
             parts.Add((N("fights") == 1 ? "Your commanders settled one small fight" : "Your commanders settled " + N("fights") + " small fights") + (Places.Count == 0 ? "" : ", " + string.Join("; ", Places) + (N("fights") > Places.Count ? " and elsewhere" : "")) +
                 (N("our ships") + N("our aircraft") + N("their ships") + N("their aircraft") == 0 ? ". Neither side lost anything." : ". We lost " + Lost(N("our ships"), N("our aircraft")) + ", the enemy " + Lost(N("their ships"), N("their aircraft")) + "."));
+        // With MNO's satellites (WorldSpace.cs), whose own messages a calm campaign does not get.
+        if (N("located") > 0) parts.Add("Satellites located " + Number(N("located"), "group") + " that we had lost or not seen before.");
+        if (N("looked at") > 0) parts.Add("Enemy satellites looked at our forces at sea " + (N("looked at") == 1 ? "once." : N("looked at") + " times."));
         var quiet = Tally.Keys.Where(k => k.StartsWith("note:", StringComparison.Ordinal)).OrderByDescending(N).Select(k => N(k) + " on " + k.Substring(5)).ToList();
         if (quiet.Count > 0) parts.Add("Reports in the log: " + string.Join(", ", quiet) + ".");
         return parts.Count == 0 ? null : string.Join(" ", parts);

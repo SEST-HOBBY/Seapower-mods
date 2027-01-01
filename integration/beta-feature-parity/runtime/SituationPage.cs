@@ -12,7 +12,7 @@ internal static class SituationPage
     {
         if (!(WorldCalm.Play(state) is CalmPlay p)) return "";
         DateTime at = WorldCalm.Now(state);
-        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, p.Calm, p.Compact, p.Asked.Ticks, string.Join(",", p.Taken.Keys), string.Join(",", p.Left.Keys), p.Days.Count == 0 ? "" : p.Days[0], p.Tally.Values.Sum());
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, p.Calm, p.Compact, p.Asked.Ticks, string.Join(",", p.Taken.Keys), string.Join(",", p.Left.Keys), p.Days.Count == 0 ? "" : p.Days[0], p.Tally.Values.Sum(), SpacePage.Signature(state));
     }
 
     // False with the reason where there is no such page.
@@ -38,6 +38,9 @@ internal static class SituationPage
         card("Yours", p.Taken.Count.ToString(), "taken on this board", 1);
         card("Pace", p.Calm ? "Calm" : "As now", p.Calm && p.Quiet(at) ? "quiet until " + p.Asked.AddHours(CalmPlay.GapHours).ToString("HH:mm") + " UTC" : p.Calm ? "only what matters stops the clock" : "every contact stops the clock", 2);
 
+        // The same satellites, looks and reach by rank as on the Space page.
+        var w = WorldSpace.War(state);
+        int looks = w == null ? 0 : SpaceWar.AsksADay(WorldSpace.Rank(state)) - w.AskedToday(at);
         for (int i = 0; i < board.Count; i++)
         {
             var c = board[i];
@@ -45,9 +48,31 @@ internal static class SituationPage
             Item("Ours: " + c.Ours + " | " + c.Who);
             Item("Against: " + c.Theirs + " | " + c.Nm.ToString("0") + " nm away, " + c.Seen);
             Item("It could come " + BattleShape.When(c.Hours) + " | a " + BattleShape.Size(c.Units) + " battle");
+            if (w != null)
+            {
+                string place = "c:" + c.Target;
+                if (w.Asks.FirstOrDefault(a => a.Name != null && a.Place == place) is SpaceWar.Ask coming) Item("Satellite pictures of them on " + MissileSite.At(coming.At));
+                else if (looks > 0 && c.Old >= 1) choose("Satellite look", looks + (looks == 1 ? " look" : " looks") + " left today: right arrow to order", step =>
+                {
+                    if (step < 0) return;
+                    double[] spot = WorldCalm.Spot(c.TargetAt);
+                    WorldSpace.AskFor(state, new SpaceWar.Ask { Place = place, Name = "the last known place of " + (c.TargetName ?? "a contact"), Lat = spot[0], Lon = spot[1] });
+                    changed();
+                });
+            }
             choose("This fight is", CalmPlay.Choice(p, c.Id), step => Change(x => x.Choose(c.Id, step, at)));
         }
         if (board.Count == 0) detail(CostLineKind.Body, "No enemy ship or submarine that we know of is within " + WorldSituation.LookNm.ToString("0") + " nm of our ships at sea. Look again in some hours.");
+
+        if (w != null)
+        {
+            string side = WorldSituation.Side(state), enemy = CampaignScore.Other(side);
+            List<string> ours = WorldSpace.Nations(state, side), theirs = WorldSpace.Nations(state, enemy);
+            Section("WHO CAN SEE WHOM");
+            Item("Our satellites over the sea | " + SpaceWar.Words(w.Eyes(side, ours, at)));
+            Item("The enemy's | " + SpaceWar.Words(w.Eyes(enemy, theirs, at)) + " | " + (w.Blind(enemy, theirs, at) ? "he has lost sight of our ships" : w.Hunted ? "he has to find our ships" : "he knows where our ships are"));
+            detail(CostLineKind.Body, "F11, Space has the orders to change that." + (looks > 0 ? "" : " You have asked for all the looks you may have in a day."));
+        }
 
         Section("HOW THIS CAMPAIGN IS PLAYED");
         choose("Pace", p.Calm ? "Calm" : "As now", step => Change(x => x.Calm = !x.Calm));
