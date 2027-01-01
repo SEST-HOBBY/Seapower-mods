@@ -32,7 +32,7 @@ namespace Sest.RuntimeFixes;
 // gives a side join in, its jammers count as transmitters, its warning radars
 // for the warning, and its own shots at satellites wait for the same step as
 // ours. Nothing of it is copied or needed.
-internal static class WorldSpace
+internal static partial class WorldSpace
 {
     private const string HarmonyId = "io.github.sest-hobby.world-space", Core = "DynamicCampaignMod.Core.", Feature = "the GCO satellites";
     internal static bool EnemyHunts;     // WorldSpaceEnemyLooks in sest_runtime.ini: how a campaign begins

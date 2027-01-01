@@ -5,7 +5,7 @@ namespace Sest.RuntimeFixes;
 
 // MNO's one box beside the cursor on a map (MapCursorRules.cs says why and
 // where it stands). The tactical map's layers (sea ice, mission weather,
-// storms) each offer a section instead of drawing a text of their own: its
+// storms) and the campaign map's satellites each offer a section instead of drawing a text of their own: its
 // first line is the heading, the rest its detail. The box follows the mouse
 // over the map (one PreviewMouseMove handler on the map for all of them),
 // asks each layer for its text at that point, and stands clear of R.A.T.S.
@@ -31,9 +31,9 @@ internal sealed class MapCursorNotes
     private static readonly List<MapCursorNotes> all = new List<MapCursorNotes>();
     private static bool attachLogged, clearLogged, failureLogged;
 
-    // Heading colours by section (MapCursorRules.Ice, Weather, Storm): the
+    // Heading colours by section (MapCursorRules.Ice, Weather, Storm, Space): the
     // layers' own, as their texts had them.
-    private static readonly byte[][] Headings = { new byte[] { 225, 245, 255 }, new byte[] { 230, 240, 255 }, new byte[] { 240, 240, 240 } };
+    private static readonly byte[][] Headings = { new byte[] { 225, 245, 255 }, new byte[] { 230, 240, 255 }, new byte[] { 240, 240, 240 }, new byte[] { 255, 255, 255 } };
 
     internal readonly Noesis.FrameworkElement Map;
     private readonly Noesis.Panel host;
@@ -49,7 +49,7 @@ internal sealed class MapCursorNotes
     private bool over, attached;
     private int lines, shown;
 
-    // A layer's section (MapCursorRules.Ice, Weather or Storm) in the box of
+    // A layer's section (MapCursorRules.Ice, Weather, Storm or Space) in the box of
     // this map, which is made on first use. Null when the map is in no Panel
     // to draw in, or the box could not be made (one log line): the layer then
     // has no cursor text, its drawing is not touched.

@@ -1,0 +1,131 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Sest.RuntimeFixes;
+
+// What the map shows of the satellites (SpaceView.cs), read from the same
+// orbits, passes, clock and pictures on their way that find ships in
+// WorldSpace.cs. Nothing here changes the campaign.
+internal sealed class SpaceSight
+{
+    internal DateTime Now;
+    internal readonly List<SpaceCraft> Crafts = new List<SpaceCraft>();
+    internal readonly List<SpaceFar> Far = new List<SpaceFar>();
+    internal string Force = "your forces";                       // the force the looks are worked out for
+    internal List<SpaceOver> Enemy = new List<SpaceOver>(), Own = new List<SpaceOver>();
+    internal double Delay;                                       // minutes until a picture is with the player
+
+    internal SpaceOver Next(SpaceCraft c, DateTime from) => (c.Ours ? Own : Enemy).FirstOrDefault(l => ReferenceEquals(l.Orbit, c.Orbit) && l.At >= from.AddMinutes(-1));
+}
+
+internal static partial class WorldSpace
+{
+    private static readonly Dictionary<string, DateTime> waiting = new Dictionary<string, DateTime>();
+    private static object sightOf;
+
+    internal static DateTime SimNow(object sim) => Now(simState.GetValue(sim));
+    internal static bool Shows(object sim) => Running && sim != null && War(simState.GetValue(sim)) != null;
+
+    // at: the time the map shows, later than the campaign's own with the time
+    // preview. chosen: the group of ships chosen on the map, or null.
+    // sent: the groups whose pictures came in since the last call, or null.
+    internal static SpaceSight Sight(object sim, object chosen, DateTime at, ICollection<SpaceCraft> sent)
+    {
+        object state = simState.GetValue(sim);
+        if (!(War(state) is SpaceWar w) || !(bool)fog.GetValue(definitionField.GetValue(state))) return null;
+        // A campaign just loaded and standing still has no passes yet. The
+        // campaign's own turn at this same minute works them out.
+        if (day == null || !ReferenceEquals(day.State, state)) update.Invoke(simSatellites.GetValue(sim), null);
+        if (day == null || !ReferenceEquals(day.State, state)) return null;
+        string player = Player(state), enemy = CampaignScore.Other(player);
+        var s = new SpaceSight { Now = Now(state) };
+        bool live = (at - s.Now).TotalMinutes < 1;
+        if (!ReferenceEquals(sightOf, state)) { sightOf = state; waiting.Clear(); }
+
+        // The force the panel speaks of: the one chosen, else the first of his own.
+        var all = All(taskForces.GetValue(state)).ToList();
+        var his = all.Where(t => (string)moverSide.GetValue(t) == player).ToList();
+        object force = chosen != null && moverSide.DeclaringType.IsInstanceOfType(chosen) && (string)moverSide.GetValue(chosen) == player ? chosen
+            : his.FirstOrDefault(t => (bool)commands.Invoke(null, new[] { state, t })) ?? his.FirstOrDefault();
+        double[] spot = force != null ? Point(moverPosition.GetValue(force)) : day.Near.FirstOrDefault();
+        if (force != null && !string.IsNullOrEmpty(moverName.GetValue(force) as string)) s.Force = (string)moverName.GetValue(force);
+        s.Delay = w.Delay(Rank(state), player, Nations(state, player), s.Now);
+
+        var satellites = new Dictionary<string, int>();
+        foreach (string side in new[] { player, enemy })
+            foreach (var g in w.Groups(Nations(state, side))) satellites[side + ":" + g.Service + ":" + g.Index] = g.Satellites;
+        DateTime soon = at.AddMinutes(SpaceViewRules.SoonMinutes);
+        var near = new HashSet<SpaceOrbit>();
+        var comes = new List<SpacePass>();
+        foreach (var p in day.Passes)
+        {
+            if (spot != null && p.End >= s.Now && p.Start <= s.Now.AddHours(SpaceViewRules.AheadHours) && p.Covers(spot[0], spot[1])) comes.Add(p);
+            if (p.End >= at && p.Start <= soon && !near.Contains(p.Orbit) && (spot != null && p.Covers(spot[0], spot[1]) || day.Near.Any(n => p.Covers(n[0], n[1])))) near.Add(p.Orbit);
+        }
+        if (spot != null)
+        {
+            s.Enemy = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side != player), spot[0], spot[1], s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
+            s.Own = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side == player), spot[0], spot[1], s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
+        }
+
+        foreach (var o in day.Orbits)
+        {
+            bool ours = o.Side == player;
+            var c = new SpaceCraft { Orbit = o, Ours = ours, Near = near.Contains(o), Satellites = satellites.TryGetValue(o.Id, out int n) ? n : 1 };
+            o.At(at, out double la, out double lo);
+            if (o.Service == SpaceService.Camera)
+            {
+                if (SpaceOrbit.Sun(la, lo, at) < SpacePass.Light) c.Blind = "too little light below";
+                // How the clouds will lie later is not known.
+                else if (live && (bool)cloudy.Invoke(day.Watch, new[] { place.Invoke(new object[] { la, lo }) })) c.Blind = "cloud below";
+            }
+            // Only the player's own forces: which enemy radiates he learns with the picture.
+            else if (o.Service == SpaceService.Signals && !ours && live)
+                c.Hears = his.Any(t =>
+                {
+                    var q = Point(moverPosition.GetValue(t));
+                    return WorldScore.Miles(q[0], q[1], la, lo) <= o.SwathNm / 2 && (bool)sees.Invoke(day.Watch, new[] { o.Shown, t });
+                });
+            s.Crafts.Add(c);
+        }
+        Pending(state, w, s, player, sent);
+
+        foreach (string side in new[] { player, enemy })
+            foreach (string nation in Nations(state, side))
+                if (w.Of(nation)[(int)SpaceService.Warning] is int k && k > 0)
+                    s.Far.Add(new SpaceFar { Nation = nation, Ours = side == player, Loop = nation == "Russia", Satellites = k, Level = Math.Min(1, w.Level(side, Nations(state, side), SpaceService.Warning, s.Now)) });
+        return s;
+    }
+
+    // Pictures of ours on their way: which group took them, and when they are
+    // with the player. A picture has the kind of its satellites, the place and
+    // the time; the group is the one whose pass over that place had just ended.
+    private static void Pending(object state, SpaceWar w, SpaceSight s, string player, ICollection<SpaceCraft> sent)
+    {
+        foreach (var l in w.Looks)
+        {
+            if (l.Side != player || l.At <= s.Now) continue;
+            var c = s.Crafts.FirstOrDefault(x => x.Ours && l.Source == "satellite " + satName.GetValue(x.Orbit.Shown) + " pass" &&
+                day.Passes.Any(p => ReferenceEquals(p.Orbit, x.Orbit) && p.End <= l.Seen && p.End > l.Seen.AddMinutes(-30) && p.Covers(l.Lat, l.Lon)));
+            if (c != null && (c.Waiting == null || l.At < c.Waiting)) c.Waiting = l.At;
+        }
+        foreach (var c in s.Crafts.Where(c => c.Ours))
+        {
+            if (c.Waiting is DateTime at) waiting[c.Orbit.Id] = at;
+            else if (waiting.TryGetValue(c.Orbit.Id, out DateTime was))
+            {
+                waiting.Remove(c.Orbit.Id);
+                if (was <= s.Now) sent?.Add(c);
+            }
+        }
+    }
+
+    // The places on the ground that can take a picture from our satellites now.
+    internal static List<double[]> Receivers(object sim)
+    {
+        object state = simState.GetValue(sim);
+        return !(War(state) is SpaceWar w) ? new List<double[]>() : StationsOf(state, Player(state))
+            .Where(g => (g.Does(StationRole.Radar) || g.Does(StationRole.Camera) || g.Does(StationRole.Signals)) && !w.Out(g.Id, Now(state))).Select(g => new[] { g.Lat, g.Lon }).ToList();
+    }
+}

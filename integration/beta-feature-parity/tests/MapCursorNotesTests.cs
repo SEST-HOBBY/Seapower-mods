@@ -91,7 +91,7 @@ static class MapCursorNotesTests
 
     static void Rules()
     {
-        Check(MapCursorRules.Ice == 0 && MapCursorRules.Weather == 1 && MapCursorRules.Storm == 2 && MapCursorRules.Slots == 3, "the sections: ice, weather, storm, top to bottom");
+        Check(MapCursorRules.Ice == 0 && MapCursorRules.Weather == 1 && MapCursorRules.Storm == 2 && MapCursorRules.Space == 3 && MapCursorRules.Slots == 4, "the sections: ice, weather, storm, satellites, top to bottom");
         Check(MapCursorRules.Beside == 18 && MapCursorRules.BesideLeft == 12 && MapCursorRules.Below == 20 && MapCursorRules.Above == 12, "beside, below and above the cursor as Topographic Map's own box");
         Check(MapCursorRules.Clear == 4 && MapCursorRules.Edge > 0, "between boxes as DCM keeps its own apart, and room at the edge");
 
@@ -421,9 +421,9 @@ static class MapCursorNotesTests
         // The three layers of the battle and campaign maps: a section each, no text of their own.
         var users = types.Where(t => t.Fields.Any(f => f.FieldType.Name == "MapCursorNotes") && t.Name != "MapCursorNotes").ToList();
         var names = users.Select(t => t.DeclaringType == null ? t.FullName : t.DeclaringType.Name + "." + t.Name).OrderBy(n => n, StringComparer.Ordinal).ToArray();
-        Check(names.SequenceEqual(new[] { "EditorWeatherMap.Overlay", "MissionWeatherMap.Overlay", "SeaIceMap.Overlay", "WorldStorms.Overlay" }), "the layers with a section: " + string.Join(", ", names));
+        Check(names.SequenceEqual(new[] { "EditorWeatherMap.Overlay", "MissionWeatherMap.Overlay", "SeaIceMap.Overlay", "Sest.RuntimeFixes.SpaceView", "WorldStorms.Overlay" }), "the layers with a section: " + string.Join(", ", names));
         var slots = new Dictionary<string, int> { { "SeaIceMap.Overlay", MapCursorRules.Ice }, { "MissionWeatherMap.Overlay", MapCursorRules.Weather }, { "WorldStorms.Overlay", MapCursorRules.Storm } };
-        foreach (TypeDefinition layer in users.Where(u => u.DeclaringType?.Name != "EditorWeatherMap"))
+        foreach (TypeDefinition layer in users.Where(u => u.DeclaringType != null && u.DeclaringType.Name != "EditorWeatherMap"))
         {
             string name = layer.DeclaringType.Name + "." + layer.Name;
             Check(!layer.Fields.Any(f => f.Name == "hover" || f.FieldType.Name == "MouseEventHandler"), name + " keeps no cursor text or mouse handler of its own");
@@ -448,6 +448,10 @@ static class MapCursorNotesTests
             Check(note.ReturnType.FullName == "System.String" && note.Parameters.Count == 2 && note.Parameters.All(p => p.ParameterType.FullName == "System.Double"), name + ".Note(x, y) is its text at a point");
             Check(Calls(note, "UIElement", "get_Visibility"), name + ".Note says nothing while the layer is off");
         }
+
+        // The satellites of the campaign map: one section, gone with the layer and when it is switched off.
+        TypeDefinition space = users.Single(u => u.Name == "SpaceView");
+        Check(!space.Fields.Any(f => f.FieldType.Name == "MouseEventHandler") && Calls(M(space, "AfterFrame"), "MapCursorNotes", "Offer") && Calls(M(space, "Release"), "MapCursorNotes", "Withdraw") && Calls(M(space, "Gone"), "MapCursorNotes", "Refresh"), "the satellites offer a section and withdraw it");
 
         // The mission editor's one layer has two sections, ice and weather.
         TypeDefinition editor = users.Single(u => u.DeclaringType?.Name == "EditorWeatherMap");
