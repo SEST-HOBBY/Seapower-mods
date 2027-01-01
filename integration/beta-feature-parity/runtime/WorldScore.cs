@@ -530,10 +530,11 @@ internal static class WorldScore
         if (stopped || __result == null) return;
         try
         {
-            int at = __0.LastIndexOf(Key, StringComparison.Ordinal);
-            if (at < 0) return; // begun without this feature: counted from here on
+            // To the brace that closes it: another mod's member may stand behind it (the Construction Extension writes its own).
+            string kept = WorldFixedFleet.Member(__0, Key);
+            if (kept == null) return; // begun without this feature: counted from here on
             CampaignScore score;
-            try { score = CampaignScore.Load((Dictionary<string, object>)StormSidecar.ParseJson(__0.Substring(at + Key.Length, __0.LastIndexOf('}') - at - Key.Length))); }
+            try { score = CampaignScore.Load((Dictionary<string, object>)StormSidecar.ParseJson(kept)); }
             catch (Exception ex) { Api.LogFailure("GCO score of this save cannot be read; a new count begins", ex); return; }
             lock (worlds)
             {

@@ -37,7 +37,7 @@ namespace Sest.RuntimeFixes;
 //     nothing in the battle fires them again: they have no launcher here, and
 //     the side's count of weapons launched in the battle leaves them out.
 //
-// Nuclear and lofted ballistic missiles are left to the campaign. A battle
+// Nuclear and lofted ballistic missiles, and a pallet not yet opened, are left to the campaign. A battle
 // settled without the player is untouched. Nothing is added to a save; where a
 // missile was at a minute of the battle follows from its line, so a battle
 // loaded again gets them back in place. Every member of DCM is checked first;
@@ -199,6 +199,8 @@ internal static class BattleSalvos
             if (count <= 0 || route.Count == 0 || string.IsNullOrEmpty(weapon) || side != ours && side != theirs) continue;
             string name = (string)moverName.GetValue(salvo);
             if (WorldNuclear.IsNuclear(weapon)) { Api.Log("campaign missiles in battles: " + name + "'s " + weapon + " are nuclear and stay on the campaign map"); continue; }
+            // A pallet box still on the map as a box (an older save, or missiles the campaign may not open): in a battle it would only fall, and let its missiles out far from their target.
+            if (PalletRelease.Kind(weapon) != null) { Api.Log("campaign missiles in battles: " + name + "'s " + weapon + " are still in their pallet and stay on the campaign map"); continue; }
             object from = moverPosition.GetValue(salvo), aim = routePoint.GetValue(route[route.Count - 1]);
             var line = new BattleSalvoRules.Line { Lat = Lat(from), Lon = Lon(from), AimLat = Lat(aim), AimLon = Lon(aim), Knots = (double)speed.Invoke(null, new[] { salvo }) };
             double entry = BattleSalvoRules.EntryHours(line, Lat(centre), Lon(centre), RadiusNm);
