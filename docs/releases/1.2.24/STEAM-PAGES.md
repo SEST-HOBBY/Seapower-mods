@@ -120,7 +120,7 @@ Required Items (247 mods and MNO Loader) and the collection (249 items) do not c
     [list]
     [*][b]Strike planner (Ctrl+F8):[/b] new. Tell us if a unit fires late, if hits come far apart, or if an aircraft does not go back to its route. Aircraft on deck must be launched by you. A plan that waits for its time is not kept in a saved game.
     [*][b]Slow battles:[/b] below 30 frames a second the clock now keeps up better, at a few frames less. ClockCatchUp=0 in plugins\sest_runtime.ini gives the old behaviour.
-    [*][b]PLA & PLAN & PLAAF AEP on the public beta:[/b] its update of 30 December was made for the default game version. MNO takes its broken range check out, so its new bomb physics is partly off there until its author updates it.
+    [*][b]PLA & PLAN & PLAAF AEP on the public beta:[/b] the pack is made for the default game version. MNO Loader 1.2.7 and later make its bomb physics, decoys, sub-munition menu and module targeting work on the beta too. Tell us if one of its glide bombs is not offered or does not release.
     [/list]
 
     [b]Keel and MNO Loader[/b]
