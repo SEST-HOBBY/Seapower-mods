@@ -7371,17 +7371,7 @@
       "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
     },
     {
-      "target": "tdk_ffg_barbaros_2013",
-      "source": "ran_ffh_anzac",
-      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
-    },
-    {
       "target": "tdk_ffg_salihreis",
-      "source": "ran_ffh_anzac",
-      "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
-    },
-    {
-      "target": "tdk_ffg_salihreis_2015",
       "source": "ran_ffh_anzac",
       "basis": "Turkish Navy Mod: MEKO 200TN frigate, the same MEKO 200 family as Anzac; comparator as for the Hydra class, not a published price; no premium for later refits"
     },
@@ -9341,47 +9331,57 @@
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing",
+      "target": "tdk_dd_adatepe",
       "source": "usn_dd_gearing",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_75",
+      "target": "tdk_dd_anittepe",
       "source": "usn_dd_gearing",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_84",
+      "target": "tdk_dd_cakmak",
       "source": "usn_dd_gearing",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_85",
+      "target": "tdk_dd_gayret",
       "source": "usn_dd_gearing",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_harpoon",
+      "target": "tdk_dd_kilicalipasa",
       "source": "usn_dd_gearing",
       "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_fram2",
+      "target": "tdk_dd_piyalepasa",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_savastepe",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_yucetepe",
+      "source": "usn_dd_gearing",
+      "basis": "Turkish Navy Mod: ex-US Gearing-class hull (the mod's own donor); the author's Gearing estimate, no premium for Turkish refits"
+    },
+    {
+      "target": "tdk_dd_kocatepe1",
       "source": "usn_dd_gearing_fram2",
       "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_fram2_74",
+      "target": "tdk_dd_kocatepe2",
       "source": "usn_dd_gearing_fram2",
       "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
     },
     {
-      "target": "tdk_dd_gearing_fram2_77",
-      "source": "usn_dd_gearing_fram2",
-      "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
-    },
-    {
-      "target": "tdk_dd_gearing_fram2_80",
+      "target": "tdk_dd_tinaztepe",
       "source": "usn_dd_gearing_fram2",
       "basis": "Turkish Navy Mod: ex-US Gearing FRAM II hull (the mod's own donor); the author's estimate, no premium for Turkish refits"
     },
@@ -9391,22 +9391,7 @@
       "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate"
     },
     {
-      "target": "tdk_dd_zafer_77",
-      "source": "ara_dd_sumner_fram2",
-      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate"
-    },
-    {
-      "target": "tdk_dd_zafer_79",
-      "source": "ara_dd_sumner_fram2",
-      "basis": "Turkish Navy Mod: TCG Zafer, ex-US Allen M. Sumner class; the author's Sumner estimate"
-    },
-    {
       "target": "tdk_dm_muavenet",
-      "source": "ara_dd_sumner_fram2",
-      "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate"
-    },
-    {
-      "target": "tdk_dm_muavenet_83",
       "source": "ara_dd_sumner_fram2",
       "basis": "Turkish Navy Mod: TCG Muavenet (DM-357), ex-US Robert H. Smith-class destroyer minelayer on the Sumner hull; the author's Sumner estimate"
     },

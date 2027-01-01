@@ -4683,36 +4683,111 @@ CATALOG_ROOM = {
     **{f"vessels/fra_cv_clemenceau_{age}.ini": ("Clemceau", "a misspelt Clemenceau, which no key and no variant uses")
        for age in ("60_low", "70_low", "60_deck_parkings", "70_deck_parkings")},
 }
+# U.S. Navy 2027's Arleigh Burkes offer each of their three weapon fits (AA, MST,
+# ASW) a second time under the same name with "BF" behind it: the same ship
+# flying a battle flag. Each of these names is one of the 4,032 classes, 75 in all.
+# They are found by what they are, not by name, so a renamed fit is still
+# caught; one that differs from its plain fit in anything but flags stays.
+BATTLE_FLAG_MOD = "3606774881"
+BATTLE_FLAG_SHIPS = tuple(f"vessels/usn_ddg_arleigh_{hull}_2027.ini" for hull in (
+    "flt1_051", "flt1_052", "flt1_054", "flt1_062", "flt1_064", "flt2_072", "flt2_075",
+    "flt2A_079", "flt2A_080", "flt2A_081", "flt2A_084", "flt2A_085", "flt2A_088", "flt2A_089",
+    "flt2A_091", "flt2A_092", "flt2A_097", "flt2A_098", "flt2A_099", "flt2A_100", "flt2A_108",
+    "flt2A_113", "flt2A_117", "flt2A_119", "flt3"))
 CATALOG_STUB_SUFFIX = "_Catalog_SEST.ini"
+
+
+def listed_loadouts(text):
+    """The names on a ship's AvailableLoadouts, in the author's order."""
+    listed = re.search(r"^[ \t]*AvailableLoadouts[ \t]*=([^\n/#;]*)", text, re.M)
+    return [n.strip() for n in listed.group(1).split(",") if n.strip()] if listed else []
+
+
+def loadout_keys(text, name):
+    """{(section or "", key): value} of everything a ship's file sets for one
+    loadout: its [<section><name>] sections and its <name>_<key> lines, with
+    the name itself cut out so two loadouts can be compared."""
+    out = {}
+    section = ""
+    for raw in text.replace("\ufeff", "").split("\n"):
+        line = re.split(r"//|#", raw, maxsplit=1)[0].strip()
+        if head := re.match(r"\[([^\]]+)\]", line):
+            section = head.group(1).strip()
+            if section.endswith(name) and section != name:
+                out[(section[:-len(name)], "")] = ""
+        elif "=" in line and not line.startswith(";"):
+            key, value = (part.strip() for part in line.split("=", 1))
+            if section.endswith(name) and section != name:
+                out[(section[:-len(name)], key)] = value.replace(name, "<fit>")
+            elif key.startswith(name + "_"):
+                out[("", key[len(name) + 1:])] = value
+            elif key != "AvailableLoadouts" and name in re.split(r"[\s,|]+", value):
+                out[(section, key)] = "named here"
+    return out
+
+
+def battle_flag_twins(text):
+    """(names to take off, names that must stay): every "<fit>BF" on the
+    ship's list. It may go when <fit> is listed too and the two differ only in
+    which Flag parts are hidden."""
+    names = listed_loadouts(text)
+    twins, kept = [], []
+    for name in names:
+        if not name.endswith("BF"):
+            continue
+        plain, flagged = loadout_keys(text, name[:-2]), loadout_keys(text, name)
+        differs = {k for k in plain.keys() | flagged.keys() if plain.get(k) != flagged.get(k)}
+        hidden = [{part.strip() for part in keys.get(("", "SubModelsToHide"), "").split(",") if part.strip()}
+                  for keys in (plain, flagged)]
+        same = (name[:-2] in names and flagged and differs <= {("", "SubModelsToHide")}
+                and all(re.fullmatch(r"Flag\d*", part) for part in hidden[0] ^ hidden[1]))
+        (twins if same else kept).append(name)
+    return twins, kept
 
 
 def build_catalog_room():
     """vessels_overwrite/<uid>_Catalog_SEST.ini: the author's AvailableLoadouts
-    without the one name CATALOG_ROOM gives."""
+    without the one name CATALOG_ROOM gives, or without the battle flag fits."""
     out_dir = OUT / "vessels_overwrite"
     out_dir.mkdir(parents=True, exist_ok=True)
     for stale in out_dir.glob(f"*{CATALOG_STUB_SUFFIX}"):
         stale.unlink()
     made = []
-    for rel, (name, what) in CATALOG_ROOM.items():
+
+    def stub(rel, mod, names, gone, what):
         uid = Path(rel).stem
-        mod = top_provider(rel)
-        text = "" if mod == "_vanilla/original" else read(mod, rel).replace("\r\n", "\n")
-        listed = re.search(r"^[ \t]*AvailableLoadouts[ \t]*=([^\n/#;]*)", text, re.M)
-        names = [n.strip() for n in listed.group(1).split(",")] if listed else []
-        if name not in names:
-            drift.skip("SEST_Collection_Fixes", uid, f"its author no longer lists the loadout {name}")
-            continue
-        names.remove(name)
+        names = [n for n in names if n not in gone]
         if "Default" not in names:          # the game falls back to this name
             names.insert(0, "Default")
-        note = (f"SEST Collection Fixes - {uid}: {name} ({what}) off {mod_title(mod)}'s loadout list, to keep the full "
+        note = (f"SEST Collection Fixes - {uid}: {', '.join(gone)} ({what}) off {mod_title(mod)}'s loadout list, to keep the full "
                 "mod list under the game's 4,032 unit classes. Every other key stays the author's.")
         lines = [f"#!extend {rel}"] + textwrap.wrap(note, 76, initial_indent="# ", subsequent_indent="# ",
                                                     break_on_hyphens=False)
         lines += ["", "[WeaponSystems]", f"AvailableLoadouts={','.join(names)}"]
         (out_dir / f"{uid}{CATALOG_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         made.append(uid)
+
+    def author_text(rel):
+        mod = top_provider(rel)
+        return mod, "" if mod == "_vanilla/original" else read(mod, rel).replace("\r\n", "\n")
+
+    for rel, (name, what) in CATALOG_ROOM.items():
+        mod, text = author_text(rel)
+        names = listed_loadouts(text)
+        if name not in names:
+            drift.skip("SEST_Collection_Fixes", Path(rel).stem, f"its author no longer lists the loadout {name}")
+            continue
+        stub(rel, mod, names, [name], what)
+    for rel in BATTLE_FLAG_SHIPS:
+        uid = Path(rel).stem
+        mod, text = author_text(rel)
+        twins, kept = battle_flag_twins(text) if mod == BATTLE_FLAG_MOD else ([], [])
+        for name in kept:
+            drift.skip("SEST_Collection_Fixes", uid, f"the loadout {name} now differs from its plain fit in more than flags")
+        if twins:
+            stub(rel, mod, listed_loadouts(text), twins, "the same weapons with a battle flag flying")
+        elif not kept:
+            drift.skip("SEST_Collection_Fixes", uid, "U.S. Navy 2027 no longer lists battle flag loadouts for it")
     return made
 
 
