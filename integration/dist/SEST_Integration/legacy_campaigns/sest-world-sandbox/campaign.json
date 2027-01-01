@@ -3894,7 +3894,7 @@
         "roc_ddg_keelung_class x2",
         "roc_pfg_chengkung_I_class x3",
         "roc_pfg_tiendan_late_class",
-        "roc_ffg_kangding_2026 x2",
+        "roc_ffg_kangding_2016 x2",
         "roc_pgg_tuojiang x4",
         "roc_lpd_yushan"
       ]
@@ -7441,7 +7441,7 @@
     "roc_ddg_keelung_class": 243,
     "roc_e-2k": 242,
     "roc_f-16v": 75,
-    "roc_ffg_kangding_2026": 130,
+    "roc_ffg_kangding_2016": 137,
     "roc_idf": 47,
     "roc_lpd_yushan": 356,
     "roc_p3c": 104,
@@ -8810,7 +8810,7 @@
     "roc_ffg_chi_yang_class": 137,
     "roc_ffg_chiyang": 137,
     "roc_ffg_kangding_1996": 130,
-    "roc_ffg_kangding_2016": 137,
+    "roc_ffg_kangding_2026": 130,
     "roc_lpd_hsuhai_class": 356,
     "roc_lst_chungho_class": 223,
     "roc_pfg_chengkung_early_class": 137,
