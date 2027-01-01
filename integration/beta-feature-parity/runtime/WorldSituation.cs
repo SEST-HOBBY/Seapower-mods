@@ -26,6 +26,7 @@ internal static class WorldSituation
         internal object TargetAt;
         internal string TargetName;
         internal double Old;                 // hours since he was seen
+        internal List<int> OurIds, TheirIds; // whom a decision on this line is about
     }
 
     private static FieldInfo taskForces, now, playerSide, moverSide, moverId, moverName, moverPosition, ships, convoy, intelContacts, seen, position, contactKind, contactCount, contactSide, contactName, contactSpeed, messageSide, simBattles, simCatalog, hullUnit, contactMover;
@@ -87,6 +88,7 @@ internal static class WorldSituation
             double hours = BattleShape.HoursTo(near[0].nm, 20 + Math.Min(25, (double)contactSpeed.GetValue(near[0].c))), old = (at - (DateTime)seen.GetValue(near[0].c)).TotalHours;
             cases.Add(new Case
             {
+                OurIds = ours.Where(x => WorldCalm.Miles(here, moverPosition.GetValue(x)) <= SameNm).Select(x => (int)moverId.GetValue(x)).ToList(), TheirIds = close.Select(c => (int)contactMover.GetValue(c)).ToList(),
                 Target = (int)contactMover.GetValue(near[0].c), TargetAt = position.GetValue(near[0].c), TargetName = contactName.GetValue(near[0].c) as string, Old = old,
                 Id = (int)moverId.GetValue(f), Group = moverName.GetValue(f) as string, His = his, Capital = capital, Convoy = merchants, Nm = near[0].nm, Hours = hours, At = here, Units = hulls.Count + surface + subs,
                 Ours = Names(hulls.Count - boats, boats) + (merchants ? ", a convoy" : capital ? ", with a carrier or capital ship" : ""), Who = his ? "your command" : commandOf.Invoke(null, new[] { state, f }) as string ?? "another commander",

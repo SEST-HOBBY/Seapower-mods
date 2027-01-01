@@ -1267,7 +1267,11 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
 - **The start.** A Career with a task force begins as task group commander, through
   DCM's own promotion paper. Submarine, air base and naval base starts do not change.
 - **The board.** F11, Situation: three coming fights at most, from the side's own
-  contact reports (none older than 12 hours), never from what only the game knows.
+  contact reports (none older than 12 hours), never from what only the game knows. A
+  choice there is about one fight, these groups of ours against those of his: another
+  enemy of the same group is asked about as ever, the choice is used up when the two
+  have met, and it is forgotten after two days (`CalmPlay.Pick`). Left to the commanders
+  at DCM's own pace, its report and messages come as they do there.
 - **In line with the satellites.** The board says how well each side's satellites see
   the sea and whether the enemy knows where our ships are, and orders a satellite look
   at a coming fight, out of the same looks a day by rank as F11, Space. In a calm

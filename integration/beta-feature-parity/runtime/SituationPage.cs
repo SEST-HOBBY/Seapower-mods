@@ -12,7 +12,7 @@ internal static class SituationPage
     {
         if (!(WorldCalm.Play(state) is CalmPlay p)) return "";
         DateTime at = WorldCalm.Now(state);
-        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, p.Calm, p.Compact, p.Asked.Ticks, string.Join(",", p.Taken.Keys), string.Join(",", p.Left.Keys), p.Days.Count == 0 ? "" : p.Days[0], p.Tally.Values.Sum(), SpacePage.Signature(state));
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, p.Calm, p.Compact, p.Asked.Ticks, string.Join(",", p.Picks.Select(k => string.Join("+", k.Ours) + (k.Left ? "-" : "=") + string.Join("+", k.Theirs))), p.Days.Count == 0 ? "" : p.Days[0], p.Tally.Values.Sum(), SpacePage.Signature(state));
     }
 
     // False with the reason where there is no such page.
@@ -35,7 +35,7 @@ internal static class SituationPage
 
         var board = WorldSituation.Board(sim, state);
         card("Coming fights", board.Count == 0 ? "None" : board.Count.ToString(), board.Count == 0 ? "nothing known near our ships" : "the ones that matter most", 0);
-        card("Yours", p.Taken.Count.ToString(), "taken on this board", 1);
+        card("Yours", p.Picks.Count(k => !k.Left).ToString(), "taken on this board", 1);
         card("Pace", p.Calm ? "Calm" : "As now", p.Calm && p.Quiet(at) ? "quiet until " + p.Asked.AddHours(CalmPlay.GapHours).ToString("HH:mm") + " UTC" : p.Calm ? "only what matters stops the clock" : "every contact stops the clock", 2);
 
         // The same satellites, looks and reach by rank as on the Space page.
@@ -60,7 +60,7 @@ internal static class SituationPage
                     changed();
                 });
             }
-            choose("This fight is", CalmPlay.Choice(p, c.Id), step => Change(x => x.Choose(c.Id, step, at)));
+            choose("This fight is", p.Choice(c.OurIds, c.TheirIds), step => Change(x => x.Choose(c.OurIds, c.TheirIds, step, at)));
         }
         if (board.Count == 0) detail(CostLineKind.Body, "No enemy ship or submarine that we know of is within " + WorldSituation.LookNm.ToString("0") + " nm of our ships at sea. Look again in some hours.");
 
@@ -75,7 +75,7 @@ internal static class SituationPage
         }
 
         Section("HOW THIS CAMPAIGN IS PLAYED");
-        choose("Pace", p.Calm ? "Calm" : "As now", step => Change(x => x.Calm = !x.Calm));
+        choose("Pace", p.Calm ? "Calm" : "As now", step => { WorldCalm.SetPace(state, !p.Calm); changed(); });
         detail(CostLineKind.Body, p.Calm
             ? "Ships against ships, carriers, landings and large air battles stop the clock. Commanders settle the small ones: they may lose aircraft without asking you, but never knowingly a ship. For " + CalmPlay.GapHours.ToString("0") + " hours after each contact you were asked about, only the most important ones come to you."
             : "Every contact of your own forces stops the clock, as Dynamic Campaign Mod has it.");

@@ -194,9 +194,7 @@ internal static class WorldSpace
         internal int Next;
         internal List<double[]> Near = new List<double[]>();    // where the player's own forces are
         internal DateTime NearAt;
-        internal int Passed, Found, New, Under;                 // since the last message
-        internal string Newest;
-        internal DateTime Told, Warned;
+        internal int Passed, Found;
         internal readonly Dictionary<string, bool> Blind = new Dictionary<string, bool>();
     }
     private static Day day;
@@ -269,7 +267,8 @@ internal static class WorldSpace
             lock (orbits) orbits.Clear();
             watchAll.SetValue(__instance, null);
             var satellites = (IList)allGet.Invoke(__instance, null);
-            if (day == null || !ReferenceEquals(day.State, state)) day = new Day { State = state, Told = Now(state), Warned = Now(state) };
+            if (day == null || !ReferenceEquals(day.State, state)) day = new Day { State = state };
+            if (w.ToldAt == default) w.ToldAt = w.WarnedAt = Now(state);
             day.Watch = __instance; day.Date = __0; day.Next = 0; day.Passes.Clear(); day.Orbits.Clear();
             day.Orbits.AddRange(satellites.Cast<object>().Select(Orbit));
             DateTime since = (DateTime)reported.GetValue(state);
@@ -411,7 +410,7 @@ internal static class WorldSpace
             under = true;
             if (kept) w.Looks.Add(new SpaceWar.Look { Side = side, Source = "satellite " + satName.GetValue(p.Orbit.Shown) + " pass", Mover = (int)moverId.GetValue(groups[i]), Lat = la, Lon = lo, Known = p.Orbit.Service != SpaceService.Signals, Seen = at, At = at.AddMinutes(minutes) });
         }
-        if (!ours && under) day.Under++;
+        if (!ours && under) w.Under++;
         if (!kept) return;
         foreach (object b in WorldNuclear.Bases(state))
         {
@@ -457,7 +456,7 @@ internal static class WorldSpace
             if ((DateTime)contactFixTime.GetValue(contact) > l.Seen) { contactFixTime.SetValue(contact, l.Seen); contactFixPosition.SetValue(contact, spot); }
             if (!ours) continue;
             day.Found++;
-            if (before < l.Seen.AddHours(-12)) { day.New++; day.Newest = Words(l.Lat, l.Lon); }
+            if (before < l.Seen.AddHours(-12)) { w.New++; w.Newest = Words(l.Lat, l.Lon); }
         }
     }
 
@@ -473,21 +472,23 @@ internal static class WorldSpace
 
     private static void Digest(object state, DateTime at)
     {
-        if (at < day.Told || at < day.Warned) { day.Told = day.Warned = at; }
+        var w = War(state);
+        if (w == null) return;
+        if (at < w.ToldAt || at < w.WarnedAt) { w.ToldAt = w.WarnedAt = at; }
         // A calm campaign has both in its daily summary (CalmRules.cs).
         var calm = WorldCalm.Calm(state);
-        if (at >= day.Told.AddHours(DigestHours))
+        if (at >= w.ToldAt.AddHours(DigestHours))
         {
             // Nothing new is no message.
-            if (day.New > 0 && calm != null) calm.Count("located", day.New);
-            else if (day.New > 0) Tell(state, "Satellites, last " + DigestHours.ToString("0") + " hours: " + (day.New == 1 ? "one group located that we had lost or not seen before" : day.New + " groups located that we had lost or not seen before") + ", the latest at " + day.Newest + ".", contactKindMessage, notice);
-            day.Told = at; day.New = day.Found = day.Passed = 0;
+            if (w.New > 0 && calm != null) calm.Count("located", w.New);
+            else if (w.New > 0) Tell(state, "Satellites, last " + DigestHours.ToString("0") + " hours: " + (w.New == 1 ? "one group located that we had lost or not seen before" : w.New + " groups located that we had lost or not seen before") + ", the latest at " + w.Newest + ".", contactKindMessage, notice);
+            w.ToldAt = at; w.New = day.Found = day.Passed = 0;
         }
-        if (at >= day.Warned.AddHours(WarnHours))
+        if (at >= w.WarnedAt.AddHours(WarnHours))
         {
-            if (day.Under > 0 && calm != null) calm.Count("looked at", day.Under);
-            else if (day.Under > 0) Tell(state, "Enemy satellites looked at our forces at sea " + (day.Under == 1 ? "once" : day.Under + " times") + " in the last " + WarnHours.ToString("0") + " hours.", contactKindMessage, routine);
-            day.Warned = at; day.Under = 0;
+            if (w.Under > 0 && calm != null) calm.Count("looked at", w.Under);
+            else if (w.Under > 0) Tell(state, "Enemy satellites looked at our forces at sea " + (w.Under == 1 ? "once" : w.Under + " times") + " in the last " + WarnHours.ToString("0") + " hours.", contactKindMessage, routine);
+            w.WarnedAt = at; w.Under = 0;
         }
     }
 
@@ -532,7 +533,8 @@ internal static class WorldSpace
             a.Name = null; // done; it still counts for the day
             bool radar = w.Count(nations, SpaceService.Radar) * w.Share(side, nations, SpaceService.Radar, at) >= 0.5;
             object spot = place.Invoke(new object[] { a.Lat, a.Lon });
-            bool camera = !radar && w.Count(nations, SpaceService.Camera) * w.Share(side, nations, SpaceService.Camera, at) >= 0.5 && SpaceOrbit.Sun(a.Lat, a.Lon, at) >= SpacePass.Light && !(bool)cloudy.Invoke(day.Watch, new[] { spot });
+            // Each kind by itself: a radar sees ships in any weather and nothing of an airfield, a camera needs light and a clear sky.
+            bool camera = w.Count(nations, SpaceService.Camera) * w.Share(side, nations, SpaceService.Camera, at) >= 0.5 && SpaceOrbit.Sun(a.Lat, a.Lon, at) >= SpacePass.Light && !(bool)cloudy.Invoke(day.Watch, new[] { spot });
             if (!radar && !camera) { Tell(state, "The look at " + name + " brought nothing: " + (w.Share(side, nations, SpaceService.Radar, at) < 1 ? "our satellites are being disturbed." : "no radar satellite, and no light or too much cloud for a camera."), contactKindMessage, notice, spot); continue; }
             object satellite = Activator.CreateInstance(satelliteType, true);
             satKind.SetValue(satellite, KindOf(radar ? SpaceService.Radar : SpaceService.Camera)); satSide.SetValue(satellite, side);
@@ -547,8 +549,8 @@ internal static class WorldSpace
             object b = WorldNuclear.Bases(state).FirstOrDefault(x => (string)baseId.GetValue(x) == a.Place);
             // The pictures of a place ashore come from every kind that can have one.
             bool seen = false;
-            if (b != null && WorldNuclear.Owner(state, b) != side) foreach (var s in radar ? new[] { SpaceService.Radar, SpaceService.Camera } : new[] { SpaceService.Camera }) seen |= LookAt(state, side, b, spot, s);
-            Tell(state, "The look you asked for, " + name + ": " + (found == 0 ? "no ships at sea within " + SpaceWar.AskNm.ToString("0") + " nm" : found == 1 ? "one group at sea within " + SpaceWar.AskNm.ToString("0") + " nm" : found + " groups at sea within " + SpaceWar.AskNm.ToString("0") + " nm") + (seen ? "; new pictures of the base." : "."), contactKindMessage, notice, spot);
+            if (b != null && WorldNuclear.Owner(state, b) != side) { if (radar) seen |= LookAt(state, side, b, spot, SpaceService.Radar); if (camera) seen |= LookAt(state, side, b, spot, SpaceService.Camera); }
+            Tell(state, "The look you asked for, " + name + ": " + (found == 0 ? "no ships at sea within " + SpaceWar.AskNm.ToString("0") + " nm" : found == 1 ? "one group at sea within " + SpaceWar.AskNm.ToString("0") + " nm" : found + " groups at sea within " + SpaceWar.AskNm.ToString("0") + " nm") + (seen ? "; new pictures of the base." : b != null && WorldNuclear.Owner(state, b) != side ? "; none of the base itself, for want of light or a clear sky." : "."), contactKindMessage, notice, spot);
         }
     }
 
@@ -776,13 +778,13 @@ internal static class WorldSpace
         string nation = w.Target(Nations(state, other), s);
         if (with == null) return "Nothing of ours can reach them now: it takes a ship at sea with SM-3, or a battery ashore.";
         if (nation == null) return "The enemy has none left of that kind.";
-        int shots = 0; bool hit = false, first = false, released = false;
+        bool hit = false, first = false, released = false;
         WorldScore.Change(state, x =>
         {
-            if (with.Site != null) { x.Space.Fired.TryGetValue(with.Site.Id, out int gone); x.Space.Fired[with.Site.Id] = shots = gone + 1; }
+            if (with.Site != null) { x.Space.Fired.TryGetValue(with.Site.Id, out int gone); x.Space.Fired[with.Site.Id] = gone + 1; }
             else if (with.Built > 0) x.Space.Next[side + " built"] = at.AddHours(24.0 / with.Built);
             else with.Magazine[with.Round]--;
-            hit = x.Space.Hit(side, nation, s, with.Chance, SpaceWar.Draw(side + with.Name + at.Ticks + shots + x.Space.Of(nation)[(int)s]));
+            hit = x.Space.Hit(side, nation, s, with.Chance, SpaceWar.Draw(side + with.Name + at.Ticks + x.Space.Try(side) + x.Space.Of(nation)[(int)s]));
             released = x.Space.Release(other, SpaceWar.First, at);
             if (hit) first = x.SpaceUse(side, "a satellite of " + WorldSidesRules.Name(nation), at);
         });
