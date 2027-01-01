@@ -2,7 +2,7 @@
 
 State on 1 January 2027: **built, not published, never run in the game.** It waits for the owner's play test. Nothing goes to Steam without the owner's yes.
 
-An update of Workshop item 3849057685 over 1.2.24 with its hotfix 1. It writes 11 files, adds none and removes none. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes.
+An update of Workshop item 3849057685 over 1.2.24 with its hotfix 1. It writes 12 files, adds none and removes none. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes.
 
 Hotfix 1 of 1.2.24 (18 `vessels_overwrite/*_Catalog_SEST.ini` files and SEST Menu Background 1.4.1) must be under it: without it the game stops on the loading screen with the full mod list. It was not published when this was built. About 4,022 of the 4,032 unit classes are used, so a later update should free more.
 
@@ -14,6 +14,7 @@ Never publish this folder, the update files or the development tree as a whole W
 |---|---|
 | GCO satellites for 2028, ground stations, the steps of a war in orbit (F11, Space) | PR 203, commit 39e25a6b2 |
 | Calm pace (a row on GCO's first page), the situation board (F11, Situation), battles of about 15 a side with an aim | PR 203, commit 84f004860 |
+| `Gallery/specs.js`: the 18 loadout names 1.2.24 hotfix 1 took off leave the Gallery too | this branch |
 | Runtime 1.36.0; ContactsFix and IdentifyDataPaths are built again because they pin its hash | this branch |
 
 Choices that are not the owner's and can be changed: Calm is offered beside the old pace and is not chosen by itself (`WorldCalmChosen=0`); commanders may lose aircraft, never knowingly a ship; 15 ships and aircraft a side; the satellite numbers and what each rank sees; the enemy does not have to find our ships at first (`WorldSpaceEnemyLooks=0`). Satellites come to campaigns already begun, the calm pace does not.
