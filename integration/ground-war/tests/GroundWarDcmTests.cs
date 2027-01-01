@@ -148,6 +148,38 @@ static class GroundWarDcmTests
     static void Has(string part) { var page = Page(); Check(page.Any(r => r.Key.Contains(part)), "the page has no line with \"" + part + "\":\n" + string.Join("\n", page.Select(r => r.Key))); }
     static void Press(string label, int step = 1) => Page().First(r => r.Key.StartsWith(" > " + label)).Value(step);
 
+    // ---- "Forward a day" (WorldSkip.cs in the Runtime) ------------------------------
+
+    static object run;
+    static void Saved(string name, bool a, bool b, bool c) { }
+    static string Go<K>(K target, DateTime? until, int operation)
+    {
+        var a = new object[] { sim, Call(New(T("Game.Session.ModOptions")), "FastForwardStops"), target, until, operation, null };
+        run = T("Core.Sim.FastForward").GetMethod("Start", All).Invoke(null, a);
+        return (string)a[5];
+    }
+    // The button, and "Go on" after whatever else stops the run, until something of ours does: what the player is shown.
+    static (string As, string Text) Forward(Func<string, bool> ours)
+    {
+        Type skip = R("WorldSkip"), target = T("Core.Sim.FastForwardTarget"), menu = T("UI.TopBar.FastForwardMenuViewModel"), options = T("Game.Session.ModOptions");
+        skip.GetField("autosave", All).SetValue(null, typeof(GroundWarDcmTests).GetMethod("Saved", All)); // DCM's own needs the game,
+        options.GetField("_current", All).SetValue(null, New(options));                                     // and so does the player's file of settings
+        var go = Delegate.CreateDelegate(typeof(Func<,,,>).MakeGenericType(target, typeof(DateTime?), typeof(int), typeof(string)), typeof(GroundWarDcmTests).GetMethod("Go", All).MakeGenericMethod(target));
+        object shown = menu.GetConstructors(All).Single().Invoke(new[] { sim, go });
+        DateTime until = Now.AddHours(24); string passed = "";
+        for (bool on = false; Now < until; on = true)
+        {
+            On(skip, null, "Run", shown, on);
+            Check(Get(shown, "Refusal") == null, "the run begins: " + Get(shown, "Refusal"));
+            for (int i = 0; i < 1500 && (bool)Get(run, "Running"); i++) Call(run, "Run", 1e9, null, 1);
+            object record = Get(run, "Record"); string text = (string)Get(record, "StopText") ?? "", kind = Get(record, "Stop").ToString();
+            if (ours(text)) return (kind, text);
+            passed += " / " + kind + " " + text;
+            Set(state, "PendingEngagement", null); Set(state, "PendingMerge", null);
+        }
+        throw new Exception("nothing of ours stopped the day:" + passed);
+    }
+
     // ---- A mission, sent by hand and put before its place --------------------------
 
     static object Before(string from, string to, string whose, string way, int battalions)
@@ -178,7 +210,7 @@ static class GroundWarDcmTests
         object map = On(T("Core.Geo.Heightmap"), null, "Made", bounds, (Func<double, double, short>)((la, lo) => (short)(new[] { (54.38, 18.47), (24.54, 118.13), (23.57, 119.63) }.Any(p => Math.Abs(la - p.Item1) < 0.3 && Math.Abs(lo - p.Item2) < 0.45) ? 40 : -2000)));
         nav = T("Core.Geo.NavGrid").GetConstructors(All).First(c => c.GetParameters().Length == 2).Invoke(new[] { map, bounds });
         units = new Units().GetTransparentProxy();
-        foreach (string n in new[] { "WorldScore", "WorldLandWar" }) On(R(n), null, "Install", dcm);
+        foreach (string n in new[] { "WorldScore", "WorldLandWar", "WorldSkip" }) On(R(n), null, "Install", dcm);
         foreach (string n in new[] { "WorldPace", "WorldGround", "WorldBattalions", "WorldAttack" }) On(G(n), null, "Install", dcm);
         G("WorldBattalions").GetField("Missing", All).SetValue(null, new Func<string[], List<string>>(u => new List<string>())); // the unit list is a stand-in
 
@@ -252,6 +284,28 @@ static class GroundWarDcmTests
         int count = Each(definition, "bases").Count;
         Reload();
         Check(Each(definition, "bases").Count == count && Holder(Call(Sim, "At", Get(goal, "Id"))) == side, "the base and its holder are there after loading");
+
+        // "Forward a day" stops for a battle for a place, for a question about a mission and for enemy troops on the move.
+        ((IList)Get(War, "Missions")).Clear();
+        goal = Before(side == "blue" ? "Zhangzhou" : "Ching Chuan", onto, foe, "drop", 2); // they want it back
+        var stop = Forward(x => Get(state, "PendingEngagement") is object e && Get(e, "Landing") is object l && (int)Get(l, "TaskForceId") <= -500000);
+        Check(stop.As == "ImportantBattle", "a battle for a place stops the day: " + stop); Console.WriteLine("  " + stop);
+        Set(state, "PendingEngagement", null); ((IList)Get(War, "Missions")).Clear();
+        var (here, there) = side == "blue" ? ("Gdynia", "Poznan") : ("Pskov", "Pulkovo");
+        string refused = (string)Call(Sim, "Order", Place(here), Place(there), side, "road", 2, 1, 0, true, Now, "");
+        Check(refused == null, here + " to " + there + ": " + refused);
+        object sent = Missions.Single(); Set(sent, "Leaves", Now); Advance(2); Check(Get(sent, "Phase").ToString() == "Moving", "they are on the road");
+        Set(sent, "KmLeft", 1.0); // as if the way they were on had been that short
+        stop = Forward(x => x.Contains("The way round is"));
+        Check(stop.As == "Decision" && Missions.Contains(sent), "a longer way stops the day, and they are still on it: " + stop); Console.WriteLine("  " + stop);
+        // The same column as the enemy's, under a number whose dice show it within the hour.
+        string hour = " " + ((DateTime)Get(War, "Ticked")).AddHours(1).Ticks / TimeSpan.TicksPerHour;
+        Set(sent, "Side", foe); Set(sent, "Own", false); Set(sent, "Seen", false); Set(sent, "Id", Enumerable.Range(5000, 5000).First(i => (double)Call(Sim, "Roll", "seen " + i + hour) < 0.01));
+        stop = Forward(x => x.Contains("seen on the move"));
+        Check(stop.As == "IntelWarning", "enemy troops on the move stop the day: " + stop); Console.WriteLine("  " + stop);
+        object news = ((IList)Get(state, "Messages")).Cast<object>().Concat(Each(state, "Feed")).Last(m => (string)Get(m, "Text") == stop.Text);
+        Check((bool)Call(New(T("Game.Session.ModOptions")), "Pauses", news), "and the clock that runs at its usual pace");
+        ((IList)Get(War, "Missions")).Clear();
 
         // A bridge as a target: made on the page, kept in the record, offered to a strike.
         Advance(25);

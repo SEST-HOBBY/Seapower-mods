@@ -33,6 +33,9 @@ screen.
 - **The battle.** With `GroundBattles` and the setting on the page, the clock stops when troops stand before a place and
   the player fights it in the game, as DCM's battle ashore. Left to the commander, the same rules settle it. Losses carry
   into the campaign either way, and a garrison that beat off an attack is the weaker for ten days.
+- **News.** Enemy troops seen on the move, a place lost and a road that closes ahead of the player's troops pause the
+  clock (DCM's setting for alerts) and stop a fast-forward, "Forward a day" included. That our troops have arrived, won or
+  lost stops a fast-forward only. In a Career this goes for the player's own missions and for places near their bases.
 - **Afterwards.** A place lives on what reaches it by road, rail, sea and air. Cut off, it uses up three days' stock,
   fights worse and falls at last.
 - **Bridges.** A strike that brings enough warhead weight breaks one. Columns go round, or wait for a ford or ferry that
@@ -122,7 +125,7 @@ Two runs of GCO for 30 days with nobody playing, on 1 January 2027, in DCM's own
 | Missions, blue and red | 5 and 7 | 8 and 8 |
 | Taken, failed | 8, 4 | 7, 9 |
 | Where | Baltic and High North 4, South China Sea 3, South Asia 3, Mediterranean and North Africa 2 | Baltic and High North 6, Mediterranean and North Africa 3, South China Sea 3, South Asia 2, Gulf 1, central Europe 1 |
-| Stops of the clock for ground missions | 11 | 11 |
+| News of ground missions that stops a fast-forward | 11 | 11 |
 | Deepest push of an army | 331 km (Baltic) | 225 km (Baltic) |
 
 Before the new pace the same army went 252 km in 9 days.

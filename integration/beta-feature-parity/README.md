@@ -1322,6 +1322,24 @@ want to engage in and how". They stand first on F11, Situation.
   same campaign draws the same zones.
 - Off: `WorldZones=0`; it needs `WorldCalm`. Tested in DCM's own simulation, not in the game.
 
+## Forward a day in GCO (`runtime/WorldSkip.cs`)
+
+The owner's wish of 1 January 2027: "being able to skip set time sets forward". Dynamic
+Campaign Mod has a fast-forward (FAST-FORWARD, top right: until something needs the player,
+or to a date within 30 days) that stops, settles and reports by its own rules. This adds to
+the head of its menu, in GCO only:
+
+- **Forward a day:** DCM's run to the same hour tomorrow, after an autosave.
+- **Go on to ...:** to that hour, after something has stopped the run on the way.
+
+In a run begun with them, decorations and newspapers wait for its end, and so do HQ's offers,
+which would lapse after twelve hours: they are kept open until twelve hours after the run. An
+offer with a time limit of its own (a rescue), a base to defend and a counter-landing stop it,
+as does everything else that stops DCM's run under Options. DCM's own buttons are unchanged.
+
+- Off: `WorldSkip=0`. It does not need `WorldCalm`, but in a calm campaign far fewer contacts
+  stop it. Tested in DCM's own simulation; the buttons have not been seen in the game.
+
 ## Ground missions of GCO (`integration/ground-war`)
 
 A plugin of its own, `MNO.GroundWar.dll`, with its own README. It uses this

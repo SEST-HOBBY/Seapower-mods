@@ -133,7 +133,7 @@ internal sealed partial class GroundSim
         War.Break(key, s.Wide, share, by, rail, at);
         foreach (var a in Arteries.Values) if (a.Ways.Any(w => w.Crossed.Contains(key))) a.At = default; // look at that road again soon
         string what = (rail ? "The railway bridge" : "The road bridge") + " over the " + s.River + (s.Town.Length == 0 ? "" : " at " + s.Town), until = GroundWar.Day(War.Down[key].Until), hours = Math.Round(War.WaitNow(key, s.Wide, at)).ToString("0");
-        if (tell) World.Tell(by, what + " is down. It slows every column by about " + hours + " hours until about " + until + ".", null, s.Lat, s.Lon, false);
-        World.Tell(Other(by), what + (SideAt(key) == by ? " has been blown up by the enemy" : " has been hit") + ". Our columns lose about " + hours + " hours there until it is repaired, about " + until + ".", null, s.Lat, s.Lon, false);
+        if (tell) World.Tell(by, what + " is down. It slows every column by about " + hours + " hours until about " + until + ".", null, s.Lat, s.Lon, GroundNews.Plain);
+        World.Tell(Other(by), what + (SideAt(key) == by ? " has been blown up by the enemy" : " has been hit") + ". Our columns lose about " + hours + " hours there until it is repaired, about " + until + ".", null, s.Lat, s.Lon, GroundNews.Plain);
     }
 }

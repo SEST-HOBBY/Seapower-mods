@@ -21,7 +21,20 @@ internal interface IWorld
     void Captured(Place p, string side, GroundWar.Mission m);
     void Lost(Place p, string side, string why);           // the troops there are finished
     void Entered(Place p, string side);                    // the first troops of a side go into a country that is in nobody's camp
-    void Tell(string side, string what, Place at, double lat, double lon, bool stop);
+    void Tell(string side, string what, Place at, double lat, double lon, GroundNews news);
+}
+
+// What a message is to the player. All but Plain stop the clock; whether Repelled does is a setting of the campaign's.
+internal enum GroundNews
+{
+    Plain,    // for the log
+    Repelled, // the enemy was thrown back
+    Ours,     // our troops have arrived, or have taken a place
+    Failed,   // what we sent did not get there, or did not win
+    Ask,      // there is something to decide
+    Battle,   // the player leads the battle for a place
+    Seen,     // enemy troops are seen, or go in
+    Lost,     // a place is no longer ours
 }
 
 // Moves the ground war on, hour by hour, by the rules of GroundRules.cs. No game
@@ -81,8 +94,8 @@ internal sealed partial class GroundSim
         War.Entered[target.Nation] = m.Side; ground.Clear();
         World.Entered(target, m.Side);
         string land = Country(target), foe = Other(m.Side);
-        World.Tell(m.Side, "Our troops go into " + land + ", which was not in the war. It is on the enemy's side from now on.", target, target.Lat, target.Lon, false);
-        World.Tell(foe, "Enemy troops go into " + land + ", which was not in the war. It is on our side from now on.", target, target.Lat, target.Lon, true);
+        World.Tell(m.Side, "Our troops go into " + land + ", which was not in the war. It is on the enemy's side from now on.", target, target.Lat, target.Lon, GroundNews.Plain);
+        World.Tell(foe, "Enemy troops go into " + land + ", which was not in the war. It is on our side from now on.", target, target.Lat, target.Lon, GroundNews.Seen);
         War.Note(now, m.Side + " went into " + land);
     }
     private int Open(GroundRoads net, GroundRoads.Road r, string side)
@@ -348,8 +361,8 @@ internal sealed partial class GroundSim
         // The road ahead has been closed and there is a way round. It may be very long: the player is told, others go home.
         if (m.KmLeft > 0 && way.Km > m.KmLeft * 1.6 + 60)
         {
-            if (!m.Own) { World.Tell(m.Side, "The road to " + to.Name + " is closed. " + Who(m) + (One(m) ? " turns back." : " turn back."), to, la, lo, false); Recall(m, now); return false; }
-            World.Tell(m.Side, "The road to " + to.Name + " is closed. The way round is " + Math.Round(way.Km - m.KmLeft).ToString("#,0", CultureInfo.InvariantCulture) + " km longer. Our troops take it unless you call them back.", to, la, lo, true);
+            if (!m.Own) { World.Tell(m.Side, "The road to " + to.Name + " is closed. " + Who(m) + (One(m) ? " turns back." : " turn back."), to, la, lo, GroundNews.Plain); Recall(m, now); return false; }
+            World.Tell(m.Side, "The road to " + to.Name + " is closed. The way round is " + Math.Round(way.Km - m.KmLeft).ToString("#,0", CultureInfo.InvariantCulture) + " km longer. Our troops take it unless you call them back.", to, la, lo, GroundNews.Ask);
         }
         int next = 0; // the bridges ahead, in order
         foreach (var leg in way.Legs)
@@ -392,9 +405,9 @@ internal sealed partial class GroundSim
     // No way is open any more: after a day of looking they go home.
     private bool Stuck(GroundWar.Mission m)
     {
-        if (++m.Turned == 1 && m.Own) World.Tell(m.Side, "The enemy's army stands across every road to " + At(m.To).Name + ". Our troops wait for a day.", At(m.To), m.Lat, m.Lon, false);
+        if (++m.Turned == 1 && m.Own) World.Tell(m.Side, "The enemy's army stands across every road to " + At(m.To).Name + ". Our troops wait for a day.", At(m.To), m.Lat, m.Lon, GroundNews.Plain);
         if (m.Turned < 24) return false;
-        World.Tell(m.Side, Who(m) + " for " + At(m.To).Name + (One(m) ? " finds no open way and turns back." : " find no open way and turn back."), At(m.To), m.Lat, m.Lon, m.Own);
+        World.Tell(m.Side, Who(m) + " for " + At(m.To).Name + (One(m) ? " finds no open way and turns back." : " find no open way and turn back."), At(m.To), m.Lat, m.Lon, m.Own ? GroundNews.Failed : GroundNews.Plain);
         Recall(m, now);
         return false;
     }
@@ -415,7 +428,7 @@ internal sealed partial class GroundSim
     {
         double risk = GroundWar.AirRisk(World.Guns(target.Lat, target.Lon, m.Side), m.Way == GroundWar.Lift ? 1 : m.Zone), lost = risk * 1.6 * Roll("flight " + m.Id);
         m.Strength *= 1 - lost;
-        if (lost > 0.02) World.Tell(m.Side, Who(m) + " lost about " + Math.Round(lost * 100) + " % on the flight to " + target.Name + ".", target, target.Lat, target.Lon, false);
+        if (lost > 0.02) World.Tell(m.Side, Who(m) + " lost about " + Math.Round(lost * 100) + " % on the flight to " + target.Name + ".", target, target.Lat, target.Lon, GroundNews.Plain);
         if (m.Way == GroundWar.Lift) { Arrive(m, target); return; }
         double km = GroundWar.DropKm[m.Zone], turn = Roll("zone " + m.Id) * 2 * Math.PI;
         // The drop zone: that far out, on ground a road goes near, so not in the sea.
@@ -426,7 +439,7 @@ internal sealed partial class GroundSim
         }
         m.KmLeft = GroundRoads.Km(m.Lat, m.Lon, target.Lat, target.Lon); m.HoursLeft = m.KmLeft / GroundWar.OnFootKmh + 3;
         m.Link = -1; m.Phase = GroundWar.Phase.Moving; m.Supply = 1; m.Wait = 3; // finding each other in the dark
-        World.Tell(m.Side, Who(m) + (One(m) ? " is down " : " are down ") + GroundWar.DropWords[m.Zone].Replace("about ", "") + " at " + target.Name + ".", target, m.Lat, m.Lon, false);
+        World.Tell(m.Side, Who(m) + (One(m) ? " is down " : " are down ") + GroundWar.DropWords[m.Zone].Replace("about ", "") + " at " + target.Name + ".", target, m.Lat, m.Lon, GroundNews.Plain);
     }
 
     private static bool One(GroundWar.Mission m) => Math.Round((double)m.Battalions) <= 1;
@@ -440,8 +453,8 @@ internal sealed partial class GroundSim
         if (!m.Seen && Roll("seen " + m.Id + " " + now.Ticks / TimeSpan.TicksPerHour) < (theirs ? 0.06 + (m.KmLeft < 30 ? 0.2 : 0) : 0.01))
         {
             m.Seen = true;
-            World.Tell(foe, "Enemy troops seen on the move: " + GroundWar.Count(m.Battalions) + (m.Way == GroundWar.Drop ? " on foot, dropped from the air" : " on the road") + ", probably for " + target.Name + ".", target, m.Lat, m.Lon, true);
-            if (m.Own) World.Tell(m.Side, "Our troops on the way to " + target.Name + " have been seen. " + target.Name + " is warned.", target, m.Lat, m.Lon, false);
+            World.Tell(foe, "Enemy troops seen on the move: " + GroundWar.Count(m.Battalions) + (m.Way == GroundWar.Drop ? " on foot, dropped from the air" : " on the road") + ", probably for " + target.Name + ".", target, m.Lat, m.Lon, GroundNews.Seen);
+            if (m.Own) World.Tell(m.Side, "Our troops on the way to " + target.Name + " have been seen. " + target.Name + " is warned.", target, m.Lat, m.Lon, GroundNews.Plain);
         }
         if (!m.Seen || now.Hour % 12 != 7) return false;
         int planes = World.Guns(m.Lat, m.Lon, m.Side);
@@ -450,7 +463,7 @@ internal sealed partial class GroundSim
         m.Strength *= 1 - hit;
         if (m.Strength > 0.15) return false;
         War.Missions.Remove(m); War.Lost++;
-        World.Tell(m.Side, Who(m) + " for " + target.Name + (One(m) ? " was" : " were") + " destroyed from the air on the way.", target, m.Lat, m.Lon, m.Own);
+        World.Tell(m.Side, Who(m) + " for " + target.Name + (One(m) ? " was" : " were") + " destroyed from the air on the way.", target, m.Lat, m.Lon, m.Own ? GroundNews.Failed : GroundNews.Plain);
         War.Note(now, "troops for " + target.Name + " destroyed on the way");
         return true;
     }
@@ -461,7 +474,7 @@ internal sealed partial class GroundSim
         if (Holder(target) != m.Side) { m.Phase = GroundWar.Phase.Arrived; return; }
         War.Missions.Remove(m);
         GiveBack(target, m.Strength);
-        World.Tell(m.Side, Who(m) + (One(m) ? " has arrived at " : " have arrived at ") + target.Name + ".", target, target.Lat, target.Lon, m.Own);
+        World.Tell(m.Side, Who(m) + (One(m) ? " has arrived at " : " have arrived at ") + target.Name + ".", target, target.Lat, target.Lon, m.Own ? GroundNews.Ours : GroundNews.Plain);
     }
 
     // ---- The fight, as the commanders settle it ------------------------------------------------------------
@@ -504,8 +517,8 @@ internal sealed partial class GroundSim
                 War.Places.Add(held);
                 var feed = Feed(target, m.Side); held.Share = feed.Share; held.From = feed.From; held.How = feed.How;
             }
-            World.Tell(m.Side, "Our troops have taken " + target.Name + ".", target, target.Lat, target.Lon, true);
-            World.Tell(foe, "The enemy has taken " + target.Name + ".", target, target.Lat, target.Lon, true);
+            World.Tell(m.Side, "Our troops have taken " + target.Name + ".", target, target.Lat, target.Lon, GroundNews.Ours);
+            World.Tell(foe, "The enemy has taken " + target.Name + ".", target, target.Lat, target.Lon, GroundNews.Lost);
             War.Note(now, target.Name + " taken by " + m.Side);
             // Whoever lost it thinks about it soon.
             DateTime soon = now.AddHours(Math.Round(30 + 48 * Roll("answer " + m.Id)));
@@ -515,8 +528,8 @@ internal sealed partial class GroundSim
         War.Lost++;
         if (War.At(target.Id) is GroundWar.Held h) h.Troops *= s.Defenders; else if (!counted) War.Wear(target.Id, 1 - s.Defenders, now);
         if (m.Strength > 0.1 && m.Way != GroundWar.Drop && At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m.Strength);
-        World.Tell(m.Side, "The attack on " + target.Name + " has failed" + (m.Strength > 0.1 && m.Way != GroundWar.Drop ? "; what is left goes home." : "; nobody came back."), target, target.Lat, target.Lon, m.Own);
-        World.Tell(foe, "The enemy has attacked " + target.Name + " and was thrown back.", target, target.Lat, target.Lon, m.Seen);
+        World.Tell(m.Side, "The attack on " + target.Name + " has failed" + (m.Strength > 0.1 && m.Way != GroundWar.Drop ? "; what is left goes home." : "; nobody came back."), target, target.Lat, target.Lon, m.Own ? GroundNews.Failed : GroundNews.Plain);
+        World.Tell(foe, "The enemy has attacked " + target.Name + " and was thrown back.", target, target.Lat, target.Lon, m.Seen ? GroundNews.Repelled : GroundNews.Plain);
         War.Note(now, "attack on " + target.Name + " by " + m.Side + " failed");
     }
 
@@ -548,7 +561,7 @@ internal sealed partial class GroundSim
         double hours = Math.Max(0, Math.Min(48, (now - h.At).TotalHours)); h.At = now;
         var feed = Feed(p, h.Side); h.Share = feed.Share; h.From = feed.From; h.How = feed.How;
         h.Supply = GroundWar.Supply(h.Supply, h.Share, hours);
-        if (h.Supply < GroundWar.Short && !h.Told) { h.Told = true; World.Tell(h.Side, "Our troops at " + p.Name + " run short: " + h.How + ".", p, p.Lat, p.Lon, false); }
+        if (h.Supply < GroundWar.Short && !h.Told) { h.Told = true; World.Tell(h.Side, "Our troops at " + p.Name + " run short: " + h.How + ".", p, p.Lat, p.Lon, GroundNews.Plain); }
         if (h.Supply > 0.6) h.Told = false;
         // Too little to live on: men and vehicles are lost day by day until nobody can hold the place.
         if (h.Supply < GroundWar.Starving) h.Troops *= Math.Pow(0.9, hours / 24);
@@ -556,7 +569,7 @@ internal sealed partial class GroundSim
         if (h.Troops >= 0.2) return;
         War.Places.Remove(h); War.Fallen++;
         World.Lost(p, h.Side, "without supply");
-        World.Tell(h.Side, "Our troops at " + p.Name + " had no supplies left and have given it up.", p, p.Lat, p.Lon, true);
+        World.Tell(h.Side, "Our troops at " + p.Name + " had no supplies left and have given it up.", p, p.Lat, p.Lon, GroundNews.Lost);
         War.Note(now, p.Name + " given up for want of supply");
     }
 

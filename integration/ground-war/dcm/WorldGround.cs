@@ -27,8 +27,10 @@ internal static partial class WorldGround
     private static FieldInfo sidesOf, sideId, sideNations, simInvasions, simFronts, map, cellNeighbours, owners, squadrons, squadronSide, squadronBase, airframes, taskForces, moverSide, moverPosition, capturedAt, points, mode, bounds, westOf,
         bId, bName, bSide, bNation, bKind, bLat, bLon, bIncome, bCapacity, bNotObjective, bWeight, bField, fUnit, fHeading, fLat, fLon;
     private static PropertyInfo session;
-    private static MethodInfo cellAt, cellOwner, capture, garrisonUnits, lostAt, setOwner, read, stops, rankIndex, isPlayerSide, commands, hisBase, careerOn;
-    private static object airBase, port, minor, landed, attacked;
+    private static MethodInfo cellAt, cellOwner, capture, garrisonUnits, lostAt, setOwner, read, stopsAs, rankIndex, isPlayerSide, commands, hisBase, careerOn;
+    private static object airBase, port, minor;
+    // How the campaign takes each kind of news: what it stops a fast-forward as, and whether it pauses the running clock too.
+    private static Dictionary<GroundNews, (object As, bool Alert)> newsAs;
     private static Type groundUnits, fieldType;
 
     internal static void Start(Assembly native) => DcmAttach.When(native, Feature, Install, Stop);
@@ -58,10 +60,12 @@ internal static partial class WorldGround
         Type b = Dcm.Base;
         bId = Dcm.BaseId; bName = Dcm.BaseName; bKind = Dcm.BaseKind; bSide = F(b, "side", text); bNation = F(b, "nation", text); bLat = F(b, "lat", number); bLon = F(b, "lon", number); bIncome = F(b, "income", whole); bCapacity = F(b, "aircraftCapacity", whole);
         bNotObjective = F(b, "notObjectiveFor", typeof(List<string>)); bWeight = F(b, "weight", Dcm.Maybe(weight)); bField = F(b, "field", fieldType); fUnit = F(fieldType, "unit", text); fHeading = F(fieldType, "heading", typeof(double?)); fLat = F(fieldType, "lat", typeof(double?)); fLon = F(fieldType, "lon", typeof(double?));
-        airBase = Enum.Parse(kind, "AirBase"); port = Enum.Parse(kind, "Port"); minor = Enum.Parse(weight, "Minor"); landed = Enum.Parse(stop, "LandingAshore"); attacked = Enum.Parse(stop, "BaseAttacked");
+        airBase = Enum.Parse(kind, "AirBase"); port = Enum.Parse(kind, "Port"); minor = Enum.Parse(weight, "Minor");
+        newsAs = new[] { (GroundNews.Repelled, "BaseAttacked", false), (GroundNews.Ours, "LandingAshore", false), (GroundNews.Failed, "LandingBeaten", false), (GroundNews.Battle, "ImportantBattle", false), (GroundNews.Ask, "Decision", true), (GroundNews.Seen, "IntelWarning", true), (GroundNews.Lost, "BaseLost", true) }
+            .ToDictionary(x => x.Item1, x => (Enum.Parse(stop, x.Item2), x.Item3));
         cellNeighbours = F(cell, "Neighbours", cell.MakeArrayType()); cellAt = M(landMap, "CellAt", cell, number, number); cellOwner = M(land, "OwnerOf", text, cell);
         capture = M(invasions, "Capture", none, b, text, groundUnits, invasions.GetNestedType("FrontFall", Api.All) ?? throw new MissingMemberException(invasions.FullName, "FrontFall"), T("State.TaskForce")); garrisonUnits = M(invasions, "GarrisonUnits", typeof(List<string>), b); lostAt = M(invasions, "LostAt", typeof(Dictionary<string, int>), b);
-        setOwner = M(Dcm.State, "SetOwner", none, text, text); isPlayerSide = M(Dcm.State, "IsPlayerSide", typeof(bool), text); stops = M(message, "Stops", message, stop, typeof(bool)); rankIndex = M(T("Sim.PlayerCommander"), "RankIndex", whole, Dcm.State);
+        setOwner = M(Dcm.State, "SetOwner", none, text, text); isPlayerSide = M(Dcm.State, "IsPlayerSide", typeof(bool), text); stopsAs = M(message, "Stops", message, stop, typeof(bool)); rankIndex = M(T("Sim.PlayerCommander"), "RankIndex", whole, Dcm.State);
         Type mover = T("State.Mover"); taskForces = F(Dcm.State, "TaskForces", Dcm.List(T("State.TaskForce"))); moverSide = F(mover, "SideId", text); moverPosition = F(mover, "Position", Dcm.Point);
         commands = M(T("Sim.Career"), "Commands", typeof(bool), Dcm.State, mover); careerOn = M(T("Sim.Career"), "On", typeof(bool), Dcm.State); hisBase = M(T("Sim.CommandMarkers"), "HisBase", typeof(bool), Dcm.State, text);
         var header = save.GetNestedType("Header", Api.All) ?? throw new MissingMemberException(save.FullName, "Header");
@@ -215,11 +219,12 @@ internal static partial class WorldGround
 
         public void Entered(Place p, string side) => WorldScore.Change(State, s => s.Invade(side, p.Nation, GroundSim.Country(p), Dcm.Time(State)));
 
-        public void Tell(string side, string what, Place at, double lat, double lon, bool stop)
+        public void Tell(string side, string what, Place at, double lat, double lon, GroundNews news)
         {
             if (!(bool)isPlayerSide.Invoke(State, new object[] { side })) return;
-            object said = Dcm.Tell(State, side, what, "Landing", true, Dcm.Spot(lat, AsDrawn(lon)));
-            if (stop && (Sim.About?.Own == true || at == null || His(at))) stops.Invoke(said, new[] { what.StartsWith("The enemy", StringComparison.Ordinal) || what.StartsWith("Enemy", StringComparison.Ordinal) ? attacked : landed, false });
+            bool stops = news != GroundNews.Plain && (Sim.About?.Own == true || at == null || His(at));
+            object said = Dcm.Tell(State, side, what, "Landing", stops && newsAs[news].Alert ? Dcm.Alert : Dcm.Notice, Dcm.Spot(lat, AsDrawn(lon)));
+            if (stops) stopsAs.Invoke(said, new[] { newsAs[news].As, false });
         }
 
         // GCO counts its longitudes as its map is drawn: some lie beyond 180.
@@ -286,7 +291,7 @@ internal static partial class WorldGround
                 if (!(cellAt.Invoke(landMap, new object[] { p.Lat, p.Lon }) is object cell) || !(cellOwner.Invoke(fronts, new[] { cell }) is string now) || now == h.Side) continue;
                 if (!Pace.Taken.TryGetValue(WorldPace.CellId(cell), out DateTime at) || at <= h.Since) continue;
                 Sim.Overrun(p); Lost(p, h.Side, "the front");
-                Tell(h.Side, "The front has gone over " + p.Name + ": our troops there are lost.", p, p.Lat, p.Lon, true);
+                Tell(h.Side, "The front has gone over " + p.Name + ": our troops there are lost.", p, p.Lat, p.Lon, GroundNews.Lost);
             }
         }
 

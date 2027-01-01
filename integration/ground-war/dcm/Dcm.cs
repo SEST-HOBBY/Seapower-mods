@@ -29,7 +29,7 @@ internal static class Dcm
     internal static Type State, Sim, Definition, Base, Point, Kinds, Level;
     internal static FieldInfo SimState, Now, Player, Pending, DefinitionOf, Bases, BaseId, BaseName, BaseKind, Lat, Lon;
     internal static MethodInfo Advance, OwnerOf, BaseOf, Position, TellOf;
-    internal static object Notice, Routine;
+    internal static object Notice, Alert;
     private static bool bound;
 
     internal static Type T(Assembly a, string name) => Api.Type(a, Core + name);
@@ -48,7 +48,7 @@ internal static class Dcm
         Bases = F(Definition, "bases", List(Base)); BaseId = F(Base, "id", text); BaseName = F(Base, "name", text); BaseKind = F(Base, "kind"); Lat = F(Point, "Lat", number); Lon = F(Point, "Lon", number);
         Advance = M(Sim, "Advance", typeof(void), typeof(DateTime)); OwnerOf = M(State, "OwnerOf", text, text); BaseOf = M(State, "Base", Base, text); Position = M(State, "Position", Point, Base);
         TellOf = M(State, "Tell", T(a, "State.SideMessage"), text, text, Kinds, Level, Maybe(Point), typeof(int));
-        Notice = Enum.Parse(Level, "Notice"); Routine = Enum.Parse(Level, "Routine");
+        Notice = Enum.Parse(Level, "Notice"); Alert = Enum.Parse(Level, "Alert");
         foreach (string k in new[] { "Battle", "Supply", "Landing" }) Enum.Parse(Kinds, k);
         bound = true;
     }
@@ -58,8 +58,8 @@ internal static class Dcm
     internal static DateTime Time(object state) => (DateTime)Now.GetValue(state);
     internal static (double Lat, double Lon) At(object point) => ((double)Lat.GetValue(point), (double)Lon.GetValue(point));
     internal static object Spot(double lat, double lon) => Activator.CreateInstance(Point, lat, lon);
-    internal static object Tell(object state, string side, string what, string kind = "Battle", bool notice = true, object where = null) =>
-        TellOf.Invoke(state, new[] { side, what, Enum.Parse(Kinds, kind), notice ? Notice : Routine, where, 0 });
+    internal static object Tell(object state, string side, string what, string kind = "Battle", object level = null, object where = null) =>
+        TellOf.Invoke(state, new[] { side, what, Enum.Parse(Kinds, kind), level ?? Notice, where, 0 });
     internal static double Nm(object state, string from, string to)
     {
         object a = from == null ? null : BaseOf.Invoke(state, new object[] { from }), b = to == null ? null : BaseOf.Invoke(state, new object[] { to });

@@ -62,7 +62,7 @@ internal static partial class WorldGround
         {
             double more = longer.Value; days += more;
             var at = t.Sim.At(to) ?? t.Sim.Shore(g).FirstOrDefault(); if (at == null) continue;
-            t.Tell(side, "The enemy stands at the " + g.Name + ": our transports to " + at.Name + " take the way " + g.Round + ", about " + Math.Max(1, Math.Round(more / Pace.MapFactor)) + " days longer.", at, at.Lat, at.Lon, false);
+            t.Tell(side, "The enemy stands at the " + g.Name + ": our transports to " + at.Name + " take the way " + g.Round + ", about " + Math.Max(1, Math.Round(more / Pace.MapFactor)) + " days longer.", at, at.Lat, at.Lon, GroundNews.Plain);
         }
         return days;
     }
@@ -104,8 +104,8 @@ internal static partial class WorldGround
                 if (s == null || of == null || holder == null || of == holder) continue;
                 bool before = space.Out(s.Id, at); space.Close(s.Id, at.AddHours(24));
                 if (before) continue;
-                Tell(of, s.Name + " is silent: the enemy holds " + p.Name + ", " + Math.Round(GroundRoads.Km(s.Lat, s.Lon, p.Lat, p.Lon)) + " km away.", p, p.Lat, p.Lon, false);
-                Tell(holder, s.Name + " no longer works for the enemy: we hold " + p.Name + ".", p, p.Lat, p.Lon, false);
+                Tell(of, s.Name + " is silent: the enemy holds " + p.Name + ", " + Math.Round(GroundRoads.Km(s.Lat, s.Lon, p.Lat, p.Lon)) + " km away.", p, p.Lat, p.Lon, GroundNews.Plain);
+                Tell(holder, s.Name + " no longer works for the enemy: we hold " + p.Name + ".", p, p.Lat, p.Lon, GroundNews.Plain);
             }
         }
     }

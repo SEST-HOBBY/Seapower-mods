@@ -35,7 +35,7 @@ internal static class GroundWarTests
         public bool Handles(GroundWar.Mission m, Place at) => false;
         public void Captured(Place p, string side, GroundWar.Mission m) => Owner[p.Id] = side;
         public void Lost(Place p, string side, string why) => Owner.Remove(p.Id);
-        public void Tell(string side, string what, Place at, double lat, double lon, bool stop) { Said.Add(War.Ticked.ToString("dd HH") + " " + side + (stop ? " STOP " : " ") + what); if (stop && side == "blue") Stops++; }
+        public void Tell(string side, string what, Place at, double lat, double lon, GroundNews news) { bool stop = news != GroundNews.Plain && news != GroundNews.Repelled; Said.Add(War.Ticked.ToString("dd HH") + " " + side + (stop ? " STOP " : " ") + what); if (stop && side == "blue") Stops++; }
     }
 
     private static GroundRoads roads, rails; private static List<Place> places; private static List<Gate> gates; private static string campaign, folder; private static int failed, passed;

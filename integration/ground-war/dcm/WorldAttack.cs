@@ -131,7 +131,7 @@ internal static class WorldAttack
             eRing.SetValue(e, RingNm); eCentre.SetValue(e, here); eHisAt.SetValue(e, m.Side == player ? column : here); eTheirAt.SetValue(e, m.Side == player ? here : column); eApart.SetValue(e, GroundAttack.StartKm(m.Way, m.Zone) / 1.852);
             eShipJoin.SetValue(e, shipJoin.Invoke(null, new object[] { RingNm })); eAirJoin.SetValue(e, 250.0);
             t.Raised.Add(m.Id); Dcm.Pending.SetValue(t.State, e); noteDefences.Invoke(simInvasions.GetValue(t.Game), new[] { e });
-            t.Tell(player, m.Side == player ? Cap(GroundWar.Count(m.Battalions)) + (m.Battalions == 1 ? " stands" : " stand") + " before " + at.Name + ". You lead the attack." : "Enemy troops attack " + at.Name + ": " + GroundWar.Count(m.Battalions) + ". You lead the defence.", at, at.Lat, at.Lon, true);
+            t.Tell(player, m.Side == player ? Cap(GroundWar.Count(m.Battalions)) + (m.Battalions == 1 ? " stands" : " stand") + " before " + at.Name + ". You lead the attack." : "Enemy troops attack " + at.Name + ": " + GroundWar.Count(m.Battalions) + ". You lead the defence.", at, at.Lat, at.Lon, GroundNews.Battle);
             return true;
         }
         catch (Exception ex) { Stop(ex); return false; }
@@ -301,7 +301,7 @@ internal static class WorldAttack
             object state = invasionsState.GetValue(__instance); if (!(MissionOf(state, __0, out var t, out var at) is GroundWar.Mission m)) return true;
             if (Dcm.Pending.GetValue(state) == __0) Dcm.Pending.SetValue(state, null);
             WorldScore.Change(state, x => t.Sim.Recall(m, Dcm.Time(state)));
-            t.Tell(m.Side, "The attack on " + at.Name + " is called off. The troops go home.", at, at.Lat, at.Lon, false);
+            t.Tell(m.Side, "The attack on " + at.Name + " is called off. The troops go home.", at, at.Lat, at.Lon, GroundNews.Plain);
             return false;
         }
         catch (Exception ex) { Stop(ex); return true; }
