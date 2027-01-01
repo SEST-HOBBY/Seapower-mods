@@ -1,6 +1,6 @@
 Northern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-27 items, in canonical load order. NOT the Workshop item's
+28 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -27,7 +27,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3485917612    # Moloti's 
 https://steamcommunity.com/sharedfiles/filedetails/?id=3599752717    # Euromod - Modern British Navy
 https://steamcommunity.com/sharedfiles/filedetails/?id=3597650470    # Russian Navy 21
 https://steamcommunity.com/sharedfiles/filedetails/?id=3468260539    # Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
-https://steamcommunity.com/sharedfiles/filedetails/?id=3737267013    # United States Naval Aviation - required by Euromod - Modern Royal Australian Navy Mod
+https://steamcommunity.com/sharedfiles/filedetails/?id=3737267013    # United States Naval Aviation - required by Euromod - Modern Royal Australian Navy Mod, Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 https://steamcommunity.com/sharedfiles/filedetails/?id=3433957933    # Virginia-, Seawolf-, and Ohio-class Submarines - required by U.S. Navy 2027 Capabilities mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3602046770    # Boeing P-8 Poseidon
 https://steamcommunity.com/sharedfiles/filedetails/?id=3781062859    # <<E-3G>>
@@ -40,4 +40,5 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3732654992    # THE REDFO
 https://steamcommunity.com/sharedfiles/filedetails/?id=3413868677    # Red Storm Arsenal
 https://steamcommunity.com/sharedfiles/filedetails/?id=3605013271    # RE-power: the resupply mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3850035178    # Cruise Ships & Liners
+https://steamcommunity.com/sharedfiles/filedetails/?id=3687145109    # Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 

@@ -256,7 +256,7 @@ MAPPINGS = {
     ("Turkey", "tdk_ptg_kilic2"): ("exact", "Kilic II class", "Turkey", ""),
     ("Egypt", "ch_ss_thomson_mlu"): ("same class", "Type 209/1400mod", "Chile", ""),
     # Africa (africa_antarctica.py): the boats Algeria and South Africa operate.
-    ("South_Africa", "ch_ss_thomson_mlu"): ("same class", "Heroine class (Type 209/1400mod)", "Chile", ""),
+    ("South_Africa", "san_ss_heroine"): ("exact", "Heroine class (Type 209/1400mod)", "South_Africa_1994", ""),
     ("Algeria", "wp_ss_improved_kilo"): ("exact", "Project 636 Kilo", "Russia", ""),
     ("Algeria", "wp_ss_kilo"): ("exact", "Project 877EKM Kilo", "Soviet", ""),
     ("South_Korea", "ch_ss_thomson_mlu"): ("same class", "Jang Bogo class, KSS-I (Type 209/1200)",

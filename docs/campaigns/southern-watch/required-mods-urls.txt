@@ -1,6 +1,6 @@
 Southern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-148 items, in canonical load order. NOT the Workshop item's
+149 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -161,4 +161,5 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3605013271    # RE-power:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3836566168    # Chinese UAV Collection — Fictional
 https://steamcommunity.com/sharedfiles/filedetails/?id=3841089493    # Mil Mi-26 Halo
 https://steamcommunity.com/sharedfiles/filedetails/?id=3849836588    # FAMM and MACE Loadouts
+https://steamcommunity.com/sharedfiles/filedetails/?id=3687145109    # Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 

@@ -6602,6 +6602,8 @@
     "usn_asv_saronic_corsair_torpedo": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
     "usn_ff_garcia": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ffg_brooke": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_lc_lcm8": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_lc_lcvp": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_lsm_lsm1": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_msc_adjutant": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
     "usn_mso_aggressive": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain, home_phl_subic, aus_stirling_hmas_stirling, home_tha_sattahip, home_kor_jinhae, home_isr_haifa, home_ita_taranto, home_sgp_changi",
@@ -6817,6 +6819,8 @@
     "usn_ddg_ddgx": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_lka_charleston": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_lpd_austin": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_lsd_whidbey_island": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_mv_ocean_trader": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ssbn_columbia": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ssbn_ohio": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_ssgn_ohio": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
@@ -6835,6 +6839,8 @@
     "usn_lha_tripoli": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lhd_wasp": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_lhd_wasp_early": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
+    "usn_lpd_san_antonio": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_lpd_san_antonio_lpd17": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bb_iowa": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_bb_iowa_vls_refit": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cv_america_79": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
@@ -6854,12 +6860,15 @@
     "usn_cvn_united_states": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_united_states_early": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_united_states_late": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
+    "usn_esb_puller": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_aem_nathan_hale": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_ulysses_s_grant": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "ran_msc_ton": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
     "ran_opv_arafura": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
     "ran_pb_attack": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
     "ran_pb_fremantle": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
+    "fr_usv_seaquest_l": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
+    "fr_usv_seaquest_m": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "fr_ffg_lafayette_version_opv": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "fr_ffg_lafayette_version_opv_modernized": "home_fra_toulon, home_ita_taranto, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
     "ita_fs_ppx": "home_ita_taranto, home_fra_toulon, home_esp_ferrol, home_grc_salamis, home_tur_golcuk",
@@ -6872,9 +6881,13 @@
     "rn_ff_leander_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_leander_batch3": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_rothesay": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_lc_lcvp": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_mhc_sandown": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling, home_sgp_changi",
+    "rn_opv_b3": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling, home_sgp_changi",
     "rn_opv_river_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling, home_sgp_changi",
     "rn_ss_oberon": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ss_porpoise": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_usv_t91": "home_uk_portsmouth, satl_falklands_mare_harbour, me_bahrain_nsa_bahrain, aus_stirling_hmas_stirling, home_sgp_changi",
     "rn_aor_tide": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_dd_type42_refit": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_bristol": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -6886,6 +6899,8 @@
     "rn_ddg_sheffield_batch0": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_sheffield_batch2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_sheffield_batch3": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ddg_t45_ext": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ddg_t45_std": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45_22": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ddg_type45_26": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -6894,6 +6909,13 @@
     "rn_ff_type23": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_type23_early": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ff_type23_mlu": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type26": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type26_aaw": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type26_asw": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type31": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type31_mk41": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type32": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ffg_type32_b2": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lsl_roundtable": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_astute": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_churchill": "home_uk_portsmouth, satl_falklands_mare_harbour",
@@ -6902,13 +6924,19 @@
     "rn_ssn_trafalgar": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_valiant": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssn_warspite": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rfa_bay": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ddg_type83": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lpd_fearless": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_09": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_asw": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_asw_00": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_lph_ocean_asw_13": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_ssbn_dreadnought": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "rn_ssbn_vanguard": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rfa_fss": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rfa_tide": "home_uk_portsmouth, satl_falklands_mare_harbour",
+    "rn_mrss": "home_uk_portsmouth, satl_falklands_mare_harbour",
     "knm_fs_sleipner": "home_nor_haakonsvern, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_swe_karlskrona",
     "knm_msc_sauda": "home_nor_haakonsvern, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_swe_karlskrona",
     "knm_ptg_hauk": "home_nor_haakonsvern, home_deu_wilhelmshaven, home_nld_den_helder, home_dnk_frederikshavn, home_swe_karlskrona",
@@ -7205,7 +7233,13 @@
     "ir_ptg_kaivan": "home_irn_bandar_abbas, home_pak_karachi",
     "ir_ptg_peykaap_2": "home_irn_bandar_abbas, home_pak_karachi",
     "ir_ptg_peykaap_3": "home_irn_bandar_abbas, home_pak_karachi",
-    "ir_ptg_peykaap_3_export": "home_irn_bandar_abbas, home_pak_karachi"
+    "ir_ptg_peykaap_3_export": "home_irn_bandar_abbas, home_pak_karachi",
+    "irgcn_fsg_shahid_soleimani": "home_irn_bandar_abbas, home_pak_karachi",
+    "irgcn_ptg_ashura": "home_irn_bandar_abbas, home_pak_karachi",
+    "irgcn_ptg_bavar": "home_irn_bandar_abbas, home_pak_karachi",
+    "irgcn_ptg_bavar_late": "home_irn_bandar_abbas, home_pak_karachi",
+    "irgcn_ptg_zolfaghar": "home_irn_bandar_abbas, home_pak_karachi",
+    "irgcn_ptt_peykaap": "home_irn_bandar_abbas, home_pak_karachi"
   },
   "aircraftYards": {
     "Chile": "home_chl_talcahuano, home_chl_punta_arenas",
@@ -7543,9 +7577,16 @@
     "ace_f-2a": 125,
     "adf_ah-1g": 32,
     "adf_ah-64e": 56,
+    "am_a129": 36,
+    "am_aw249": 36,
     "am_f104g": 30,
     "am_f104s": 30,
     "am_f104sasa": 30,
+    "am_hh-139": 19,
+    "am_hh-3f": 25,
+    "am_hh-3f_sar": 25,
+    "am_nh-500e": 12,
+    "am_nh-500md": 12,
     "am_tornado_adv": 95,
     "am_tornado_ecr": 89,
     "am_tornado_ids": 56,
@@ -7570,6 +7611,7 @@
     "bre_m2kc_rdi": 75,
     "bw_ec_665_had-e": 56,
     "ca_a330_mrtt": 100,
+    "cg_aw139": 19,
     "ch_f-16": 110,
     "ch_f-16_mlu": 95,
     "ch_kc135": 65,
@@ -7944,15 +7986,20 @@
     "rn_buccaneer_s2": 46,
     "rn_buccaneer_s2b": 60,
     "rn_canberra": 47,
+    "rn_f-35b": 185,
+    "rn_f-35c_mw": 185,
     "rn_frs1": 46,
     "rn_lynx_has": 44,
     "rn_lynx_has2": 44,
     "rn_lynx_has3": 44,
+    "rn_merlin_aew": 74,
     "rn_merlin_hm1": 74,
+    "rn_merlin_hma": 74,
     "rn_nimrod_aew3": 231,
     "rn_nimrod_mr1": 107,
     "rn_nimrod_mr2": 107,
     "rn_nimrod_r1": 56,
+    "rn_peregrine": 15,
     "rn_sea_gannet": 24,
     "rn_sea_gannet_aew": 26,
     "rn_sea_gannet_aew_7": 26,
@@ -8020,6 +8067,8 @@
     "sov_be12": 107,
     "sov_be12n": 107,
     "sov_mi26": 23,
+    "sov_mi28a": 25,
+    "sov_mi28n": 25,
     "sov_mi6": 23,
     "sp_ec_665_had-e": 56,
     "sp_nh90_mspt": 68,
@@ -8249,6 +8298,8 @@
     "usn_sh_3h": 42,
     "usn_v-19a": 71,
     "vn_su-30mk2": 125,
+    "vvf_aw139": 19,
+    "vvf_s-64f": 34,
     "wp_a-50": 401,
     "wp_a-50b": 401,
     "wp_a-50g": 401,
@@ -8393,6 +8444,7 @@
     "fgs_ptg_tiger": 21,
     "fgs_ss_type_205": 31,
     "fgs_ss_type_206": 33,
+    "fr_cg_republique": 595,
     "fr_cvn_charles-de-gaulle": 665,
     "fr_edar_afv-ifv": 18,
     "fr_edar_apc": 18,
@@ -8407,15 +8459,28 @@
     "fr_edas_tank": 13,
     "fr_edas_vl": 13,
     "fr_fdi_amiral_ronarc'h": 145,
+    "fr_fdi_jumbo": 152,
+    "fr_fdi_xl": 156,
+    "fr_fdi_xl_aaw": 156,
+    "fr_fdi_xl_asmd": 156,
+    "fr_fdi_xl_strike": 156,
     "fr_ffg_aquitaine_modernized_asw": 180,
+    "fr_ffg_blueshark": 167,
+    "fr_ffg_blueshark_mdcn": 167,
+    "fr_ffg_blueshark_strike": 167,
     "fr_ffg_flor\u00e9al": 130,
     "fr_ffg_lafayette_version_opv": 130,
     "fr_ffg_lafayette_version_opv_modernized": 130,
+    "fr_scx": 306,
+    "fr_scx_b2": 306,
+    "fr_scx_b3": 306,
     "fr_ss_agosta": 77,
     "fr_ss_daphne": 54,
     "fr_ss_psm3g": 5,
     "fr_ssn_rubis": 195,
     "fr_ssn_suffren_dds": 163,
+    "fr_usv_seaquest_l": 21,
+    "fr_usv_seaquest_m": 16,
     "fra_cv_clemenceau_60_deck_parkings": 558,
     "fra_cv_clemenceau_60_low": 558,
     "fra_cv_clemenceau_70_deck_parkings": 558,
@@ -8476,6 +8541,14 @@
     "ir_pt_parvin": 15,
     "ir_ptg_kaivan": 15,
     "ir_ptg_peykaap_3_export": 5,
+    "irgcn_fsg_shahid_soleimani": 37,
+    "irgcn_ptg_ashura": 5,
+    "irgcn_ptg_bavar": 5,
+    "irgcn_ptg_bavar_late": 5,
+    "irgcn_ptg_zolfaghar": 5,
+    "irgcn_ptt_peykaap": 5,
+    "ita_asr_olterra": 283,
+    "ita_cvh_cavour": 500,
     "ita_ddg_ddx": 329,
     "ita_ddg_orizzonte": 197,
     "ita_ffg_ppa_evo": 182,
@@ -8559,6 +8632,7 @@
     "ko_pkg-711_scl": 36,
     "ko_pkm-329": 16,
     "ko_pkmr-211": 21,
+    "kpn_ddg_choe_hyon": 156,
     "mm_cg_garibaldi": 272,
     "mm_cgh_andrea_doria": 187,
     "mm_cgh_vittorio_veneto": 242,
@@ -8577,6 +8651,7 @@
     "mm_lha_garibaldi": 311,
     "mm_lha_garibaldi_91": 311,
     "mm_lha_garibaldi_94": 311,
+    "mm_motolancia": 5,
     "mm_phm_sparviero": 8,
     "mm_ss_longobardo": 96,
     "mm_ss_lwt_23": 14,
@@ -8668,6 +8743,7 @@
     "plan_type_054b_p1": 167,
     "pn_ffg-150": 107,
     "pns_ss_hangor": 54,
+    "qen_ffl_al_zubarah": 117,
     "ran_cv_centaur_84": 426,
     "ran_cv_centaur_catobar": 516,
     "ran_cv_invincible": 426,
@@ -8712,6 +8788,9 @@
     "ran_ss_oberon1968": 85,
     "ran_uuv_echidna": 5,
     "rcn_ss_oberon": 95,
+    "rfa_bay": 346,
+    "rfa_fss": 628,
+    "rfa_tide": 628,
     "rfn_cvt_20380_531": 91,
     "rfn_cvt_20380_550": 91,
     "rfn_ddg_21956_early": 233,
@@ -8725,6 +8804,11 @@
     "rn_cv_centaur_commando": 516,
     "rn_cv_invincible_refit": 426,
     "rn_cv_invincible_refit_late": 426,
+    "rn_cv_qe_custom": 887,
+    "rn_cv_qe_mlu": 914,
+    "rn_cv_queen_elizabeth": 887,
+    "rn_cv_queen_elizabeth_catobar": 887,
+    "rn_cvn_king_george": 1139,
     "rn_cvs_invincible": 426,
     "rn_dd_battle": 118,
     "rn_dd_c-class": 100,
@@ -8739,8 +8823,11 @@
     "rn_ddg_sheffield_batch0": 140,
     "rn_ddg_sheffield_batch2": 142,
     "rn_ddg_sheffield_batch3": 160,
+    "rn_ddg_t45_ext": 246,
+    "rn_ddg_t45_std": 224,
     "rn_ddg_type45": 224,
     "rn_ddg_type45_22": 224,
+    "rn_ddg_type83": 283,
     "rn_ff_amazon": 117,
     "rn_ff_boxer": 145,
     "rn_ff_broadsword": 145,
@@ -8751,6 +8838,15 @@
     "rn_ff_rothesay": 99,
     "rn_ff_type23_early": 154,
     "rn_ff_type23_mlu": 154,
+    "rn_ffg_type26": 215,
+    "rn_ffg_type26_aaw": 226,
+    "rn_ffg_type26_asw": 215,
+    "rn_ffg_type31": 171,
+    "rn_ffg_type31_mk41": 171,
+    "rn_ffg_type32": 171,
+    "rn_ffg_type32_b2": 171,
+    "rn_lc_lcvp": 5,
+    "rn_lhd": 452,
     "rn_lpd_fearless": 288,
     "rn_lph_ocean": 419,
     "rn_lph_ocean_09": 419,
@@ -8758,14 +8854,19 @@
     "rn_lph_ocean_asw_00": 419,
     "rn_lph_ocean_asw_13": 419,
     "rn_lsl_roundtable": 170,
+    "rn_mhc_sandown": 37,
+    "rn_mrss": 520,
+    "rn_opv_b3": 106,
     "rn_ss_oberon": 95,
     "rn_ss_porpoise": 96,
+    "rn_ssbn_dreadnought": 361,
     "rn_ssn_churchill": 145,
     "rn_ssn_churchill_late": 145,
     "rn_ssn_swiftsure": 152,
     "rn_ssn_trafalgar": 160,
     "rn_ssn_valiant": 145,
     "rn_ssn_warspite": 177,
+    "rn_usv_t91": 120,
     "rnn_ao_den_helder": 139,
     "rnn_ao_karel": 160,
     "rnn_dd_friesland": 98,
@@ -8870,6 +8971,21 @@
     "tha_pt_sattahip": 23,
     "tha_ptg_prabrarapak": 21,
     "tha_ptg_ratcharit": 22,
+    "tr_ddg_tepe01": 220,
+    "tr_ddg_tepe01_bmd": 220,
+    "tr_ddg_tepe01_mad": 220,
+    "tr_ddg_tepe01_sat": 220,
+    "tr_ddg_tepe01_strike": 220,
+    "tr_ffg_istif515v084": 111,
+    "tr_ffg_istif515v084_lrad": 111,
+    "tr_ffg_istif515v084_sat": 111,
+    "tr_ffg_istif515v084_strike": 111,
+    "uaecg_opv_arialah": 57,
+    "uaen_ffl_bani_yas": 106,
+    "uaen_fsg_abu_dhabi": 74,
+    "uaen_fsg_baynunah": 50,
+    "uaen_fsg_falaj3": 40,
+    "uaen_ptg_falaj2": 35,
     "usn_ae_kilauea": 130,
     "usn_aem_james_madison": 399,
     "usn_aem_nathan_hale": 1491,
@@ -9038,6 +9154,7 @@
     "usn_ddg_mahan": 179,
     "usn_ddg_oldendorf": 215,
     "usn_ddg_richard_morris": 248,
+    "usn_esb_puller": 1106,
     "usn_ff_garcia": 120,
     "usn_ff_knox": 137,
     "usn_ff_knox_72": 137,
@@ -9049,6 +9166,8 @@
     "usn_ffg_oliver_hazard_perry_longhull": 137,
     "usn_ffg_oliver_hazard_perry_mlu": 145,
     "usn_ffg_oliver_hazard_perry_vls_refit": 137,
+    "usn_lc_lcm8": 11,
+    "usn_lc_lcvp": 5,
     "usn_lcs_freedom_suw_early": 123,
     "usn_lha_tarawa": 628,
     "usn_lha_tarawa_2014": 628,
@@ -9058,10 +9177,14 @@
     "usn_lhd_wasp_early": 644,
     "usn_lka_charleston": 379,
     "usn_lpd_austin": 356,
+    "usn_lpd_san_antonio": 468,
+    "usn_lpd_san_antonio_lpd17": 468,
+    "usn_lsd_whidbey_island": 346,
     "usn_lsm_lsm1": 35,
     "usn_lst_newport": 223,
     "usn_msc_adjutant": 28,
     "usn_mso_aggressive": 47,
+    "usn_mv_ocean_trader": 412,
     "usn_phm_pegasus": 20,
     "usn_phm_pegasus_rsa": 20,
     "usn_phm_pegasus_rsa_early": 20,
@@ -9277,6 +9400,18 @@
     },
     {
       "unit": "usn_ffg_brooke",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0
+    },
+    {
+      "unit": "usn_lc_lcm8",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0
+    },
+    {
+      "unit": "usn_lc_lcvp",
       "side": "blue",
       "nation": "US",
       "tier": 0
@@ -10572,6 +10707,18 @@
       "tier": 2
     },
     {
+      "unit": "usn_lsd_whidbey_island",
+      "side": "blue",
+      "nation": "US",
+      "tier": 2
+    },
+    {
+      "unit": "usn_mv_ocean_trader",
+      "side": "blue",
+      "nation": "US",
+      "tier": 2
+    },
+    {
       "unit": "usn_ssbn_columbia",
       "side": "blue",
       "nation": "US",
@@ -10675,6 +10822,18 @@
     },
     {
       "unit": "usn_lhd_wasp_early",
+      "side": "blue",
+      "nation": "US",
+      "tier": 3
+    },
+    {
+      "unit": "usn_lpd_san_antonio",
+      "side": "blue",
+      "nation": "US",
+      "tier": 3
+    },
+    {
+      "unit": "usn_lpd_san_antonio_lpd17",
       "side": "blue",
       "nation": "US",
       "tier": 3
@@ -10807,6 +10966,13 @@
     },
     {
       "unit": "usn_cvn_united_states_late",
+      "side": "blue",
+      "nation": "US",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "usn_esb_puller",
       "side": "blue",
       "nation": "US",
       "tier": 4,
@@ -13427,6 +13593,18 @@
       "tier": 0
     },
     {
+      "unit": "fr_usv_seaquest_l",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0
+    },
+    {
+      "unit": "fr_usv_seaquest_m",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0
+    },
+    {
       "unit": "fr_ddg_horizon",
       "side": "blue",
       "nation": "France",
@@ -13434,6 +13612,36 @@
     },
     {
       "unit": "fr_fdi_amiral_ronarc'h",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_fdi_jumbo",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_fdi_xl",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_fdi_xl_aaw",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_fdi_xl_asmd",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_fdi_xl_strike",
       "side": "blue",
       "nation": "France",
       "tier": 1
@@ -13452,6 +13660,24 @@
     },
     {
       "unit": "fr_ffg_aquitaine_modernized_asw",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_ffg_blueshark",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_ffg_blueshark_mdcn",
+      "side": "blue",
+      "nation": "France",
+      "tier": 1
+    },
+    {
+      "unit": "fr_ffg_blueshark_strike",
       "side": "blue",
       "nation": "France",
       "tier": 1
@@ -13505,10 +13731,34 @@
       "tier": 2
     },
     {
+      "unit": "fr_scx",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_scx_b2",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
+      "unit": "fr_scx_b3",
+      "side": "blue",
+      "nation": "France",
+      "tier": 2
+    },
+    {
       "unit": "fr_ssbn_triomphant",
       "side": "blue",
       "nation": "France",
       "tier": 2
+    },
+    {
+      "unit": "fr_cg_republique",
+      "side": "blue",
+      "nation": "France",
+      "tier": 3
     },
     {
       "unit": "fr_cvn_charles-de-gaulle",
@@ -14060,6 +14310,12 @@
       "tier": 0
     },
     {
+      "unit": "mm_motolancia",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0
+    },
+    {
       "unit": "mm_phm_sparviero",
       "side": "blue",
       "nation": "Italy",
@@ -14192,6 +14448,12 @@
       "tier": 1
     },
     {
+      "unit": "ita_asr_olterra",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 2
+    },
+    {
       "unit": "ita_ddg_ddx",
       "side": "blue",
       "nation": "Italy",
@@ -14222,6 +14484,12 @@
       "tier": 2
     },
     {
+      "unit": "ita_cvh_cavour",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 3
+    },
+    {
       "unit": "ita_lhd_trieste",
       "side": "blue",
       "nation": "Italy",
@@ -14240,6 +14508,20 @@
       "tier": 3
     },
     {
+      "unit": "am_a129",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "am_aw249",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "am_f104g",
       "side": "blue",
       "nation": "Italy",
@@ -14255,6 +14537,41 @@
     },
     {
       "unit": "am_f104sasa",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "am_hh-139",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "am_hh-3f",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "am_hh-3f_sar",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "am_nh-500e",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "am_nh-500md",
       "side": "blue",
       "nation": "Italy",
       "tier": 0,
@@ -14283,6 +14600,13 @@
     },
     {
       "unit": "am_tornado_ids_95",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "cg_aw139",
       "side": "blue",
       "nation": "Italy",
       "tier": 0,
@@ -14380,6 +14704,20 @@
       "aircraft": true
     },
     {
+      "unit": "vvf_aw139",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "vvf_s-64f",
+      "side": "blue",
+      "nation": "Italy",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "rn_dd_battle",
       "side": "blue",
       "nation": "UK",
@@ -14428,6 +14766,24 @@
       "tier": 0
     },
     {
+      "unit": "rn_lc_lcvp",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0
+    },
+    {
+      "unit": "rn_mhc_sandown",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0
+    },
+    {
+      "unit": "rn_opv_b3",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0
+    },
+    {
       "unit": "rn_opv_river_batch2",
       "side": "blue",
       "nation": "UK",
@@ -14441,6 +14797,12 @@
     },
     {
       "unit": "rn_ss_porpoise",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0
+    },
+    {
+      "unit": "rn_usv_t91",
       "side": "blue",
       "nation": "UK",
       "tier": 0
@@ -14512,6 +14874,18 @@
       "tier": 1
     },
     {
+      "unit": "rn_ddg_t45_ext",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ddg_t45_std",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
       "unit": "rn_ddg_type45",
       "side": "blue",
       "nation": "UK",
@@ -14555,6 +14929,48 @@
     },
     {
       "unit": "rn_ff_type23_mlu",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type26",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type26_aaw",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type26_asw",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type31",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type31_mk41",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type32",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 1
+    },
+    {
+      "unit": "rn_ffg_type32_b2",
       "side": "blue",
       "nation": "UK",
       "tier": 1
@@ -14608,6 +15024,12 @@
       "tier": 1
     },
     {
+      "unit": "rfa_bay",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 2
+    },
+    {
       "unit": "rn_cv_invincible_refit",
       "side": "blue",
       "nation": "UK",
@@ -14621,6 +15043,12 @@
     },
     {
       "unit": "rn_cvs_invincible",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 2
+    },
+    {
+      "unit": "rn_ddg_type83",
       "side": "blue",
       "nation": "UK",
       "tier": 2
@@ -14662,10 +15090,28 @@
       "tier": 2
     },
     {
+      "unit": "rn_ssbn_dreadnought",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 2
+    },
+    {
       "unit": "rn_ssbn_vanguard",
       "side": "blue",
       "nation": "UK",
       "tier": 2
+    },
+    {
+      "unit": "rfa_fss",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 3
+    },
+    {
+      "unit": "rfa_tide",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 3
     },
     {
       "unit": "rn_cv_centaur",
@@ -14690,6 +15136,53 @@
       "side": "blue",
       "nation": "UK",
       "tier": 3
+    },
+    {
+      "unit": "rn_lhd",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 3
+    },
+    {
+      "unit": "rn_mrss",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 3
+    },
+    {
+      "unit": "rn_cv_qe_custom",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "rn_cv_qe_mlu",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "rn_cv_queen_elizabeth",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "rn_cv_queen_elizabeth_catobar",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "rn_cvn_king_george",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 4,
+      "days": 20
     },
     {
       "unit": "raac_ah_mk_1",
@@ -14804,6 +15297,20 @@
       "aircraft": true
     },
     {
+      "unit": "rn_f-35b",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rn_f-35c_mw",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "rn_frs1",
       "side": "blue",
       "nation": "UK",
@@ -14832,6 +15339,13 @@
       "aircraft": true
     },
     {
+      "unit": "rn_merlin_aew",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "rn_merlin_hm1",
       "side": "blue",
       "nation": "UK",
@@ -14840,6 +15354,13 @@
     },
     {
       "unit": "rn_merlin_hm2",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rn_merlin_hma",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -14868,6 +15389,13 @@
     },
     {
       "unit": "rn_nimrod_r1",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rn_peregrine",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -16562,6 +17090,30 @@
       "tier": 0
     },
     {
+      "unit": "tr_ffg_istif515v084",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tr_ffg_istif515v084_lrad",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tr_ffg_istif515v084_sat",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
+      "unit": "tr_ffg_istif515v084_strike",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 0
+    },
+    {
       "unit": "tdk_dd_alcitepe",
       "side": "blue",
       "nation": "Turkey",
@@ -16635,6 +17187,36 @@
     },
     {
       "unit": "tdk_ffg_gabya_genesis",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tr_ddg_tepe01",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tr_ddg_tepe01_bmd",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tr_ddg_tepe01_mad",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tr_ddg_tepe01_sat",
+      "side": "blue",
+      "nation": "Turkey",
+      "tier": 1
+    },
+    {
+      "unit": "tr_ddg_tepe01_strike",
       "side": "blue",
       "nation": "Turkey",
       "tier": 1
@@ -17929,6 +18511,42 @@
       "aircraft": true
     },
     {
+      "unit": "uaecg_opv_arialah",
+      "side": "blue",
+      "nation": "UAE",
+      "tier": 0
+    },
+    {
+      "unit": "uaen_ffl_bani_yas",
+      "side": "blue",
+      "nation": "UAE",
+      "tier": 0
+    },
+    {
+      "unit": "uaen_fsg_abu_dhabi",
+      "side": "blue",
+      "nation": "UAE",
+      "tier": 0
+    },
+    {
+      "unit": "uaen_fsg_baynunah",
+      "side": "blue",
+      "nation": "UAE",
+      "tier": 0
+    },
+    {
+      "unit": "uaen_fsg_falaj3",
+      "side": "blue",
+      "nation": "UAE",
+      "tier": 0
+    },
+    {
+      "unit": "uaen_ptg_falaj2",
+      "side": "blue",
+      "nation": "UAE",
+      "tier": 0
+    },
+    {
       "unit": "uae_m2k-9",
       "side": "blue",
       "nation": "UAE",
@@ -17969,6 +18587,12 @@
       "nation": "UAE",
       "tier": 1,
       "aircraft": true
+    },
+    {
+      "unit": "qen_ffl_al_zubarah",
+      "side": "blue",
+      "nation": "Qatar",
+      "tier": 0
     },
     {
       "unit": "qeaf_m2k-5dda",
@@ -20728,6 +21352,20 @@
       "aircraft": true
     },
     {
+      "unit": "sov_mi28a",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "sov_mi28n",
+      "side": "red",
+      "nation": "Russia",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "sov_mi6",
       "side": "red",
       "nation": "Russia",
@@ -21556,6 +22194,42 @@
       "tier": 0
     },
     {
+      "unit": "irgcn_fsg_shahid_soleimani",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0
+    },
+    {
+      "unit": "irgcn_ptg_ashura",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0
+    },
+    {
+      "unit": "irgcn_ptg_bavar",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0
+    },
+    {
+      "unit": "irgcn_ptg_bavar_late",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0
+    },
+    {
+      "unit": "irgcn_ptg_zolfaghar",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0
+    },
+    {
+      "unit": "irgcn_ptt_peykaap",
+      "side": "red",
+      "nation": "Iran",
+      "tier": 0
+    },
+    {
       "unit": "ir_il-76md",
       "side": "red",
       "nation": "Iran",
@@ -21631,6 +22305,12 @@
       "nation": "Iran",
       "tier": 0,
       "aircraft": true
+    },
+    {
+      "unit": "kpn_ddg_choe_hyon",
+      "side": "red",
+      "nation": "North_Korea",
+      "tier": 1
     },
     {
       "unit": "wp_skr_petya3",

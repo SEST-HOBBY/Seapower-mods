@@ -41,7 +41,7 @@ LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
 conveniences.)
 
 
-4. NOT USED BY THIS CAMPAIGN (235): enabled while it was built, and left in the order because removing one changes which copy of a
+4. NOT USED BY THIS CAMPAIGN (263): enabled while it was built, and left in the order because removing one changes which copy of a
 shared file wins for the mods above.
 
   3438479626    1143.5 Kuznetsov
@@ -56,10 +56,11 @@ shared file wins for the mods above.
   3461091581    Air Deck Operations Upgrade - Nimitz (2000s)
   3804868806    Anduril FQ-44 Fury US Navy Carrier Wingmen
   3819522350    Anduril Maritime Drones
+  3865486915    Angola - ANAVIA HT-100 Naval Drone Helicopter
+  3865487639    Angola - Ekuikui II-class Corvette (BR71 Mk II)
   3416372890    Apex Predators MIG-29A & F-16A
   3403993583    Armed Oil Rig with Helo MOD
   3502273861    ARRW (AGM-183)
-  3867242907    Aster Merchant Shipping
   3774105087    Automatic SAR
   3432668460    Auxilliary Merchant Pack
   3652097318    B-1B Lancer
@@ -67,6 +68,7 @@ shared file wins for the mods above.
   3821992229    B-21 Raider
   3394781441    B-52G with AGM-86 (realistic nuke)
   3741944366    B-52H Stratofortress
+  3857812671    Boat Deck
   3851166726    Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
   3855033344    Boeing MQ-28A & MQ-28N Ghost Bat
   3602046770    Boeing P-8 Poseidon
@@ -81,6 +83,7 @@ shared file wins for the mods above.
   3858093696    Civil Airliners Mega Pack
   3806197116    Civilian AS350 Ecureuil/AStar MOD
   3628201887    Clemenceau-class Aircraft Carrier
+  3866809813    Cold Chain and Tramps - Reefers
   3839698527    Controls & Settings
   3850035178    Cruise Ships & Liners
   3606134711    Custom Loadout Editor
@@ -126,19 +129,26 @@ shared file wins for the mods above.
   3758943352    French Air Force
   3736147136    French Army Vehicles
   3567228449    French Helicopter Package
+  3822142534    French Navy, what if ?
+  3865462532    Future Royal Navy Warships Complete Pack
   3503670861    General Atomics MQ-9 Reaper
   3505388387    General Dynamics F-16D Block 40 Barak II
   3461044389    Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)
   3412480633    Ground Upgrade: IFV
   3410473695    Ground Upgrade: MBT
   3508275114    Ground Upgrade: SPAA
+  3866847655    Gulf Navies
+  3867192260    Hospital and Rescue Ships: Macaone and Olterra
   3384079999    Humpback Whale
   3856830765    Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
   3790594162    Identify Expanded
   3717610332    IL-78 TANKER
   3549377308    Iran Bell-212
   3686449681    Iran UAV Shahed 238
+  3866850054    IRGC Navy
   3408662804    Iskander TBM
+  3867190309    Italian Aircraft Carrier Cavour (C 550)
+  3867328938    Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F
   3505420313    Italian Navy Mod
   3591563716    J-20 (歼-20 威龙)
   3801549552    J-36 Tailless Fighter
@@ -150,11 +160,15 @@ shared file wins for the mods above.
   3722749887    KC-135 STRATOTANKER
   3744475027    KC-46A Pegasus - Strategic Tanker
   3406985435    Kirov-class (Pyotr Velikiy Upgrade)
+  3866050661    Lewis B. Puller Class ESB
+  3866773268    LNG Containers
   3559495372    Lockheed AC-130 Pack
+  3864663633    M/V Ocean Trader
   3842721832    Marine Fauna Expansion
   3740293822    McDonnell Douglas KC-10A Extender - Strategic Tanker
   3430106996    Merchants Expanded
   3590477166    MH-60R Seahawk
+  3865255771    Mi-28 Havoc
   3465256032    Mi-8 T/TV
   3458148344    Mi-8EW
   3417446309    MIG-29 Family
@@ -169,6 +183,7 @@ shared file wins for the mods above.
   3833955155    Modern JMSDF Submarines
   3584490776    Modern Republic of China (Taiwan) Navy
   3629269283    Modern Russian Airbase (Large)
+  3866232414    Modern Turkish Navy
   3592460366    Modern US Airbase
   3390330875    Modern US Navy
   3456859157    Mogami-class Frigate
@@ -176,6 +191,7 @@ shared file wins for the mods above.
   3595014060    NATO E-3A Sentry
   3603367264    NATO Ground Enhancement Series 2: Artillery
   3432592449    Nimitz Expanded
+  3866639824    North Korean Choe Hyon Class
   3752415457    Philippines: The Luzon Line
   3681873198    Pickup truck extension
   3729578404    PLA Shenyang J-11BS
@@ -185,6 +201,7 @@ shared file wins for the mods above.
   3840865933    PLAN Type 001A Aircraft Carrier Shandong
   3774572038    PLAN Type 071 Amphibious Transport Dock
   3399699218    Project 2498 Zyetseth Class Assault Vessel
+  3687145109    Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
   3843688859    R.A.T.S. Rigging
   3833019654    R.A.T.S. Sensor Views
   3843495110    RAN / Echidna SRT-01
@@ -196,6 +213,7 @@ shared file wins for the mods above.
   3571718093    Road Mobile ICBMs (Topol-M, DF-41)
   3866843292    RORO, Coaster and Dredgers
   3455404959    Royal Australian Defence Forces
+  3866076288    Royal Fleet Auxiliary Pack
   3796113927    RQ-180 White Bat Airframe
   3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
   3603306548    Russian Ground Enhancement Series 1: Artillery
@@ -203,9 +221,17 @@ shared file wins for the mods above.
   3468260539    Russian Submarines (Yasen, Akula, Sierra I/II, Oscar II, Belgorod, Typhoon, Delta IV classes)
   3524446392    S-350 Vityaz
   3496055699    S-500
+  3847282320    SA Navy Heroine-class Submarine
+  3831513138    SA Navy Minister & Warrior Class Strike Craft
+  3865843567    SA Navy Support Vessels - Tafelberg, Drakensberg, Outeniqua
+  3847338228    SA Navy Valour-class Frigate
+  3865829224    SA Navy Warrior-class MMIPV
   3392434750    SA-21/S-400 SAM
   3673250557    SAAB AEW&C PACK
+  3838821266    Saab JAS 39C Gripen - 2 Squadron SAAF
+  3865836907    SAAF Oryx and Puma
   3437105712    SAM Pack
+  3864671243    San Antonio Class LPD
   3766210676    Saronic Corsair ASV
   3461519690    SCUD-B
   3455931957    Sea Lynx
@@ -260,6 +286,7 @@ shared file wins for the mods above.
   3711297532    Thailand: The Siam Shield
   3732654992    THE REDFOR MOD
   3491248180    The Royal Navy
+  3866888270    Trawlers, Jiggers, Fishing Vessels
   3509329205    TU-160 Blackjack
   3780118683    Tu-214R Family (图-214R家族)
   3395022688    Tu-95 With AS-15 (Kh-55) ALCM (more realistic nuke)
@@ -271,6 +298,7 @@ shared file wins for the mods above.
   3606774881    U.S. Navy 2027 Capabilities mod
   3672072359    Ultimate Missile Workshop
   3854695894    US Army Long Range Fires
+  3865502006    US Navy - Whidbey Island-class LSD
   3806466625    V-22 Osprey / SV-22 2024 ASW prototype
   3478767194    VH-3D Marine One MOD
   3433957933    Virginia-, Seawolf-, and Ohio-class Submarines

@@ -1,0 +1,6 @@
+Mil Mi-28 Havoc (sov_mi28) for Sea Power - version 1.0
+Helicopter model: "Mi28" (https://skfb.ly/YX6y) by manilov.ap is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
+Changes: converted to game parts and scaled to the 17.2 m rotor; one texture atlas with ambient occlusion, wear, soot and pressed-in panel lines; printed number 024 removed; side numbers, cockpit floor, seats and panels, blur discs, levels of detail and a wreck added; missile racks and rocket pods made into separate stores; the Mi-28A leaves out the mast radar, the small sight ball and the rail aerial, and has its own narrow sight drum, nose sensors, mast cap and spine aerial, made after published Mi-28A drawings; seven camouflage schemes painted by Thomas and Claude after published colour profiles and photographs, with redrawn stars and lettering.
+B-13L pod, S-13 rocket and UPK-23-250 gun pod: Thomas's own models from the Il-102 mod.
+Base-game content used by reference, not redistributed: AT-6 missile, S-8 rocket, 30 mm ammunition, seated pilots, cockpit glass, Mi-14 rotor blur materials, gun and flare effects, sounds. Ataka ini based on the stock wp_at-6.
+Conversion, flight model and integration: Thomas, built with Claude (Anthropic).

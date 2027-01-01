@@ -1,6 +1,6 @@
 Southern Reach - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-76 items, in canonical load order. NOT the Workshop item's
+77 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -89,4 +89,5 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3752415457    # Philippin
 https://steamcommunity.com/sharedfiles/filedetails/?id=3605013271    # RE-power: the resupply mod
 https://steamcommunity.com/sharedfiles/filedetails/?id=3842721832    # Marine Fauna Expansion
 https://steamcommunity.com/sharedfiles/filedetails/?id=3849836588    # FAMM and MACE Loadouts
+https://steamcommunity.com/sharedfiles/filedetails/?id=3687145109    # Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 

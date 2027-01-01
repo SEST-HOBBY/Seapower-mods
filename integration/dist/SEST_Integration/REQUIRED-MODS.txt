@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-159 mods. Each supplies a file a mission names directly - by
+160 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -134,6 +134,7 @@ Workshop id   supplies                         mod
 3774859959    a unit a mission places          PLAN Type 001 Aircraft Carrier Liaoning
 3774572038    a unit a mission places          PLAN Type 071 Amphibious Transport Dock
 3399699218    a unit a mission places          Project 2498 Zyetseth Class Assault Vessel
+3687145109    a model a unit draws             Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 3843495110    a weapon a loadout hangs         RAN / Echidna SRT-01
 3843501029    a unit a mission places          RAN Ghost Shark XL-AUV
 3808882954    a unit a mission places          RC-135V/W Rivet Joint
@@ -197,7 +198,7 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (24), and left in the order
+Also enabled while this was built (25), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
@@ -206,6 +207,7 @@ by something above them. The campaign does not call for them.
 3817593145    library                          [CT] UNREP
 3864104394    library                          [CT] UNREP Beta
 3774105087    library                          Automatic SAR
+3857812671    library                          Boat Deck
 3839698527    library                          Controls & Settings
 3849094699    library                          DCM Construction Extension
 3847479552    library                          DCM: Expanded Ground Forces
@@ -229,17 +231,19 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (38):
+In the collection for other campaigns and scenarios (64):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
 
-3867242907    other campaigns                  Aster Merchant Shipping
+3865486915    other campaigns                  Angola - ANAVIA HT-100 Naval Drone Helicopter
+3865487639    other campaigns                  Angola - Ekuikui II-class Corvette (BR71 Mk II)
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
 3858095188    other campaigns                  Civil Airliners - VIP & State Transports
 3858093696    other campaigns                  Civil Airliners Mega Pack
 3628201887    other campaigns                  Clemenceau-class Aircraft Carrier
+3866809813    other campaigns                  Cold Chain and Tramps - Reefers
 3555361900    other campaigns                  Etendard Family Jets
 3786522899    other campaigns                  Euromod - Cold War Dutch Navy Mod
 3855121987    other campaigns                  Euromod - Singapore Navy
@@ -248,28 +252,52 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3678767059    other campaigns                  Euromod-Brazilian Armed Forces(2000)
 3434693420    other campaigns                  F-15J Peace Eagle
 3591820675    other campaigns                  F-8 Crusader
+3822142534    other campaigns                  French Navy, what if ?
+3865462532    other campaigns                  Future Royal Navy Warships Complete Pack
 3505388387    other campaigns                  General Dynamics F-16D Block 40 Barak II
 3412480633    other campaigns                  Ground Upgrade: IFV
 3410473695    other campaigns                  Ground Upgrade: MBT
+3866847655    other campaigns                  Gulf Navies
+3867192260    other campaigns                  Hospital and Rescue Ships: Macaone and Olterra
 3856830765    other campaigns                  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+3866850054    other campaigns                  IRGC Navy
+3867190309    other campaigns                  Italian Aircraft Carrier Cavour (C 550)
+3867328938    other campaigns                  Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F
 3814016483    other campaigns                  JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
 3854411880    other campaigns                  Ka-52K Katran (alt-history 1985)
+3866050661    other campaigns                  Lewis B. Puller Class ESB
+3866773268    other campaigns                  LNG Containers
+3864663633    other campaigns                  M/V Ocean Trader
+3865255771    other campaigns                  Mi-28 Havoc
 3840530663    other campaigns                  Mil Mi-6 Hook
 3863050647    other campaigns                  Modern Hellenic Air Force
 3842577610    other campaigns                  Modern Hellenic Navy
 3833955155    other campaigns                  Modern JMSDF Submarines
 3584490776    other campaigns                  Modern Republic of China (Taiwan) Navy
+3866232414    other campaigns                  Modern Turkish Navy
+3866639824    other campaigns                  North Korean Choe Hyon Class
 3840865933    other campaigns                  PLAN Type 001A Aircraft Carrier Shandong
 3836580322    other campaigns                  Republic of China Armed Forces
 3866843292    other campaigns                  RORO, Coaster and Dredgers
+3866076288    other campaigns                  Royal Fleet Auxiliary Pack
 3859980738    other campaigns                  RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
+3847282320    other campaigns                  SA Navy Heroine-class Submarine
+3831513138    other campaigns                  SA Navy Minister & Warrior Class Strike Craft
+3865843567    other campaigns                  SA Navy Support Vessels - Tafelberg, Drakensberg, Outeniqua
+3847338228    other campaigns                  SA Navy Valour-class Frigate
+3865829224    other campaigns                  SA Navy Warrior-class MMIPV
+3838821266    other campaigns                  Saab JAS 39C Gripen - 2 Squadron SAAF
+3865836907    other campaigns                  SAAF Oryx and Puma
+3864671243    other campaigns                  San Antonio Class LPD
 3628247436    other campaigns                  Sea Venom - Aquilon
 3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3836992660    other campaigns                  Swedish Armed Forces - Combined pack
+3866888270    other campaigns                  Trawlers, Jiggers, Fishing Vessels
 3865216392    other campaigns                  Turkish Navy Mod
 3672072359    other campaigns                  Ultimate Missile Workshop
 3854695894    other campaigns                  US Army Long Range Fires
+3865502006    other campaigns                  US Navy - Whidbey Island-class LSD
 3862627016    other campaigns                  Whales & Dolphins of the World
 3862178424    other campaigns                  六代机补全计划 (F-47)
 
