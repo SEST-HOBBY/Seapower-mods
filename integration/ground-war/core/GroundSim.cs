@@ -24,7 +24,7 @@ internal interface IWorld
 
 // Moves the ground war on, hour by hour, by the rules of GroundRules.cs. No game
 // code. Both sides go through the same methods.
-internal sealed class GroundSim
+internal sealed partial class GroundSim
 {
     internal const string Blue = "blue", Red = "red";
     internal static string Other(string side) => side == Blue ? Red : Blue;
@@ -42,6 +42,7 @@ internal sealed class GroundSim
         foreach (var p in Places) byId[p.Id] = p;
         foreach (var b in world.Bases) byId[b.Id] = b;
         foreach (var p in places.Where(p => p.Kind == "base")) if (byId.TryGetValue(p.Id, out var b)) b.Road = p.Road;
+        Fit();
     }
 
     // Somebody else took it: a landing, or the front of the land war went over it.
@@ -562,35 +563,5 @@ internal sealed class GroundSim
             if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return true;
         }
         return false;
-    }
-
-    // At dawn each side's aircraft go for a bridge on the other's way, if it knows of one and has the aircraft near.
-    private void Strike(string side)
-    {
-        int pace = side == Red ? War.Enemy : War.Allies;
-        if (pace == 0 || Roll("bridge " + side + now.ToString("yyyyMMdd")) > 0.12 * pace) return;
-        string foe = Other(side);
-        foreach (var h in War.Places.Where(h => h.Side == foe))
-        {
-            var p = At(h.Place); var b = At(h.From);
-            if (p == null || b == null || !(Way(b, p, foe, 0, 60) is GroundRoads.Way way)) continue;
-            foreach (int n in way.Crossed.OrderBy(n => Roll("which " + n + now.ToString("yyyyMMdd"))))
-            {
-                var s = Roads.Spans[n];
-                if (War.WaitNow(n, s.Wide, now) > 0 || World.Guns(s.Lat, s.Lon, foe) == 0) continue;
-                Break(n, false, 0.6 + 0.6 * Roll("bombs " + n + now.Ticks), side, now);
-                return;
-            }
-        }
-    }
-
-    internal void Break(int n, bool rail, double share, string by, DateTime at)
-    {
-        now = at;
-        var s = (rail ? Rails : Roads).Spans[n]; int key = n + (rail ? GroundWar.RailBridges : 0);
-        War.Break(key, s.Wide, share, by, rail, at);
-        string what = (rail ? "The railway bridge" : "The road bridge") + " over the " + s.River + (s.Town.Length == 0 ? "" : " at " + s.Town);
-        World.Tell(by, what + " is down. It slows every column by about " + Math.Round(War.WaitNow(key, s.Wide, at)) + " hours until about " + War.Down[key].Until.ToString("d MMM") + ".", null, s.Lat, s.Lon, false);
-        World.Tell(Other(by), what + " has been hit. Our columns lose about " + Math.Round(War.WaitNow(key, s.Wide, at)) + " hours there until it is repaired, about " + War.Down[key].Until.ToString("d MMM") + ".", null, s.Lat, s.Lon, false);
     }
 }

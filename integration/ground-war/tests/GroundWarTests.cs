@@ -36,7 +36,7 @@ internal static class GroundWarTests
         public void Tell(string side, string what, Place at, double lat, double lon, bool stop) { Said.Add(War.Ticked.ToString("dd HH") + " " + side + (stop ? " STOP " : " ") + what); if (stop && side == "blue") Stops++; }
     }
 
-    private static GroundRoads roads, rails; private static List<Place> places; private static string campaign; private static int failed, passed;
+    private static GroundRoads roads, rails; private static List<Place> places; private static string campaign, folder; private static int failed, passed;
     private static void Check(bool ok, string what) { if (ok) passed++; else { failed++; Console.WriteLine("FAILED: " + what); } }
     private static double D(string s) => double.Parse(s, CultureInfo.InvariantCulture);
 
@@ -55,8 +55,8 @@ internal static class GroundWarTests
     private static int Main(string[] a)
     {
         string pack = Path.Combine(a[0], "pack");
-        roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped };
+        folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -107,6 +107,33 @@ internal static class GroundWarTests
         Check(s.Look(from, to, "blue", "road", 2, 0, 0, Start.AddHours(7)).No == null, "once it has gone the road is open");
     }
 
+    // What the page offers to strike, and what a strike does to the army that needs the bridge.
+    private static void Bridges()
+    {
+        var s = Sim(out var w); var from = w.All.First(b => b.Name.StartsWith("Lask", StringComparison.Ordinal)); var line = new List<(double, double)> { (54.05, 22.9), (52.1, 23.4) };
+        w.War.Ticked = Start; var a = s.Supply("baltic", "Baltic", "blue", line, Start); var t = System.Diagnostics.Stopwatch.StartNew(); var all = s.Crossings("red", Start, 24);
+        Console.WriteLine("  the army's roads: " + string.Join(", ", a.Ways.Select(x => x.Km.ToString("0") + " km, " + x.Crossed.Count + " bridges")) + "; first to strike " + string.Join("; ", all.Take(3).Select(c => c.Span.Name + " (" + c.Why + ")")) + ", " + t.ElapsedMilliseconds + " ms");
+        Check(a.Ways.Count == 2 && a.Wait == 0 && all.Count > 2 && all.All(c => !c.Ours && a.Ways.Any(x => x.Crossed.Contains(c.Key))), "the bridges behind an army are known");
+        var big = all.OrderByDescending(c => c.Span.Wide).First(); string said = s.Hit(big.Key, GroundWar.BreakWeight(big.Span.Wide) * 0.4, false, "red", Start, out bool down);
+        Check(!down && w.War.Down.Count == 0 && said == "hit, but it still carries", "too light a strike leaves it standing");
+        w.War.Targets.Add(new KeyValuePair<int, string>(big.Key, "red")); said = s.Hit(big.Key, GroundWar.BreakWeight(big.Span.Wide), false, "red", Start, out down);
+        Check(down && w.War.Targets.Count == 0 && said.StartsWith("down until about ", StringComparison.Ordinal) && w.Said.Count == 1 && w.Said[0].Contains("blue"), "a strike brings it down, and the other side hears of it: " + said + " / " + string.Join(" / ", w.Said));
+        foreach (int n in a.Ways.SelectMany(x => x.Crossed).Distinct().Where(n => roads.Spans[n].Wide >= 2 && n != big.Key)) w.War.Break(n, roads.Spans[n].Wide, 1, "red", false, Start);
+        var b = s.Supply("baltic", "Baltic", "blue", line, Start.AddHours(6)); Console.WriteLine("  with " + w.War.Down.Count + " bridges down " + b.Wait.ToString("0.0") + " hours more, " + Math.Round(100 * Pace.Crossing(b.Wait)) + " % comes through");
+        Check(b.Ways.Count == 2 && b.Wait > 0.5 && Pace.Crossing(b.Wait) > 0.34 && Pace.Crossing(0) == 1, "an army gets less, never nothing");
+        Check(s.Supply("baltic", "Baltic", "blue", line, Start.AddDays(20)).Wait == 0 && !s.Crossings("blue", Start, 24).Any(), "whole again after the repair, and nothing known of an enemy who needs no road");
+        // Another edition of the map: the numbers mean other roads.
+        w.War.Edition = "1/1/1/1"; w.War.Targets.Add(new KeyValuePair<int, string>(3, "blue")); var again = new GroundSim(roads, rails, places, w, w.War); Check(w.War.Down.Count == 0 && w.War.Targets.Count == 0 && w.War.Edition == again.Edition, "numbers of another map are forgotten");
+    }
+
+    private static void Battalions()
+    {
+        var all = Battalion.Read(File.ReadAllText(Path.Combine(folder, "battalions.tsv"))); Sim(out var w); var nations = w.Sides.Keys.ToList();
+        Check(nations.Count == 44 && nations.All(n => Battalion.Of(all, n, false) != null && Battalion.Of(all, n, true) != null), "every nation of the campaign has its battalion: " + string.Join(", ", nations.Where(n => Battalion.Of(all, n, false) == null)));
+        Check(all.All(b => b.Vehicles.Sum(v => v.Count) == 4 && b.Support.Unit.Length > 0), "four vehicles and one in support");
+        Check(Battalion.Of(all, "US", true).Landing && !Battalion.Of(all, "Greece", true).Landing && Battalion.Of(all, "Taiwan", false).Nation == "RoC" && Battalion.Of(all, "Peru", true) == null, "marines where there are any");
+    }
+
     private static void Rules()
     {
         Check(GroundWar.RoadShare(4) == 1 && GroundWar.RoadShare(20) < 0.5 && GroundWar.RoadShare(60) > 0, "a long haul brings less, never nothing");
@@ -136,7 +163,7 @@ internal static class GroundWarTests
         double free = Run((s, way) => { }, out double km1, out string log1);
         int Widest(GroundRoads.Way way) => way.Crossed.OrderByDescending(n => roads.Spans[n].Wide).First();
         void All(GroundSim s, GroundRoads.Way way, DateTime at) { string river = roads.Spans[Widest(way)].River; foreach (var b in roads.Spans.Where(b => b.River == river)) s.War.Break(b.Number, b.Wide, 1, "red", false, at); }
-        double one = Run((s, way) => s.Break(Widest(way), false, 1, "red", Start), out double km2, out _), every = Run((s, way) => All(s, way, Start), out double km3, out _), mended = Run((s, way) => All(s, way, Start.AddDays(-15)), out _, out _);
+        double one = Run((s, way) => s.Break(Widest(way), 1, "red", Start), out double km2, out _), every = Run((s, way) => All(s, way, Start), out double km3, out _), mended = Run((s, way) => All(s, way, Start.AddDays(-15)), out _, out _);
         Console.WriteLine("  convoy " + free + " h over " + km1.ToString("0") + " km; its largest bridge down " + one + " h over " + km2.ToString("0") + " km; every bridge over that river down " + every + " h over " + km3.ToString("0") + " km; after the repair " + mended + " h. " + log1);
         Check(one >= free && km2 > km1, "round a single bridge there is another way"); Check(every > free + 3 && every < free + 40, "bridges that are down slow and do not stop"); Check(mended == free, "after the repair as before");
     }
@@ -169,7 +196,7 @@ internal static class GroundWarTests
     private static void Record()
     {
         var s = Sim(out var w, "record", 3, 3); for (int d = 0; d <= 16; d++) s.Step(Start.AddDays(d));
-        var heard = w.Said.ToList(); s.Break(100, false, 1, "red", Start.AddDays(16)); s.Break(7, true, 1, "blue", Start.AddDays(16));
+        var heard = w.Said.ToList(); s.Break(100, 1, "red", Start.AddDays(16)); s.Break(7 + GroundWar.RailBridges, 1, "blue", Start.AddDays(16)); w.War.Targets.Add(new KeyValuePair<int, string>(12, "blue"));
         string Text(object o) => o is Dictionary<string, object> d ? "{" + string.Join(",", d.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + ":" + Text(p.Value))) + "}" : o is List<object> l ? "[" + string.Join(",", l.Select(Text)) + "]" : Convert.ToString(o, CultureInfo.InvariantCulture);
         var kept = w.War.Save(); var back = GroundWar.Load(kept); Check(back != null && Text(back.Save()) == Text(kept), "the record comes back as it was saved"); Check(w.War.Made > 2, "and there was something in it: " + w.War.Made);
         var pace = new Pace(); pace.Taken["a"] = Start; pace.Broke["b"] = Start; pace.Of("f", "red").Spent = true; Check(Text(Pace.Load(pace.Save()).Save()) == Text(pace.Save()), "the pace's record too");

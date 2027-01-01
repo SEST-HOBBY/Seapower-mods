@@ -22,7 +22,7 @@ internal static class WorldGround
     private const string HarmonyId = "io.github.sest-hobby.ground-war.missions", Feature = "the GCO ground missions";
     private static bool on, stopped;
     internal static bool Running => on && !stopped;
-    internal static string Folder; // the data files; beside the plugin unless a test says otherwise
+    internal static string Folder = Path.Combine(Path.GetDirectoryName(typeof(WorldGround).Assembly.Location) ?? ".", "ground"); // the data files; a test may say otherwise
 
     private static FieldInfo sidesOf, sideId, sideNations, simInvasions, simFronts, map, cellNeighbours, owners, squadrons, squadronSide, squadronBase, airframes, taskForces, moverSide, moverPosition, capturedAt, points, mode, bounds, westOf,
         bId, bName, bSide, bNation, bKind, bLat, bLon, bIncome, bCapacity, bNotObjective, bWeight, bField, fUnit, fHeading, fLat, fLon;
@@ -71,11 +71,11 @@ internal static class WorldGround
     {
         if (DcmAttach.Refusal(a, Feature) is string refused) { Api.Log("GCO ground missions not installed: " + refused); return; }
         Bind(a);
-        Folder ??= Path.Combine(Path.GetDirectoryName(typeof(WorldGround).Assembly.Location) ?? ".", "ground");
         foreach (string f in new[] { "roads.bin", "rail.bin", "places.tsv" }) if (!File.Exists(Path.Combine(Folder, f))) throw new FileNotFoundException("the ground war's data", Path.Combine(Folder, f));
         Api.Hooks(read, typeof(WorldGround), nameof(BeforeRead), null, HarmonyId);
         Api.Postfix(Dcm.Advance, typeof(WorldGround), nameof(AfterAdvance), HarmonyId);
         on = true;
+        BridgeSite.Open(a);
         System.Threading.Tasks.Task.Run(() => { try { _ = Roads; _ = Rails; } catch (Exception) { } }); // read again, and reported, where they are needed
         Api.Log("GCO ground missions installed: troops by road, rail and air to " + Places.Count(p => p.Kind != "base").ToString("#,0") + " real places (F11, Ground)");
     }
@@ -125,7 +125,7 @@ internal static class WorldGround
                 bases.Add(new Place { Base = true, Id = id, Name = (string)bName.GetValue(b), Nation = (string)bNation.GetValue(b), Kind = bKind.GetValue(b).ToString(), Lat = (double)bLat.GetValue(b), Lon = lo > 180 ? lo - 360 : lo, Runway = bKind.GetValue(b).Equals(airBase) ? 2500 : 0, Worth = 7 });
             }
             Refresh(); Lines();
-            Sim = new GroundSim(Roads, Rails, WorldGround.Places, this, War);
+            Sim = new GroundSim(WorldGround.Roads, Rails, WorldGround.Places, this, War);
         }
 
         // Once a day: who is in the war, how strong the garrisons are and where aircraft stand.
@@ -227,7 +227,20 @@ internal static class WorldGround
             if (day != at.Date) { Refresh(); Pay(at); }
             if (at >= lined.AddHours(6) || at < lined) { Lines(); lined = at; }
             Front();
+            Roads(at);
             Sim.Step(at);
+        }
+
+        // One army's roads an hour, each once a day, and again soon after one of its bridges was hit.
+        private void Roads(DateTime at)
+        {
+            if (fronts == null) return;
+            foreach (var (front, name, side, stock, line) in WorldPace.Lines(fronts))
+            {
+                if (Sim.Arteries.TryGetValue(front + "|" + side, out var a) && a.At <= at && a.At > at.AddHours(-24)) continue;
+                stock.Wait = Sim.Supply(front, name, side, line, at).Wait;
+                return;
+            }
         }
 
         // The land war's line goes over places too: whoever holds the ground holds what stands on it.
@@ -270,6 +283,9 @@ internal static class WorldGround
             return t;
         }
     }
+
+    // The one that has been set up for this campaign already; null: none yet.
+    internal static Theatre With(object state) { lock (theatres) return state != null && theatres.TryGetValue(state, out var t) ? t : null; }
 
     // A campaign that has just begun has commanders of both sides who send troops now and then; one that was
     // already under way goes on as it was until the player turns them on (F11, Ground).

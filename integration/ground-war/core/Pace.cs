@@ -52,12 +52,14 @@ internal sealed class Pace
     // comes by lorry from the last ground that was its own from the start: the further, the less.
     internal const double MostDays = 10, StartDays = 7, Brought = 1.6, QuietUse = 0.7, AttackUse = 3, TightDays = 3, HaulKmh = 22, Least = 0.3;
     internal const double SpentDays = 1, AgainDays = 4; // under the first nobody attacks any more until the second is there
-    internal sealed class Stock { internal double Days = StartDays, Share = 1, Use = QuietUse, HaulKm; internal bool Spent; }
+    internal sealed class Stock { internal double Days = StartDays, Share = 1, Use = QuietUse, HaulKm, Wait; internal bool Spent; }
     internal static double Use(double attacking) => QuietUse + AttackUse * Math.Max(0, Math.Min(1, attacking));
-    internal static double In(double share, double haulKm, double waitHours) => Brought * share * GroundWar.RoadShare(haulKm / HaulKmh + waitHours);
+    // waitHours: what bridges that are down on the army's roads cost each lorry. A ferry or a pontoon carries a part of what a bridge does.
+    internal static double Crossing(double waitHours) => Math.Max(0.35, 1 / (1 + Math.Max(0, waitHours) / 12));
+    internal static double In(double share, double haulKm, double waitHours) => Brought * share * GroundWar.RoadShare(haulKm / HaulKmh) * Crossing(waitHours);
     internal static void Step(Stock s, double share, double attacking, double haulKm, double waitHours, double hours)
     {
-        s.Share = share; s.HaulKm = haulKm; s.Use = Use(attacking);
+        s.Share = share; s.HaulKm = haulKm; s.Wait = waitHours; s.Use = Use(attacking);
         s.Days = Math.Max(0, Math.Min(MostDays, s.Days + (In(share, haulKm, waitHours) - s.Use) * hours / 24));
         s.Spent = s.Days < (s.Spent ? AgainDays : SpentDays);
     }
@@ -84,7 +86,7 @@ internal sealed class Pace
         return new Dictionary<string, object>
         {
             ["format"] = Format, ["taken"] = Times(Taken), ["broke"] = Times(Broke), ["ashore"] = Times(Ashore),
-            ["stocks"] = Stocks.ToDictionary(p => p.Key, p => (object)new List<object> { Math.Round(p.Value.Days, 4), Math.Round(p.Value.Share, 4), Math.Round(p.Value.Use, 4), Math.Round(p.Value.HaulKm, 1), p.Value.Spent ? 1.0 : 0.0 })
+            ["stocks"] = Stocks.ToDictionary(p => p.Key, p => (object)new List<object> { Math.Round(p.Value.Days, 4), Math.Round(p.Value.Share, 4), Math.Round(p.Value.Use, 4), Math.Round(p.Value.HaulKm, 1), p.Value.Spent ? 1.0 : 0.0, Math.Round(p.Value.Wait, 2) })
         };
     }
 
@@ -94,7 +96,7 @@ internal sealed class Pace
         var p = new Pace();
         void Times(string key, Dictionary<string, DateTime> into) { foreach (var x in (Dictionary<string, object>)kept[key]) into[x.Key] = DateTime.ParseExact((string)x.Value, "s", CultureInfo.InvariantCulture); }
         Times("taken", p.Taken); Times("broke", p.Broke); Times("ashore", p.Ashore);
-        foreach (var x in (Dictionary<string, object>)kept["stocks"]) { var n = ((List<object>)x.Value).Select(v => Convert.ToDouble(v, CultureInfo.InvariantCulture)).ToArray(); p.Stocks[x.Key] = new Stock { Days = n[0], Share = n[1], Use = n[2], HaulKm = n[3], Spent = n[4] == 1 }; }
+        foreach (var x in (Dictionary<string, object>)kept["stocks"]) { var n = ((List<object>)x.Value).Select(v => Convert.ToDouble(v, CultureInfo.InvariantCulture)).ToArray(); p.Stocks[x.Key] = new Stock { Days = n[0], Share = n[1], Use = n[2], HaulKm = n[3], Spent = n[4] == 1, Wait = n.Length > 5 ? n[5] : 0 }; }
         return p;
     }
 }

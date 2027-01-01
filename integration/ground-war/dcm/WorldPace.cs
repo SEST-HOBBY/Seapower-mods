@@ -39,6 +39,7 @@ internal static class WorldPace
         internal DateTime[] Opened;
         internal double[] CellLat, CellLon; internal string[] CellIds;
         internal double[][] Haul; internal int HaulDay = -1;
+        internal List<(double Lat, double Lon)>[][] Line; // where each army stands against the other, in three places or fewer
         internal DateTime Ticked;
         internal Pace Pace => Record.Pace;
     }
@@ -120,7 +121,7 @@ internal static class WorldPace
         h.CellIds = all.Select(c => (string)cellId.GetValue(c)).ToArray();
         var at = all.Select(c => Dcm.At(cellCentre.GetValue(c))).ToList(); h.CellLat = at.Select(p => p.Lat).ToArray(); h.CellLon = at.Select(p => p.Lon).ToArray();
         h.Factor = h.Sides.Select(s => h.Ids.Select(id => h.Pace.Stocks.TryGetValue(id + "|" + s, out var stock) ? Pace.Factor(stock) : 1).ToArray()).ToArray();
-        h.Haul = h.Sides.Select(s => new double[h.Ids.Count]).ToArray();
+        h.Haul = h.Sides.Select(s => new double[h.Ids.Count]).ToArray(); h.Line = h.Sides.Select(s => new List<(double Lat, double Lon)>[h.Ids.Count]).ToArray();
         h.Opened = new DateTime[h.Ids.Count];
         return h;
     }
@@ -321,12 +322,12 @@ internal static class WorldPace
                         line ??= h.Cells[k].Where(i => touching[i]).ToList();
                         var mine = line.Where(i => held[i] == s).ToList();
                         if (mine.Count == 0) { if (h.Pace.Stocks.TryGetValue(name, out var idle)) { Pace.Step(idle, 1, 0, 0, 0, hours); h.Factor[s][k] = Pace.Factor(idle); } continue; }
-                        if (newDay) h.Haul[s][k] = Haul(h, k, s, mine);
+                        if (newDay) { h.Haul[s][k] = Haul(h, k, s, mine); h.Line[s][k] = (mine.Count < 4 ? mine : new List<int> { mine[mine.Count / 6], mine[mine.Count / 2], mine[mine.Count * 5 / 6] }).Select(i => (h.CellLat[i], h.CellLon[i])).ToList(); }
                         double share = 0; int asked = 0;
                         for (int j = 0; j < mine.Count; j += Math.Max(1, mine.Count / 12)) { share += (double)supplyAt.Invoke(h.Fronts, new object[] { mine[j], s }); asked++; }
                         var stock = h.Pace.Of(h.Ids[k], h.Sides[s]);
                         bool spent = stock.Spent; // an army without supplies holds its ground: what still moves up is not an attack
-                        Pace.Step(stock, share / asked, spent || n == null || n[0] == 0 ? 0 : n[1] / n[0], h.Haul[s][k], 0, hours);
+                        Pace.Step(stock, share / asked, spent || n == null || n[0] == 0 ? 0 : n[1] / n[0], h.Haul[s][k], stock.Wait, hours);
                         h.Factor[s][k] = Pace.Factor(stock);
                         if (stock.Spent != spent && h.Sides[s] == (string)Dcm.Player.GetValue(h.State))
                             Dcm.Tell(h.State, h.Sides[s], keyName.GetValue(h.Keys[k]) + (stock.Spent ? ": our army has used up its supplies and stops attacking until they are made good." : ": our army has supplies for four days again and can attack."), "Supply");
@@ -368,5 +369,13 @@ internal static class WorldPace
     {
         if (!(Of(fronts) is Here h)) yield break;
         for (int k = 0; k < h.Ids.Count; k++) foreach (string s in h.Sides) if (h.Pace.Stocks.TryGetValue(h.Ids[k] + "|" + s, out var stock)) yield return (h.Ids[k], (string)keyName.GetValue(h.Keys[k]), s, stock);
+    }
+
+    // The same armies with the places they stand at, for the roads behind them (GroundBridges.cs).
+    internal static IEnumerable<(string Front, string Name, string Side, Pace.Stock Stock, List<(double Lat, double Lon)> Line)> Lines(object fronts)
+    {
+        if (!(Of(fronts) is Here h)) yield break;
+        for (int k = 0; k < h.Ids.Count; k++) for (int s = 0; s < h.Sides.Length; s++)
+            if (h.Line[s][k] != null && h.Pace.Stocks.TryGetValue(h.Ids[k] + "|" + h.Sides[s], out var stock)) yield return (h.Ids[k], (string)keyName.GetValue(h.Keys[k]), h.Sides[s], stock, h.Line[s][k]);
     }
 }

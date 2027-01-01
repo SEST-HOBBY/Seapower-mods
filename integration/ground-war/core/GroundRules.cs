@@ -61,6 +61,8 @@ internal sealed class GroundWar
     internal readonly List<Mission> Missions = new List<Mission>();
     internal readonly List<Held> Places = new List<Held>();
     internal readonly Dictionary<int, Hit> Down = new Dictionary<int, Hit>();                       // bridges; a railway's from RailBridges on
+    internal readonly List<KeyValuePair<int, string>> Targets = new List<KeyValuePair<int, string>>(); // bridges a side has picked to be struck
+    internal string Edition = "";                                                                   // of the roads whose numbers are used here
     internal readonly Dictionary<string, KeyValuePair<double, DateTime>> Away = new Dictionary<string, KeyValuePair<double, DateTime>>(StringComparer.Ordinal); // by base: battalions gone, and when that was counted
     internal readonly HashSet<string> Founded = new HashSet<string>(StringComparer.Ordinal);       // places that have become bases of the campaign
     internal readonly List<string> Ended = new List<string>();
@@ -124,9 +126,16 @@ internal sealed class GroundWar
         double left = (hit.Until - now).TotalHours / Math.Max(1, (hit.Until - hit.At).TotalHours);
         return WaitAt(wide) * (0.4 + 0.6 * left);
     }
+    // How much warhead weight breaks it, as Dynamic Campaign Mod counts it (an Admiralty strike on a railway junction
+    // needs 200); under Holds of that it still carries.
+    private static readonly double[] Weights = { 0, 120, 240, 480 };
+    internal const double Holds = 0.5; internal const int MostTargets = 6;
+    internal static double BreakWeight(int wide) => Weights[Math.Max(1, Math.Min(3, wide))];
+    internal static double RepairFor(int wide, double share) => RepairDays[Math.Max(1, Math.Min(3, wide))] * Math.Max(0.4, Math.Min(1.5, share));
+    internal static string Day(DateTime t) => t.ToString("d MMM", CultureInfo.InvariantCulture);
     internal void Break(int bridge, int wide, double share, string by, bool rail, DateTime now)
     {
-        double days = RepairDays[Math.Max(1, Math.Min(3, wide))] * Math.Max(0.4, Math.Min(1.5, share));
+        double days = RepairFor(wide, share);
         DateTime until = now.AddDays(days);
         if (Down.TryGetValue(bridge, out var was) && was.Until > now) until = was.Until.AddDays(days * 0.5); // hit again: longer, not for ever
         if (until > now.AddDays(21)) until = now.AddDays(21);
@@ -192,6 +201,7 @@ internal sealed class GroundWar
         }).ToList(),
         ["places"] = Places.Select(h => (object)new Dictionary<string, object> { ["words"] = new List<object> { h.Place, h.Side, h.From, h.How }, ["n"] = Numbers(h.Supply, h.Troops, h.Share, h.Told ? 1 : 0), ["when"] = new List<object> { T(h.Since), T(h.At) } }).ToList(),
         ["down"] = Down.Select(d => (object)new Dictionary<string, object> { ["n"] = Numbers(d.Key, d.Value.Rail ? 1 : 0), ["words"] = new List<object> { d.Value.By ?? "", T(d.Value.At), T(d.Value.Until) } }).ToList(),
+        ["targets"] = Targets.Select(t => (object)new Dictionary<string, object> { ["n"] = Numbers(t.Key), ["words"] = new List<object> { t.Value } }).ToList(), ["edition"] = Edition,
         ["away"] = Away.ToDictionary(a => a.Key, a => (object)new List<object> { Math.Round(a.Value.Key, 3), T(a.Value.Value) })
     };
 
@@ -216,6 +226,8 @@ internal sealed class GroundWar
             g.Places.Add(new Held { Place = w[0], Side = w[1], From = w[2], How = w[3], Supply = n[0], Troops = n[1], Share = n[2], Told = n[3] == 1, Since = t[0], At = t[1] });
         }
         foreach (Dictionary<string, object> k in (List<object>)kept["down"]) { double[] n = Numbers(k, "n"); string[] w = Words(k, "words"); g.Down[(int)n[0]] = new Hit { Rail = n[1] == 1, By = w[0], At = T((object)w[1]), Until = T((object)w[2]) }; }
+        if (kept.TryGetValue("targets", out object targets)) foreach (Dictionary<string, object> k in (List<object>)targets) g.Targets.Add(new KeyValuePair<int, string>((int)Numbers(k, "n")[0], Words(k, "words")[0]));
+        if (kept.TryGetValue("edition", out object edition)) g.Edition = (string)edition;
         foreach (var p in (Dictionary<string, object>)kept["away"]) { var v = (List<object>)p.Value; g.Away[p.Key] = new KeyValuePair<double, DateTime>(Convert.ToDouble(v[0], CultureInfo.InvariantCulture), T(v[1])); }
         return g;
     }

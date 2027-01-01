@@ -20,26 +20,28 @@ internal static class GroundPage
     private static readonly string[] WayWords = { "by road", "by rail, then by road", "dropped from the air", "flown in" };
     private static readonly string[] Sorts = { "any", "airfield", "port", "fuel", "base" };
     private static readonly string[] SortWords = { "any", "airfields", "ports", "fuel", "bases of the campaign" };
-    internal const int MostPlaces = 40, MostMarked = 12;
+    internal const int MostPlaces = 40, MostMarked = 12, MostBridges = 24;
 
     internal static void Add() => WorldOperations.Add(new WorldOperations.Page { Name = "Ground", Signature = Signature, Draw = Page });
 
     // From the map: the page with that place as the goal, from the nearest base that has troops and a way there.
     private static Place wanted, chosen;
+    private static int bridge = -1, asBridge = -1; // the bridge that is looked at, and one clicked on the map
+    internal static void Open(int key) { bridge = asBridge = key; said = null; WorldOperations.Open("Ground"); }
     internal static void Open(Place goal) { if (goal != null) { wanted = goal; said = null; } WorldOperations.Open("Ground"); }
     internal static string Line(GroundSim sim, GroundWar.Mission m, DateTime at) => Head(sim, m).Replace(" | ", ": ") + "\n" + Where(sim, m, at).Replace(" | ", ", ");
 
     private static void Here(object state)
     {
         if (ReferenceEquals(of, state)) return;
-        of = state; from = to = said = asked = null; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
+        of = state; from = to = said = asked = null; if (bridge != asBridge) bridge = asBridge = -1; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
     }
 
     private static string Signature(object state)
     {
         if (!WorldGround.Running || state == null || !(Dcm.Record(state)?.War is GroundWar w)) return "";
         Here(state); DateTime at = Dcm.Time(state);
-        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, said);
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, bridge, w.Targets.Count, said);
     }
 
     private static void Page(CampaignCosts.CostView v, object sim, object state, string side, Action changed)
@@ -159,6 +161,29 @@ internal static class GroundPage
         if (seen.Count > 0) Section("ENEMY TROOPS SEEN");
         foreach (var m in seen) Item(Cap(GroundWar.Count(m.Battalions)) + " | probably for " + (sim.At(m.To)?.Name ?? "one of our places") + " | " + GroundRoads.Km(m.Lat, m.Lon, sim.At(m.To).Lat, sim.At(m.To).Lon).ToString("0") + " km away when last seen");
 
+        Section("BRIDGES TO STRIKE");
+        var marked = war.Targets.Where(x => x.Value == side).Select(x => x.Key).ToList();
+        foreach (int key in marked)
+        {
+            var s = sim.Span(key); if (s == null) continue;
+            Item(BridgeSite.Called(s, GroundSim.OfRail(key)) + " | in the strike menus of your ships and aircraft in reach of it | takes " + GroundWar.BreakWeight(s.Wide).ToString("0") + " of warhead weight");
+        }
+        var worth = Crossings(sim, side, at);
+        if (asBridge >= 0 && sim.Span(asBridge) is GroundRoads.Bridge clicked && !worth.Any(c => c.Key == asBridge)) worth = worth.Prepend(new GroundSim.Crossing { Key = asBridge, Span = clicked, Why = "picked on the map", Ours = sim.SideAt(asBridge) == side }).ToList();
+        if (worth.Count == 0) detail(CostLineKind.Body, "No bridge is known that the enemy needs now. Any other can be picked on the road map: zoom in and click on it.");
+        else
+        {
+            var c = worth.FirstOrDefault(x => x.Key == bridge) ?? worth[0]; bridge = c.Key; string called = BridgeSite.Called(c.Span, GroundSim.OfRail(c.Key));
+            Pick("Bridge", called, step => bridge = Step(worth.Select(x => x.Key).ToList(), bridge, step));
+            Item("Why | " + c.Why + " | " + (c.Ours ? "on our ground" : "on the enemy's ground"));
+            double wait = war.WaitNow(c.Key, c.Span.Wide, at);
+            Item(wait > 0 ? "It is down already, until about " + GroundWar.Day(war.Down[c.Key].Until) + " | a column loses " + Math.Round(wait) + " hours" : "If it goes down | every column loses about " + GroundWar.WaitAt(c.Span.Wide).ToString("0") + " hours there, ours too | repaired in about " + GroundWar.RepairFor(c.Span.Wide, 1).ToString("0") + " days");
+            if (c.Ours) { if (wait <= 0) Do("Our engineers blow it up", "right arrow: at once, and there is no way back", () => { t.Change(() => sim.Break(c.Key, 1, side, at)); return called + " has been blown up."; }); }
+            else if (marked.Contains(c.Key)) Do("Your target", "yes. Right arrow: no longer", () => { t.Change(() => war.Targets.RemoveAll(x => x.Key == c.Key && x.Value == side)); return called + " is no target any more."; });
+            else if (marked.Count >= GroundWar.MostTargets) detail(CostLineKind.Body, GroundWar.MostTargets + " bridges are your targets already.");
+            else Do("Make it a target", "right arrow: it comes into the strike menus", () => { t.Change(() => war.Targets.Add(new KeyValuePair<int, string>(c.Key, side))); return called + " is in the strike menus now: right-click a group or a flight in reach of it, Strike."; });
+        }
+
         var down = war.Down.Where(d => d.Value.Until > at).OrderBy(d => d.Value.Until).ToList();
         if (down.Count > 0) Section("BRIDGES THAT ARE DOWN");
         foreach (var d in down.Take(12))
@@ -169,7 +194,7 @@ internal static class GroundPage
 
         var armies = t.Armies().Where(a => a.Side == side).OrderBy(a => a.Stock.Days).ToList();
         if (armies.Count > 0) Section("SUPPLIES OF OUR ARMIES");
-        foreach (var a in armies.Take(12)) Item(a.Name + " | " + (a.Stock.Days < 1 ? "used up" : "for " + a.Stock.Days.ToString("0") + (Math.Round(a.Stock.Days) == 1 ? " day" : " days")) + (a.Stock.Spent ? " | no attack until more has come" : a.Stock.Use > Pace.QuietUse + 0.5 ? " | attacking" : " | holding"));
+        foreach (var a in armies.Take(12)) Item(a.Name + " | " + (a.Stock.Days < 1 ? "used up" : "for " + a.Stock.Days.ToString("0") + (Math.Round(a.Stock.Days) == 1 ? " day" : " days")) + (a.Stock.Spent ? " | no attack until more has come" : a.Stock.Use > Pace.QuietUse + 0.5 ? " | attacking" : " | holding") + (a.Stock.Wait >= 1 ? " | bridges down behind it: " + Math.Round(100 * Pace.Crossing(a.Stock.Wait)) + " % comes through" : ""));
         if (armies.Count > 0) detail(CostLineKind.Body, "An attack uses up several days' supplies in one. What comes forward gets less the farther an army has gone from its own ground.");
 
         Section("HOW THE GROUND WAR IS PLAYED");
@@ -179,6 +204,15 @@ internal static class GroundPage
         Set("Roads on the campaign map", GroundWar.Maps, war.Map, n => war.Map = n);
         detail(CostLineKind.Body, "A bridge that is hit never stops a column: it finds another way, or waits for a ferry or a pontoon. An army that stands across a road does stop it. A place you take becomes a base of ours, and lives on what reaches it.");
         if (war.Ended.Count > 0) { Section("WHAT HAS HAPPENED"); foreach (string line in war.Ended) Item(line); }
+    }
+
+    // Worked out anew every three hours, or when something has changed.
+    private static string looked; private static List<GroundSim.Crossing> crossings;
+    private static List<GroundSim.Crossing> Crossings(GroundSim sim, string side, DateTime at)
+    {
+        string key = string.Join("|", side, at.Ticks / TimeSpan.TicksPerHour / 3, sim.War.Made, sim.War.Missions.Count(m => m.Seen), sim.War.Places.Count, sim.War.Down.Count, sim.Arteries.Count, sim.World.Seed);
+        if (key != looked) { crossings = sim.Crossings(side, at, MostBridges); looked = key; }
+        return crossings;
     }
 
     private static string Ready(GroundSim sim, Place b, DateTime at) { int n = (int)Math.Floor(sim.Ready(b, at)); return n == 0 ? "nobody" : GroundWar.Count(n); }

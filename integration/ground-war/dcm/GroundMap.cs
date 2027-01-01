@@ -142,7 +142,7 @@ internal static class GroundMap
         int level = t.War.Map == 0 ? -1 : RoadTiles.Level(ppd, t.War.Map == 2);
         var squares = level < 0 ? new List<int>() : RoadTiles.Around(level, lat, lon, high, wide);
         DateTime at = Dcm.Time(t.State);
-        string stand = level + ":" + string.Join(",", squares), moved = at.Ticks / TimeSpan.TicksPerHour + "|" + t.War.Made + "|" + t.War.Missions.Count + "|" + t.War.Down.Count + "|" + t.War.Places.Count + "|" + t.War.Founded.Count;
+        string stand = level + ":" + string.Join(",", squares), moved = at.Ticks / TimeSpan.TicksPerHour + "|" + t.War.Made + "|" + t.War.Missions.Count + "|" + t.War.Down.Count + "|" + t.War.Places.Count + "|" + t.War.Founded.Count + "|" + t.War.Targets.Count;
         bool other = stand != seen;
         if (other)
         {
@@ -205,6 +205,16 @@ internal static class GroundMap
                 Sign(PlaceShape(p), ours ? OursColour : TheirsColour, 9, p.Lat, p.Lon, p.Name + "\n" + Words(p) + (ours ? ", on our side" : ", the enemy's. Click to send troops there."), ours ? null : () => GroundPage.Open(place));
             }
         }
+        // Bridges: the player's targets always, the larger ones from near by. A click looks at one on F11, Ground.
+        void Bridge(int key, bool picked)
+        {
+            var s = t.Sim.Span(key); if (s == null || !In(s.Lat, s.Lon) || war.WaitNow(key, s.Wide, at) > 0) return;
+            Sign(picked ? "M 0 2 L 9 2 M 0 7 L 9 7 M 4.5 -3 L 4.5 12" : "M 0 2 L 9 2 M 0 6 L 9 6", picked ? DownColour : RoadSign, 9, s.Lat, s.Lon, BridgeSite.Called(s, GroundSim.OfRail(key)) + (picked ? "\nYour target: it is in the strike menus." : "\nClick to make it a target."), () => GroundPage.Open(key), picked ? 2f : 1.4f);
+        }
+        var targets = new HashSet<int>(war.Targets.Where(x => x.Value == side).Select(x => x.Key));
+        if (ppd >= RoadTiles.From[0]) foreach (int key in targets) Bridge(key, true);
+        if (ppd >= RoadTiles.From[2] && war.Map > 0)
+            foreach (var s in WorldGround.Roads.Spans.Where(s => s.Wide >= 2 && In(s.Lat, s.Lon) && !targets.Contains(s.Number)).OrderByDescending(s => s.Wide).Take(MostMarks / 2)) Bridge(s.Number, false);
         foreach (var d in war.Down.Where(d => d.Value.Until > at))
         {
             var s = (d.Value.Rail ? WorldGround.Rails : WorldGround.Roads).Spans[d.Key - (d.Value.Rail ? GroundWar.RailBridges : 0)];
@@ -224,7 +234,7 @@ internal static class GroundMap
     private static string PlaceShape(Place p) => p.Kind == "airfield" ? "M 4.5 0 A 4.5 4.5 0 1 0 4.5 9 A 4.5 4.5 0 1 0 4.5 0 Z M 2 7 L 7 2" : p.Kind == "port" ? "M 4.5 0 L 4.5 9 M 2 2.5 L 7 2.5 M 0 5 Q 0.5 9 4.5 9 Q 8.5 9 9 5" : "M 4.5 0 L 8 9 L 1 9 Z";
     private static double Turn(double d) => d > 180 ? d - 360 : d < -180 ? d + 360 : d;
 
-    private static readonly Color OursColour = Color.FromArgb(235, 140, 205, 255), TheirsColour = Color.FromArgb(235, 255, 140, 120), DownColour = Color.FromArgb(255, 255, 80, 70), Under = Color.FromArgb(150, 12, 18, 24);
+    private static readonly Color OursColour = Color.FromArgb(235, 140, 205, 255), TheirsColour = Color.FromArgb(235, 255, 140, 120), DownColour = Color.FromArgb(255, 255, 80, 70), RoadSign = Color.FromArgb(220, 214, 200, 160), Under = Color.FromArgb(150, 12, 18, 24);
 
     private static void Sign(string shape, Color colour, float size, double lat, double lon, string words, Action click, float wide = 1.2f)
     {

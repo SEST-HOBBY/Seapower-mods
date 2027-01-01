@@ -14,6 +14,7 @@ namespace Mno.Ground;
 // Switches in sest_runtime.ini, [Runtime], all 1 when they are missing:
 //   GroundWar=0          the plugin does nothing
 //   GroundPace=0         Dynamic Campaign Mod's own pace, supply and crossings
+//   GroundVehicles=0     Dynamic Campaign Mod's own vehicles in battles ashore
 //   GroundMissions=0     no troops by road, rail and air, no page on F11
 //   GroundMap=0          no roads on the campaign's globe
 [ACPlugin("io.github.sest-hobby.ground-war", "MNO Ground War", Plugin.Version, null, new[] { "io.github.sest-hobby.runtime-fixes" })]
@@ -35,6 +36,7 @@ public sealed class Plugin : IAnchorChainMod
             Assembly game = Api.FindType("SeaPower.ObjectBase").Assembly;
             Api.Log("MNO Ground War " + Version);
             if (Wanted("GroundPace")) WorldPace.Start(game);
+            if (Wanted("GroundVehicles")) WorldBattalions.Start(game);
             if (!Wanted("GroundMissions")) return;
             WorldGround.Start(game);
             GroundPage.Add();
