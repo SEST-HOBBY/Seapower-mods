@@ -319,6 +319,14 @@ TANKERS = {"usaf_stratotanker": {"fuelT": 70}, "uk_a330_mrtt": {"fuelT": 100},
            "wp_il-78": {"fuelT": 60}, "usmc_kc-130j": {"fuelT": 25}}
 
 SUPPLY_REACH_NM = 4000
+# Aster Merchant Shipping (Workshop 3867242907, 31 December 2026) in the world's merchant
+# traffic: one of each kind a sea lane carries, some loaded and some light or in ballast.
+# The bunker and offshore vessels work in harbours and oil fields, not on the lanes.
+ASTER_TRAFFIC = ("civ_box_ulcv400", "civ_box_neopanamax366_medium", "civ_box_postpanamax335",
+                 "civ_box_panamax294_light", "civ_box_feedermax215", "civ_box_feeder160",
+                 "civ_box_feeder135_medium", "civ_tanker_vlcc333", "civ_tanker_vlcc336_ballast",
+                 "civ_tanker_lng298", "civ_tanker_moss300", "civ_tanker_qmax345",
+                 "civ_tanker_qflex315", "civ_supramax", "civ_supramax_ballast")
 
 # The airfield a base's battles are fought on must be one of the game's own:
 # Dynamic Campaign Mod 0.24.2 skips the whole campaign otherwise ("base X has
@@ -1222,12 +1230,18 @@ def nation_units(nations):
                    "Russia": ["wp_mbt_t-72a", "ru_spaa_mt-lb_sosna"],
                    "Japan": ["jsdf_mbt_type74", "jsdf_apc_type73"],
                    "France": ["fr_mbt_leclerc", "fr_ifv_vbci"], "UK": ["uk_mbt_fv4030_4", "uk_ifv_fv510"]},
-        "merchants": {"US": ["civ_ms_sealift_pacific", "civ_ms_c8", "civ_ms_roro_a"],
+        # The container ships, gas carriers and bulk carrier are Aster Merchant Shipping's
+        # (31 December 2026). No crude carrier: at 14 knots it would slow a convoy.
+        "merchants": {"US": ["civ_ms_sealift_pacific", "civ_ms_c8", "civ_ms_roro_a",
+                             "civ_box_postpanamax335", "civ_box_panamax294_medium"],
                       "China": ["civ_ms_bulk", "civ_ms_freighter_a", "civ_aster_vehicle_220_red",
-                                "civ_xinghai_ferry_179_red"],
-                      "Russia": ["civ_ms_amra", "civ_ms_freighter_a"],
-                      "Japan": ["civ_ms_car_carrier_a", "civ_ms_ritina"],
-                      "Australia": ["civ_ms_freighter_a", "civ_ms_bulk"]},
+                                "civ_xinghai_ferry_179_red", "civ_box_neopanamax366",
+                                "civ_tanker_bunker185"],
+                      "Russia": ["civ_ms_amra", "civ_ms_freighter_a", "civ_supramax"],
+                      "Japan": ["civ_ms_car_carrier_a", "civ_ms_ritina", "civ_tanker_lng298",
+                                "civ_tanker_moss300"],
+                      "Australia": ["civ_ms_freighter_a", "civ_ms_bulk", "civ_supramax",
+                                    "civ_tanker_moss289"]},
         "escorts": {"US": "usn_lcs_freedom_suw_late", "China": "plan_type_054a_p5",
                     "Russia": "rfn_ffg_22350_1-4", "Australia": "ran_ffh_anzac",
                     "France": "fr_ffg_lafayette_modernized", "Italy": "ita_ffg_ppa",
@@ -1434,7 +1448,8 @@ def compose():
     merchants = sorted({c for c in civil if bp.unit_type(c) == "Vessel" and not c.startswith("civ_fv")}
                        | {"civ_ms_bulk", "civ_ms_freighter_a", "civ_ms_car_carrier_a",
                           "civ_ms_ritina", "civ_ms_roro_a", "civ_ms_amra",
-                          "civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"})
+                          "civ_aster_vehicle_220_blue", "civ_xinghai_ferry_179_blue"}
+                       | set(ASTER_TRAFFIC))
     fishing = {"China": ["civ_fv_sampan", "civ_fv_fishingboat_c", "civ_fv_sterntrawler_a"],
                "Russia": ["civ_fv_okean", "civ_fv_sterntrawler_b"],
                "Japan": ["civ_fv_fishingboat_a", "civ_fv_sterntrawler_b"],
