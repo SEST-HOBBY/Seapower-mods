@@ -77,6 +77,14 @@ Near-future units that are planned or imagined but fit the present world
 list: 2025 to 2035 is MNO's own setting. Add a pattern to `what_if.units` to
 keep one out.
 
+### Two models of the same class
+
+Where two installed mods model one class and one model is poor, `stand_ins` in
+`force-rules.json` names the better one: it is drawn over the class's years in
+service, and the others are left out while it is installed. So far: Taiwan's
+Kang Ding class (Republic of China Armed Forces' own model instead of Modern
+ROC Navy's two, which are put together on the stock Kidd-class hull).
+
 ## The scenarios
 
 `missions/MNO Generated Forces/`: 22 missions set in 2028, four kinds of

@@ -104,6 +104,28 @@ class Era(unittest.TestCase):
         self.assertEqual(F.years_of(RULES, u, u.variants[1]), (2012, 0))
 
 
+class StandIns(unittest.TestCase):
+    """A class two mods model is drawn as the better model only (owner,
+    1 Jan 2027, on the Kang Ding class in a generated mission)."""
+
+    def test_the_better_kang_ding_is_drawn_for_every_year_of_the_class(self):
+        units = F.census()
+        taiwan = F.side(RULES, "Taiwan")
+        for year in (1998, 2010, 2028, 2035):
+            names = {u.name for u, _ in F.eligible(RULES, units, "Vessel", ["Escort"], taiwan, year) if "kangding" in u.name}
+            self.assertEqual(names, {"roc_ffg_kangding_2016"}, year)
+
+    def test_the_others_come_back_without_it(self):
+        units = [u for u in F.census() if u.name != "roc_ffg_kangding_2016"]
+        names = {u.name for u, _ in F.eligible(RULES, units, "Vessel", ["Escort"], F.side(RULES, "Taiwan"), 2028) if "kangding" in u.name}
+        self.assertEqual(names, {"roc_ffg_kangding_1996", "roc_ffg_kangding_2026"})
+
+    def test_every_name_is_a_captured_unit(self):
+        names = {u.name for u in F.census()}
+        for row in RULES["stand_ins"]:
+            self.assertLessEqual({row["use"], *row["instead_of"]}, names)
+
+
 class WhatIf(unittest.TestCase):
     """A present-day force leaves out the units of an alternate-history mod
     and designs that were never built, whatever years their files give

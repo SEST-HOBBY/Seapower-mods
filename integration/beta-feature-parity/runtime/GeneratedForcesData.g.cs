@@ -11,7 +11,7 @@ internal static class GeneratedForcesData
 {
 	internal const string Format = "mno-force-rules/2";
 
-	internal const string RulesSha256 = "2a886375e08a123dcd869109142c8d5aa48c783bc555bcd976ba9906e225aef6";
+	internal const string RulesSha256 = "232c465235b935f0469be157cf89d223733be8ebda32e915bd1a734ebc3170b8";
 
 	internal static ForceRules Rules()
 	{
@@ -315,6 +315,10 @@ internal static class GeneratedForcesData
 					"wp_yak_44"
 				})
 			},
-			new string[] { "wp_cv_orel*", "rn_ssn_warspite", "rfn_ddg_21956*", "usn_ddg_arleigh_concept", "usn_ffg_oliver_hazard_perry_mlu", "usaf_yf-23_black_widow_ii", "ger_ffg_f126*", "wp_mig-28", "usaf_f-2a*", "ace_f-2a", "yns_*" });
+			new string[] { "wp_cv_orel*", "rn_ssn_warspite", "rfn_ddg_21956*", "usn_ddg_arleigh_concept", "usn_ffg_oliver_hazard_perry_mlu", "usaf_yf-23_black_widow_ii", "ger_ffg_f126*", "wp_mig-28", "usaf_f-2a*", "ace_f-2a", "yns_*" },
+			new ForceStandIn[]
+			{
+				new ForceStandIn("roc_ffg_kangding_2016", new string[] { "roc_ffg_kangding_1996", "roc_ffg_kangding_2026" }, 1996, 2040)
+			});
 	}
 }

@@ -121,6 +121,10 @@ def load_rules(path=RULES_FILE):
     for mod in what_if.get("mods", ()):
         if not str(mod.get("id") or "").isdigit() or not str(mod.get("name") or "").strip():
             raise SystemExit(f"{path}: what_if: a mod needs its Workshop id and its name, got {dict(mod)!r}")
+    for row in data.get("stand_ins", ()):
+        years = row.get("years") or ()
+        if not row.get("use") or not row.get("instead_of") or len(years) != 2 or not 0 < years[0] <= years[1]:
+            raise SystemExit(f"{path}: stand_ins: a row needs use, instead_of and its first and last year, got {dict(row)!r}")
     return data
 
 
@@ -222,7 +226,11 @@ def years_of(rules, unit, variant):
     A hint fills an end the files leave out. A variant with no years at all,
     in a unit whose other variants are dated, takes the span of those (its
     author dated the class and left one name out): the earliest first year,
-    and the latest last year unless one of them is still open."""
+    and the latest last year unless one of them is still open. A unit that
+    stands in for others of its class has the years the rules give the class."""
+    for row in rules.get("stand_ins", ()):
+        if row["use"].lower() == unit.name.lower():
+            return int(row["years"][0]), int(row["years"][1])
     entry, exit_ = variant.entry, variant.exit
     if entry == 0 or exit_ == 0:
         for pattern, first, last in rules["era"]["hints"]:
@@ -272,6 +280,14 @@ def what_if(rules, unit):
     return any(fnmatch.fnmatchcase(name, p.lower()) for p in (rules.get("what_if") or {}).get("units", ()))
 
 
+def replaced(rules, units):
+    """The names (lower case) a draw leaves out because a better model of the
+    same class is installed."""
+    installed = {u.name.lower() for u in units}
+    return {name.lower() for row in rules.get("stand_ins", ()) if row["use"].lower() in installed
+            for name in row["instead_of"]}
+
+
 def side(rules, names):
     """The nation names of a side. `names` is a side of the rules, or nation
     names divided by commas; each nation brings the side it belongs to."""
@@ -301,8 +317,11 @@ def eligible(rules, units, kind, groups, nations, year, loadout="", like=None, w
     chosen = [g for g in (group_named(rules, n) for n in groups) if g]
     wanted = {n.lower() for n in nations}
     factor = float(rules.get("same", {}).get("displacement_factor") or 0)
+    poorer = replaced(rules, units)
     out = []
     for unit in units:
+        if unit.name.lower() in poorer:
+            continue
         if unit.kind != kind or not any(in_group(rules, g, unit) for g in chosen):
             continue
         if not with_what_if and what_if(rules, unit):
@@ -654,7 +673,12 @@ def csharp(rules, units, source=RULES_FILE):
             row = ", ".join(_cs(n) for n in own[start:start + 4])
             lines.append("\t\t\t\t\t" + row + ("," if start + 4 < len(own) else ""))
         lines.append("\t\t\t\t})" + ("," if i + 1 < len(mods) else ""))
-    lines += ["\t\t\t},", f"\t\t\t{_cs_list((rules.get('what_if') or {}).get('units', ()))});", "\t}", "}", ""]
+    lines += ["\t\t\t},", f"\t\t\t{_cs_list((rules.get('what_if') or {}).get('units', ()))},", "\t\t\tnew ForceStandIn[]", "\t\t\t{"]
+    stand_ins = list(rules.get("stand_ins", ()))
+    for i, row in enumerate(stand_ins):
+        lines.append(f"\t\t\t\tnew ForceStandIn({_cs(row['use'])}, {_cs_list(row['instead_of'])}, {int(row['years'][0])}, {int(row['years'][1])})"
+                     + ("," if i + 1 < len(stand_ins) else ""))
+    lines += ["\t\t\t});", "\t}", "}", ""]
     return "\n".join(lines)
 
 

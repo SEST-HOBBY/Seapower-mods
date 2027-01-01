@@ -76,6 +76,17 @@ internal sealed class ForceWhatIfMod
 	}
 }
 
+// A class two mods model: the better model, the units it stands in for, and
+// the years the class is in service.
+internal sealed class ForceStandIn
+{
+	internal readonly string Use;
+	internal readonly string[] InsteadOf;
+	internal readonly int First, Last;
+
+	internal ForceStandIn(string use, string[] insteadOf, int first, int last) { Use = use; InsteadOf = insteadOf; First = first; Last = last; }
+}
+
 internal sealed class ForceSide
 {
 	internal readonly string Name;
@@ -139,6 +150,7 @@ internal sealed class ForceRules
 	internal readonly ForceSide[] Sides;
 	internal readonly ForceWhatIfMod[] WhatIfMods;
 	internal readonly string[] WhatIfUnits;
+	internal readonly ForceStandIn[] StandIns;
 
 	// The name a mod folder gives itself (its _info.ini), asked only for a
 	// folder that is not named by a Workshop id. Replaced in tests.
@@ -147,10 +159,10 @@ internal sealed class ForceRules
 	private readonly Dictionary<string, ForceWhatIfMod> modOfFolder = new Dictionary<string, ForceWhatIfMod>(StringComparer.OrdinalIgnoreCase);
 
 	internal ForceRules(string[] never, ForceGroup[] groups, double sameFactor, string[] kinds, int[] lifeYears, int civilianYears, int undatedFrom, ForceHint[] hints, ForceSide[] sides,
-		ForceWhatIfMod[] whatIfMods, string[] whatIfUnits)
+		ForceWhatIfMod[] whatIfMods, string[] whatIfUnits, ForceStandIn[] standIns)
 	{
 		Never = never; Groups = groups; SameFactor = sameFactor; CivilianYears = civilianYears; UndatedFrom = undatedFrom; Hints = hints; Sides = sides;
-		WhatIfMods = whatIfMods; WhatIfUnits = whatIfUnits;
+		WhatIfMods = whatIfMods; WhatIfUnits = whatIfUnits; StandIns = standIns;
 		for (int i = 0; i < kinds.Length && i < lifeYears.Length; i++)
 		{
 			LifeYears[kinds[i]] = lifeYears[i];
@@ -196,9 +208,11 @@ internal sealed class ForceRules
 
 	// A variant's first and last year: a hint fills an end the files leave
 	// out; a variant with no years in a unit whose others are dated takes
-	// their span (open if any of them is).
+	// their span (open if any of them is). A stand-in has its class's years.
 	internal void YearsOf(ForceUnit unit, ForceVariant variant, out int entry, out int exit)
 	{
+		ForceStandIn standIn = StandIns.FirstOrDefault(s => s.Use.Equals(unit.Name, StringComparison.OrdinalIgnoreCase));
+		if (standIn != null) { entry = standIn.First; exit = standIn.Last; return; }
 		entry = variant.Entry; exit = variant.Exit;
 		if (entry == 0 || exit == 0)
 		{
@@ -287,6 +301,14 @@ internal sealed class ForceRules
 		return string.Empty;
 	}
 
+	// The names a draw leaves out because a better model of the same class is
+	// installed.
+	internal HashSet<string> Replaced(IEnumerable<ForceUnit> units)
+	{
+		HashSet<string> installed = new HashSet<string>(units.Select(u => u.Name), StringComparer.OrdinalIgnoreCase);
+		return new HashSet<string>(StandIns.Where(s => installed.Contains(s.Use)).SelectMany(s => s.InsteadOf), StringComparer.OrdinalIgnoreCase);
+	}
+
 	// The nation names of a side: a side's name or any nation in it brings
 	// the whole side; a name in no side stands for itself.
 	internal List<string> Side(IEnumerable<string> names)
@@ -319,9 +341,11 @@ internal sealed class ForceRules
 		HashSet<string> wanted = new HashSet<string>(request.Nations, StringComparer.OrdinalIgnoreCase);
 		bool air = request.Kind == "Aircraft" || request.Kind == "Helicopter";
 		ForceUnit like = request.Like;
+		HashSet<string> poorer = Replaced(units);
 		List<ForcePick> result = new List<ForcePick>();
 		foreach (ForceUnit unit in units)
 		{
+			if (poorer.Contains(unit.Name)) { continue; }
 			if (!unit.Kind.Equals(request.Kind, StringComparison.OrdinalIgnoreCase) || !chosen.Any(g => InGroup(g, unit))) { continue; }
 			if (!request.WhatIf && WhatIf(unit)) { continue; }
 			if (air && request.Loadout.Length > 0 && !unit.Loadouts.Contains(request.Loadout)) { continue; }
