@@ -359,6 +359,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the enemy has to find the player's ships; F11, Space changes it.
 			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
 			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
+			// SpaceChinaLooks: China's radar satellites, and as many with a
+			// camera (default 24; 12 = as in MNO 1.2.25).
+			if (int.TryParse(Policy.TextOption(lines, "SpaceChinaLooks", "24"), out int china)) SpaceWar.China = china;
 			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
 			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
 			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
