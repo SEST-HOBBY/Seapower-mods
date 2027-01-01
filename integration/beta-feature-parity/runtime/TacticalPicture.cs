@@ -12,6 +12,8 @@ internal sealed class ReachRow
 {
     internal ObjectBase Shooter;
     internal string AmmoId, Weapon = "", Issue = "";
+    // Something that may stop a unit in range from firing, with what to do ("" = nothing).
+    internal string Caution = "";
     internal int Rounds;
     internal double RangeNm, Bearing, MaxNm, Flight = double.NaN;
     internal bool InRange;
@@ -290,10 +292,67 @@ internal static class TacticalPicture
             r.CanFly = StrikeRules.FlyIn(east, north, te, tn, r.FlyNm, r.LeastNm, shooter.getVelocityInKnots(), shooter.Heading.Value, out r.Way) && !double.IsNaN(r.FlyFlight);
             if (r.CanFly && !shooter._unlimitedFuel && !StrikeRules.FuelLasts(r.Way.Nm, FuelNm(shooter))) { r.CanFly = false; r.NoFuel = true; }
         }
-        if (nm < ap._launchRangesInUnity.x * TacticalRules.NmPerUnit) r.Issue = "too close";
-        else if (!r.InRange) r.Issue = e.TerrainRange < e.KinematicRange && nm > e.TerrainRange * TacticalRules.NmPerUnit ? "behind land"
-            : nm <= e.KinematicRange * TacticalRules.NmPerUnit ? "no guidance there" : TacticalRules.Range(nm - max) + " nm short";
+        if (nm < ap._launchRangesInUnity.x * TacticalRules.NmPerUnit) r.Issue = StrikeRules.TooClose;
+        else if (!r.InRange) r.Issue = e.TerrainRange < e.KinematicRange && nm > e.TerrainRange * TacticalRules.NmPerUnit ? StrikeRules.BehindLand
+            : nm <= e.KinematicRange * TacticalRules.NmPerUnit ? StrikeRules.NoGuidance : TacticalRules.Range(nm - max) + StrikeRules.Short;
+        if (shooter.IsAirUnit)
+        {
+            // Too far, and it cannot be sent nearer: the player is told why.
+            if (!r.InRange && !r.CanFly && !r.NoFuel && nm > r.LeastNm && Busy(shooter) is string busy) r.Issue += ", " + busy;
+            Heights(shooter, ammoId, out double ft, out double low, out double high);
+            // A guided bomb's seeker range is a slant range (WeaponSystemHardpoint.CheckMaxRange).
+            bool seeks = ap._type == Ammunition.Type.Bomb && (int)ap._guidanceType != 0 && e.SensorRange > 0 && e.SensorRange < 1e9f;
+            double over = (shooter._geoPosition._height - Math.Max(0, target.Object._geoPosition._height)) * TacticalRules.FeetPerUnit;
+            r.Caution = StrikeRules.Heights(ft, low, high, seeks ? e.SensorRange * TacticalRules.FeetPerUnit : 0, over);
+        }
         return r;
+    }
+
+    // Why an aircraft in the air cannot be sent to a launch point; null if it can.
+    internal static string Busy(ObjectBase u) =>
+        !u.IsAirUnit || !Placed(u) ? null : u.isLanding ? StrikeRules.Landing : Refuelling(u) ? StrikeRules.Refuelling : !u.HasControl || !Routes(u) ? StrikeRules.NoOrders : null;
+
+    // The unit's height over the surface and the heights its weapon can be
+    // released between, in feet (NaN and 0 when not known).
+    internal static void Heights(ObjectBase u, string ammoId, out double now, out double low, out double high)
+    {
+        now = double.NaN; low = high = 0;
+        var ap = u.getAmmunitionByName(ammoId)?._ap;
+        if (ap == null || !u.IsAirUnit) return;
+        now = u.AltitudeOverSurface * TacticalRules.FeetPerUnit;
+        low = ap._launchAltitudesInUnity.x * TacticalRules.FeetPerUnit;
+        high = ap._launchAltitudesInUnity.y * TacticalRules.FeetPerUnit;
+    }
+
+    // What the unit's launcher says about an order it holds for this weapon and
+    // target: the game's own word (WeaponSystem.EngageState), null when no
+    // launcher has taken the order up. One that is getting on with the launch
+    // speaks before one that is held.
+    internal static string Holding(ObjectBase shooter, string ammoId, ObjectBase target)
+    {
+        var systems = shooter.GetWeaponSystemsForAmmunition(ammoId, false);
+        if (systems == null) return null;
+        string held = null;
+        foreach (var w in systems)
+        {
+            if (w == null || !w._executingEngageTask || !ReferenceEquals(w._targetObject, target) || w._ammoForEngage?._ap == null || w._ammoForEngage._ap._ammunitionFileName != ammoId) continue;
+            string state = w._engageState.ToString();
+            if (!StrikeRules.Held(state, false, 0, 0, out _, out _)) return state;
+            held = held ?? state;
+        }
+        return held;
+    }
+
+    // A line in the game's own message log, so that the player hears of it with
+    // the planner's window closed.
+    internal static void Tell(ObjectBase unit, string text)
+    {
+        try
+        {
+            if (Ours(unit)) Globals._mainGameViewModel?.RaiseAlert(unit, "${OwnTrackId} ${Name}: " + BaseAlertRules.Plain(text));
+            else Globals._mainGameViewModel?.RaiseAlert(BaseAlertRules.Plain(text));
+        }
+        catch (Exception error) { Api.LogFailure("strike planner: a message for the log could not be shown", error); }
     }
 
     // An aircraft the player can send somewhere now: flying, not landing, not taking fuel.

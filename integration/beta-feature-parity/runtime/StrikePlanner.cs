@@ -37,6 +37,12 @@ internal static partial class StrikePlanner
         internal string AmmoId, Weapon, Class = "", Issue = "";
         internal int Shots = 1, Rounds, Before, Fired;
         internal double GoneSince = double.NaN;
+        // What may stop it although it is in range; what its launcher says of an
+        // order it holds (the game's word, null = nothing in the way), since
+        // when, and the last such reason in plain words with what to do.
+        internal string Caution = "", Hold, Why = "", Fix = "";
+        internal double HeldFrom = double.NaN, OrderedAt = double.NaN;
+        internal bool Told;             // the game's message log has its failure
         // Flight: the weapon's. Need: all it takes from now, the way to the launch point too.
         internal double Flight = double.NaN, Need = double.NaN, Hit = double.NaN, HeldSince = double.NaN, NextLook, DoneAt = double.NaN, LateBy;
         internal EngageTask Task;
@@ -215,7 +221,8 @@ internal static partial class StrikePlanner
     private static void Take(Leg l, ReachRow r)
     {
         l.InRange = r.InRange; l.CanFly = r.CanFly; l.Way = r.Way; l.Reach = r.FlyNm; l.Range = r.RangeNm; l.Bearing = r.Bearing; l.Rounds = r.Rounds;
-        l.Issue = r.NoFuel ? "not enough fuel to fly there" : r.Issue;
+        l.Issue = r.NoFuel ? StrikeRules.NoFuel : r.Issue;
+        l.Caution = r.Caution ?? "";
         if (r.InRange) { l.Flight = l.Need = r.Flight; }
         else if (r.CanFly) { l.Flight = r.FlyFlight; l.Need = StrikeRules.Need(r.Way.Seconds, r.FlyFlight); }
         else l.Need = double.NaN;
@@ -229,13 +236,14 @@ internal static partial class StrikePlanner
         l.NextLook = Mission + (l.Open ? Math.Max(0.5, Math.Min(LookPause, (Next(l) - Mission) / 4)) : LookPause);
         var v = TacticalPicture.Contact(l.Aim.Object);
         if (v == null) return;
-        if (!TacticalPicture.Ours(l.Shooter)) { l.State = StrikeState.NotFired; l.Issue = "unit lost"; l.Need = double.NaN; l.InRange = l.CanFly = false; return; }
+        if (!TacticalPicture.Ours(l.Shooter)) { l.State = StrikeState.NotFired; l.Issue = StrikeRules.Lost; l.Need = double.NaN; l.InRange = l.CanFly = false; return; }
         var r = TacticalPicture.Placed(l.Shooter) ? TacticalPicture.Shot(l.Shooter, v, l.AmmoId) : null;
         if (r != null) { Take(l, r); return; }
         l.InRange = l.CanFly = false;
         l.Need = double.NaN;
-        if (TacticalPicture.Placed(l.Shooter)) { l.Rounds = 0; l.Issue = "no rounds left"; }
-        else l.Issue = "no longer in the air";
+        l.Caution = "";
+        if (TacticalPicture.Placed(l.Shooter)) { l.Rounds = 0; l.Issue = StrikeRules.NoRounds; }
+        else l.Issue = StrikeRules.Landed;
     }
 
     // ---- The clock.
@@ -265,8 +273,9 @@ internal static partial class StrikePlanner
             if (a.Gone) continue;
             a.Gone = true;
             bool left = false;
-            foreach (var l in legs.Where(l => ReferenceEquals(l.Aim, a))) { Follow(l); if (l.Open) { l.State = StrikeState.NotFired; l.Issue = "target gone"; left = true; } }
+            foreach (var l in legs.Where(l => ReferenceEquals(l.Aim, a))) { Follow(l); if (l.Open) { l.State = StrikeState.NotFired; l.Issue = StrikeRules.TargetGone; l.Told = true; left = true; } }
             Say(a.Name + " is gone from the plot." + (left ? " The orders still to come for it were not given." : ""));
+            if (left && running) TacticalPicture.Tell(null, "Strike planner: " + a.Name + " is gone from the plot. The orders still to come for it were not given.");
             if (running) continue;
             legs.RemoveAll(l => ReferenceEquals(l.Aim, a));
             aims.Remove(a);
@@ -305,6 +314,7 @@ internal static partial class StrikePlanner
             else if (armed && Due()) Launch();
         }
         foreach (var t in trips.ToList()) if (Over(t)) { trips.Remove(t); GoHome(t); }
+        Report();
     }
 
     private static void Advance(Leg l)
@@ -336,7 +346,9 @@ internal static partial class StrikePlanner
         Count(l.Shooter, l.AmmoId);     // what has gone until now belongs to the orders before this one
         l.Before = l.Shooter.getAmmunitionAmountByName(l.AmmoId);
         l.Task = l.Shooter.InsertEngageTask(l.AmmoId, l.Aim.Object, UnityEngine.Vector3.zero, l.Shots, l.Shooter.GetEngagePriority(l.Aim.Object), false, false, false);
-        l.GoneSince = double.NaN;
+        l.GoneSince = l.HeldFrom = double.NaN;
+        l.OrderedAt = Mission;
+        l.Hold = null; l.Why = l.Fix = "";
         l.State = StrikeState.Ordered;
         dirty = true;
     }
@@ -344,9 +356,11 @@ internal static partial class StrikePlanner
     private static void Follow(Leg l)
     {
         if (l.State != StrikeState.Ordered && l.State != StrikeState.Firing) return;
-        if (!TacticalPicture.Alive(l.Shooter)) { l.State = l.Fired > 0 ? StrikeState.Away : StrikeState.NotFired; return; }
+        if (!TacticalPicture.Alive(l.Shooter)) { l.State = l.Fired > 0 ? StrikeState.Away : StrikeState.NotFired; if (l.Fired == 0) l.Issue = StrikeRules.Lost; return; }
         Count(l.Shooter, l.AmmoId);
         bool queued = l.Shooter._currentEngageTasks.Contains(l.Task);
+        if (queued && l.Fired < l.Shots) Listen(l);
+        else if (l.Hold != null) { l.Hold = null; dirty = true; }
         // Seen in the game on 30 December 2026: the order leaves the unit's list
         // when the launch begins, a moment before the round is counted off.
         // "Not fired" is said only when no round has gone some time after that.
@@ -356,7 +370,103 @@ internal static partial class StrikePlanner
             if (double.IsNaN(l.GoneSince)) l.GoneSince = Mission;
             if (Mission - l.GoneSince <= StrikeRules.FireGrace) return;
         }
-        l.State = StrikeRules.After(queued, l.Fired, l.Shots);
+        var after = StrikeRules.After(queued, l.Fired, l.Shots);
+        if (after == StrikeState.NotFired)
+            l.Issue = l.Shooter.getAmmunitionAmountByName(l.AmmoId) <= 0 ? StrikeRules.NoRounds : TacticalPicture.Contact(l.Aim.Object) == null ? StrikeRules.TargetUnseen : l.Why.Length > 0 ? l.Why : StrikeRules.GivenUp;
+        if (after != l.State) dirty = true;
+        l.State = after;
+    }
+
+    // ---- What is wrong (owner, 1 January 2027).
+
+    // What the unit's launcher says about the order it holds: the reason is
+    // kept, so that a line that ends "not fired" can say why.
+    private static void Listen(Leg l)
+    {
+        string state = TacticalPicture.Holding(l.Shooter, l.AmmoId, l.Aim.Object);
+        TacticalPicture.Heights(l.Shooter, l.AmmoId, out _, out double low, out double high);
+        if (state == null || !StrikeRules.Held(state, l.Shooter.IsAirUnit, low, high, out string why, out string fix))
+        {
+            if (l.Hold != null) { l.Hold = null; l.HeldFrom = double.NaN; dirty = true; }
+            return;
+        }
+        if (l.Hold == null) l.HeldFrom = Mission;
+        if (l.Hold != state) dirty = true;
+        l.Hold = state; l.Why = why; l.Fix = fix;
+    }
+
+    // Ordered long ago, and nothing has gone.
+    private static bool Stalled(Leg l) => l.State == StrikeState.Ordered && l.Fired == 0 && Mission - l.OrderedAt > StrikeRules.Stalled;
+
+    // What is wrong with a line and what the player can do, or false. `bad`:
+    // it will not fire or did not; else it may still come right.
+    private static bool Wrong(Leg l, out string what, out string fix, out bool bad)
+    {
+        what = fix = ""; bad = false;
+        bool air = l.Shooter != null && l.Shooter.IsAirUnit;
+        string issue = l.Issue.Length > 0 ? l.Issue : "out of range";
+        switch (l.State)
+        {
+            case StrikeState.Planned:
+                if (!l.Ready) { bad = true; what = issue; fix = StrikeRules.Advice(issue, air); return true; }
+                break;
+            case StrikeState.NotFired: case StrikeState.OutOfRange: case StrikeState.LeftOut:
+                if (l.Issue == StrikeRules.Stopped) return false;
+                bad = true;
+                what = StrikeRules.Text(l.State, 0, l.Fired, l.Shots, 0) + (l.State == StrikeState.OutOfRange && l.Issue.Length == 0 ? "" : ", " + issue);
+                fix = l.Why.Length > 0 && l.Issue == l.Why ? l.Fix : StrikeRules.Advice(issue, air);
+                return true;
+            case StrikeState.Ordered: case StrikeState.Firing:
+                if (Stalled(l))
+                {
+                    bad = true;
+                    what = "ordered " + TacticalRules.Clock(Mission - l.OrderedAt) + " ago and no round has gone" + (l.Hold != null ? ": " + l.Why : "");
+                    fix = l.Hold != null ? l.Fix : "Look at the unit: it may still be closing in or turning, or be busy with another order.";
+                    return true;
+                }
+                if (l.Hold == null || Mission - l.HeldFrom < StrikeRules.HoldShown) return false;
+                what = (l.Fired > 0 ? l.Fired + " of " + l.Shots + " away, then held: " : "ordered, but ") + l.Why; fix = l.Fix;
+                return true;
+            case StrikeState.Away:
+                if (l.Fired >= l.Shots) return false;
+                what = "only " + l.Fired + " of " + l.Shots + " away" + (l.Why.Length > 0 ? ": " + l.Why : ""); fix = l.Why.Length > 0 ? l.Fix : "";
+                return true;
+            default:            // waiting for its time, or flying to its launch point
+                if (trips.Any(t => t.Theirs && ReferenceEquals(t.Unit, l.Shooter))) { what = "on your own course, so the planner steers it no longer"; fix = "It fires only if it is in range when its time comes."; return true; }
+                if (l.Rounds <= 0) { bad = true; what = StrikeRules.NoRounds; fix = StrikeRules.Advice(what, air); return true; }
+                if (!l.InRange && !l.CanFly) { what = issue + " now"; fix = StrikeRules.Advice(issue, air); return true; }
+                if (l.State == StrikeState.Flying && Mission > l.OrderAt + StrikeRules.Lead) { what = "late at its launch point by " + TacticalRules.Clock(Mission - l.OrderAt); fix = "Its rounds will arrive after the others."; return true; }
+                break;
+        }
+        if (l.Caution.Length == 0) return false;
+        what = l.Caution;
+        return true;
+    }
+
+    // The same as one sentence each, the worst first, for the foot of the window.
+    private static List<string> Problems(out bool bad)
+    {
+        var o = new List<string>();
+        var worse = new List<string>();
+        foreach (var l in legs)
+            if (Wrong(l, out string what, out string fix, out bool b)) (b ? worse : o).Add(StrikeRules.Sentence(NameOf(l.Shooter), l.Weapon, what, fix));
+        bad = worse.Count > 0;
+        worse.AddRange(o);
+        return worse;
+    }
+
+    // A line that did not fire, or has held its order for long, goes into the
+    // game's message log once: the window may be closed while the plan runs.
+    private static void Report()
+    {
+        foreach (var l in legs)
+        {
+            if (l.Told) continue;
+            bool failed = l.State == StrikeState.NotFired || l.State == StrikeState.OutOfRange || l.State == StrikeState.LeftOut;
+            if (!failed && !Stalled(l) || !Wrong(l, out string what, out string fix, out _)) continue;
+            l.Told = true;
+            TacticalPicture.Tell(l.Shooter, "Strike on " + l.Aim.Name + ", " + l.Weapon + ": " + what + "." + (fix.Length > 0 ? " " + fix : ""));
+        }
     }
 
     // The rounds of one weapon a unit has fired since the last look, each
@@ -405,7 +515,7 @@ internal static partial class StrikePlanner
         if (running) return;
         if (aims.Count == 0) { Say("Choose a target first."); return; }
         if (legs.Count == 0) { Say("Add at least one of your units."); return; }
-        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.GoneSince = double.NaN; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; }
+        foreach (var l in legs) { l.State = StrikeState.Planned; l.Fired = 0; l.Task = null; l.GoneSince = l.HeldFrom = l.OrderedAt = double.NaN; l.Hold = null; l.Why = l.Fix = ""; l.Told = false; l.HeldSince = l.DoneAt = double.NaN; l.LateBy = 0; }
         if (timing != StrikeStart.Now && setAt > Mission)
         {
             foreach (var l in legs) Look(l);
@@ -424,15 +534,23 @@ internal static partial class StrikePlanner
 
     private static void Launch()
     {
+        bool byClock = armed;       // nobody may be looking: those left out go into the message log
         armed = false;
         foreach (var l in legs) Look(l);
         int ready = legs.Count(l => l.Ready && l.State == StrikeState.Planned);
-        if (ready == 0) { Say("None of these units can take part now: " + (legs[0].Issue.Length > 0 ? legs[0].Issue : "out of range") + "."); return; }
+        var first = legs.FirstOrDefault(l => !l.Ready && l.State == StrikeState.Planned);
+        string why = first != null && Wrong(first, out string what, out string fix, out _) ? StrikeRules.Sentence(NameOf(first.Shooter), first.Weapon, what, fix) : "";
+        if (ready == 0)
+        {
+            Say("None of these units can take part now. " + why);
+            if (byClock) TacticalPicture.Tell(null, "Strike planner: the set time has come and none of the units can take part. " + why);
+            return;
+        }
         Schedule(Mission);
-        foreach (var l in legs) if (l.State == StrikeState.Planned) { l.State = l.Ready ? StrikeState.Waiting : StrikeState.LeftOut; l.Flies = l.Ready && !l.InRange; l.NextLook = 0; }
+        foreach (var l in legs) if (l.State == StrikeState.Planned) { l.State = l.Ready ? StrikeState.Waiting : StrikeState.LeftOut; l.Flies = l.Ready && !l.InRange; l.NextLook = 0; l.Told = !l.Ready && !byClock; }
         running = true;
         nextCheck = 0;
-        Say(ready == legs.Count ? "" : "Started without " + StrikeRules.Count(legs.Count - ready, "unit", "units") + " that cannot take part.");
+        Say(ready == legs.Count ? "" : "Started without " + StrikeRules.Count(legs.Count - ready, "unit", "units") + " that cannot take part. " + why);
     }
 
     // Stop gives no more orders and takes back those of which nothing has fired.
@@ -449,7 +567,7 @@ internal static partial class StrikePlanner
     {
         Follow(l);
         if (l.State == StrikeState.Ordered && l.Task != null && TacticalPicture.Alive(l.Shooter)) l.Shooter.RemoveEngageTask(l.Task);
-        if (l.Open || l.State == StrikeState.Ordered) { l.State = StrikeState.NotFired; l.Issue = "stopped"; }
+        if (l.Open || l.State == StrikeState.Ordered) { l.State = StrikeState.NotFired; l.Issue = StrikeRules.Stopped; }
         if (StrikeRules.Done(l.State) && double.IsNaN(l.DoneAt)) { l.DoneAt = l.State == StrikeState.Away ? Mission : double.NegativeInfinity; Keep(l); }
     }
 

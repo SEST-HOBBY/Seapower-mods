@@ -314,6 +314,12 @@ internal static partial class StrikePlanner
         var near = rows.OrderBy(r => r.RangeNm - r.MaxNm).First();
         row.State = StrikeRules.Reach(n, inRange, canFly, near.NoFuel ? "too little fuel to reach it" : near.Issue);
         row.Tone = inRange > 0 ? StrikeTone.Good : canFly > 0 ? StrikeTone.Warn : StrikeTone.Dim;
+        // What is in the way and what would mend it: on the line's tooltip, and
+        // a unit in range that may still not release says so.
+        string advice = inRange + canFly == 0 ? StrikeRules.Advice(near.NoFuel ? StrikeRules.NoFuel : near.Issue, l.Part == 2) : "";
+        var wary = rows.FirstOrDefault(r => r.InRange && r.Caution.Length > 0);
+        if (wary != null) { row.State += ", check its height"; row.Tone = StrikeTone.Warn; advice = StrikeRules.Sentence(NameOf(wary.Shooter), wary.Weapon, wary.Caution, ""); }
+        if (advice.Length > 0) row.Tip = advice + "\n" + row.Tip;
         row.Faded = inRange + canFly == 0;
         int other = l.Units.Count(u => legs.Any(x => ReferenceEquals(x.Shooter, u) && !ReferenceEquals(x.Aim, aim) && !StrikeRules.Done(x.State)));
         if (other > 0) row.Detail = (n == 1 ? "at another target too" : other + " at another target too") + "; " + row.Detail;
@@ -352,8 +358,10 @@ internal static partial class StrikePlanner
             }
             foreach (var g in groups)
             {
-                // The one furthest from done speaks for the line.
-                var l = g.OrderBy(x => StrikeRules.Done(x.State) ? 1 : 0).ThenBy(x => x.Ready ? 1 : 0).First();
+                // The one with something wrong speaks for the line, else the one furthest from done.
+                var amiss = g.Where(x => Wrong(x, out _, out _, out _)).ToList();
+                var l = g.OrderBy(x => Wrong(x, out _, out _, out bool b) ? b ? 0 : 1 : 2).ThenBy(x => StrikeRules.Done(x.State) ? 1 : 0).ThenBy(x => x.Ready ? 1 : 0).First();
+                bool wrong = Wrong(l, out string what, out string fix, out bool bad);
                 bool can = !running || g.Any(x => x.Open);
                 var row = new StrikeRow { Item = g, Rounds = g.Sum(x => x.Shots).ToString(), Edit = can, Out = can, Fewer = can && g.Count > 1 };
                 row.Name = g.Count > 1 ? g.Count + " x " + l.Class : NameOf(l.Shooter);
@@ -362,9 +370,10 @@ internal static partial class StrikePlanner
                 string state = l.State == StrikeState.Planned ? l.Ready ? armed ? (l.InRange ? "fires in " : "leaves for its launch point in ") + TacticalRules.Clock(Math.Max(0, Next(l) - now)) : l.InRange ? "flight " + TacticalRules.Clock(l.Flight) : "flies " + TacticalRules.Range(l.Way.Nm) + " nm nearer first" : l.Issue.Length > 0 ? l.Issue : "out of range"
                     : (l.State == StrikeState.NotFired || l.State == StrikeState.OutOfRange || l.State == StrikeState.LeftOut) && l.Issue.Length > 0 ? StrikeRules.Text(l.State, 0, fired, shots, 0) + ", " + l.Issue
                     : StrikeRules.Text(l.State, l.OrderAt - now, fired, shots, g.Max(x => x.LateBy));
-                if (trips.Any(t => t.Theirs && ReferenceEquals(t.Unit, l.Shooter)) && l.Open) state += ", on your own course";
+                if (wrong) state = (g.Count > 1 ? amiss.Count + " of " + g.Count + ": " : "") + what + "." + (fix.Length > 0 ? " " + fix : "");
                 row.Detail = l.Weapon + ", " + state;
-                row.Tone = l.State == StrikeState.Away ? StrikeTone.Good : StrikeRules.Done(l.State) ? StrikeTone.Bad : l.State == StrikeState.Planned && !l.Ready ? StrikeTone.Bad : l.InRange || l.State == StrikeState.Ordered || l.State == StrikeState.Firing ? StrikeTone.Dim : StrikeTone.Warn;
+                if (amiss.Count > 0) row.Tip = string.Join("\n", amiss.Take(6).Select(x => { Wrong(x, out string w, out string f, out _); return StrikeRules.Sentence(NameOf(x.Shooter), "", w, f); }));
+                row.Tone = wrong ? bad ? StrikeTone.Bad : StrikeTone.Warn : l.State == StrikeState.Away ? StrikeTone.Good : StrikeRules.Done(l.State) ? StrikeTone.Bad : l.State == StrikeState.Planned && !l.Ready ? StrikeTone.Bad : l.InRange || l.State == StrikeState.Ordered || l.State == StrikeState.Firing ? StrikeTone.Dim : StrikeTone.Warn;
                 if (!double.IsNaN(l.Hit)) row.Bar = StrikeRules.Bar(now, l.State == StrikeState.Flying ? now : l.DepartAt, l.State == StrikeState.Away || l.State == StrikeState.Firing ? now : l.OrderAt, l.Hit, shown);
                 s.Plan.Add(row);
             }
@@ -383,7 +392,13 @@ internal static partial class StrikePlanner
         else if (message.Length > 0) s.Status = message;
         else if (legs.Count == 0) s.Status = aim == null ? "Choose a target." : "Choose who fires at " + aim.Name + ".";
         else s.Status = StrikeRules.Count(total, "round", "rounds") + " at " + StrikeRules.Count(legs.Select(l => l.Aim).Distinct().Count(), "target", "targets") + (!(last > now) ? "" : timed ? ", first order at " + At(first) + ", hit at " + At(soonest) : ", hit in " + TacticalRules.Clock(last - now) + " if started now") + ". Cost " + Cost() + ".";
-        if (legs.Count > 0)
+        var problems = Problems(out bool grave);
+        if (problems.Count > 0 && !early)
+        {
+            s.Note = problems[0] + (problems.Count > 1 ? "  And " + StrikeRules.Count(problems.Count - 1, "more line", "more lines") + " with a problem, marked above." : "");
+            s.NoteTone = grave ? StrikeTone.Bad : StrikeTone.Warn;
+        }
+        else if (legs.Count > 0)
             s.Note = running ? "You can change or take out any line until its order is given."
                 : early ? At(setAt) + " is too soon for a hit: the soonest is " + At(soonest) + "."
                 : able < legs.Count && timed ? StrikeRules.Count(legs.Count - able, "unit", "units") + " cannot take part now, and will be left out if that is still so at the first order."

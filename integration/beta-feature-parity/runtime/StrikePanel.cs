@@ -36,6 +36,7 @@ internal sealed class StrikeScreen
     internal bool Ships = true, Subs = true, Air = true, Deck = true, ReachOnly, InTurn, AtOnce = true, Running, CanClear, Aimed, Added;
     internal StrikeStart Timing;
     internal string UnitsHint = "", PlanHint = "", Apart = "", When = "", Middle = "", End = "", Status = "", Note = "";
+    internal StrikeTone NoteTone = StrikeTone.Dim;      // Warn or Bad when the note names a problem
 }
 
 // The window's content: targets along the top, the player's units on the left,
@@ -66,7 +67,7 @@ internal sealed class StrikePanel
         "<StackPanel VerticalAlignment='Center'><TextBlock Name='Name' FontSize='12' TextTrimming='CharacterEllipsis'" + HighBrush + "/><TextBlock Name='Detail' FontSize='10' TextTrimming='CharacterEllipsis'" + TextBrush + "/></StackPanel>" +
         "<TextBlock Name='State' Grid.Column='1' FontSize='11' Margin='6,0,4,0' VerticalAlignment='Center'" + TextBrush + "/><StackPanel Name='Keys' Grid.Column='2' Orientation='Horizontal' VerticalAlignment='Center'/></Grid>";
     internal const string PlanXaml = "<Grid" + ToolUi.Ns + " MinHeight='40' Margin='3,0,0,1'><Grid.RowDefinitions><RowDefinition Height='Auto'/><RowDefinition Height='Auto'/></Grid.RowDefinitions><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
-        "<StackPanel VerticalAlignment='Center'><TextBlock Name='Name' FontSize='12' TextTrimming='CharacterEllipsis'" + HighBrush + "/><TextBlock Name='Detail' FontSize='10' TextTrimming='CharacterEllipsis'" + TextBrush + "/></StackPanel>" +
+        "<StackPanel VerticalAlignment='Center'><TextBlock Name='Name' FontSize='12' TextTrimming='CharacterEllipsis'" + HighBrush + "/><TextBlock Name='Detail' FontSize='10' TextWrapping='Wrap'" + TextBrush + "/></StackPanel>" +
         "<StackPanel Name='Keys' Grid.Column='1' Orientation='Horizontal' VerticalAlignment='Center'/>" +
         "<Border Name='Track' Grid.Row='1' Grid.ColumnSpan='2' Height='7' Margin='0,1,1,3' Background='{DynamicResource Brush.Window.BackgroundDark}'><Grid Name='Bar'><Grid.ColumnDefinitions><ColumnDefinition Width='0*'/><ColumnDefinition Width='0*'/><ColumnDefinition Width='0*'/><ColumnDefinition Width='1*'/></Grid.ColumnDefinitions></Grid></Border></Grid>";
     internal const string KeyXaml = "<StackPanel" + ToolUi.Ns + " Orientation='Horizontal' Margin='0,2,12,0'><Rectangle Name='Box' Width='8' Height='8' Margin='0,0,4,0' VerticalAlignment='Center'/><TextBlock Name='Text' FontSize='10'" + TextBrush + "/></StackPanel>";
@@ -94,6 +95,7 @@ internal sealed class StrikePanel
     private readonly WrapPanel targets;
     private readonly StackPanel unitPanel, planPanel, legend, apartKeys, whenKeys;
     private readonly TextBlock unitsHint, planHint, middle, end, status, note, apart, when;
+    private StrikeTone noteTone = StrikeTone.Dim;
     private readonly ToggleButton ships, subs, air, deck, reachOnly, added, together, turn, atOnce, now, begin, hit;
     private readonly Button addTarget, clear, go;
     private readonly List<CardView> cards = new List<CardView>();
@@ -204,6 +206,12 @@ internal sealed class StrikePanel
         ToolUi.Set(middle, s.Middle); ToolUi.Set(end, s.End);
         ToolUi.Set(status, s.Status);
         ToolUi.Set(note, s.Note); ToolUi.Show(note, s.Note.Length > 0);
+        if (noteTone != s.NoteTone)
+        {
+            noteTone = s.NoteTone;
+            if (noteTone == StrikeTone.Warn || noteTone == StrikeTone.Bad) note.Foreground = ToolUi.Side(noteTone == StrikeTone.Warn ? ContactSide.Unknown : ContactSide.Hostile);
+            else note.SetResourceReference(TextBlock.ForegroundProperty, "Brush.Foreground.Normal");
+        }
         ToolUi.Set(go, s.Running ? "Stop" : "Start");
         ToolUi.Show(clear, s.CanClear);
     }
