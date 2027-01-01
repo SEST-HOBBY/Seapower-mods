@@ -193,7 +193,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `sam-pack` | SAM Pack | `unit` | fr_vl-mica_tel | Rig Seventeen |
 | `saronic-corsair-asv` | Saronic Corsair ASV | `unit` | usn_asv_saronic_corsair_scout | Paper Trail |
 | `scud-b` | SCUD-B | `unit` | wp_scud_9k72 | Range Week |
-| `sea-lynx` | Sea Lynx | `unit` | ger_sea_lynx_mk88 | Western Passage |
+| `sea-lynx` | Sea Lynx | `unit` | fr_sea_lynx | The Relief Ship |
 | `sea-power-pop-out-windows` | Sea Power Pop-Out Windows | `library` | player interface - the game's windows on a second monitor, run through Anchor Chain; it ships `_info.ini` and a licence, nothing a mission can name | - |
 | `sea-power-topographic-map` | Sea Power Topographic Map | `library` | player interface - land heights and sea depths on the tactical map, run through Anchor Chain; it ships `_info.ini` and a licence, nothing a mission can name | - |
 | `sea-venom-aquilon` | Sea Venom - Aquilon | `external` | a 1950s-60s Aeronavale night fighter no 2028 mission fields; the Clemenceau's 1960 hulls embark it, and RADF's Sea Venom rocket racks draw their mesh from its folder | - |

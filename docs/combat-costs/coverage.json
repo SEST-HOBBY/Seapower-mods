@@ -2118,6 +2118,16 @@
         "CurrentYearCost": "5000",
         "Category": "Pod"
       },
+      "rn_martlet_aa": {
+        "WeaponCosts": "1500000",
+        "CurrentYearCost": "1500000",
+        "Category": "AAM"
+      },
+      "rn_martlet_launcher": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
       "rn_mk30_air": {
         "WeaponCosts": "1500000",
         "CurrentYearCost": "1500000",
@@ -7312,6 +7322,14 @@
         "AircraftCosts": "150000000",
         "CurrentYearCost": "150000000"
       },
+      "fr_lynx_mk2": {
+        "AircraftCosts": "4100000",
+        "CurrentYearCost": "22500000"
+      },
+      "fr_lynx_mk4": {
+        "AircraftCosts": "4100000",
+        "CurrentYearCost": "22500000"
+      },
       "haf_f-16c_b30": {
         "AircraftCosts": "18800000",
         "CurrentYearCost": "60000000"
@@ -7572,9 +7590,17 @@
         "AircraftCosts": "30000000",
         "CurrentYearCost": "30000000"
       },
+      "rn_lynx_has": {
+        "AircraftCosts": "4100000",
+        "CurrentYearCost": "22500000"
+      },
       "rn_sea_harrier": {
         "AircraftCosts": "3000000",
         "CurrentYearCost": "25500000"
+      },
+      "rn_wildcat_hma2": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
       },
       "rnn_uav_skeldar": {
         "AircraftCosts": "2000000",
@@ -16794,6 +16820,88 @@
     },
     {
       "kind": "aircraft",
+      "target": "fr_lynx_mk2",
+      "origin": "completion",
+      "source": "rn_lynx",
+      "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "4100000",
+        "CurrentYearCost": "22500000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "4100000",
+        "current": "22500000",
+        "category": "Aircraft",
+        "source": "rn_lynx",
+        "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "11250000",
+        "current_high": "45000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "fr_lynx_mk4",
+      "origin": "completion",
+      "source": "rn_lynx",
+      "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "4100000",
+        "CurrentYearCost": "22500000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "4100000",
+        "current": "22500000",
+        "category": "Aircraft",
+        "source": "rn_lynx",
+        "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "11250000",
+        "current_high": "45000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "fr_super-etendard",
       "source": "fr_super_etendard",
       "origin": "normalized",
@@ -20145,6 +20253,47 @@
     },
     {
       "kind": "aircraft",
+      "target": "rn_lynx_has",
+      "origin": "completion",
+      "source": "rn_lynx",
+      "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+      "fields": {
+        "AircraftCosts": "4100000",
+        "CurrentYearCost": "22500000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "4100000",
+        "current": "22500000",
+        "category": "Aircraft",
+        "source": "rn_lynx",
+        "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+        "source_id": "tracker",
+        "historical_year": null,
+        "historical_basis": "donor reference year",
+        "confidence": "catalog comparator estimate",
+        "current_low": "11250000",
+        "current_high": "45000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "catalog comparator estimate",
+        "current": "catalog comparator estimate"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
+          "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
       "target": "rn_sea_harrier",
       "origin": "completion",
       "source": "spa_av-8a",
@@ -20177,6 +20326,47 @@
         {
           "title": "Combat Cost Tracker 0.7.1 captured catalog estimates; retain original reference-year basis",
           "url": "https://steamcommunity.com/sharedfiles/filedetails/?id=3807187341"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "rn_wildcat_hma2",
+      "origin": "completion",
+      "source": null,
+      "basis": "medium military helicopter fitted replacement proxy",
+      "fields": {
+        "AircraftCosts": "30000000",
+        "CurrentYearCost": "30000000"
+      },
+      "completion": {
+        "model": "helo",
+        "historical": "30000000",
+        "current": "30000000",
+        "category": "Aircraft",
+        "source": null,
+        "basis": "medium military helicopter fitted replacement proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "15000000",
+        "current_high": "60000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         },
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
@@ -76420,6 +76610,90 @@
     },
     {
       "kind": "weapon",
+      "target": "rn_martlet_aa",
+      "origin": "completion",
+      "source": null,
+      "basis": "modern radar AAM complete-round proxy",
+      "fields": {
+        "WeaponCosts": "1500000",
+        "CurrentYearCost": "1500000",
+        "Category": "AAM"
+      },
+      "completion": {
+        "model": "aam",
+        "historical": "1500000",
+        "current": "1500000",
+        "category": "AAM",
+        "source": null,
+        "basis": "modern radar AAM complete-round proxy",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "750000",
+        "current_high": "3000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
+      "target": "rn_martlet_launcher",
+      "origin": "completion",
+      "source": null,
+      "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+      "fields": {
+        "WeaponCosts": "5000",
+        "CurrentYearCost": "5000",
+        "Category": "Pod"
+      },
+      "completion": {
+        "model": "rack",
+        "historical": "5000",
+        "current": "5000",
+        "category": "Pod",
+        "source": null,
+        "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "2500",
+        "current_high": "10000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "rn_mk30_air",
       "origin": "completion",
       "source": null,
@@ -98384,9 +98658,9 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2779,
-      "historical_known": 2779,
-      "current_known": 2779,
+      "eligible": 2781,
+      "historical_known": 2781,
+      "current_known": 2781,
       "sest_eligible": 194,
       "sest_historical_known": 194,
       "sest_current_known": 194,
@@ -98402,12 +98676,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1108,
-      "historical_known": 1108,
-      "current_known": 1108,
-      "sest_eligible": 81,
-      "sest_historical_known": 81,
-      "sest_current_known": 81,
+      "eligible": 1112,
+      "historical_known": 1112,
+      "current_known": 1112,
+      "sest_eligible": 87,
+      "sest_historical_known": 87,
+      "sest_current_known": 87,
       "unknown": []
     },
     "land": {
@@ -130615,6 +130889,82 @@
       },
       {
         "kind": "weapon",
+        "id": "rn_martlet_aa",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/ammunition/rn_martlet_aa.ini",
+        "category": "AAM",
+        "type": "Missile",
+        "historical": "1500000",
+        "current": "1500000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "modern radar AAM complete-round proxy",
+          "current": "modern radar AAM complete-round proxy"
+        },
+        "completion": {
+          "model": "aam",
+          "historical": "1500000",
+          "current": "1500000",
+          "category": "AAM",
+          "source": null,
+          "basis": "modern radar AAM complete-round proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "750000",
+          "current_high": "3000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "750000",
+        "current_high": "3000000"
+      },
+      {
+        "kind": "weapon",
+        "id": "rn_martlet_launcher",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/ammunition/rn_martlet_launcher.ini",
+        "category": "Pod",
+        "type": "Container",
+        "historical": "5000",
+        "current": "5000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "current": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores"
+        },
+        "completion": {
+          "model": "rack",
+          "historical": "5000",
+          "current": "5000",
+          "category": "Pod",
+          "source": null,
+          "basis": "reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "2500",
+          "current_high": "10000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "2500",
+        "current_high": "10000"
+      },
+      {
+        "kind": "weapon",
         "id": "rn_mk13_1000lb",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/ammunition/rn_mk13_1000lb.ini",
@@ -132276,8 +132626,8 @@
       {
         "kind": "weapon",
         "id": "rnn_tank_685",
-        "owner": "3786522899",
-        "path": "mods-source/3786522899/ammunition/rnn_tank_685.ini",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/ammunition/rnn_tank_685.ini",
         "category": "Fuel tank",
         "type": "Fueltank",
         "historical": "25000",
@@ -214134,8 +214484,8 @@
       {
         "kind": "aircraft",
         "id": "de_sea_lynx_mk88",
-        "owner": "3455931957",
-        "path": "mods-source/3455931957/aircraft/de_sea_lynx_mk88.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/de_sea_lynx_mk88.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -215539,6 +215889,82 @@
       },
       {
         "kind": "aircraft",
+        "id": "fr_lynx_mk2",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/fr_lynx_mk2.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "4100000",
+        "current": "22500000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "4100000",
+          "current": "22500000",
+          "category": "Aircraft",
+          "source": "rn_lynx",
+          "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "11250000",
+          "current_high": "45000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "11250000",
+        "current_high": "45000000"
+      },
+      {
+        "kind": "aircraft",
+        "id": "fr_lynx_mk4",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/fr_lynx_mk4.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "4100000",
+        "current": "22500000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "4100000",
+          "current": "22500000",
+          "category": "Aircraft",
+          "source": "rn_lynx",
+          "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "11250000",
+          "current_high": "45000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "11250000",
+        "current_high": "45000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "fr_m2k-5f",
         "owner": "3758943352",
         "path": "mods-source/3758943352/aircraft/fr_m2k-5f.ini",
@@ -216140,8 +216566,8 @@
       {
         "kind": "aircraft",
         "id": "fr_sea_lynx",
-        "owner": "3455931957",
-        "path": "mods-source/3455931957/aircraft/fr_sea_lynx.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/fr_sea_lynx.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -216164,8 +216590,8 @@
       {
         "kind": "aircraft",
         "id": "fr_sea_lynx_4",
-        "owner": "3455931957",
-        "path": "mods-source/3455931957/aircraft/fr_sea_lynx_4.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/fr_sea_lynx_4.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -219696,8 +220122,8 @@
       {
         "kind": "aircraft",
         "id": "nl_sea_lynx",
-        "owner": "3455931957",
-        "path": "mods-source/3455931957/aircraft/nl_sea_lynx.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/nl_sea_lynx.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -219720,8 +220146,8 @@
       {
         "kind": "aircraft",
         "id": "nl_sea_lynx_D",
-        "owner": "3455931957",
-        "path": "mods-source/3455931957/aircraft/nl_sea_lynx_D.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/nl_sea_lynx_D.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -225257,6 +225683,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "rn_lynx_has",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/rn_lynx_has.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "4100000",
+        "current": "22500000",
+        "field_methods": {
+          "historical": "catalog comparator estimate",
+          "current": "catalog comparator estimate"
+        },
+        "field_sources": {
+          "historical": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+          "current": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "4100000",
+          "current": "22500000",
+          "category": "Aircraft",
+          "source": "rn_lynx",
+          "basis": "design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote",
+          "source_id": "tracker",
+          "historical_year": null,
+          "historical_basis": "donor reference year",
+          "confidence": "catalog comparator estimate",
+          "current_low": "11250000",
+          "current_high": "45000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "donor reference year",
+        "historical_reference_year": null,
+        "current_low": "11250000",
+        "current_high": "45000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "rn_lynx_has2",
         "owner": "3373960386",
         "path": "mods-source/3373960386/aircraft/rn_lynx_has2.ini",
@@ -225282,8 +225746,8 @@
       {
         "kind": "aircraft",
         "id": "rn_lynx_has3",
-        "owner": "3491248180",
-        "path": "mods-source/3491248180/aircraft/rn_lynx_has3.ini",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/rn_lynx_has3.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -225680,8 +226144,8 @@
       {
         "kind": "aircraft",
         "id": "rn_sea_lynx",
-        "owner": "3455931957",
-        "path": "mods-source/3455931957/aircraft/rn_sea_lynx.ini",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/rn_sea_lynx.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -225895,6 +226359,44 @@
       },
       {
         "kind": "aircraft",
+        "id": "rn_wildcat_hma2",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/rn_wildcat_hma2.ini",
+        "category": "Aircraft",
+        "type": "Helicopter",
+        "historical": "30000000",
+        "current": "30000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "medium military helicopter fitted replacement proxy",
+          "current": "medium military helicopter fitted replacement proxy"
+        },
+        "completion": {
+          "model": "helo",
+          "historical": "30000000",
+          "current": "30000000",
+          "category": "Aircraft",
+          "source": null,
+          "basis": "medium military helicopter fitted replacement proxy",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "15000000",
+          "current_high": "60000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "15000000",
+        "current_high": "60000000"
+      },
+      {
+        "kind": "aircraft",
         "id": "rnn_ah-12a",
         "owner": "3786522899",
         "path": "mods-source/3786522899/aircraft/rnn_ah-12a.ini",
@@ -225920,8 +226422,8 @@
       {
         "kind": "aircraft",
         "id": "rnn_sh-14a",
-        "owner": "3786522899",
-        "path": "mods-source/3786522899/aircraft/rnn_sh-14a.ini",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/rnn_sh-14a.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -225944,8 +226446,8 @@
       {
         "kind": "aircraft",
         "id": "rnn_sh-14b",
-        "owner": "3786522899",
-        "path": "mods-source/3786522899/aircraft/rnn_sh-14b.ini",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/rnn_sh-14b.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -225968,8 +226470,8 @@
       {
         "kind": "aircraft",
         "id": "rnn_sh-14c",
-        "owner": "3786522899",
-        "path": "mods-source/3786522899/aircraft/rnn_sh-14c.ini",
+        "owner": "3455931957",
+        "path": "mods-source/3455931957/aircraft/rnn_sh-14c.ini",
         "category": "Aircraft",
         "type": "Helicopter",
         "historical": "4100000",
@@ -263467,9 +263969,9 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1664,
+      "weapon": 1668,
       "vessel": 242,
-      "aircraft": 280,
+      "aircraft": 288,
       "land": 1377
     },
     "known_fields_preserved": 8109,
@@ -263478,9 +263980,9 @@
       "Decoy": 73,
       "Gun": 292,
       "ASM": 463,
-      "AAM": 296,
+      "AAM": 297,
       "Rocket": 47,
-      "Pod": 280,
+      "Pod": 281,
       "SAM": 355,
       "ATGM": 52,
       "Ignore": 32,
@@ -263564,7 +264066,7 @@
       "SSGN": 13,
       "T-AKR": 1,
       "CVH": 1,
-      "Aircraft": 1106,
+      "Aircraft": 1110,
       "Installation": 43,
       "AAA": 22,
       "Radar": 79,

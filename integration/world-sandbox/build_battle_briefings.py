@@ -406,11 +406,19 @@ def render_charts(tiles, jobs):
 
 def unit_ids(campaign):
     """{unit type: nation or None} for every type a battle's own side can
-    field: the purchasable catalogue and the starting forces."""
+    field: the purchasable catalogue, the starting forces, and the types of
+    older versions that a running career may still hold."""
     out = {c["unit"]: c.get("nation") for c in campaign["catalogue"]}
     for force in campaign["forces"]:
         for unit in force["units"]:
             out.setdefault(re.sub(r"\s+x\d+$", "", unit.split(" named ")[0].strip()), None)
+    # A running career may still hold a type under the id an older version
+    # sold (legacy_units.SOLD_BEFORE): its battles keep their photo.
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from legacy_units import SOLD_BEFORE
+    for unit in SOLD_BEFORE:
+        if unit in campaign.get("values", {}):
+            out.setdefault(unit, None)
     return out
 
 

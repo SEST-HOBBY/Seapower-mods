@@ -3093,8 +3093,10 @@ MISSIONS.append(dict(
         # Each flight on a deck whose AircraftSupported names it: Merlin on
         # the Type 45, Wildcat on the Type 23, the Mk88 on Sachsen, the NH90
         # on Van Speijk. The FREMM lists none of them and homed all four.
+        # ASW named since 31 Dec 2026: after Euromod-Sea Lynx's rework the Mk88
+        # stands on the British HMA.8, whose first fit is Empty.
         U("blue", "euromod-german", "ger_sea_lynx_mk88", "helo",
-          name="Sachsen Flight"),
+          name="Sachsen Flight", loadout="ASW"),
         U("blue", "french-helicopter-package", "nl_nh90", "helo",
           name="Van Speijk Flight"),
         U("blue", "eurofighter-typhoon", "raf_ef2000_fgr4_late", "cap",
@@ -3291,6 +3293,8 @@ MISSIONS.append(dict(
         # hers, and the Horizon lists only its NH90.
         U("blue", "euromod-spanish-modern", "ae_lhd_juan_carlos", "group",
           name="SPS Juan Carlos I"),
+        # Since Euromod-Sea Lynx's rework of 31 Dec 2026 this id is MNO's
+        # old-name alias of the mod's fr_lynx_mk2 (legacy_units.py).
         U("blue", "sea-lynx", "fr_sea_lynx", "lift", name="Group Flight",
           alt=2000),
         # The CAP pair is back on the French Air Force mod (3 Oct, evening),

@@ -8,12 +8,12 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
-| weapon | 2779 | 2779 | 2779 |
+| weapon | 2781 | 2781 | 2781 |
 | vessel | 1247 | 1247 | 1247 |
-| aircraft | 1108 | 1108 | 1108 |
+| aircraft | 1112 | 1112 | 1112 |
 | land | 702 | 702 | 702 |
 
-Preserved 8109 pre-existing usable price fields. Filled 3563 missing fields. No acquisition-point field was used as USD.
+Preserved 8109 pre-existing usable price fields. Filled 3575 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -1170,6 +1170,8 @@ Preserved 8109 pre-existing usable price fields. Filled 3563 missing fields. No 
 | `rn_mark24_mod1` | Torpedo | 520000 | 2200000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mark8_mod4` | Torpedo | 12000 | 270000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mark9_mod2` | Torpedo | 12000 | 270000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rn_martlet_aa` | AAM | 1500000 | 1500000 | historical: rough model (modern radar AAM complete-round proxy); current: rough model (modern radar AAM complete-round proxy) | counted |
+| `rn_martlet_launcher` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `rn_mk13_1000lb` | Bomb | 550 | 4000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_mk30_air` | Torpedo | 1500000 | 1500000 | historical: rough model (generic lightweight ASW torpedo replacement proxy); current: rough model (generic lightweight ASW torpedo replacement proxy) | counted |
 | `rn_mk_11` | ASW | 1500 | 9000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4344,6 +4346,8 @@ Preserved 8109 pre-existing usable price fields. Filled 3563 missing fields. No 
 | `fr_f1c` | Aircraft | 5000000 | 25000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_f1e` | Aircraft | 5000000 | 25000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_h700` | Aircraft | 2500000 | 2000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `fr_lynx_mk2` | Aircraft | 4100000 | 22500000 | historical: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote) | counted |
+| `fr_lynx_mk4` | Aircraft | 4100000 | 22500000 | historical: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote) | counted |
 | `fr_m2k-5f` | Aircraft | 35000000 | 55000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_m2kc_rdi` | Aircraft | 23000000 | 40000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `fr_m2kc_rdm` | Aircraft | 23000000 | 40000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4711,6 +4715,7 @@ Preserved 8109 pre-existing usable price fields. Filled 3563 missing fields. No 
 | `rn_canberra` | Aircraft | 950000 | 14000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_frs1` | Aircraft | 12200000 | 49000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_lynx` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rn_lynx_has` | Aircraft | 4100000 | 22500000 | historical: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator rn_lynx; donor reference-year series retained; not a class-specific quote) | counted |
 | `rn_lynx_has2` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_lynx_has3` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_merlin_hm1` | Aircraft | 33500000 | 67500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4737,6 +4742,7 @@ Preserved 8109 pre-existing usable price fields. Filled 3563 missing fields. No 
 | `rn_wessex_has3` | Aircraft | 600000 | 6700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_wessex_hu5` | Aircraft | 600000 | 6700000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rn_wildcat` | Aircraft | 31800000 | 45000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `rn_wildcat_hma2` | Aircraft | 30000000 | 30000000 | historical: rough model (medium military helicopter fitted replacement proxy); current: rough model (medium military helicopter fitted replacement proxy) | counted |
 | `rnn_ah-12a` | Aircraft | 260000 | 2800000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_sh-14a` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `rnn_sh-14b` | Aircraft | 4100000 | 22500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

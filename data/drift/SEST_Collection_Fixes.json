@@ -7,6 +7,10 @@
    "reason": "no mod redefines the sensor any more (was 3491248180); the game's own section loads, no restore needed"
   },
   {
+   "item": "aircraft/de_sea_lynx_mk88.ini",
+   "reason": "3455931957 is no longer the mod the game reads it from"
+  },
+  {
    "item": "ammunition/knm_terne_shell.ini",
    "reason": "no mod ships the stale copy any more (was 3491248180); the game's own loads, no restore needed"
   },

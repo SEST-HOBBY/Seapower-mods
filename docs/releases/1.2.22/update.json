@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "COST-COMPATIBILITY.txt",
-   "sha256": "1ef04ddb2e2040bf996a1fbe4c638f261ad1f2d38bab63db99e8bb67f457f9db"
+   "sha256": "67b80a2984e76267c016f4bc59ad3b7a20cf3df5de43dca91a3f79566a7cb7bd"
   },
   {
    "path": "CREDITS.txt",
@@ -18,8 +18,12 @@
    "sha256": "a475a4375dc41930fe2b8ac011327b318b32bde5d5e9e5548449f43a569dc962"
   },
   {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "dac73e0ba84943734797c2deb471fcf812853b3d14e2f902c7d82fe26587e997"
+  },
+  {
    "path": "Gallery/specs.js",
-   "sha256": "74730384e64502cee07bbdaf51da67ce8f617fdb9cdca531bb1106f613120186"
+   "sha256": "13841c1ee77a3d14b1e46eea78d376791ce482793554124016a3456f312a9691"
   },
   {
    "path": "LOAD-ORDER.txt",
@@ -35,11 +39,87 @@
   },
   {
    "path": "WORLD-CAMPAIGN-READ-ME.txt",
-   "sha256": "c7f3a65fb76fdf607c794f7f5bf648fc6839bdea5746ae716c253e7f55b69cd1"
+   "sha256": "2997d6be760bd7c3a8e20662cc42c03a8f7ef1c1378e314de9c8fbe53ac583af"
   },
   {
    "path": "_info.ini",
    "sha256": "67c47079534536823b18730c366ec90a37041eea879f36feb0ba70883792dbb3"
+  },
+  {
+   "path": "aircraft/de_sea_lynx_mk88.ini",
+   "sha256": "5236a5c7ff446c67cb5a9c2168297e91711f38f62ed277018c087efb66f8f82e"
+  },
+  {
+   "path": "aircraft/de_sea_lynx_mk88_squadrons.ini",
+   "sha256": "946c1644a8884733b3b3e154ffac789a36ccd8ea93d6bb2eda1b2afa92b3ea3e"
+  },
+  {
+   "path": "aircraft/fr_sea_lynx.ini",
+   "sha256": "23ab6b0cdcfa3a03ac8ae28090f8b2b594f7488ecb137d45ce29830f5b662acf"
+  },
+  {
+   "path": "aircraft/fr_sea_lynx_4.ini",
+   "sha256": "663c9c23452773c556d6ce08c7bc797d3c39a7db9af3b28c6a2c7fffcf29a701"
+  },
+  {
+   "path": "aircraft/fr_sea_lynx_4_squadrons.ini",
+   "sha256": "1c0f2aff303efbd3c8f359d3530036d6cd8712839dc3c6b1e0fae7b816d783be"
+  },
+  {
+   "path": "aircraft/fr_sea_lynx_squadrons.ini",
+   "sha256": "130fb96c46d4434379338e7b2eb4b7badbf42f744627a85f06ac0c8ae93ed3c5"
+  },
+  {
+   "path": "aircraft/nl_sea_lynx.ini",
+   "sha256": "67b848d0dc6eba9e257fe495990e61417b45b9948da6ae0adf9f6197d4c10283"
+  },
+  {
+   "path": "aircraft/nl_sea_lynx_D.ini",
+   "sha256": "50c1e413ca4d845e9ee43e7687dc80bc9a7434ab5ddaaa535dca820f44ff54ab"
+  },
+  {
+   "path": "aircraft/nl_sea_lynx_D_squadrons.ini",
+   "sha256": "dbb4d19b2345452589713631507331d571ec5973ae56c9cbf6e6fd788f1aa3aa"
+  },
+  {
+   "path": "aircraft/nl_sea_lynx_squadrons.ini",
+   "sha256": "0eb569d87cdce1ba5f3628ba97f5eaa5820d23e6c9dad0ccb6fb967f1de5e179"
+  },
+  {
+   "path": "aircraft/rn_sea_lynx.ini",
+   "sha256": "06559b17d721362dd52d872a9f1902ab675f10906af8c72b0c8bc43f90727121"
+  },
+  {
+   "path": "aircraft/rn_sea_lynx_squadrons.ini",
+   "sha256": "598626145be1ddfbfb4549672dea8b2e80f9431e253c7007e4ac43b64cff7eec"
+  },
+  {
+   "path": "aircraft_overwrite/de_sea_lynx_mk88_SEST_stat.ini",
+   "sha256": "eb294507a379e0630c35e13177e601ff5f83e47c06023ed18a08b42f22756116"
+  },
+  {
+   "path": "aircraft_overwrite/fr_sea_lynx_4_SEST_stat.ini",
+   "sha256": "7a6eaad21d053e83c991a34ba95229ae9404987c61d5e83916b1c8bc3d6a8ebb"
+  },
+  {
+   "path": "aircraft_overwrite/fr_sea_lynx_SEST_stat.ini",
+   "sha256": "14b31ca02d932df52bc08f1f6536d707d0e3473624cbea179e0472b2c29ff797"
+  },
+  {
+   "path": "aircraft_overwrite/ger_sea_lynx_mk88_SEST_stat.ini",
+   "sha256": "079bcafe9fd5f4844b7e72582b82af49853baf72ea536c8bbad5802d0811b247"
+  },
+  {
+   "path": "aircraft_overwrite/nl_sea_lynx_SEST_stat.ini",
+   "sha256": "98e72c77bae045827b8d82dc99c9c7ecd1f0af5441ace742fa30216427d5aea0"
+  },
+  {
+   "path": "aircraft_overwrite/nl_sea_lynx_d_SEST_stat.ini",
+   "sha256": "c5c595b51099a88d71b679da16e0917054f8be305cf14c3a3f9b7b2cff912b37"
+  },
+  {
+   "path": "aircraft_overwrite/rn_sea_lynx_SEST_stat.ini",
+   "sha256": "f0c24d6097c7cd6c027bc224b5af910d219923b16e3d49154613065cb13898fe"
   },
   {
    "path": "aircraft_overwrite/tuaf_f-4e_SEST_aar.ini",
@@ -79,7 +159,7 @@
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-   "sha256": "ea81321e144aaea0cf33fedf7e61e1cf99c87cf3277607abff06f4e195a6be3f"
+   "sha256": "2cbed0432e26cb5cfa2845e07e0938d8346e7ed5bbbb182d8a79c0ba83856c51"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/land_borders.bin",
@@ -95,15 +175,19 @@
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
-   "sha256": "50cde5358264c7e8e963121acc7291d0720b4fbb7a9f362b929faf1aa51023b0"
+   "sha256": "1319a2d023ca72969107d1f6d22abc70edf0dd13c14460b58404e20e8d89e7f3"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "a0108536bf299e8cfc01c5546bbda603f171ed62cb3482fbe7e77626d5448681"
   },
   {
    "path": "language_en/aircraft_names.ini",
-   "sha256": "f45dd3f85cd4f0fe361625506d0f740d27edcfedf65ef1efefd073097afff70c"
+   "sha256": "2538e84883e92c1297dec23054f2d89a188c9084128a86c7c5c644e72d109bc9"
   },
   {
    "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
-   "sha256": "00e60677d74e9170982cc04056920e47cbddde85c353b71335ad7b23c42e2f73"
+   "sha256": "365482081d16071a05c517bd1bc4fa890f637907ee404aa96fa3e01a8c198d76"
   },
   {
    "path": "plugins/README.txt",
@@ -139,7 +223,7 @@
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
-   "sha256": "25f5d39d3b2d970b69be7741fd5b688e6b97e0c994cb237974e385249f2fc0ad"
+   "sha256": "f95de7b304ac4da775ccf9a480f43282252eee98582152032ff9b0f4a087f44a"
   },
   {
    "path": "systems/sest_aircraft_own_costs.ini",
@@ -159,7 +243,7 @@
   },
   {
    "path": "systems/sest_weapon_costs.ini",
-   "sha256": "55d4d051945d7297db6e4543373fcffe427772884b77043a1b929acc71367505"
+   "sha256": "89f4feba2df2bed9c11a72d0b4c6decdfbeff98a1f69e5b5e0af83720b61912c"
   },
   {
    "path": "systems/sest_weapon_own_costs.ini",
@@ -378,7 +462,9 @@
    "sha256": "48c0ab4ca73b6215ac847b99e330942c75e39ec9f7c85eaf64286c333ed3bca6"
   }
  ],
- "delete": [],
+ "delete": [
+  "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"
+ ],
  "baseline": [
   {
    "path": "COST-COMPATIBILITY.txt",
@@ -391,6 +477,10 @@
   {
    "path": "DISTRIBUTION-SCOPE.txt",
    "sha256": "f3a535b16164fbceec07ccb1f6dfe847156a64cafcfe63dd2ccdfc1304e8bcd1"
+  },
+  {
+   "path": "Gallery/encyclopedia.js",
+   "sha256": "546eb03e696a2a80121f874f8a789fdb42286ab2b7896bad351b2f72ed3971df"
   },
   {
    "path": "Gallery/specs.js",
@@ -415,6 +505,38 @@
   {
    "path": "_info.ini",
    "sha256": "4d6561f52a93d321c809dc2bb0a5dadd1ac2d9280a543d8cf764a8b490e8a1e4"
+  },
+  {
+   "path": "aircraft_overwrite/de_sea_lynx_mk88_SEST_stat.ini",
+   "sha256": "0789a07eac37b6e25ab0d1fb2f3ed7253532a3daa7264846084fcaf21db657fa"
+  },
+  {
+   "path": "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini",
+   "sha256": "f22684d3a0566c829a2fa5850b60145f4af413fa49219f5f0b1224c34c666544"
+  },
+  {
+   "path": "aircraft_overwrite/fr_sea_lynx_4_SEST_stat.ini",
+   "sha256": "46089967c7c3c75bccef5035081ca28a42ad7adc54657eb50ec7a50c61bbf47b"
+  },
+  {
+   "path": "aircraft_overwrite/fr_sea_lynx_SEST_stat.ini",
+   "sha256": "18331aa7a0ce672d2c7effd8733a7c666f4b1e0b13254cee4627d4e8f62a7557"
+  },
+  {
+   "path": "aircraft_overwrite/ger_sea_lynx_mk88_SEST_stat.ini",
+   "sha256": "11b53bf9a09c0e1a68485f14e80b572b5a991670449a00f060e41ceda5c66009"
+  },
+  {
+   "path": "aircraft_overwrite/nl_sea_lynx_SEST_stat.ini",
+   "sha256": "48aa767b3e0287329f1d12bb23a7710ddc757432c91ab8231a5486ed93d294f7"
+  },
+  {
+   "path": "aircraft_overwrite/nl_sea_lynx_d_SEST_stat.ini",
+   "sha256": "a8c63609e31bc090848bf1d0eadf17942c43cc6170d4263978cfd270f84953cd"
+  },
+  {
+   "path": "aircraft_overwrite/rn_sea_lynx_SEST_stat.ini",
+   "sha256": "4da5649bccc36000d8139445ab4b4df1f080bd159e60ef295ea7a3a2ee3b10a5"
   },
   {
    "path": "ammunition_overwrite/anti_ship_missiles_UNREPPool_SEST.ini",
@@ -467,6 +589,10 @@
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
    "sha256": "38e98a5f0ae07bfa7ba4c83841532d91584be8d59b7312df249347d3a27f8ff3"
+  },
+  {
+   "path": "gco_briefing/manifest.json",
+   "sha256": "2e45e0cc4b340a5f707b95b8cddc47f89719341a8d73728e6de7ebca2f75163e"
   },
   {
    "path": "language_en/aircraft_names.ini",

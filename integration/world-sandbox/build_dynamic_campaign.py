@@ -67,7 +67,7 @@ CAMPAIGN_ID = "sest.world_sandbox_2028"
 
 # The unit ids that only old saves name, and the units they are now.
 from legacy_units import (LEGACY_AIRCRAFT_ALIASES, LEGACY_HULL_ALIASES, LEGACY_HULL_SHIPS, SOLD_BEFORE,   # noqa: E402
-                          LEGACY_SQUADRONS)
+                          LEGACY_SQUADRONS, LEGACY_OPERATOR)
 
 
 def renumbered(legacy, variants, names):
@@ -185,8 +185,17 @@ def write_legacy_aircraft_compatibility():
             sys.exit(f"legacy save compatibility: missing name for {current}")
         unit_out.parent.mkdir(parents=True, exist_ok=True)
         unit_out.write_text(f"#!alias aircraft/{current}.ini\n", encoding="utf-8")
-        squadrons, name = counted_round(legacy, bp.read(squadron_source).replace("\r\n", "\n").rstrip() + "\n",
-                                        match.group(1).rstrip() + "\n")
+        squadrons = bp.read(squadron_source).replace("\r\n", "\n").rstrip() + "\n"
+        name = match.group(1).rstrip() + "\n"
+        own = LEGACY_OPERATOR.get(legacy)
+        if own:
+            squadrons = re.sub(r"(?m)^Nation=.*$", f"Nation={own['nation']}", squadrons)
+            squadrons = re.sub(r"(?m)^ServiceDate=.*$", f"ServiceDate={own['years']}", squadrons)
+            name = own["names"]
+            # The airframe's own file may count more squadrons than it writes.
+            blocks = len(re.findall(r"(?m)^\[Squadron\d+\]", squadrons))
+            squadrons = re.sub(r"(?m)^NumberOfSquadrons=\d+", f"NumberOfSquadrons={blocks}", squadrons)
+        squadrons, name = counted_round(legacy, squadrons, name)
         squadrons_out.write_text(squadrons, encoding="utf-8")
         sections.append(f"[{legacy}]\n{name}")
     if sections:

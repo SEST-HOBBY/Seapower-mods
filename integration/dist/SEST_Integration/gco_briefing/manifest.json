@@ -3,8 +3,8 @@
  "campaign": "sest.world_sandbox_2028.regional",
  "note": "Read by SEST.RuntimeFixes (WorldBattleBriefing). Written by integration/world-sandbox/build_battle_briefings.py.",
  "inputs": {
-  "banners": "c47c5521f1670346b4ac56cc834c07ad99e281785f196d98d544e395f6010028",
-  "charts": "e39d40a1d373804a7db146f15e592220f041bb6f1ed651eb58fcf12543c43319"
+  "banners": "734f8e4ecb7ae4d7909e5f4779bffe5afe49442e24f0e164a5761e711933b751",
+  "charts": "96cb939e3d6e187ac2cd461fcbc78d19f1bf85907c96e91e8b8e9e086a5e174b"
  },
  "bannerFile": "banners.bin",
  "bannerPixel": [
@@ -5842,6 +5842,8 @@
   "rn_sea_lynx_mk8": "lynx_hma8",
   "rn_sea_vixen": "sea_vixen",
   "rn_ssbn_vanguard": "vanguard_class",
+  "rn_type23": "type23",
+  "rn_type23_refit": "type23",
   "rn_wildcat": "wildcat",
   "rnn_ddg_zeven": "zeven",
   "rnn_ddg_zeven_mlu": "zeven",
@@ -6345,6 +6347,7 @@
   "wp_ssn_victor3_imp": "red_victor3",
   "wp_su-24m2": "su24",
   "wp_su-24mp": "red_su24mp",
+  "wp_su-24sm3": "su24",
   "wp_su-25": "su25",
   "wp_su-25sm3": "red_su25sm3",
   "wp_su-27": "su27",
@@ -6429,7 +6432,6 @@
   ],
   "Germany": [
    "a400m_luftwaffe",
-   "lynx_mk88a",
    "nh90_germany"
   ],
   "Greece": [

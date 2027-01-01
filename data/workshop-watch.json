@@ -1798,16 +1798,6 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
-  "aircraft/de_sea_lynx_mk88": {
-   "unit": "de_sea_lynx_mk88",
-   "supplier": "3455931957",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "aircraft_overwrite/de_sea_lynx_mk88_SEST_stat.ini",
-    "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"
-   ]
-  },
   "aircraft/dts_saab_ge": {
    "unit": "dts_saab_ge",
    "supplier": "3673250557",
@@ -2075,26 +2065,6 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/fr_sa_342_gazelle_special_forces_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_sea_lynx": {
-   "unit": "fr_sea_lynx",
-   "supplier": "3455931957",
-   "mno_copy": false,
-   "uses": 3,
-   "examples": [
-    "aircraft_overwrite/fr_sea_lynx_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/fr_sea_lynx_4": {
-   "unit": "fr_sea_lynx_4",
-   "supplier": "3455931957",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/fr_sea_lynx_4_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -2542,26 +2512,6 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/nato_e-3a_SEST_aar.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/nl_sea_lynx": {
-   "unit": "nl_sea_lynx",
-   "supplier": "3455931957",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/nl_sea_lynx_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/nl_sea_lynx_d": {
-   "unit": "nl_sea_lynx_D",
-   "supplier": "3455931957",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/nl_sea_lynx_d_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -3382,16 +3332,6 @@
    "uses": 2,
    "examples": [
     "aircraft_overwrite/rn_sea_king_hc4_SEST_stat.ini",
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
-  "aircraft/rn_sea_lynx": {
-   "unit": "rn_sea_lynx",
-   "supplier": "3455931957",
-   "mno_copy": false,
-   "uses": 2,
-   "examples": [
-    "aircraft_overwrite/rn_sea_lynx_SEST_stat.ini",
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -7539,15 +7479,6 @@
     "ammunition_overwrite/rn_sea_skua_SEST_stat.ini"
    ]
   },
-  "ammunition/rn_ssq-904": {
-   "unit": "rn_ssq-904",
-   "supplier": "3629144864",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "aircraft_overwrite/de_sea_lynx_mk88_navy_SEST.ini"
-   ]
-  },
   "ammunition/rok_saam-400k": {
    "unit": "rok_saam-400k",
    "supplier": "3789208859",
@@ -10886,6 +10817,24 @@
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
+   ]
+  },
+  "aircraft/fr_lynx_mk2": {
+   "unit": "fr_lynx_mk2",
+   "supplier": "3455931957",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/fr_lynx_mk4": {
+   "unit": "fr_lynx_mk4",
+   "supplier": "3455931957",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "aircraft/fr_m2k-5f": {
@@ -16247,6 +16196,15 @@
     "vessels_overwrite/rn_lph_ocean_asw_13_CrossDeck_SEST.ini"
    ]
   },
+  "aircraft/rn_lynx_has": {
+   "unit": "rn_lynx_has",
+   "supplier": "3455931957",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/rn_lynx_has2": {
    "unit": "rn_lynx_has2",
    "supplier": "3373960386",
@@ -16258,7 +16216,7 @@
   },
   "aircraft/rn_lynx_has3": {
    "unit": "rn_lynx_has3",
-   "supplier": "3491248180",
+   "supplier": "3455931957",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -16396,6 +16354,15 @@
   "aircraft/rn_wessex_hu5": {
    "unit": "rn_wessex_hu5",
    "supplier": "3373960386",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "aircraft/rn_wildcat_hma2": {
+   "unit": "rn_wildcat_hma2",
+   "supplier": "3455931957",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -16673,7 +16640,7 @@
   },
   "aircraft/rnn_sh-14a": {
    "unit": "rnn_sh-14a",
-   "supplier": "3786522899",
+   "supplier": "3455931957",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -16682,7 +16649,7 @@
   },
   "aircraft/rnn_sh-14b": {
    "unit": "rnn_sh-14b",
-   "supplier": "3786522899",
+   "supplier": "3455931957",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -16691,7 +16658,7 @@
   },
   "aircraft/rnn_sh-14c": {
    "unit": "rnn_sh-14c",
-   "supplier": "3786522899",
+   "supplier": "3455931957",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -22589,8 +22556,8 @@
  },
  "stats": {
   "required_items": 218,
-  "units_named": 3933,
-  "units_from_required_items": 2250,
+  "units_named": 3931,
+  "units_from_required_items": 2247,
   "names_that_are_not_units": 212,
   "suppliers": 196
  },

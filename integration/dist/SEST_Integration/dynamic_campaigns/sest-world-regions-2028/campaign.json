@@ -11508,7 +11508,6 @@
     "ch_kc135": 65,
     "co_a330_mrtt": 100,
     "de_nh90": 68,
-    "de_sea_lynx_mk88": 44,
     "dnk_f-35a": 185,
     "eaf_m2kbm": 75,
     "eaf_m2kem": 75,
@@ -11554,6 +11553,8 @@
     "fr_f1c": 46,
     "fr_f1e": 46,
     "fr_h700": 39,
+    "fr_lynx_mk2": 44,
+    "fr_lynx_mk4": 44,
     "fr_m2kc_rdi": 75,
     "fr_m2kc_rdm": 75,
     "fr_m2kd": 110,
@@ -11576,8 +11577,6 @@
     "fr_sa-321G": 36,
     "fr_sa-321GA": 21,
     "fr_sa_342_gazelle_special_forces": 20,
-    "fr_sea_lynx": 44,
-    "fr_sea_lynx_4": 44,
     "fr_super-etendard": 60,
     "fr_super_etendard": 60,
     "fr_super_etendard_modernise": 60,
@@ -11694,8 +11693,6 @@
     "nato_e-3a": 436,
     "nl_nh90": 68,
     "nl_nh90_tth": 68,
-    "nl_sea_lynx": 44,
-    "nl_sea_lynx_D": 44,
     "nld_f-35a": 185,
     "nor_f-35a": 185,
     "paf_j-7PG": 30,
@@ -11881,6 +11878,7 @@
     "rn_buccaneer_s2b": 60,
     "rn_canberra": 47,
     "rn_frs1": 46,
+    "rn_lynx_has": 44,
     "rn_lynx_has2": 44,
     "rn_lynx_has3": 44,
     "rn_merlin_hm1": 74,
@@ -11897,7 +11895,6 @@
     "rn_sea_king_has5": 42,
     "rn_sea_king_has6": 42,
     "rn_sea_king_hc4": 25,
-    "rn_sea_lynx": 44,
     "rn_sea_lynx_has3": 44,
     "rn_sea_lynx_mk8": 44,
     "rn_sea_vixen": 30,
@@ -11906,6 +11903,7 @@
     "rn_wessex_has3": 25,
     "rn_wessex_hu5": 15,
     "rn_wildcat": 61,
+    "rn_wildcat_hma2": 51,
     "rnn_ah-12a": 20,
     "rnn_sh-14a": 62,
     "rnn_sh-14b": 44,
@@ -13153,6 +13151,12 @@
     "rn_type23_refit": 154,
     "rn_lynx": 44,
     "wp_su-24sm3": 85,
+    "de_sea_lynx_mk88": 44,
+    "fr_sea_lynx": 44,
+    "fr_sea_lynx_4": 44,
+    "nl_sea_lynx": 44,
+    "nl_sea_lynx_D": 44,
+    "rn_sea_lynx": 44,
     "alg_su-35": 145,
     "alg_su-30mka": 125,
     "alg_su-57e": 185
@@ -17698,6 +17702,20 @@
       "aircraft": true
     },
     {
+      "unit": "fr_lynx_mk2",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "fr_lynx_mk4",
+      "side": "blue",
+      "nation": "France",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "fr_m2k-5f",
       "side": "blue",
       "nation": "France",
@@ -17853,20 +17871,6 @@
     },
     {
       "unit": "fr_sa_342_gazelle_special_forces",
-      "side": "blue",
-      "nation": "France",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "fr_sea_lynx",
-      "side": "blue",
-      "nation": "France",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "fr_sea_lynx_4",
       "side": "blue",
       "nation": "France",
       "tier": 0,
@@ -18735,6 +18739,13 @@
       "aircraft": true
     },
     {
+      "unit": "rn_lynx_has",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
       "unit": "rn_lynx_has2",
       "side": "blue",
       "nation": "UK",
@@ -18854,13 +18865,6 @@
       "aircraft": true
     },
     {
-      "unit": "rn_sea_lynx",
-      "side": "blue",
-      "nation": "UK",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "rn_sea_lynx_has3",
       "side": "blue",
       "nation": "UK",
@@ -18911,6 +18915,13 @@
     },
     {
       "unit": "rn_wildcat",
+      "side": "blue",
+      "nation": "UK",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "rn_wildcat_hma2",
       "side": "blue",
       "nation": "UK",
       "tier": 0,
@@ -19680,13 +19691,6 @@
       "aircraft": true
     },
     {
-      "unit": "de_sea_lynx_mk88",
-      "side": "blue",
-      "nation": "Germany",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
       "unit": "eu_ef2000_fgr4",
       "side": "blue",
       "nation": "Germany",
@@ -19976,20 +19980,6 @@
     },
     {
       "unit": "nl_nh90_tth",
-      "side": "blue",
-      "nation": "Netherlands",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "nl_sea_lynx",
-      "side": "blue",
-      "nation": "Netherlands",
-      "tier": 0,
-      "aircraft": true
-    },
-    {
-      "unit": "nl_sea_lynx_D",
       "side": "blue",
       "nation": "Netherlands",
       "tier": 0,
