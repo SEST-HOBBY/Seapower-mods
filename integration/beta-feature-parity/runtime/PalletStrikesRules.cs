@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace Sest.RuntimeFixes;
 
@@ -16,6 +18,27 @@ internal sealed class PalletBox
     internal double Knots;
     // Seconds from the drop until the last round has left the box and flies.
     internal double Release;
+    // Each missile in the order it leaves, and how the box looks on its way down.
+    internal List<Drop> Drops = new List<Drop>();
+    internal List<Look> Looks = new List<Look>();
+
+    // Seconds after the drop, seconds it then falls without its engine, and its
+    // place in the hanging box (metres: right, up, ahead).
+    internal struct Drop { internal double At, Fall; internal float X, Y, Z; }
+    // From when the box shows which part of its model, turned by these degrees.
+    internal struct Look { internal double From; internal string Mesh; internal float X, Y, Z; }
+
+    // How many missiles have to be out this many seconds after the drop.
+    internal int Due(double seconds) => Drops.Count(d => d.At <= seconds);
+
+    // Which of these targets the next missile takes: the one with the fewest
+    // missiles so far; among equals the first, which is the one aimed at.
+    internal static int Next(IList<int> sent)
+    {
+        int best = -1;
+        for (int i = 0; i < sent.Count; i++) if (best < 0 || sent[i] < sent[best]) best = i;
+        return best;
+    }
 
     // value(section, key): the file's text for a key, null or "" when absent.
     // Null when the file is not a box.
@@ -28,6 +51,7 @@ internal sealed class PalletBox
         string round = null;
         int count = 0;
         double release = 0;
+        var drops = new List<Drop>();
         for (int i = 1; i <= launchers; i++)
         {
             string ammo = Clean(value("Models", "Submunition" + i + "Ammunition"));
@@ -35,9 +59,37 @@ internal sealed class PalletBox
             if (ammo.Length == 0 || n < 1 || (round != null && round != ammo)) return null;
             round = ammo;
             count += n;
-            release = Math.Max(release, Number(value("Models", "Submunition" + i + "Time")) + (n - 1) * Number(value("Models", "Submunition" + i + "Interval")) + Number(value("Models", "Submunition" + i + "InitialDrop")));
+            double from = Number(value("Models", "Submunition" + i + "Time")), apart = Number(value("Models", "Submunition" + i + "Interval")), fall = Number(value("Models", "Submunition" + i + "InitialDrop"));
+            release = Math.Max(release, from + (n - 1) * apart + fall);
+            float[] place = Three(value("Models", "Submunition" + i + "Position")), step = Three(value("Models", "Submunition" + i + "Spacing"));
+            for (int k = 0; k < n && k < 100; k++) drops.Add(new Drop { At = from + k * apart, Fall = fall, X = place[0] + k * step[0], Y = place[1] + k * step[1], Z = place[2] + k * step[2] });
         }
-        return new PalletBox { Round = round, Count = count, Knots = knots, Release = release };
+        return new PalletBox { Round = round, Count = count, Knots = knots, Release = release, Drops = drops.OrderBy(d => d.At).ToList(), Looks = Parts(value) };
+    }
+
+    // The stages that draw a part of the model of their own; those that only
+    // move the packed box about are left out, and it stays as it was loaded.
+    private static List<Look> Parts(Func<string, string, string> value)
+    {
+        var o = new List<Look>();
+        string empty = Clean(value("Models", "ResourcesMesh"));
+        int stages = (int)Number(value("Models", "NumberOfStages"));
+        double from = 0;
+        for (int i = 1; i <= stages && i <= 50; i++)
+        {
+            string mesh = Clean(value("Models", "Stage" + i + "Mesh"));
+            if (mesh.Length > 0 && mesh != empty) { float[] turn = Three(value("Models", "Stage" + i + "MeshRotation")); o.Add(new Look { From = from, Mesh = mesh, X = turn[0], Y = turn[1], Z = turn[2] }); }
+            from = Number(value("Models", "Stage" + i + "SeparationTime"));
+        }
+        return o;
+    }
+
+    private static float[] Three(string text)
+    {
+        var parts = Clean(text).Split(',');
+        var o = new float[3];
+        for (int i = 0; i < 3 && i < parts.Length; i++) o[i] = (float)Number(parts[i]);
+        return o;
     }
 
     // The round's own speed in knots, from its file; 0 when not known.

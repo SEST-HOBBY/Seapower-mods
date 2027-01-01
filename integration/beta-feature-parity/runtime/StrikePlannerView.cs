@@ -371,7 +371,8 @@ internal static partial class StrikePlanner
                     : (l.State == StrikeState.NotFired || l.State == StrikeState.OutOfRange || l.State == StrikeState.LeftOut) && l.Issue.Length > 0 ? StrikeRules.Text(l.State, 0, fired, shots, 0) + ", " + l.Issue
                     : StrikeRules.Text(l.State, l.OrderAt - now, fired, shots, g.Max(x => x.LateBy));
                 if (wrong) state = (g.Count > 1 ? amiss.Count + " of " + g.Count + ": " : "") + what + "." + (fix.Length > 0 ? " " + fix : "");
-                row.Detail = l.Weapon + ", " + state;
+                int shared = PalletRelease.On && PalletRelease.Share && l.State == StrikeState.Planned && PalletRelease.Kind(l.AmmoId) != null ? aims.Count(x => !x.Gone) : 0;
+                row.Detail = l.Weapon + (shared > 1 ? " shared over the " + shared + " targets" : "") + ", " + state;
                 if (amiss.Count > 0) row.Tip = string.Join("\n", amiss.Take(6).Select(x => { Wrong(x, out string w, out string f, out _); return StrikeRules.Sentence(NameOf(x.Shooter), "", w, f); }));
                 row.Tone = wrong ? bad ? StrikeTone.Bad : StrikeTone.Warn : l.State == StrikeState.Away ? StrikeTone.Good : StrikeRules.Done(l.State) ? StrikeTone.Bad : l.State == StrikeState.Planned && !l.Ready ? StrikeTone.Bad : l.InRange || l.State == StrikeState.Ordered || l.State == StrikeState.Firing ? StrikeTone.Dim : StrikeTone.Warn;
                 if (!double.IsNaN(l.Hit)) row.Bar = StrikeRules.Bar(now, l.State == StrikeState.Flying ? now : l.DepartAt, l.State == StrikeState.Away || l.State == StrikeState.Firing ? now : l.OrderAt, l.Hit, shown);

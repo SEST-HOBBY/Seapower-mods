@@ -19,7 +19,7 @@ using Sest.RuntimeFixes;
 static class MnoToolsTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
-    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "StrikePanel", "StrikeMenu", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "SalvoSelect", "CostNames", "CostBoard" };
+    static readonly string[] New = { "MnoWindow", "ToolUi", "TacticalPicture", "ContactsWindow", "StrikePlanner", "StrikePanel", "StrikeMenu", "MapTools", "RangeMenu", "MnoTools", "AircraftGrouping", "SalvoSelect", "PalletRelease", "CostNames", "CostBoard" };
     static int checks;
     static void Check(bool ok, string why) { checks++; if (!ok) throw new Exception("FAILED: " + why); }
     static void Near(double a, double b, double by, string why) => Check(Math.Abs(a - b) <= by, why + ": " + a + " is not " + b);
@@ -283,12 +283,12 @@ static class MnoToolsTests
         Check(c != null && c.Ctrl && !c.Shift && c.Key == "F6" && MnoToolsRules.Text(c) == "Ctrl+F6", "a key");
         foreach (string bad in new[] { "none", "", "Ctrl+", "F6+F7", null }) Check(MnoToolsRules.Parse(bad, Key) == null, "no key: " + bad);
         Check(MnoToolsRules.Hint(null, null) == null && MnoToolsRules.Hint("A", "B") == "MNO: A opens the contacts window, B the strike planner.", "hint");
-        foreach (string line in new[] { "ContactsWindow=1", "ContactsWindowKey=Ctrl+F6", "StrikePlanner=1", "StrikePlannerKey=Ctrl+F8", "MapTools=1", "AircraftGrouping=1", "AircraftGroupingPixels=110", "SalvoSelect=1" }) Check(ini.Contains(line), "sest_runtime.ini holds " + line);
+        foreach (string line in new[] { "ContactsWindow=1", "ContactsWindowKey=Ctrl+F6", "StrikePlanner=1", "StrikePlannerKey=Ctrl+F8", "MapTools=1", "AircraftGrouping=1", "AircraftGroupingPixels=110", "SalvoSelect=1", "PalletRelease=1", "PalletTargets=1" }) Check(ini.Contains(line), "sest_runtime.ini holds " + line);
     }
 
     static void Hooks(Assembly rt, Assembly game)
     {
-        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu", "StrikeMenu", "SalvoSelect" })
+        foreach (string name in new[] { "MnoTools", "MapTools", "RangeMenu", "StrikeMenu", "SalvoSelect", "PalletRelease" })
         {
             var type = rt.GetType("Sest.RuntimeFixes." + name, true);
             var plan = (Array)type.GetMethod("Plan", All).Invoke(null, new object[] { game });
