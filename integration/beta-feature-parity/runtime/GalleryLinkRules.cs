@@ -19,6 +19,34 @@ internal static class GalleryLinkRules
     // Spaces, brackets and letters outside English in the folder's name are escaped.
     internal static string Address(string page) => new Uri(page).AbsoluteUri;
 
+    // How the browser is started. Steam counts every program the game starts,
+    // and all that those start, as the game: a browser opened by the game keeps
+    // Sea Power "Running" in Steam until the browser is closed, when it was not
+    // open before (owner, 1 Jan 2027: "Steam is having trouble closing seapower").
+    // Handed to Windows' own shell instead, the browser is the shell's program
+    // and not the game's. Off Windows (Proton sets these for the game) there is
+    // no such shell, and the game opens the page as before.
+    internal static bool OutsideGame(string option, bool windows, Func<string, string> environment) =>
+        option == "1" && windows && !InCompatibilityLayer(environment);
+
+    internal static bool InCompatibilityLayer(Func<string, string> environment)
+    {
+        foreach (string name in new[] { "WINEPREFIX", "WINELOADER", "STEAM_COMPAT_DATA_PATH" })
+            if (!string.IsNullOrEmpty(environment(name))) return true;
+        return false;
+    }
+
+    // The shell's program and what it is given: the page's path, in quotes (a
+    // Windows path has none of its own). An address would open a folder window.
+    internal static string Shell(string windowsFolder) => Path.Combine(windowsFolder, "explorer.exe");
+
+    internal static string ShellArguments(string page) => "\"" + page + "\"";
+
+    internal static string Opened(bool broughtUp, bool outside) =>
+        "gallery opened: " + (broughtUp ? "its browser window was open and is in front again"
+            : outside ? "by Windows' shell, so the browser is not one of the game's programs"
+            : "by the game; Steam counts that browser as Sea Power until it is closed, if no browser was open before");
+
     internal static bool IsPage(string windowTitle) => windowTitle != null && windowTitle.IndexOf(PageTitle, StringComparison.Ordinal) >= 0;
 
     // A key that types nothing: with Ctrl or Alt, or F1 to F15. The menus have
