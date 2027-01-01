@@ -4,6 +4,7 @@
 (BATTLE_FLAG_SHIPS). Each stub is the author's list without those names, and
 nothing MNO ships asks for them."""
 from pathlib import Path
+import importlib.util
 import re
 import sys
 import unittest
@@ -12,8 +13,13 @@ ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "integration/dist/SEST_Integration"
 TAKEN_OFF = {"NoGunners": 10, "Empty_deck": 4, "Clemceau": 4}
 FLAG_FITS = ("AA", "MST", "ASW")
-sys.path[:0] = [str(ROOT / "integration"), str(ROOT / "integration/collection-fixes")]
-import build_patch  # noqa: E402
+# Under a name of its own: several packs have a build_patch.py, and other tests import theirs by that name.
+PACK = ROOT / "integration/collection-fixes"
+sys.path[:0] = [str(ROOT / "integration"), str(PACK)]
+SPEC = importlib.util.spec_from_file_location("collection_build_patch", PACK / "build_patch.py")
+build_patch = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(build_patch)
+sys.path.remove(str(PACK))
 
 
 def stub_lists():
