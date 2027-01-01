@@ -1122,6 +1122,8 @@ def main():
     returned += restore_vanilla_sensor_sections()
     e7a_restored, e7a_sources = restore_stale_sensor_copy()
     radars = fix_broken_radar_keys()
+    litening = build_litening()
+    print(f"  + Litening: the SAAF Gripen's designator apart from {litening} mods' cameras")
 
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
     print(f"built {OUT.relative_to(ROOT)}: {len(built)} overrides - {', '.join(built)}")
@@ -1711,6 +1713,65 @@ def fix_broken_radar_keys():
                         + "# Radars whose Role or Type the game does not recognise, corrected.\n\n"
                         + "\n".join(blocks), encoding="utf-8")
     return out
+
+
+# Saab JAS 39C Gripen - 2 Squadron SAAF (3838821266) names its laser designator
+# [Litening]; six other mods give that name to the pod's camera (Kind=Visual).
+# The game joins all sensors files by section and key, the mod nearest the top
+# winning, so the one record it builds is a Visual with the Gripen's lone
+# ViewArcs=360.0. The start-up message "Malformed view arcs 360.0 ... in system
+# Litening" comes from that (SensorMetadataProvider.MakeVisual wants two arcs),
+# and the Gripen's own lookup finds no LaserDesignator record, so its laser
+# falls back to the game's 10 nm by day only, not its author's 15 nm by night too.
+LITENING_MOD = "3838821266"
+LITENING_UNIT = "saaf_gripen_c"
+LITENING_LASER = "SEST_SAAF_Litening"
+
+
+def build_litening():
+    """The Gripen's designator under a name of its own, and two arcs in [Litening]."""
+    pat = re.compile(r"^\[Litening\][^\n]*\n(.*?)(?=^\[|\Z)", re.S | re.M)
+    source = MODS / LITENING_MOD / "systems" / "sensors" / "saaf_gripen.ini"
+    m = pat.search(read_file(source)) if source.is_file() else None
+    if not m or radar_value(m.group(1), "Kind") != "LaserDesignator":
+        sys.exit("[Litening]: the SAAF Gripen no longer defines a laser designator of that name - drop build_litening")
+    unit = read_file(MODS / LITENING_MOD / "aircraft" / f"{LITENING_UNIT}.ini")
+    section = re.search(r"^\[(SensorSystem\d+)\][^\n]*\n(?:(?!\[)[^\n]*\n)*?SystemName[ \t]*=[ \t]*Litening\b", unit, re.M)
+    if not section:
+        sys.exit(f"{LITENING_UNIT}: no sensor named Litening any more - drop build_litening")
+    cameras = [f.parts[-3] for f in sorted(MODS.glob("*/systems/sensors.ini"))
+               if (c := pat.search(read_file(f))) and radar_value(c.group(1), "Kind") == "Visual"]
+    if not cameras:
+        sys.exit("[Litening]: no mod defines the camera any more - drop build_litening")
+    path = OUT / "systems" / "sensors.ini"
+    prior = path.read_text(encoding="utf-8") if path.exists() else ""
+    path.write_text(
+        prior + ("\n" if prior else "")
+        + "# Litening: one name for two sensors. The camera of the other mods keeps the\n"
+        "# name and their values; only the view arcs, which the SAAF Gripen's laser\n"
+        "# designator left there in a form a camera cannot read, are set (all round,\n"
+        "# the game's own default for a camera without arcs).\n"
+        "[Litening]\nViewArcs=-181,181|-181,181\n\n"
+        f"# The SAAF Gripen's laser designator, its author's values ({LITENING_MOD}),\n"
+        "# under a name of its own.\n"
+        f"[{LITENING_LASER}]\n{m.group(1).rstrip()}\n", encoding="utf-8")
+    out_dir = OUT / "aircraft_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / f"{LITENING_UNIT}_litening_SEST.ini").write_text(
+        f"#!extend aircraft/{LITENING_UNIT}.ini\n"
+        f"# SEST Collection Fixes - {LITENING_UNIT}: its laser designator by a name of its\n"
+        "# own. Six other mods use the name Litening for the pod's camera, and the game\n"
+        "# keeps one record a name, so the designator was not found. Only SystemName is\n"
+        "# set; every other key, the file and its credit stay the author's (Boon).\n\n"
+        f"[{section.group(1)}]\nSystemName={LITENING_LASER}\n", encoding="utf-8")
+    names = OUT / "language_en" / "systemgroups.ini"
+    names.parent.mkdir(parents=True, exist_ok=True)
+    names.write_text(
+        "# The name the unit lists show for SEST Collection Fixes' own sensor.\n"
+        "[SystemNames]\n"
+        f"{LITENING_LASER}=Litening (laser)|The laser designator of the Litening targeting pod. "
+        "It marks targets for laser-guided bombs.\n", encoding="utf-8")
+    return len(cameras)
 
 
 def build_missing_sensors():

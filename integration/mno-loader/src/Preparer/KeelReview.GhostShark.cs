@@ -1,5 +1,5 @@
 // RAN Ghost Shark XL-AUV (Workshop 3843501029), an MNO Required Item, on Sea
-// Power 0.9.3-261216 (Keel only).
+// Power 0.9.3-261116 and 261216 (Keel only).
 //
 // GhostSharkEditor.dll 0.6.12 (be708ae1, the fork's BepInEx pin) attaches its
 // hooks group by group, each inside its own try, and logs a warning for a
@@ -35,9 +35,15 @@
 // local is read only inside that block (checked below), so a null in it is
 // never dereferenced.
 //
-// Like every MNO adapter this applies only on a build data/game-builds.json
-// lists and only when the game method has exactly the shape above; on any
-// other build or shape the image loads as its author published it.
+// The default build 0.9.3-261116 keeps the cast in a local the same way
+// (IL_0505: isinst; stloc.2; ldloc.2; brfalse), so the fault is there too. It
+// does not stay inside the one plugin: Harmony keeps the failed transpiler in
+// its list for the method, and every later mod that hooks
+// WeaponSystemLauncher.OnUpdate fails on it (JMSDF Fleet's Akizuki launcher,
+// and from MNO 1.2.23 SCX systems of French Navy - What If?, whose failure the
+// game shows in a message box at every start). So this adapter runs on every
+// game build (AnyGameBuild): the shape of the installed game's method decides,
+// not the build list. On any other shape the image loads as published.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -54,6 +60,7 @@ public static partial class BetaAssemblyPolicy
 
     private static ImageAdapter GhostSharkEditorAdapter() => new ImageAdapter {
         Name = "GhostSharkEditor", Hashes = new[] { GhostSharkEditorHash },
+        AnyGameBuild = true,
         RequireNative = GhostSharkLaunchDepthNative,
         RewriteMethod = GhostSharkRewriteMethod,
         ExpectedAudit = GhostSharkEditorAudit,
@@ -76,12 +83,11 @@ public static partial class BetaAssemblyPolicy
     private static bool IsBrfalse(Instruction i) =>
         i != null && (i.OpCode == OpCodes.Brfalse || i.OpCode == OpCodes.Brfalse_S) && i.Operand is Instruction;
 
-    // The 261216 shape the rewrite relies on: one Submarine cast kept in a
+    // The shape the rewrite relies on: one Submarine cast kept in a
     // local and tested, guarding the block that reads both launch depths, and
     // no cast the published transpiler would still take.
     internal static void GhostSharkLaunchDepthNative(ModuleDefinition native)
     {
-        CurrentNativeSnapshot(native);
         var launcher = native.GetType("SeaPower.WeaponSystemLauncher") ?? throw new InvalidOperationException("SeaPower.WeaponSystemLauncher is missing");
         var updates = launcher.Methods.Where(m => m.Name == "OnUpdate" && m.HasBody && m.Parameters.Count == 0).ToList();
         if (updates.Count != 1) throw new InvalidOperationException("WeaponSystemLauncher.OnUpdate() is not one method");
@@ -104,7 +110,7 @@ public static partial class BetaAssemblyPolicy
         foreach (var cast in code.Where(i => i.OpCode == OpCodes.Isinst && (i.Operand as TypeReference)?.FullName == "SeaPower.Submarine")) {
             // The fixed transpiler reads the third instruction after every such cast.
             if (cast.Next?.Next?.Next == null)
-                throw new InvalidOperationException("Inspected 261216 WeaponSystemLauncher.OnUpdate ends within three instructions of a Submarine cast");
+                throw new InvalidOperationException("Inspected WeaponSystemLauncher.OnUpdate ends within three instructions of a Submarine cast");
             if (IsBrfalse(cast.Next)) {
                 if (ReadsBothDepths(cast.Next.Next, (Instruction)cast.Next.Operand)) direct++;
                 continue;
@@ -121,11 +127,11 @@ public static partial class BetaAssemblyPolicy
                 if (n > first && n < end) continue;
                 if (LocalIndex(code[n], store: false) == stored ||
                     ((code[n].OpCode == OpCodes.Ldloca || code[n].OpCode == OpCodes.Ldloca_S) && ((VariableDefinition)code[n].Operand).Index == stored))
-                    throw new InvalidOperationException("Inspected 261216 WeaponSystemLauncher.OnUpdate reads the Submarine local outside its launch-depth block");
+                    throw new InvalidOperationException("Inspected WeaponSystemLauncher.OnUpdate reads the Submarine local outside its launch-depth block");
             }
         }
         if (kept != 1 || direct != 0)
-            throw new InvalidOperationException("Inspected 261216 WeaponSystemLauncher.OnUpdate launch-depth check changed (" + kept +
+            throw new InvalidOperationException("Inspected WeaponSystemLauncher.OnUpdate launch-depth check changed (" + kept +
                 " kept in a local, " + direct + " tested directly)");
     }
 

@@ -3640,6 +3640,16 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "aircraft/saaf_gripen_c": {
+   "unit": "saaf_gripen_c",
+   "supplier": "3838821266",
+   "mno_copy": false,
+   "uses": 2,
+   "examples": [
+    "aircraft_overwrite/saaf_gripen_c_litening_SEST.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/sing_a330_mrtt": {
    "unit": "sing_a330_mrtt",
    "supplier": "3758943352",
@@ -18234,15 +18244,6 @@
     "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini"
    ]
   },
-  "aircraft/saaf_gripen_c": {
-   "unit": "saaf_gripen_c",
-   "supplier": "3838821266",
-   "mno_copy": false,
-   "uses": 1,
-   "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
-   ]
-  },
   "vessels/san_ss_heroine": {
    "unit": "san_ss_heroine",
    "supplier": "3847282320",
@@ -23669,7 +23670,7 @@
  },
  "stats": {
   "required_items": 247,
-  "units_named": 4099,
+  "units_named": 4100,
   "units_from_required_items": 2347,
   "names_that_are_not_units": 212,
   "suppliers": 218

@@ -411,9 +411,9 @@ static class PreparerTests
         // 8. A game build MNO did not review (a NativeModuleSha256 that is not
         // the installed file's): the claims say native=*, so Keel still asks
         // for every claimed DLL, and MNO adapts and holds nothing there, except
-        // where the fault is between two mods and both are here (AnyGameBuild).
+        // where the fault is between mods on every build (AnyGameBuild).
         var anyBuild = new HashSet<string>(keelAdapterOf.Where(a => (bool)mnoAdapterType.GetField("AnyGameBuild", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(a.Value)).Select(a => a.Key));
-        Check(anyBuild.Count == 1, "one adapter runs on every game build: the Construction Extension's");
+        Check(anyBuild.Count == 2, "two adapters run on every game build: the Construction Extension's and the Ghost Shark editor's (" + anyBuild.Count + ")");
         var wrong = Activator.CreateInstance(type);
         string other = new string('0', 64);
         var rowsWrong = KeelPass(wrong, begin, prepare, Path.Combine(scratch, "cache-other-build"), other, dlls, shaOf, loadedNames, claims);

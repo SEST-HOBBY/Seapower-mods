@@ -1,5 +1,5 @@
 {
- "_comment": "MNO 1.2.23 as an update of the published MNO 1.2.22 hotfix 1 Workshop item 3849057685. files: what 1.2.23 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.22 bytes of the files replaced or removed.",
+ "_comment": "MNO 1.2.23 as an update of the published MNO 1.2.22 hotfix 1 Workshop item 3849057685. files: what 1.2.23 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.22 bytes of the files replaced or removed. With hotfix 1 (four files; README.md).",
  "format": 4,
  "release": "1.2.23",
  "item": "3849057685",
@@ -23,7 +23,7 @@
   },
   {
    "path": "Gallery/specs.js",
-   "sha256": "fc88062a0620e534b9d5aa46aed4c6982488ef9056694d653cf3a67e64b8aa56"
+   "sha256": "d534928880d5c8ace9040a0ecc139fab7f835f2b97c46cef506ff110792a91f2"
   },
   {
    "path": "LOAD-ORDER.txt",
@@ -52,6 +52,10 @@
   {
    "path": "aircraft_overwrite/rn_f-35c_mw_SEST_review.ini",
    "sha256": "75cf6ebf7e4191c2787cd9744a6ef5a74234c0479eed798db5146c5940404782"
+  },
+  {
+   "path": "aircraft_overwrite/saaf_gripen_c_litening_SEST.ini",
+   "sha256": "ee7928271260de8685e9bfd809b3da7e9e9536c69fdc2e6a4f13ebda2696f2cd"
   },
   {
    "path": "aircraft_overwrite/sov_mi28n_squadrons_RU_SEST.ini",
@@ -178,6 +182,10 @@
    "sha256": "c19a2f918868ad5b06d4c070c581f9cfd7fe750c66b2cb4fcba49828c80c7046"
   },
   {
+   "path": "language_en/systemgroups.ini",
+   "sha256": "60960ee93ff328420968487f1f6d74ab8cde4810fd73ba0e6b3ec0d5b7766376"
+  },
+  {
    "path": "language_en/vessel_names.ini",
    "sha256": "0b8a5032fdc08acc1f3122f0dadb6e8865fb06bf4f553781a2435b6379fd77db"
   },
@@ -212,6 +220,10 @@
   {
    "path": "plugins/sest_runtime.ini",
    "sha256": "155d471e1bd158197e9d683f8131a7d3867fd1b1cd6d4687121404c2208a7378"
+  },
+  {
+   "path": "systems/sensors.ini",
+   "sha256": "4963a24919642ab964715ca57515f109bb007408ce1829464b32db03985855e0"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
@@ -823,6 +835,10 @@
   {
    "path": "plugins/sest_runtime.ini",
    "sha256": "243a148f8bb85aa4c45139112092ddcd0af25d74d63209efb83aead37991a9ef"
+  },
+  {
+   "path": "systems/sensors.ini",
+   "sha256": "b1c4c6488fa349f7e8280f9bb8b0d9433379ca7b279538cb1bb97cbd7ed9e08d"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
