@@ -60,7 +60,7 @@ internal static class StrikeMenu
         menu.Add(Item(PalletRelease.Share ? OneTarget : Shared, () =>
         {
             PalletRelease.Share = !PalletRelease.Share;
-            TacticalPicture.Tell(unit, PalletRelease.Share ? "Missile pallets now share their missiles over several targets: the strike plan's, or the hostile ships within " + PalletRelease.Near + " nm of the one you attack." : "All missiles of a pallet now go for the one target you attack.");
+            TacticalPicture.Tell(unit, PalletRelease.Share ? "Missile pallets now share their missiles over several targets: the strike plan's, or hostile ships or land targets like the one you attack within " + PalletRelease.Near + " nm of it." : "All missiles of a pallet now go for the one target you attack.");
         }));
     }
 
