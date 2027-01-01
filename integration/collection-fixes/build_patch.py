@@ -1108,6 +1108,7 @@ def main():
     in_port = build_no_reload()
     built.extend(build_land_variants())
     navies = build_navy_stubs()
+    build_catalog_room()
     retargeted = build_stale_overwrites()
     clean_ammunition_overwrite()
     malice = build_aim424()
@@ -4659,6 +4660,58 @@ def build_navy_stubs():
         for section in order:
             lines += ["", f"[{section}]"] + keep[section]
         (OUT / f"{Path(rel).parts[0]}_overwrite" / f"{uid}{NAVY_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        made.append(uid)
+    return made
+
+
+# The game numbers every unit file and, for a warship with more than one
+# loadout, each named loadout as a class of its own, 4,032 at most; over that
+# it stops on the loading screen. On 1 January 2027 an update of Turkish Navy
+# Mod took the full MNO list to 4,040. SEST Menu Background's CatalogGuard
+# keeps a start under the limit, but Keel runs no mod code early after a start
+# that did not finish, so a player already stuck needs room from data alone.
+# These names give no ship another weapon, sensor or aircraft; a mission that
+# names one still gets that look, since the ship's own file keeps its keys.
+#   target -> (the name taken off the list, what it is)
+CATALOG_ROOM = {
+    **{f"vessels/{uid}.ini": ("NoGunners", "the same ship without the crew at its light guns")
+       for uid in ("ger_ffg_f123_1994", "ger_ffg_f123_2007", "ger_ffg_f123_2012_MVP", "ger_ffg_f123_2015_essm",
+                   "ger_ffg_f123_2025_mlu", "ger_ffg_f123_2030_mlu_high", "ger_fsg_k130_batch1_early",
+                   "ger_fsg_k130_batch1_late", "ger_fsg_k130_batch2", "ger_fsg_k130_batch2_late")},
+    **{f"vessels/{uid}.ini": ("Empty_deck", "the same ship without the models parked on deck")
+       for uid in ("ae_cvl_dedalo", "ae_cvl_dedalo_late", "ae_cvl_principe_asturias", "ae_lhd_juan_carlos")},
+    **{f"vessels/fra_cv_clemenceau_{age}.ini": ("Clemceau", "a misspelt Clemenceau, which no key and no variant uses")
+       for age in ("60_low", "70_low", "60_deck_parkings", "70_deck_parkings")},
+}
+CATALOG_STUB_SUFFIX = "_Catalog_SEST.ini"
+
+
+def build_catalog_room():
+    """vessels_overwrite/<uid>_Catalog_SEST.ini: the author's AvailableLoadouts
+    without the one name CATALOG_ROOM gives."""
+    out_dir = OUT / "vessels_overwrite"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in out_dir.glob(f"*{CATALOG_STUB_SUFFIX}"):
+        stale.unlink()
+    made = []
+    for rel, (name, what) in CATALOG_ROOM.items():
+        uid = Path(rel).stem
+        mod = top_provider(rel)
+        text = "" if mod == "_vanilla/original" else read(mod, rel).replace("\r\n", "\n")
+        listed = re.search(r"^[ \t]*AvailableLoadouts[ \t]*=([^\n/#;]*)", text, re.M)
+        names = [n.strip() for n in listed.group(1).split(",")] if listed else []
+        if name not in names:
+            drift.skip("SEST_Collection_Fixes", uid, f"its author no longer lists the loadout {name}")
+            continue
+        names.remove(name)
+        if "Default" not in names:          # the game falls back to this name
+            names.insert(0, "Default")
+        note = (f"SEST Collection Fixes - {uid}: {name} ({what}) off {mod_title(mod)}'s loadout list, to keep the full "
+                "mod list under the game's 4,032 unit classes. Every other key stays the author's.")
+        lines = [f"#!extend {rel}"] + textwrap.wrap(note, 76, initial_indent="# ", subsequent_indent="# ",
+                                                    break_on_hyphens=False)
+        lines += ["", "[WeaponSystems]", f"AvailableLoadouts={','.join(names)}"]
+        (out_dir / f"{uid}{CATALOG_STUB_SUFFIX}").write_text("\n".join(lines) + "\n", encoding="utf-8")
         made.append(uid)
     return made
 

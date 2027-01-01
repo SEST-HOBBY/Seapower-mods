@@ -61,3 +61,29 @@ Not seen in the game: the P-8A patrol loadouts in GCO, the other Generated Force
 2. The upload copy was the installed item: 7,556 files. 56 of them differ from the repository's list, as before: 55 carry the game's own `[Measured]` block, the other is `gco_briefing/manifest.json`. Its hashes were the same before and after the upload.
 3. Posted by 09:53 UTC: item description, change note, "Known issues in 1.2.24", "READ FIRST (1.2.24)", the mod list topic and the collection description. The public pages were read back and match `STEAM-PAGES.md`. MNO Loader, Required Items, the collection's list and the load order topic did not change.
 4. "Known issues" was shortened before posting: a Steam topic holds 8,000 characters. The 1.2.21 part went, and a few lines that say nothing new.
+
+## Hotfix 1
+
+State: **built and seen in the game, not published.** It waits for the owner's answer.
+
+At 10:01 UTC on 1 January Steam brought an update of Turkish Navy Mod (3865216392) with new destroyers, and the game stopped on its loading screen: "The unit catalog contains 4040 classes, but classification supports at most 4032". The load order on the PC was the standard 249 entries without extras, so everyone with the full list is affected. Both game builds have the limit (`UnitMetadataProvider`, `ClassInfoUtils.BitCapacity`). It counts every unit file (3,459 that day) and one class per named loadout of a warship with several.
+
+Two parts, 20 files (18 new), item 7,574 files:
+
+| What | Why both are needed |
+|---|---|
+| `vessels_overwrite/*_Catalog_SEST.ini`: 18 names off the loadout lists of 18 ships (`CATALOG_ROOM` in `integration/collection-fixes/build_patch.py`) | After a start that did not finish, Keel 0.10.0 starts no mod early, and a start over the limit never finishes. A player already stuck can only be helped by data. |
+| SEST Menu Background 1.4.1, `CatalogGuard`: over the limit, the last warships get no classes of their own for their loadouts | Keeps later mod updates from doing it again. It is silent under the limit. SEST.ContactsFix pins the menu plugin's hash and is built again. |
+
+About 4,022 of 4,032 are used with the 18 names off. That is little room for a start the guard cannot help; the next update should free more.
+
+Nothing in MNO's missions, campaigns or GCO's force list names one of the 18, nor did a save on the PC. The ship's own file keeps the loadout's keys, and the game reads the name a mission gives without checking the list (read in its code, not tried). HMAS Choules' Galicia and Castilla stay: Southern Watch 03 uses Galicia.
+
+Seen in the game, 10:24 to 10:55 UTC (beta 261216b, Keel 0.10.0, 249 entries):
+
+- The plugin alone after a start that did not finish: not started, same message.
+- The data files after a start that did not finish, Ignore pressed: main menu, all mods on.
+- The plugin alone after a good start, 4,040 classes: "3459 unit files, limit 4032: the last 2 warships ...", main menu.
+- The 20 final files together, after a good start: main menu, and no line from the guard, so the list fits by itself.
+- MNO Gallery opened from the main menu, then EXIT with the browser open (it had been open before): Steam went back to Play.
+

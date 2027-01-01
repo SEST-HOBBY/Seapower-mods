@@ -10,7 +10,7 @@ namespace Sest.UiFixes
         static string[][] Build()
         {
             var rows = new System.Collections.Generic.List<string[]>(AuthorImages.Every);
-            rows.Add(new[] { "SEST.MenuBackground", "f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c361241b" });
+            rows.Add(new[] { "SEST.MenuBackground", "568c6f028b47247cf26d2f75eb26604fbe431e84ebe6dfcd61259245f07d10c1" });
             rows.Add(new[] { "SEST.RuntimeFixes", BuildPins.RuntimeSha256 });
             rows.Sort((a, b) => string.CompareOrdinal(a[0], b[0]));
             return rows.ToArray();

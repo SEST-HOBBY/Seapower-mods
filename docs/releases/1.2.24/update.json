@@ -139,11 +139,15 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "c7bf5e273947db42af4c9a2fb65e3e86f52b6a7fe9b368209d08779b29cc8759"
+   "sha256": "6435ed88b8d51122980e1ce278dad2f48809ff900f59804613878dea8f3f269e"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
    "sha256": "f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f"
+  },
+  {
+   "path": "plugins/SEST.MenuBackground.dll",
+   "sha256": "568c6f028b47247cf26d2f75eb26604fbe431e84ebe6dfcd61259245f07d10c1"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
@@ -156,6 +160,78 @@
   {
    "path": "plugins/sest_runtime.ini",
    "sha256": "bece91d8d372f457c60519ae3060a157dcaebef959a7904a4fb0a7656d30885f"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_dedalo_Catalog_SEST.ini",
+   "sha256": "2531f599d7733aac3db9da9bb37c0cc0ecb88d0de9e8daaa246c50cf5d55c69b"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_dedalo_late_Catalog_SEST.ini",
+   "sha256": "c375318a8fa0e22144c7e6a7eda409dd47791ea2660cbfebeea02a0a1996cb08"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_principe_asturias_Catalog_SEST.ini",
+   "sha256": "fef11c37ad22efbca255bcbad3514a739881b775f4ccccdc614ea11db5f7c69c"
+  },
+  {
+   "path": "vessels_overwrite/ae_lhd_juan_carlos_Catalog_SEST.ini",
+   "sha256": "dba918a41ab85567ceee894e93678e223e80fc53509038a63a394dfa7fd6ef20"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_60_deck_parkings_Catalog_SEST.ini",
+   "sha256": "d40044c1035fc98919cd96687b1c362c9e3005e725b05d9d8823a584d7c13950"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_60_low_Catalog_SEST.ini",
+   "sha256": "5095beab7b0e5d0b8c619f872849c1611c140ea1a3f0baf8fec9ca6f79a36f49"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_70_deck_parkings_Catalog_SEST.ini",
+   "sha256": "0bf7100a6d66a5c6b8d315aa5e611620eaddb8bc70deba75dfea16b55a1c5cf7"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_70_low_Catalog_SEST.ini",
+   "sha256": "2eca4bbcd1231b22aff080a4d554803e1c6090449a0f1a03df08e3efc4d1d4c6"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_1994_Catalog_SEST.ini",
+   "sha256": "43a08754f05569545941a2dded7a9c076c88644673b056e8e658f636b0b5ad3f"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2007_Catalog_SEST.ini",
+   "sha256": "71bb677fc734a57dbce0d6179ad5c3698d1c5f0de8e31b578f020897bd56042d"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2012_MVP_Catalog_SEST.ini",
+   "sha256": "9d4f108ce022be85175830fcc06bc20d700a7e753b61a2788ee4deabf3b35bc2"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2015_essm_Catalog_SEST.ini",
+   "sha256": "fccbbdd60838c8726ae7f45e5285dc8ffa0be757fca00415374c425f0fb4ea9d"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2025_mlu_Catalog_SEST.ini",
+   "sha256": "9c76cd592e246140e18a90981e7ed37811f5892f188dd803fb72453f6e34f2ea"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2030_mlu_high_Catalog_SEST.ini",
+   "sha256": "2e85decf8dd5bb7b3fe65be3a5f1d839f40c8eb17f38a73480951a77a3c927f4"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch1_early_Catalog_SEST.ini",
+   "sha256": "2b8183ba7531e3bf04a181040e2c1a4fa9c27def08af869d9de34eb2c0bfa9f8"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch1_late_Catalog_SEST.ini",
+   "sha256": "27baa5defc254084238ba319865c8d3d27f99e3d1462d2035d17002b47435d9f"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch2_Catalog_SEST.ini",
+   "sha256": "11eaf3aaaf075f18d34036d1d065948fe658db54f1d4d35b99a32da50e216a68"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch2_late_Catalog_SEST.ini",
+   "sha256": "aef86de8983faa60209d0fceaad0e03c9f2975bd6f705c14b7a767324ce0a079"
   }
  ],
  "delete": [],
@@ -287,6 +363,10 @@
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
    "sha256": "a5cecebe7b26fe0022329cd3fc998f268c805fe2c47a965f85e43d90cf8bd388"
+  },
+  {
+   "path": "plugins/SEST.MenuBackground.dll",
+   "sha256": "f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c361241b"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
