@@ -28,7 +28,7 @@ internal sealed class CalmPlay
     internal DateTime Asked, Day;              // the last contact put to the player; the last day summed up
     internal DateTime Opening;                 // when the quiet opening began; default = there is none
     internal List<string> Regions = new List<string>(); // in the order in which the war reaches them
-    internal readonly Dictionary<int, DateTime> Taken = new Dictionary<int, DateTime>(), Left = new Dictionary<int, DateTime>();
+    internal readonly List<Pick> Picks = new List<Pick>();
     internal readonly Dictionary<string, int> Tally = new Dictionary<string, int>(StringComparer.Ordinal);
     internal readonly List<string> Places = new List<string>(), Days = new List<string>();
 
@@ -87,22 +87,54 @@ internal sealed class CalmPlay
 
     // ---- The board ---------------------------------------------------------
 
-    internal static string Choice(CalmPlay p, int id) => p.Taken.ContainsKey(id) ? "yours" : p.Left.ContainsKey(id) ? "left to the commanders" : "decided when it comes";
-
-    internal void Choose(int id, int step, DateTime now)
+    // A decision is about one fight: these groups of ours against those of his. It
+    // holds for no other fight of the same group, is used up when the two have met,
+    // and is forgotten after two days.
+    internal sealed class Pick
     {
-        int at = Taken.ContainsKey(id) ? 1 : Left.ContainsKey(id) ? 2 : 0;
+        internal List<int> Ours = new List<int>(), Theirs = new List<int>(); // Ours empty: whoever of ours meets him
+        internal bool Left, Met;
+        internal DateTime At;
+        internal bool Is(ICollection<int> ours, ICollection<int> theirs) => (Ours.Count == 0 || Ours.Any(ours.Contains)) && Theirs.Any(theirs.Contains);
+    }
+
+    internal Pick Find(ICollection<int> ours, ICollection<int> theirs, bool left) => Picks.FirstOrDefault(k => k.Left == left && k.Is(ours, theirs));
+
+    // To be settled without him every group that meets must be one he was shown; a
+    // stranger on either side makes it another fight.
+    internal Pick Leaves(ICollection<int> ours, ICollection<int> theirs) => ours.Count == 0 || theirs.Count == 0 ? null : Picks.FirstOrDefault(k => k.Left && ours.All(k.Ours.Contains) && theirs.All(k.Theirs.Contains));
+
+    internal string Choice(ICollection<int> ours, ICollection<int> theirs) => Find(ours, theirs, false) != null ? "yours" : Find(ours, theirs, true) != null ? "left to the commanders" : "decided when it comes";
+
+    internal void Choose(ICollection<int> ours, ICollection<int> theirs, int step, DateTime now)
+    {
+        int at = Find(ours, theirs, false) != null ? 1 : Find(ours, theirs, true) != null ? 2 : 0;
         at = ((at + step) % 3 + 3) % 3;
-        Taken.Remove(id); Left.Remove(id);
-        if (at == 1) Taken[id] = now;
-        if (at == 2) Left[id] = now;
+        Picks.RemoveAll(k => k.Is(ours, theirs));
+        if (at > 0) Picks.Add(new Pick { Ours = ours.ToList(), Theirs = theirs.ToList(), Left = at == 2, At = now });
         Changed = true;
     }
 
-    internal void Forget(DateTime now)
+    internal void Forget(DateTime now, bool met)
     {
-        foreach (var d in new[] { Taken, Left })
-            foreach (int id in d.Where(p => now >= p.Value.AddHours(KeepHours)).Select(p => p.Key).ToList()) { d.Remove(id); Changed = true; }
+        if (Picks.RemoveAll(k => met && k.Met || now >= k.At.AddHours(KeepHours)) > 0) Changed = true;
+    }
+
+    // Leaving the calm pace: what the day's summary would have said is told now, and nothing is left over for a later one.
+    internal string Pace(bool calm, DateTime now)
+    {
+        if (Calm == calm) return null;
+        Calm = calm; Changed = true;
+        string said = calm ? null : Summary();
+        Tally.Clear(); Places.Clear(); Day = now.AddHours(-DigestHour).Date;
+        if (said != null) Tell(said, now);
+        return said == null ? null : "Summary so far. " + said;
+    }
+
+    private void Tell(string said, DateTime now)
+    {
+        Days.Insert(0, now.ToString("d MMM", CultureInfo.InvariantCulture) + ": " + said);
+        if (Days.Count > Kept) Days.RemoveRange(Kept, Days.Count - Kept);
     }
 
     // ---- One summary a day --------------------------------------------------
@@ -125,8 +157,7 @@ internal sealed class CalmPlay
         string said = Summary();
         Tally.Clear(); Places.Clear();
         if (said == null) return null;
-        Days.Insert(0, now.ToString("d MMM", CultureInfo.InvariantCulture) + ": " + said);
-        if (Days.Count > Kept) Days.RemoveRange(Kept, Days.Count - Kept);
+        Tell(said, now);
         return "Daily summary. " + said;
     }
 
@@ -153,12 +184,12 @@ internal sealed class CalmPlay
     internal Dictionary<string, object> Save()
     {
         string T(DateTime t) => t == default ? "" : CampaignScore.Text(t);
-        Dictionary<string, object> Dates(Dictionary<int, DateTime> all) => all.ToDictionary(p => p.Key.ToString(CultureInfo.InvariantCulture), p => (object)T(p.Value));
+        List<object> Numbers(List<int> all) => all.Select(n => (object)(double)n).ToList();
         List<object> Words(List<string> all) => all.Cast<object>().ToList();
         return new Dictionary<string, object>
         {
             ["format"] = Format, ["calm"] = Calm, ["compact"] = Compact, ["asked"] = T(Asked), ["day"] = T(Day), ["opening"] = T(Opening),
-            ["regions"] = Words(Regions), ["taken"] = Dates(Taken), ["left"] = Dates(Left), ["tally"] = Tally.ToDictionary(p => p.Key, p => (object)(double)p.Value), ["places"] = Words(Places), ["days"] = Words(Days)
+            ["regions"] = Words(Regions), ["picks"] = Picks.Select(k => (object)new List<object> { Numbers(k.Ours), Numbers(k.Theirs), k.Left, T(k.At), k.Met }).ToList(), ["tally"] = Tally.ToDictionary(p => p.Key, p => (object)(double)p.Value), ["places"] = Words(Places), ["days"] = Words(Days)
         };
     }
 
@@ -168,8 +199,10 @@ internal sealed class CalmPlay
         DateTime T(object t) => (string)t == "" ? default : CampaignScore.Time(t);
         List<string> Words(string key) => ((List<object>)kept[key]).Cast<string>().ToList();
         var p = new CalmPlay { Calm = (bool)kept["calm"], Compact = (bool)kept["compact"], Asked = T(kept["asked"]), Day = T(kept["day"]), Opening = T(kept["opening"]), Regions = Words("regions") };
-        foreach (var x in (Dictionary<string, object>)kept["taken"]) p.Taken[int.Parse(x.Key, CultureInfo.InvariantCulture)] = T(x.Value);
-        foreach (var x in (Dictionary<string, object>)kept["left"]) p.Left[int.Parse(x.Key, CultureInfo.InvariantCulture)] = T(x.Value);
+        // A record from before has "taken" and "left" by our group alone: they said nothing of whom it was against, so they are not taken over.
+        List<int> Numbers(object all) => ((List<object>)all).Select(n => (int)(double)n).ToList();
+        if (kept.TryGetValue("picks", out object picks))
+            foreach (List<object> k in (List<object>)picks) p.Picks.Add(new Pick { Ours = Numbers(k[0]), Theirs = Numbers(k[1]), Left = (bool)k[2], At = T(k[3]), Met = (bool)k[4] });
         foreach (var x in (Dictionary<string, object>)kept["tally"]) p.Tally[x.Key] = (int)(double)x.Value;
         p.Places.AddRange(Words("places")); p.Days.AddRange(Words("days"));
         return p;

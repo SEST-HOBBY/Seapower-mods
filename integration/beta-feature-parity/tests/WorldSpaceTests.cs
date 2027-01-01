@@ -291,6 +291,26 @@ static class WorldSpaceTests
         Check(Told().Count(m => m.StartsWith("The look you asked for") || m.StartsWith("The look at")) == messages + 1, "the look brings an answer");
         foreach (string m in Told().Where(m => m.StartsWith("The look"))) Console.WriteLine("  > " + m);
 
+        // A look at an airfield by night: there is a radar, but only a camera has anything to say of an airfield.
+        {
+            var ws = R("WorldSpace"); object eye = ws.GetField("day", All).GetValue(null); object sky = Get(eye, "Watch"); var clouds = (MethodInfo)ws.GetField("cloudy", All).GetValue(null);
+            object field = null, at = null;
+            foreach (object b in Each(Get(definition, "bases")).Where(b => Get(b, "kind").ToString() == "AirBase" && (string)Call(state, "OwnerOf", (string)Get(b, "id")) == "red"))
+                if (!(bool)clouds.Invoke(sky, new[] { at = Call(state, "Position", b) })) { field = b; break; }
+            Check(field != null, "an airfield under a clear sky");
+            double fa = (double)Get(at, "Lat"), fo = (double)Get(at, "Lon");
+            double Sun(DateTime t) => (double)R("SpaceOrbit").GetMethod("Sun", All).Invoke(null, new object[] { fa, fo, t });
+            var hours = Enumerable.Range(0, 24).Select(h => Now().AddHours(h)).ToList();
+            string LookAt(DateTime when)
+            {
+                object ask = New(R("SpaceWar").GetNestedType("Ask", All)); Set(ask, "Place", Get(field, "id")); Set(ask, "Name", "the airfield"); Set(ask, "Lat", fa); Set(ask, "Lon", fo); Set(ask, "Given", Now().AddHours(-30)); Set(ask, "At", Now());
+                ((IList)Get(w, "Asks")).Add(ask); ws.GetMethod("Asked", All).Invoke(null, new object[] { state, w, when }); ((IList)Get(w, "Asks")).Remove(ask); return Told().Last();
+            }
+            string night = LookAt(hours.OrderBy(Sun).First()), noon = LookAt(hours.OrderByDescending(Sun).First());
+            Console.WriteLine("  night > " + night + "\n  noon > " + noon);
+            Check(!night.Contains("new pictures") && night.Contains("none of the base itself") && noon.Contains("new pictures"), "no photographs of an airfield by night");
+        }
+
         // Navigation and a cruise missile's weight.
         object strikes = Get(sim, "Strikes");
         var aimField = R("WorldSpace").GetField("aim", All); aimField.SetValue(null, 0.7);
@@ -362,6 +382,21 @@ static class WorldSpaceTests
         Check((int)Call(w, "Count", east, S("Radar")) == count - 1 && ammo["usn_rim-161d"] < 30 && (bool)Call(w, "Open", "red"), "a ship's SM-3 shoots one down, and releases the enemy's");
         Check(will["blue"] < left && (double)Get(((IDictionary)Get(score, "Sides"))["blue"], "ShotFirst") == 1, "the first costs war will and score");
         Check(Math.Abs((double)Call(R("WorldSpace"), "Sm3", "usn_rim-161c") - 0.4) < 1e-9 && (double)Call(R("WorldSpace"), "Sm3", Cruise) == 0, "older SM-3 reach fewer");
+        // With the clock stopped every shot is a shot of its own.
+        {
+            var was = ((IDictionary<string, int[]>)Get(w, "Fleet")).ToDictionary(x => x.Key, x => (int[])x.Value.Clone()); object debris = Get(w, "Debris"); var shot = new Dictionary<string, int>((Dictionary<string, int>)Get(w, "Shot")); double willed = will["blue"];
+            Dictionary<string, int> Battery() => new Dictionary<string, int>((Dictionary<string, int>)Get(w, "Fired"));
+            var gone = Battery(); ammo["usn_rim-161d"] = 60; string row = "";
+            for (int i = 0; i < 24; i++)
+            {
+                foreach (var x in was) ((IDictionary<string, int[]>)Get(w, "Fleet"))[x.Key] = (int[])x.Value.Clone(); // the same target each time
+                row += ((string)R("WorldSpace").GetMethod("Shoot", All).Invoke(null, new[] { state, "blue", S("Radar") })).Contains("shot down") ? "x" : ".";
+                if (i == 11) { Set(w, "New", 2); Set(w, "Newest", "20N 120E"); object again = Call(w.GetType(), "Load", Call(R("StormSidecar"), "ParseJson", Text(w))); Check(Text(again) == Text(w), "the count of shots is kept"); Check((int)Get(again, "New") == 2 && (DateTime)Get(again, "ToldAt") == (DateTime)Get(w, "ToldAt"), "and what is still to be told"); Set(w, "New", 0); }
+            }
+            Console.WriteLine("  24 shots with the clock stopped: " + row);
+            Check(row.Contains(".") && row.Contains("x") && !row.Contains("........"), "a miss does not repeat itself");
+            foreach (var x in was) ((IDictionary<string, int[]>)Get(w, "Fleet"))[x.Key] = x.Value; Set(w, "Debris", debris); var s2 = (Dictionary<string, int>)Get(w, "Shot"); s2.Clear(); foreach (var x in shot) s2[x.Key] = x.Value; var f2 = (Dictionary<string, int>)Get(w, "Fired"); f2.Clear(); foreach (var x in gone) f2[x.Key] = x.Value; will["blue"] = willed;
+        }
         will["blue"] = 700; will["red"] = 900; int shots = ((Dictionary<string, int>)Get(w, "Fired")).Values.Sum();
         Run(60);
         foreach (string m in Told().Where(m => m.Contains("he enemy shot") || m.Contains("being jammed"))) Console.WriteLine("  > " + m);

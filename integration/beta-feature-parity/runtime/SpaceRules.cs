@@ -56,6 +56,7 @@ internal sealed class SpaceWar
     internal readonly SortedDictionary<string, double[]> Wear = new SortedDictionary<string, double[]>(StringComparer.Ordinal); // debris: parts of a satellite lost
     internal readonly Dictionary<string, DateTime> Shut = new Dictionary<string, DateTime>();    // a struck station
     internal readonly Dictionary<string, int> Fired = new Dictionary<string, int>();             // missiles against satellites gone from a station
+    internal readonly Dictionary<string, int> Tries = new Dictionary<string, int>();             // every shot at a satellite by side, misses too
     internal readonly Dictionary<string, DateTime> Released = new Dictionary<string, DateTime>();
     internal readonly Dictionary<string, string> Why = new Dictionary<string, string>();
     internal readonly Dictionary<string, int> Shot = new Dictionary<string, int>();              // satellites a side has shot down
@@ -68,6 +69,9 @@ internal sealed class SpaceWar
     internal DateTime Day;                                   // the last day debris took its toll
     internal DateTime? Burst;                                // a nuclear warhead went off in orbit
     internal bool Hunted;                                    // the enemy plans on what it has found, in this campaign
+    internal int New, Under;                                 // groups located and looks of the enemy's since the last message about them
+    internal string Newest = "";
+    internal DateTime ToldAt, WarnedAt;                        // when those messages were last due
     internal bool Changed;                                   // satellites came or went: their passes are to be worked out anew. Not saved.
 
     internal int[] Of(string nation)
@@ -281,6 +285,9 @@ internal sealed class SpaceWar
     // What a side would shoot at first: the kind the enemy has the most use of.
     internal SpaceService Best(IEnumerable<string> enemies) => Target(enemies, SpaceService.Radar) != null ? SpaceService.Radar : Target(enemies, SpaceService.Signals) != null ? SpaceService.Signals : SpaceService.Camera;
 
+    // The number of a side's next shot: part of its draw, so that a miss does not repeat itself while the clock stands still.
+    internal int Try(string by) => Tries[by] = (Tries.TryGetValue(by, out int n) ? n : 0) + 1;
+
     internal bool Hit(string by, string nation, SpaceService s, double chance, double roll)
     {
         if (!Low(s) || roll >= chance || Of(nation)[(int)s] <= 0) return false;
@@ -350,12 +357,13 @@ internal sealed class SpaceWar
             ["fleet"] = Fleet.ToDictionary(p => p.Key, p => (object)p.Value.Select(n => (object)(double)n).ToList()),
             ["wear"] = Wear.ToDictionary(p => p.Key, p => (object)p.Value.Select(n => (object)n).ToList()),
             ["shut"] = Dates(Shut), ["fired"] = Numbers(Fired), ["released"] = Dates(Released), ["why"] = Why.ToDictionary(p => p.Key, p => (object)p.Value),
-            ["shot"] = Numbers(Shot), ["next"] = Dates(Next),
+            ["shot"] = Numbers(Shot), ["tries"] = Numbers(Tries), ["next"] = Dates(Next),
             ["jams"] = Jams.Select(j => (object)new List<object> { j.By, (double)(int)j.Service, T(j.From) }).ToList(),
             ["lifts"] = Lifts.Select(l => (object)new List<object> { l.Side, l.Nation, l.Site, (double)(int)l.Service, T(l.At) }).ToList(),
             ["asks"] = Asks.Select(a => (object)new List<object> { a.Place, a.Name, a.Lat, a.Lon, T(a.Given), T(a.At) }).ToList(),
             ["looks"] = Looks.Select(l => (object)new List<object> { l.Side, l.Source, (double)l.Mover, l.Lat, l.Lon, l.Known, T(l.Seen), T(l.At) }).ToList(),
-            ["debris"] = Debris, ["day"] = T(Day), ["burst"] = Burst is DateTime b ? T(b) : "", ["hunted"] = Hunted
+            ["debris"] = Debris, ["day"] = T(Day), ["burst"] = Burst is DateTime b ? T(b) : "", ["hunted"] = Hunted,
+            ["news"] = new List<object> { (double)New, (double)Under, Newest ?? "", T(ToldAt), T(WarnedAt) }
         };
     }
 
@@ -374,12 +382,14 @@ internal sealed class SpaceWar
         foreach (var p in D("released")) w.Released[p.Key] = T(p.Value);
         foreach (var p in D("why")) w.Why[p.Key] = (string)p.Value;
         foreach (var p in D("shot")) w.Shot[p.Key] = (int)(double)p.Value;
+        if (kept.ContainsKey("tries")) foreach (var p in D("tries")) w.Tries[p.Key] = (int)(double)p.Value;
         foreach (var p in D("next")) w.Next[p.Key] = T(p.Value);
         foreach (var j in L("jams")) w.Jams.Add(new Jam { By = (string)j[0], Service = (SpaceService)(int)(double)j[1], From = T(j[2]) });
         foreach (var l in L("lifts")) w.Lifts.Add(new Lift { Side = (string)l[0], Nation = (string)l[1], Site = (string)l[2], Service = (SpaceService)(int)(double)l[3], At = T(l[4]) });
         foreach (var a in L("asks")) w.Asks.Add(new Ask { Place = (string)a[0], Name = (string)a[1], Lat = (double)a[2], Lon = (double)a[3], Given = T(a[4]), At = T(a[5]) });
         foreach (var l in L("looks")) w.Looks.Add(new Look { Side = (string)l[0], Source = (string)l[1], Mover = (int)(double)l[2], Lat = (double)l[3], Lon = (double)l[4], Known = (bool)l[5], Seen = T(l[6]), At = T(l[7]) });
         w.Debris = (double)kept["debris"]; w.Day = T(kept["day"]); w.Hunted = (bool)kept["hunted"];
+        if (kept.TryGetValue("news", out object news) && news is List<object> q) { w.New = (int)(double)q[0]; w.Under = (int)(double)q[1]; w.Newest = (string)q[2]; w.ToldAt = T(q[3]); w.WarnedAt = T(q[4]); }
         if ((string)kept["burst"] is string burst && burst.Length > 0) w.Burst = T(burst);
         return w;
     }

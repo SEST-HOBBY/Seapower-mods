@@ -210,20 +210,35 @@ internal static class WorldCalm
 
     // ---- Contacts --------------------------------------------------------------------
 
-    private static bool TakenOn(CalmPlay p, object engagement) => p.Taken.Count > 0 && Each(engagementContacts.GetValue(engagement)).Any(m => p.Taken.ContainsKey((int)moverId.GetValue(m)));
+    // The groups of a contact, ours or his; flights too where asked.
+    private static List<int> Ids(object engagement, bool ours, bool flights)
+    {
+        string side = engagementSide.GetValue(engagement) as string;
+        return Each(engagementContacts.GetValue(engagement)).Where(m => ((string)moverSide.GetValue(m) == side) == ours && (flights || forceType.IsInstanceOfType(m))).Select(m => (int)moverId.GetValue(m)).ToList();
+    }
+
+    private static CalmPlay.Pick TakenOn(CalmPlay p, object engagement) => p.Picks.Count == 0 ? null : p.Find(Ids(engagement, true, true), Ids(engagement, false, true), false);
+    private static CalmPlay.Pick LeftOn(CalmPlay p, object engagement) => p.Picks.Count == 0 ? null : p.Leaves(Ids(engagement, true, false), Ids(engagement, false, false));
 
     // A fight he took on the board is his, whoever commands there.
     internal static void AfterPlayersBattle(object __0, object __1, ref bool __result)
     {
         if (__result || __1 == null || !Running) return;
-        try { __result = Play(__0) is CalmPlay p && TakenOn(p, __1); }
+        try { __result = Play(__0) is CalmPlay p && TakenOn(p, __1) != null; }
         catch (Exception ex) { Stop(ex); }
     }
 
     internal static bool BeforeLeave(object __0, object __1, ref bool __result)
     {
         if (!Running || __1 == null) return true;
-        try { if (!(Play(simState.GetValue(__0)) is CalmPlay p) || !TakenOn(p, __1)) return true; __result = false; return false; }
+        try
+        {
+            object state = simState.GetValue(__0);
+            if (!(Play(state) is CalmPlay p) || !(TakenOn(p, __1) is CalmPlay.Pick pick)) return true;
+            WorldScore.Change(state, s => { pick.Met = true; s.Calm.Changed = true; }); // used up once this contact is over (AfterAdvance)
+            __result = false;
+            return false;
+        }
         catch (Exception ex) { Stop(ex); return true; }
     }
 
@@ -245,7 +260,8 @@ internal static class WorldCalm
                 Api.Log("GCO calm pace: the clock stops for a contact: " + why);
                 return;
             }
-            __result = Settle(__0, state, __1);
+            __result = Settle(__0, state, __1, p.Calm);
+            if (__result && LeftOn(p, __1) is CalmPlay.Pick done) WorldScore.Change(state, s => { s.Calm.Picks.Remove(done); s.Calm.Changed = true; });
         }
         catch (Exception ex) { Stop(ex); }
     }
@@ -260,7 +276,7 @@ internal static class WorldCalm
         return new CalmPlay.Meeting
         {
             Landing = engagementInsertion.GetValue(engagement) != null || engagementLanding.GetValue(engagement) != null || (bool)factLanding.GetValue(f) || (bool)factEnemyLanding.GetValue(f),
-            Taken = TakenOn(p, engagement), Left = all.Any(m => p.Left.ContainsKey((int)moverId.GetValue(m))), His = (bool)playersBattle.Invoke(null, new[] { state, engagement }),
+            Taken = TakenOn(p, engagement) != null, Left = LeftOn(p, engagement) != null, His = (bool)playersBattle.Invoke(null, new[] { state, engagement }),
             OurCapital = (bool)factCapital.GetValue(f), EnemyCapital = (bool)factEnemyCapital.GetValue(f), OurShips = Ships(true), EnemyShips = Ships(false), OurAircraft = Aircraft(true), EnemyAircraft = Aircraft(false)
         };
     }
@@ -283,13 +299,14 @@ internal static class WorldCalm
         finally { pendingEngagement.SetValue(state, pending); }
     }
 
-    private static bool Settle(object sim, object state, object engagement)
+    private static bool Settle(object sim, object state, object engagement, bool calm)
     {
         var had = new HashSet<object>(Each(reports.GetValue(state)));
         int said = ((IList)messages.GetValue(state)).Count;
         string how = settle.Invoke(null, new[] { sim, engagement, null }) as string;
         if (how == null) return false;
         settledTold.Invoke(sim, new[] { engagement, how });
+        if (!calm) return true; // left on the board at DCM's own pace: its report and messages come as they do there
         string side = engagementSide.GetValue(engagement) as string;
         int ourShips = 0, ourAircraft = 0, theirShips = 0, theirAircraft = 0;
         foreach (object r in Each(reports.GetValue(state)).Where(r => !had.Contains(r)))
@@ -369,6 +386,14 @@ internal static class WorldCalm
         catch (Exception ex) { Stop(ex); }
     }
 
+    // From the page. A day half counted is told at once when the calm pace ends.
+    internal static void SetPace(object state, bool calm)
+    {
+        string said = null;
+        WorldScore.Change(state, s => said = s.Calm.Pace(calm, Now(state)));
+        if (said != null) tell.Invoke(state, new[] { playerSide.GetValue(state), said, otherKind, notice, null, (object)0 });
+    }
+
     // ---- Every step ------------------------------------------------------------------------
 
     internal static void AfterAdvance(object __instance)
@@ -385,7 +410,7 @@ internal static class WorldCalm
                 if (Chosen && !p.Calm && Fresh(state)) Begin(state, null); // a game without a Career
                 p.Digest(at);
             }
-            if (p.Taken.Count + p.Left.Count > 0) p.Forget(at);
+            if (p.Picks.Count > 0) p.Forget(at, pendingEngagement.GetValue(state) == null);
             if (!p.Calm) return;
             string side = playerSide.GetValue(state) as string;
             foreach (object m in Each(messages.GetValue(state)).Where(m => messageLevel.GetValue(m).Equals(notice) && noted.Contains(messageKind.GetValue(m)) && messageStop.GetValue(m).Equals(noStop) && WorldNuclear.Player(state, WorldSituation.MessageSide(m))).ToList())
