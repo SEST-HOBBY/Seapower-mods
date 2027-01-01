@@ -1,3 +1,28 @@
+MNO 1.2.24 | WHAT CHANGED (Runtime 1.35.0)
+A strike's missiles in your battles: missiles on the campaign map whose way to their target
+passes a battle you fight (within 120 nm of it) fly through that battle as real missiles, yours
+and the enemy's. They can be shot down, and if their target stands in the battle they strike it
+there. Afterwards the strike on the campaign map is smaller by exactly that. At most 36 missiles
+are put into one battle; the rest of a strike is settled on the campaign map as before. Nuclear
+and ballistic missiles stay on the campaign map (BattleSalvos=0 turns this off; BattleSalvosNm
+and BattleSalvosMax set the distance and the number).
+Missiles still in their pallet or box stay on the campaign map until they are let out.
+Aircraft that have fired come into your next battle with the weapons they have left, yours and
+the enemy's, instead of a whole new loadout. They rearm after landing, from the base's stock
+(FlightStores=0 turns this off).
+Global Command Operations, base access: a Career that begins at an air base, at a naval
+base or in a submarine has its allies' bases closed. Host nations near you ask for help
+first; each job done opens a base to you or puts it under your command. A damaged group or
+one short of fuel may always enter port. Careers already begun are not changed
+(WorldBaseAccess=0 leaves every base open).
+New Career starts at eight naval bases; the start page lists them as task forces.
+MNO Generated Forces: the four Luzon Strait missions draw Republic of China Armed Forces' Kang Ding
+frigates instead of the poorer older model, and all 22 missions draw from the units of today's mods.
+Decoy launchers (Nulka) on Hobart, Anzac, Canberra and the modern US destroyers and cruisers open
+their lids again. The file for it came with a pack that left the Workshop.
+Fixed: in a saved game with the Construction Extension on, the score and results MNO keeps for
+Global Command Operations could not be read after a load, and the count began again.
+
 MNO 1.2.23 | WHAT CHANGED (Runtime 1.34.0)
 Thirty mods join: merchant, gas-powered and fishing ships, the Royal, French, Italian and
 Turkish navies, US landing ships, South Africa, Angola, the Gulf states, Iran and North Korea,

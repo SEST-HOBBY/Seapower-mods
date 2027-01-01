@@ -68,7 +68,8 @@ class GcoCampaignList(unittest.TestCase):
         # the hull prices and the points of a ship start are for its ships alone.
         # the tutorial's row stands on GCO's first page only;
         # a fixed fleet is a choice of GCO's world alone, never of its tutorial.
-        self.assertEqual(uses, {"DcmAttach.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldFixedFleet.cs", "WorldHullPrices.cs",
+        # so is base access, for the Careers begun in it.
+        self.assertEqual(uses, {"DcmAttach.cs", "WorldBaseAccess.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldFixedFleet.cs", "WorldHullPrices.cs",
                                 "WorldLand.cs", "WorldLandWar.cs", "WorldLift.cs", "WorldNeutrals.cs", "WorldNuclear.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
                                 "WorldSites.cs", "WorldStartPages.cs", "WorldTutorial.cs", "WorldUnitLists.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.

@@ -29,6 +29,7 @@ DcmImages.cs
 DeckStockRules.cs
 EditorDefaultsRules.cs
 EditorPlaceZoomRules.cs
+FlightStoresRules.cs
 GameBuilds.cs
 GcoCampaigns.cs
 GeneratedForcesRules.cs

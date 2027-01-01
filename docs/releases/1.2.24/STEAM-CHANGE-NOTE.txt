@@ -1,0 +1,11 @@
+Modern Naval Operations 1.2.24 | GCO: strikes fly through your battles, aircraft keep what they have left, bases are earned
+- GCO, strikes in battles: missiles on the campaign map whose way to their target passes within 120 nm of a battle you play now fly through that battle as real missiles, yours and the enemy's. You can shoot them down, and the strike on the map is smaller by what was lost. At most 36 missiles per battle; nuclear and ballistic ones stay on the map. BattleSalvos=0 in plugins\sest_runtime.ini turns this off.
+- GCO, aircraft that have fired: they come into the next battle with the weapons they have left, not with a new loadout. They rearm after landing. Both sides. FlightStores=0 turns this off.
+- GCO Career, base access: a new Career at an air base, at a naval base or in a submarine starts with your own nation's bases open and the allies' closed. Host nations near you ask for help, and each job done opens a base or puts it under your command. Damaged groups and those short of fuel may always enter port. Careers you have begun are not changed. WorldBaseAccess=0 turns this off.
+- GCO Career, eight new starts at naval bases: Souda Bay, Yokosuka, Clyde, Kure, Severomorsk, Qingdao, Yulin and Bandar Abbas. The start page lists them as task forces.
+- MNO Generated Forces: the Luzon Strait missions use the better Kang Ding model, and all 22 missions draw from the units of today's mods.
+- Fixed: the game no longer freezes for seconds at the first altitude order of a battle. The AC-130 mod's search for a mod that is not installed caused it.
+- Fixed: in GCO, US P-8A patrols fly with torpedoes and sonobuoys, not with an empty loadout. Patrols already in the air keep what they have.
+- Fixed: with the Construction Extension on, MNO's score of a saved GCO game could not be read after a load and began again.
+- Fixed: the lids of the Nulka decoy launchers on Hobart, Anzac, Canberra and modern US destroyers and cruisers open again.
+- What to do: nothing. No mod joined or left, the load order is the same and MNO Loader stays 1.2.8. Saved games continue.

@@ -9,7 +9,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.34.0";
+	internal const string Version = "1.35.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -240,6 +240,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 				if (int.TryParse(Policy.TextOption(lines, "FixedFleetSmallCraftTons", "1000"), out int craft)) WorldFixedFleet.SmallCraftTonnes = Math.Max(0, Math.Min(20000, craft));
 				WorldFixedFleet.Start(assembly);
 			}
+			// Default on: WorldBaseAccess=0 in [Runtime] leaves every port and field of
+			// the side open from the first day in Global Command Operations. With it a
+			// Career begun at an air base, a naval base or in a submarine has its
+			// allies' bases closed until it has done a job for the country that owns
+			// them (WorldBaseAccess.cs, rules in BaseAccessRules.cs).
+			if (Policy.TextOption(lines, "WorldBaseAccess", "1") == "1") WorldBaseAccess.Start(assembly);
 			// Default on: WorldTutorial=0 in [Runtime] leaves out GCO's lessons,
 			// the "Tutorial" row on its first page (WorldTutorial.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldTutorial", "1") == "1") WorldTutorial.Start(assembly);
@@ -394,6 +400,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// missiles inside (PalletStrikes.cs). Any DCM campaign; binds DCM on
 			// its own, never throws into it.
 			if (Policy.TextOption(lines, "PalletStrikes", "1") == "1") PalletStrikes.Start(assembly);
+			// Default on: FlightStores=0 in [Runtime] leaves Dynamic Campaign Mod
+			// giving an aircraft its whole loadout again in every battle, though
+			// its flight has fired on the campaign map or in a battle before. On,
+			// it comes in with what the flight has left (FlightStores.cs). Any DCM
+			// campaign; binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "FlightStores", "1") == "1") FlightStores.Start(assembly);
 			// Default on: SalvosFlyOn=0 in [Runtime] leaves missiles on the
 			// campaign map where they were while the player fights a battle, as
 			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
@@ -404,6 +416,18 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// On, its clock runs on by the time the battle took before the
 			// campaign map comes back (WorldMovesOn.cs). Binds DCM on its own.
 			if (Policy.TextOption(lines, "WorldMovesOn", "1") == "1") WorldMovesOn.Start(assembly);
+			// Default on: BattleSalvos=0 in [Runtime] leaves a strike's missiles on
+			// the campaign map while a battle is fought where they pass, as Dynamic
+			// Campaign Mod has it. On, those that cross within BattleSalvosNm of the
+			// battle's centre fly through it as the game's own missiles, at most
+			// BattleSalvosMax of them, and the strike on the campaign map is cut by
+			// what the battle did to it (BattleSalvos.cs). Binds DCM on its own.
+			if (Policy.TextOption(lines, "BattleSalvos", "1") == "1")
+			{
+				if (int.TryParse(Policy.TextOption(lines, "BattleSalvosNm", "120"), out int salvoNm)) BattleSalvos.RadiusNm = Math.Max(20, Math.Min(400, salvoNm));
+				if (int.TryParse(Policy.TextOption(lines, "BattleSalvosMax", "36"), out int salvoMax)) BattleSalvos.Limit = Math.Max(1, Math.Min(200, salvoMax));
+				BattleSalvos.Start(assembly);
+			}
 			// Default on: SteadyHelm=0 in [Runtime] leaves a ship without a waypoint
 			// circling with its rudder over after it dodged another ship, as in the
 			// game (SteadyHelm.cs).
@@ -679,7 +703,8 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Default on (owner, 30 Dec 2026: a battle at half speed): the J-15, J-16
 			// and CV16/CV17 mods no longer repeat a search that finds nothing and a
 			// log line every frame, nor the Z-20 add-on its search of the whole
-			// scene every second (ModRepeats.cs). ModRepeats=0 leaves them be.
+			// scene every second; the AC-130's guns no longer search every plugin for
+			// a mod that is not there at the first altitude order (ModRepeats.cs). ModRepeats=0 leaves them be.
 			ModRepeats.Start(assembly, Policy.TextOption(lines, "ModRepeats", "1") == "1");
 			// Default on (the same battle): missiles, bombs and torpedoes that
 			// nobody has fired are called once in 32 steps (IdleWeapons.cs).

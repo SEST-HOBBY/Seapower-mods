@@ -187,7 +187,8 @@ class SouthernAccess(unittest.TestCase):
             world["ground"][section].pop("South_Korea")
         world["careerStarts"]["starts"] = [start for start in world["careerStarts"]["starts"]
                                            if start["id"] not in {"gco_sg_strait", "gco_gr_kythira", "gco_tr_bosporus",
-                                                               "gco_de_nordholz"}]
+                                                               "gco_de_nordholz"}
+                                           and "_navbase_" not in start["id"]]
         world["standIns"] = [name for name in world["standIns"]
                              if not name.startswith(("hn_ss_papanikolis_214 ", "ch_ss_thomson_mlu named HS ",
                                                      # Turkey's boats are Turkish Navy Mod's own

@@ -7,17 +7,19 @@
 # R.A.T.S. Topographic Map with Rigging (topo on the planning maps and on the
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
-# for crewed squadrons only (DCM's worn-out trigger); runways put out in a battle
+# for crewed squadrons only (DCM's worn-out trigger); aircraft that have fired coming
+# into a battle with what they have left; runways put out in a battle
 # on the report's front page and on the campaign map; the BASES list of the campaign's bottom bar; missiles dropped in pallets
-# in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; command of friendly forces
+# in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; a campaign strike flying through a battle fought on its way; the GCO features that meet at a battle's end and in a save, all on at once; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
 # prices and the points for ships at the start of a Career; GCO's fixed fleet
-# (the fleet ledger, no warships built, the enemy's groups from his reserve); GCO's land war
+# (the fleet ledger, no warships built, the enemy's groups from his reserve); allied
+# bases earned by jobs for the host nation in a Career (every such start); GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
 # Land war page); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
-# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier and Z-20 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
+# ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier, Z-20 and AC-130 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
 # wheel scripts on the Stingray only, popped-out windows no larger than their monitor, MNO's own Formation Manager layout, the see-through setting of every window, the UI plugin's start without Contact Log, the B-21 lights option, load order entry in the Mod Manager, loadout merge, unit rules, the mission editor's date, world
 # places and places by zoom, moving zoned weather (mission weather fronts, the sensors that see
 # them and the tactical map's layer), weather placed in the mission editor (WX
@@ -135,6 +137,7 @@ t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 t WorldHullPricesTests "$here/WorldHullPricesTests.cs"
 t WorldFixedFleetTests "$here/WorldFixedFleetTests.cs" "$beta/runtime/FleetLedgerRules.cs"
+t WorldBaseAccessTests "$here/WorldBaseAccessTests.cs" "$beta/runtime/BaseAccessRules.cs"
 # A stand-in DCM fork: another assembly name, DCM's marker type names (as Pacific 2027 is published).
 printf 'namespace DynamicCampaignMod.Core.Sim { public class Promotions {} public class Admiralty {} }\nnamespace DynamicCampaignMod.Game.Session { public class CampaignSession {} }\nnamespace DynamicCampaignMod.UI.Start { public class StartScreen {} }\nnamespace DynamicCampaignMod.Core.Data { public class CommanderBook {} public class CampaignDefinition {} }\n' > "$out/generated/DcmForkStandIn.cs"
 csc "${switches[@]}" -target:library "-out:$out/DcmForkStandIn.dll" "${refargs[@]}" "$out/generated/DcmForkStandIn.cs"
@@ -152,7 +155,10 @@ t BaseDamageTests "$here/BaseDamageTests.cs"
 t BaseListTests "$here/BaseListTests.cs"
 t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
+t FlightStoresTests "$here/FlightStoresTests.cs" "$beta/runtime/FlightStoresRules.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
+t BattleSalvosTests "$here/BattleSalvosTests.cs" "$beta/runtime/BattleSalvoRules.cs"
+t GcoTogetherTests "$here/GcoTogetherTests.cs"
 t CampaignIntelTests "$here/CampaignIntelTests.cs" "$beta/runtime/CampaignIntelPicture.cs"
 t MissionEndChoiceTests "$here/MissionEndChoiceTests.cs" "$beta/runtime/MissionEndRules.cs"
 t AirfieldPreparationTests "$here/AirfieldPreparationTests.cs" "$beta/runtime/AirfieldPreparationRules.cs"
@@ -314,6 +320,8 @@ run world-hull-prices mono "$out/WorldHullPricesTests.exe" "$flat" "$out/SEST.Ru
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-fixed-fleet mono "$out/WorldFixedFleetTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-base-access mono "$out/WorldBaseAccessTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run dcm-beside-a-fork mono "$out/DcmForkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$out/DcmForkStandIn.dll"
 run dcm-new-version-fit mono "$out/DcmFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$work/dcm-fit"
 run other-mods-new-version-fit mono "$out/AuthorFitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws" "$work/author-fit"
@@ -327,8 +335,15 @@ run bases-list mono "$out/BaseListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json"
 run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
+run flight-stores mono "$out/FlightStoresTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$root/mods-source" "$flat/Seapower-Scripts.dll" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run battle-salvos mono "$out/BattleSalvosTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$flat/Seapower-Scripts.dll" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+# MNO_GCO_SAVE: a saved game of GCO (Career or not) to load with everything on.
+run gco-together mono "$out/GcoTogetherTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" ${MNO_GCO_SAVE:+"$MNO_GCO_SAVE"}
 run base-alerts env -u MONO_PATH mono "$out/BaseAlertTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/campaign/SEST_Campaign/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run campaign-intel-situation mono "$out/CampaignIntelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run mission-end-choice mono "$out/MissionEndChoiceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
@@ -339,7 +354,7 @@ run unrep-handoff mono "$out/UnrepHandoffTests.exe" "$flat" "$out/SEST.RuntimeFi
 run ini-save-fix mono "$out/IniSaveFixTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run terrain-lookup mono "$out/TerrainLookupTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$work/terrain-lookup"
 run battle-profile mono "$out/BattleProfileTests.exe" "$flat" "$out/SEST.ContactsFix.dll"
-run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll 2>/dev/null)
+run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll "$ws"/3559495372/AirborneSideGuns.dll 2>/dev/null)
 run idle-weapons mono "$out/IdleWeaponsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run clock-catch-up mono "$out/ClockCatchUpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"

@@ -159,8 +159,8 @@ HOME_BASES = [
     # Taiwan's fleet and air force are Republic of China Armed Forces' units
     # (31 Dec 2026, the owner's decision); the submarines (submarines.py) stay
     # Modern ROC Navy's. The Kang Ding class is Republic of China Armed Forces'
-    # own model too (1 Jan 2027): Modern ROC Navy's 2026 refit is the French La
-    # Fayette hull with stock launchers set on it, which the owner found poor.
+    # own model too (1 Jan 2027): Modern ROC Navy's 2026 refit is put together
+    # on the stock Kidd-class model, which the owner found poor.
     # It gives up the refit's TC-2N cells for the Sea Chaparral fit the class
     # still mostly carries. roc_ffg_kangding_2026 stays in the catalogue, so a
     # save that holds one still loads. The three air bases stand on that mod's

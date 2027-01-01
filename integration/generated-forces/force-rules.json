@@ -217,6 +217,10 @@
   ],
   "units": ["wp_cv_orel*", "rn_ssn_warspite", "rfn_ddg_21956*", "usn_ddg_arleigh_concept", "usn_ffg_oliver_hazard_perry_mlu", "usaf_yf-23_black_widow_ii", "ger_ffg_f126*", "wp_mig-28", "usaf_f-2a*", "ace_f-2a", "yns_*"]
  },
+ "stand_ins_about": "Where two mods model the same class and one model is poor, a draw takes the better one. use is the unit drawn, instead_of the units it stands in for: they are left out of every draw while use is installed, and come back by themselves when it is not. years are the class's first and last year in service, used for every variant of use in place of its own, which may cover one refit only.",
+ "stand_ins": [
+  {"use": "roc_ffg_kangding_2016", "instead_of": ["roc_ffg_kangding_1996", "roc_ffg_kangding_2026"], "years": [1996, 2040]}
+ ],
  "nations_about": "A side is a list of the nation names units carry. A nation in no list is a side of its own. Russia includes units registered as Soviet: the years in service keep the old ones out of a present-day mission.",
  "nations": {
   "United States": ["US"],

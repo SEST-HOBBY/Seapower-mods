@@ -199,6 +199,19 @@ static class GeneratedForcesTests
     // slot asks. A unit is of a named mod by its name (the build's list, which
     // also covers MNO's own copies of that mod's files) or by where the file
     // the game read lies.
+    static void StandIns()
+    {
+        ForceRules R = GeneratedForcesData.Rules();
+        ForceUnit old96 = Unit("roc_ffg_kangding_1996", displacement: 3800, variants: "Variant6~RoC~1996~0");
+        ForceUnit old26 = Unit("roc_ffg_kangding_2026", displacement: 3800, variants: "Variant6~RoC~2026~0");
+        ForceUnit better = Unit("ROC_ffg_kangding_2016", displacement: 4100, variants: "Variant6~RoC~2015~2016");
+        string Draw(int year, ForceUnit like, params ForceUnit[] units) => string.Join(" ", R.Eligible(units,
+            new ForceRequest { Kind = "Vessel", Groups = new List<string> { "AirDefenceShip" }, Nations = R.Side(new[] { "Taiwan" }), Year = year, Like = like }).Select(p => p.Unit.Name));
+        Check(Draw(2028, null, old96, old26, better) == better.Name && Draw(2005, null, old96, old26, better) == better.Name, "the better Kang Ding model is drawn instead of the two built on another ship's hull, over the class's years");
+        Check(Draw(2028, old96, old96, old26, better) == better.Name, "a Same slot placed as the poorer model draws the better one");
+        Check(Draw(2028, null, old96, old26) == old96.Name + " " + old26.Name, "without the better model's mod they are drawn as before");
+    }
+
     static void WhatIf()
     {
         ForceRules R = GeneratedForcesData.Rules();
@@ -461,6 +474,7 @@ static class GeneratedForcesTests
         var game = Assembly.LoadFrom(Path.Combine(refs, "Seapower-Scripts.dll"));
         Rules();
         WhatIf();
+        StandIns();
         GamePremises(Path.Combine(refs, "Seapower-Scripts.dll"));
         Native(rt, game);
         int slots = (args.Length >= 5) ? Parity(args[2], args[3], args[4]) : 0;

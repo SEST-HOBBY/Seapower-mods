@@ -30172,6 +30172,166 @@
         }
       },
       {
+        "id": "gco_us_navbase_souda",
+        "name": "Souda Bay naval base",
+        "nations": [
+          "US"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 35.7,
+        "lon": 24.2,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "med_souda_bay_nsa",
+          "title": "Guard Souda Bay",
+          "briefing": "Souda Bay on Crete is the 6th Fleet's forward base in the eastern Mediterranean, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect Russian submarines from Tartus and Tobruk, and aircraft from Libya.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_us_navbase_yokosuka",
+        "name": "Yokosuka naval base",
+        "nations": [
+          "US"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 34.9,
+        "lon": 139.6,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "wpac_yokosuka_naval_base",
+          "title": "Guard Yokosuka",
+          "briefing": "Yokosuka is the 7th Fleet's main base and the home of its forward carrier, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect submarines off Sagami Bay and long-range bombers.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_uk_navbase_clyde",
+        "name": "Clyde naval base (Faslane)",
+        "nations": [
+          "UK"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 55.4,
+        "lon": -5.1,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_uk_faslane",
+          "title": "Guard the Clyde",
+          "briefing": "Faslane on the Clyde is the home of the Royal Navy's submarines, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect Northern Fleet submarines in the North Channel.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_jp_navbase_kure",
+        "name": "Kure naval base",
+        "nations": [
+          "Japan"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 33.7,
+        "lon": 132.3,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_jpn_kure",
+          "title": "Guard Kure",
+          "briefing": "Kure, on the Inland Sea, is the JMSDF's base for its largest ships and its submarines, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect submarines in the Bungo Channel, and missiles and aircraft from the west.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ru_navbase_severomorsk",
+        "name": "Severomorsk naval base",
+        "nations": [
+          "Russia"
+        ],
+        "kind": "tf",
+        "difficulty": "easy",
+        "lat": 69.5,
+        "lon": 33.7,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_rus_severomorsk",
+          "title": "Guard Severomorsk",
+          "briefing": "Severomorsk is the Northern Fleet's main base, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect NATO submarines off the Kola inlet and cruise missiles.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_cn_navbase_qingdao",
+        "name": "Qingdao naval base",
+        "nations": [
+          "China"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 35.8,
+        "lon": 120.9,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_chn_qingdao",
+          "title": "Guard Qingdao's harbour",
+          "briefing": "Qingdao is the Northern Theatre Navy's main base, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect South Korean and American submarines, and aircraft from Osan and Kunsan.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_cn_navbase_yulin",
+        "name": "Yulin naval base (Hainan)",
+        "nations": [
+          "China"
+        ],
+        "kind": "tf",
+        "difficulty": "medium",
+        "lat": 17.9,
+        "lon": 109.6,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "chn_hainan_yulin_naval_base",
+          "title": "Guard Yulin",
+          "briefing": "Yulin on Hainan is the Southern Theatre Navy's base for its submarines and carriers, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect American submarines and carrier aircraft.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
+        "id": "gco_ir_navbase_bandar_abbas",
+        "name": "Bandar Abbas naval base",
+        "nations": [
+          "Iran"
+        ],
+        "kind": "tf",
+        "difficulty": "hard",
+        "lat": 26.9,
+        "lon": 56.2,
+        "firstOrder": {
+          "kind": "defend",
+          "base": "home_irn_bandar_abbas",
+          "title": "Guard Bandar Abbas",
+          "briefing": "Bandar Abbas on the Strait of Hormuz is the navy's main base, and you command it and the ships that work from it. Keep a ship within 60 nm of the base for 12 hours in all within 2 days and see that it is not attacked. Expect the US 5th Fleet out of Bahrain and aircraft from Al Dhafra.",
+          "radiusNm": 60,
+          "hours": 12,
+          "days": 2
+        }
+      },
+      {
         "id": "gco_us_sigonella",
         "name": "Naval Air Station Sigonella",
         "nations": [

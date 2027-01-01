@@ -1,0 +1,384 @@
+{
+ "_comment": "MNO 1.2.24 as an update of the published MNO 1.2.23 Workshop item 3849057685. files: what 1.2.24 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.23 bytes of the files replaced or removed.",
+ "format": 4,
+ "release": "1.2.24",
+ "item": "3849057685",
+ "over": "1.2.23",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "b604ac03018d08f5cc6823008514b8c2f117611e4ed631f94c14d0c91e64042d"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "796eda9152fd046bbf5a6adc54db25abeaa358ea0affbbff07c4dc102a1eb95b"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "e1a555a25c7d1653ff45ceeef70d1a9a009ad4f0833f8d265911d6113fb7a8a4"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "743a4b28d6428095c889f0e61c4859a57d83a1dad389dd416c3596c5b88602fe"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "8d50326eaa9f78874acd01c1b2f28a6656e2d1ba47215228dae29a967b2fbd34"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "2fbf9cd8a22c453b619453ca89d54fbf8755c9ef3b5df02724d3aeabd89cd439"
+  },
+  {
+   "path": "aircraft_overwrite/usn_p-8a_SEST_review.ini",
+   "sha256": "6eb18bf179cf44acf28864df8f07460f19b88f9dd9b4a4ed823184f70de1a419"
+  },
+  {
+   "path": "aircraft_overwrite/usn_p8_2027_SEST_review.ini",
+   "sha256": "cfed694fb77439be8465f42eb1bf065dc1f695ee5a3c457bc31d829d187115a0"
+  },
+  {
+   "path": "animations/eu_nulka_hatches.ini",
+   "sha256": "853f804589b46eaabe5e2fd2f19402fd9a50682cc1614fb737476dfcbded634c"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "0d450729934b96c1b1a8e3734823b0e56afb4e7fe83e47879a5054b55f8d6f82"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
+   "sha256": "c1272f6d965b9edaee17551f0014a22e39a57b18a7459dd48374be9bd13d6751"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Convoy escort.ini",
+   "sha256": "58063293388878ae4caeae591ad408a42c037d723cab27d075e8014c3ce908dc"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Submarine barrier.ini",
+   "sha256": "57666789077bc3663ad524669076ef8d439431e53b4e1d61b26d848fcbcdeb99"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Surface action.ini",
+   "sha256": "519d2c2904224174407d233ebb7fe83ffd6c90d362e9d47e27b9188654bf2e9b"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Air raid.ini",
+   "sha256": "ed1440d797658001f03280ea8c7f8fa6cd8f502ace32c4c08e37025d814cde3d"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Convoy escort.ini",
+   "sha256": "664f48b25b521dc75eb3c424697170df8b5e1b3016558b3ee41b0f12009c10c1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Submarine barrier.ini",
+   "sha256": "26331183302678a12ec2038764b43cd42a4c36df02ac22910f8967f6a9b72efc"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Surface action.ini",
+   "sha256": "06c46c7b6e2ef9c5fc2a2c69dd67dd587dd4dec263af1036202243ef6b33c920"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Air raid.ini",
+   "sha256": "4b1dd947079ed69a7b9481db7d5f038b1a42afb3372f4dad9794d0fe1491e39f"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Convoy escort.ini",
+   "sha256": "56999415a415789255a2d47451d6f9eb6e88ff095aac8a263d0304c0449ebe58"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Submarine barrier.ini",
+   "sha256": "6a0d5d77969a415737f7560b776403ef8c2341c0ee214c522b244781c56521a6"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Surface action.ini",
+   "sha256": "7f35b6e817101f800de2b273be8f4283abe63ea4cf3f1d437e91aeaf032e0cdc"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Air raid.ini",
+   "sha256": "e679bd7f2c5d58a3551f96116fa02e085b168bc42978e9b9e93d4ad36f603ac8"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Convoy escort.ini",
+   "sha256": "76fa976a24b1be6c3b552f7490c997077567836665fa03bc10e417dcf3c293b3"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Submarine barrier.ini",
+   "sha256": "d878f942abcfe8d6f2b496802228181f948b386c36500b3dee99d2a9be156cb9"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Surface action.ini",
+   "sha256": "09b2a301a343105abc7f9f870f9771b774c60b750bb9ed5340d3b0702c9f6a54"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Convoy escort.ini",
+   "sha256": "42ffb59c2ce4c4a263c1530fb97a6fd84768e39b1e5f5223fbbfeaec3efe42ba"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Surface action.ini",
+   "sha256": "d04e79218d99cdead40262d4368adb29b4f9b5e920ac055e299b28fee399ede1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Air raid.ini",
+   "sha256": "abcdf5f8bc72eaeffa5d6ac887a159beeacaef5f4e357c80852dc2c71d6f89f1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Convoy escort.ini",
+   "sha256": "3449b26bd47191a6810df49df8878cfffe6dcd8f55242a7d0851d688888ded2a"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Submarine barrier.ini",
+   "sha256": "df1ae60cd3102c9dae2638f1b993f4f9225b8114994f14d49f086633799093e5"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Surface action.ini",
+   "sha256": "c1a653f862ea96c255551ac996c7a8973be0bd3be20eda0a379a13c66358e7a7"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "b118fac0cee080cd6b5451e0e2991cf46b01051a363611d5c1c2bd74f252ea0f"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "6435ed88b8d51122980e1ce278dad2f48809ff900f59804613878dea8f3f269e"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "f9c6d78fc32e5d7cecfa45e7831078e134abc8ded957bbc82918b6f29013f36f"
+  },
+  {
+   "path": "plugins/SEST.MenuBackground.dll",
+   "sha256": "568c6f028b47247cf26d2f75eb26604fbe431e84ebe6dfcd61259245f07d10c1"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "f6cb825e9502fe5dda11b975b67be0e9832e2729c83ff31c8540e86605772f3f"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "8a447e6f5e1c19d5fd1e2522a1f6b8d024e86458fa434dd3de9bb5d1a350f036"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "bece91d8d372f457c60519ae3060a157dcaebef959a7904a4fb0a7656d30885f"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_dedalo_Catalog_SEST.ini",
+   "sha256": "2531f599d7733aac3db9da9bb37c0cc0ecb88d0de9e8daaa246c50cf5d55c69b"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_dedalo_late_Catalog_SEST.ini",
+   "sha256": "c375318a8fa0e22144c7e6a7eda409dd47791ea2660cbfebeea02a0a1996cb08"
+  },
+  {
+   "path": "vessels_overwrite/ae_cvl_principe_asturias_Catalog_SEST.ini",
+   "sha256": "fef11c37ad22efbca255bcbad3514a739881b775f4ccccdc614ea11db5f7c69c"
+  },
+  {
+   "path": "vessels_overwrite/ae_lhd_juan_carlos_Catalog_SEST.ini",
+   "sha256": "dba918a41ab85567ceee894e93678e223e80fc53509038a63a394dfa7fd6ef20"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_60_deck_parkings_Catalog_SEST.ini",
+   "sha256": "d40044c1035fc98919cd96687b1c362c9e3005e725b05d9d8823a584d7c13950"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_60_low_Catalog_SEST.ini",
+   "sha256": "5095beab7b0e5d0b8c619f872849c1611c140ea1a3f0baf8fec9ca6f79a36f49"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_70_deck_parkings_Catalog_SEST.ini",
+   "sha256": "0bf7100a6d66a5c6b8d315aa5e611620eaddb8bc70deba75dfea16b55a1c5cf7"
+  },
+  {
+   "path": "vessels_overwrite/fra_cv_clemenceau_70_low_Catalog_SEST.ini",
+   "sha256": "2eca4bbcd1231b22aff080a4d554803e1c6090449a0f1a03df08e3efc4d1d4c6"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_1994_Catalog_SEST.ini",
+   "sha256": "43a08754f05569545941a2dded7a9c076c88644673b056e8e658f636b0b5ad3f"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2007_Catalog_SEST.ini",
+   "sha256": "71bb677fc734a57dbce0d6179ad5c3698d1c5f0de8e31b578f020897bd56042d"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2012_MVP_Catalog_SEST.ini",
+   "sha256": "9d4f108ce022be85175830fcc06bc20d700a7e753b61a2788ee4deabf3b35bc2"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2015_essm_Catalog_SEST.ini",
+   "sha256": "fccbbdd60838c8726ae7f45e5285dc8ffa0be757fca00415374c425f0fb4ea9d"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2025_mlu_Catalog_SEST.ini",
+   "sha256": "9c76cd592e246140e18a90981e7ed37811f5892f188dd803fb72453f6e34f2ea"
+  },
+  {
+   "path": "vessels_overwrite/ger_ffg_f123_2030_mlu_high_Catalog_SEST.ini",
+   "sha256": "2e85decf8dd5bb7b3fe65be3a5f1d839f40c8eb17f38a73480951a77a3c927f4"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch1_early_Catalog_SEST.ini",
+   "sha256": "2b8183ba7531e3bf04a181040e2c1a4fa9c27def08af869d9de34eb2c0bfa9f8"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch1_late_Catalog_SEST.ini",
+   "sha256": "27baa5defc254084238ba319865c8d3d27f99e3d1462d2035d17002b47435d9f"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch2_Catalog_SEST.ini",
+   "sha256": "11eaf3aaaf075f18d34036d1d065948fe658db54f1d4d35b99a32da50e216a68"
+  },
+  {
+   "path": "vessels_overwrite/ger_fsg_k130_batch2_late_Catalog_SEST.ini",
+   "sha256": "aef86de8983faa60209d0fceaad0e03c9f2975bd6f705c14b7a767324ce0a079"
+  }
+ ],
+ "delete": [],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "3108a0b77539ac8b2ce4a71044760ad6975ac9f43e495da464dbdef57cbbdd6e"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "f202aab5b0731005c1b4f767540c34915aff44caac14807b2e9c51e707e219cd"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "d534928880d5c8ace9040a0ecc139fab7f835f2b97c46cef506ff110792a91f2"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "5b09054b7f840079ba997134afacf4b7c0531c87b601819d61aa073f0e233feb"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "3d3d970e37134967c71315bf2e9ea32597d1088e89d968ffb46f24a26e8a9536"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "1726a86b1ebd770c36c8bfcda32911a29f1baf3895bc6e70c0d197e50ae85e36"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "0287e56008259250e5d3c66be0a481cf766740c29945fe7a18b9f107b27d5893"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
+   "sha256": "e9edc660dc180d6740b1afae38d46aaeea89294bcc7205b930c50a9240cc12fa"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Convoy escort.ini",
+   "sha256": "79c9b73379779a895398d60b580e1e8b74b7cffd027e4277be0e56eb297b1d91"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Submarine barrier.ini",
+   "sha256": "f0f113a086e9a1c5b168610b2943f00fe40fd2a8315c15227e7e6b6d52129eb5"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Coral Sea - Surface action.ini",
+   "sha256": "3ea86ba52801b5de5cb652bdbdd52d8fd5018dc867006f6907249c7b963371ef"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Air raid.ini",
+   "sha256": "61134bf01004f7acd2c6cf865e5185a951a4862232bd16ed335f3749279df939"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Convoy escort.ini",
+   "sha256": "22a8b6ca9fea35cbc2fd6fbaab98a48aed8db66cdf9bc39ce04c38935a683a5a"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Submarine barrier.ini",
+   "sha256": "56cdf52bd2b07b182220e7cbf1702cba6fcc61726adbda3102e78cac12fc36d7"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Eastern Mediterranean - Surface action.ini",
+   "sha256": "424fc489484306d8d2a103f95d77de0edcaa092fe431bd5aa1035a555af26cab"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Air raid.ini",
+   "sha256": "4709674fafa03ae93d735b3507b59c896aceed2bb50106bb5d9d4fc9649ac92b"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Convoy escort.ini",
+   "sha256": "2c3857d1c1a70fe27e16470c5a8694c56f3e5ed356b514e91c2dc964dfffb11d"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Submarine barrier.ini",
+   "sha256": "f183ce00358059b56a6c2d08d586c7e768ae83b9864fcefbcbc8f0e198f11870"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Luzon Strait - Surface action.ini",
+   "sha256": "220e9bb3237db01d1cea8ea92df01cc2f59e58b2c5b33865ff6c1ebe63fd4c88"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Air raid.ini",
+   "sha256": "1579cacee8fa1c84d52e83d572c8c1f8d201ce163f1c7a195862aa60a1876792"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Convoy escort.ini",
+   "sha256": "44e46dfe97990de351437fd2bc383d2201a00d12d7b7c5a61e1de39f892a97f0"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Submarine barrier.ini",
+   "sha256": "29a135000f1722731b144d63c38f7e06a576a03346238c85c9a76e5b617d70c1"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Norwegian Sea - Surface action.ini",
+   "sha256": "950530cd8f159583c8efbe2b73f6c48a6656967bd6068e19cf54d31133799efa"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Convoy escort.ini",
+   "sha256": "e86dbba9457ceff50f47d0402df835ef97f2e5b826dd5b1c5c9eae7ad9a4c316"
+  },
+  {
+   "path": "missions/MNO Generated Forces/Persian Gulf - Surface action.ini",
+   "sha256": "1432da079a713db9fbd02071b29a7762aaa092dc2a876b6354189785e4fd234f"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Air raid.ini",
+   "sha256": "6ee8cd7be338fc78f6ee5255f527f6571867c430b50826a352601b0d2b200274"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Convoy escort.ini",
+   "sha256": "7f8a4b3604fdb927f91b949228231b763ce374797119af766628946cf09a323e"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Submarine barrier.ini",
+   "sha256": "d34f16de188a31c04482039bbc39e8a933539385a7c8d7327cd24c68144979d0"
+  },
+  {
+   "path": "missions/MNO Generated Forces/South China Sea - Surface action.ini",
+   "sha256": "06c54714b05b9ecb4a66088ce16e64306e919ba63d615a08c1fac6638f6aef42"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "be6c02358d1a8e2d5ccebcc3785be8d7c897434ef96cde7e0c5c59550d407092"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "ac7c5b2ecf9474877e8786d9e50a7b934abc8b3e83e73370770822ea49ab94c8"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "a5cecebe7b26fe0022329cd3fc998f268c805fe2c47a965f85e43d90cf8bd388"
+  },
+  {
+   "path": "plugins/SEST.MenuBackground.dll",
+   "sha256": "f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c361241b"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "075308d3217b57637b95f62b9c45372f3d4a204d89cb87735a03860c9e54a92f"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "fd57876a537a2d86204b92a82ecd1a85ad44bfe7226d5d8d276a674f73f73d5e"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "155d471e1bd158197e9d683f8131a7d3867fd1b1cd6d4687121404c2208a7378"
+  }
+ ]
+}

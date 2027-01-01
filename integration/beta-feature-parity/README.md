@@ -783,6 +783,27 @@ on. A fault or `WorldFixedFleet=0` leaves DCM's own behaviour.
 `tests/WorldFixedFleetTests.cs` checks the ledger alone and the adapter on
 DCM's own Order, Ask, Sunk, Write and Read.
 
+`runtime/WorldBaseAccess.cs` with `runtime/BaseAccessRules.cs` is GCO's base
+access, for a Career begun at an air base, in a submarine or at a naval base
+(`_navbase_` in the start's id: a task force start to DCM, whose first order's
+base is the port it commands). The rules are host free, with a versioned saved
+form (`mno-base-access/1`, save member `SestAccess`, written before MNO's other
+members): which base is closed, which host asks next (distance plus half its
+distance from the enemy), for which job, and how long it may take. The adapter
+has `Admiralty.FirstOrder` make each job from a start written in memory, after
+DCM's own `Written` and `Fits` have agreed to it, so DCM judges and pays it.
+`Admiralty.CareerRoom` holds HQ's ordinary offers while a host waits;
+`Missions.PortsOf`, `Missions.ReturnToPort`, `Orders.SetCourse` and
+`Rebases.Choices` keep the player's own groups and squadrons out of a closed
+base, except a group with damage or under 30 % fuel; `CommandTree.SyncSectors`
+resets every base's superior at each sync, so earned bases are put back under
+the player's post after it. From a sector's command up all bases are open.
+Aircraft landing short of fuel and refuelling stops are not gated, and neither
+are the side's other commanders. A save without the member has every base open.
+A fault or `WorldBaseAccess=0` leaves DCM's own behaviour.
+`tests/WorldBaseAccessTests.cs` begins every such start through DCM's own code;
+with `SEST_HEIGHTMAP` set to the game's `lowres.raw` it runs on the real coasts.
+
 `runtime/GroundOrderLine.cs` (rules in `GroundOrderLineRules.cs`) puts three
 windows in order that Expanded Ground Forces 2.7.1 (Workshop 3847479552) leaves
 broken on Dynamic Campaign Mod 1.0.7: the Shipyard's order line with the Request
@@ -837,6 +858,16 @@ player to a base in one step. DCM opens one by a quick double-click on a symbol 
 - `tests/BaseListTests.cs` gathers and searches the list in GCO for both sides. The
   window and the clicks need the UI library and are only seen in the game.
 
+`runtime/FlightStores.cs` (rules in `FlightStoresRules.cs`) brings aircraft that have
+fired into a battle with what is left. DCM counts a flight's rounds, but a battle's
+file names only the loadout, which the game hangs up whole, so a flight on its way
+home was armed again. A postfix on `MissionWriter.WriteUnit` adds the game's own
+`LoadedAmmunitions` line for the hardpoints that are not full, each aircraft with
+DCM's share of the flight's rounds; guns, chaff and drop tanks stay, and a full
+flight's battle is DCM's file byte for byte. Rearming stays DCM's, after landing,
+with its time and from the base's stock. `FlightStores=0` leaves it out
+(`tests/FlightStoresTests.cs`).
+
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
 file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the
@@ -852,7 +883,20 @@ clock itself on by those hours, by DCM's own `CampaignSim.Advance`, between the
 battle and the campaign map (postfix on `BrokenObjectsWatch.AfterBattle`). Those who
 fought hold still meanwhile, what counts from the battle's end is moved on too, and
 the clock stops at a new contact; missiles then fly the rest by `SalvosFlyOn`.
-`WorldMovesOn=0` leaves it out (`tests/WorldMovesOnTests.cs`). `runtime/DecoyRounds.cs` takes the warhead off a
+`WorldMovesOn=0` leaves it out (`tests/WorldMovesOnTests.cs`). `runtime/BattleSalvos.cs`
+(rules in `BattleSalvoRules.cs`) puts a strike's missiles into a battle the player
+fights where they pass: DCM builds a battle from ships, aircraft and bases only and
+settles `CampaignState.Salvos` by its own dice on arrival. A strike of either side
+whose line to its target comes within `BattleSalvosNm` (120) of the battle's centre
+is placed as the game's own missiles at the minute the campaign has them there, by
+the call the game's developer console uses (`DevModeUtils.createAmmunitionObjectInstance`,
+`Container_Launch` without a launcher), at most `BattleSalvosMax` (36) a battle, one
+for one. A prefix on `BattleExit.Leave` cuts the strike's `Count` by what was lost,
+and by all that entered when its target base stood in the battle (they struck it
+there and DCM books that with the battle); the rest flies on and arrives by DCM's
+rules. Nuclear and lofted ballistic missiles stay on the map. Nothing is kept in a
+save: a missile's place at a minute follows from its line, so a battle loaded again
+puts them back. `BattleSalvos=0` leaves it out (`tests/BattleSalvosTests.cs`). `runtime/DecoyRounds.cs` takes the warhead off a
 missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and gave
 it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
 missiles and the decoys are in `tests/PalletStrikesTests.cs`.

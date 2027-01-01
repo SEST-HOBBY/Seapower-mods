@@ -1297,30 +1297,30 @@
    "unit": "ae_cvl_dedalo",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ae_cvl_dedalo_Reload_SEST.ini"
+    "vessels_overwrite/ae_cvl_dedalo_Catalog_SEST.ini"
    ]
   },
   "vessels/ae_cvl_dedalo_late": {
    "unit": "ae_cvl_dedalo_late",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ae_cvl_dedalo_late_Reload_SEST.ini"
+    "vessels_overwrite/ae_cvl_dedalo_late_Catalog_SEST.ini"
    ]
   },
   "vessels/ae_cvl_principe_asturias": {
    "unit": "ae_cvl_principe_asturias",
    "supplier": "3630495619",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ae_cvl_principe_asturias_CrossDeck_SEST.ini"
+    "vessels_overwrite/ae_cvl_principe_asturias_Catalog_SEST.ini"
    ]
   },
   "vessels/ae_d31_audaz_mod": {
@@ -1483,7 +1483,7 @@
    "unit": "ae_lhd_juan_carlos",
    "supplier": "3731208477",
    "mno_copy": false,
-   "uses": 6,
+   "uses": 7,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
@@ -4744,10 +4744,10 @@
    "unit": "usn_p-8a",
    "supplier": "3737267013",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "aircraft_overwrite/usn_p-8a_SEST_aar.ini",
-    "aircraft_overwrite/usn_p-8a_SEST_stat.ini"
+    "aircraft_overwrite/usn_p-8a_SEST_review.ini"
    ]
   },
   "aircraft/usn_p8": {
@@ -4764,10 +4764,10 @@
    "unit": "usn_p8_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "aircraft_overwrite/usn_p8_2027_SEST_aar.ini",
-    "aircraft_overwrite/usn_p8_2027_SEST_stat.ini"
+    "aircraft_overwrite/usn_p8_2027_SEST_review.ini"
    ]
   },
   "aircraft/usn_p_8a": {
@@ -11466,36 +11466,40 @@
    "unit": "fra_cv_clemenceau_60_deck_parkings",
    "supplier": "3628201887",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/fra_cv_clemenceau_60_deck_parkings_Catalog_SEST.ini"
    ]
   },
   "vessels/fra_cv_clemenceau_60_low": {
    "unit": "fra_cv_clemenceau_60_low",
    "supplier": "3628201887",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/fra_cv_clemenceau_60_low_Catalog_SEST.ini"
    ]
   },
   "vessels/fra_cv_clemenceau_70_deck_parkings": {
    "unit": "fra_cv_clemenceau_70_deck_parkings",
    "supplier": "3628201887",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/fra_cv_clemenceau_70_deck_parkings_Catalog_SEST.ini"
    ]
   },
   "vessels/fra_cv_clemenceau_70_low": {
    "unit": "fra_cv_clemenceau_70_low",
    "supplier": "3628201887",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/fra_cv_clemenceau_70_low_Catalog_SEST.ini"
    ]
   },
   "vessels/fra_cv_clemenceau_80_deck_parkings": {
@@ -11542,47 +11546,47 @@
    "unit": "ger_ffg_f123_1994",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_ffg_f123_1994_CrossDeck_SEST.ini"
+    "vessels_overwrite/ger_ffg_f123_1994_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_ffg_f123_2007": {
    "unit": "ger_ffg_f123_2007",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_ffg_f123_2007_CrossDeck_SEST.ini"
+    "vessels_overwrite/ger_ffg_f123_2007_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_ffg_f123_2012_mvp": {
    "unit": "ger_ffg_f123_2012_MVP",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_ffg_f123_2012_MVP_CrossDeck_SEST.ini"
+    "vessels_overwrite/ger_ffg_f123_2012_MVP_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_ffg_f123_2015_essm": {
    "unit": "ger_ffg_f123_2015_essm",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_ffg_f123_2015_essm_CrossDeck_SEST.ini"
+    "vessels_overwrite/ger_ffg_f123_2015_essm_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_ffg_f123_2025_mlu": {
    "unit": "ger_ffg_f123_2025_mlu",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
@@ -11592,10 +11596,10 @@
    "unit": "ger_ffg_f123_2030_mlu_high",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_ffg_f123_2030_mlu_high_Reload_SEST.ini"
+    "vessels_overwrite/ger_ffg_f123_2030_mlu_high_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_ffg_f124": {
@@ -11702,40 +11706,40 @@
    "unit": "ger_fsg_k130_batch1_early",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_fsg_k130_batch1_early_Reload_SEST.ini"
+    "vessels_overwrite/ger_fsg_k130_batch1_early_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_fsg_k130_batch1_late": {
    "unit": "ger_fsg_k130_batch1_late",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_fsg_k130_batch1_late_Reload_SEST.ini"
+    "vessels_overwrite/ger_fsg_k130_batch1_late_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_fsg_k130_batch2": {
    "unit": "ger_fsg_k130_batch2",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_fsg_k130_batch2_Reload_SEST.ini"
+    "vessels_overwrite/ger_fsg_k130_batch2_Catalog_SEST.ini"
    ]
   },
   "vessels/ger_fsg_k130_batch2_late": {
    "unit": "ger_fsg_k130_batch2_late",
    "supplier": "3575847216",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/ger_fsg_k130_batch2_late_Reload_SEST.ini"
+    "vessels_overwrite/ger_fsg_k130_batch2_late_Catalog_SEST.ini"
    ]
   },
   "aircraft/ger_nh90_tth": {
@@ -23670,7 +23674,7 @@
  },
  "stats": {
   "required_items": 247,
-  "units_named": 4100,
+  "units_named": 4104,
   "units_from_required_items": 2347,
   "names_that_are_not_units": 212,
   "suppliers": 218
