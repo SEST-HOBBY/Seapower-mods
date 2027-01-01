@@ -9,7 +9,7 @@ runtime what to change in memory, for this pack's campaigns only:
     would not be painted in them (working dress, flight kit, an older
     uniform); 1 more stand(s) in until a navy has a better one, since no
     navy loses its last portrait.
-  * 53 more are left out in the navies shown by photographs, so that a
+  * 55 more are left out in the navies shown by photographs, so that a
     navy's officers are all photographs or all paintings.
   * 27 traits and 1 navy name(s) have new words for a 2028 war. What
     each trait does is DCM's and is unchanged.
@@ -22,7 +22,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-147 painted portraits for 21 navies, 42 of them of women: SocRefleX27 /
+112 painted portraits for 16 navies, 32 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's
@@ -693,6 +693,100 @@ name and face go together.
       Government of Thailand derivative work: Xiengyod (talk), CC BY 2.0
       (https://creativecommons.org/licenses/by/2.0/). From
       https://commons.wikimedia.org/wiki/File:Kamthorn_Phumhiran.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rocn_01.png: photograph of Huang Shu-kuang, Republic of China Navy
+      by 總統府, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/).
+      From
+      https://commons.wikimedia.org/wiki/File:Admiral_Huang_Shu-kuang_%E6%B5%B7%E8%BB%8D%E5%8F%B8%E4%BB%A4%E9%BB%83%E6%9B%99%E5%85%89%E4%B8%8A%E5%B0%87_(07.13_%E7%B8%BD%E7%B5%B1%E8%A6%96%E5%B0%8E%E6%B5%B7%E8%BB%8D%E8%BF%AA%E5%8C%96%E8%89%A6_28240854026_09be4f75b9_o).jpg,
+      cropped and scaled to 384 x 480.
+  mno_rocn_02.png: photograph of Liu Chih-pin, Republic of China Navy by
+      Official Photo by Mori / Office of the President, CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Navy_(ROCN)_Admiral_Liu_Chih-pin_%E6%B5%B7%E8%BB%8D%E4%B8%8A%E5%B0%87%E5%8A%89%E5%BF%97%E6%96%8C_(04.01_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E5%9C%8B%E8%BB%8D%E9%87%8D%E8%A6%81%E9%AB%98%E9%9A%8E%E5%B9%B9%E9%83%A8%E6%8E%88%E5%8B%B3%E6%9A%A8%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_-_Flickr_id_47512229991).jpg,
+      cropped and scaled to 384 x 480.
+  mno_rocn_03.png: photograph of Hu Zhan-hao, Republic of China Navy by
+      總統府 (Office of the President, Republic of China), CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg,
+      cropped and scaled to 384 x 480.
+  mno_rocn_04.png: photograph of Tang Hua, Republic of China Navy by 總統府
+      (Office of the President, Republic of China), CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg,
+      cropped and scaled to 384 x 480.
+  mno_saudi_01.png: photograph of Fahad A. Al-Ghofaily, Royal Saudi
+      Naval Forces by U.S. Navy photo by Petty Officer 2nd Class Jeremy
+      Boan, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:U_S_Pacific_Fleet_Commander_travels_to_the_Republic_of_Singapore_for_IMDEX_Asia_25_(9022480).jpg,
+      cropped and scaled to 384 x 480.
+  mno_saudi_02.png: photograph of Fahd bin Abdullah bin Mohammed, Royal
+      Saudi Naval Forces by U.S. Navy photo by Joseph P. Cirone, Public
+      domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:US_Navy_091015-N-8732C-048_Vice_Adm._Prince_Fahd_Bin_Abdullah_Bin_Mohammed,_commander,_Royal_Saudi_Naval_Forces,_right,_greets_Vice_Adm._Mike_Loose.jpg,
+      cropped and scaled to 384 x 480.
+  mno_saudi_03.png: photograph of Dakheel Allah Al-Wagdani, Royal Saudi
+      Naval Forces by Mass Communication Specialist 1st Class Peter D.
+      Lawlor, U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Adm._Jonathan_Greenert_shakes_hands_with_Royal_Saudi_Naval_Forces_Chief_of_Naval_Operations_Vice_Adm._Dakheel_Allah_Al-Wagdani..jpg,
+      cropped and scaled to 384 x 480.
+  mno_belgian_01.png: photograph of Michel Hofman, Belgian Navy by
+      Arlington National Cemetery, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Chief_of_Defence_for_Belgium_Admiral_Michel_Hofman_at_Arlington_National_Cemetery_on_April_5,_2023_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_belgian_02.png: photograph of Jan De Beurme, Belgian Navy by
+      Commander, U.S. Naval Forces Europe-Africa/U.S. 6th Fleet, Public
+      domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:181203-N-WO404-098_(32345101928).jpg,
+      cropped and scaled to 384 x 480.
+  mno_belgian_03.png: photograph of Tanguy Botman, Belgian Navy by Chief
+      Mass Communication Specialist Chad M. Butler, U.S. Navy, Public
+      domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:USS_Mount_Whitney_Hosts_Key_Leader_Engagement_in_Zeebrugge,_Belgium_%289796144%29.jpg,
+      cropped and scaled to 384 x 480.
+  mno_chilean_01.png: photograph of Edmundo González Robles, Chilean
+      Navy by tu Foto con el Presidente derivative work: Rec79 (talk),
+      CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Edmundo_Gonz%C3%A1lez_Robles.jpg,
+      cropped and scaled to 384 x 480.
+  mno_chilean_02.png: photograph of Enrique Larrañaga Martin, Chilean
+      Navy by Mass Communication Specialist 2nd Class Ryan Riley, U.S.
+      Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Enrique_Larra%C3%B1aga_Martin.jpg,
+      cropped and scaled to 384 x 480.
+  mno_chilean_03.png: photograph of Fernando Cabrera Salazar, Chilean
+      Navy by Gobierno de Chile, CC BY 3.0 cl
+      (https://creativecommons.org/licenses/by/3.0/cl/deed.en). From
+      https://commons.wikimedia.org/wiki/File:Fernando_Cabrera_Salazar_%28cropped%29.jpg,
+      cropped and scaled to 384 x 480.
+  mno_chilean_04.png: photograph of Francisco García-Huidobro Campos,
+      Chilean Navy by Mass Communication Specialist 1st Class Steve
+      Smith, U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:US_Navy_110624-N-ZI300-130_Chilean_navy_Adm._Fransico_Garcia-Huidobro_Campos_leads_a_group_of_senior_officers_participating_in_the_Pacific_phase_of.jpg,
+      cropped and scaled to 384 x 480.
+  mno_south_african_01.png: photograph of Monde Lobese, South African
+      Navy by Master Sgt. Michael Battles, Public domain (US government
+      work) (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Monde_Lobese_Africa_Aerospace_%26_Defence_Exhibition_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_south_african_02.png: photograph of Samuel Hlongwane, South
+      African Navy by Chief Mass Communication Specialist Peter D.
+      Lawlor, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Samuel_Hlongwane.jpg,
+      cropped and scaled to 384 x 480.
+  mno_south_african_03.png: photograph of Johannes Refiloe Mudimu, South
+      African Navy by Mass Communication Specialist 1st Class Kevin S.
+      O'Brien, U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:US_Navy_110812-M-UH963-206_Secretary_of_the_Navy_(SECNAV)_the_Honorable_Ray_Mabus_visits_with_the_Chief_of_the_South_African_Navy_Vice_Adm._Johanne.jpg,
       cropped and scaled to 384 x 480.
 
 The photographs show real officers, used only as likenesses. A

@@ -418,6 +418,18 @@
     "sha256": "1b2da720568738bf76852dc0b4332341d1e7c2dfaac17af54eb7f6e506d61f28",
     "why": "a painting, in a navy shown by photographs",
     "fallback": true
+   },
+   {
+    "file": "rocn_01.png",
+    "sha256": "525bc75ea9768a4bdaeecd69d3a860240933670d922b296bf7840b3f9ed6cf24",
+    "why": "a painting, in a navy shown by photographs",
+    "fallback": true
+   },
+   {
+    "file": "belgian_01.png",
+    "sha256": "e49691287677133aff413abf263aa710bfce6cff227c9bd284764c9c60e55824",
+    "why": "a painting, in a navy shown by photographs",
+    "fallback": true
    }
   ]
  },
@@ -2534,6 +2546,302 @@
    ]
   },
   {
+   "file": "mno_rocn_01.png",
+   "navy": "rocn",
+   "from": 2016,
+   "kind": "photograph",
+   "subject": "Huang Shu-kuang, Republic of China Navy",
+   "credit": "總統府",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Admiral_Huang_Shu-kuang_%E6%B5%B7%E8%BB%8D%E5%8F%B8%E4%BB%A4%E9%BB%83%E6%9B%99%E5%85%89%E4%B8%8A%E5%B0%87_(07.13_%E7%B8%BD%E7%B5%B1%E8%A6%96%E5%B0%8E%E6%B5%B7%E8%BB%8D%E8%BF%AA%E5%8C%96%E8%89%A6_28240854026_09be4f75b9_o).jpg",
+   "sourceSha256": "c8369cd72c0b12d5f86cce5e4c4f98c1e337066bf163ae8ff6bd5169cb0a1448",
+   "crop": [
+    1,
+    0,
+    588,
+    735
+   ]
+  },
+  {
+   "file": "mno_rocn_02.png",
+   "navy": "rocn",
+   "from": 2019,
+   "kind": "photograph",
+   "subject": "Liu Chih-pin, Republic of China Navy",
+   "credit": "Official Photo by Mori / Office of the President",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Navy_(ROCN)_Admiral_Liu_Chih-pin_%E6%B5%B7%E8%BB%8D%E4%B8%8A%E5%B0%87%E5%8A%89%E5%BF%97%E6%96%8C_(04.01_%E7%B8%BD%E7%B5%B1%E4%B8%BB%E6%8C%81%E3%80%8C%E5%9C%8B%E8%BB%8D%E9%87%8D%E8%A6%81%E9%AB%98%E9%9A%8E%E5%B9%B9%E9%83%A8%E6%8E%88%E5%8B%B3%E6%9A%A8%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_-_Flickr_id_47512229991).jpg",
+   "sourceSha256": "f82f3002b0cc93959e96c2956a8c2a6605247fce548de9ceec4e7d7d85a5d550",
+   "crop": [
+    256,
+    82,
+    1496,
+    1870
+   ]
+  },
+  {
+   "file": "mno_rocn_03.png",
+   "navy": "rocn",
+   "from": 2017,
+   "kind": "photograph",
+   "subject": "Hu Zhan-hao, Republic of China Navy",
+   "credit": "總統府 (Office of the President, Republic of China)",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg",
+   "sourceSha256": "79cce276366ab3c1d9181c192075c139aaadad52f380cef42bf0af31b8b14743",
+   "crop": [
+    50,
+    205,
+    312,
+    390
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg/1920px-06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg"
+  },
+  {
+   "file": "mno_rocn_04.png",
+   "navy": "rocn",
+   "from": 2017,
+   "kind": "photograph",
+   "subject": "Tang Hua, Republic of China Navy",
+   "credit": "總統府 (Office of the President, Republic of China)",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg",
+   "sourceSha256": "79cce276366ab3c1d9181c192075c139aaadad52f380cef42bf0af31b8b14743",
+   "crop": [
+    430,
+    320,
+    312,
+    390
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg/1920px-06.27_%E3%80%8C%E4%B8%AD%E8%8F%AF%E6%B0%91%E5%9C%8B106%E5%B9%B4%E4%B8%8B%E5%8D%8A%E5%B9%B4%E9%99%B8%E6%B5%B7%E7%A9%BA%E8%BB%8D%E5%B0%87%E5%AE%98%E6%99%89%E4%BB%BB%E5%B8%83%E9%81%94%E6%9A%A8%E6%8E%88%E9%9A%8E%E5%85%B8%E7%A6%AE%E3%80%8D_35174159590_be2028dccd_o.jpg"
+  },
+  {
+   "file": "mno_saudi_01.png",
+   "navy": "saudi",
+   "from": 2025,
+   "kind": "photograph",
+   "subject": "Fahad A. Al-Ghofaily, Royal Saudi Naval Forces",
+   "credit": "U.S. Navy photo by Petty Officer 2nd Class Jeremy Boan",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:U_S_Pacific_Fleet_Commander_travels_to_the_Republic_of_Singapore_for_IMDEX_Asia_25_(9022480).jpg",
+   "sourceSha256": "0097e1216d24ec9d322b152021cb524045a1d090cc088503da37da4e46177b6f",
+   "crop": [
+    1179,
+    357,
+    1788,
+    2235
+   ]
+  },
+  {
+   "file": "mno_saudi_02.png",
+   "navy": "saudi",
+   "from": 2009,
+   "kind": "photograph",
+   "subject": "Fahd bin Abdullah bin Mohammed, Royal Saudi Naval Forces",
+   "credit": "U.S. Navy photo by Joseph P. Cirone",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:US_Navy_091015-N-8732C-048_Vice_Adm._Prince_Fahd_Bin_Abdullah_Bin_Mohammed,_commander,_Royal_Saudi_Naval_Forces,_right,_greets_Vice_Adm._Mike_Loose.jpg",
+   "sourceSha256": "88e90a110e32e30560aa70f22e7ffd76bde023575284820694d9e393a75f5cc0",
+   "crop": [
+    2052,
+    52,
+    1240,
+    1550
+   ]
+  },
+  {
+   "file": "mno_saudi_03.png",
+   "navy": "saudi",
+   "from": 2012,
+   "kind": "photograph",
+   "subject": "Dakheel Allah Al-Wagdani, Royal Saudi Naval Forces",
+   "credit": "Mass Communication Specialist 1st Class Peter D. Lawlor, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Official_U.S._Navy_Imagery_-_Adm._Jonathan_Greenert_shakes_hands_with_Royal_Saudi_Naval_Forces_Chief_of_Naval_Operations_Vice_Adm._Dakheel_Allah_Al-Wagdani..jpg",
+   "sourceSha256": "032edef2ee8aabc731c580bc0dd22b4e5d8c456882c6efdfa0b27a7d471f6266",
+   "crop": [
+    930,
+    440,
+    760,
+    950
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Flickr_-_Official_U.S._Navy_Imagery_-_Adm._Jonathan_Greenert_shakes_hands_with_Royal_Saudi_Naval_Forces_Chief_of_Naval_Operations_Vice_Adm._Dakheel_Allah_Al-Wagdani..jpg/3840px-thumbnail.jpg"
+  },
+  {
+   "file": "mno_belgian_01.png",
+   "navy": "belgian",
+   "from": 2023,
+   "kind": "photograph",
+   "subject": "Michel Hofman, Belgian Navy",
+   "credit": "Arlington National Cemetery",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Chief_of_Defence_for_Belgium_Admiral_Michel_Hofman_at_Arlington_National_Cemetery_on_April_5,_2023_(cropped).jpg",
+   "sourceSha256": "290bfb2849caee7ba34bb459342d5c92e131b0d4c7dd443bbfcef8ce3c0579e6",
+   "crop": [
+    0,
+    83,
+    1556,
+    1945
+   ]
+  },
+  {
+   "file": "mno_belgian_02.png",
+   "navy": "belgian",
+   "from": 2018,
+   "kind": "photograph",
+   "subject": "Jan De Beurme, Belgian Navy",
+   "credit": "Commander, U.S. Naval Forces Europe-Africa/U.S. 6th Fleet",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:181203-N-WO404-098_(32345101928).jpg",
+   "sourceSha256": "54486095e3d100739eda7c1d87f14d3561dcd0effcbf0e8f639d4b5d39675cf3",
+   "crop": [
+    3105,
+    950,
+    1204,
+    1505
+   ]
+  },
+  {
+   "file": "mno_belgian_03.png",
+   "navy": "belgian",
+   "from": 2026,
+   "kind": "photograph",
+   "subject": "Tanguy Botman, Belgian Navy",
+   "credit": "Chief Mass Communication Specialist Chad M. Butler, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:USS_Mount_Whitney_Hosts_Key_Leader_Engagement_in_Zeebrugge,_Belgium_%289796144%29.jpg",
+   "sourceSha256": "c1286cd0923e0d5aecb3f5b85bec0c747a97ecd6493f3b46920ba9f7168cf863",
+   "crop": [
+    1665,
+    360,
+    800,
+    1000
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/USS_Mount_Whitney_Hosts_Key_Leader_Engagement_in_Zeebrugge%2C_Belgium_%289796144%29.jpg/3840px-USS_Mount_Whitney_Hosts_Key_Leader_Engagement_in_Zeebrugge%2C_Belgium_%289796144%29.jpg"
+  },
+  {
+   "file": "mno_chilean_01.png",
+   "navy": "chilean",
+   "from": 2010,
+   "kind": "photograph",
+   "subject": "Edmundo González Robles, Chilean Navy",
+   "credit": "tu Foto con el Presidente derivative work: Rec79 (talk)",
+   "licence": "CC BY 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Edmundo_Gonz%C3%A1lez_Robles.jpg",
+   "sourceSha256": "7145b377746d8c7010c0c540301843db82c65f5ac604fc7fb25d4a333c89d22f",
+   "crop": [
+    56,
+    0,
+    384,
+    480
+   ]
+  },
+  {
+   "file": "mno_chilean_02.png",
+   "navy": "chilean",
+   "from": 2014,
+   "kind": "photograph",
+   "subject": "Enrique Larrañaga Martin, Chilean Navy",
+   "credit": "Mass Communication Specialist 2nd Class Ryan Riley, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Enrique_Larra%C3%B1aga_Martin.jpg",
+   "sourceSha256": "14a051bad371a0833129e9400da7545a9541271e23bc31a666959ef20ac4b073",
+   "crop": [
+    0,
+    0,
+    652,
+    815
+   ]
+  },
+  {
+   "file": "mno_chilean_03.png",
+   "navy": "chilean",
+   "from": 2025,
+   "kind": "photograph",
+   "subject": "Fernando Cabrera Salazar, Chilean Navy",
+   "credit": "Gobierno de Chile",
+   "licence": "CC BY 3.0 cl",
+   "source": "https://commons.wikimedia.org/wiki/File:Fernando_Cabrera_Salazar_%28cropped%29.jpg",
+   "sourceSha256": "2ef7e4c3c1aa0af10840140ee2a0bb9fc524b7d174627f1ccf03fe8c8dc37f19",
+   "crop": [
+    100,
+    8,
+    376,
+    470
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Fernando_Cabrera_Salazar_%28cropped%29.jpg/500px-Fernando_Cabrera_Salazar_%28cropped%29.jpg"
+  },
+  {
+   "file": "mno_chilean_04.png",
+   "navy": "chilean",
+   "from": 2011,
+   "kind": "photograph",
+   "subject": "Francisco García-Huidobro Campos, Chilean Navy",
+   "credit": "Mass Communication Specialist 1st Class Steve Smith, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:US_Navy_110624-N-ZI300-130_Chilean_navy_Adm._Fransico_Garcia-Huidobro_Campos_leads_a_group_of_senior_officers_participating_in_the_Pacific_phase_of.jpg",
+   "sourceSha256": "a2e9a88d7be4791cd6f39bb7d47c364f4fda064926c69eb43cd2d4283055496d",
+   "crop": [
+    780,
+    365,
+    312,
+    390
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/US_Navy_110624-N-ZI300-130_Chilean_navy_Adm._Fransico_Garcia-Huidobro_Campos_leads_a_group_of_senior_officers_participating_in_the_Pacific_phase_of.jpg/1920px-US_Navy_110624-N-ZI300-130_Chilean_navy_Adm._Fransico_Garcia-Huidobro_Campos_leads_a_group_of_senior_officers_participating_in_the_Pacific_phase_of.jpg"
+  },
+  {
+   "file": "mno_south_african_01.png",
+   "navy": "south_african",
+   "from": 2022,
+   "kind": "photograph",
+   "subject": "Monde Lobese, South African Navy",
+   "credit": "Master Sgt. Michael Battles",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Monde_Lobese_Africa_Aerospace_%26_Defence_Exhibition_(cropped).jpg",
+   "sourceSha256": "aa8d559badae7e0689fa993b5aec4659bed7b77927049d493ac6acb96d45951b",
+   "crop": [
+    336,
+    0,
+    1528,
+    1910
+   ]
+  },
+  {
+   "file": "mno_south_african_02.png",
+   "navy": "south_african",
+   "from": 2014,
+   "kind": "photograph",
+   "subject": "Samuel Hlongwane, South African Navy",
+   "credit": "Chief Mass Communication Specialist Peter D. Lawlor",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Samuel_Hlongwane.jpg",
+   "sourceSha256": "9ea82a5eaa90ba838dbccd407edca3a2fa009a277cd80668809c53972a75c76c",
+   "crop": [
+    0,
+    0,
+    1884,
+    2355
+   ]
+  },
+  {
+   "file": "mno_south_african_03.png",
+   "navy": "south_african",
+   "from": 2011,
+   "kind": "photograph",
+   "subject": "Johannes Refiloe Mudimu, South African Navy",
+   "credit": "Mass Communication Specialist 1st Class Kevin S. O'Brien, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:US_Navy_110812-M-UH963-206_Secretary_of_the_Navy_(SECNAV)_the_Honorable_Ray_Mabus_visits_with_the_Chief_of_the_South_African_Navy_Vice_Adm._Johanne.jpg",
+   "sourceSha256": "9c9483695b1ba9740f8b333f7d85505d4afdabb97118b5ca26b139aeef43c971",
+   "crop": [
+    290,
+    210,
+    560,
+    700
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/US_Navy_110812-M-UH963-206_Secretary_of_the_Navy_%28SECNAV%29_the_Honorable_Ray_Mabus_visits_with_the_Chief_of_the_South_African_Navy_Vice_Adm._Johanne.jpg/1920px-US_Navy_110812-M-UH963-206_Secretary_of_the_Navy_%28SECNAV%29_the_Honorable_Ray_Mabus_visits_with_the_Chief_of_the_South_African_Navy_Vice_Adm._Johanne.jpg"
+  },
+  {
    "file": "mno_vpn_01.jpg",
    "navy": "vpn",
    "kind": "painting",
@@ -2636,115 +2944,6 @@
    "crop": [
     2312,
     25,
-    352,
-    440
-   ]
-  },
-  {
-   "file": "mno_rocn_01.jpg",
-   "navy": "rocn",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    28,
-    1017,
-    352,
-    440
-   ],
-   "edited": "shoulder boards painted out of the dark jacket"
-  },
-  {
-   "file": "mno_rocn_02.jpg",
-   "navy": "rocn",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    408,
-    1017,
-    352,
-    440
-   ]
-  },
-  {
-   "file": "mno_rocn_03.jpg",
-   "navy": "rocn",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    788,
-    1017,
-    352,
-    440
-   ]
-  },
-  {
-   "file": "mno_rocn_04.jpg",
-   "navy": "rocn",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    1167,
-    1017,
-    352,
-    440
-   ],
-   "edited": "shoulder boards painted out of the dark jacket"
-  },
-  {
-   "file": "mno_rocn_05.jpg",
-   "navy": "rocn",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    1548,
-    1017,
-    352,
-    440
-   ]
-  },
-  {
-   "file": "mno_rocn_06.jpg",
-   "navy": "rocn",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    1927,
-    1017,
-    352,
-    440
-   ]
-  },
-  {
-   "file": "mno_rocn_07.jpg",
-   "navy": "rocn",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "jpnsktw.jpeg",
-   "sourceSha256": "1e444db54b553a5617fd2866c7259641a23e3b22dbf0aee26e45527d92ce61e7",
-   "crop": [
-    2308,
-    1017,
     352,
     440
    ]
@@ -3113,81 +3312,6 @@
    ]
   },
   {
-   "file": "mno_saudi_01.jpg",
-   "navy": "saudi",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Israel, Egypt, Saudi Arabia.jpeg",
-   "sourceSha256": "3fcb653fd919af462292b748f0e33e6ee5e0b3117e94420f0698352a3dddc338",
-   "crop": [
-    18,
-    1027,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_saudi_02.jpg",
-   "navy": "saudi",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Israel, Egypt, Saudi Arabia.jpeg",
-   "sourceSha256": "3fcb653fd919af462292b748f0e33e6ee5e0b3117e94420f0698352a3dddc338",
-   "crop": [
-    405,
-    1027,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_saudi_03.jpg",
-   "navy": "saudi",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Israel, Egypt, Saudi Arabia.jpeg",
-   "sourceSha256": "3fcb653fd919af462292b748f0e33e6ee5e0b3117e94420f0698352a3dddc338",
-   "crop": [
-    791,
-    1027,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_saudi_04.jpg",
-   "navy": "saudi",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Israel, Egypt, Saudi Arabia.jpeg",
-   "sourceSha256": "3fcb653fd919af462292b748f0e33e6ee5e0b3117e94420f0698352a3dddc338",
-   "crop": [
-    1178,
-    1027,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_saudi_05.jpg",
-   "navy": "saudi",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Israel, Egypt, Saudi Arabia.jpeg",
-   "sourceSha256": "3fcb653fd919af462292b748f0e33e6ee5e0b3117e94420f0698352a3dddc338",
-   "crop": [
-    1564,
-    1027,
-    364,
-    455
-   ]
-  },
-  {
    "file": "mno_uae_02.jpg",
    "navy": "uae",
    "kind": "painting",
@@ -3370,98 +3494,6 @@
    ]
   },
   {
-   "file": "mno_belgian_01.jpg",
-   "navy": "belgian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Poland, Belgium, Brazil.jpeg",
-   "sourceSha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852",
-   "crop": [
-    18,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_belgian_02.jpg",
-   "navy": "belgian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Poland, Belgium, Brazil.jpeg",
-   "sourceSha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852",
-   "crop": [
-    404,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_belgian_03.jpg",
-   "navy": "belgian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Poland, Belgium, Brazil.jpeg",
-   "sourceSha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852",
-   "crop": [
-    791,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_belgian_05.jpg",
-   "navy": "belgian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Poland, Belgium, Brazil.jpeg",
-   "sourceSha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852",
-   "crop": [
-    1564,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_belgian_06.jpg",
-   "navy": "belgian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Poland, Belgium, Brazil.jpeg",
-   "sourceSha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852",
-   "crop": [
-    1950,
-    523,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_belgian_07.jpg",
-   "navy": "belgian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Poland, Belgium, Brazil.jpeg",
-   "sourceSha256": "082bc949af6f4f10ce6e34f7617929908df4caca865ae36de1401a8c8586c852",
-   "crop": [
-    2337,
-    523,
-    364,
-    455
-   ]
-  },
-  {
    "file": "mno_brazilian_01.jpg",
    "navy": "brazilian",
    "kind": "painting",
@@ -3573,113 +3605,6 @@
    "edited": "royal crown painted out of the cap badge"
   },
   {
-   "file": "mno_chilean_01.jpg",
-   "navy": "chilean",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    18,
-    17,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_chilean_02.jpg",
-   "navy": "chilean",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    405,
-    17,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_chilean_03.jpg",
-   "navy": "chilean",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    791,
-    17,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_chilean_04.jpg",
-   "navy": "chilean",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    1178,
-    17,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_chilean_05.jpg",
-   "navy": "chilean",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    1564,
-    17,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_chilean_06.jpg",
-   "navy": "chilean",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    1950,
-    17,
-    364,
-    455
-   ]
-  },
-  {
-   "file": "mno_chilean_07.jpg",
-   "navy": "chilean",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Chile, Morocco, Algeria.jpeg",
-   "sourceSha256": "0b5fe2e1a8535168db6fa9c017603281b21c1dd621152a31bee532a2b14090c7",
-   "crop": [
-    2337,
-    17,
-    364,
-    455
-   ]
-  },
-  {
    "file": "mno_moroccan_01.jpg",
    "navy": "moroccan",
    "kind": "painting",
@@ -3784,117 +3709,6 @@
     523,
     364,
     455
-   ]
-  },
-  {
-   "file": "mno_south_african_01.jpg",
-   "navy": "south_african",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    8,
-    8,
-    372,
-    465
-   ],
-   "edited": "royal crown painted out of the cap badge"
-  },
-  {
-   "file": "mno_south_african_02.jpg",
-   "navy": "south_african",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    395,
-    8,
-    376,
-    470
-   ]
-  },
-  {
-   "file": "mno_south_african_03.jpg",
-   "navy": "south_african",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    785,
-    8,
-    372,
-    465
-   ]
-  },
-  {
-   "file": "mno_south_african_04.jpg",
-   "navy": "south_african",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    1174,
-    8,
-    372,
-    465
-   ],
-   "edited": "royal crown painted out of the cap badge"
-  },
-  {
-   "file": "mno_south_african_05.jpg",
-   "navy": "south_african",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    1562,
-    8,
-    372,
-    465
-   ],
-   "edited": "royal crown painted out of the cap badge"
-  },
-  {
-   "file": "mno_south_african_06.jpg",
-   "navy": "south_african",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    1949,
-    8,
-    376,
-    470
-   ],
-   "edited": "royal crown painted out of the cap badge"
-  },
-  {
-   "file": "mno_south_african_07.jpg",
-   "navy": "south_african",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    2339,
-    8,
-    372,
-    465
    ]
   },
   {
@@ -4514,21 +4328,6 @@
    ]
   },
   {
-   "file": "mno_belgian_04.jpg",
-   "navy": "belgian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Singapore_01-07___7_Missing_Officers.jpeg",
-   "sourceSha256": "14126be3a8e12f9a6391a9881da62f88314162ca40394855b9049525188b4dc5",
-   "crop": [
-    2628,
-    666,
-    416,
-    520
-   ]
-  },
-  {
    "file": "mno_kpan_01.jpg",
    "navy": "kpan",
    "kind": "painting",
@@ -4636,38 +4435,6 @@
     21,
     412,
     515
-   ]
-  },
-  {
-   "file": "mno_saudi_06.jpg",
-   "navy": "saudi",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Gulf_Female_Overhaul___China__France__Germany__Iran_Fixes.jpeg",
-   "sourceSha256": "52228dc268a55caabaa4a2f984064cefa5bcb04f554565a9b1f9b8891dd02ee2",
-   "crop": [
-    22,
-    22,
-    408,
-    510
-   ]
-  },
-  {
-   "file": "mno_saudi_07.jpg",
-   "navy": "saudi",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Gulf_Female_Overhaul___China__France__Germany__Iran_Fixes.jpeg",
-   "sourceSha256": "52228dc268a55caabaa4a2f984064cefa5bcb04f554565a9b1f9b8891dd02ee2",
-   "crop": [
-    457,
-    22,
-    408,
-    510
    ]
   },
   {
@@ -5965,14 +5732,6 @@
     "Astrid"
    ]
   },
-  "rocn": {
-   "first": [
-    "Mei-ling",
-    "Hui-chun",
-    "Shu-fen",
-    "Ya-ting"
-   ]
-  },
   "spanish": {
    "first": [
     "Carmen",
@@ -6045,14 +5804,6 @@
     "Nahed"
    ]
   },
-  "saudi": {
-   "first": [
-    "Nouf",
-    "Hind",
-    "Abeer",
-    "Lamia"
-   ]
-  },
   "uae": {
    "first": [
     "Aisha",
@@ -6077,28 +5828,12 @@
     "Hessa"
    ]
   },
-  "belgian": {
-   "first": [
-    "Anne",
-    "Martine",
-    "Nathalie",
-    "Griet"
-   ]
-  },
   "brazilian": {
    "first": [
     "Fernanda",
     "Patrícia",
     "Luciana",
     "Renata"
-   ]
-  },
-  "chilean": {
-   "first": [
-    "Carolina",
-    "Francisca",
-    "Paulina",
-    "Marcela"
    ]
   },
   "moroccan": {
@@ -6115,14 +5850,6 @@
     "Djamila",
     "Farida",
     "Lila"
-   ]
-  },
-  "south_african": {
-   "first": [
-    "Nomvula",
-    "Thandi",
-    "Annelise",
-    "Lerato"
    ]
   },
   "nigerian": {
