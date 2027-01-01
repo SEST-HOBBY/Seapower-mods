@@ -43,6 +43,17 @@ On the owner's PC (beta 261216b, Keel 0.10.0, Dynamic Campaign Mod 1.0.7), about
 - With the four review fixes: a Career in Calm starts off Fujairah, the situation board names a coming fight, Space shows both sides, fast forward stops at a decision.
 - The final build, with the Battle Flag loadouts off: the game starts, no `[SEST Catalog]` warning, a Flight I and a Flight IIA Burke of 2027 offer Default, AA, MST and ASW only, and a Career with one of them starts. No battle was played.
 
+Play test of the final build, same evening, in the owner's own GCO campaign on Calm (Rear Admiral, Task Group 20 off Bandar Abbas), everything put back afterwards:
+
+- Battle 1, Zumwalt group and two Mirages against a submarine and the coast: 44 frames a second at x1 to x3, 17 to 26 at x10, where the clock reaches about x5.9. A P-3F shot down, no losses.
+- Battle 2, "Win the surface action", ten own ships and submarines, four Mirages and a base against eight ships and the coast's defences, 21 neutrals: 41 frames a second at x1, 31 at x2, 9 to 16 at x10, where the clock reaches x4.3 to x5.2. Single frames up to 2 seconds. Most of a frame is GameMain.Update, 20 ms of it the game's fixed step. None of the 24 anti-ship missiles fired at us hit; four enemy ships and a SAM site lost, none of ours.
+- The battle report, F11 and the save agree on the ships lost; saved, loaded and run on, they stay lost and the costs stay the same.
+- Calm: 21 hours of campaign stopped twice, for a battle of the player's own group after 11.2 hours and for a staff decision.
+- Situation: a fight marked "yours" stops the clock when it comes. Space: a look ordered at Bandar Abbas came in two hours later with three groups at sea.
+- A Flight IIA Burke (DDG-117) with MST in a mission: all 96 cells full, 32 Tomahawks aft; the Default ship beside it has 12.
+
+Seen and not repaired: the Space page keeps "pictures in about 2 hours" after they came in; the Situation page writes names in lower case; the F11 window at 25 % see-through is hard to read over the map.
+
 ## To see in the game
 
-`docs/playtests/gco-calm-20270101.md` and `docs/playtests/gco-satellites-20270101.md`. Not measured yet: frame rate and length of a 15 a side battle. Battles with many missiles over a crowded base were 4 to 8 frames a second in 1.2.24.
+`docs/playtests/gco-calm-20270101.md` and `docs/playtests/gco-satellites-20270101.md`. Not measured yet: a battle with the full 15 a side. Battles with many missiles over a crowded base were 4 to 8 frames a second in 1.2.24.
