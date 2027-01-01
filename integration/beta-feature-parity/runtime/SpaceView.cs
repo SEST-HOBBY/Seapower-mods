@@ -66,7 +66,7 @@ internal static class SpaceView
 
     private static void Install(Assembly a)
     {
-        if (DcmAttach.Refusal(a, Feature) is string refused)
+        if (DcmAttach.Refusal(a, "the GCO satellite view") is string refused)
         {
             Api.Log("GCO satellite view not installed: " + refused);
             return;
