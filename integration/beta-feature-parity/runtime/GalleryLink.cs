@@ -77,7 +77,7 @@ internal static class GalleryLink
             page = file;
             toOtherScreen = option("GalleryScreen", "1") == "1";
             // GalleryOutside=0 in sest_runtime.ini: the game starts the browser itself, as before 1 Jan 2027.
-            outside = GalleryLinkRules.OutsideGame(option("GalleryOutside", "1"), Application.platform == RuntimePlatform.WindowsPlayer, Environment.GetEnvironmentVariable);
+            outside = GalleryLinkRules.OutsideGame(option("GalleryOutside", "1"), Application.platform == RuntimePlatform.WindowsPlayer, System.Environment.GetEnvironmentVariable);
             string wanted = option("GalleryKey", "Ctrl+F1");
             chord = MnoTools.Key(wanted, "GalleryKey", out code);
             if (chord != null && !GalleryLinkRules.Usable(chord))
@@ -238,7 +238,7 @@ internal static class GalleryLink
     {
         try
         {
-            var shell = new System.Diagnostics.ProcessStartInfo(GalleryLinkRules.Shell(Environment.GetFolderPath(Environment.SpecialFolder.Windows)), GalleryLinkRules.ShellArguments(page))
+            var shell = new System.Diagnostics.ProcessStartInfo(GalleryLinkRules.Shell(System.Environment.GetFolderPath(System.Environment.SpecialFolder.Windows)), GalleryLinkRules.ShellArguments(page))
             {
                 UseShellExecute = false,
                 CreateNoWindow = true

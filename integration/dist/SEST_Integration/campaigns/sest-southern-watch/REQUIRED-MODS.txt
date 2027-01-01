@@ -217,12 +217,13 @@ salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (65): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (66): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
   3865486915    other campaigns                  Angola - ANAVIA HT-100 Naval Drone Helicopter
   3865487639    other campaigns                  Angola - Ekuikui II-class Corvette (BR71 Mk II)
+  3867242907    other campaigns                  Aster Merchant Shipping
   3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
   3628203171    other campaigns                  Bréguet Br.1050 Alizé
   3858095188    other campaigns                  Civil Airliners - VIP & State Transports

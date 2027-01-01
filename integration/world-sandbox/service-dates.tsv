@@ -99,7 +99,7 @@ year	what	units	source	words in the source
 1960	in service	fr_sa-319	https://en.wikipedia.org/w/index.php?title=A%C3%A9rospatiale_Alouette_III&oldid=1390714897	During early 1960, the Alouette III officially entered squadron service with the French armed forces
 1966	in service	fr_sa-321 fr_sa-321G fr_sa-321GA	https://en.wikipedia.org/w/index.php?title=A%C3%A9rospatiale_SA_321_Super_Frelon&oldid=1363364187	Aviation Aérospatiale designer = first_flight = 7 December 1962 introduction = 1966 retired = status = In service with the People's
 1973	in service	fr_sa_342_gazelle fr_sa_342_gazelle_special_forces	https://en.wikipedia.org/w/index.php?title=A%C3%A9rospatiale_Gazelle&oldid=1390287587	/> Westland Aircraft first_flight = 7 April 1967 (SA.340) introduction = 1973
-1979	in service	fr_sea_lynx fr_sea_lynx_4	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	In 1979, the Lynx Mk.2(FN) entered service with the French Naval Aviation
+1979	in service	fr_lynx_mk2 fr_lynx_mk4	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	In 1979, the Lynx Mk.2(FN) entered service with the French Naval Aviation
 2019	first flight	fr_vsr700	https://en.wikipedia.org/w/index.php?title=Airbus_Helicopters_VSR700&oldid=1385150336	construction_date = introduction = retired = first_flight = 8 November 2019
 2000	in service	fr_e2c	https://en.wikipedia.org/w/index.php?title=Grumman_E-2_Hawkeye&oldid=1390533637	The Flottille 4F of the French Navy's Aeronavale was stood up on 2 July 2000 and flies its E-2C Hawkeyes
 2027	planned	fr_e2d	https://en.wikipedia.org/w/index.php?title=Grumman_E-2_Hawkeye&oldid=1390533637	In December 2024, France's first E-2D Hawkeye entered production, scheduled for delivery in 2027
@@ -117,7 +117,7 @@ year	what	units	source	words in the source
 1960	in service	rn_sea_gannet_aew	https://en.wikipedia.org/w/index.php?title=Fairey_Gannet_AEW.3&oldid=1321152611	This unit put the aircraft through an intensive test programme to make it ready for operation service, a process that lasted until January 1960, at which point the unit was renamed as 'A' Flight of 849 Naval Air Squadron
 0	none	rn_sea_gannet_aew_7		never built (proposed)
 1959	in service	rn_sea_gannet_ecm	https://en.wikipedia.org/w/index.php?title=831_Naval_Air_Squadron&oldid=1380263592	In February 1959, 'A' Flight began the transition from Avengers to Fairey Gannet ECM
-1981	in service	rn_sea_lynx	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Air Corps (AAC) in 1979, followed by the Lynx HAS.2 with the Fleet Air Arm (FAA) in 1981
+1981	in service	rn_lynx_has	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Air Corps (AAC) in 1979, followed by the Lynx HAS.2 with the Fleet Air Arm (FAA) in 1981
 1964	in service	rn_sea_vixen	https://en.wikipedia.org/w/index.php?title=De_Havilland_Sea_Vixen&oldid=1380560653	FAW.2 conducted its maiden flight; the type entered service with frontline squadrons in 1964
 2015	in service	rn_wildcat	https://en.wikipedia.org/w/index.php?title=AgustaWestland_AW159_Wildcat&oldid=1388726503	On 29 August 2014, the Wildcat AH1 formally entered service with the Army Air Corps; in early 2015, the Fleet Air Arm's first Wildcat HMA2 commenced
 2004	in service	uk_ah_mk_1	https://en.wikipedia.org/w/index.php?title=AgustaWestland_Apache&oldid=1390371717	AgustaWestland designer = first_flight = September 1998 introduction = 2004
@@ -128,13 +128,12 @@ year	what	units	source	words in the source
 2025	delivered	sp_a330_mrtt	https://en.wikipedia.org/w/index.php?title=Airbus_A330_MRTT&oldid=1393060123	The first Airbus A330 MRTT for the Spanish Air and Space Force entered service in April 2025
 2016	in service	spa_a400m_airdroop-para spa_a400m_tankers	https://en.wikipedia.org/w/index.php?title=Airbus_A400M_Atlas&oldid=1393468164	14 November 2016
 2025	planned	de_nh90	https://en.wikipedia.org/w/index.php?title=NHIndustries_NH90&oldid=1390402054	The Sea Tiger variant is similar to the French NFH Caiman version, it is planned to enter service starting in 2025
-1981	type in service	de_sea_lynx_mk88	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	Germany thumb Westland Super Lynx Mk88a of the German Navy in 2017 The first German Navy Lynx, a Sea Lynx Mk88 model, was manufactured in 1981
 2003	in service	eu_ef2000_fgr4 eu_ef2000_fgr4_late	https://en.wikipedia.org/w/index.php?title=Eurofighter_Typhoon&oldid=1393333020	On 4 August 2003, the German Air Force accepted its first series production Eurofighter
 2006	in service	ger_nh90_tth	https://en.wikipedia.org/w/index.php?title=NHIndustries_NH90&oldid=1390402054	three serial production NH90s were delivered to the army in December 2006
 2014	in service	ger_a400m_airdroop-para ger_a400m_tankers	https://en.wikipedia.org/w/index.php?title=Airbus_A400M_Atlas&oldid=1393468164	53 December 2014
 2034	planned	rnn_ssk_orka rnn_ssk_orka_vls	https://en.wikipedia.org/w/index.php?title=Orka-class_submarine&oldid=1387546135	built_range = 2027 - in_service_range = in_commission_range = 2034+ total_ships_building = total_ships_planned = 4
 2010	delivered	nl_nh90 nl_nh90_tth	https://en.wikipedia.org/w/index.php?title=NHIndustries_NH90&oldid=1390402054	In April 2010, the Royal Netherlands Navy was the first customer to receive the Navy's NH90 NFH variant
-1978	type in service	nl_sea_lynx nl_sea_lynx_D	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	AgustaWestland designer = first_flight = 21 March 1971 introduction = 1978
+1978	type in service	rnn_sh-14b rnn_sh-14c	https://en.wikipedia.org/w/index.php?title=Westland_Lynx&oldid=1391860462	AgustaWestland designer = first_flight = 21 March 1971 introduction = 1978
 2020	delivered	otan_a330_mrtt	https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-delivers-first-a330-mrtt-to-nato-multinational-multi-role	Airbus delivers the first A330 MRTT to the NATO Multinational MRTT Fleet, 29 June 2020
 2004	delivered	gre_m2k-5_bg gre_m2k-5_mk2 gre_m2k-5_mk2_late	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	Deliveries of the upgraded aircraft took place between 2004 and 2005
 1988	delivered	gre_m2kbg gre_m2keg	https://en.wikipedia.org/w/index.php?title=Dassault_Mirage_2000&oldid=1390207126	The first aircraft were delivered in June 1988 and the last, by the end of 1989

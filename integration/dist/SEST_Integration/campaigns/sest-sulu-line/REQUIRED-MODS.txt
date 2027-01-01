@@ -30,7 +30,6 @@ across every campaign in the pack.
   3605013271    a unit a mission places          RE-power: the resupply mod
   3413868677    a unit a mission places          Red Storm Arsenal
   3455404959    a model a unit draws             Royal Australian Defence Forces
-  3455931957    a unit a mission places          Sea Lynx
   3497601759    a unit a mission places          Shahed-136 Kamikaze Drone (Geran-2)
   3601891050    a unit a mission places          Small and Medium-Sized UAV Series [WIP] (中小型无人机系列)
   3711297532    a unit the player can buy        Thailand: The Siam Shield
@@ -49,10 +48,12 @@ across every campaign in the pack.
                                                    asked for by: Euromod - Anchorchain Expansion Pack, PLA & PLAN & PLAAF AEP, Type 003 Fujian / Type 004 CVN Aircraft Carriers
   3437105712    required by another mod          SAM Pack
                                                    asked for by: Euromod-HD Hyundai Export Ships Mod
+  3455931957    required by another mod          Sea Lynx
+                                                   asked for by: The Royal Navy
   3491248180    required by another mod          The Royal Navy
                                                    asked for by: Royal Australian Defence Forces
 
-2. SEST INTEGRATION PACKS (5): this project's own patches, already inside this pack (Modern Naval Operations, Workshop 3812461539);
+2. SEST INTEGRATION PACKS (6): this project's own patches, already inside this pack (Modern Naval Operations, Workshop 3812461539);
 there is nothing more to subscribe to.
 
   (local)       a unit a mission places          SEST Allied Fixes
@@ -60,6 +61,7 @@ there is nothing more to subscribe to.
   (local)       a deck a flight lands on         SEST Cross-Deck
   (local)       a unit a mission places          SEST RAN Fleet
   (local)       a unit a mission places          SEST Replenishment At Sea
+  (local)       a unit a mission places          SEST World Campaign (Dynamic Campaign Mod)
 
 3. INSTALL-WIDE LIBRARIES AND UI (0): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
 LOAD-ORDER.txt is missing. (The map, salvo and rescue tools are
@@ -86,6 +88,7 @@ shared file wins for the mods above.
   3416372890    Apex Predators MIG-29A & F-16A
   3403993583    Armed Oil Rig with Helo MOD
   3502273861    ARRW (AGM-183)
+  3867242907    Aster Merchant Shipping
   3774105087    Automatic SAR
   3652097318    B-1B Lancer
   3480965706    B-2 Spirit
@@ -277,7 +280,6 @@ shared file wins for the mods above.
   (local)       SEST Southern Watch Campaign
   (local)       SEST Stat Fixes
   (local)       SEST TacMap Colors
-  (local)       SEST World Campaign (Dynamic Campaign Mod)
   3506979898    Shenyang J-16A (歼-16A 潜龙)
   3670643788    Shenyang J-50 (沈阳航空工业 歼-50)
   3862390939    South Korean Land Unit Pack

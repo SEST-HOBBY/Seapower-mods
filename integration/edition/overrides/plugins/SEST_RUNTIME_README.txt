@@ -1,3 +1,25 @@
+MNO 1.2.23 | WHAT CHANGED (Runtime 1.34.0)
+Thirty mods join: merchant, gas-powered and fishing ships, the Royal, French, Italian and
+Turkish navies, US landing ships, South Africa, Angola, the Gulf states, Iran and North Korea,
+the Mi-28, Boat Deck. MOD-LIST.txt names them. Load "MNO recommended order" again after this
+update: it has 250 entries. Global Command Operations sells the ships and aircraft of its
+nations in the shipyard, South Africa sails and flies its own forces, and the new merchant
+ships sail in the convoys and the world's traffic.
+Fixed: GBU-31 and GBU-32 bombs that fell only from low height are released at every height.
+Fixed: the MALD-N decoy is sent out to its full range of 500 nmi. It does not come back, so no
+fuel is kept for a landing.
+Taiwan's Kang Ding frigates at Zuoying use Republic of China Armed Forces' model. They lose the
+2026 refit's Mk 41 cells. A saved game keeps the ships it has.
+Strike planner (Ctrl+F8): a problem is told with the unit, the reason and what would mend it,
+while you plan and while the plan runs. A pallet of missiles dropped from a transport is timed
+by the missiles inside it, not by the pallet's own 40 seconds.
+MNO Gallery from a campaign or a menu: the browser opens outside the game, so Steam does not
+keep showing Sea Power as running after you quit (GalleryOutside=0 brings back the old way).
+Units MNO ships as a copy of another mod's file follow the author's later changes, with MNO's
+own lines put on top (StaleCopies=0 keeps MNO's copies as built).
+Menu Background 1.4.0: MNO's pictures show from the first loading screen, and a line at the top
+tells you when MNO Loader still waits for your Trust.
+
 MNO 1.2.22 | WHAT CHANGED (Runtime 1.33.0)
 Task Force campaigns: you choose your commander's face where you make the commander, on the
 campaign's start page in the Campaigns menu. In the Commander Setup box, left of the name:
@@ -422,7 +444,7 @@ Map): the same rule. An update of one of them used to switch MNO's add-on to it 
 MNO followed. Now the add-on keeps running when the parts of that mod it touches are
 unchanged; when they changed, that one add-on stands down with the reason in the log and
 the mod runs as its author made it (AuthorNewVersions=0 brings back the old rule).
-Units MNO ships as a copy of another mod's file (184 of them: the author's file with MNO's
+Units MNO ships as a copy of another mod's file (189 of them: the author's file with MNO's
 lines put in, such as a supply ship's stores or a repaired ammunition name): when the author
 later changes such a unit, MNO's old copy used to hide the change until an MNO update. Now
 the author's new file is used and MNO's own lines are put on top of it. Player.log names

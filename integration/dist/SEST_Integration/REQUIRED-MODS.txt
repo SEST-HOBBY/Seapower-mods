@@ -231,13 +231,14 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (64):
+In the collection for other campaigns and scenarios (65):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
 
 3865486915    other campaigns                  Angola - ANAVIA HT-100 Naval Drone Helicopter
 3865487639    other campaigns                  Angola - Ekuikui II-class Corvette (BR71 Mk II)
+3867242907    other campaigns                  Aster Merchant Shipping
 3851166726    other campaigns                  Boeing MQ-25A Stingray Carrier UAV (Tanker / EW / SEAD)
 3628203171    other campaigns                  Bréguet Br.1050 Alizé
 3858095188    other campaigns                  Civil Airliners - VIP & State Transports

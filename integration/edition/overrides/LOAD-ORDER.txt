@@ -1,6 +1,6 @@
-MODERN NAVAL OPERATIONS 1.2.22 - standard load order
+MODERN NAVAL OPERATIONS 1.2.23 - standard load order
 
-220 entries, top of the list first. The game reads the Mod
+250 entries, top of the list first. The game reads the Mod
 Manager's own order; this is a copy to check yours against. The
 end of this file has the same list ready to paste into the game's
 settings as a Mod Profile, which sets the whole order in one go.
@@ -218,32 +218,62 @@ named here.
  192. 3854411880    Ka-52K Katran (alt-history 1985)
  193. 3850035178    Cruise Ships & Liners
  194. 3866843292    RORO, Coaster and Dredgers
- 195. 3836580322    Republic of China Armed Forces
- 196. 3584490776    Modern Republic of China (Taiwan) Navy
- 197. 3814016483    JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
- 198. 3833955155    Modern JMSDF Submarines
- 199. 3840865933    PLAN Type 001A Aircraft Carrier Shandong
- 200. 3849836588    FAMM and MACE Loadouts
- 201. 3842577610    Modern Hellenic Navy
- 202. 3863050647    Modern Hellenic Air Force
- 203. 3857585294    Euromod - Turkiye Navy
- 204. 3865216392    Turkish Navy Mod
- 205. 3855121987    Euromod - Singapore Navy
- 206. 3854695894    US Army Long Range Fires
- 207. 3862390939    South Korean Land Unit Pack
- 208. 3862178424    六代机补全计划 (F-47)
- 209. 3862627016    Whales & Dolphins of the World
- 210. 3858095188    Civil Airliners - VIP & State Transports
- 211. 3858093696    Civil Airliners Mega Pack
- 212. 3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
- 213. 3851022357    [CT] TRAM
- 214. 3864104394    [CT] UNREP Beta
- 215. 3839698527    Controls & Settings
- 216. 3817593145    [CT] UNREP
- 217. 3847479552    DCM: Expanded Ground Forces
- 218. 3849094699    DCM Construction Extension
- 219. 3786522899    Euromod - Cold War Dutch Navy Mod
- 220. 3505388387    General Dynamics F-16D Block 40 Barak II
+ 195. 3867242907    Aster Merchant Shipping
+ 196. 3866773268    LNG Containers
+ 197. 3866809813    Cold Chain and Tramps - Reefers
+ 198. 3866888270    Trawlers, Jiggers, Fishing Vessels
+ 199. 3836580322    Republic of China Armed Forces
+ 200. 3584490776    Modern Republic of China (Taiwan) Navy
+ 201. 3814016483    JMSDF Destroyer Custom Model Pack (JMSDF Fleet)
+ 202. 3833955155    Modern JMSDF Submarines
+ 203. 3840865933    PLAN Type 001A Aircraft Carrier Shandong
+ 204. 3849836588    FAMM and MACE Loadouts
+ 205. 3842577610    Modern Hellenic Navy
+ 206. 3863050647    Modern Hellenic Air Force
+ 207. 3857585294    Euromod - Turkiye Navy
+ 208. 3865216392    Turkish Navy Mod
+ 209. 3866232414    Modern Turkish Navy
+ 210. 3822142534    French Navy, what if ?
+ 211. 3865462532    Future Royal Navy Warships Complete Pack
+ 212. 3866076288    Royal Fleet Auxiliary Pack
+ 213. 3864671243    San Antonio Class LPD
+ 214. 3864663633    M/V Ocean Trader
+ 215. 3866050661    Lewis B. Puller Class ESB
+ 216. 3865502006    US Navy - Whidbey Island-class LSD
+ 217. 3867328938    Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F
+ 218. 3867190309    Italian Aircraft Carrier Cavour (C 550)
+ 219. 3867192260    Hospital and Rescue Ships: Macaone and Olterra
+ 220. 3857812671    Boat Deck
+ 221. 3847338228    SA Navy Valour-class Frigate
+ 222. 3847282320    SA Navy Heroine-class Submarine
+ 223. 3831513138    SA Navy Minister & Warrior Class Strike Craft
+ 224. 3865829224    SA Navy Warrior-class MMIPV
+ 225. 3865843567    SA Navy Support Vessels - Tafelberg, Drakensberg, Outeniqua
+ 226. 3838821266    Saab JAS 39C Gripen - 2 Squadron SAAF
+ 227. 3865836907    SAAF Oryx and Puma
+ 228. 3866847655    Gulf Navies
+ 229. 3866850054    IRGC Navy
+ 230. 3865487639    Angola - Ekuikui II-class Corvette (BR71 Mk II)
+ 231. 3865486915    Angola - ANAVIA HT-100 Naval Drone Helicopter
+ 232. 3866639824    North Korean Choe Hyon Class
+ 233. 3865255771    Mi-28 Havoc
+ 234. 3855121987    Euromod - Singapore Navy
+ 235. 3854695894    US Army Long Range Fires
+ 236. 3862390939    South Korean Land Unit Pack
+ 237. 3862178424    六代机补全计划 (F-47)
+ 238. 3862627016    Whales & Dolphins of the World
+ 239. 3858095188    Civil Airliners - VIP & State Transports
+ 240. 3858093696    Civil Airliners Mega Pack
+ 241. 3859980738    RS-28 Sarmat (SS-X-30) - Hardened Cold-Launch Silo & Multi-Stage Sub-Orbital ICBM
+ 242. 3851022357    [CT] TRAM
+ 243. 3864104394    [CT] UNREP Beta
+ 244. 3839698527    Controls & Settings
+ 245. 3817593145    [CT] UNREP
+ 246. 3847479552    DCM: Expanded Ground Forces
+ 247. 3849094699    DCM Construction Extension
+ 248. 3786522899    Euromod - Cold War Dutch Navy Mod
+ 249. 3505388387    General Dynamics F-16D Block 40 Barak II
+ 250. 3687145109    Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 
 
 THE EASY WAY: LOAD IT IN THE MOD MANAGER
@@ -326,7 +356,7 @@ the Sort button both put those mods above MNO, and then their files
 win over MNO's fixes.
 
 [LoadOrderProfile_MNO recommended order]
-NumberOfModFiles=220
+NumberOfModFiles=250
 Mod1Directory=3857664985
 Mod2Directory=3849057685
 Mod3Directory=3784474738
@@ -521,29 +551,59 @@ Mod191Directory=3851166726
 Mod192Directory=3854411880
 Mod193Directory=3850035178
 Mod194Directory=3866843292
-Mod195Directory=3836580322
-Mod196Directory=3584490776
-Mod197Directory=3814016483
-Mod198Directory=3833955155
-Mod199Directory=3840865933
-Mod200Directory=3849836588
-Mod201Directory=3842577610
-Mod202Directory=3863050647
-Mod203Directory=3857585294
-Mod204Directory=3865216392
-Mod205Directory=3855121987
-Mod206Directory=3854695894
-Mod207Directory=3862390939
-Mod208Directory=3862178424
-Mod209Directory=3862627016
-Mod210Directory=3858095188
-Mod211Directory=3858093696
-Mod212Directory=3859980738
-Mod213Directory=3851022357
-Mod214Directory=3864104394
-Mod215Directory=3839698527
-Mod216Directory=3817593145
-Mod217Directory=3847479552
-Mod218Directory=3849094699
-Mod219Directory=3786522899
-Mod220Directory=3505388387
+Mod195Directory=3867242907
+Mod196Directory=3866773268
+Mod197Directory=3866809813
+Mod198Directory=3866888270
+Mod199Directory=3836580322
+Mod200Directory=3584490776
+Mod201Directory=3814016483
+Mod202Directory=3833955155
+Mod203Directory=3840865933
+Mod204Directory=3849836588
+Mod205Directory=3842577610
+Mod206Directory=3863050647
+Mod207Directory=3857585294
+Mod208Directory=3865216392
+Mod209Directory=3866232414
+Mod210Directory=3822142534
+Mod211Directory=3865462532
+Mod212Directory=3866076288
+Mod213Directory=3864671243
+Mod214Directory=3864663633
+Mod215Directory=3866050661
+Mod216Directory=3865502006
+Mod217Directory=3867328938
+Mod218Directory=3867190309
+Mod219Directory=3867192260
+Mod220Directory=3857812671
+Mod221Directory=3847338228
+Mod222Directory=3847282320
+Mod223Directory=3831513138
+Mod224Directory=3865829224
+Mod225Directory=3865843567
+Mod226Directory=3838821266
+Mod227Directory=3865836907
+Mod228Directory=3866847655
+Mod229Directory=3866850054
+Mod230Directory=3865487639
+Mod231Directory=3865486915
+Mod232Directory=3866639824
+Mod233Directory=3865255771
+Mod234Directory=3855121987
+Mod235Directory=3854695894
+Mod236Directory=3862390939
+Mod237Directory=3862178424
+Mod238Directory=3862627016
+Mod239Directory=3858095188
+Mod240Directory=3858093696
+Mod241Directory=3859980738
+Mod242Directory=3851022357
+Mod243Directory=3864104394
+Mod244Directory=3839698527
+Mod245Directory=3817593145
+Mod246Directory=3847479552
+Mod247Directory=3849094699
+Mod248Directory=3786522899
+Mod249Directory=3505388387
+Mod250Directory=3687145109
