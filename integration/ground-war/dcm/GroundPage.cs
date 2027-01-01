@@ -18,30 +18,32 @@ internal static class GroundPage
 
     private static readonly string[] Ways = { GroundWar.Road, GroundWar.Rail, GroundWar.Drop, GroundWar.Lift };
     private static readonly string[] WayWords = { "by road", "by rail, then by road", "dropped from the air", "flown in" };
-    private static readonly string[] Sorts = { "any", "airfield", "port", "fuel", "base" };
-    private static readonly string[] SortWords = { "any", "airfields", "ports", "fuel", "bases of the campaign" };
+    private static readonly string[] Sorts = { "any", "key", "airfield", "port", "fuel", "base", "neutral" };
+    private static readonly string[] SortWords = { "any", "straits, canals, satellite stations", "airfields", "ports", "fuel", "bases of the campaign", "countries not in the war" };
     internal const int MostPlaces = 40, MostMarked = 12, MostBridges = 24;
 
     internal static void Add() => WorldOperations.Add(new WorldOperations.Page { Name = "Ground", Signature = Signature, Draw = Page });
 
     // From the map: the page with that place as the goal, from the nearest base that has troops and a way there.
     private static Place wanted, chosen;
+    private static string water;
     private static int bridge = -1, asBridge = -1; // the bridge that is looked at, and one clicked on the map
     internal static void Open(int key) { bridge = asBridge = key; said = null; WorldOperations.Open("Ground"); }
+    internal static void Open(Gate at) { water = at.Id; said = null; WorldOperations.Open("Ground"); }
     internal static void Open(Place goal) { if (goal != null) { wanted = goal; said = null; } WorldOperations.Open("Ground"); }
     internal static string Line(GroundSim sim, GroundWar.Mission m, DateTime at) => Head(sim, m).Replace(" | ", ": ") + "\n" + Where(sim, m, at).Replace(" | ", ", ");
 
     private static void Here(object state)
     {
         if (ReferenceEquals(of, state)) return;
-        of = state; from = to = said = asked = null; if (bridge != asBridge) bridge = asBridge = -1; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
+        of = state; from = to = said = asked = water = null; if (bridge != asBridge) bridge = asBridge = -1; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
     }
 
     private static string Signature(object state)
     {
         if (!WorldGround.Running || state == null || !(Dcm.Record(state)?.War is GroundWar w)) return "";
         Here(state); DateTime at = Dcm.Time(state);
-        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, bridge, w.Targets.Count, said);
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, bridge, water, w.Entered.Count, w.Targets.Count, said);
     }
 
     private static void Page(CampaignCosts.CostView v, object sim, object state, string side, Action changed)
@@ -101,9 +103,12 @@ internal static class GroundPage
         {
             if (wanted != null)
             {
-                var start0 = bases.Where(b => sim.Ready(b, at) >= 1).OrderBy(b => b.Km(wanted)).FirstOrDefault();
-                if (start0 != null) { from = start0.Id; to = wanted.Id; sort = "any"; if (way == GroundWar.Lift || start0.Km(wanted) > Reach(way)) way = start0.Km(wanted) > 700 ? GroundWar.Drop : GroundWar.Road; }
-                else said = "No base in the reach of your command has troops ready.";
+                // By road from the nearest base that one goes from, otherwise by parachute from the nearest with a runway.
+                var can = bases.Where(b => sim.Ready(b, at) >= 1).OrderBy(b => b.Km(wanted)).ToList();
+                var first = can.Take(4).Where(b => b.Km(wanted) < Reach(GroundWar.Road)).FirstOrDefault(b => sim.Look(b, wanted, side, GroundWar.Road, 1, 0, 0, at).No == null); var flying = can.FirstOrDefault(GroundSim.Transports);
+                if (first != null) way = GroundWar.Road; else if (flying != null && flying.Km(wanted) < GroundWar.AirReachKm) { first = flying; way = GroundWar.Drop; }
+                if (first != null) { from = first.Id; to = wanted.Id; sort = "any"; }
+                else said = can.Count == 0 ? "No base in the reach of your command has troops ready." : "No base in the reach of your command can send troops to " + wanted.Name + ".";
                 chosen = wanted; wanted = null;
             }
             bool air = way == GroundWar.Drop || way == GroundWar.Lift;
@@ -125,7 +130,7 @@ internal static class GroundPage
             {
                 if (!goals.Any(g => g.Place.Id == to)) to = goals[0].Place.Id;
                 var (goal, _, far) = goals.First(g => g.Place.Id == to);
-                Pick("To", goal.Name + ", " + goal.What + ", " + far + (sim.Holder(goal) == side ? ", ours" : ""), step => to = Step(goals.Select(g => g.Place.Id).ToList(), to, step));
+                Pick("To", goal.Name + ", " + goal.What + ", " + far + (sim.Holder(goal) == side ? ", ours" : sim.Neutral(goal) ? ", " + GroundSim.Country(goal) + ", not in the war" : ""), step => to = Step(goals.Select(g => g.Place.Id).ToList(), to, step));
                 men = Math.Max(1, Math.Min(most, men));
                 Pick("How many", GroundWar.Count(men) + (most == 1 ? ", the most at your rank" : " of at most " + most), step => men = (men - 1 + step + most) % most + 1);
                 if (way == GroundWar.Road || way == GroundWar.Rail) Pick("With", GroundWar.ArmsWords[arms], step => arms = 1 - arms); else if (arms != 0) arms = 0;
@@ -160,6 +165,8 @@ internal static class GroundPage
         var seen = war.Missions.Where(m => m.Side == enemy && m.Seen).ToList();
         if (seen.Count > 0) Section("ENEMY TROOPS SEEN");
         foreach (var m in seen) Item(Cap(GroundWar.Count(m.Battalions)) + " | probably for " + (sim.At(m.To)?.Name ?? "one of our places") + " | " + GroundRoads.Km(m.Lat, m.Lon, sim.At(m.To).Lat, sim.At(m.To).Lon).ToString("0") + " km away when last seen");
+
+        if (sim.Gates.Count > 0) Waters(t, side, at, bases, Section, Item, Pick, Do, detail);
 
         Section("BRIDGES TO STRIKE");
         var marked = war.Targets.Where(x => x.Value == side).Select(x => x.Key).ToList();
@@ -206,6 +213,29 @@ internal static class GroundPage
         if (war.Ended.Count > 0) { Section("WHAT HAS HAPPENED"); foreach (string line in war.Ended) Item(line); }
     }
 
+    // The straits and canals near the bases in his reach: who listens there, and where to go to have it.
+    private static void Waters(WorldGround.Theatre t, string side, DateTime at, List<Place> bases, Action<string> section, Action<string> item, Action<string, string, Action<int>> pick, Action<string, string, Func<string>> order, Action<CostLineKind, string> detail)
+    {
+        var sim = t.Sim; if (bases.Count == 0) return;
+        var near = sim.Gates.Select(g => (g, km: bases.Min(b => g.Km(b.Lat, b.Lon)))).OrderBy(x => x.km).Where((x, i) => x.km < GroundWar.AirReachKm || i == 0).Take(MostWaters).ToList();
+        section("STRAITS AND CANALS");
+        var (g, far) = near.FirstOrDefault(x => x.g.Id == water); if (g == null) (g, far) = near[0]; water = g.Id;
+        pick("Water", g.Name + ", " + far.ToString("#,0") + " km from a base of ours", step => water = Step(near.Select(x => x.g.Id).ToList(), water, step));
+        string enemy = GroundSim.Other(side); var ours = sim.Post(g, side); var theirs = sim.Post(g, enemy); var shore = sim.Shore(g);
+        if (g.Canal)
+        {
+            bool us = sim.Shut(g, side), them = sim.Shut(g, enemy);
+            item("Transports | " + (us && them ? "closed to both sides" : us ? "closed to ours: they take the way " + g.Round : them ? "closed to the enemy's: they take the way " + g.Round : "open to both sides"));
+        }
+        item("Listening posts | " + (ours == null && theirs == null ? "nobody's" : string.Join(" | ", new[] { ours == null ? null : "ours at " + ours.Name, theirs == null ? null : "the enemy's at " + theirs.Name }.Where(x => x != null))) + " | hears submarines up to " + g.HearNm.ToString("0") + " nm away");
+        if (theirs != null) item("Our submarines | may be heard there every few hours");
+        var goal = shore.Where(p => sim.Holder(p) == enemy || sim.Neutral(p)).OrderBy(p => bases.Where(b => sim.Ready(b, at) >= 1).Select(b => b.Km(p)).DefaultIfEmpty(9999).Min()).FirstOrDefault();
+        if (goal == null) { item("Its shore | ours on both sides"); return; }
+        item("Nearest place to take | " + goal.Name + ", " + goal.What + (sim.Neutral(goal) ? " | in " + GroundSim.Country(goal) + ", which is not in the war" : ""));
+        order("Plan it", "right arrow: it becomes the goal above", () => { wanted = goal; return goal.Name + " is the goal now, under Send troops."; });
+    }
+    private const int MostWaters = 24;
+
     // Worked out anew every three hours, or when something has changed.
     private static string looked; private static List<GroundSim.Crossing> crossings;
     private static List<GroundSim.Crossing> Crossings(GroundSim sim, string side, DateTime at)
@@ -229,7 +259,10 @@ internal static class GroundPage
         string enemy = GroundSim.Other(side);
         bool Fits(Place p)
         {
-            if (p.Kind == "base" || sort != "any" && (sort == "base" ? !p.Base : p.Base || p.Kind != sort)) return false;
+            if (p.Kind == "base") return false;
+            if (sort == "neutral") return way != GroundWar.Lift && t.Sim.Neutral(p);
+            if (sort == "key") { if (t.Sim.Key(p) <= 1) return false; if (way != GroundWar.Lift && t.Sim.Neutral(p)) return true; }
+            else if ( sort != "any" && (sort == "base" ? !p.Base : p.Base || p.Kind != sort)) return false;
             string h = t.Sim.Holder(p); return way == GroundWar.Lift ? h == side && (p.Base || t.War.At(p.Id) != null) : h == enemy || h == side && t.War.At(p.Id) != null;
         }
         listed = key;
@@ -259,9 +292,22 @@ internal static class GroundPage
         if (t.Sim.Holder(goal) != side)
         {
             yield return "Who holds it | " + (o.Garrison < 0.4 ? "a guard" : o.Garrison < 0.75 ? "about half a battalion" : "about " + GroundWar.Count(o.Garrison)) + " | our chances are " + GroundWar.OddsWord(o.Odds);
+            if (t.Sim.Neutral(goal)) yield return GroundSim.Country(goal) + " is not in the war | going in costs " + -CampaignScore.Invasion + " points and goodwill in every neutral country, and it goes over to the enemy";
             yield return "What it gives | " + Gives(goal);
+            foreach (string more in Extra(t, goal, side)) yield return more;
             yield return "Supplies once we have it | " + (o.Share >= 0.9 ? "all it needs" : o.Share >= 0.6 ? "most of what it needs" : o.Share >= GroundWar.Short ? "half of what it needs" : "next to nothing: they have to be joined within a few days");
         }
+    }
+
+    // What holding it does beside that: waters, satellites, and a runway where there is no other.
+    private static IEnumerable<string> Extra(WorldGround.Theatre t, Place p, string side)
+    {
+        foreach (var g in t.Sim.GatesAt(p).Take(3))
+            yield return g.Name + " | " + (g.Canal ? "closed to the enemy's transports: they take the way " + g.Round : "a listening post of ours hears submarines up to " + g.HearNm.ToString("0") + " nm away");
+        if (t.StationAt(p) is GroundStation s && t.SideOf(s.Nation) == GroundSim.Other(side)) yield return s.Name + " | silent for the enemy as long as we hold the place";
+        if (!p.Airfield) yield break;
+        double next = t.Bases.Where(b => b.Kind == "AirBase" && b.Id != p.Id && t.HolderOf(b) == side).Select(b => b.Km(p)).DefaultIfEmpty(9999).Min();
+        if (next > 800) yield return "Our next air base | " + next.ToString("#,0") + " km away: aircraft from here reach where ours do not today";
     }
 
     private static string Gives(Place p) => p.Kind == "fuel" ? WorldGround.FuelPoints + " credits a day, no longer the enemy's" : p.Base ? "a base of the enemy's, with all that stands there" :

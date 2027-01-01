@@ -132,6 +132,7 @@ internal static class WorldPace
     // ---- By sea ----------------------------------------------------------------------------
 
     // DCM looks every hour for divisions that wait for their ships. One that is new among them loads first.
+    internal static Func<object, string, string, string, double> Round; // days the way is longer because a canal is the enemy's (WorldGates.cs)
     internal static void BeforeSailing(object __instance)
     {
         try
@@ -140,7 +141,10 @@ internal static class WorldPace
             if (!Running || records == null || Dcm.Record(state) == null) return;
             foreach (object v in Dcm.Each(voyages.GetValue(records)))
                 if ((int)vGroup.GetValue(v) == 0 && (double)vShare.GetValue(v) < 0 && (DateTime)vSailAfter.GetValue(v) == default)
-                    vSailAfter.SetValue(v, Dcm.Time(state).AddHours(Pace.LoadHours(Dcm.Nm(state, (string)vFrom.GetValue(v), (string)vTo.GetValue(v)))));
+                {
+                    string from = (string)vFrom.GetValue(v), to = (string)vTo.GetValue(v);
+                    vSailAfter.SetValue(v, Dcm.Time(state).AddHours(Pace.LoadHours(Dcm.Nm(state, from, to)) + 24 * (Round?.Invoke(state, from, to, dSide.GetValue(vDivision.GetValue(v)) as string) ?? 0) / Pace.MapFactor));
+                }
         }
         catch (Exception ex) { Stop(ex); }
     }

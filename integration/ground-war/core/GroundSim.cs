@@ -19,6 +19,7 @@ internal interface IWorld
     bool Handles(GroundWar.Mission m, Place at);           // it takes the fight over: the player is asked
     void Captured(Place p, string side, GroundWar.Mission m);
     void Lost(Place p, string side, string why);           // the troops there are finished
+    void Entered(Place p, string side);                    // the first troops of a side go into a country that is in nobody's camp
     void Tell(string side, string what, Place at, double lat, double lon, bool stop);
 }
 
@@ -65,6 +66,23 @@ internal sealed partial class GroundSim
 
     private readonly Dictionary<string, int> ground = new Dictionary<string, int>(StringComparer.Ordinal); private DateTime groundAt;
     private bool through; // as if no army stood in the way, to say why there is none
+    private string into;  // a country in nobody's camp whose roads count as the enemy's: what an order to go in would mean
+    private static string NationOf(GroundRoads net, GroundRoads.Road r) { var c = net.Countries[r.Country]; return c.Nation.Length > 0 ? c.Nation : "~" + c.Code; }
+
+    // A country that is in nobody's camp, as long as no side has gone in.
+    internal bool Neutral(Place p) => Holder(p) == null && World.SideOf(p.Nation) == null;
+    internal static string Country(Place p) => p.Land.Length > 0 ? p.Land : p.Nation.Replace('_', ' ');
+
+    private void Enter(GroundWar.Mission m, Place target)
+    {
+        if (!Neutral(target)) return;
+        War.Entered[target.Nation] = m.Side; ground.Clear();
+        World.Entered(target, m.Side);
+        string land = Country(target), foe = Other(m.Side);
+        World.Tell(m.Side, "Our troops go into " + land + ", which was not in the war. It is on the enemy's side from now on.", target, target.Lat, target.Lon, false);
+        World.Tell(foe, "Enemy troops go into " + land + ", which was not in the war. It is on our side from now on.", target, target.Lat, target.Lon, true);
+        War.Note(now, m.Side + " went into " + land);
+    }
     private int Open(GroundRoads net, GroundRoads.Road r, string side)
     {
         if (now >= groundAt.AddHours(6) || now < groundAt) { ground.Clear(); groundAt = now; }
@@ -72,8 +90,8 @@ internal sealed partial class GroundSim
         if (!ground.TryGetValue(key, out int who))
         {
             int mid = r.Lat.Length / 2;
-            string holder = World.Ground(r.Lat[mid], r.Lon[mid], net.Countries[r.Country].Nation);
-            ground[key] = who = holder == null ? 0 : (holder == Blue ? 1 : 2) + (World.Army(r.Lat[mid], r.Lon[mid], holder) ? 2 : 0);
+            string holder = World.Ground(r.Lat[mid], r.Lon[mid], NationOf(net, r));
+            ground[key] = who = holder == null ? NationOf(net, r) == into ? side == Blue ? 2 : 1 : 0 : (holder == Blue ? 1 : 2) + (World.Army(r.Lat[mid], r.Lon[mid], holder) ? 2 : 0);
         }
         bool ours = (who & 1) == 1 == (side == Blue);
         return who == 0 || !ours && who > 2 && !through ? 0 : ours ? 1 : 2;
@@ -127,7 +145,7 @@ internal sealed partial class GroundSim
         Outlook No(string why) { o.No = why; return o; }
         if (from.Id == to.Id) return No("They are there already.");
         if (Holder(from) != side) return No(from.Name + " is not ours.");
-        if (Holder(to) == null) return No(to.Name + " is in a country that is not in the war.");
+        if (Holder(to) == null && !Neutral(to)) return No("Nobody can say who holds " + to.Name + ".");
         if (Ready(from) < battalions) return No(Ready(from) < 1 ? "No troops are ready at " + from.Name + "." : "Only " + GroundWar.Count(Math.Floor(Ready(from))) + " ready at " + from.Name + ".");
         if (way == GroundWar.Drop || way == GroundWar.Lift)
         {
@@ -156,7 +174,8 @@ internal sealed partial class GroundSim
                 o.Via = head.Item1; o.RailKm = head.Item2.Km; o.Hours = head.Item2.Hours; start = head.Item1;
                 o.Down.AddRange(head.Item2.Crossed.Where(b => War.WaitNow(b + GroundWar.RailBridges, Rails.Spans[b].Wide, now) > 0).Select(b => Rails.Spans[b].Name));
             }
-            var road = Way(start, to, side, arms);
+            bool neutral = Neutral(to); if (neutral) { into = to.Nation; ground.Clear(); }
+            GroundRoads.Way road; try { road = Way(start, to, side, arms); } finally { if (neutral) { into = null; ground.Clear(); } }
             if (road == null && Spot(to) != null)
             {
                 through = true; bool army; try { army = Way(start, to, side, arms) != null; } finally { through = false; }
@@ -277,6 +296,7 @@ internal sealed partial class GroundSim
             case GroundWar.Phase.Muster:
                 if (Holder(from) != m.Side) { War.Missions.Remove(m); return; } // overrun before they left
                 if (now < m.Leaves) return;
+                Enter(m, target);
                 if (m.Way == GroundWar.Drop || m.Way == GroundWar.Lift) { m.Phase = GroundWar.Phase.Flying; m.HoursLeft = from.Km(target) / GroundWar.AirKmh + 1; return; }
                 m.Phase = m.Via.Length > 0 ? GroundWar.Phase.Riding : GroundWar.Phase.Moving;
                 PutOn(m, from, m.Phase == GroundWar.Phase.Riding);
@@ -406,7 +426,7 @@ internal sealed partial class GroundSim
     // The other side looks for them, and hits what it has seen from the air. True: nothing is left.
     private bool Meet(GroundWar.Mission m, Place target)
     {
-        string foe = Other(m.Side), here = m.Link >= 0 ? World.Ground(m.Lat, m.Lon, Roads.Countries[Roads.Roads[m.Link].Country].Nation) : Holder(target);
+        string foe = Other(m.Side), here = m.Link >= 0 ? World.Ground(m.Lat, m.Lon, NationOf(Roads, Roads.Roads[m.Link])) : Holder(target);
         bool theirs = here == foe;
         if (!m.Seen && Roll("seen " + m.Id + " " + now.Ticks / TimeSpan.TicksPerHour) < (theirs ? 0.06 + (m.KmLeft < 30 ? 0.2 : 0) : 0.01))
         {
@@ -551,16 +571,20 @@ internal sealed partial class GroundSim
             foreach (var b in from) if (Math.Abs(b.Lat - p.Lat) < 4.1 && b.Km(p) is double d && d < km) { km = d; near = b; }
             if (near == null) continue;
             double lost = War.At(p.Id) != null && World.SideOf(p.Nation) == side ? 4 : 1; // what was ours comes first
-            wishes.Add((p.Worth * lost / (1 + km / 120) * (0.6 + 0.8 * Roll("wish " + stamp + p.Id)), near, p));
+            wishes.Add((p.Worth * lost * Key(p) / (1 + km / 120) * (0.6 + 0.8 * Roll("wish " + stamp + p.Id)), near, p));
         }
         foreach (var (score, b, p) in wishes.OrderByDescending(w => w.score).Take(10))
         {
             double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
             int n = 1; while (n < most && GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.65) n++;
             if (GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.5) continue;
-            var road = Way(b, p, side, arms, PlanHours);
-            if (road == null) continue;
-            if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return true;
+            if (Way(b, p, side, arms, PlanHours) != null) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return true; continue; }
+            // No road: a drop from the air, where few guns are and somebody can reach them afterwards, and not every time.
+            if (!Transports(b) || n > 2 || War.Missions.Any(m => m.Side == side && !m.Own && m.Way == GroundWar.Drop) || Roll("drop " + stamp + p.Id) < 0.4) continue;
+            int zone = World.Guns(p.Lat, p.Lon, side) > 1 ? 2 : 1;
+            if (GroundWar.AirRisk(World.Guns(p.Lat, p.Lon, side), zone) > 0.2 || Feed(p, side).Share < GroundWar.Short) continue;
+            if (GroundWar.Chance(GroundWar.Attack(n, 0, 1), garrison) < 0.55) continue;
+            if (Order(b, p, side, GroundWar.Drop, n, 0, zone, false, now) == null) return true;
         }
         return false;
     }

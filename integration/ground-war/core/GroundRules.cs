@@ -65,6 +65,8 @@ internal sealed class GroundWar
     internal string Edition = "";                                                                   // of the roads whose numbers are used here
     internal readonly Dictionary<string, KeyValuePair<double, DateTime>> Away = new Dictionary<string, KeyValuePair<double, DateTime>>(StringComparer.Ordinal); // by base: battalions gone, and when that was counted
     internal readonly HashSet<string> Founded = new HashSet<string>(StringComparer.Ordinal);       // places that have become bases of the campaign
+    internal readonly Dictionary<string, string> Entered = new Dictionary<string, string>(StringComparer.Ordinal); // countries that were in nobody's camp, and the side whose troops went in first
+    internal readonly Dictionary<string, string> Lent = new Dictionary<string, string>(StringComparer.Ordinal);    // such a country's place that became a base: the nation that runs it
     internal readonly List<string> Ended = new List<string>();
     internal int Made, Won, Lost, Opened, Fallen;
     internal DateTime NextEnemy, NextAllies, Ticked;
@@ -202,6 +204,7 @@ internal sealed class GroundWar
         ["places"] = Places.Select(h => (object)new Dictionary<string, object> { ["words"] = new List<object> { h.Place, h.Side, h.From, h.How }, ["n"] = Numbers(h.Supply, h.Troops, h.Share, h.Told ? 1 : 0), ["when"] = new List<object> { T(h.Since), T(h.At) } }).ToList(),
         ["down"] = Down.Select(d => (object)new Dictionary<string, object> { ["n"] = Numbers(d.Key, d.Value.Rail ? 1 : 0), ["words"] = new List<object> { d.Value.By ?? "", T(d.Value.At), T(d.Value.Until) } }).ToList(),
         ["targets"] = Targets.Select(t => (object)new Dictionary<string, object> { ["n"] = Numbers(t.Key), ["words"] = new List<object> { t.Value } }).ToList(), ["edition"] = Edition,
+        ["entered"] = Entered.ToDictionary(e => e.Key, e => (object)e.Value), ["lent"] = Lent.OrderBy(l => l.Key, StringComparer.Ordinal).Select(l => (object)(l.Key + "=" + l.Value)).ToList(),
         ["away"] = Away.ToDictionary(a => a.Key, a => (object)new List<object> { Math.Round(a.Value.Key, 3), T(a.Value.Value) })
     };
 
@@ -228,6 +231,8 @@ internal sealed class GroundWar
         foreach (Dictionary<string, object> k in (List<object>)kept["down"]) { double[] n = Numbers(k, "n"); string[] w = Words(k, "words"); g.Down[(int)n[0]] = new Hit { Rail = n[1] == 1, By = w[0], At = T((object)w[1]), Until = T((object)w[2]) }; }
         if (kept.TryGetValue("targets", out object targets)) foreach (Dictionary<string, object> k in (List<object>)targets) g.Targets.Add(new KeyValuePair<int, string>((int)Numbers(k, "n")[0], Words(k, "words")[0]));
         if (kept.TryGetValue("edition", out object edition)) g.Edition = (string)edition;
+        if (kept.TryGetValue("entered", out object entered)) foreach (var e in (Dictionary<string, object>)entered) g.Entered[e.Key] = (string)e.Value;
+        if (kept.ContainsKey("lent")) foreach (string l in Words(kept, "lent")) g.Lent[l.Split('=')[0]] = l.Split('=')[1];
         foreach (var p in (Dictionary<string, object>)kept["away"]) { var v = (List<object>)p.Value; g.Away[p.Key] = new KeyValuePair<double, DateTime>(Convert.ToDouble(v[0], CultureInfo.InvariantCulture), T(v[1])); }
         return g;
     }

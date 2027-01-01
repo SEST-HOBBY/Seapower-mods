@@ -38,6 +38,7 @@ public sealed class Plugin : IAnchorChainMod
             if (Wanted("GroundPace")) WorldPace.Start(game);
             if (Wanted("GroundVehicles")) WorldBattalions.Start(game);
             if (!Wanted("GroundMissions")) return;
+            WorldGround.WantGates = Wanted("GroundGates");
             WorldGround.Start(game);
             GroundPage.Add();
             if (Wanted("GroundMap")) Map(game);

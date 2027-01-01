@@ -3,19 +3,22 @@
 The 44 nations are WorldSidesRules.Order (the Runtime). A dependency goes with
 its country, and a country with no navy of its own in GCO goes with the one the
 land war already has it follow (Finland with Norway, the Baltic states with
-Poland, Belarus with Russia). Every other country is not in the war: roads
-there are drawn, and nobody drives through."""
+Poland, Belarus with Russia). The other members of NATO in Europe go with an
+ally next to them, Iceland and the three island states whose defence is the
+United States' by treaty with them. Every other country is not in the war:
+roads there are drawn, and nobody drives through unless one of the sides has
+gone in (keys.json, "neutral")."""
 
 NATION = {
-    "US": ["US", "PR", "GU", "MP", "VI", "AS", "UM"],
+    "US": ["US", "PR", "GU", "MP", "VI", "AS", "UM", "IS", "FM", "MH", "PW"],
     "Australia": ["AU", "CX", "CC", "NF"], "Japan": ["JP"],
     "France": ["FR", "GP", "MQ", "GF", "RE", "YT", "NC", "PF", "PM", "WF", "BL", "MF"],
-    "Italy": ["IT"],
+    "Italy": ["IT", "HR", "SI"],
     "UK": ["GB", "GI", "FK", "BM", "IO", "SH", "GG", "JE", "IM", "KY", "VG", "TC", "MS", "AI"],
-    "Norway": ["NO", "SJ", "BV", "FI", "AX"], "Spain": ["ES"], "Germany": ["DE"],
-    "Netherlands": ["NL", "AW", "CW", "SX", "BQ"], "Greece": ["GR"],
-    "Poland": ["PL", "EE", "LV", "LT"], "Turkey": ["TR"], "Sweden": ["SE"],
-    "Belgium": ["BE"], "Denmark": ["DK", "FO", "GL"], "Canada": ["CA"],
+    "Norway": ["NO", "SJ", "BV", "FI", "AX"], "Spain": ["ES", "PT"], "Germany": ["DE"],
+    "Netherlands": ["NL", "AW", "CW", "SX", "BQ"], "Greece": ["GR", "BG", "AL", "MK", "ME"],
+    "Poland": ["PL", "EE", "LV", "LT", "RO", "HU", "CZ", "SK"], "Turkey": ["TR"], "Sweden": ["SE"],
+    "Belgium": ["BE", "LU"], "Denmark": ["DK", "FO", "GL"], "Canada": ["CA"],
     "South_Korea": ["KR"], "Philippines": ["PH"], "Thailand": ["TH"],
     "NewZealand": ["NZ", "CK", "NU", "TK"], "RoC": ["TW"], "Israel": ["IL"],
     "UAE": ["AE"], "Qatar": ["QA"], "Kuwait": ["KW"], "Saudi": ["SA"],

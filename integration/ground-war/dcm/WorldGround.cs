@@ -17,7 +17,7 @@ namespace Mno.Ground;
 // becomes a base of the campaign like any other, so aircraft and ships can use
 // it; a base of GCO that is taken by road goes through DCM's own capture, with
 // its squadrons, ships in port and messages. Nothing of GCO's own is changed.
-internal static class WorldGround
+internal static partial class WorldGround
 {
     private const string HarmonyId = "io.github.sest-hobby.ground-war.missions", Feature = "the GCO ground missions";
     private static bool on, stopped;
@@ -64,6 +64,7 @@ internal static class WorldGround
         Type mover = T("State.Mover"); taskForces = F(Dcm.State, "TaskForces", Dcm.List(T("State.TaskForce"))); moverSide = F(mover, "SideId", text); moverPosition = F(mover, "Position", Dcm.Point);
         commands = M(T("Sim.Career"), "Commands", typeof(bool), Dcm.State, mover); hisBase = M(T("Sim.CommandMarkers"), "HisBase", typeof(bool), Dcm.State, text);
         var header = save.GetNestedType("Header", Api.All) ?? throw new MissingMemberException(save.FullName, "Header");
+        BindGates(a);
         read = M(save, "Read", Dcm.State, text, Dcm.Definition, header.MakeByRefType(), text.MakeByRefType());
     }
 
@@ -71,11 +72,12 @@ internal static class WorldGround
     {
         if (DcmAttach.Refusal(a, Feature) is string refused) { Api.Log("GCO ground missions not installed: " + refused); return; }
         Bind(a);
-        foreach (string f in new[] { "roads.bin", "rail.bin", "places.tsv" }) if (!File.Exists(Path.Combine(Folder, f))) throw new FileNotFoundException("the ground war's data", Path.Combine(Folder, f));
+        foreach (string f in new[] { "roads.bin", "rail.bin", "places.tsv", "gates.tsv" }) if (!File.Exists(Path.Combine(Folder, f))) throw new FileNotFoundException("the ground war's data", Path.Combine(Folder, f));
         Api.Hooks(read, typeof(WorldGround), nameof(BeforeRead), null, HarmonyId);
         Api.Postfix(Dcm.Advance, typeof(WorldGround), nameof(AfterAdvance), HarmonyId);
         on = true;
         BridgeSite.Open(a);
+        if (WantGates) OpenGates(a);
         System.Threading.Tasks.Task.Run(() => { try { _ = Roads; _ = Rails; } catch (Exception) { } }); // read again, and reported, where they are needed
         Api.Log("GCO ground missions installed: troops by road, rail and air to " + Places.Count(p => p.Kind != "base").ToString("#,0") + " real places (F11, Ground)");
     }
@@ -87,10 +89,11 @@ internal static class WorldGround
     internal static GroundRoads Roads => roads.Value;
     internal static GroundRoads Rails => rails.Value;
     internal static List<Place> Places => places.Value;
+    private static readonly Lazy<List<Gate>> gates = new Lazy<List<Gate>>(() => Gate.Read(File.ReadAllText(Path.Combine(Folder, "gates.tsv"))));
 
     // ---- One campaign -----------------------------------------------------------------------------
 
-    internal sealed class Theatre : IWorld
+    internal sealed partial class Theatre : IWorld
     {
         internal object Game, State, Definition;
         internal GroundSim Sim;
@@ -126,6 +129,7 @@ internal static class WorldGround
             }
             Refresh(); Lines();
             Sim = new GroundSim(WorldGround.Roads, Rails, WorldGround.Places, this, War);
+            if (WantGates) { Sim.Gates = gates.Value; Sim.Station = p => StationAt(p) != null; }
         }
 
         // Once a day: who is in the war, how strong the garrisons are and where aircraft stand.
@@ -137,7 +141,10 @@ internal static class WorldGround
             foreach (var b in bases) if (b.Kind == "AirBase" && owner.TryGetValue(b.Id, out string held) && flying.Contains(held + "|" + b.Id)) fields.Add((b.Lat, b.Lon, held));
         }
 
-        public string SideOf(string nation) => nation != null && sideOf.TryGetValue(nation, out string s) ? s : null;
+        // A country that is in nobody's camp takes the other side's as soon as troops have gone in.
+        public string SideOf(string nation) => nation == null ? null : sideOf.TryGetValue(nation, out string s) ? s : War.Entered.TryGetValue(nation, out string by) ? GroundSim.Other(by) : null;
+        // The nation that runs a place as a base of the campaign: its own, and in a country that is no nation of GCO's war the one whose troops came.
+        private string Runs(Place p, string side, string nation) => sideOf.ContainsKey(p.Nation) ? p.Nation : nation != null && SideOf(nation) == side && sideOf.ContainsKey(nation) ? nation : new[] { "US", "Russia", "China" }.Concat(sideOf.Keys).First(n => sideOf.TryGetValue(n, out string s) && s == side);
         public string HolderOf(Place p) => owner.TryGetValue(p.Id, out string s) ? s : p.Base ? null : War.At(p.Id)?.Side ?? Ground(p.Lat, p.Lon, p.Nation);
         public string Ground(double lat, double lon, string nation)
         {
@@ -173,7 +180,7 @@ internal static class WorldGround
         public void Captured(Place p, string side, GroundWar.Mission m)
         {
             garrison.Remove(p.Id);
-            if (p.Kind != "fuel" && !defined.ContainsKey(p.Id)) Found(this, p, side);
+            if (p.Kind != "fuel" && !defined.ContainsKey(p.Id)) Found(this, p, side, Runs(p, side, m?.Nation));
             else if (defined.TryGetValue(p.Id, out object b)) { if (HolderOf(p) != side) capture.Invoke(simInvasions.GetValue(Game), new[] { b, side, Activator.CreateInstance(groundUnits), null, null }); }
         }
 
@@ -182,6 +189,8 @@ internal static class WorldGround
             string home = SideOf(p.Nation) ?? GroundSim.Other(side);
             if (defined.TryGetValue(p.Id, out object b) && home != side) capture.Invoke(simInvasions.GetValue(Game), new[] { b, home, Activator.CreateInstance(groundUnits), null, null });
         }
+
+        public void Entered(Place p, string side) => WorldScore.Change(State, s => s.Invade(side, p.Nation, GroundSim.Country(p), Dcm.Time(State)));
 
         public void Tell(string side, string what, Place at, double lat, double lon, bool stop)
         {
@@ -218,7 +227,7 @@ internal static class WorldGround
 
         // An enemy place the player wants on the campaign's own map, to strike it or to land there.
         internal int Marked(string side) => War.Founded.Count(id => owner.TryGetValue(id, out string s) && s == side);
-        internal void Mark(Place p, string side) { if (!defined.ContainsKey(p.Id) && p.Kind != "fuel") Found(this, p, side); }
+        internal void Mark(Place p, string side) { if (!defined.ContainsKey(p.Id) && p.Kind != "fuel") Found(this, p, side, Runs(p, side, null)); }
 
         internal void Add(object b) { defined[(string)bId.GetValue(b)] = b; }
 
@@ -229,6 +238,7 @@ internal static class WorldGround
             Front();
             Roads(at);
             Sim.Step(at);
+            if (WantGates) { Listen(at); Silence(at); }
         }
 
         // One army's roads an hour, each once a day, and again soon after one of its bridges was hit.
@@ -312,10 +322,10 @@ internal static class WorldGround
 
     // ---- Places that became bases ------------------------------------------------------------------------
 
-    private static object Define(Place p, string nationSide, Func<double, double> lon)
+    private static object Define(Place p, string nation, string nationSide, Func<double, double> lon)
     {
         object b = Activator.CreateInstance(Dcm.Base);
-        bId.SetValue(b, p.Id); bName.SetValue(b, p.Name); bSide.SetValue(b, nationSide); bNation.SetValue(b, p.Nation); bKind.SetValue(b, p.Kind == "airfield" ? airBase : port);
+        bId.SetValue(b, p.Id); bName.SetValue(b, p.Name); bSide.SetValue(b, nationSide); bNation.SetValue(b, nation); bKind.SetValue(b, p.Kind == "airfield" ? airBase : port);
         bLat.SetValue(b, p.Lat); bLon.SetValue(b, lon(p.Lon)); bIncome.SetValue(b, 1); bWeight.SetValue(b, minor); bNotObjective.SetValue(b, new List<string> { GroundSim.Blue, GroundSim.Red });
         if (p.Kind != "airfield") return b;
         bCapacity.SetValue(b, Capacity(p.Runway));
@@ -333,9 +343,10 @@ internal static class WorldGround
         return lon => lon < west ? lon + 360 : lon;
     }
 
-    private static void Found(Theatre t, Place p, string side)
+    private static void Found(Theatre t, Place p, string side, string nation)
     {
-        object b = Define(p, t.SideOf(p.Nation), Drawn(t.Definition));
+        object b = Define(p, nation, t.SideOf(nation), Drawn(t.Definition));
+        if (nation != p.Nation) t.War.Lent[p.Id] = nation;
         ((IList)Dcm.Bases.GetValue(t.Definition)).Add(b); t.Add(b); t.War.Founded.Add(p.Id);
         setOwner.Invoke(t.State, new object[] { p.Id, side });
         ((Dictionary<string, DateTime>)capturedAt.GetValue(t.State))[p.Id] = Dcm.Time(t.State);
@@ -354,10 +365,17 @@ internal static class WorldGround
             foreach (object b in bases.Cast<object>().Where(b => ours.Contains((string)bId.GetValue(b))).ToList()) bases.Remove(b);
             int at = __0.LastIndexOf("\"founded\":[", StringComparison.Ordinal); if (at < 0) return;
             int from = at + 11, to = __0.IndexOf(']', from); if (to <= from) return;
-            var wanted = new HashSet<string>(__0.Substring(from, to - from).Split(',').Select(s => s.Trim().Trim('"')));
+            List<string> Names(int a, int b) => __0.Substring(a, b - a).Split(',').Select(s => s.Trim().Trim('"')).Where(s => s.Length > 0).ToList();
+            var wanted = new HashSet<string>(Names(from, to)); var lent = new Dictionary<string, string>(StringComparer.Ordinal);
+            at = __0.LastIndexOf("\"lent\":[", StringComparison.Ordinal);
+            if (at >= 0) foreach (string l in Names(at + 8, __0.IndexOf(']', at))) lent[l.Split('=')[0]] = l.Split('=')[1];
             var sides = new Dictionary<string, string>(StringComparer.Ordinal); foreach (object s in Dcm.Each(sidesOf.GetValue(__1))) foreach (string n in (List<string>)sideNations.GetValue(s)) sides[n] = (string)sideId.GetValue(s);
             var drawn = Drawn(__1);
-            foreach (var p in Places.Where(p => wanted.Contains(p.Id))) bases.Add(Define(p, sides.TryGetValue(p.Nation, out string side) ? side : GroundSim.Red, drawn));
+            foreach (var p in Places.Where(p => wanted.Contains(p.Id)))
+            {
+                string nation = lent.TryGetValue(p.Id, out string n) ? n : p.Nation;
+                bases.Add(Define(p, nation, sides.TryGetValue(nation, out string side) ? side : GroundSim.Red, drawn));
+            }
         }
         catch (Exception ex) { Stop(ex); }
     }

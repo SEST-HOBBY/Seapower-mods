@@ -4,8 +4,10 @@
 Airfields come from OurAirports (public domain), ports from Natural Earth
 (public domain), fuel places from fuel.json here (positions read off each
 place's own encyclopedia article, named in its row). Only the 44 nations of
-GCO and the lands that go with them (nations.py); nothing within NEAR_BASE_KM
-of a base GCO already has. Every row says where it comes from.
+GCO and the lands that go with them (nations.py), and the few places of
+countries outside the war that keys.json names, as "~" with the country's code
+and name; nothing within NEAR_BASE_KM of a base GCO already has. Every row says
+where it comes from.
 
     python places.py <folder with OurAirports' csv files> <folder with the
                       Natural Earth geojson files> <campaign.json> <out.tsv>
@@ -72,10 +74,21 @@ class Spread:
                    for p in self.at.get((int(lat // 1) + y, int((lon + 180) // 1 + x) % 360 - 180), ()))
 
 
-def airfields(folder: Path, bases: Spread, taken: Spread):
+NEUTRAL = json.loads((HERE / "keys.json").read_text(encoding="utf-8"))["neutral"]
+
+
+def outside(countries: Countries, lat: float, lon: float) -> str:
+    code, name, nation = countries.rows[countries.nearest((lon, lat))]
+    assert not nation, f"{name} is in the war"
+    return f"~{code} {name}"
+
+
+def airfields(folder: Path, countries: Countries, bases: Spread, taken: Spread):
     strips, rows = runways(folder), []
     for a in csv.DictReader(open(folder / "airports.csv", encoding="utf-8")):
         nation = BY_ISO.get(a["iso_country"])
+        if a["ident"] in NEUTRAL["airfields"]:
+            nation = outside(countries, float(a["latitude_deg"]), float(a["longitude_deg"]))
         if not nation or a["type"] not in ("large_airport", "medium_airport", "small_airport") or a["ident"] not in strips:
             continue
         paved, metres, heading, sure = strips[a["ident"]]
@@ -90,7 +103,7 @@ def airfields(folder: Path, bases: Spread, taken: Spread):
         rows.append((-score, a["ident"], name, nation, a["iso_country"], float(a["latitude_deg"]),
                      float(a["longitude_deg"]), metres, heading, paved, military))
     for score, ident, name, nation, iso, lat, lon, metres, heading, paved, military in sorted(rows):
-        apart = ALONE_KM if -score < WORTH[0] else APART_KM[0] if bases.near(lat, lon, 300) else APART_KM[1]
+        apart = 0 if nation[0] == "~" else ALONE_KM if -score < WORTH[0] else APART_KM[0] if bases.near(lat, lon, 300) else APART_KM[1]
         if -score < WORTH[1] or bases.near(lat, lon, NEAR_BASE_KM) or taken.near(lat, lon, apart):
             continue
         taken.add(lat, lon)
@@ -106,6 +119,8 @@ def ports(ne: Path, countries: Countries, bases: Spread, taken: Spread):
         rows.append((p["scalerank"], plain(p["name"]), lat, lon, p["ne_id"]))
     for rank, name, lat, lon, number in sorted(rows):
         code, _, nation = countries.rows[countries.nearest((lon, lat))]
+        if name in NEUTRAL["ports"] and not nation:
+            nation = outside(countries, lat, lon)
         if not nation or not name or bases.near(lat, lon, NEAR_BASE_KM) or taken.near(lat, lon, PORT_APART_KM):
             continue
         taken.add(lat, lon)
@@ -150,10 +165,10 @@ class Reach:
         return -1
 
 
-FORMAT = "mno-ground-places/3"
+FORMAT = "mno-ground-places/4"
 NOTE = ("Made by integration/ground-war/data/places.py. Airfields: OurAirports (public domain). Ports: Natural Earth (public domain). Fuel places: "
         "the position each one's own encyclopedia article gives. A runway without a surveyed heading has its number's. "
-        "Columns: id, name, kind, nation, latitude, longitude, runway in metres, heading, paved, worth, kilometres to a road over land "
+        "Columns: id, name, kind, nation (~ with code and name: a country outside the war), latitude, longitude, runway in metres, heading, paved, worth, kilometres to a road over land "
         "(-1: none), source. Rows of the kind base only say that for the bases of GCO.")
 
 
@@ -165,9 +180,12 @@ def main(airports: Path, ne: Path, campaign: Path, out: Path):
         bases.add(b["lat"], b["lon"])
     fields, sea = Spread(), Spread()
     countries = Countries(ne)
-    rows = list(fuel(bases, Spread(), sea)) + list(ports(ne, countries, bases, sea)) + list(airfields(airports, bases, fields))
+    rows = list(fuel(bases, Spread(), sea)) + list(ports(ne, countries, bases, sea)) + list(airfields(airports, countries, bases, fields))
     rows.sort(key=lambda r: (r["nation"], r["kind"], r["id"]))
     assert len({r["id"] for r in rows}) == len(rows)
+    for ident in NEUTRAL["airfields"]:
+        if not any(r["from"] == "OurAirports " + ident for r in rows):
+            print("neutral place left out:", ident)
     reach = Reach(ne)
     table = [FORMAT + "\t" + NOTE] + ["\t".join([r["id"], r["name"], r["kind"], r["nation"], f"{r['lat']:g}", f"{r['lon']:g}", str(r.get("runway", "")), f"{r.get('heading', 0):g}",
                                                  "1" if r.get("paved") else "", f"{r['worth']:g}", f"{reach.of(r['lat'], r['lon']):g}", r["from"]]) for r in rows + [

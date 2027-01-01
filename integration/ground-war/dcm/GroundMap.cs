@@ -205,6 +205,14 @@ internal static class GroundMap
                 Sign(PlaceShape(p), ours ? OursColour : TheirsColour, 9, p.Lat, p.Lon, p.Name + "\n" + Words(p) + (ours ? ", on our side" : ", the enemy's. Click to send troops there."), ours ? null : () => GroundPage.Open(place));
             }
         }
+        // Straits and canals: who listens there. From farther away than the places.
+        if (ppd >= RoadTiles.From[0] && war.Map > 0) foreach (var g in t.Sim.Gates.Where(g => In(g.Lat, g.Lon)).Take(MostMarks / 2))
+        {
+            string enemy = GroundSim.Other(side); bool us = t.Sim.Post(g, side) != null, them = t.Sim.Post(g, enemy) != null; var water = g;
+            Sign("M 0 4.5 Q 2.2 1.5 4.5 4.5 Q 6.8 7.5 9 4.5 M 0 0 L 0 9 M 9 0 L 9 9", us && !them ? OursColour : them && !us ? TheirsColour : RoadSign, 10, g.Lat, g.Lon,
+                g.Name + "\n" + (us && them ? "Both sides listen there." : us ? "Our listening post hears submarines there." : them ? "The enemy listens there for our submarines." : "Nobody listens there.")
+                + (g.Canal ? t.Sim.Shut(g, side) ? "\nClosed to our transports." : t.Sim.Shut(g, enemy) ? "\nClosed to the enemy's transports." : "" : ""), () => GroundPage.Open(water));
+        }
         // Bridges: the player's targets always, the larger ones from near by. A click looks at one on F11, Ground.
         void Bridge(int key, bool picked)
         {
@@ -226,7 +234,7 @@ internal static class GroundMap
             bool ours = m.Side == side; var target = t.Sim.At(m.To);
             // The signs of the staff maps: a crossed box for infantry, an oval in it for tanks, wings below for troops from the air.
             Sign("M 0 0 L 20 0 L 20 13 L 0 13 Z M 0 0 L 20 13 M 20 0 L 0 13" + (m.Arms == 1 ? " M 4 6.5 C 4 2.5 16 2.5 16 6.5 C 16 10.5 4 10.5 4 6.5 Z" : "") + (m.Way == GroundWar.Drop ? " M 6 13 Q 8 9.5 10 13 Q 12 9.5 14 13" : ""), ours ? OursColour : TheirsColour, 22, m.Lat, m.Lon,
-                ours ? GroundPage.Line(t.Sim, m, at) : "Enemy troops: " + GroundWar.Count(m.Battalions) + ", probably for " + (target?.Name ?? "one of our places"), () => GroundPage.Open(null), 1.6f);
+                ours ? GroundPage.Line(t.Sim, m, at) : "Enemy troops: " + GroundWar.Count(m.Battalions) + ", probably for " + (target?.Name ?? "one of our places"), () => GroundPage.Open((Place)null), 1.6f);
         }
     }
 

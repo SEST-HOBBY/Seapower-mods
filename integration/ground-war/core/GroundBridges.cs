@@ -13,7 +13,7 @@ internal sealed partial class GroundSim
 
     internal GroundRoads.Bridge Span(int key) { bool rail = key >= GroundWar.RailBridges; var all = (rail ? Rails : Roads).Spans; int n = key - (rail ? GroundWar.RailBridges : 0); return n >= 0 && n < all.Length ? all[n] : null; }
     internal static bool OfRail(int key) => key >= GroundWar.RailBridges;
-    internal string SideAt(int key) { var s = Span(key); var net = OfRail(key) ? Rails : Roads; return World.Ground(s.Lat, s.Lon, net.Countries[net.Roads[s.Road].Country].Nation); }
+    internal string SideAt(int key) { var s = Span(key); var net = OfRail(key) ? Rails : Roads; return World.Ground(s.Lat, s.Lon, NationOf(net, net.Roads[s.Road])); }
 
     // The saved numbers mean these roads and no others. Another edition of the map has others: what was down there is
     // whole again, and whoever was on a road goes on from the nearest one.

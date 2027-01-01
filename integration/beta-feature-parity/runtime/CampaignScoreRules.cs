@@ -32,12 +32,14 @@ internal sealed class CampaignScore
     internal const double FriendDay = 2;
     internal const double Ally = 50;             // a neutral country that joins the war on the side
     internal const double SpaceFirst = -100, SpaceShot = -10;     // the side that shoots satellites down, first of all and for each
+    internal const double Invasion = -60;        // a country that was in nobody's camp, and that the side's troops went into
     internal const double NuclearFirst = -300, NuclearMissile = -50; // the side that uses them, first of all and for each
 
     // Opinions.
     internal const double ShipAll = 5, ShipNear = 30, BoatAll = 2, BoatNear = 10, CoastWinner = 5;
     internal const double TakenAll = 3, AbandonedAll = 1; // lives spared, with every neutral country
     internal const double NuclearFirstAll = 40, NuclearAll = 5; // the first to use them; each strike after that
+    internal const double InvasionAll = 10;      // every neutral country looks on; the one it happens to goes over to the enemy
     internal const double SpaceFirstAll = 12, SpaceAll = 2; // the same for shooting satellites down: the fragments are everyone's
     internal const double StartLean = 20, Drift = 0.5, LeadPull = 50, FlagDay = 2, FlagLimit = 60;
     internal const double Friend = 40, Partner = 75;
@@ -52,17 +54,17 @@ internal sealed class CampaignScore
     internal sealed class Tally
     {
         // Lost and Arrived are shares of the side's own need, with the tonnes beside them.
-        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies, Shots, ShotFirst;
+        internal double Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies, Shots, ShotFirst, Invaded;
         internal double[] All
         {
-            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies, Shots, ShotFirst };
+            get => new[] { Lost, LostT, Arrived, ArrivedT, Destroyed, Ships, Boats, Coast, CoastWins, FriendDays, Taken, Abandoned, Nuclear, First, Allies, Shots, ShotFirst, Invaded };
             set
             {
                 double V(int i) => i < value.Length ? value[i] : 0;
                 Lost = V(0); LostT = V(1); Arrived = V(2); ArrivedT = V(3); Destroyed = V(4);
                 Ships = V(5); Boats = V(6); Coast = V(7); CoastWins = V(8); FriendDays = V(9);
                 Taken = V(10); Abandoned = V(11); Nuclear = V(12); First = V(13); Allies = V(14);
-                Shots = V(15); ShotFirst = V(16);
+                Shots = V(15); ShotFirst = V(16); Invaded = V(17);
             }
         }
     }
@@ -104,6 +106,7 @@ internal sealed class CampaignScore
         Add("Neutral merchants sunk by us: " + t.Ships, NeutralShip * t.Ships);
         Add("Fishing boats sunk by us: " + t.Boats, NeutralBoat * t.Boats);
         Add("Battles off neutral coasts: " + t.Coast + ", won " + t.CoastWins, CoastBattle * t.Coast + CoastWon * t.CoastWins);
+        if (t.Invaded > 0) Add("Neutral countries our troops went into: " + t.Invaded, Invasion * t.Invaded);
         Add("Nuclear missiles used by us: " + t.Nuclear + (t.First > 0 ? ", and used first" : ""), NuclearMissile * t.Nuclear + NuclearFirst * t.First);
         if (t.Shots > 0) Add("Satellites shot down by us: " + t.Shots + (t.ShotFirst > 0 ? ", and the first of the war" : ""), SpaceShot * t.Shots + SpaceFirst * t.ShotFirst);
         Add("Neutral countries on our side: " + t.FriendDays.ToString("0", CultureInfo.InvariantCulture) + " country-days", FriendDay * t.FriendDays);
@@ -154,6 +157,15 @@ internal sealed class CampaignScore
         if (first) t.First = 1;
         foreach (string n in Opinions.Keys.ToList()) Move(n, by, -(first ? NuclearFirstAll : NuclearAll));
         Note(at, Label(by) + " used " + missiles + (missiles == 1 ? " nuclear missile" : " nuclear missiles") + " on " + where, by, NuclearMissile * missiles + (first ? NuclearFirst : 0));
+    }
+
+    // Troops of a side go into a country that was in nobody's camp (integration/ground-war).
+    internal void Invade(string by, string nation, string name, DateTime at)
+    {
+        if (!Sides.TryGetValue(by ?? "", out var t)) return;
+        t.Invaded++;
+        foreach (string n in Opinions.Keys.ToList()) Move(n, by, -(n == nation ? 200 : InvasionAll));
+        Note(at, Label(by) + " sent troops into " + name + ", which was not in the war", by, Invasion);
     }
 
     // A satellite shot down. True for the first of the war.
