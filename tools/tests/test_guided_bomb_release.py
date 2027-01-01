@@ -16,6 +16,13 @@ launcher guidance as one that must see its target before it is let go:
  3. EngageSurfaceContact.HighLevelIngress caps the attack height at
     SeekerPassiveRange x sin(SeekerFOV / 2) x 0.7, less 50 ft.
 
+And an aircraft lets any bomb go at its fall point: ObjectBase.GetKinematicRange
+is ground speed x fall time, with [Guidance] GravityFactor read as the gravity
+itself in m/s2. Above 2 x speed squared / gravity that point is more than 45
+degrees below the nose, so a 90 degree seeker (the base game's figure) stops
+the drop above 19,500 ft at 300 kn (owner's play test of 1 Jan 2027, MNO
+1.2.22). The bombs MNO corrects must be releasable at every height and speed.
+
 So a narrow seeker sends the aircraft down to the sea, below the bomb's own
 MinLaunchAltitude, and nothing is ever dropped. These tests read every bomb
 the way the game assembles it (all layers, MNO's stubs included) and fail
@@ -78,6 +85,27 @@ def release_fault(e):
     return ""
 
 
+def envelope_fault(e):
+    """Why a level release fails somewhere between the bomb's height limits at 250 to 600 kn, or ""."""
+    fov = number(e.get("Guidance", "SeekerFOV"), 60.0)
+    reach = number(e.get("Guidance", "SeekerPassiveRange"), 0.0) * FEET_PER_NMI
+    gravity = number(e.get("Guidance", "GravityFactor"), 9.81)
+    low = number(e.get("Guidance", "MinLaunchAltitude"), 0.0)
+    high = min(number(e.get("Guidance", "MaxLaunchAltitude"), 60000.0), 65000.0)
+    for knots in (250, 300, 400, 500, 600):
+        speed = knots * 0.514444
+        for feet in range(int(max(low, 500)), int(high) + 1, 500):
+            height = feet * 0.3048
+            ahead = speed * math.sqrt(2 * height / gravity)          # the fall point, metres
+            below = math.degrees(math.atan2(height, ahead))
+            if below > fov / 2:
+                return f"at {feet:,} ft and {knots} kn the fall point is {below:.0f} degrees below the nose (SeekerFOV {fov:g})"
+            if reach > 0 and math.hypot(ahead, height) > reach * 0.3048:
+                return (f"at {feet:,} ft and {knots} kn the fall point is beyond the seeker's "
+                        f"{reach / FEET_PER_NMI:g} nmi")
+    return ""
+
+
 def bombs():
     names = set()
     for root in layer_roots():
@@ -102,6 +130,12 @@ class GuidedBombRelease(unittest.TestCase):
             self.assertIsNotNone(effective(f"ammunition/{name}.ini"), f"{name}: no layer ships it any more; "
                                  "drop its rows from integration/stat-fixes/extra-fixes.tsv and from FIXED")
             self.assertNotIn(name, self.faults, f"{name}: {self.faults.get(name)}")
+
+    def test_corrected_bombs_drop_at_every_height_and_speed(self):
+        for name in FIXED:
+            e = effective(f"ammunition/{name}.ini")
+            if e is not None:
+                self.assertEqual(envelope_fault(e), "", name)
 
     def test_the_fault_is_in_the_authors_file(self):
         """Without MNO's stub the bomb is broken; when this fails the author has corrected it: drop the rows."""
