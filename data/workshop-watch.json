@@ -20566,27 +20566,27 @@
    "unit": "usn_ddg_arleigh_flt1_051_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg_arleigh_flt1_051_2027_Reload_SEST.ini"
+    "vessels_overwrite/usn_ddg_arleigh_flt1_051_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt1_052_2027": {
    "unit": "usn_ddg_arleigh_flt1_052_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg_arleigh_flt1_052_2027_Reload_SEST.ini"
+    "vessels_overwrite/usn_ddg_arleigh_flt1_052_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt1_054_2027": {
    "unit": "usn_ddg_arleigh_flt1_054_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
@@ -20596,27 +20596,27 @@
    "unit": "usn_ddg_arleigh_flt1_062_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg_arleigh_flt1_062_2027_Reload_SEST.ini"
+    "vessels_overwrite/usn_ddg_arleigh_flt1_062_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt1_064_2027": {
    "unit": "usn_ddg_arleigh_flt1_064_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg_arleigh_flt1_064_2027_Reload_SEST.ini"
+    "vessels_overwrite/usn_ddg_arleigh_flt1_064_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2_072_2027": {
    "unit": "usn_ddg_arleigh_flt2_072_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
@@ -20626,161 +20626,177 @@
    "unit": "usn_ddg_arleigh_flt2_075_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ddg_arleigh_flt2_075_2027_Reload_SEST.ini"
+    "vessels_overwrite/usn_ddg_arleigh_flt2_075_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_079_2027": {
    "unit": "usn_ddg_arleigh_flt2A_079_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_079_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_080_2027": {
    "unit": "usn_ddg_arleigh_flt2A_080_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_080_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_081_2027": {
    "unit": "usn_ddg_arleigh_flt2A_081_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_081_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_084_2027": {
    "unit": "usn_ddg_arleigh_flt2A_084_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_084_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_085_2027": {
    "unit": "usn_ddg_arleigh_flt2A_085_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_085_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_088_2027": {
    "unit": "usn_ddg_arleigh_flt2A_088_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_088_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_089_2027": {
    "unit": "usn_ddg_arleigh_flt2A_089_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_089_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_091_2027": {
    "unit": "usn_ddg_arleigh_flt2A_091_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_091_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_092_2027": {
    "unit": "usn_ddg_arleigh_flt2A_092_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_092_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_097_2027": {
    "unit": "usn_ddg_arleigh_flt2A_097_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_097_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_098_2027": {
    "unit": "usn_ddg_arleigh_flt2A_098_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_098_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_099_2027": {
    "unit": "usn_ddg_arleigh_flt2A_099_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_099_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_100_2027": {
    "unit": "usn_ddg_arleigh_flt2A_100_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_100_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_108_2027": {
    "unit": "usn_ddg_arleigh_flt2A_108_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_108_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_113_2027": {
    "unit": "usn_ddg_arleigh_flt2A_113_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_113_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_117_2027": {
    "unit": "usn_ddg_arleigh_flt2A_117_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 1,
+   "uses": 2,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+    "vessels_overwrite/usn_ddg_arleigh_flt2A_117_2027_Catalog_SEST.ini"
    ]
   },
   "vessels/usn_ddg_arleigh_flt2a_119_2027": {
    "unit": "usn_ddg_arleigh_flt2A_119_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/player_task_force_roster.ini"
@@ -20790,7 +20806,7 @@
    "unit": "usn_ddg_arleigh_flt3_2027",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 5,
+   "uses": 6,
    "examples": [
     "campaigns/sest-southern-reach/player_task_force_roster.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow.ini"
@@ -23674,7 +23690,7 @@
  },
  "stats": {
   "required_items": 247,
-  "units_named": 4104,
+  "units_named": 4122,
   "units_from_required_items": 2347,
   "names_that_are_not_units": 212,
   "suppliers": 218
