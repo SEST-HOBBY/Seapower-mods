@@ -289,7 +289,7 @@ class GcoCommanders(unittest.TestCase):
     def test_women_refusals(self):
         bad = copy.deepcopy(source())
         bad["women"]["usn"] = {"first": ["Katherine", "Ann"]}
-        bad["women"]["brazilian"]["last"] = {"Nobody": "Nobodya"}
+        bad["women"]["indonesian"]["last"] = {"Nobody": "Nobodya"}
         bad["women"]["klingon"] = {"first": ["a", "b", "c", "d"]}
         bad["women"].pop("turkish")
         bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "egyptian" and p.get("sex"))]

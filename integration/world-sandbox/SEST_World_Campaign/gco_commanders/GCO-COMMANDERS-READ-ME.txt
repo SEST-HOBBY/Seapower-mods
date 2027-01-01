@@ -22,7 +22,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-112 painted portraits for 16 navies, 32 of them of women: SocRefleX27 /
+70 painted portraits for 10 navies, 20 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's
@@ -787,6 +787,105 @@ name and face go together.
       O'Brien, U.S. Navy, Public domain (US government work)
       (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
       https://commons.wikimedia.org/wiki/File:US_Navy_110812-M-UH963-206_Secretary_of_the_Navy_(SECNAV)_the_Honorable_Ray_Mabus_visits_with_the_Chief_of_the_South_African_Navy_Vice_Adm._Johanne.jpg,
+      cropped and scaled to 384 x 480.
+  mno_vpn_01.png: photograph of Trần Thanh Nghiêm, Vietnam People's Navy
+      by Petty Officer 2nd Class Christopher Sypert, Public domain (US
+      government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Tran_Thanh_Nghiem_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_vpn_02.png: photograph of Đỗ Viết Cường, Vietnam People's Navy by
+      Mass Communication Specialist 1st Class Bill Larned, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Vietnamese_People%27s_Navy_Rear_Adm._Do_Viet_Cuong,_center,_and_Capt._Nguyen_Trong_Binh.jpg,
+      cropped and scaled to 384 x 480.
+  mno_vpn_03.png: photograph of Phạm Ngọc Minh, Vietnam People's Navy by
+      Cory Grogan, Oregon National Guard, CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Jeffrey_Silver,_Ph%E1%BA%A1m_Ng%E1%BB%8Dc_Minh_and_Dave_Stuckey_140827-Z-FS713-003_(14885105258).jpg,
+      cropped and scaled to 384 x 480.
+  mno_indian_01.png: photograph of Arun Prakash, Indian Navy by Arun
+      Prakash, CC BY-SA 3.0
+      (https://creativecommons.org/licenses/by-sa/3.0/). From
+      https://commons.wikimedia.org/wiki/File:Arun_Prakash.jpg, cropped
+      and scaled to 384 x 480.
+  mno_indian_02.png: photograph of Sureesh Mehta, Indian Navy by U.S.
+      Navy photo by Mass Communication Specialist 2nd Class Kevin S.
+      O'Brien (Released), Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:SureeshMehta_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_indian_03.png: photograph of Biswajit Dasgupta, Indian Navy by
+      Chief Mass Communication Specialist Sarah Villegas, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Indo-Pacific_2022-_A_Commonality_of_Purpose_(7191952).jpg,
+      cropped and scaled to 384 x 480.
+  mno_spanish_01.png: photograph of Antonio Piñeiro Sánchez, Spanish
+      Navy by US Embassy Madrid, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Antonio_Pi%C3%B1eiro_2025_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_spanish_02.png: photograph of Juan Ruiz Casas, Spanish Navy by
+      Chief Mass Communication Specialist Mikel Bookwalter, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:US_Navy_110930-N-TM034-019_panish_navy_Rear_Adm._Juan_Ruiz_Casas,_Admiral_in_Chief_for_Rota_Naval_Base,_welcomes_Jackalyne_Pfannenstiel,_Assistant.jpg,
+      cropped and scaled to 384 x 480.
+  mno_spanish_03.png: photograph of Gonzalo Sanz Alisedo, Spanish Navy
+      by Senior Chief Mass Communication Specialist Elliott Fabrizio,
+      U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:CNO_Strengthens_Partnerships_at_14th_Trans-Regional_Seapower_Symposium_(8689083).jpg,
+      cropped and scaled to 384 x 480.
+  mno_iranian_01.png: photograph of Hossein Khanzadi, Islamic Republic
+      of Iran Navy by Masoud Shahrestani, CC BY 4.0
+      (https://creativecommons.org/licenses/by/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Hossein_Khanzadi_December2017_(cropped).jpeg,
+      cropped and scaled to 384 x 480.
+  mno_iranian_02.png: photograph of Shahram Irani, Islamic Republic of
+      Iran Navy by Mohammad Hassanzadeh, CC BY 4.0
+      (https://creativecommons.org/licenses/by/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Shahram_Irani_1400.jpeg,
+      cropped and scaled to 384 x 480.
+  mno_iranian_03.png: photograph of Hamzeh-Ali Kaviani, Islamic Republic
+      of Iran Navy by Hadi Hirbodvash, Fars Media Corporation, CC BY 4.0
+      (https://creativecommons.org/licenses/by/4.0/). From
+      https://commons.wikimedia.org/wiki/File:Commodore_Hamzeh-Ali_Kaviani_(10).jpg,
+      cropped and scaled to 384 x 480.
+  mno_brazilian_01.png: photograph of Ilques Barbosa Junior, Brazilian
+      Navy by Senado Federal, CC BY 2.0
+      (https://creativecommons.org/licenses/by/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Ilques_Barbosa_em_novembro_de_2019_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_brazilian_02.png: photograph of Marcos Sampaio Olsen, Brazilian
+      Navy by Marinha do Brasil, CC BY-SA 2.0
+      (https://creativecommons.org/licenses/by-sa/2.0/). From
+      https://commons.wikimedia.org/wiki/File:Almirante_de_Esquadra_Marcos_Sampaio_OLSEN_(54430287344)_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_brazilian_03.png: photograph of Eduardo Bacellar Leal Ferreira,
+      Brazilian Navy by Mass Communication Specialist 1st Class Nathan
+      Laird, U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:150818-N-AT895-211_Adm._Jonathan_Greenert_shakes_hands_with_Commander_of_the_Brazilian_Navy_Adm._Eduardo_Bacellar_Leal_Ferreira.jpg,
+      cropped and scaled to 384 x 480.
+  mno_kenyan_01.png: photograph of John Sankale Kiswaa, Kenya Navy by
+      Sgt. Addysyn Tobar, U.S. Marine Corps, Public domain (US
+      government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:AMFS_2025_Bilateral_Engagement_(9132629).jpg,
+      cropped and scaled to 384 x 480.
+  mno_kenyan_02.png: photograph of Paul Otieno Owuor, Kenya Navy by Mass
+      Communication Specialist 2nd Class Jeremy R. Boan, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Adm_Steve_Koehler,_commander,_U_S_Pacific_Fleet,_travels_to_Visakhapatnam,_India_for_MILAN_2026_(9529115).jpg,
+      cropped and scaled to 384 x 480.
+  mno_kenyan_03.png: photograph of Justus Keter, Kenya Navy by Sgt.
+      Addysyn Tobar, U.S. Marine Corps, Public domain (US government
+      work) (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:AMFS_2025_Bilateral_Engagement_(9132629).jpg,
       cropped and scaled to 384 x 480.
 
 The photographs show real officers, used only as likenesses. A
