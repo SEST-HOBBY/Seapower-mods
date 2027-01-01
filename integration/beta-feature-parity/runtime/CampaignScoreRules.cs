@@ -290,12 +290,27 @@ internal sealed class CampaignScore
 
     // ---- Kept with a saved game -------------------------------------------
 
+    // Records of MNO's projects beside the Runtime (integration/ground-war), by name. One that nobody
+    // asks for, because its project is not there, stays as it was read and is saved again.
+    internal interface IPart { Dictionary<string, object> Save(); }
+    private readonly Dictionary<string, object> parts = new Dictionary<string, object>(StringComparer.Ordinal);
+
+    internal T Part<T>(string name, Func<Dictionary<string, object>, T> load) where T : class, IPart, new()
+    {
+        if (parts.TryGetValue(name, out object kept) && kept is T mine) return mine;
+        mine = null;
+        if (kept is Dictionary<string, object> text) { try { mine = load(text); } catch (Exception ex) { Api.LogFailure("GCO record \"" + name + "\" could not be read and starts anew", ex); } }
+        parts[name] = mine ??= new T();
+        return mine;
+    }
+
     internal Dictionary<string, object> Save() => new Dictionary<string, object>
     {
         ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
         ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["space"] = Space.Save(), ["calm"] = Calm.Save(), ["zones"] = Zones.Save(), ["land"] = Land.Save(),
+        ["parts"] = parts.ToDictionary(p => p.Key, p => p.Value is IPart mine ? mine.Save() : p.Value),
         ["ready"] = Ready.ToDictionary(p => p.Key, p => (object)new List<object> { p.Value.Key, Text(p.Value.Value) }), ["lastJoin"] = Text(LastJoin)
     };
 
@@ -315,6 +330,7 @@ internal sealed class CampaignScore
             foreach (var p in (Dictionary<string, object>)ready)
                 if (p.Value is List<object> call && call.Count == 2) score.Ready[p.Key] = new KeyValuePair<string, DateTime>((string)call[0], Time(call[1]));
         if (kept.TryGetValue("lastJoin", out object last)) score.LastJoin = Time(last);
+        if (kept.TryGetValue("parts", out object others)) foreach (var p in (Dictionary<string, object>)others) score.parts[p.Key] = p.Value;
         return score;
     }
 

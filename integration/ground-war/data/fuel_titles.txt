@@ -1,0 +1,229 @@
+Ras Tanura|Saudi|oil terminal and refinery
+Ras Tanura Refinery|Saudi|refinery
+Jubail|Saudi|refinery and petrochemical port
+Abqaiq|Saudi|oil processing
+Yanbu|Saudi|oil terminal and refinery
+Ras Laffan Industrial City|Qatar|gas export terminal
+Mesaieed|Qatar|oil terminal and refinery
+Ruwais|UAE|refinery
+Ruwais Refinery|UAE|refinery
+Das Island|UAE|oil and gas terminal
+Zirku Island|UAE|oil terminal
+Jebel Ali|UAE|refinery and port
+Mina Al Ahmadi Refinery|Kuwait|oil terminal and refinery
+Mina Abdullah Refinery|Kuwait|refinery
+Al-Zour Refinery|Kuwait|refinery
+Kharg Island|Iran|oil export terminal
+Lavan Island|Iran|oil terminal
+Sirri Island|Iran|oil terminal
+Asaluyeh|Iran|gas processing
+Bandar Abbas Oil Refinery|Iran|refinery
+Abadan Refinery|Iran|refinery
+Bandar-e Jask|Iran|oil export terminal
+Neka|Iran|oil terminal
+Ras Shukeir|Egypt|oil terminal
+Ain Sokhna|Egypt|oil pipeline terminal
+Sidi Kerir|Egypt|oil pipeline terminal
+Idku|Egypt|gas export terminal
+Damietta|Egypt|gas export terminal
+Arzew|Algeria|gas export terminal and refinery
+Skikda|Algeria|gas export terminal and refinery
+Mohammedia|Morocco|oil terminal
+Mohammedia, Morocco|Morocco|oil terminal
+Bonny Island|Nigeria|gas and oil export terminal
+Port Harcourt Refinery|Nigeria|refinery
+Dangote Refinery|Nigeria|refinery
+Escravos|Nigeria|oil terminal
+Kenya Petroleum Refinery|Kenya|oil depot
+Lamu|Kenya|port
+Saldanha Bay|South_Africa|oil storage
+Sapref|South_Africa|refinery
+Mossel Bay|South_Africa|refinery
+Milford Haven|UK|oil and gas terminal
+Fawley Refinery|UK|refinery
+Grangemouth Refinery|UK|oil terminal
+Sullom Voe Terminal|UK|oil terminal
+Flotta oil terminal|UK|oil terminal
+Isle of Grain|UK|gas terminal
+Lindsey Oil Refinery|UK|refinery
+Stanlow Refinery|UK|refinery
+St Fergus Gas Terminal|UK|gas terminal
+Mongstad|Norway|refinery and oil terminal
+Mongstad Refinery|Norway|refinery and oil terminal
+Sture Terminal|Norway|oil terminal
+Kårstø|Norway|gas processing
+Slagentangen|Norway|oil terminal
+Melkøya|Norway|gas export terminal
+Porvoo Refinery|Norway|refinery
+Kilpilahti|Norway|refinery
+Naantali|Norway|oil terminal
+Preemraff Lysekil|Sweden|refinery
+Brofjorden|Sweden|refinery
+Nynäshamn|Sweden|refinery and gas terminal
+Kalundborg Refinery|Denmark|refinery
+Kalundborg|Denmark|refinery
+Fredericia|Denmark|refinery and oil terminal
+Wilhelmshaven|Germany|oil and gas terminal
+Brunsbüttel|Germany|gas terminal
+Rostock|Germany|oil terminal
+Europoort|Netherlands|oil terminal
+Pernis refinery|Netherlands|refinery
+Maasvlakte|Netherlands|oil and gas terminal
+Zeebrugge|Belgium|gas terminal
+Port of Antwerp|Belgium|refinery
+Gdańsk Refinery|Poland|refinery
+Świnoujście LNG terminal|Poland|gas terminal
+Būtingė oil terminal|Poland|oil terminal
+Klaipėda LNG FSRU|Poland|gas terminal
+Ventspils|Poland|oil terminal
+Muuga Harbour|Poland|oil terminal
+Gonfreville-l'Orcher|France|refinery
+Donges Refinery|France|refinery
+Fos-sur-Mer|France|refinery and gas terminal
+Montoir-de-Bretagne|France|gas terminal
+Lavera|France|refinery
+Castellón de la Plana|Spain|refinery
+Cartagena, Spain|Spain|refinery and gas terminal
+Huelva|Spain|refinery and gas terminal
+Algeciras|Spain|refinery
+Bilbao|Spain|refinery
+A Coruña|Spain|refinery
+Augusta, Sicily|Italy|refinery and oil terminal
+Milazzo|Italy|refinery
+Sarroch|Italy|refinery
+Trieste|Italy|oil pipeline terminal
+Taranto|Italy|refinery
+Falconara Marittima|Italy|refinery
+Revithoussa LNG Terminal|Greece|gas terminal
+Agioi Theodoroi|Greece|refinery
+Aspropyrgos|Greece|refinery
+Ceyhan|Turkey|oil pipeline terminal
+Aliağa|Turkey|refinery and gas terminal
+Tüpraş|Turkey|refinery
+İzmit|Turkey|refinery
+Marmara Ereğlisi|Turkey|gas terminal
+Haifa|Israel|refinery
+Ashkelon|Israel|oil pipeline terminal
+Eilat|Israel|oil pipeline terminal
+Primorsk, Leningrad Oblast|Russia|oil export terminal
+Ust-Luga|Russia|oil export terminal
+Vysotsk, Leningrad Oblast|Russia|oil terminal
+Tuapse|Russia|refinery and oil terminal
+Taman, Russia|Russia|oil terminal
+Kozmino|Russia|oil export terminal
+De-Kastri|Russia|oil terminal
+Prigorodnoye, Sakhalin Oblast|Russia|gas and oil export terminal
+Sabetta|Russia|gas export terminal
+Varandey|Russia|oil terminal
+Vitino, Murmansk Oblast|Russia|oil terminal
+Komsomolsk-on-Amur|Russia|refinery
+Ningbo|China|refinery and oil storage
+Zhoushan|China|oil storage
+Dalian|China|refinery and oil storage
+Qinhuangdao|China|oil and coal port
+Huangdao District|China|oil storage
+Zhanjiang|China|refinery
+Maoming|China|refinery
+Huizhou|China|refinery
+Yangpu Economic Development Zone|China|refinery and oil storage
+Quanzhou|China|refinery
+Qinzhou|China|refinery
+Lianyungang|China|refinery
+Basuo Town|China|oil port
+Ponghwa Chemical Factory|North_Korea|refinery
+Sonbong|North_Korea|refinery
+Rason|North_Korea|refinery
+Ulsan|South_Korea|refinery
+Yeosu|South_Korea|refinery
+Seosan|South_Korea|refinery
+Onsan|South_Korea|refinery
+Geoje|South_Korea|oil storage
+Mailiao|RoC|refinery
+Dalin Refinery|RoC|refinery
+Taoyuan Refinery|RoC|refinery
+Yung-An|RoC|gas terminal
+Kiire, Kagoshima|Japan|oil storage
+Tomakomai|Japan|refinery and oil storage
+Chiba (city)|Japan|refinery
+Kashima, Ibaraki|Japan|refinery
+Yokkaichi|Japan|refinery
+Kurashiki|Japan|refinery
+Shibushi, Kagoshima|Japan|oil storage
+Sodegaura|Japan|gas terminal
+Mutsu-Ogawara Port|Japan|oil storage
+Limay, Bataan|Philippines|refinery
+Batangas City|Philippines|refinery and gas terminal
+Tabangao|Philippines|refinery
+Dung Quat Refinery|Vietnam|refinery
+Nghi Sơn|Vietnam|refinery
+Vũng Tàu|Vietnam|oil terminal
+Map Ta Phut|Thailand|refinery
+Si Racha|Thailand|refinery
+Jurong Island|Singapore|refinery
+Pulau Bukom|Singapore|refinery
+Cilacap|Indonesia|refinery
+Balikpapan|Indonesia|refinery
+Dumai|Indonesia|refinery and oil terminal
+Bontang|Indonesia|gas export terminal
+Tangguh gas field|Indonesia|gas export terminal
+Balongan|Indonesia|refinery
+Jamnagar Refinery|India|refinery
+Vadinar|India|refinery
+Dahej|India|gas terminal
+Paradip|India|refinery
+Mumbai High Field|India|oil field
+Kochi Refinery|India|refinery
+Mangalore Refinery and Petrochemicals|India|refinery
+Manali, Chennai|India|refinery
+Visakhapatnam Refinery|India|refinery
+Haldia|India|refinery
+Port Qasim|Pakistan|gas terminal
+Hub, Balochistan|Pakistan|refinery
+Dampier, Western Australia|Australia|gas export terminal
+Karratha Gas Plant|Australia|gas export terminal
+Barrow Island (Western Australia)|Australia|gas export terminal
+Onslow, Western Australia|Australia|gas export terminal
+Geelong Oil Refinery|Australia|refinery
+Lytton Oil Refinery|Australia|refinery
+Curtis Island (Queensland)|Australia|gas export terminal
+Marsden Point Oil Refinery|NewZealand|oil terminal
+Strategic Petroleum Reserve (United States)|US|oil storage
+Port Arthur Refinery|US|refinery
+Baytown Refinery|US|refinery
+Galveston Bay Refinery|US|refinery
+Louisiana Offshore Oil Port|US|oil terminal
+Sabine Pass LNG|US|gas export terminal
+Corpus Christi, Texas|US|refinery and oil terminal
+Garyville, Louisiana|US|refinery
+Cherry Point Refinery|US|refinery
+Anacortes, Washington|US|refinery
+Richmond Refinery|US|refinery
+Chevron Richmond Refinery|US|refinery
+Chevron El Segundo refinery|US|refinery
+Valdez, Alaska|US|oil pipeline terminal
+Valdez Marine Terminal|US|oil pipeline terminal
+Nikiski, Alaska|US|refinery
+Kapolei, Hawaii|US|refinery
+Bayway Refinery|US|refinery
+Delaware City Refinery|US|refinery
+Pascagoula Refinery|US|refinery
+Kitimat|Canada|gas export terminal
+Irving Oil Refinery|Canada|refinery
+Come By Chance Refinery|Canada|refinery
+North Atlantic Refinery|Canada|refinery
+Whiffen Head|Canada|oil terminal
+Trans Mountain pipeline|Canada|oil terminal
+Point Tupper, Nova Scotia|Canada|oil terminal
+Lévis, Quebec|Canada|refinery
+São Sebastião, São Paulo|Brazil|oil terminal
+Angra dos Reis|Brazil|oil terminal
+Macaé|Brazil|oil and gas terminal
+Duque de Caxias Refinery|Brazil|refinery
+Landulpho Alves Refinery|Brazil|refinery
+Ipojuca|Brazil|refinery
+Guamaré|Brazil|oil terminal
+Quintero|Chile|oil and gas terminal
+Concón|Chile|refinery
+Mejillones|Chile|gas terminal
+San Vicente, Chile|Chile|refinery
+Cabo Negro|Chile|oil terminal

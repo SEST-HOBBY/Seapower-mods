@@ -1,0 +1,538 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Mno.Ground;
+
+// What the ground war asks of the campaign it runs in. dcm/WorldGround.cs answers
+// from Dynamic Campaign Mod; the tests answer from a small world of their own.
+internal interface IWorld
+{
+    string Seed { get; }                                   // one per campaign: what is left to chance follows from it
+    IReadOnlyList<Place> Bases { get; }                    // the campaign's own bases
+    string SideOf(string nation);                          // null: not in the war
+    string HolderOf(Place p);                              // who holds a place; null: nobody who is in the war
+    string Ground(double lat, double lon, string nation);  // whose ground that is
+    double Garrison(Place b);                              // battalions that stand at a base of the campaign
+    int Guns(double lat, double lon, string side);         // the other side's air bases and air defences that reach that point
+    bool Handles(GroundWar.Mission m, Place at);           // it takes the fight over: the player is asked
+    void Captured(Place p, string side, GroundWar.Mission m);
+    void Lost(Place p, string side, string why);           // the troops there are finished
+    void Tell(string side, string what, Place at, double lat, double lon, bool stop);
+}
+
+// Moves the ground war on, hour by hour, by the rules of GroundRules.cs. No game
+// code. Both sides go through the same methods.
+internal sealed class GroundSim
+{
+    internal const string Blue = "blue", Red = "red";
+    internal static string Other(string side) => side == Blue ? Red : Blue;
+
+    internal readonly GroundRoads Roads, Rails;
+    internal readonly IReadOnlyList<Place> Places;
+    internal readonly IWorld World;
+    internal readonly GroundWar War;
+    private readonly Dictionary<string, Place> byId = new Dictionary<string, Place>(StringComparer.Ordinal);
+    private DateTime now;
+
+    internal GroundSim(GroundRoads roads, GroundRoads rails, IReadOnlyList<Place> places, IWorld world, GroundWar war)
+    {
+        Roads = roads; Rails = rails; Places = places.Where(p => p.Kind != "base").ToList(); World = world; War = war;
+        foreach (var p in Places) byId[p.Id] = p;
+        foreach (var b in world.Bases) byId[b.Id] = b;
+        foreach (var p in places.Where(p => p.Kind == "base")) if (byId.TryGetValue(p.Id, out var b)) b.Road = p.Road;
+    }
+
+    internal Place At(string id) => id != null && byId.TryGetValue(id, out var p) ? p : null;
+    internal void Add(Place p) => byId[p.Id] = p;
+    internal string Holder(Place p) => World.HolderOf(p);
+
+    // The same question always gets the same answer in the same campaign.
+    internal double Roll(string what)
+    {
+        ulong h = 14695981039346656037;
+        foreach (char c in World.Seed + "|" + what) { h ^= c; h *= 1099511628211; }
+        h ^= h >> 33; h *= 0xff51afd7ed558ccd; h ^= h >> 33; h *= 0xc4ceb9fe1a85ec53; h ^= h >> 33;
+        return (h >> 11) / (double)(1UL << 53);
+    }
+
+    // ---- Roads and railways as one side finds them -------------------------------------------
+
+    private readonly Dictionary<string, int> ground = new Dictionary<string, int>(StringComparer.Ordinal); private DateTime groundDay;
+    private int Open(GroundRoads net, GroundRoads.Road r, string side)
+    {
+        if (groundDay != now.Date) { ground.Clear(); groundDay = now.Date; }
+        string key = (ReferenceEquals(net, Rails) ? "t" : "r") + r.Number;
+        if (!ground.TryGetValue(key, out int who))
+        {
+            int mid = r.Lat.Length / 2;
+            string holder = World.Ground(r.Lat[mid], r.Lon[mid], net.Countries[r.Country].Nation);
+            ground[key] = who = holder == null ? 0 : holder == Blue ? 1 : 2;
+        }
+        return who == 0 ? 0 : (who == 1) == (side == Blue) ? 1 : 2;
+    }
+
+    private Func<GroundRoads.Road, double> Speed(GroundRoads net, string side, int arms) =>
+        r => { int open = Open(net, r, side); return GroundWar.Speed(ReferenceEquals(net, Rails), r, open, arms); };
+    private Func<GroundRoads.Bridge, double> Wait(bool rail, int passed = -1) => b => { int n = b.Number + (rail ? GroundWar.RailBridges : 0); return n == passed ? 0 : War.WaitNow(n, b.Wide, now); };
+
+    internal const double OffRoadKm = 60, StationKm = 20;
+    private readonly Dictionary<string, GroundRoads.Spot?> spots = new Dictionary<string, GroundRoads.Spot?>(StringComparer.Ordinal);
+    internal GroundRoads.Spot? Spot(Place p, bool rail = false)
+    {
+        string key = (rail ? "t" : "r") + p.Id;
+        if (!spots.TryGetValue(key, out var s)) spots[key] = s = p.Road < 0 ? null : (rail ? Rails : Roads).Nearest(p.Lat, p.Lon, rail ? StationKm : OffRoadKm);
+        return s;
+    }
+
+    internal GroundRoads.Way Way(Place from, Place to, string side, int arms, double mostHours = 400) =>
+        Spot(from) is GroundRoads.Spot a && Spot(to) is GroundRoads.Spot b ? Roads.Find(a, b, Speed(Roads, side, arms), Wait(false), mostHours, GroundWar.Fastest) : null;
+    internal GroundRoads.Way Track(Place from, Place to, string side, double mostHours = 400) =>
+        Spot(from, true) is GroundRoads.Spot a && Spot(to, true) is GroundRoads.Spot b ? Rails.Find(a, b, Speed(Rails, side, 0), Wait(true), mostHours, GroundWar.RailKmh) : null;
+
+    // ---- What an order would mean ------------------------------------------------------------------
+
+    internal sealed class Outlook
+    {
+        internal string No;                                  // why it cannot be done; null: it can
+        internal double Km, Muster, Hours, RailKm, Risk, Odds, Garrison, Share, OffRoad; // Hours: on the way, halts and waits with them
+        internal Place Via; internal List<string> Down = new List<string>();
+        internal double Whole => Muster + Hours;
+    }
+
+    internal Outlook Look(Place from, Place to, string side, string way, int battalions, int arms, int zone, DateTime at)
+    {
+        now = at;
+        var o = new Outlook { Muster = GroundWar.MusterHours(way, battalions, arms) };
+        bool ours = Holder(to) == side;
+        Outlook No(string why) { o.No = why; return o; }
+        if (from.Id == to.Id) return No("They are there already.");
+        if (Holder(from) != side) return No(from.Name + " is not ours.");
+        if (Holder(to) == null) return No(to.Name + " is in a country that is not in the war.");
+        if (Ready(from) < battalions) return No(Ready(from) < 1 ? "No troops are ready at " + from.Name + "." : "Only " + GroundWar.Count(Math.Floor(Ready(from))) + " ready at " + from.Name + ".");
+        if (way == GroundWar.Drop || way == GroundWar.Lift)
+        {
+            o.Km = from.Km(to); o.Hours = o.Km / GroundWar.AirKmh + 1;
+            if (from.Runway < 1500 && from.Kind != "AirBase") return No(from.Name + " has no runway for transports.");
+            if (o.Km > GroundWar.AirReachKm) return No("Too far for the transports: they reach " + GroundWar.AirReachKm.ToString("#,0") + " km.");
+            if (arms == 1) return No("Tanks do not go by parachute, and transports bring too few.");
+            if (way == GroundWar.Lift)
+            {
+                if (!ours) return No("Transports only land where we hold the runway.");
+                if (!to.Airfield || to.Kind != "AirBase" && to.Runway < 900) return No(to.Name + " has no runway for transports.");
+            }
+            else
+            {
+                if (ours) return No("It is ours: fly them in instead.");
+                o.OffRoad = GroundWar.DropKm[zone]; o.Hours += o.OffRoad / GroundWar.OnFootKmh;
+            }
+            o.Risk = GroundWar.AirRisk(World.Guns(to.Lat, to.Lon, side), way == GroundWar.Lift ? 1 : zone);
+        }
+        else
+        {
+            var start = from;
+            if (way == GroundWar.Rail)
+            {
+                if (!(Railhead(from, to, side, arms) is ValueTuple<Place, GroundRoads.Way> head)) return No("No railway on our ground goes nearer to " + to.Name + ".");
+                o.Via = head.Item1; o.RailKm = head.Item2.Km; o.Hours = head.Item2.Hours; start = head.Item1;
+                o.Down.AddRange(head.Item2.Crossed.Where(b => War.WaitNow(b + GroundWar.RailBridges, Rails.Spans[b].Wide, now) > 0).Select(b => Rails.Spans[b].Name));
+            }
+            var road = Way(start, to, side, arms);
+            if (road == null) return No(Spot(to) == null ? "No road goes to " + to.Name + ": only by air or by sea." : "No road goes there that does not cross water or a country that is not in the war.");
+            o.Km = road.Km; o.OffRoad = road.OffKm;
+            o.Hours += GroundWar.WithHalts(road.Hours - road.Waits) + road.Waits + road.OffKm / GroundWar.OffRoadKmh;
+            o.Down.AddRange(road.Crossed.Where(b => War.WaitNow(b, Roads.Spans[b].Wide, now) > 0).Select(b => Roads.Spans[b].Name));
+        }
+        o.Garrison = ours ? 0 : Stand(to);
+        o.Odds = ours ? 1 : GroundWar.Chance(GroundWar.Attack(battalions * (1 - o.Risk), arms, 1), GroundWar.Defence(o.Garrison, 1));
+        o.Share = Feed(to, side).Share;
+        return o;
+    }
+
+    // The own place with a station from which the way is shortest in time.
+    private (Place, GroundRoads.Way)? Railhead(Place from, Place to, string side, int arms)
+    {
+        if (Spot(from, true) == null) return null;
+        (Place, GroundRoads.Way)? best = null; double least = (Way(from, to, side, arms)?.Hours is double h ? GroundWar.WithHalts(h) : 1000) - 1;
+        foreach (var p in Places.Concat(World.Bases).Where(p => p.Id != from.Id && p.Id != to.Id && p.Km(to) < 400 && p.Km(to) < from.Km(to)).OrderBy(p => p.Km(to)).Where(p => Holder(p) == side && Spot(p, true) != null).Take(6))
+        {
+            var track = Track(from, p, side, least); var road = track == null ? null : Way(p, to, side, arms, least);
+            if (road == null) continue;
+            double all = track.Hours + GroundWar.WithHalts(road.Hours);
+            if (all < least) { least = all; best = (p, track); }
+        }
+        return best;
+    }
+
+    // Battalions that stand at a place: who took it, the campaign's own garrison at a base, and elsewhere
+    // as many as such a place is worth to its country: a platoon at a strip, a battalion at a large airport.
+    internal double Stand(Place p) => War.At(p.Id)?.Troops ?? (p.Base ? World.Garrison(p) : p.Kind == "fuel" ? 0.8 : p.Kind == "port" ? 0.5 + 0.1 * p.Worth : Math.Max(0.15, Math.Min(1.2, 0.2 * (p.Worth - 1))));
+
+    // ---- Who can be sent -----------------------------------------------------------------------------
+
+    internal int Pool(Place p) => p.Base ? GroundWar.PoolOf(p.Kind, World.SideOf(p.Nation) == Holder(p)) : 0;
+    internal double Ready(Place p)
+    {
+        if (p.Base && War.At(p.Id) == null) return War.Ready(p.Id, Pool(p), now);
+        return War.At(p.Id) is GroundWar.Held h ? Math.Floor(h.Troops) : 0; // who took a place can go on from there
+    }
+    internal double Ready(Place p, DateTime at) { now = at; return Ready(p); }
+
+    internal string Order(Place from, Place to, string side, string way, int battalions, int arms, int zone, bool own, DateTime at, string why = "")
+    {
+        var o = Look(from, to, side, way, battalions, arms, zone, at);
+        if (o.No != null) return o.No;
+        if (War.At(from.Id) is GroundWar.Held held) held.Troops -= battalions; else War.Take(from.Id, Pool(from), battalions, now);
+        War.Missions.Add(new GroundWar.Mission
+        {
+            Id = ++War.Made, Side = side, Nation = from.Nation, From = from.Id, To = to.Id, Way = way, Via = o.Via?.Id ?? "", Battalions = battalions, Strength = battalions, Arms = arms, Zone = zone, Own = own, Why = why,
+            Phase = GroundWar.Phase.Muster, Begun = at, Leaves = at.AddHours(o.Muster), At = at, Lat = from.Lat, Lon = from.Lon, KmLeft = o.RailKm + o.Km, HoursLeft = o.Hours
+        });
+        return null;
+    }
+
+    // They turn round: on the way home nobody meets them.
+    internal void Recall(GroundWar.Mission m, DateTime at)
+    {
+        now = at; War.Missions.Remove(m);
+        if (At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m.Strength);
+    }
+    private void GiveBack(Place p, double battalions) { if (War.At(p.Id) is GroundWar.Held h) h.Troops += battalions; else if (p.Base) War.GiveBack(p.Id, Pool(p), battalions, now); }
+
+    // ---- Every hour --------------------------------------------------------------------------------------
+
+    internal void Step(DateTime to)
+    {
+        if (War.Ticked == default || War.Ticked > to) { War.Ticked = to; War.NextEnemy = to.AddDays(3); War.NextAllies = to.AddDays(3.5); return; }
+        for (int i = 0; i < 72 && War.Ticked.AddHours(1) <= to; i++)
+        {
+            now = War.Ticked = War.Ticked.AddHours(1);
+            War.Mend(now);
+            foreach (var m in War.Missions.ToList()) Move(m);
+            if (now.Hour % 6 == 0) foreach (var h in War.Places.ToList()) Live(h);
+            if (now.Hour == 5) foreach (string side in new[] { Blue, Red }) Strike(side);
+            Think(Red); Think(Blue);
+        }
+        if (War.Ticked.AddHours(1) <= to) War.Ticked = to;
+    }
+
+    private void Move(GroundWar.Mission m)
+    {
+        var target = At(m.To); var from = At(m.From);
+        if (target == null || from == null) { War.Missions.Remove(m); return; }
+        switch (m.Phase)
+        {
+            case GroundWar.Phase.Muster:
+                if (Holder(from) != m.Side) { War.Missions.Remove(m); return; } // overrun before they left
+                if (now < m.Leaves) return;
+                if (m.Way == GroundWar.Drop || m.Way == GroundWar.Lift) { m.Phase = GroundWar.Phase.Flying; m.HoursLeft = from.Km(target) / GroundWar.AirKmh + 1; return; }
+                m.Phase = m.Via.Length > 0 ? GroundWar.Phase.Riding : GroundWar.Phase.Moving;
+                PutOn(m, from, m.Phase == GroundWar.Phase.Riding);
+                return;
+            case GroundWar.Phase.Flying:
+                m.HoursLeft -= 1; double left = Math.Max(0, Math.Min(1, m.HoursLeft / (from.Km(target) / GroundWar.AirKmh + 1)));
+                m.Lat = target.Lat + (from.Lat - target.Lat) * left; m.Lon = target.Lon + GroundRoadsTurn(from.Lon - target.Lon) * left;
+                if (m.HoursLeft <= 0) Land(m, target);
+                return;
+            case GroundWar.Phase.Riding:
+                var station = At(m.Via);
+                if (Drive(m, station, Rails)) { m.Phase = GroundWar.Phase.Moving; PutOn(m, station, false); }
+                return;
+            case GroundWar.Phase.Moving:
+                if (Meet(m, target)) return;
+                if (m.Way == GroundWar.Drop) m.Supply = GroundWar.Supply(m.Supply, GroundWar.AirShare * 0.5, 1); // what they carry, and a little by parachute
+                if (m.Link < 0 ? Walk(m, target) : Drive(m, target, Roads)) Arrive(m, target);
+                return;
+            case GroundWar.Phase.Arrived:
+                if (!World.Handles(m, target)) Fight(m, target, Roll("fight " + m.Id), Roll("cost " + m.Id));
+                return;
+        }
+    }
+
+    private static double GroundRoadsTurn(double lon) => lon > 180 ? lon - 360 : lon < -180 ? lon + 360 : lon;
+
+    private void PutOn(GroundWar.Mission m, Place p, bool rail)
+    {
+        m.Lat = p.Lat; m.Lon = p.Lon; m.Link = -1; m.Passed = -1;
+        if (!(Spot(p, rail) is GroundRoads.Spot s)) return;
+        m.Link = s.Road; m.Along = s.Along; m.Wait += s.OffKm / GroundWar.OffRoadKmh;
+    }
+
+    // One hour on a road or a railway. True: they have come to the end of it.
+    private bool Drive(GroundWar.Mission m, Place to, GroundRoads net)
+    {
+        bool rail = ReferenceEquals(net, Rails);
+        double hour = 1;
+        if (m.Wait > 0) { double stand = Math.Min(m.Wait, hour); m.Wait -= stand; hour -= stand; if (hour <= 0) return false; }
+        if (!(Spot(to, rail) is GroundRoads.Spot goal)) return Stuck(m);
+        net.Place(m.Link, m.Along, out double la, out double lo);
+        var speed = Speed(net, m.Side, m.Arms);
+        var way = net.Find(new GroundRoads.Spot { Road = m.Link, Along = m.Along, Lat = la, Lon = lo }, goal, r => r.Number == m.Link ? Math.Max(speed(r), 8) : speed(r), Wait(rail, m.Passed), 1000, rail ? GroundWar.RailKmh : GroundWar.Fastest);
+        if (way == null) return Stuck(m);
+        m.Turned = 0;
+        int next = 0; // the bridges ahead, in order
+        foreach (var leg in way.Legs)
+        {
+            var r = net.Roads[leg.Road]; double v = Math.Max(speed(r), 8), from = leg.From, dir = leg.To >= leg.From ? 1 : -1;
+            m.Link = leg.Road;
+            while (true)
+            {
+                GroundRoads.Bridge stop = null;
+                for (int i = next; i < way.Crossed.Count; i++)
+                {
+                    var b = net.Spans[way.Crossed[i]]; if (b.Road != leg.Road) break;
+                    if ((b.Along - from) * dir < 0) { next = i + 1; continue; }
+                    int n = b.Number + (rail ? GroundWar.RailBridges : 0);
+                    if (n != m.Passed && War.WaitNow(n, b.Wide, now) > 0) { stop = b; break; }
+                }
+                double end = stop?.Along ?? leg.To, km = Math.Abs(end - from) / 1000, can = v * hour;
+                if (!rail) { double wheel = GroundWar.DriveHours - m.Driven; if (can > v * wheel) can = v * Math.Max(0, wheel); }
+                double go = Math.Min(km, can);
+                from += dir * go * 1000; m.Along = from; m.KmDone += go; hour -= go / v; m.Driven += go / v;
+                if (!rail && m.Driven >= GroundWar.DriveHours - 1e-6) { m.Driven = 0; m.Wait = GroundWar.RestHours; }
+                if (go < km - 1e-9 || m.Wait > 0) { Stand(m, net, way); return false; }
+                if (stop == null) break;
+                int down = stop.Number + (rail ? GroundWar.RailBridges : 0);
+                m.Wait = War.WaitNow(down, stop.Wide, now); m.Passed = down;
+                Stand(m, net, way);
+                return false;
+            }
+        }
+        m.Link = -1; m.Lat = goal.Lat; m.Lon = goal.Lon;
+        return rail;
+    }
+
+    private void Stand(GroundWar.Mission m, GroundRoads net, GroundRoads.Way way)
+    {
+        net.Place(m.Link, m.Along, out m.Lat, out m.Lon);
+        m.KmLeft = Math.Max(0, way.Km - 0); m.HoursLeft = way.Hours + m.Wait;
+    }
+
+    // No way is open any more: after a day of looking they go home.
+    private bool Stuck(GroundWar.Mission m)
+    {
+        if (++m.Turned < 24) return false;
+        World.Tell(m.Side, Who(m) + " for " + At(m.To).Name + " find no open way and turn back.", At(m.To), m.Lat, m.Lon, m.Own);
+        Recall(m, now);
+        return false;
+    }
+
+    // The last stretch, off the road.
+    private bool Walk(GroundWar.Mission m, Place to)
+    {
+        double hour = 1;
+        if (m.Wait > 0) { double stand = Math.Min(m.Wait, hour); m.Wait -= stand; hour -= stand; if (hour <= 0) return false; }
+        double km = GroundRoads.Km(m.Lat, m.Lon, to.Lat, to.Lon), v = m.Way == GroundWar.Drop ? GroundWar.OnFootKmh : GroundWar.OffRoadKmh, go = Math.Min(km, v * hour);
+        m.KmDone += go; m.KmLeft = km - go; m.HoursLeft = m.KmLeft / v;
+        if (km <= v * hour + 0.2) { m.Lat = to.Lat; m.Lon = to.Lon; return true; }
+        m.Lat += (to.Lat - m.Lat) * go / km; m.Lon += GroundRoadsTurn(to.Lon - m.Lon) * go / km;
+        return false;
+    }
+
+    private void Land(GroundWar.Mission m, Place target)
+    {
+        double risk = GroundWar.AirRisk(World.Guns(target.Lat, target.Lon, m.Side), m.Way == GroundWar.Lift ? 1 : m.Zone), lost = risk * 1.6 * Roll("flight " + m.Id);
+        m.Strength *= 1 - lost;
+        if (lost > 0.02) World.Tell(m.Side, Who(m) + " lost about " + Math.Round(lost * 100) + " % on the flight to " + target.Name + ".", target, target.Lat, target.Lon, false);
+        if (m.Way == GroundWar.Lift) { Arrive(m, target); return; }
+        double km = GroundWar.DropKm[m.Zone], turn = Roll("zone " + m.Id) * 2 * Math.PI;
+        // The drop zone: that far out, on ground a road goes near, so not in the sea.
+        for (int i = 0; i < 8; i++, turn += Math.PI / 4)
+        {
+            m.Lat = target.Lat + Math.Cos(turn) * km / 111.2; m.Lon = GroundRoadsTurn(target.Lon + Math.Sin(turn) * km / 111.2 / Math.Max(0.1, Math.Cos(target.Lat * Math.PI / 180)));
+            if (km < 5 || Roads.Nearest(m.Lat, m.Lon, 8) != null) break;
+        }
+        m.Link = -1; m.Phase = GroundWar.Phase.Moving; m.Supply = 1; m.Wait = 3; // finding each other in the dark
+        World.Tell(m.Side, Who(m) + " are down " + GroundWar.DropWords[m.Zone].Replace("about ", "") + " at " + target.Name + ".", target, m.Lat, m.Lon, false);
+    }
+
+    private static string Who(GroundWar.Mission m) { string n = GroundWar.Count(m.Battalions); return char.ToUpperInvariant(n[0]) + n.Substring(1); }
+
+    // The other side looks for them, and hits what it has seen from the air. True: nothing is left.
+    private bool Meet(GroundWar.Mission m, Place target)
+    {
+        string foe = Other(m.Side), here = m.Link >= 0 ? World.Ground(m.Lat, m.Lon, Roads.Countries[Roads.Roads[m.Link].Country].Nation) : Holder(target);
+        bool theirs = here == foe;
+        if (!m.Seen && Roll("seen " + m.Id + " " + now.Ticks / TimeSpan.TicksPerHour) < (theirs ? 0.06 + (m.KmLeft < 30 ? 0.2 : 0) : 0.01))
+        {
+            m.Seen = true;
+            World.Tell(foe, "Enemy troops seen on the move: " + GroundWar.Count(m.Battalions) + (m.Way == GroundWar.Drop ? " on foot, dropped from the air" : " on the road") + ", probably for " + target.Name + ".", target, m.Lat, m.Lon, true);
+            if (m.Own) World.Tell(m.Side, "Our troops on the way to " + target.Name + " have been seen. " + target.Name + " is warned.", target, m.Lat, m.Lon, false);
+        }
+        if (!m.Seen || now.Hour % 12 != 7) return false;
+        int planes = World.Guns(m.Lat, m.Lon, m.Side);
+        double hit = Math.Min(0.18, 0.03 * planes) * Roll("raid " + m.Id + " " + now.Ticks / TimeSpan.TicksPerHour);
+        if (hit < 0.01) return false;
+        m.Strength *= 1 - hit;
+        if (m.Strength > 0.15) return false;
+        War.Missions.Remove(m); War.Lost++;
+        World.Tell(m.Side, Who(m) + " for " + target.Name + " were destroyed from the air on the way.", target, m.Lat, m.Lon, m.Own);
+        War.Note(now, "troops for " + target.Name + " destroyed on the way");
+        return true;
+    }
+
+    private void Arrive(GroundWar.Mission m, Place target)
+    {
+        m.Lat = target.Lat; m.Lon = target.Lon; m.KmLeft = m.HoursLeft = 0;
+        if (Holder(target) != m.Side) { m.Phase = GroundWar.Phase.Arrived; return; }
+        War.Missions.Remove(m);
+        GiveBack(target, m.Strength);
+        World.Tell(m.Side, Who(m) + " have arrived at " + target.Name + ".", target, target.Lat, target.Lon, m.Own);
+    }
+
+    // ---- The fight, as the commanders settle it ------------------------------------------------------------
+
+    internal double Defence(Place target, string side, bool warned) => GroundWar.Defence(Stand(target) * (warned ? 1.25 : 1), War.At(target.Id)?.Supply ?? 1);
+
+    internal GroundWar.Settled Fight(GroundWar.Mission m, Place target, double roll, double spread)
+    {
+        double attack = GroundWar.Attack(m.Strength, m.Arms, m.Supply);
+        var s = GroundWar.Settle(attack, Defence(target, Other(m.Side), m.Seen), roll, spread);
+        Settle(m, target, s);
+        return s;
+    }
+
+    // What a fight leaves behind, whoever fought it.
+    internal void Settle(GroundWar.Mission m, Place target, GroundWar.Settled s)
+    {
+        string foe = Holder(target) ?? Other(m.Side);
+        War.Missions.Remove(m);
+        m.Strength *= s.Attackers;
+        if (s.Taken)
+        {
+            War.Won++;
+            War.Places.RemoveAll(h => h.Place == target.Id);
+            var held = new GroundWar.Held { Place = target.Id, Side = m.Side, Troops = m.Strength, Supply = m.Supply, Since = now, At = now };
+            War.Places.Add(held);
+            World.Captured(target, m.Side, m);
+            var feed = Feed(target, m.Side); held.Share = feed.Share; held.From = feed.From; held.How = feed.How;
+            World.Tell(m.Side, "Our troops have taken " + target.Name + ".", target, target.Lat, target.Lon, true);
+            World.Tell(foe, "The enemy has taken " + target.Name + ".", target, target.Lat, target.Lon, true);
+            War.Note(now, target.Name + " taken by " + m.Side);
+            // Whoever lost it thinks about it soon.
+            DateTime soon = now.AddHours(Math.Round(30 + 48 * Roll("answer " + m.Id)));
+            if (foe == Red && War.NextEnemy > soon) War.NextEnemy = soon; if (foe == Blue && War.NextAllies > soon) War.NextAllies = soon;
+            return;
+        }
+        War.Lost++;
+        if (War.At(target.Id) is GroundWar.Held h) h.Troops *= s.Defenders;
+        if (m.Strength > 0.1 && m.Way != GroundWar.Drop && At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m.Strength);
+        World.Tell(m.Side, "The attack on " + target.Name + " has failed" + (m.Strength > 0.1 && m.Way != GroundWar.Drop ? "; what is left goes home." : "; nobody came back."), target, target.Lat, target.Lon, m.Own);
+        World.Tell(foe, "The enemy has attacked " + target.Name + " and was thrown back.", target, target.Lat, target.Lon, m.Seen);
+        War.Note(now, "attack on " + target.Name + " by " + m.Side + " failed");
+    }
+
+    // ---- What reaches a place ------------------------------------------------------------------------------------
+
+    internal struct Fed { internal double Share; internal string From, How; internal GroundRoads.Way Road; }
+
+    internal Fed Feed(Place p, string side)
+    {
+        var best = new Fed { Share = 0.05, From = "", How = "cut off: only what comes by parachute" };
+        void Try(double share, Place from, string how, GroundRoads.Way road = null) { if (share > best.Share + 0.01) best = new Fed { Share = share, From = from.Id, How = how, Road = road }; }
+        var near = World.Bases.Where(b => b.Id != p.Id && War.At(b.Id) == null && World.HolderOf(b) == side).Select(b => (b, km: b.Km(p))).OrderBy(x => x.km).Take(12).ToList();
+        foreach (var (b, km) in near.Where(x => x.km < 900).Take(5))
+        {
+            if (best.Share >= 0.99) break;
+            var road = Way(b, p, side, 0, 60);
+            if (road != null) Try(GroundWar.RoadShare(road.Hours + road.OffKm / GroundWar.OffRoadKmh), b, "by road from " + b.Name + ", " + Math.Round(road.Km).ToString("#,0") + " km" + (road.Waits > 0 ? ", held up at a bridge" : ""), road);
+            if (Track(b, p, side, 60) is GroundRoads.Way track) Try(GroundWar.RailShareOf(track.Hours), b, "by rail from " + b.Name + ", " + Math.Round(track.Km).ToString("#,0") + " km" + (track.Waits > 0 ? ", held up at a bridge" : ""));
+        }
+        if (p.Port && near.FirstOrDefault(x => x.b.Port && x.km < 2500).b is Place port) Try(GroundWar.SeaShare, port, "by sea from " + port.Name);
+        if (p.Airfield && p.Runway >= 900 && near.FirstOrDefault(x => x.b.Kind == "AirBase" && x.km < 2500).b is Place air) Try(GroundWar.AirShare * (World.Guns(p.Lat, p.Lon, side) > 1 ? 0.6 : 1), air, "by air from " + air.Name);
+        return best;
+    }
+
+    private void Live(GroundWar.Held h)
+    {
+        var p = At(h.Place);
+        if (p == null || Holder(p) != h.Side) { War.Places.Remove(h); return; } // somebody else has it: a landing, or the front went over it
+        double hours = Math.Max(0, Math.Min(48, (now - h.At).TotalHours)); h.At = now;
+        var feed = Feed(p, h.Side); h.Share = feed.Share; h.From = feed.From; h.How = feed.How;
+        h.Supply = GroundWar.Supply(h.Supply, h.Share, hours);
+        if (h.Supply < GroundWar.Short && !h.Told) { h.Told = true; World.Tell(h.Side, "Our troops at " + p.Name + " run short: " + h.How + ".", p, p.Lat, p.Lon, false); }
+        if (h.Supply > 0.6) h.Told = false;
+        // Too little to live on: men and vehicles are lost day by day until nobody can hold the place.
+        if (h.Supply < GroundWar.Starving) h.Troops *= Math.Pow(0.9, hours / 24);
+        else if (h.Supply > 0.75 && h.Troops < 1) h.Troops = Math.Min(1, h.Troops + 0.05 * hours / 24);
+        if (h.Troops >= 0.2) return;
+        War.Places.Remove(h); War.Fallen++;
+        World.Lost(p, h.Side, "without supply");
+        World.Tell(h.Side, "Our troops at " + p.Name + " had no supplies left and have given it up.", p, p.Lat, p.Lon, true);
+        War.Note(now, p.Name + " given up for want of supply");
+    }
+
+    // ---- The commanders of both sides --------------------------------------------------------------------------------
+
+    internal const double PlanKm = 450, PlanHours = 72;
+
+    private void Think(string side)
+    {
+        int pace = side == Red ? War.Enemy : War.Allies;
+        if (pace == 0 || now < (side == Red ? War.NextEnemy : War.NextAllies)) return;
+        double days = GroundWar.PaceDays[pace] * (0.7 + 0.6 * Roll("pace " + side + now.Ticks / TimeSpan.TicksPerHour));
+        bool sent = War.Missions.Count(m => m.Side == side && !m.Own) < pace && Send(side);
+        DateTime next = now.AddHours(Math.Round(24 * (sent ? days : Math.Min(days, 1.5))));
+        if (side == Red) War.NextEnemy = next; else War.NextAllies = next;
+    }
+
+    // The best target within reach of a base that has troops: what is worth most, lies near and can be had.
+    private bool Send(string side)
+    {
+        string foe = Other(side), stamp = side + War.Made + now.ToString("yyyyMMdd");
+        var from = World.Bases.Where(b => World.HolderOf(b) == side && Ready(b) >= 1).ToList();
+        if (from.Count == 0) return false;
+        var taken = new HashSet<string>(War.Missions.Where(m => m.Side == side).Select(m => m.To));
+        var open = Places.Concat(War.Places.Where(h => h.Side == foe).Select(h => At(h.Place)).Where(p => p != null && p.Base));
+        var wishes = new List<(double score, Place from, Place to)>();
+        foreach (var p in open)
+        {
+            if (taken.Contains(p.Id) || World.HolderOf(p) != foe) continue;
+            Place near = null; double km = PlanKm;
+            foreach (var b in from) if (Math.Abs(b.Lat - p.Lat) < 4.1 && b.Km(p) is double d && d < km) { km = d; near = b; }
+            if (near == null) continue;
+            double lost = War.At(p.Id) != null && World.SideOf(p.Nation) == side ? 4 : 1; // what was ours comes first
+            wishes.Add((p.Worth * lost / (1 + km / 120) * (0.6 + 0.8 * Roll("wish " + stamp + p.Id)), near, p));
+        }
+        foreach (var (score, b, p) in wishes.OrderByDescending(w => w.score).Take(10))
+        {
+            double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
+            int n = 1; while (n < most && GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.65) n++;
+            if (GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.5) continue;
+            var road = Way(b, p, side, arms, PlanHours);
+            if (road == null) continue;
+            if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return true;
+        }
+        return false;
+    }
+
+    // At dawn each side's aircraft go for a bridge on the other's way, if it knows of one and has the aircraft near.
+    private void Strike(string side)
+    {
+        int pace = side == Red ? War.Enemy : War.Allies;
+        if (pace == 0 || Roll("bridge " + side + now.ToString("yyyyMMdd")) > 0.12 * pace) return;
+        string foe = Other(side);
+        foreach (var h in War.Places.Where(h => h.Side == foe))
+        {
+            var p = At(h.Place); var b = At(h.From);
+            if (p == null || b == null || !(Way(b, p, foe, 0, 60) is GroundRoads.Way way)) continue;
+            foreach (int n in way.Crossed.OrderBy(n => Roll("which " + n + now.ToString("yyyyMMdd"))))
+            {
+                var s = Roads.Spans[n];
+                if (War.WaitNow(n, s.Wide, now) > 0 || World.Guns(s.Lat, s.Lon, foe) == 0) continue;
+                Break(n, false, 0.6 + 0.6 * Roll("bombs " + n + now.Ticks), side, now);
+                return;
+            }
+        }
+    }
+
+    internal void Break(int n, bool rail, double share, string by, DateTime at)
+    {
+        now = at;
+        var s = (rail ? Rails : Roads).Spans[n]; int key = n + (rail ? GroundWar.RailBridges : 0);
+        War.Break(key, s.Wide, share, by, rail, at);
+        string what = (rail ? "The railway bridge" : "The road bridge") + " over the " + s.River + (s.Town.Length == 0 ? "" : " at " + s.Town);
+        World.Tell(by, what + " is down. It slows every column by about " + Math.Round(War.WaitNow(key, s.Wide, at)) + " hours until about " + War.Down[key].Until.ToString("d MMM") + ".", null, s.Lat, s.Lon, false);
+        World.Tell(Other(by), what + " has been hit. Our columns lose about " + Math.Round(War.WaitNow(key, s.Wide, at)) + " hours there until it is repaired, about " + War.Down[key].Until.ToString("d MMM") + ".", null, s.Lat, s.Lon, false);
+    }
+}
