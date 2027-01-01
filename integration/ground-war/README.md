@@ -51,6 +51,8 @@ Measured against a source:
 | Figure | In the mod | Source |
 |---|---|---|
 | Road distances | Of 15 long roads on six continents 14 come out within 5 % of their published length, Chile's Ruta 5 11 % longer; the test allows 15 % | Each road's own encyclopedia article |
+| Positions of airfields | Of 541 that Natural Earth lists too, 536 lie within 4 km of its position. The other five are not errors: Natural Earth has the city's former or second airport under that code (Yantai, Hefei, Qingdao, Medan, Murmansk) | Natural Earth's airports, an independent list |
+| Positions of ports | 50 of the 646 drawn at random; 37 have a town to compare with. 36 lie within 15 km of its centre, and Guangzhou's lies 69 km out, at Nansha, where its container port is | The towns' English Wikipedia articles |
 | A push in a breakthrough | 32 km a day on the map, for three days | US and British breakthroughs of 1943 to 1945 average 4 to 11 km a day where a line was penetrated (Dupuy Institute); 1st (UK) Armoured Division made 290 km in 66 hours in 1991 (National Army Museum) |
 | A push against a line | about 8 km a day | 5.8 km a day on average in Eastern Europe in 1943 (Dupuy Institute). The 15 to 300 m a day of Ukraine (CSIS, January 2026) would stop a campaign of weeks; the page calls it "stalled" |
 | Loading and unloading a division | 5 and 4.5 days, a third of that on the map, where ships sail at three times their speed | RAND MR-1606: two to four days before loading starts, and days for both ends |
@@ -113,6 +115,17 @@ integration/beta-feature-parity/tests/run-review-tests.sh <scratch folder> <refe
 runs both, the second one for Blue and for Red. `GroundWarTests` also takes the name of one part, such as `attack` or
 `bridges`, as its third argument.
 
+Two runs of GCO for 30 days with nobody playing, on 1 January 2027, in DCM's own simulation with stand-in unit data:
+
+| | Blue, missions seldom | Red, missions regularly |
+|---|---|---|
+| Missions, blue and red | 5 and 7 | 8 and 8 |
+| Taken, failed | 8, 4 | 7, 9 |
+| Where | Baltic and High North 4, South China Sea 3, South Asia 3, Mediterranean and North Africa 2 | Baltic and High North 6, Mediterranean and North Africa 3, South China Sea 3, South Asia 2, Gulf 1, central Europe 1 |
+| Stops of the clock for ground missions | 11 | 11 |
+| Deepest push of an army | 331 km (Baltic) | 225 km (Baltic) |
+
+Before the new pace the same army went 252 km in 9 days.
 ## Limits
 
 - The battle has no roads, at most 60 land units in all and almost no infantry: a battalion is four vehicles.

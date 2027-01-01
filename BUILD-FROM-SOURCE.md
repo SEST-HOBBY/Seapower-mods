@@ -1,8 +1,9 @@
 # Building MNO's code from source
 
-Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Workshop, seven from the release that brings ground missions. This page
-says which source each one is built from, how to build it, and which SHA-256 the build must give,
-so that anyone can check the Workshop files against this repository.
+Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Workshop, seven from
+the release that brings ground missions. This page says which source each one is built from, how to
+build it, and which SHA-256 the build must give, so that anyone can check the Workshop files against
+this repository.
 
 State of 1 January 2027: Modern Naval Operations 1.2.24 (published)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
