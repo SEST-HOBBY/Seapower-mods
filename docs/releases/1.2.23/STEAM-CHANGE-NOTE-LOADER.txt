@@ -1,0 +1,3 @@
+MNO Loader 1.2.7 | for MNO 1.2.23
+- Four plugins of the PLA & PLAN & PLAAF AC expansion pack run on the public beta (0.9.3-261216) again. Nothing changes for them on the default branch.
+- What to do: start the game once. Keel tells you that MNO Loader changed; choose Trust, then restart.

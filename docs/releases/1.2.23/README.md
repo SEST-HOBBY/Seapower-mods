@@ -17,6 +17,8 @@ Never publish this folder, the update files or the development tree as a whole W
 | MALD-N decoy: one-way range of 500 nmi | PR 193 |
 | Taiwan's Kang Ding class on Republic of China Armed Forces' model | PR 194 |
 | Strike planner: what is wrong, with whom, what would mend it; a missile pallet timed by its missiles | PR 191 |
+| Missile pallets let out their own missiles in a battle and share their targets. Without the Anchorchain pack nothing released them, in every release since 29 December | PR 191 |
+| A citation opened from the Service Record comes up in front of it | PR 197 |
 | MNO Gallery's browser started outside the game's process tree. `Environment` was ambiguous with the game's own class and did not compile in the release build; written out as `System.Environment` | PR 195 |
 | Menu Background 1.4.0: starts before the first loading screen, with a Trust notice | PR 180 |
 | MNO's whole copies of other authors' unit files give way to the author's newer file (189 copies) | PR 185, second part |
@@ -24,7 +26,7 @@ Never publish this folder, the update files or the development tree as a whole W
 
 Not in it: GCO strikes flying through battles (PR 196), San Giorgio and Grado (3867188592, its item holds no ships yet).
 
-MNO Loader 1.2.7 with the fix for four plugins of the PLA aircraft expansion pack on the public beta (PR 187) is in the sources; its upload is the owner's separate choice.
+MNO Loader 1.2.7 with the fix for four plugins of the PLA aircraft expansion pack on the public beta (PR 187) goes up with it, on the owner's choice of 1 January 02:52 UTC ("Yes, both"). Its change note is `STEAM-CHANGE-NOTE-LOADER.txt`, its receipt `loader-build-receipt.json`.
 
 ## Files
 
@@ -40,6 +42,6 @@ CHECKS
 ## To publish
 
 1. Workshop watch on the PC right before the upload.
-2. MNO 1.2.23 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`.
+2. MNO Loader 1.2.7 to item 3857664985, then MNO 1.2.23 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`.
 3. Required Items and the collection 3812390790: the thirty new ones in, 3784474738 out.
 4. Item description, the pinned topics, the mod list topic and the collection description (`STEAM-PAGES.md`).

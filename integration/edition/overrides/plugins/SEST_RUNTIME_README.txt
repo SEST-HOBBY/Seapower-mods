@@ -2,9 +2,17 @@ MNO 1.2.23 | WHAT CHANGED (Runtime 1.34.0)
 Thirty mods join: merchant, gas-powered and fishing ships, the Royal, French, Italian and
 Turkish navies, US landing ships, South Africa, Angola, the Gulf states, Iran and North Korea,
 the Mi-28, Boat Deck. MOD-LIST.txt names them. Load "MNO recommended order" again after this
-update: it has 250 entries. Global Command Operations sells the ships and aircraft of its
+update: it has 249 entries. Global Command Operations sells the ships and aircraft of its
 nations in the shipyard, South Africa sails and flies its own forces, and the new merchant
 ships sail in the convoys and the world's traffic.
+Euromod's Anchorchain Expansion Pack has left the list, because Steam no longer offers it. MNO
+runs without it; nuclear explosions are smaller and hull damage and smoke plainer.
+Missile pallets (Rapid Dragon and MNO's own) let out their missiles in a battle without that
+pack, and share them over the strike plan's targets or the hostile ships within 10 nm of the
+one attacked. Right-click the aircraft to send all of them at one target. PalletRelease=0 and
+PalletTargets=0 turn this off.
+A citation opened from Global Command Operations' Service Record comes up in front of it
+(CitationInFront=0 leaves it where it was).
 Fixed: GBU-31 and GBU-32 bombs that fell only from low height are released at every height.
 Fixed: the MALD-N decoy is sent out to its full range of 500 nmi. It does not come back, so no
 fuel is kept for a landing.

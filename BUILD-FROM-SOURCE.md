@@ -6,7 +6,7 @@ so that anyone can check the Workshop files against this repository.
 
 State of 1 January 2027: Modern Naval Operations 1.2.23 (built, not yet published; 1.2.22 is on Steam)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
-MNO Loader 1.2.6 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+MNO Loader 1.2.7 (built; 1.2.6 is on Steam, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
 
 ## What ships
@@ -68,13 +68,22 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 
 ### MNO 1.2.23 (built 1 January 2027, not yet published)
 
-SDK 8.0.428. Record: `docs/releases/1.2.23/build-receipt.json`.
+SDK 8.0.428. With MNO Loader 1.2.7. Record: `docs/releases/1.2.23/build-receipt.json`.
 
 | File | SHA-256 |
 |---|---|
-| `plugins/SEST.RuntimeFixes.dll` | `RTF` |
-| `plugins/SEST.ContactsFix.dll` | `CTF` |
-| `plugins/SEST.IdentifyDataPaths.dll` | `IDP` |
+| `plugins/SEST.RuntimeFixes.dll` | `800747b7dec0a16b6fa559fddf43a0d6a198d0941c78205373c9209a76fb3632` |
+| `plugins/SEST.ContactsFix.dll` | `491dab23ff52e665372cfdea2d3ee82c59ded59a686e68ee65cff0cf22438d7f` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `b46efb09ee22c583eac800159c00ddca8d2efa035d8d91aa6384bd33ee8ac004` |
+
+### MNO Loader 1.2.7 (built 1 January 2027, not yet published)
+
+SDK 8.0.134, as 1.2.6. Record: `docs/releases/1.2.23/loader-build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
+| `MNO.Preparer.dll` | `13c3cbf857d338cca3bcc3a6ad0dc712fae171ae3eb9b8628a4c4215f37d5f94` |
 
 ### MNO 1.2.22 (built 31 December 2026)
 

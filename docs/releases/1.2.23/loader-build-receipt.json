@@ -5,12 +5,12 @@
   "compiler": "Roslyn 4.8.0-7.25569.25 (38896ab4) (dotnet SDK 8.0.134; C# 12, deterministic, optimised, no standard library)",
   "files": {
     "MNO.Compat.dll": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
-    "MNO.Preparer.dll": "7c9ba0195b0f4408971d845da9c54494bdb6a71d096627e3298372ab42a5d526",
+    "MNO.Preparer.dll": "13c3cbf857d338cca3bcc3a6ad0dc712fae171ae3eb9b8628a4c4215f37d5f94",
     "_info.ini": "56620f3fecbd9fc74932323daa5a13e5de5c34691e5e42c9d7662ebb7a414020",
     "LICENSE.md": "eac028eb435a50dec3a5c714974dccf73c6c951110cc3703b6a96c07e43252af",
     "LICENSE-beta-anchorchain.md": "1822fa626b2960bed648a446d4b2b492506a7485021053bb8c82817103db30de"
   },
-  "claims": 66,
+  "claims": 70,
   "references": {
     "managed/mscorlib.dll": "34640ee7a1d04a7163a48a0e504b88ec830110fea882114ea8e7344453534b94",
     "managed/netstandard.dll": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5",
@@ -69,9 +69,10 @@
     "integration/mno-loader/src/Preparer/KeelReview.Construction.cs": "91747f749819187d56cc766c9546360fb6c7692ebfc70f22ae3e81dce7bd5301",
     "integration/mno-loader/src/Preparer/KeelReview.GhostShark.cs": "258f638eb3ab5906751f60aaa950e754d14bcde005069c43ff403cf3c087a315",
     "integration/mno-loader/src/Preparer/KeelReview.Jmsdf.cs": "dce09a83f395a889bedbdbd670d6750397c70becb3cb72567c41ddf0eb1243dc",
+    "integration/mno-loader/src/Preparer/KeelReview.PlanAc.cs": "4a1cba9afa6111b209a77bdbf7bb2f24926b9d17f98e90e8b7d09af9b3bfb8bd",
     "integration/mno-loader/src/Preparer/KeelReview.Rocaf.cs": "a3f85836bf2def1a4a3cf1f78cb1d8cbd1d3e167cf97992e6b5c7f3c99c0df78",
     "integration/mno-loader/src/Preparer/KeelReview.Unrep.cs": "f9087e67c02aa7f7dd9892b3a1184576816671ce4f882c2814c7fb9ef7e1eed1",
-    "integration/mno-loader/src/Preparer/KeelReview.cs": "9e20533505484724a094f624e28871a49665659131a0221df3900a96edf53167",
+    "integration/mno-loader/src/Preparer/KeelReview.cs": "596f296d335f4827504152d6e29d7debe5c9754d3e3c588074a78234b313fd2e",
     "integration/mno-loader/src/Preparer/LoaderCache.cs": "89941788782ed62a1f1c262d27041a1066e8e0560fc23c6d4076a8e2f1e11037",
     "integration/mno-loader/src/Preparer/LoaderClaims.cs": "dfb4777d31cf57b6aaa91e0a080a08f6cec2eae05886e1983268ff58b82d24bb",
     "integration/mno-loader/src/Preparer/LoaderPolicy.cs": "cad84b1b667eac2d20a6db0094df354f9d67f486d5a7e52d4b96fb7cb63ab7ce",
