@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.24
 
-State on 1 January 2027: **built, tested, its three new parts seen working in the game, not published.** The owner, 1 January 03:38 UTC: "seapower was closed. I want everything in line and pushed." That covers this branch and its pull request. The Steam upload waits for the owner's own yes. See *In the game* below.
+State on 1 January 2027: **published** to Workshop item 3849057685 at 09:44 UTC through the game's uploader, on the owner's choice of 09:29 UTC ("Yes, upload it and post the texts"). Its three new parts were seen working in the game before that. See *In the game* below.
 
 An update of Workshop item 3849057685 over the published 1.2.23 hotfix 1. The counts are in `update.json` and `tools/tests/test_workshop_1224.py`. The three SEST plugins are built anew (Runtime 1.35.0). Required Items, load order (249 entries) and MNO Loader (1.2.8, from 1.2.23 hotfix 1) stay as they are.
 
@@ -55,8 +55,9 @@ Outside the game:
 
 Not seen in the game: the P-8A patrol loadouts in GCO, the other Generated Forces missions, the lids, the score fix. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
 
-## To publish, after the owner's yes
+## Published, 1 January 2027
 
-1. Workshop watch on the PC right before the upload.
-2. MNO 1.2.24 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`. MNO Loader, Required Items and the collection's list do not change.
-3. Item description, the pinned topics, the mod list topic and the collection description (`STEAM-PAGES.md`).
+1. Workshop watch on the PC, 09:30 UTC: no Required Item is missing and every unit MNO names is still defined. AGM-114M and AGM-114R now come from 3567228449 instead of 3820759806, as seen since 31 December. Two Required Items had updated on 1 January and were installed: Euromod-South Korea Navy and Modern US Navy.
+2. The upload copy was the installed item: 7,556 files. 56 of them differ from the repository's list, as before: 55 carry the game's own `[Measured]` block, the other is `gco_briefing/manifest.json`. Its hashes were the same before and after the upload.
+3. Posted by 09:53 UTC: item description, change note, "Known issues in 1.2.24", "READ FIRST (1.2.24)", the mod list topic and the collection description. The public pages were read back and match `STEAM-PAGES.md`. MNO Loader, Required Items, the collection's list and the load order topic did not change.
+4. "Known issues" was shortened before posting: a Steam topic holds 8,000 characters. The 1.2.21 part went, and a few lines that say nothing new.
