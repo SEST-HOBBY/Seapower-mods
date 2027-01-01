@@ -6,6 +6,10 @@
  "over": "1.2.23",
  "files": [
   {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "3b520044ed81e80c0be9a85253e90749d6b1ea82e74f02bdd81ef4b5eb783066"
+  },
+  {
    "path": "CREDITS.txt",
    "sha256": "b604ac03018d08f5cc6823008514b8c2f117611e4ed631f94c14d0c91e64042d"
   },
@@ -26,6 +30,10 @@
    "sha256": "8d50326eaa9f78874acd01c1b2f28a6656e2d1ba47215228dae29a967b2fbd34"
   },
   {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "599d4618af8b5db0a0fdae84c53bd9ca65cb057119fc004597a0a1d3ff98f75f"
+  },
+  {
    "path": "_info.ini",
    "sha256": "2fbf9cd8a22c453b619453ca89d54fbf8755c9ef3b5df02724d3aeabd89cd439"
   },
@@ -43,7 +51,15 @@
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-   "sha256": "0d450729934b96c1b1a8e3734823b0e56afb4e7fe83e47879a5054b55f8d6f82"
+   "sha256": "d2c7d69c6a799d253e40e1aa917a793f505b3378c87673dd8c065a88010cfb2f"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "720638b09987e7e4d79fb6ca55090bbd92e0d58e2547607aa08dbdc19acae71b"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "04180a689419d5b9c6b727eb2483da484e1342509b16be43409175666262b65a"
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
@@ -159,7 +175,11 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "bece91d8d372f457c60519ae3060a157dcaebef959a7904a4fb0a7656d30885f"
+   "sha256": "0ea050cc3c4e712ee028237bfc4a8eaf3b3ffda2ca8bbe93e7ced00c38021c4d"
+  },
+  {
+   "path": "systems/sest_vessel_costs.ini",
+   "sha256": "141720bf8ccf14bf0668bda159bca6ca9ac24c56cc6077b937b2e7cc421872bb"
   },
   {
    "path": "vessels_overwrite/ae_cvl_dedalo_Catalog_SEST.ini",
@@ -237,6 +257,10 @@
  "delete": [],
  "baseline": [
   {
+   "path": "COST-COMPATIBILITY.txt",
+   "sha256": "767b5019c4c5804f26347ac92ddde2d5dac5b16ff06df125f4b0b72b3285d7e1"
+  },
+  {
    "path": "CREDITS.txt",
    "sha256": "3108a0b77539ac8b2ce4a71044760ad6975ac9f43e495da464dbdef57cbbdd6e"
   },
@@ -257,12 +281,24 @@
    "sha256": "3d3d970e37134967c71315bf2e9ea32597d1088e89d968ffb46f24a26e8a9536"
   },
   {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "2d469318e7e15bd39ba051b5cf6632c97f4335f5cf50cee4948fcd4c39e0459a"
+  },
+  {
    "path": "_info.ini",
    "sha256": "1726a86b1ebd770c36c8bfcda32911a29f1baf3895bc6e70c0d197e50ae85e36"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
    "sha256": "0287e56008259250e5d3c66be0a481cf766740c29945fe7a18b9f107b27d5893"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
+   "sha256": "ecea0d9379cb189bba1ab0e3e8f974f87da96fc53c33e6ba9ef1abab5653d8f2"
+  },
+  {
+   "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
+   "sha256": "d134983529ee44d669b31315f45c38c52d044367af36b6727bc1fcd769096348"
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
@@ -379,6 +415,10 @@
   {
    "path": "plugins/sest_runtime.ini",
    "sha256": "155d471e1bd158197e9d683f8131a7d3867fd1b1cd6d4687121404c2208a7378"
+  },
+  {
+   "path": "systems/sest_vessel_costs.ini",
+   "sha256": "452095981e3040761ce015907d66dc0da4f1dce69728303d0cd1e043da91a9d3"
   }
  ]
 }

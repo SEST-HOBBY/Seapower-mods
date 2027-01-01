@@ -18,7 +18,7 @@ def load(release):
 
 
 rebuild = load(RELEASE)
-COUNTS = (12, 0, 0, 7574, 7574)  # files written, new among them, removed, the 1.2.24 item with hotfix 1, the 1.2.25 item
+COUNTS = (50, 36, 14, 7574, 7596)  # files written, new among them, removed, the 1.2.24 item with hotfixes 1 and 2, the 1.2.25 item
 before = load(ROOT / "docs/releases/1.2.24")
 older_1223 = load(ROOT / "docs/releases/1.2.23")
 older_1222 = load(ROOT / "docs/releases/1.2.22")
@@ -236,7 +236,7 @@ class UpdateTests(unittest.TestCase):
             self.assertIn(item, required)
         self.assertIn("247 Workshop items.", required)
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
-        for unit in ("roc_ddg_keelung_class", "tdk_ffg_barbaros_2013", "tdk_ss_preveze"):
+        for unit in ("roc_ddg_keelung_class", "tdk_ffg_barbaros", "tdk_dd_savastepe", "tdk_ss_preveze"):
             self.assertIn(unit, world["values"])
         self.assertIn("civ_xinghai_ferry_179_blue", json.dumps(world))
 

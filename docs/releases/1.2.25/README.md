@@ -1,10 +1,10 @@
 # Modern Naval Operations 1.2.25
 
-State on 1 January 2027: **built, not published, never run in the game.** It waits for the owner's play test. Nothing goes to Steam without the owner's yes.
+State on 1 January 2027: **built, not published, looked at briefly in the game.** It waits for the owner's play test. Nothing goes to Steam without the owner's yes.
 
-An update of Workshop item 3849057685 over 1.2.24 with its hotfix 1. It writes 12 files, adds none and removes none. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes.
+An update of Workshop item 3849057685 over 1.2.24 with its hotfixes 1 and 2. It writes 50 files (36 of them new) and removes 14. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes except 25 loadout lists; 14 reload patches for ships Turkish Navy Mod took away leave, 11 for its new ones join.
 
-Hotfix 1 of 1.2.24 (18 `vessels_overwrite/*_Catalog_SEST.ini` files and SEST Menu Background 1.4.1) must be under it: without it the game stops on the loading screen with the full mod list. It was published on 1 January 2027, 11:38 UTC. About 4,022 of the 4,032 unit classes are used, so a later update should free more.
+Hotfix 1 of 1.2.24 (18 `vessels_overwrite/*_Catalog_SEST.ini` files and SEST Menu Background 1.4.1) must be under it: without it the game stops on the loading screen with the full mod list. It was published on 1 January 2027, 11:38 UTC. About 4,022 of the 4,032 unit classes were used; 1.2.25 takes 75 loadout names off and leaves about 85 free.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed item with these files laid over it.
 
@@ -13,8 +13,10 @@ Never publish this folder, the update files or the development tree as a whole W
 | What | Source |
 |---|---|
 | GCO satellites for 2028, ground stations, the steps of a war in orbit (F11, Space) | PR 203, commit 39e25a6b2 |
-| Calm pace (a row on GCO's first page), the situation board (F11, Situation), battles of about 15 a side with an aim | PR 203, commits 84f004860 and afbd0b40d |
+| Calm pace (a row on GCO's first page), the situation board (F11, Situation), battles of about 15 a side with an aim | PR 203, commits 84f004860, afbd0b40d and 0333340d7 |
+| The rest of 1.2.24 hotfix 2 (Turkish Navy Mod's new ships in GCO): reload patches and the Gallery's list, and the new names for old saves in the Runtime itself instead of `sest_runtime.ini` | this branch |
 | `Gallery/specs.js`: the 18 loadout names 1.2.24 hotfix 1 took off leave the Gallery too | this branch |
+| 75 Battle Flag loadouts off 25 Arleigh Burkes of U.S. Navy 2027, for room under the 4,032 unit classes; the Runtime reads GCO saves that hold them with the plain fits (owner, 1 January 13:38 UTC: "build it in") | PR 205, commit 00d3790c4 |
 | Runtime 1.36.0; ContactsFix and IdentifyDataPaths are built again because they pin its hash | this branch |
 
 Choices that are not the owner's and can be changed: Calm is offered beside the old pace and is not chosen by itself (`WorldCalmChosen=0`); commanders may lose aircraft, never knowingly a ship; 15 ships and aircraft a side; the satellite numbers and what each rank sees; the enemy does not have to find our ships at first (`WorldSpaceEnemyLooks=0`). Satellites come to campaigns already begun, the calm pace does not.
@@ -31,6 +33,14 @@ Choices that are not the owner's and can be changed: Calm is offered beside the 
 - Review tests on the plugins' sources (Dynamic Campaign Mod 1.0.7, game 261216b): 112 groups passed, 0 failed. `builder-nuclear-real` did not run: it needs the Construction Extension's own folder.
 - The owner's Kadena career of 31 December, loaded with everything on: 177 groups, 137 flights, every base open.
 - The same save replayed for three campaign hours with stand-in units: the clock stops for 12 contacts as now and for 1 in Calm.
+
+## In the game, 1 January 2027
+
+On the owner's PC (beta 261216b, Keel 0.10.0, Dynamic Campaign Mod 1.0.7), about a quarter of an hour, with test saves put aside afterwards. The plugins were those before the four review fixes of 0333340d7:
+
+- 130 code mods run, 3 with errors, all three from Republic of China Armed Forces as on 1.2.24.
+- The Pace row switches between "As now" and "Calm" and is remembered. A new campaign in Calm starts at Luzon Strait; F11 shows Situation and Space with their contents; fast forward runs and stops at a decision.
+- The final plugins: the game starts to its main menu. Nothing further was looked at with them.
 
 ## To see in the game
 

@@ -20,6 +20,22 @@ internal static class SaveUnitRenameRules
         new KeyValuePair<string, string>("usn_mh-60r_p2", "usn_mh-60r_musn"),
         // Kirov-class (Pyotr Velikiy Upgrade) (3406985435), 31 Dec 2026: one improved Kirov became three ships.
         new KeyValuePair<string, string>("wp_rkr_kirov_improved", "wp_rkr_pyotr_veliky"),
+        // Turkish Navy Mod (3865216392), 1 Jan 2027: the Gearings by refit became a file for each ship,
+        // the refits of the others loadouts of one file. An old Gearing gets a ship that had that refit.
+        new KeyValuePair<string, string>("tdk_dd_gearing", "tdk_dd_savastepe"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_75", "tdk_dd_adatepe"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_84", "tdk_dd_yucetepe"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_85", "tdk_dd_cakmak"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_harpoon", "tdk_dd_gayret"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_fram2", "tdk_dd_kocatepe1"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_fram2_74", "tdk_dd_tinaztepe"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_fram2_77", "tdk_dd_kocatepe2"),
+        new KeyValuePair<string, string>("tdk_dd_gearing_fram2_80", "tdk_dd_kocatepe2"),
+        new KeyValuePair<string, string>("tdk_dd_zafer_77", "tdk_dd_zafer"),
+        new KeyValuePair<string, string>("tdk_dd_zafer_79", "tdk_dd_zafer"),
+        new KeyValuePair<string, string>("tdk_dm_muavenet_83", "tdk_dm_muavenet"),
+        new KeyValuePair<string, string>("tdk_ffg_barbaros_2013", "tdk_ffg_barbaros"),
+        new KeyValuePair<string, string>("tdk_ffg_salihreis_2015", "tdk_ffg_salihreis"),
     };
 
     // "old>new,old>new"; what is no such pair is left out.
@@ -53,6 +69,21 @@ internal static class SaveUnitRenameRules
             save = Regex.Replace(save, "(?<![A-Za-z0-9_-])" + Regex.Escape(rename.Key) + "(?![A-Za-z0-9_-])", m => { count++; return now; });
             if (count > 0) done?.Add(rename.Key + " is now " + now + " (" + count + " places)");
         }
+        return save;
+    }
+
+    // U.S. Navy 2027's battle flag fits, which MNO takes off the Arleigh Burkes'
+    // lists (BATTLE_FLAG_SHIPS in integration/collection-fixes/build_patch.py).
+    // DCM counts a ship's full load by the fit's name on that list. For a name it
+    // does not find it takes the ship's Default fit, which leaves the aft
+    // launchers out. So a career's ship with "≥119_MSTBF" is read with "≥119_MST":
+    // the same weapons.
+    internal static string PlainFits(string save, List<string> done)
+    {
+        if (string.IsNullOrEmpty(save) || save.IndexOf("BF\"", StringComparison.Ordinal) < 0) return save;
+        int count = 0;
+        save = Regex.Replace(save, "\"((?:\u2265|\\\\u2265)[0-9]{3}(?:sR)?_(?:AA|MST|ASW))BF\"", m => { count++; return "\"" + m.Groups[1].Value + "\""; });
+        if (count > 0) done?.Add("the battle flag fits of U.S. Navy 2027's Arleigh Burkes are now the plain ones (" + count + " places)");
         return save;
     }
 

@@ -63,9 +63,9 @@ SDK 8.0.428. Record: `docs/releases/1.2.25/build-receipt.json`.
 
 | File | SHA-256 |
 |---|---|
-| `plugins/SEST.RuntimeFixes.dll` | `1d97309c0f0f8a49981920ef7dacddbcd6762c0ffe70a45447785ac36a41282f` |
-| `plugins/SEST.ContactsFix.dll` | `7c2f852be8bfd455ea2ede871613d587c767c94962ff9e604661781ad6e76829` |
-| `plugins/SEST.IdentifyDataPaths.dll` | `8339577edd18fc88998f5813ef196fd0ad81138e12d7fd3e6d274542d0759038` |
+| `plugins/SEST.RuntimeFixes.dll` | `c64efecb02afd69eb73decaab3c81b8acd2a0489fb9edd210456febb3a631f31` |
+| `plugins/SEST.ContactsFix.dll` | `f7c069da6871ee41f5f2fe96656e6532ddfb4bc92ab6518d55f87f6fc53c4829` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `31766f094acc0678c3ec608be8a69bf54bb399d140e963f7a3e0099c8dbf1064` |
 
 ### MNO Loader 1.2.5 (published 27 December 2026)
 
