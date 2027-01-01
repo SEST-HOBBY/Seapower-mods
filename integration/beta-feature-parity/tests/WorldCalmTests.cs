@@ -203,7 +203,7 @@ static class WorldCalmTests
     static object Surface(object state) => Each(Get(state, "TaskForces")).First(f => (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && !Each(Get(f, "Ships")).Any(h => Sub((string)Get(h, "UnitIni"))));
     static object Play(object state) => Get(Call(R("WorldScore"), "ScoreOf", state), "Calm");
     static DateTime Now(object state) => (DateTime)Get(state, "Now");
-    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace", "WorldZones", "WorldSkip" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
+    static void Runs() => Check(new[] { "WorldCalm", "WorldBattleSize", "WorldScore", "WorldTutorial", "WorldNuclear", "WorldSpace", "WorldZones", "WorldSkip", "WorldWeek" }.All(t => !(bool)R(t).GetField("stopped", All).GetValue(null)), "nothing stopped itself");
     static string Player(object state) => (string)Get(state, "PlayerSideId");
     static string Enemy(object state) => Player(state) == "blue" ? "red" : "blue";
 
@@ -678,7 +678,7 @@ static class WorldCalmTests
     // ---- Forward a day (WorldSkip.cs) -------------------------------------------------
 
     static int saved;
-    static void Saved(string name, bool a, bool b, bool c) { saved++; Check(name.StartsWith("Autosave before going forward a day"), name); }
+    static void Saved(string name, bool a, bool b, bool c) { saved++; Check(name.StartsWith("Autosave before going forward a "), name); }
     static object run; static string refuse; static object skipped;
     static string Go<K>(K target, DateTime? until, int operation)
     {
@@ -742,6 +742,115 @@ static class WorldCalmTests
         Check((bool)skip.GetProperty("Running", All).GetValue(null, null), "without a fault"); Runs();
     }
 
+    // ---- Forward a week (WeekRules.cs, WorldWeek.cs) ------------------------------------
+
+    static void WeekRules()
+    {
+        Type week = R("WeekOrders"); object w = New(week); var at = new DateTime(2028, 5, 1, 7, 0, 0);
+        bool Home(double fuel, double ammo, double range = 9000, double way = 500) => (bool)Call(w, "GoHome", 4, fuel, ammo, range, way, at);
+        Check(Home(0.39, 1) && !Home(0.41, 1) && Home(0.9, 0.3) && Home(0.9, 1, 1400, 1000) && !Home(0.9, 1, 1600, 1000), "at the level, or when the way home gets long");
+        ((IDictionary)Get(w, "Served"))[4] = at.AddDays(-2); Check(!Home(0.9, 0.3) && Home(0.3, 1), "a port that had no missiles is not asked again at once");
+        Set(w, "Level", 0); Check(!Home(0.05, 0), "or never"); Set(w, "Level", 2);
+        bool Ready(double fuel, double ammo, double hours) => (bool)Call(week, "Ready", fuel, ammo, hours);
+        Check(Ready(1, 1, 2) && !Ready(1, 0.5, 20) && Ready(1, 0.5, 48) && !Ready(0.4, 1, 60), "full, or two days and enough fuel");
+        bool Avoids(int how, bool protects, double ours, double theirs) { Set(w, "Contacts", how); return (bool)Call(w, "Avoids", protects, ours, theirs); }
+        Check(Avoids(2, true, 9, 1) && !Avoids(1, true, 1, 9) && Avoids(1, false, 9, 1) && !Avoids(0, false, 5, 4) && Avoids(0, false, 4.9, 4) && !Avoids(0, true, 1, 9) && !Avoids(0, false, 1, 0), "avoid, only to protect, fight when stronger");
+        Set(w, "Contacts", 0);
+        Check((bool)Call(w, "Fell", 900.0, 800.0) && !(bool)Call(w, "Fell", 900.0, 801.0), "war will down by a hundred");
+        var seen = new List<string>(); for (int i = 0; i < 6; i++) { string was = (string)Call(w, "Row", i); Call(w, "Next", i); seen.Add(was); Check((string)Call(w, "Row", i) != was, "a press changes it: " + was); }
+        Console.WriteLine("  > " + string.Join(" | ", seen));
+        Check((string)Call(w, "Summary", 0) == "Your staff: nothing to do.", "nothing done");
+        object gone = New(week.GetNestedType("Away", All)); Set(gone, "Group", 4); Set(gone, "Since", at); Set(gone, "Kind", "Patrol"); ((List<double>)Get(gone, "Shape")).AddRange(new[] { 1.5, 2.0, 3.0, 4.0 }); ((IList)Get(w, "Gone")).Add(gone);
+        object job = New(week.GetNestedType("Job", All)); Set(job, "Order", 9); Set(job, "Group", 5); Set(job, "Port", "guam"); ((IList)Get(w, "Jobs")).Add(job);
+        Call(w, "Count", "sent", 2); Call(w, "Count", "avoided", 1); Call(w, "Count", "taken", 1);
+        string said = (string)Call(w, "Summary", 2); Console.WriteLine("  > " + said);
+        Check(said == "Your staff: 2 groups went to refuel and rearm; one is still on its way or in port; your ships broke away from one contact; one order of HQ's taken; 2 offers of HQ's wait for you.", "the report");
+        string text = Json(Call(w, "Save")); object back = Call(week, "Load", Call(R("StormSidecar"), "ParseJson", text));
+        Check(Json(Call(back, "Save")) == text && (bool)Call(back, "Busy", 4) && (bool)Call(back, "Busy", 5) && !(bool)Call(back, "Busy", 6), "saved and read again");
+        var later = (Dictionary<string, object>)Call(R("StormSidecar"), "ParseJson", text); later["format"] = "mno-week/2"; Check(Call(week, "Load", later) == null, "a later version's record is left alone");
+    }
+
+    static void Week()
+    {
+        object state = Theatre(out object sim); skipped = sim; var at = Now(state); refuse = null;
+        R("WorldSkip").GetField("autosave", All).SetValue(null, typeof(WorldCalmTests).GetMethod("Saved", All));
+        Type target = T("Core.Sim.FastForwardTarget"), stop = T("Core.State.FastForwardStop"), menuType = T("UI.TopBar.FastForwardMenuViewModel");
+        var go = Delegate.CreateDelegate(typeof(Func<,,,>).MakeGenericType(target, typeof(DateTime?), typeof(int), typeof(string)), typeof(WorldCalmTests).GetMethod("Go", All).MakeGenericMethod(target));
+        T("Game.Session.ModOptions").GetField("_current", All).SetValue(null, New(T("Game.Session.ModOptions")));
+        object menu = menuType.GetConstructors(All).Single().Invoke(new[] { sim, go }), score = Call(R("WorldScore"), "ScoreOf", state), w = Get(score, "Week");
+        object Ours(string name, int count, double a, double o) { object f = Put(state, "blue", name, Destroyer, count, a, o); Set(f, "SpeedKnots", 20.0); return f; }
+        bool On() => (bool)Get(run, "Running"); string Why() => Get(Get(run, "Record"), "Stop") + ": " + Get(Get(run, "Record"), "StopText");
+        void Steps(int minutes) { Call(run, "Run", 1e9, null, minutes); Runs(); }
+        string KindOf(object f) => Get(f, "Mission") is object m ? Get(m, "Kind").ToString() : "none";
+        void End(string why) => T("Core.Sim.FastForward").GetMethod("End", All).Invoke(run, new object[] { Enum.Parse(stop, why), why, null, 0, null });
+
+        // A quiet sea with four groups of his off Luzon.
+        Clear(state); Set(state, "Flights", Get(state, "Flights"));
+        object low = Ours("Low", 2, 17, 127), full = Ours("Full", 2, 18, 129), lost = Ours("Lost", 2, 16, 131);
+        foreach (object h in Each(Get(low, "Ships"))) Set(h, "Fuel", 0.38);
+        object patrol = Point(17.5, 127.5), missions = Get(sim, "Missions");
+        Check(Call(missions, "Patrol", low, patrol, 40.0, null) == null && Call(missions, "Patrol", full, Point(18, 129), 40.0, null) == null, "both on patrol");
+        saved = 0; Call(R("WorldSkip"), "RunWeek", menu);
+        Check(Get(menu, "Refusal") == null && (DateTime?)Get(run, "Until") == at.AddDays(7) && saved == 1, "seven days, with an autosave");
+        object stops = Get(run, "_stops"); Check((bool)Get(stops, "BaseAttacked") && !(bool)Get(stops, "CommanderNeedsOrders") && !(bool)Get(stops, "GroupsIdleOrLow") && (bool)Get(stops, "ImportantBattle"), "what wakes him");
+        Steps(2); Check(On() && KindOf(low) == "ReturnToPort" && KindOf(full) == "Patrol" && (bool)Call(w, "Busy", Get(low, "Id")), "the one that is low goes to port: " + KindOf(low) + ", " + KindOf(full));
+        foreach (string quiet in new[] { "AdmiraltyPhase", "GroupIdle", "LowAmmo" }) { End(quiet); Check(On(), quiet + " does not stop it"); }
+        // Its port, and a little way off it, to save the days at sea.
+        object port = Call(state, "Base", (string)Get(Get(low, "Mission"), "BaseId")), from = Get(low, "Position"); var way = Each(Get(low, "Route")).Select(p => Get(p, "Point")).ToList();
+        object last = way[way.Count - 1], before = way.Count > 1 ? way[way.Count - 2] : from; double D(object p, string n) => (double)Get(p, n);
+        Set(low, "Position", Point(D(last, "Lat") + 0.05 * (D(before, "Lat") - D(last, "Lat")), D(last, "Lon") + 0.05 * (D(before, "Lon") - D(last, "Lon")))); Call(missions, "ReturnToPort", low, port);
+        int minutes = 0; while (On() && Get(low, "PortId") == null && minutes < 1200) { Steps(60); minutes += 60; }
+        Check(On() && Get(low, "PortId") != null, "it reaches port: " + minutes / 60 + " h, " + Why());
+        Steps(61); Check(Get(low, "PortId") != null && (bool)Get(Call(w, "Of", Get(low, "Id")), "InPort") || Each(Get(low, "Ships")).All(h => (double)Get(h, "Fuel") > 0.9), "it lies there until it is full");
+        minutes = 0; while (On() && Get(low, "PortId") != null && minutes < 1800) { Steps(60); minutes += 60; }
+        Check(On() && KindOf(low) == "Patrol" && Get(Get(low, "Mission"), "Point").Equals(patrol) && !(bool)Call(w, "Busy", Get(low, "Id")), "and is back on patrol after " + minutes / 60 + " h: " + KindOf(low) + " " + Why());
+        Check(Each(Get(low, "Ships")).All(h => (double)Get(h, "Fuel") > 0.9), "refuelled");
+
+        // A ship lost wakes him, within the hour.
+        ((IList)Get(lost, "Ships")).RemoveAt(0); Steps(61); Check(!On() && Why().Contains("lost a ship"), "a ship lost: " + Why());
+        Call(R("WorldSkip"), "Run", menu, true); Check(On() && (DateTime?)Get(run, "Until") == at.AddDays(7), "and on with the week");
+        Steps(2);
+
+        // What HQ asks: kept for him, or taken.
+        object Offer(string kind, double a, double o)
+        {
+            object x = New(T("Core.State.AdmiraltyOrder")); Set(x, "Id", Call(state, "NextId")); Set(x, "SideId", "blue"); Set(x, "Title", kind + " test"); Set(x, "Offered", Now(state)); Set(x, "OfferLapses", Now(state).AddHours(12)); Set(x, "Deadline", Now(state).AddHours(96)); Set(x, "DurationHours", 96.0);
+            Set(x, "Kind", Enum.Parse(T("Core.State.OrderKind"), kind)); Set(x, "Area", Point(a, o)); Set(x, "AreaNm", 80.0); Set(x, "Required", 1); ((IList)Get(state, "AdmiraltyOrders")).Add(x); return x;
+        }
+        object idle = Ours("Idle", 3, 19, 128), hold = Offer("Barrier", 19.2, 128.3);
+        Steps(61); Check(On() && Get(hold, "Status").ToString() == "Offered" && KindOf(idle) == "none", "kept for him");
+        Set(w, "Offers", 1); Steps(61);
+        Check(On() && Get(hold, "Status").ToString() == "Active" && KindOf(idle) == "Patrol" && (bool)Call(w, "Busy", Get(idle, "Id")), "taken by the idle group: " + Get(hold, "Status") + ", " + KindOf(idle) + " " + Why());
+        minutes = 0; while (On() && Get(hold, "Status").ToString() == "Active" && minutes < 1200) { Steps(60); minutes += 60; }
+        Steps(61); Check(Get(hold, "Status").ToString() == "Completed" && !(bool)Call(w, "Busy", Get(idle, "Id")) && KindOf(idle) == "none", "carried out in " + minutes / 60 + " h: " + Get(hold, "Status") + " " + Why());
+
+        // Contacts: the staff breaks away from the stronger, and leaves an important battle to him.
+        object him = Put(state, "red", "Him", Destroyer, 5, 18.2, 129.2); var battles = Get(sim, "Battles");
+        Set(him, "Position", Point((double)Get(Get(full, "Position"), "Lat") + 0.2, (double)Get(Get(full, "Position"), "Lon")));
+        object meeting = Engage(sim, state, full, him);
+        bool Shy(int how) { Set(w, "Contacts", how); bool b = (bool)Call(battles, "AvoidsByItself", meeting); Runs(); return b; }
+        Check(Shy(0) && Shy(1) && Shy(2), "five against two: away");
+        object seen = New(T("Core.State.Contact")); Set(seen, "MoverId", Get(him, "Id")); Set(seen, "Count", 5); Set(seen, "Identified", true); ((IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts"))[Get(him, "Id")] = seen;
+        object strong = Ours("Strong", 7, 18, 129.1); Set(strong, "Position", Get(full, "Position")); meeting = Engage(sim, state, strong, him);
+        Check(!Shy(0) && Shy(1) && Shy(2), "nine ships against five: fight when stronger");
+        object guard = New(T("Core.State.GroupMission")); Set(guard, "Kind", Enum.Parse(T("Core.State.MissionKind"), "GuardBase")); var had = Get(full, "Mission"); Set(full, "Mission", guard); meeting = Engage(sim, state, full, him);
+        Check(!Shy(0) && !Shy(1) && Shy(2), "on guard it stands"); Set(full, "Mission", had);
+        object deck = Put(state, "blue", "Deck", Carrier, 1, 18, 129); Set(deck, "Position", Get(full, "Position")); meeting = Engage(sim, state, deck, him); Check(!Shy(2), "a carrier's battle is his");
+        End("BaseLost"); meeting = Engage(sim, state, full, him); Check(!On() && !Shy(2), "and nothing of it once the week has stopped");
+        Set(w, "Contacts", 0);
+        foreach (object f in new[] { him, deck }) ((IList)Get(state, "TaskForces")).Remove(f);
+
+        // The end, brought near.
+        var soon = Now(state).AddMinutes(3); R("WorldSkip").GetField("goal", All).SetValue(null, soon);
+        Call(R("WorldSkip"), "Run", menu, true);
+        Steps(5);
+        Console.WriteLine("  > " + Why()); Check(Why().StartsWith("DateReached") && Why().Contains("Your staff: one group went to refuel and rearm; one group sailed again; one order of HQ's taken; one order carried out.") && Now(state) == soon, "the week's end and the staff's line");
+        // A day is as it was: nobody gives orders.
+        foreach (object h in Each(Get(full, "Ships"))) Set(h, "Fuel", 0.3);
+        Press2(menu); Steps(61); Check(KindOf(full) == "Patrol" && (bool)Get(Get(run, "_stops"), "CommanderNeedsOrders"), "a day has no staff"); Runs();
+    }
+    static void Press2(object menu) => Call(R("WorldSkip"), "Run", menu, false);
+
     static void FirstPage()
     {
         object gco = definition;
@@ -765,13 +874,13 @@ static class WorldCalmTests
         rt = Assembly.LoadFrom(Path.GetFullPath(args[1]));
         dcm = Assembly.LoadFrom(Path.GetFullPath(args[2]));
         string file = Path.GetFullPath(args[3]);
-        Rules(); ZoneRules();
+        Rules(); ZoneRules(); WeekRules();
         if (dcm.GetType("DynamicCampaignMod.UI.Start.StartFirstPage", false) == null)
         {
             Console.WriteLine("World calm: " + checks + " rule checks passed; this older Dynamic Campaign Mod is not run.");
             return;
         }
-        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm); Call(R("WorldSkip"), "Install", dcm);
+        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm); Call(R("WorldSkip"), "Install", dcm); Call(R("WorldWeek"), "Install", dcm);
         Check((bool)R("WorldCalm").GetProperty("Running", All).GetValue(null, null) && (bool)R("WorldBattleSize").GetProperty("Running", All).GetValue(null, null), "both installed"); Runs();
         definition = Call(T("Core.Data.CampaignDefinition"), "Load", file);
         object map = Call(T("Core.Geo.Heightmap"), "Made", Get(definition, "bounds"), (Func<double, double, short>)((a, o) => -2000));
@@ -779,7 +888,7 @@ static class WorldCalmTests
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
         if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
-        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Skip(); War();
+        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Skip(); Week(); War();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
 }

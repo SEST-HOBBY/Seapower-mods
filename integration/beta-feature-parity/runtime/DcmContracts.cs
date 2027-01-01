@@ -138,6 +138,7 @@ internal static class DcmContracts
         ["the GCO calm pace"] = new string[] { },
         ["the GCO action zones"] = new string[] { },
         ["the GCO forward a day"] = new string[] { },
+        ["the GCO forward a week"] = new string[] { },
         ["the GCO battle shapes"] = new string[] { },
     };
 
@@ -370,6 +371,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["the GCO forward a day"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO forward a week"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),

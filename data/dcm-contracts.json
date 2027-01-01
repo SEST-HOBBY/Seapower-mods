@@ -239,6 +239,10 @@
    "does": "two buttons at the head of DCM's fast-forward menu, which begin DCM's own run to a date; in such a run an offer of HQ's that can wait is kept open instead of ending the run, and decorations and newspapers wait for its end",
    "unchanged": []
   },
+  "the GCO forward a week": {
+   "does": "in a week's run begun from DCM's fast-forward menu, once an hour of the campaign, the player's staff gives his own groups DCM's own orders (to port, out again, patrol, hunt, cover), takes offers of HQ's and lets his groups break away by his standing orders",
+   "unchanged": []
+  },
   "the GCO battle shapes": {
    "does": "takes the farthest groups and airfields off DCM's own lists of who joins a battle once about fifteen ships and aircraft a side are in it, never one in contact; moves the enemy's groups by at most an hour's sailing before DCM places them, and adds one objective and one briefing section to the finished plan; every member is checked by name and type first, and it switches itself off on a fault",
    "unchanged": []
