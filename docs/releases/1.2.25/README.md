@@ -4,7 +4,7 @@ State on 1 January 2027: **built, not published, never run in the game.** It wai
 
 An update of Workshop item 3849057685 over 1.2.24 with its hotfix 1. It writes 12 files, adds none and removes none. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes.
 
-Hotfix 1 of 1.2.24 (18 `vessels_overwrite/*_Catalog_SEST.ini` files and SEST Menu Background 1.4.1) must be under it: without it the game stops on the loading screen with the full mod list. It was not published when this was built. About 4,022 of the 4,032 unit classes are used, so a later update should free more.
+Hotfix 1 of 1.2.24 (18 `vessels_overwrite/*_Catalog_SEST.ini` files and SEST Menu Background 1.4.1) must be under it: without it the game stops on the loading screen with the full mod list. It was published on 1 January 2027, 11:38 UTC. About 4,022 of the 4,032 unit classes are used, so a later update should free more.
 
 Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed item with these files laid over it.
 
