@@ -406,8 +406,9 @@ internal static partial class WorldSpace
         {
             if ((string)moverSide.GetValue(groups[i]) == side) continue;
             double la = spots[i][0], lo = spots[i][1];
-            if (!kept && under || ours && !Within(la, lo, reach) || !p.Covers(la, lo) || !(bool)sees.Invoke(day.Watch, new[] { p.Orbit.Shown, groups[i] })) continue;
+            if (ours && !Within(la, lo, reach) || !p.Covers(la, lo) || !(bool)sees.Invoke(day.Watch, new[] { p.Orbit.Shown, groups[i] })) continue;
             under = true;
+            if (!ours) Watched(state, groups[i], la, lo, p.Orbit.Service, at); // the map shows the player that it did
             if (kept) w.Looks.Add(new SpaceWar.Look { Side = side, Source = "satellite " + satName.GetValue(p.Orbit.Shown) + " pass", Mover = (int)moverId.GetValue(groups[i]), Lat = la, Lon = lo, Known = p.Orbit.Service != SpaceService.Signals, Seen = at, At = at.AddMinutes(minutes) });
         }
         if (!ours && under) w.Under++;

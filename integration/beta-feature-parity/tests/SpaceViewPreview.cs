@@ -39,17 +39,28 @@ static class SpaceViewPreview
             c.Orbit.At(at, out double la, out double lo);
             if (c.Orbit.Service == SpaceService.Camera && SpaceOrbit.Sun(la, lo, at) < SpacePass.Light) c.Blind = "night below";
         }
+        List<SpaceOver> Looks(bool ours) => SpaceViewRules.Over(passes.Where(q => crafts.First(c => ReferenceEquals(c.Orbit, q.Orbit)).Ours == ours), forces[0][0], forces[0][1], at, at.AddHours(SpaceViewRules.AheadHours));
+        // Made up for the picture: what our satellites found, and a group of ours the enemy's saw.
+        var scene = new SpaceScene
+        {
+            Passes = Looks(true).Concat(Looks(false)).ToList(), Ours = o => crafts.First(c => ReferenceEquals(c.Orbit, o)).Ours,
+            Ships = new[]
+            {
+                new SpaceShip { Lat = 18.2, Lon = 113.0, Ships = 6, By = SpaceService.Camera, Seen = at.AddMinutes(-48) }, new SpaceShip { Lat = 25.5, Lon = 121.5, Ships = 3, By = SpaceService.Radar, Seen = at.AddMinutes(-130) },
+                new SpaceShip { Lat = 9.5, Lon = 117.0, By = SpaceService.Signals, Seen = at.AddMinutes(-25) }, new SpaceShip { Ours = true, Lat = forces[2][0], Lon = forces[2][1], By = SpaceService.Radar, Seen = at.AddMinutes(-36) }
+            },
+            Launches = a.Length > 10 ? new[] { new SpaceLaunch { Lat = 38.5, Lon = 112.5, At = at.AddMinutes(-4) } } : new SpaceLaunch[0]
+        };
         var clock = System.Diagnostics.Stopwatch.StartNew();
         SpacePicture p = null;
-        for (int i = 0; i < 200; i++) p = SpaceViewRules.Draw(camera, at, crafts, far, choice);
+        for (int i = 0; i < 200; i++) p = SpaceViewRules.Draw(camera, at, crafts, far, choice, scene);
         Console.WriteLine("drawn in " + (clock.Elapsed.TotalMilliseconds / 200).ToString("0.00") + " ms; " + p.Strokes.Count + " strokes, " + p.Areas.Count + " areas, " + p.Strokes.Sum(s => s.Lines.Sum(l => l.Length / 2)) + " points, " + p.Marks.Count + " marks, near: " + crafts.Count(c => c.Near && !c.Ours));
         string[] ink = { "#6ec8ff", "#ff6a58", "#ffc04a" };
         var t = new StringBuilder("<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='" + w + "' height='" + h + "'><image xlink:href='" + Path.GetFileName(a[1]) + "' width='" + w + "' height='" + h + "'/>");
         string Points(double[] l) => string.Join(" ", Enumerable.Range(0, l.Length / 2).Select(i => N(l[2 * i]) + "," + N(l[2 * i + 1])));
         foreach (var s in p.Areas) foreach (var r in s.Rings) t.Append("<polygon fill='" + ink[(int)s.Ink] + "' fill-opacity='" + (s.Alpha / 255.0).ToString("0.00", CultureInfo.InvariantCulture) + "' points='" + Points(r) + "'/>");
         foreach (var s in p.Strokes) foreach (var l in s.Lines) t.Append("<polyline fill='none' stroke='" + ink[(int)s.Ink] + "' stroke-opacity='" + (s.Alpha / 255.0).ToString("0.00", CultureInfo.InvariantCulture) + "' stroke-width='" + N(s.Width) + "' points='" + Points(l) + "'/>");
-        var force = forces[0];
-        List<SpaceOver> Looks(bool ours) => SpaceViewRules.Over(passes.Where(q => crafts.First(c => ReferenceEquals(c.Orbit, q.Orbit)).Ours == ours), force[0], force[1], at, at.AddHours(SpaceViewRules.AheadHours));
+        foreach (var l in p.Labels) t.Append("<rect x='" + N(l.X) + "' y='" + N(l.Y) + "' rx='2' width='" + N(l.Width) + "' height='16' fill='#101418' fill-opacity='.75'/><text x='" + N(l.X + 4) + "' y='" + N(l.Y + 12) + "' font-family='Liberation Sans,Arial' font-size='11' fill='" + ink[(int)l.Ink] + "'>" + l.Text + "</text>");
         void Box(double x, double y, List<string> lines)
         {
             t.Append("<rect x='" + N(x) + "' y='" + N(y) + "' rx='3' width='" + N(lines.Max(l => l.Length) * 6.4 + 16) + "' height='" + N(lines.Count * 17 + 8) + "' fill='#101418' fill-opacity='.88'/>");

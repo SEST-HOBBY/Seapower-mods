@@ -34,6 +34,8 @@ internal static class SpaceView
     private static FieldInfo layerSim, layerRoot, layerLines, layerPanel, layerRevision;
     private static PropertyInfo layerHidden, mirror, scale;
     private static MethodInfo moverOf, letGo, colourOf, colourVersion;
+    private static MethodInfo options, keepOptions;
+    private static FieldInfo wanted; // DCM's own switch "Satellite passes"
     private static object[] meanings; // ours, the enemy's, a warning
 
     internal static void Start(Assembly native) => DcmAttach.When(native, Feature, Install, Stop);
@@ -59,6 +61,9 @@ internal static class SpaceView
             colourOf = WorldScore.M(colours, "Of", typeof(Color), meaning, typeof(Color)); colourVersion = P(colours, "Version", typeof(int)).GetGetMethod(true);
             meanings = new[] { "Ours", "Enemy", "Warning" }.Select(n => Enum.Parse(meaning, n)).ToArray();
         }
+        Type kept = Api.Type(a, "DynamicCampaignMod.Game.Session.ModOptions");
+        options = P(kept, "Current", kept).GetGetMethod(true); wanted = WorldScore.F(kept, "ShowSatellites", typeof(bool)); keepOptions = WorldScore.M(kept, "Save", typeof(void));
+        WorldSpace.BindSight(a);
         attach = WorldScore.M(layerType, "Attach", typeof(void)); detach = WorldScore.M(layerType, "Detach", typeof(void)); refresh = WorldScore.M(layerType, "Refresh", typeof(void));
         frame = WorldScore.M(Api.Type(a, Ui + "CampaignUI"), "Frame", typeof(void));
     }
@@ -93,7 +98,7 @@ internal static class SpaceView
 
     private static object layer, sim;
     private static bool mine, hidden;      // this draws and DCM's layer does not; DCM's switch is off or a battle is on
-    private static Canvas canvas, areas, lines;
+    private static Canvas canvas, areas, lines, words;
     private static Border bar;
 
     internal static void AfterAttach(object __instance)
@@ -146,12 +151,34 @@ internal static class SpaceView
                 ToolUi.Show(canvas, true);
                 mine = true; dirty = true;
             }
+            Begin();
             hidden = (bool)layerHidden.GetValue(layer, null);
             ToolUi.Show(root, !hidden);
             if (hidden) Gone();
             return false;
         }
         catch (Exception ex) { Stop(ex); return true; }
+    }
+
+    // DCM's switch is off until the player finds it among the map's layers. The
+    // satellites are there from the start (owner, 1 January 2027: "passes should be
+    // shown on the map"); turned on once, and what the player does then is kept.
+    private static void Begin()
+    {
+        Read();
+        if (choice.Begun) return;
+        choice.Begun = true;
+        object current = options.Invoke(null, null);
+        if (!(bool)wanted.GetValue(current)) { wanted.SetValue(current, true); keepOptions.Invoke(current, null); }
+        Keep();
+    }
+
+    private static void Read()
+    {
+        if (read) return;
+        read = true;
+        try { if (File.Exists(ChoiceFile)) choice.Take(SpaceViewChoice.Parse(File.ReadAllText(ChoiceFile))); }
+        catch (Exception ex) { Api.LogFailure("GCO satellite view: the saved choices could not be read", ex); }
     }
 
     // The bar and the words under the cursor go with the picture.
@@ -166,10 +193,10 @@ internal static class SpaceView
     private static void Make(Grid root)
     {
         canvas = new Canvas { IsHitTestVisible = false, Name = "SEST_Satellites" };
-        areas = new Canvas { IsHitTestVisible = false }; lines = new Canvas { IsHitTestVisible = false };
-        canvas.Children.Add(areas); canvas.Children.Add(lines);
+        areas = new Canvas { IsHitTestVisible = false }; lines = new Canvas { IsHitTestVisible = false }; words = new Canvas { IsHitTestVisible = false };
+        canvas.Children.Add(areas); canvas.Children.Add(lines); canvas.Children.Add(words);
         root.Children.Add(canvas);
-        areaPaths.Clear(); linePaths.Clear();
+        areaPaths.Clear(); linePaths.Clear(); labels.Clear();
     }
 
     // ---- Every frame ---------------------------------------------------------------------
@@ -238,7 +265,7 @@ internal static class SpaceView
             bool sends = choice.Hours <= 0 && beams.TryGetValue(c.Orbit.Id, out double until) && until > now;
             c.Beam = sends ? SpaceViewRules.Way(c, sight.Crafts, ground ?? (ground = WorldSpace.Receivers(sim)), at) : null;
         }
-        picture = SpaceViewRules.Draw(camera, at, sight.Crafts, sight.Far, choice);
+        picture = SpaceViewRules.Draw(camera, at, sight.Crafts, sight.Far, choice, sight.Scene(sight.Enemy.Concat(sight.Own), o => sight.Own.Any(l => ReferenceEquals(l.Orbit, o))));
         Lay(picture);
         notes?.Refresh();
         cost = clock.Elapsed.TotalSeconds;
@@ -248,6 +275,7 @@ internal static class SpaceView
     // ---- Ink -------------------------------------------------------------------------------
 
     private static readonly List<Noesis.Path> areaPaths = new List<Noesis.Path>(), linePaths = new List<Noesis.Path>();
+    private static readonly List<Border> labels = new List<Border>();
     private static readonly Dictionary<int, SolidColorBrush> inks = new Dictionary<int, SolidColorBrush>();
     private static int inkVersion = int.MinValue;
     private static readonly Color[] usual = { Color.FromArgb(255, 110, 200, 255), Color.FromArgb(255, 255, 106, 88), Color.FromArgb(255, 255, 192, 74) };
@@ -289,6 +317,20 @@ internal static class SpaceView
         n = 0;
         foreach (var s in p.Strokes) { var path = Nth(linePaths, lines, n++); path.Stroke = Ink(s.Ink, s.Alpha); path.StrokeThickness = s.Width; path.Data = Shape(s.Lines, false); ToolUi.Show(path, true); }
         for (; n < linePaths.Count; n++) ToolUi.Show(linePaths[n], false);
+        n = 0;
+        foreach (var l in p.Labels)
+        {
+            if (labels.Count <= n)
+            {
+                var made = new Border { IsHitTestVisible = false, Background = new SolidColorBrush(Color.FromArgb(190, 16, 20, 24)), CornerRadius = new CornerRadius(2f), Padding = new Thickness(4f, 0f, 4f, 1f), Child = new TextBlock { FontSize = 11f } };
+                labels.Add(made); words.Children.Add(made);
+            }
+            var box = labels[n++]; var text = (TextBlock)box.Child;
+            ToolUi.Set(text, l.Text); text.Foreground = Ink(l.Ink, 240);
+            Canvas.SetLeft(box, (float)l.X); Canvas.SetTop(box, (float)l.Y);
+            ToolUi.Show(box, true);
+        }
+        for (; n < labels.Count; n++) ToolUi.Show(labels[n], false);
     }
 
     // ---- Words -------------------------------------------------------------------------------
@@ -328,12 +370,7 @@ internal static class SpaceView
     private static void Build()
     {
         if (!(CampaignView.Instance?.Content is Grid screen) || screen.Children.Count == 0) return;
-        if (!read)
-        {
-            read = true;
-            try { if (File.Exists(ChoiceFile)) choice.Take(SpaceViewChoice.Parse(File.ReadAllText(ChoiceFile))); }
-            catch (Exception ex) { Api.LogFailure("GCO satellite view: the saved choices could not be read", ex); }
-        }
+        Read();
         choice.Hours = 0;
         var made = ToolUi.Parse<Border>(BarXaml);
         head = ToolUi.Find<TextBlock>(made, "Head"); body = ToolUi.Find<TextBlock>(made, "Body"); list = ToolUi.Find<StackPanel>(made, "List"); time = ToolUi.Find<TextBlock>(made, "Time"); ahead = ToolUi.Find<Slider>(made, "Ahead");
@@ -353,6 +390,8 @@ internal static class SpaceView
         Mode(SpaceViewMode.Threats, "Threats only", "Only the enemy's satellites that look at your forces within " + SpaceViewRules.SoonMinutes.ToString("0") + " minutes.");
         Mode(SpaceViewMode.All, "All satellites", "Both sides' satellites. Those that do not come over your forces soon are faint.");
         shows.Children.Add(ToolUi.Toggle("Next looks", "The list of the next looks at the group you chose on the map.", choice.Looks, v => { choice.Looks = v; Chosen(); }));
+        shows.Children.Add(ToolUi.Toggle("Passes", "The strips on the map that the next satellites will see, with the time they come over the group you chose.", choice.Passes, v => { choice.Passes = v; Chosen(); }));
+        shows.Children.Add(ToolUi.Toggle("Ships", "Brackets round the ships our satellites found, and round ours that the enemy's satellites saw, for six hours.", choice.Ships, v => { choice.Ships = v; Chosen(); }));
         void Kind(string text, string tip, bool now, Action<bool> set) => kinds.Children.Add(ToolUi.Toggle(text, tip, now, v => { set(v); Chosen(); }));
         Kind("Cameras", "Camera satellites (diamonds), the lowest. They need daylight and a clear sky.", choice.Camera, v => choice.Camera = v);
         Kind("Radar", "Radar satellites (squares). They look to both sides, by day and night and through cloud.", choice.Radar, v => choice.Radar = v);
@@ -378,6 +417,11 @@ internal static class SpaceView
     private static void Chosen()
     {
         dirty = true; nextSight = 0;
+        Keep();
+    }
+
+    private static void Keep()
+    {
         try { Directory.CreateDirectory(MnoWindow.Folder); File.WriteAllText(ChoiceFile, choice.Encode()); }
         catch (Exception ex) { if (!failedToKeep) { failedToKeep = true; Api.LogFailure("GCO satellite view: the choices stay until the game is closed", ex); } }
     }

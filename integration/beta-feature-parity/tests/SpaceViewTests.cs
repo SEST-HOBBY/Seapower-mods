@@ -23,7 +23,7 @@ static class SpaceViewTests
     {
         string refs = Path.GetFullPath(args[0]);
         AppDomain.CurrentDomain.AssemblyResolve += (s, e) => { string p = Path.Combine(refs, new AssemblyName(e.Name).Name + ".dll"); return File.Exists(p) ? Assembly.LoadFrom(p) : null; };
-        Choices(); Globe(); Picture(); Looks(); Ways(); Text();
+        Choices(); Globe(); Picture(); Scene(); Looks(); Ways(); Text();
         Members(Assembly.LoadFrom(Path.GetFullPath(args[1])));
         Console.WriteLine("Space view: " + checks + " checks passed.");
     }
@@ -34,10 +34,10 @@ static class SpaceViewTests
 
     static void Choices()
     {
-        var c = new SpaceViewChoice { Mode = SpaceViewMode.Threats, Radar = false, Theirs = false, Looks = false, Hours = 5 };
+        var c = new SpaceViewChoice { Mode = SpaceViewMode.Threats, Radar = false, Theirs = false, Looks = false, Ships = false, Begun = true, Hours = 5 };
         var d = SpaceViewChoice.Parse(c.Encode());
-        Check(d.Mode == SpaceViewMode.Threats && !d.Radar && d.Camera && d.Signals && d.Ours && !d.Theirs && !d.Looks && d.Hours == 0, "the choices are kept, the time ahead is not");
-        foreach (string bad in new[] { null, "", "x", "9 1 1 1 1 1 1", "2 1 1 1 1 1", "2 1 1 1 1 1 1 1" }) Check(SpaceViewChoice.Parse(bad).Encode() == new SpaceViewChoice().Encode(), "anything else is the usual choice: " + bad);
+        Check(d.Mode == SpaceViewMode.Threats && !d.Radar && d.Camera && d.Signals && d.Ours && !d.Theirs && !d.Looks && d.Passes && !d.Ships && d.Begun && d.Hours == 0, "the choices are kept, the time ahead is not");
+        foreach (string bad in new[] { null, "", "x", "9 1 1 1 1 1 1", "2 1 1 1 1 1", "2 1 1 1 1 1 1", "2 1 1 1 1 1 1 1 1 1 1" }) Check(SpaceViewChoice.Parse(bad).Encode() == new SpaceViewChoice().Encode(), "anything else is the usual choice: " + bad);
     }
 
     static void Globe()
@@ -141,6 +141,57 @@ static class SpaceViewTests
         Check(SpaceViewRules.Draw(Camera(ea, eo), start, new[] { eye }, none, all).Strokes.Any(s => s.Ink == SpaceInk.Waiting) && !SpaceViewRules.Draw(Camera(ea, eo), start.AddMinutes(9), new[] { eye }, none, all).Strokes.Any(s => s.Ink == SpaceInk.Waiting), "pictures on their way have a ring until they are there");
     }
 
+    // The coming passes, the ships and the launches.
+    static void Scene()
+    {
+        var all = new SpaceViewChoice(); var none = new SpaceFar[0]; var no = new SpaceCraft[0];
+        var crafts = Crafts(false, "China", "Russia").Concat(Crafts(true, "US", "Japan")).ToList();
+        double la = 20.5, lo = 124; var camera = Camera(la, lo, 900);
+        bool Ours(SpaceOrbit o) => crafts.First(c => ReferenceEquals(c.Orbit, o)).Ours;
+        var passes = new List<SpacePass>(); foreach (var c in crafts) SpacePass.Into(passes, c.Orbit, start.AddMinutes(-15), start.AddHours(13));
+        var looks = SpaceViewRules.Over(passes, la, lo, start, start.AddHours(12));
+        SpacePicture Draw(SpaceViewChoice c, IEnumerable<SpaceOver> l, DateTime at) => SpaceViewRules.Draw(camera, at, no, none, c, new SpaceScene { Passes = l, Ours = Ours });
+        Check(looks.Count(l => !Ours(l.Orbit)) > 3, "passes enough");
+        foreach (var l in looks)
+        {
+            var p = Draw(all, new[] { l }, start);
+            Check(p.Areas.Count == 1 && p.Areas[0].Rings.Count == 1 && Inside(p.Areas[0].Rings[0], 800, 450, 60.0 / Nm * 900), l.Orbit.Id + " " + l.At + ": the strip on the map lies over the force it comes over");
+            Check(p.Labels.Count == 1 && p.Labels[0].Text.StartsWith(SpaceViewRules.Clock(l.At, start)) && p.Labels[0].Ink == (Ours(l.Orbit) ? SpaceInk.Ours : SpaceInk.Theirs), "with its time and side");
+        }
+        var many = Draw(all, looks, start);
+        Check(many.Areas.Sum(a => a.Rings.Count) == 2 && many.Labels.Count(l => l.Ink == SpaceInk.Theirs) <= SpaceViewRules.EnemyPasses && many.Labels.Count(l => l.Ink == SpaceInk.Ours) == SpaceViewRules.OwnPasses, "the next ones only");
+        for (int i = 0; i < many.Labels.Count; i++) for (int j = 0; j < i; j++) { SpaceLabel a = many.Labels[i], b = many.Labels[j]; Check(Math.Abs(a.Y - b.Y) >= SpaceLabel.Height || a.X >= b.X + b.Width || b.X >= a.X + a.Width, "words do not lie on words"); }
+        Check(Draw(all, looks, looks[0].At.AddMinutes(3)).Labels.All(l => !l.Text.StartsWith(SpaceViewRules.Clock(looks[0].At, start) + " " )) || looks.Count(l => l.At.Minute == looks[0].At.Minute) > 1, "a look that is over goes");
+        Check(Draw(new SpaceViewChoice { Passes = false }, looks, start).Areas.Count == 0 && Draw(new SpaceViewChoice { Mode = SpaceViewMode.Threats }, looks, start).Labels.All(l => l.Ink == SpaceInk.Theirs), "as the player chose");
+        var crowded = SpaceViewRules.Draw(camera, start, no, none, all, new SpaceScene { Passes = looks, Ours = Ours, Ships = Enumerable.Range(0, 40).Select(i => new SpaceShip { Ours = true, Lat = 14 + i % 8 * 2, Lon = 116 + i / 8 * 4, By = SpaceService.Radar, Seen = start }).ToArray() });
+        Check(crowded.Labels.All(l => crowded.Kept.All(k => l.X >= k[0] + 15 || l.X + l.Width <= k[0] - 15 || l.Y >= k[1] + 15 || l.Y + SpaceLabel.Height <= k[1] - 15) || !l.Text.Contains("enemy") ), "nor on a marked group");
+
+        SpacePicture With(SpaceViewChoice c, SpaceShip s, double h = 0) => SpaceViewRules.Draw(camera, start.AddHours(h), no, none, c, new SpaceScene { Ships = new[] { s } });
+        var found = new SpaceShip { Lat = la, Lon = lo, Ships = 5, By = SpaceService.Camera, Seen = start };
+        Check(With(all, found).Labels.Single().Text == "5 ships, camera 03:00Z" && With(all, found).Strokes.Sum(s => s.Lines.Count) == 4, "ships a camera found");
+        Check(With(all, found, 7).Labels.Count == 0 && With(new SpaceViewChoice { Ships = false }, found).Labels.Count == 0 && With(new SpaceViewChoice { Camera = false }, found).Labels.Count == 0 && With(new SpaceViewChoice { Hours = 2 }, found).Labels.Count == 0, "for six hours, now, and as the player chose");
+        found.By = SpaceService.Signals; Check(With(all, found).Labels.Single().Text == "radiates, signals 03:00Z", "listeners tell of no ships");
+        var seen = new SpaceShip { Ours = true, Lat = la, Lon = lo, By = SpaceService.Radar, Seen = start };
+        Check(With(new SpaceViewChoice { Mode = SpaceViewMode.Threats }, seen).Labels.Single().Text == "seen by enemy radar 03:00Z" && With(all, seen).Labels[0].Ink == SpaceInk.Theirs, "ours the enemy saw");
+
+        var launch = new SpaceScene { Launches = new[] { new SpaceLaunch { Lat = la, Lon = lo, At = start } } };
+        var far = new[] { new SpaceFar { Nation = "US", Ours = true, Satellites = 8, Level = 1 } };
+        Check(SpaceViewRules.Draw(camera, start.AddMinutes(5), no, far, all, launch).Labels.Single().Text == "missile launch 03:00Z" && SpaceViewRules.Draw(camera, start.AddMinutes(50), no, far, all, launch).Labels.Count == 0, "a launch, while it is hot");
+        Check(SpaceViewRules.Draw(camera, start, no, far, all, new SpaceScene { Ships = new SpaceShip[0] }).Labels.Count == 0, "and nothing else by the warning satellites");
+    }
+    static bool Inside(double[] ring, double x, double y, double slack)
+    {
+        bool odd = false; double near = 1e9;
+        for (int i = 0, j = ring.Length - 2; i < ring.Length; j = i, i += 2)
+        {
+            double x0 = ring[i], y0 = ring[i + 1], x1 = ring[j], y1 = ring[j + 1];
+            if (y0 > y != y1 > y && x < (x1 - x0) * (y - y0) / (y1 - y0) + x0) odd = !odd;
+            double n = (x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0), t = n == 0 ? 0 : Math.Max(0, Math.Min(1, ((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / n));
+            near = Math.Min(near, Math.Sqrt(Math.Pow(x0 + t * (x1 - x0) - x, 2) + Math.Pow(y0 + t * (y1 - y0) - y, 2)));
+        }
+        return odd || near <= slack;
+    }
+
     static void Looks()
     {
         // Against the orbit itself, in steps of ten seconds.
@@ -213,7 +264,7 @@ static class SpaceViewTests
     {
         SpaceView.Bind(dcm);
         var me = typeof(SpaceView); var all = BindingFlags.Static | BindingFlags.NonPublic;
-        foreach (string f in new[] { "layerSim", "layerRoot", "layerLines", "layerPanel", "layerRevision", "layerHidden", "mirror", "scale", "moverOf", "letGo", "attach", "detach", "refresh", "frame" })
+        foreach (string f in new[] { "layerSim", "layerRoot", "layerLines", "layerPanel", "layerRevision", "layerHidden", "mirror", "scale", "moverOf", "letGo", "attach", "detach", "refresh", "frame", "options", "wanted", "keepOptions" })
             Check(me.GetField(f, all).GetValue(null) != null, "bound: " + f);
         bool inks = dcm.GetType("DynamicCampaignMod.UI.Kit.ModColours", false) != null; // not before DCM 1.0.6
         foreach (string f in new[] { "colourOf", "colourVersion", "meanings" }) Check((me.GetField(f, all).GetValue(null) != null) == inks, "bound where it is there: " + f);

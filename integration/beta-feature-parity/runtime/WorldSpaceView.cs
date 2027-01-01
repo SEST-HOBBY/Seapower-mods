@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 namespace Sest.RuntimeFixes;
 
@@ -16,6 +17,10 @@ internal sealed class SpaceSight
     internal List<SpaceOver> Enemy = new List<SpaceOver>(), Own = new List<SpaceOver>();
     internal double Delay;                                       // minutes until a picture is with the player
 
+    internal readonly List<SpaceShip> Ships = new List<SpaceShip>();
+    internal readonly List<SpaceLaunch> Launches = new List<SpaceLaunch>();
+    internal SpaceScene Scene(IEnumerable<SpaceOver> passes, Func<SpaceOrbit, bool> ours) => new SpaceScene { Passes = passes, Ours = ours, Ships = Ships, Launches = Launches };
+
     internal SpaceOver Next(SpaceCraft c, DateTime from) => (c.Ours ? Own : Enemy).FirstOrDefault(l => ReferenceEquals(l.Orbit, c.Orbit) && l.At >= from.AddMinutes(-1));
 }
 
@@ -23,6 +28,64 @@ internal static partial class WorldSpace
 {
     private static readonly Dictionary<string, DateTime> waiting = new Dictionary<string, DateTime>();
     private static object sightOf;
+    private static FieldInfo contactCount, contactSource, salvosOf, launchedAt, launchedFrom;
+
+    // Asked for by SpaceView, so that a member missing here leaves the satellites' own work alone.
+    internal static void BindSight(Assembly a)
+    {
+        Type contact = Api.Type(a, Core + "State.Contact"), salvo = Api.Type(a, Core + "State.Salvo");
+        contactCount = WorldScore.F(contact, "Count", typeof(int)); contactSource = WorldScore.F(contact, "Source", typeof(string));
+        salvosOf = WorldScore.F(Api.Type(a, Core + "State.CampaignState"), "Salvos", typeof(List<>).MakeGenericType(salvo));
+        launchedAt = WorldScore.F(salvo, "LaunchedAt", typeof(DateTime)); launchedFrom = WorldScore.F(salvo, "LaunchedFrom", Api.Type(a, Core + "Geo.GeoPoint"));
+    }
+
+    // When the enemy's satellites last saw a group of ours, by its number: written where
+    // their passes are flown (Flown), so it is the look itself and no guess of the map's.
+    private static readonly Dictionary<int, SpaceShip> watched = new Dictionary<int, SpaceShip>();
+    private static object watchedOf;
+
+    private static void Watched(object state, object group, double la, double lo, SpaceService by, DateTime at)
+    {
+        if (!ReferenceEquals(watchedOf, state)) { watchedOf = state; watched.Clear(); }
+        watched[(int)moverId.GetValue(group)] = new SpaceShip { Ours = true, Lat = la, Lon = lo, By = by, Seen = at };
+    }
+
+    private static void Ships(object state, SpaceSight s, string player)
+    {
+        foreach (object c in ((System.Collections.IDictionary)intelContacts.GetValue(intelOf.Invoke(state, new object[] { player }))).Values)
+        {
+            // The last report of it is a satellite's; a later one by radar or aircraft takes its place.
+            if (!(contactSource.GetValue(c) is string source) || !source.StartsWith("satellite ", StringComparison.Ordinal)) continue;
+            var seen = (DateTime)contactSeen.GetValue(c);
+            if (seen > s.Now || (s.Now - seen).TotalHours > SpaceShip.Hours) continue;
+            var q = Point(contactPosition.GetValue(c));
+            var by = source.Contains(NameOf(SpaceService.Camera)) ? SpaceService.Camera : source.Contains(NameOf(SpaceService.Signals)) ? SpaceService.Signals : SpaceService.Radar;
+            s.Ships.Add(new SpaceShip { Lat = q[0], Lon = q[1], Ships = (int)contactCount.GetValue(c), By = by, Seen = seen });
+        }
+        if (!ReferenceEquals(watchedOf, state)) return;
+        foreach (object t in All(taskForces.GetValue(state)))
+            if ((string)moverSide.GetValue(t) == player && watched.TryGetValue((int)moverId.GetValue(t), out var w) && w.Seen <= s.Now && (s.Now - w.Seen).TotalHours <= SpaceShip.Hours)
+            {
+                // Round our group where it is, not where it was seen: that one we know.
+                var q = Point(moverPosition.GetValue(t));
+                s.Ships.Add(new SpaceShip { Ours = true, Lat = q[0], Lon = q[1], By = w.By, Seen = w.Seen });
+            }
+    }
+
+    // Launches of ballistic missiles, the enemy's only while our early warning works.
+    private static void Launched(object state, SpaceSight s, string player)
+    {
+        bool warned = Warned(state, player);
+        foreach (object v in All(salvosOf.GetValue(state)))
+        {
+            bool ours = (string)moverSide.GetValue(v) == player;
+            if (!ours && !warned || !WorldNuclear.IsNuclear(salvoWeapon.GetValue(v) as string)) continue;
+            var at = (DateTime)launchedAt.GetValue(v);
+            if (at > s.Now || (s.Now - at).TotalMinutes > SpaceLaunch.Minutes) continue;
+            var q = Point(launchedFrom.GetValue(v));
+            s.Launches.Add(new SpaceLaunch { Ours = ours, Lat = q[0], Lon = q[1], At = at });
+        }
+    }
 
     internal static DateTime SimNow(object sim) => Now(simState.GetValue(sim));
     internal static bool Shows(object sim) => Running && sim != null && War(simState.GetValue(sim)) != null;
@@ -90,6 +153,7 @@ internal static partial class WorldSpace
             s.Crafts.Add(c);
         }
         Pending(state, w, s, player, sent);
+        if (contactSource != null) { Ships(state, s, player); Launched(state, s, player); }
 
         foreach (string side in new[] { player, enemy })
             foreach (string nation in Nations(state, side))

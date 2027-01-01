@@ -306,6 +306,23 @@ static class WorldSpaceTests
             Check(eyes.Any(p => ReferenceEquals(Get(p, "Orbit"), Get(over, "Orbit")) && (DateTime)Get(p, "Start") <= (DateTime)Get(over, "At") && (DateTime)Get(p, "End") >= (DateTime)Get(over, "At") && (bool)Call(p, "Covers", (double)Get(Get(own1, "Position"), "Lat"), (double)Get(Get(own1, "Position"), "Lon"), 0.0)), "each look is a pass of the campaign's");
         Console.WriteLine("  the map: " + ((ICollection)Get(sight, "Crafts")).Count + " groups, " + ((ICollection)Get(sight, "Enemy")).Count + " enemy looks at " + Get(sight, "Force") + " in 12 hours, read in " + each.ToString("0.0") + " ms; hears: " + Each(Get(sight, "Crafts")).Count(c => (bool)Get(c, "Hears")));
         Check(Each(Get(sight, "Crafts")).All(c => !(bool)Get(c, "Ours") || !(bool)Get(c, "Hears")), "what our own listeners hear comes with the picture, not before");
+        // The ships on the map: those a satellite reported last, and ours under the enemy's passes.
+        Call(ws0, "BindSight", T("Core.Intel.SatelliteOrbits").Assembly);
+        sight = Sight(); var marked = Each(Get(sight, "Ships")).ToList(); var known = Contacts("blue").Values;
+        var fresh = Each(known).Where(c => Get(c, "Source") is string s && s.StartsWith("satellite ") && (Now() - (DateTime)Get(c, "LastSeen")).TotalHours <= 6).ToList();
+        int mineSeen = marked.Count(m => (bool)Get(m, "Ours")), theirsFound = marked.Count - mineSeen;
+        Console.WriteLine("  ships on the map: " + theirsFound + " groups our satellites found, " + mineSeen + " of ours the enemy's saw");
+        Check(theirsFound == fresh.Count && mineSeen > 0, "the map's ships are the reports themselves, no more and no fewer: " + theirsFound + " of " + fresh.Count + ", " + mineSeen);
+        Check(marked.Where(m => !(bool)Get(m, "Ours")).All(m => fresh.Any(c => (double)Get(Get(c, "Position"), "Lat") == (double)Get(m, "Lat") && (DateTime)Get(c, "LastSeen") == (DateTime)Get(m, "Seen") && (int)Get(c, "Count") == (int)Get(m, "Ships") && ((string)Get(c, "Source")).Contains(Get(m, "By") + " satellites"))), "where and when they were seen, and by which satellites");
+        Check(marked.Where(m => (bool)Get(m, "Ours")).All(m => Each(Get(state, "TaskForces")).Any(f => (string)Get(f, "SideId") == "blue" && (double)Get(Get(f, "Position"), "Lat") == (double)Get(m, "Lat"))), "ours stand where they are");
+        Check(((ICollection)Get(sight, "Launches")).Count == 0, "no launch, nothing from the warning satellites");
+        foreach (bool heavy in new[] { true, false })
+        {
+            object salvo = Activator.CreateInstance(T("Core.State.Salvo"), true); var salvos = (IList)Get(state, "Salvos");
+            Set(salvo, "SideId", "red"); Set(salvo, "Weapon", heavy ? ((IDictionary)R("NuclearWeaponsData").GetField("Weapons", All).GetValue(null)).Keys.Cast<string>().First() : "test_cruise"); Set(salvo, "LaunchedAt", Now().AddMinutes(-5)); Set(salvo, "LaunchedFrom", Get(Hostile(), "Position"));
+            salvos.Add(salvo); object hot = Sight(); salvos.Remove(salvo);
+            Check(((ICollection)Get(hot, "Launches")).Count == (heavy ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile");
+        }
         int pending = 0, arrived = 0, loose = 0;
         for (int i = 0; i < 36; i++)
         {

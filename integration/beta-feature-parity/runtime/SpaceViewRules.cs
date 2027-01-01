@@ -27,19 +27,20 @@ internal sealed class SpaceViewChoice
 {
     internal const double HoursMost = 12;
     internal SpaceViewMode Mode = SpaceViewMode.All;
-    internal bool Radar = true, Camera = true, Signals = true, Ours = true, Theirs = true, Looks = true; // Looks: the list of the next looks
+    internal bool Radar = true, Camera = true, Signals = true, Ours = true, Theirs = true, Looks = true, Passes = true, Ships = true; // Looks: the list of the next looks; Passes: the same on the map
+    internal bool Begun; // the map's own switch "Satellite passes" was turned on once; from then on it is the player's
     internal double Hours; // how far ahead the map looks. Not kept.
 
     internal bool Shows(SpaceService s) => s == SpaceService.Radar ? Radar : s == SpaceService.Camera ? Camera : s != SpaceService.Signals || Signals;
-    internal void Take(SpaceViewChoice c) { Mode = c.Mode; Radar = c.Radar; Camera = c.Camera; Signals = c.Signals; Ours = c.Ours; Theirs = c.Theirs; Looks = c.Looks; }
-    internal string Encode() => string.Join(" ", (int)Mode, Radar ? 1 : 0, Camera ? 1 : 0, Signals ? 1 : 0, Ours ? 1 : 0, Theirs ? 1 : 0, Looks ? 1 : 0);
+    internal void Take(SpaceViewChoice c) { Mode = c.Mode; Radar = c.Radar; Camera = c.Camera; Signals = c.Signals; Ours = c.Ours; Theirs = c.Theirs; Looks = c.Looks; Passes = c.Passes; Ships = c.Ships; Begun = c.Begun; }
+    internal string Encode() => string.Join(" ", (int)Mode, Radar ? 1 : 0, Camera ? 1 : 0, Signals ? 1 : 0, Ours ? 1 : 0, Theirs ? 1 : 0, Looks ? 1 : 0, Passes ? 1 : 0, Ships ? 1 : 0, Begun ? 1 : 0);
     internal static SpaceViewChoice Parse(string text)
     {
         var c = new SpaceViewChoice();
         var p = (text ?? "").Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-        if (p.Length != 7 || p.Any(x => x.Length != 1 || x[0] < '0' || x[0] > '2')) return c;
+        if (p.Length != 10 || p.Any(x => x.Length != 1 || x[0] < '0' || x[0] > '2')) return c;
         c.Mode = (SpaceViewMode)(p[0][0] - '0');
-        c.Radar = p[1] == "1"; c.Camera = p[2] == "1"; c.Signals = p[3] == "1"; c.Ours = p[4] == "1"; c.Theirs = p[5] == "1"; c.Looks = p[6] == "1";
+        c.Radar = p[1] == "1"; c.Camera = p[2] == "1"; c.Signals = p[3] == "1"; c.Ours = p[4] == "1"; c.Theirs = p[5] == "1"; c.Looks = p[6] == "1"; c.Passes = p[7] == "1"; c.Ships = p[8] == "1"; c.Begun = p[9] == "1";
         return c;
     }
 }
@@ -113,6 +114,39 @@ internal sealed class SpaceFar
     internal double Level;
 }
 
+// Ships and satellites: a group a satellite of ours found and where it was then,
+// or a group of ours the enemy's satellites saw. On the map until something
+// else reports it, Hours at most.
+internal sealed class SpaceShip
+{
+    internal const double Hours = 6;
+    internal bool Ours;             // ours, seen by the enemy's; else the enemy's, found by ours
+    internal double Lat, Lon;
+    internal int Ships;             // 0: not known
+    internal SpaceService By;
+    internal DateTime Seen;
+}
+
+// A ballistic missile on its way, as the warning satellites see it: the heat of
+// its launch. They see nothing else, and no ships.
+internal sealed class SpaceLaunch
+{
+    internal const double Minutes = 45;
+    internal bool Ours;
+    internal double Lat, Lon;
+    internal DateTime At;
+}
+
+// What the map shows besides the satellites themselves.
+internal sealed class SpaceScene
+{
+    internal IEnumerable<SpaceOver> Passes = new SpaceOver[0]; // the coming looks at the chosen force, both sides'
+    internal Func<SpaceOrbit, bool> Ours = o => false;
+    internal IEnumerable<SpaceShip> Ships = new SpaceShip[0];
+    internal IEnumerable<SpaceLaunch> Launches = new SpaceLaunch[0];
+}
+
+internal sealed class SpaceLabel { internal SpaceInk Ink; internal double X, Y; internal string Text; internal double Width => Text.Length * 6.2 + 8; internal const double Height = 16; }
 internal sealed class SpaceStroke { internal SpaceInk Ink; internal int Alpha; internal float Width; internal readonly List<double[]> Lines = new List<double[]>(); }
 internal sealed class SpaceArea { internal SpaceInk Ink; internal int Alpha; internal readonly List<double[]> Rings = new List<double[]>(); }
 internal sealed class SpaceMark { internal SpaceCraft Craft; internal SpaceFar Far; internal double X, Y; }
@@ -122,6 +156,19 @@ internal sealed class SpacePicture
     internal readonly List<SpaceStroke> Strokes = new List<SpaceStroke>();
     internal readonly List<SpaceArea> Areas = new List<SpaceArea>();
     internal readonly List<SpaceMark> Marks = new List<SpaceMark>();
+    internal readonly List<SpaceLabel> Labels = new List<SpaceLabel>(); // X, Y: the upper left corner
+
+    // Words never lie on other words or on a marked group: the later ones stay away.
+    internal readonly List<double[]> Kept = new List<double[]>(); // the middles of the marked groups
+    internal const double Bracket = 15;
+    internal bool Label(SpaceInk ink, double x, double y, string text)
+    {
+        var l = new SpaceLabel { Ink = ink, X = x, Y = y, Text = text };
+        if (Labels.Any(k => k.X < l.X + l.Width + 2 && l.X < k.X + k.Width + 2 && Math.Abs(k.Y - l.Y) < SpaceLabel.Height + 2) ||
+            Kept.Any(k => l.X < k[0] + Bracket && k[0] - Bracket < l.X + l.Width && l.Y < k[1] + Bracket && k[1] - Bracket < l.Y + SpaceLabel.Height)) return false;
+        Labels.Add(l);
+        return true;
+    }
 
     // Few kinds of ink, so that the map has few things to draw: opacity in steps of Step.
     internal const int Step = 24;
@@ -165,12 +212,17 @@ internal static class SpaceViewRules
     }
 
     // The next group is drawn so that the map's own symbols can be read through it.
-    internal static SpacePicture Draw(SpaceCamera camera, DateTime at, IEnumerable<SpaceCraft> crafts, IEnumerable<SpaceFar> far, SpaceViewChoice choice)
+    internal static SpacePicture Draw(SpaceCamera camera, DateTime at, IEnumerable<SpaceCraft> crafts, IEnumerable<SpaceFar> far, SpaceViewChoice choice, SpaceScene scene = null)
     {
         var p = new SpacePicture();
         if (choice.Mode == SpaceViewMode.Off) return p;
         // A cone over the whole screen says nothing: cones go as the map is zoomed in.
         double wide = Math.Min(camera.Width, camera.Height) / Math.Max(1e-9, camera.Scale) * Nm, cones = Math.Max(0, Math.Min(1, (wide - 500) / 900));
+        if (scene != null)
+        {
+            if (choice.Ships && choice.Hours <= 0) foreach (var s in scene.Ships.OrderByDescending(s => s.Seen)) Ship(p, camera, at, s, choice);
+            if (choice.Passes) Passes(p, camera, at, scene, choice);
+        }
         foreach (var c in crafts)
         {
             if (!choice.Shows(c.Orbit.Service) || !(c.Ours ? choice.Ours : choice.Theirs)) continue;
@@ -179,7 +231,92 @@ internal static class SpaceViewRules
         }
         if (choice.Mode == SpaceViewMode.All && choice.Hours <= 0)
             foreach (var f in far) if (f.Ours ? choice.Ours : choice.Theirs) Far(p, camera, at, f);
+        if (scene != null && choice.Hours <= 0) Launches(p, camera, at, scene.Launches, choice);
         return p;
+    }
+
+    // ---- The coming passes, on the ground ----------------------------------------------
+
+    internal const int EnemyPasses = 3, OwnPasses = 1;
+    private const double PassDeg = 11;
+
+    // The strips of the next looks at the chosen force, as wide as they see, with
+    // the time. The next is strong and filled, the later ones are fainter outlines.
+    private static void Passes(SpacePicture p, SpaceCamera camera, DateTime at, SpaceScene scene, SpaceViewChoice choice)
+    {
+        int[] drawn = { 0, 0 };
+        foreach (var l in scene.Passes.OrderBy(l => l.At))
+        {
+            var o = l.Orbit; bool ours = scene.Ours(o);
+            if (l.At < at.AddMinutes(-2) || !choice.Shows(o.Service) || !(ours ? choice.Ours : choice.Theirs) || ours && choice.Mode == SpaceViewMode.Threats) continue;
+            int nth = drawn[ours ? 1 : 0]++;
+            if (nth >= (ours ? OwnPasses : EnemyPasses)) continue;
+            var ink = ours ? SpaceInk.Ours : SpaceInk.Theirs;
+            double strength = nth == 0 ? 1 : nth == 1 ? 0.7 : 0.5, half = o.SwathNm / 2 / Nm, secondsPerDeg = o.Minutes * 60 / 360;
+            SpaceVector Ground(double d, double side)
+            {
+                DateTime t = l.At.AddSeconds(d * secondsPerDeg);
+                var up = Place(o, t, 1); var next = Place(o, t.AddSeconds(20), 1);
+                var along = (next + up * -next.Dot(up)).Unit();
+                return (up + up.Cross(along) * Math.Tan(side)).Unit();
+            }
+            var ring = new List<double>(); bool whole = true;
+            void Edge(double d, double side) { whole &= camera.Project(Ground(d, side), out double x, out double y); ring.Add(x); ring.Add(y); }
+            for (double d = -PassDeg; d <= PassDeg; d += StepDeg) Edge(d, half);
+            for (double d = PassDeg; d >= -PassDeg; d -= StepDeg) Edge(d, -half);
+            if (whole && nth == 0) p.Area(ink, 0.09, ring); // one over the other, they would hide the map
+            foreach (double side in new[] { -half, half }) Arc(p, camera, ink, 0.6 * strength, 1f, d => Ground(d, side), -PassDeg, PassDeg);
+            // An arrow head: the way it flies.
+            if (camera.Project(Ground(PassDeg, 0), out double ax, out double ay) & camera.Project(Ground(PassDeg - 1.2, 0.014), out double bx, out double by) & camera.Project(Ground(PassDeg - 1.2, -0.014), out double cx, out double cy))
+                p.Line(ink, 0.9 * strength, 1.6f, new List<double> { bx, by, ax, ay, cx, cy });
+            // The time stands where there is room for it, off the force itself.
+            string text = Clock(l.At, at) + " " + Name(o.Service).Replace(" satellites", "");
+            foreach (double d in new[] { -PassDeg * 0.75, PassDeg * 0.75, -PassDeg * 0.45, PassDeg * 0.45 })
+                if (camera.Project(Ground(d, 0), out double x, out double y) && x > 0 && y > 0 && x < camera.Width && y < camera.Height && p.Label(ink, x - text.Length * 3.1, y - 8, text)) break;
+        }
+    }
+
+    // ---- Ships -----------------------------------------------------------------------
+
+    // Brackets round the place, and by which satellites and when.
+    private static void Ship(SpacePicture p, SpaceCamera camera, DateTime at, SpaceShip s, SpaceViewChoice choice)
+    {
+        double hours = (at - s.Seen).TotalHours;
+        if (hours < -0.02 || hours > SpaceShip.Hours || !choice.Shows(s.By) || !(s.Ours ? choice.Theirs : choice.Ours) || !s.Ours && choice.Mode == SpaceViewMode.Threats) return;
+        if (!camera.Project(SpaceVector.At(s.Lat, s.Lon), out double x, out double y) || x < 0 || y < 0 || x > camera.Width || y > camera.Height) return;
+        var ink = s.Ours ? SpaceInk.Theirs : SpaceInk.Ours; // whose satellites
+        double alpha = 1 - 0.6 * Math.Max(0, hours) / SpaceShip.Hours;
+        const double R = SpacePicture.Bracket, L = 5;
+        p.Kept.Add(new[] { x, y });
+        foreach (int i in new[] { -1, 1 }) foreach (int j in new[] { -1, 1 })
+            p.Line(ink, alpha, 1.8f, new List<double> { x + i * (R - L), y + j * R, x + i * R, y + j * R, x + i * R, y + j * (R - L) });
+        { string text = Words(s, at); p.Label(ink, x - text.Length * 3.1 - 4, y + R + 3, text); } // under it: names stand beside the map's symbols
+    }
+
+    internal static string Words(SpaceShip s, DateTime now)
+    {
+        string by = Name(s.By).Replace(" satellites", ""), when = Clock(s.Seen, now);
+        if (s.Ours) return (s.By == SpaceService.Signals ? "heard by enemy " : "seen by enemy ") + by + " " + when;
+        // Listeners hear a radar. What carries it they do not see.
+        if (s.By == SpaceService.Signals) return "radiates, signals " + when;
+        return (s.Ships <= 0 ? "ships" : s.Ships == 1 ? "1 ship" : s.Ships + " ships") + ", " + by + " " + when;
+    }
+
+    // ---- Launches ----------------------------------------------------------------------
+
+    // All a warning satellite shows: the place of a launch, and the satellite that saw it.
+    private static void Launches(SpacePicture p, SpaceCamera camera, DateTime at, IEnumerable<SpaceLaunch> launches, SpaceViewChoice choice)
+    {
+        foreach (var l in launches.OrderByDescending(l => l.At))
+        {
+            double minutes = (at - l.At).TotalMinutes;
+            if (minutes < 0 || minutes > SpaceLaunch.Minutes || l.Ours && choice.Mode == SpaceViewMode.Threats || !camera.Project(SpaceVector.At(l.Lat, l.Lon), out double x, out double y)) continue;
+            p.Line(SpaceInk.Waiting, 1, 2f, Round(x, y, 7));
+            p.Line(SpaceInk.Waiting, 0.6, 1.3f, Round(x, y, 14));
+            p.Label(SpaceInk.Waiting, x + 18, y - 8, (l.Ours ? "our launch " : "missile launch ") + Clock(l.At, at));
+            var eye = p.Marks.Where(m => m.Far != null && m.Far.Ours).OrderBy(m => (m.X - x) * (m.X - x) + (m.Y - y) * (m.Y - y)).FirstOrDefault();
+            if (eye != null) p.Line(SpaceInk.Waiting, 0.6, 1.3f, new List<double> { eye.X, eye.Y, x, y });
+        }
     }
 
     private static void Craft(SpacePicture p, SpaceCamera camera, DateTime at, SpaceCraft c, double cones)
@@ -421,7 +558,7 @@ internal static class SpaceViewRules
 
     private static readonly Dictionary<string, string> names = new Dictionary<string, string>(StringComparer.Ordinal) { ["US"] = "United States", ["UK"] = "United Kingdom" };
     internal static string Words(SpaceFar f) =>
-        (f.Ours ? "Our" : "Enemy") + " missile warning satellites\n" + (names.TryGetValue(f.Nation, out string name) ? name : f.Nation) + ", " + f.Satellites + ", service " + SpaceWar.Words(f.Level) + "\nfar out: no missile reaches them\nthey do not find ships; their place here is only a picture";
+        (f.Ours ? "Our" : "Enemy") + " missile warning satellites\n" + (names.TryGetValue(f.Nation, out string name) ? name : f.Nation) + ", " + f.Satellites + ", service " + SpaceWar.Words(f.Level) + "\nthey see the heat of missile launches, not ships\nfar out: no missile reaches them; their place here is only a picture";
 
     internal static string Clock(DateTime at, DateTime now) => at.ToString("HH:mm", CultureInfo.InvariantCulture) + "Z" + (at.Date > now.Date ? " +" + (at.Date - now.Date).TotalDays.ToString("0") + "d" : "");
     internal static string Ahead(double hours, DateTime at) => (hours <= 0 ? "Now" : "+" + hours.ToString("0.##", CultureInfo.InvariantCulture) + " h") + "  " + at.ToString("HH:mm", CultureInfo.InvariantCulture) + "Z";

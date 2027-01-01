@@ -1260,7 +1260,8 @@ finds ships.
 - **Whose lines they were.** `UI.Map.SatelliteLayer` of DCM draws the flat tracks;
   `WorldSpace.cs` only says which passes. In a campaign with MNO's satellites
   `SpaceView.cs` now draws in that layer's place. DCM's switch "Satellite passes" (the
-  map's Intel layers, off at first) turns it on and off.
+  map's Intel layers, off at first) turns it on and off; `SpaceView` turns it on once,
+  the first time, and then leaves it to the player.
 - **No model of a globe.** The campaign map is the Earth in an orthographic
   projection, so a point at any height has an exact place on the screen
   (`SpaceCamera.Project`) and is hidden when the Earth is in front of it. The view
@@ -1273,6 +1274,18 @@ finds ships.
   night or heavy cloud has a broken edge. An enemy signals group brightens over a force
   of ours that radiates. An amber ring means pictures are on their way; when they
   arrive, the way to a working ground station shows for three seconds.
+- **The coming passes** (the owner, 1 Jan 2027: "passes should be shown on the map"): the
+  strips the next three enemy looks and our next one will see, with the time over the
+  chosen group. The next of each side is filled, the later ones are outlines. They are
+  the looks of the panel, so of `day.Passes`.
+- **Ships** ("the ship should show for some satellites"): blue brackets round a group
+  whose last report is a satellite's (contact source, place, time and count as they
+  stand), with the ships for a camera or radar and only "radiates" for a listener. Red
+  brackets round a group of ours that an enemy pass saw, written where the pass is flown
+  (`WorldSpace.Flown`). Six hours each.
+- **Launches:** all a warning satellite shows. An amber mark where a ballistic missile of
+  the campaign was launched, for 45 minutes; the enemy's only while our early warning
+  works (`WorldSpace.Warned`). No cruise missiles, no ships.
 - **Not drawn as finding ships:** the far satellites. The rules have a number for them
   and no place, and the words under the cursor say so.
 - **The bar** at the lower left: off, threats only or all; cameras, radar, signals;
