@@ -9,7 +9,7 @@ runtime what to change in memory, for this pack's campaigns only:
     would not be painted in them (working dress, flight kit, an older
     uniform); 1 more stand(s) in until a navy has a better one, since no
     navy loses its last portrait.
-  * 55 more are left out in the navies shown by photographs, so that a
+  * 58 more are left out in the navies shown by photographs, so that a
     navy's officers are all photographs or all paintings.
   * 27 traits and 1 navy name(s) have new words for a 2028 war. What
     each trait does is DCM's and is unchanged.
@@ -22,7 +22,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-70 painted portraits for 10 navies, 20 of them of women: SocRefleX27 /
+56 painted portraits for 8 navies, 16 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's
@@ -822,6 +822,12 @@ name and face go together.
       (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
       https://commons.wikimedia.org/wiki/File:Indo-Pacific_2022-_A_Commonality_of_Purpose_(7191952).jpg,
       cropped and scaled to 384 x 480.
+  mno_indian_04.png: photograph of Sanjay Mahindru, Indian Navy by Mass
+      Communication Specialist 2nd Class Molly Crawford, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:220711-N-MH811-1082_-_USS_Illinois_Hosts_Distinguished_Visitors.jpg,
+      cropped and scaled to 384 x 480.
   mno_spanish_01.png: photograph of Antonio Piñeiro Sánchez, Spanish
       Navy by US Embassy Madrid, Public domain (US government work)
       (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
@@ -838,6 +844,18 @@ name and face go together.
       U.S. Navy, Public domain (US government work)
       (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
       https://commons.wikimedia.org/wiki/File:CNO_Strengthens_Partnerships_at_14th_Trans-Regional_Seapower_Symposium_(8689083).jpg,
+      cropped and scaled to 384 x 480.
+  mno_spanish_04.png: photograph of Manuel de la Puente Mora-Figueroa,
+      Spanish Navy by Mass Communication Specialist 1st Class Justin
+      Stumberg, U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Shawn_Duane_and_Manuel_de_la_Puente_170516-N-XT273-079_(34655592666).jpg,
+      cropped and scaled to 384 x 480.
+  mno_spanish_05.png: photograph of Ignacio Paz-García, Spanish Navy by
+      Mass Communication Specialist 2nd Class Daemon Pellegran, U.S.
+      Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:AMFS_2026_cultural_gift_exchange_with_Spanish_Navy_(9824562).jpg,
       cropped and scaled to 384 x 480.
   mno_iranian_01.png: photograph of Hossein Khanzadi, Islamic Republic
       of Iran Navy by Masoud Shahrestani, CC BY 4.0
@@ -886,6 +904,45 @@ name and face go together.
       Addysyn Tobar, U.S. Marine Corps, Public domain (US government
       work) (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
       https://commons.wikimedia.org/wiki/File:AMFS_2025_Bilateral_Engagement_(9132629).jpg,
+      cropped and scaled to 384 x 480.
+  mno_indonesian_01.png: photograph of Slamet Soebijanto, Indonesian
+      Navy by Chief Photographer's Mate Johnny Bivera, U.S. Navy, Public
+      domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:US_Navy_060616-N-2383B-094_Chief_of_Naval_Operations_(CNO)_Adm._Mike_Mullen_and_Chief_of_Navy_Staff,_Indonesian_Navy_Adm._Slamet_Soebijanto_exchange_command_plaques.jpg,
+      cropped and scaled to 384 x 480.
+  mno_indonesian_02.png: photograph of Soeparno, Indonesian Navy by Mass
+      Communication Specialist 2nd Class Shannon Eve Renfroe, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:US_Navy_110720-N-FC670-115_dm._Soeparno,_right,_Chief_of_Naval_Staff,_Indonesian_navy,_inspects_the_troops_during_a_welcoming_ceremony.jpg,
+      cropped and scaled to 384 x 480.
+  mno_indonesian_03.png: photograph of Marsetio, Indonesian Navy by Mass
+      Communication Specialist Kenneth R. Hendrix, U.S. Navy, CC BY-SA
+      2.0 (https://creativecommons.org/licenses/by-sa/2.0/). From
+      https://commons.wikimedia.org/wiki/File:120514-N-CZ945-394.jpg,
+      cropped and scaled to 384 x 480.
+  mno_indonesian_04.png: photograph of Ade Supandi, Indonesian Navy by
+      Mass Communication Specialist 1st Class Nathan Laird, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Ade_Supandi_in_2016.jpg,
+      cropped and scaled to 384 x 480.
+  mno_turkish_01.png: photograph of Metin Ataç, Turkish Navy by Tiffini
+      Vanderwyst (Jones), Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Admiral_Metin_Ata%C3%A7_(cropped).jpg,
+      cropped and scaled to 384 x 480.
+  mno_turkish_02.png: photograph of Murat Bilgel, Turkish Navy by
+      Official Navy Page from USA, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Emin_Murat_Bilgel_(kesilmi%C5%9F).jpg,
+      cropped and scaled to 384 x 480.
+  mno_turkish_03.png: photograph of Aydın Şirin, Turkish Navy by Mass
+      Communication Specialist 2nd Class Shamira Purifoy, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Rob_Garside,_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_(22276071158).jpg,
       cropped and scaled to 384 x 480.
 
 The photographs show real officers, used only as likenesses. A

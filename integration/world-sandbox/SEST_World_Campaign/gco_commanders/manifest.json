@@ -430,6 +430,24 @@
     "sha256": "e49691287677133aff413abf263aa710bfce6cff227c9bd284764c9c60e55824",
     "why": "a painting, in a navy shown by photographs",
     "fallback": true
+   },
+   {
+    "file": "turkish_01.png",
+    "sha256": "f3c3e208d95c457383dd0e01f096cdadcb54f319ec4d7090a4f2ae34df2bde2a",
+    "why": "a painting, in a navy shown by photographs",
+    "fallback": true
+   },
+   {
+    "file": "turkish_02.png",
+    "sha256": "daaa06e56811967a24424a51e5b6322f34ac647ffb38380f9692f0a37ec1ee22",
+    "why": "a painting, in a navy shown by photographs",
+    "fallback": true
+   },
+   {
+    "file": "indonesian_01.png",
+    "sha256": "026ce0f46c9e3ce10c13d382150844e151fea1f970fbae470945bb4daf5cbab0",
+    "why": "a painting, in a navy shown by photographs",
+    "fallback": true
    }
   ]
  },
@@ -2947,6 +2965,24 @@
    "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Indo-Pacific_2022-_A_Commonality_of_Purpose_%287191952%29.jpg/1920px-Indo-Pacific_2022-_A_Commonality_of_Purpose_%287191952%29.jpg"
   },
   {
+   "file": "mno_indian_04.png",
+   "navy": "indian",
+   "from": 2022,
+   "kind": "photograph",
+   "subject": "Sanjay Mahindru, Indian Navy",
+   "credit": "Mass Communication Specialist 2nd Class Molly Crawford, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:220711-N-MH811-1082_-_USS_Illinois_Hosts_Distinguished_Visitors.jpg",
+   "sourceSha256": "0459a96b028a1d67f5653dcb867db5fd0d0a9c3d3c1a4b768c5f01ad90094d9d",
+   "crop": [
+    2520,
+    464,
+    1036,
+    1295
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/220711-N-MH811-1082_-_USS_Illinois_Hosts_Distinguished_Visitors.jpg/3840px-220711-N-MH811-1082_-_USS_Illinois_Hosts_Distinguished_Visitors.jpg"
+  },
+  {
    "file": "mno_spanish_01.png",
    "navy": "spanish",
    "from": 2025,
@@ -2998,6 +3034,42 @@
     1375
    ],
    "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/CNO_Strengthens_Partnerships_at_14th_Trans-Regional_Seapower_Symposium_%288689083%29.jpg/3840px-CNO_Strengthens_Partnerships_at_14th_Trans-Regional_Seapower_Symposium_%288689083%29.jpg"
+  },
+  {
+   "file": "mno_spanish_04.png",
+   "navy": "spanish",
+   "from": 2017,
+   "kind": "photograph",
+   "subject": "Manuel de la Puente Mora-Figueroa, Spanish Navy",
+   "credit": "Mass Communication Specialist 1st Class Justin Stumberg, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Shawn_Duane_and_Manuel_de_la_Puente_170516-N-XT273-079_(34655592666).jpg",
+   "sourceSha256": "dc5f5cb3d59f24210f93473097d43da40ea2883403fc23d47366b77cef84e5cf",
+   "crop": [
+    2320,
+    100,
+    1160,
+    1450
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Shawn_Duane_and_Manuel_de_la_Puente_170516-N-XT273-079_%2834655592666%29.jpg/3840px-Shawn_Duane_and_Manuel_de_la_Puente_170516-N-XT273-079_%2834655592666%29.jpg"
+  },
+  {
+   "file": "mno_spanish_05.png",
+   "navy": "spanish",
+   "from": 2026,
+   "kind": "photograph",
+   "subject": "Ignacio Paz-García, Spanish Navy",
+   "credit": "Mass Communication Specialist 2nd Class Daemon Pellegran, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:AMFS_2026_cultural_gift_exchange_with_Spanish_Navy_(9824562).jpg",
+   "sourceSha256": "53b596b788f602dac55b1663352ef6f4666f28f6abda4651fd13a4cac2be4718",
+   "crop": [
+    480,
+    290,
+    880,
+    1100
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/AMFS_2026_cultural_gift_exchange_with_Spanish_Navy_%289824562%29.jpg/3840px-AMFS_2026_cultural_gift_exchange_with_Spanish_Navy_%289824562%29.jpg"
   },
   {
    "file": "mno_iranian_01.png",
@@ -3158,99 +3230,127 @@
    "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/AMFS_2025_Bilateral_Engagement_%289132629%29.jpg/3840px-AMFS_2025_Bilateral_Engagement_%289132629%29.jpg"
   },
   {
-   "file": "mno_indonesian_01.jpg",
+   "file": "mno_indonesian_01.png",
    "navy": "indonesian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "tha indo paki.jpeg",
-   "sourceSha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434",
+   "from": 2006,
+   "kind": "photograph",
+   "subject": "Slamet Soebijanto, Indonesian Navy",
+   "credit": "Chief Photographer's Mate Johnny Bivera, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:US_Navy_060616-N-2383B-094_Chief_of_Naval_Operations_(CNO)_Adm._Mike_Mullen_and_Chief_of_Navy_Staff,_Indonesian_Navy_Adm._Slamet_Soebijanto_exchange_command_plaques.jpg",
+   "sourceSha256": "bdf0c3c23c59dc93d561ded961409cb7400cc3e40547880c4b10cffa7b973db9",
    "crop": [
-    18,
-    523,
-    364,
-    455
+    1170,
+    259,
+    592,
+    740
    ],
-   "edited": "royal crown painted out of the cap badge"
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/US_Navy_060616-N-2383B-094_Chief_of_Naval_Operations_%28CNO%29_Adm._Mike_Mullen_and_Chief_of_Navy_Staff%2C_Indonesian_Navy_Adm._Slamet_Soebijanto_exchange_command_plaques.jpg/1920px-thumbnail.jpg"
   },
   {
-   "file": "mno_indonesian_02.jpg",
+   "file": "mno_indonesian_02.png",
    "navy": "indonesian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "tha indo paki.jpeg",
-   "sourceSha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434",
+   "from": 2011,
+   "kind": "photograph",
+   "subject": "Soeparno, Indonesian Navy",
+   "credit": "Mass Communication Specialist 2nd Class Shannon Eve Renfroe, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:US_Navy_110720-N-FC670-115_dm._Soeparno,_right,_Chief_of_Naval_Staff,_Indonesian_navy,_inspects_the_troops_during_a_welcoming_ceremony.jpg",
+   "sourceSha256": "3b79633423091d7c2b1b4e7d1b7b2807610e766dc2e90c3dd94911675fac6b4d",
    "crop": [
-    405,
-    523,
-    364,
-    455
+    706,
+    290,
+    464,
+    580
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/US_Navy_110720-N-FC670-115_dm._Soeparno%2C_right%2C_Chief_of_Naval_Staff%2C_Indonesian_navy%2C_inspects_the_troops_during_a_welcoming_ceremony.jpg/1920px-US_Navy_110720-N-FC670-115_dm._Soeparno%2C_right%2C_Chief_of_Naval_Staff%2C_Indonesian_navy%2C_inspects_the_troops_during_a_welcoming_ceremony.jpg"
+  },
+  {
+   "file": "mno_indonesian_03.png",
+   "navy": "indonesian",
+   "from": 2012,
+   "kind": "photograph",
+   "subject": "Marsetio, Indonesian Navy",
+   "credit": "Mass Communication Specialist Kenneth R. Hendrix, U.S. Navy",
+   "licence": "CC BY-SA 2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:120514-N-CZ945-394.jpg",
+   "sourceSha256": "f4fdfb24dad5124f4ecf4926f24bdcdf9922f926612223530de509ec1ad6a252",
+   "crop": [
+    1096,
+    275,
+    516,
+    645
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/120514-N-CZ945-394.jpg/1920px-120514-N-CZ945-394.jpg"
+  },
+  {
+   "file": "mno_indonesian_04.png",
+   "navy": "indonesian",
+   "from": 2016,
+   "kind": "photograph",
+   "subject": "Ade Supandi, Indonesian Navy",
+   "credit": "Mass Communication Specialist 1st Class Nathan Laird, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Ade_Supandi_in_2016.jpg",
+   "sourceSha256": "bb7c5860d117a0a20f08b44eb7a09a6d3b4163b6e2b5a935be211bf9d590353c",
+   "crop": [
+    75,
+    0,
+    920,
+    1150
    ]
   },
   {
-   "file": "mno_indonesian_03.jpg",
-   "navy": "indonesian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "tha indo paki.jpeg",
-   "sourceSha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434",
+   "file": "mno_turkish_01.png",
+   "navy": "turkish",
+   "from": 2009,
+   "kind": "photograph",
+   "subject": "Metin Ataç, Turkish Navy",
+   "credit": "Tiffini Vanderwyst (Jones)",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Admiral_Metin_Ata%C3%A7_(cropped).jpg",
+   "sourceSha256": "40d825ee9e03408f3e49c280601f55315b1dae35108c81ff7cf23f1f5765418d",
    "crop": [
-    791,
-    523,
-    364,
-    455
+    37,
+    0,
+    640,
+    800
    ]
   },
   {
-   "file": "mno_indonesian_04.jpg",
-   "navy": "indonesian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "tha indo paki.jpeg",
-   "sourceSha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434",
+   "file": "mno_turkish_02.png",
+   "navy": "turkish",
+   "from": 2012,
+   "kind": "photograph",
+   "subject": "Murat Bilgel, Turkish Navy",
+   "credit": "Official Navy Page from USA",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Emin_Murat_Bilgel_(kesilmi%C5%9F).jpg",
+   "sourceSha256": "70e114e0d05e563b917e53bf8640653fa2c06609acba5c30a2d331b75a245233",
    "crop": [
-    1177,
-    523,
-    364,
-    455
-   ],
-   "edited": "royal crown painted out of the cap badge"
+    56,
+    0,
+    880,
+    1100
+   ]
   },
   {
-   "file": "mno_indonesian_05.jpg",
-   "navy": "indonesian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "tha indo paki.jpeg",
-   "sourceSha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434",
+   "file": "mno_turkish_03.png",
+   "navy": "turkish",
+   "from": 2015,
+   "kind": "photograph",
+   "subject": "Aydın Şirin, Turkish Navy",
+   "credit": "Mass Communication Specialist 2nd Class Shamira Purifoy, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Rob_Garside,_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_(22276071158).jpg",
+   "sourceSha256": "d190cf762192d06ee8b482561b125616b32486aaa2f3a89bd3dee6e4b7d01638",
    "crop": [
-    1564,
-    523,
-    364,
-    455
+    2520,
+    540,
+    924,
+    1155
    ],
-   "edited": "royal crown painted out of the cap badge"
-  },
-  {
-   "file": "mno_indonesian_06.jpg",
-   "navy": "indonesian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "tha indo paki.jpeg",
-   "sourceSha256": "dcc4703a0f666316bee31fa12e6656bb79672567aee0ab96724fe2504dc07434",
-   "crop": [
-    1950,
-    523,
-    364,
-    455
-   ],
-   "edited": "royal crown painted out of the cap badge"
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Rob_Garside%2C_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_%2822276071158%29.jpg/3840px-Rob_Garside%2C_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_%2822276071158%29.jpg"
   },
   {
    "file": "mno_uae_02.jpg",
@@ -3860,129 +3960,6 @@
     668,
     412,
     515
-   ]
-  },
-  {
-   "file": "mno_turkish_01.jpg",
-   "navy": "turkish",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    16,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_turkish_02.jpg",
-   "navy": "turkish",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    451,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_turkish_03.jpg",
-   "navy": "turkish",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    887,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_turkish_04.jpg",
-   "navy": "turkish",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    1322,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_turkish_05.jpg",
-   "navy": "turkish",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    1758,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_turkish_06.jpg",
-   "navy": "turkish",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    2193,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_turkish_07.jpg",
-   "navy": "turkish",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Turkey, Greece.jpeg",
-   "sourceSha256": "219df1dd6be9e635ca031fe032a50d5b50177c3102aab11655e6e76b5fa735df",
-   "crop": [
-    2629,
-    16,
-    416,
-    520
-   ]
-  },
-  {
-   "file": "mno_indonesian_07.jpg",
-   "navy": "indonesian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Singapore_01-07___7_Missing_Officers.jpeg",
-   "sourceSha256": "14126be3a8e12f9a6391a9881da62f88314162ca40394855b9049525188b4dc5",
-   "crop": [
-    16,
-    666,
-    416,
-    520
    ]
   },
   {
@@ -5403,22 +5380,6 @@
     "Un-ju",
     "Myong-hwa",
     "Jong-ok"
-   ]
-  },
-  "indonesian": {
-   "first": [
-    "Dewi",
-    "Ratna",
-    "Endang",
-    "Wulan"
-   ]
-  },
-  "turkish": {
-   "first": [
-    "Elif",
-    "Zeynep",
-    "Aylin",
-    "Sevgi"
    ]
   },
   "egyptian": {
