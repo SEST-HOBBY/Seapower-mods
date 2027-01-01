@@ -1,0 +1,112 @@
+{
+ "_comment": "MNO 1.2.24 as an update of the published MNO 1.2.23 Workshop item 3849057685. files: what 1.2.24 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.23 bytes of the files replaced or removed.",
+ "format": 4,
+ "release": "1.2.24",
+ "item": "3849057685",
+ "over": "1.2.23",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "b604ac03018d08f5cc6823008514b8c2f117611e4ed631f94c14d0c91e64042d"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "796eda9152fd046bbf5a6adc54db25abeaa358ea0affbbff07c4dc102a1eb95b"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "743a4b28d6428095c889f0e61c4859a57d83a1dad389dd416c3596c5b88602fe"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "8d50326eaa9f78874acd01c1b2f28a6656e2d1ba47215228dae29a967b2fbd34"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "2fbf9cd8a22c453b619453ca89d54fbf8755c9ef3b5df02724d3aeabd89cd439"
+  },
+  {
+   "path": "animations/eu_nulka_hatches.ini",
+   "sha256": "853f804589b46eaabe5e2fd2f19402fd9a50682cc1614fb737476dfcbded634c"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "0d450729934b96c1b1a8e3734823b0e56afb4e7fe83e47879a5054b55f8d6f82"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "b118fac0cee080cd6b5451e0e2991cf46b01051a363611d5c1c2bd74f252ea0f"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "fac0402667df909245aac87c4d601bcc45d0efe0cdfb49c7d4248d398409830f"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "501dcc548f06b3a0005fc86bb708d792557fa7e3f93a3b331ab46239d7a86614"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "89a9f0b8f0cc6d731bc1a060d93c3adb0347085e24473dcb1171257eab9ae3b1"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "6a83983c54a6fb69966a62f820e8960c17fb0e9b7bfc0023726ab733e44efc36"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "d84702759d6117a6cb3108022a774e5746f8dc4b4e5898c5886cf8aa451b3f7b"
+  }
+ ],
+ "delete": [],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "3108a0b77539ac8b2ce4a71044760ad6975ac9f43e495da464dbdef57cbbdd6e"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "f202aab5b0731005c1b4f767540c34915aff44caac14807b2e9c51e707e219cd"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "5b09054b7f840079ba997134afacf4b7c0531c87b601819d61aa073f0e233feb"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "3d3d970e37134967c71315bf2e9ea32597d1088e89d968ffb46f24a26e8a9536"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "1726a86b1ebd770c36c8bfcda32911a29f1baf3895bc6e70c0d197e50ae85e36"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
+   "sha256": "0287e56008259250e5d3c66be0a481cf766740c29945fe7a18b9f107b27d5893"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "be6c02358d1a8e2d5ccebcc3785be8d7c897434ef96cde7e0c5c59550d407092"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "ac7c5b2ecf9474877e8786d9e50a7b934abc8b3e83e73370770822ea49ab94c8"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "a5cecebe7b26fe0022329cd3fc998f268c805fe2c47a965f85e43d90cf8bd388"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "075308d3217b57637b95f62b9c45372f3d4a204d89cb87735a03860c9e54a92f"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "fd57876a537a2d86204b92a82ecd1a85ad44bfe7226d5d8d276a674f73f73d5e"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "155d471e1bd158197e9d683f8131a7d3867fd1b1cd6d4687121404c2208a7378"
+  }
+ ]
+}

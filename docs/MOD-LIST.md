@@ -1,4 +1,4 @@
-# Mod list of Modern Naval Operations 1.2.23
+# Mod list of Modern Naval Operations 1.2.24
 
 <!-- Written by tools/make_mod_list.py. Edit data/mod-list.tsv, not this page. -->
 
@@ -7,6 +7,10 @@ These are the 247 Workshop mods that MNO needs besides MNO Loader, what each one
 The first column is the place in the load order. To set the order, press Load next to "MNO recommended order" in the Mod Manager.
 
 ## What changed
+
+### MNO 1.2.24
+
+- No mod joined or left.
 
 ### MNO 1.2.23
 

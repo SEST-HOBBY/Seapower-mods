@@ -1,0 +1,44 @@
+# Modern Naval Operations 1.2.24
+
+State on 1 January 2027: **built and tested outside the game, not published.** The owner, 1 January 03:38 UTC: "seapower was closed. I want everything in line and pushed." That covers this branch and its pull request. The Steam upload waits for the owner's own yes. Nothing of this release has run in the game.
+
+An update of Workshop item 3849057685 over the published 1.2.23. The counts are in `update.json` and `tools/tests/test_workshop_1224.py`. The three SEST plugins are built anew (Runtime 1.35.0). Required Items, load order (249 entries) and MNO Loader (1.2.7) stay as they are.
+
+Never publish this folder, the update files or the development tree as a whole Workshop item. The publishing copy is the installed 1.2.23 item with these files laid over it.
+
+## What is in it
+
+| What | Source |
+|---|---|
+| Campaign strikes fly through battles fought on their way | PR 196 |
+| Aircraft that have fired come into a battle with what they have left | PR 198 |
+| Base access as a goal of air base, naval base and submarine Careers; eight naval base starts (71 starts) | PR 200 |
+| Missiles still in their pallet or box stay on the campaign map (196 and the pallet handling together) | this branch |
+| The GCO score is read from a save in which the Construction Extension's own part follows it | this branch |
+| `animations/eu_nulka_hatches.ini`: lids of the Nulka launchers, made from Euromod - Main Pack's file. It was only in the Anchorchain pack that left in 1.2.23. Without it the game logs an error for each such ship and launches through closed lids; nothing else depends on it (read in the game's code) | this branch |
+
+Choices that are not the owner's and can be changed: the 120 nautical miles and 36 missiles of PR 196 (`BattleSalvosNm`, `BattleSalvosMax`), and the reach, number of bases and length of the jobs of PR 200.
+
+## Files
+
+`update.json` (format 4) names the files with their SHA-256 and the bytes they replace. `build-receipt.json` names the sources and references of the three plugins (.NET SDK 8.0.428; the same tools rebuilt 1.2.23's published plugins byte for byte before this build).
+
+    python3 docs/releases/1.2.24/rebuild.py --check
+    python3 docs/releases/1.2.24/rebuild.py --item-list FILE
+
+## Checks
+
+Outside the game:
+
+- `tools/build_all.py --from-scratch`: all 30 packs, equal to the committed output. The lid file came after that run; its pack and the combined pack were built again.
+- Review tests on the plugins (Dynamic Campaign Mod 1.0.7, Pop-Out Windows, both UNREP plugins, game 261216b, members of 261116): 110 groups passed, 0 failed.
+- A new test, `gco-together` (73 checks), runs all nine GCO additions at once on Dynamic Campaign Mod's own code: a strike, a battle, leaving it, saving, loading. It also loads a career of the owner's from 31 December (177 groups, 137 flights, one strike): every base stays open, nothing is added to the save, and it is the same after being written again.
+- `tools/tests`: all 119 test files pass except `test_battle_briefings` (the builder's picture libraries differ in the cloud) and `test_update_release_records`' strict check (five old advisories), as in 1.2.23. The checks of the release gates pass.
+
+Not seen in the game: everything above. Play test steps: `docs/playtests/battle-salvos-play-test.md`, `docs/playtests/flight-stores-play-test.md`, `docs/playtests/gco-base-access-20270101.md`.
+
+## To publish, after the owner's yes
+
+1. Workshop watch on the PC right before the upload.
+2. MNO 1.2.24 to item 3849057685 with `STEAM-CHANGE-NOTE.txt`. MNO Loader, Required Items and the collection's list do not change.
+3. Item description, the pinned topics, the mod list topic and the collection description (`STEAM-PAGES.md`).

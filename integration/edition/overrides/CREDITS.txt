@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.23: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
+MODERN NAVAL OPERATIONS 1.2.24: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -121,6 +121,8 @@ usa_lrhw_SEST.ini there corrects the guidance of the Dark Eagle
 round of US Army Long Range Fires (workshop 3854695894).
 The *_SEST_nuclear.ini files set blast values only and copy no
 author file.
+animations/eu_nulka_hatches.ini is made from eu_animations_nulka.ini of
+Euromod - Main Pack (workshop 3629144864).
 
 284 of the unit files here are another author's file with
 changes made to it. A Sea Power unit file is a whole-file

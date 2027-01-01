@@ -4,7 +4,7 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 1 January 2027: Modern Naval Operations 1.2.23 (published)
+State of 1 January 2027: Modern Naval Operations 1.2.24 (built, not yet published; 1.2.23 is on Steam)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.7 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -30,7 +30,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 and 1.2.24 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -65,6 +65,16 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 |---|---|
 | `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
 | `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
+
+### MNO 1.2.24 (built 1 January 2027, not yet published)
+
+SDK 8.0.428. With MNO Loader 1.2.7. Record: `docs/releases/1.2.24/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `89a9f0b8f0cc6d731bc1a060d93c3adb0347085e24473dcb1171257eab9ae3b1` |
+| `plugins/SEST.ContactsFix.dll` | `fac0402667df909245aac87c4d601bcc45d0efe0cdfb49c7d4248d398409830f` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `501dcc548f06b3a0005fc86bb708d792557fa7e3f93a3b331ab46239d7a86614` |
 
 ### MNO 1.2.23 (published 1 January 2027)
 
@@ -272,7 +282,7 @@ Shipped file: SHA-256 `f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c
 committed in the repository as a binary. It was built with Mono's `mcs`, which writes a new module
 id into every build, so a rebuild has the same code and different bytes.
 
-MNO 1.2.23 ships that file. A coming update may build it with Roslyn instead, which is
+MNO 1.2.24 ships that file. A coming update may build it with Roslyn instead, which is
 deterministic:
 
 ```bash

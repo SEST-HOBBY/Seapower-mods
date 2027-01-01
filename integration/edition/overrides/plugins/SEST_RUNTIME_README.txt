@@ -1,3 +1,26 @@
+MNO 1.2.24 | WHAT CHANGED (Runtime 1.35.0)
+A strike's missiles in your battles: missiles on the campaign map whose way to their target
+passes a battle you fight (within 120 nm of it) fly through that battle as real missiles, yours
+and the enemy's. They can be shot down, and if their target stands in the battle they strike it
+there. Afterwards the strike on the campaign map is smaller by exactly that. At most 36 missiles
+are put into one battle; the rest of a strike is settled on the campaign map as before. Nuclear
+and ballistic missiles stay on the campaign map (BattleSalvos=0 turns this off; BattleSalvosNm
+and BattleSalvosMax set the distance and the number).
+Missiles still in their pallet or box stay on the campaign map until they are let out.
+Aircraft that have fired come into your next battle with the weapons they have left, yours and
+the enemy's, instead of a whole new loadout. They rearm after landing, from the base's stock
+(FlightStores=0 turns this off).
+Global Command Operations, base access: a Career that begins at an air base, at a naval
+base or in a submarine has its allies' bases closed. Host nations near you ask for help
+first; each job done opens a base to you or puts it under your command. A damaged group or
+one short of fuel may always enter port. Careers already begun are not changed
+(WorldBaseAccess=0 leaves every base open).
+New Career starts at eight naval bases; the start page lists them as task forces.
+Decoy launchers (Nulka) on Hobart, Anzac, Canberra and the modern US destroyers and cruisers open
+their lids again. The file for it came with a pack that left the Workshop.
+Fixed: in a saved game with the Construction Extension on, the score and results MNO keeps for
+Global Command Operations could not be read after a load, and the count began again.
+
 MNO 1.2.23 | WHAT CHANGED (Runtime 1.34.0)
 Thirty mods join: merchant, gas-powered and fishing ships, the Royal, French, Italian and
 Turkish navies, US landing ships, South Africa, Angola, the Gulf states, Iran and North Korea,
@@ -254,11 +277,6 @@ take it. With it no warship is built during the war (aircraft, troops and craft 
 1,000 t are), and every ship the enemy sends out is one he began with: a ship sunk stays
 sunk. A saved game keeps what it began with (WorldFixedFleet=0 takes the choice away;
 FixedFleetSmallCraftTons sets the 1,000 t).
-Global Command Operations, base access: a Career that begins at an air base, at a naval
-base or in a submarine has its allies' bases closed. Host nations near you ask for help
-first; each job done opens a base to you or puts it under your command. A damaged group or
-one short of fuel may always enter port. Careers already begun are not changed
-(WorldBaseAccess=0 leaves every base open).
 Modern missiles with a data link (LRASM, Harpoon Block II+, Tomahawk Block IV and V, SM-6,
 AIM-120D, YJ-12, YJ-18, PL-15 and others) follow a target that turns after launch, as long as
 a modern ship or aircraft of their side has it on radar or in sight. The enemy's do the same
@@ -319,20 +337,10 @@ aircraft, land units and stores, columns that sort, headings that open and close
 without a Combat Cost Tracker too, or with a version of it MNO does not know. The prices
 come from the tracker in the Euromod Anchorchain Expansion Pack; the separate Combat Cost
 Tracker item is not needed any more.
-Aircraft that have fired come into your next battle with the weapons they have left, yours and
-the enemy's, instead of a whole new loadout. They rearm after landing, from the base's stock
-(FlightStores=0 turns this off).
 Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the campaign map
 at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
 turns this off). Missiles in flight on the campaign map fly on by the time your battle took
 (SalvosFlyOn=0 turns this off).
-A strike's missiles in your battles: missiles on the campaign map whose way to their target
-passes a battle you fight (within 120 nm of it) fly through that battle as real missiles, yours
-and the enemy's. They can be shot down, and if their target stands in the battle they strike it
-there. Afterwards the strike on the campaign map is smaller by exactly that. At most 36 missiles
-are put into one battle; the rest of a strike is settled on the campaign map as before. Nuclear
-and ballistic missiles stay on the campaign map (BattleSalvos=0 turns this off; BattleSalvosNm
-and BattleSalvosMax set the distance and the number).
 Aircraft groups on the map: zoomed out, a formation's aircraft share their leader's symbol
 with a count. The entry is under Layers and waits while Group Manager runs
 (AircraftGrouping, AircraftGroupingPixels).

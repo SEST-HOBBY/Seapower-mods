@@ -1,6 +1,6 @@
 # GCO base access: play test
 
-For the update after 1.2.23. Checked in the cloud on Dynamic Campaign Mod 1.0.7's own code and the game's own
+For MNO 1.2.24. Checked in the cloud on Dynamic Campaign Mod 1.0.7's own code and the game's own
 sea map; never seen on a screen. Start a **new** Career each time: careers already begun are not changed.
 
 | # | Do this | You should see |

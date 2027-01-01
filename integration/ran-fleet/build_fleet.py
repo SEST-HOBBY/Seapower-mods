@@ -566,6 +566,32 @@ Nation=Australia
 """
 
 
+def nulka_lids():
+    """animations/eu_nulka_hatches.ini: the lids of four Nulka decoy launchers.
+
+    The Hobart, Anzac and Canberra name this file, and so do the Burkes,
+    Ticonderogas and Constellation of Modern US Navy. It came with Euromod -
+    Anchorchain Expansion Pack, which left the Workshop on 29 December 2026;
+    without it the game logs an error for every such ship and the decoys fly
+    out through closed lids. Euromod - Main Pack has the same movement for two
+    launchers, so the file is made from that one, for all four."""
+    text = (MODS / EUROMOD / "animations" / "eu_animations_nulka.ini").read_text(encoding="utf-8-sig")
+    text = text.replace("\r\n", "\n")
+    at = text.find("[EDM_Lid_Open]")
+    if at < 0 or "[EDM_Lid_Close]" not in text[at:]:
+        sys.exit("Euromod's eu_animations_nulka.ini has no lid movement any more, re-check")
+    moves = [(launcher, lid, way) for launcher in (1, 2, 3, 4) for lid in (1, 2) for way in ("Open", "Close")]
+    lines = ["// SEST RAN Fleet: Euromod - Main Pack's eu_animations_nulka for four launchers",
+             "[Animations]", f"NumberOfAnimations={len(moves)}"]
+    lines += [f"Animation{i}=EDM_Nulka_{a}_{b}_{way}" for i, (a, b, way) in enumerate(moves, start=1)]
+    for a, b, way in moves:
+        lines += ["", f"[EDM_Nulka_{a}_{b}_{way}]", "NumberOfSequencesToPlay=1", f"Sequence1=EDM_Lid_{way}",
+                  f"Sequence1_Model=Nulka_{a}_hatch_{b}"]
+    (OUT / "animations").mkdir(exist_ok=True)
+    (OUT / "animations" / "eu_nulka_hatches.ini").write_text("\n".join(lines) + "\n\n" + text[at:].rstrip() + "\n",
+                                                             encoding="utf-8")
+
+
 def main():
     problems = []
     for ship_id, ship in FLEET.items():
@@ -750,6 +776,7 @@ def main():
                   for i, (full, shrt) in enumerate(ship["hulls"], start=1)]
         names.append("")
 
+    nulka_lids()
     (OUT / "language_en" / "vessel_names.ini").write_text("\n".join(names), encoding="utf-8")
     (OUT / "_info.ini").write_text(INFO_INI, encoding="utf-8")
 

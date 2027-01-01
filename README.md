@@ -5,7 +5,7 @@ The source of **Modern Naval Operations (MNO)**, a modernisation and integration
 cross-mod fixes, corrected unit and weapon figures, campaigns and missions, built over
 **247 Workshop mods** and shipped as one Workshop item.
 
-**Published on Steam · MNO 1.2.23** · [Release record](docs/releases/1.2.23/README.md) · [What changed](docs/releases/1.2.23/STEAM-CHANGE-NOTE.txt) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
+**Published on Steam · MNO 1.2.23. Built, not yet published · MNO 1.2.24** · [Release record](docs/releases/1.2.24/README.md) · [What changed](docs/releases/1.2.24/STEAM-CHANGE-NOTE.txt) · [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)
 
 - **Standard** uses 249 entries including MNO Loader, MNO and 247 Workshop items. [Required Mods](https://steamcommunity.com/sharedfiles/filedetails/?id=3812390790) covers the standard setup.
 - **Land warfare** in Global Command Operations comes with two Required Items: [Expanded Ground Forces](https://steamcommunity.com/sharedfiles/filedetails/?id=3847479552) (buy divisions and send them to a front) and [Construction Extension](https://steamcommunity.com/sharedfiles/filedetails/?id=3849094699) (build bases, power plants and defences). Start a new campaign to use them.

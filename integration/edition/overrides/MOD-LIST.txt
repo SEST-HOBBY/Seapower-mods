@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.23 - mod list
+MODERN NAVAL OPERATIONS 1.2.24 - mod list
 
 The 247 Workshop mods that MNO needs besides MNO Loader, what each one is
 for and who made it. Steam offers them all when you subscribe to MNO.
@@ -9,6 +9,9 @@ the steps.
 
 
 WHAT CHANGED
+
+MNO 1.2.24
+  - No mod joined or left.
 
 MNO 1.2.23
   - Joined: Aster Merchant Shipping. 27 modern merchant ships under 26
