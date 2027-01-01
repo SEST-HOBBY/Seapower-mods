@@ -59,26 +59,58 @@ static class ModRepeatsChecks
         type.GetMethod("Start", All).Invoke(null, new object[] { typeof(SeaPower.ObjectBase).Assembly, false });
         Check(waiting.Count == 0, "ModRepeats=0 looks for nothing");
         type.GetMethod("Start", All).Invoke(null, new object[] { typeof(SeaPower.ObjectBase).Assembly, true });
-        Check(waiting.Count == 5, "MNO waits for the five plugins");
+        Check(waiting.Count == 6, "MNO waits for the six plugins");
 
         var harmony = new Harmony("test");
         foreach (string file in files)
         {
-            string name = Path.GetFileNameWithoutExtension(file);
+            string name = AssemblyName.GetAssemblyName(file).Name;
             Assembly plugin = Assembly.LoadFrom(file);
             Check(!waiting.Contains(name), name + " is met as it loads");
             var target = (MethodInfo)type.GetMethod("Target", All).Invoke(null, new object[] { plugin });
             Check(target != null, name + " has the method MNO knows");
             Patches patches = Harmony.GetPatchInfo(target);
             Check(patches != null && patches.Prefixes.Count == 1 && patches.Prefixes[0].owner == "io.github.sest-hobby.mod-repeats", name + ": MNO's hook is on it");
+            if (target.Name == "Lookup") { Partner(type, target); continue; }
             harmony.Patch(target, new HarmonyMethod(typeof(ModRepeatsChecks).GetMethod(target.Name == "FindPetals" ? "Search" : target.Name == "Update" ? "Scan" : "Line", All)));
             if (target.Name == "Update") Rotors(type, target);
             else if (target.Name == "FindPetals") Petals(target); else Lines(target);
         }
-        Check(waiting.Count == 5 - files.Length, "only the plugins that are there were taken");
+        Check(waiting.Count == 6 - files.Length, "only the plugins that are there were taken");
         // An assembly without either method.
         Check(type.GetMethod("Target", All).Invoke(null, new object[] { typeof(Harmony).Assembly }) == null, "another assembly has nothing to hook");
         Console.WriteLine("ModRepeats: " + checks + " checks passed");
+    }
+
+    // The author's own code runs here; typeByName counts Harmony's slow search.
+    static int asked;
+    static void Asked() { asked++; }
+    static void Partner(Type type, MethodInfo lookup)
+    {
+        FieldInfo looked = lookup.DeclaringType.GetField("_looked", All);
+        new Harmony("count").Patch(typeof(AccessTools).GetMethod("TypeByName"), new HarmonyMethod(typeof(ModRepeatsChecks).GetMethod("Asked", All)));
+        // As the altitude order reaches it: GunshipHost's own question, for no aircraft.
+        MethodInfo order = lookup.DeclaringType.GetMethod("IsRcAirCwControl", All);
+        Action ask = () => order.Invoke(null, new object[] { null });
+        ask();
+        Check(asked == 0 && (bool)looked.GetValue(null), "no search without Realistic Combat, and none later");
+        ask();
+        Check(asked == 0, "the second order does not search either");
+        // A stand-in for that mod, loaded after everything else.
+        var names = new AssemblyName("RealisticCombatStandIn");
+        string file = Path.Combine(Path.GetTempPath(), "mno-rc-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(file);
+        try
+        {
+            var made = AppDomain.CurrentDomain.DefineDynamicAssembly(names, System.Reflection.Emit.AssemblyBuilderAccess.Save, file);
+            made.DefineDynamicModule("m", "rc.dll").DefineType("RealisticCombat.RealisticCombatMod", TypeAttributes.Public).CreateType();
+            made.Save("rc.dll");
+            Assembly.Load(File.ReadAllBytes(Path.Combine(file, "rc.dll")));
+        }
+        finally { Directory.Delete(file, true); }
+        looked.SetValue(null, false);
+        ask();
+        Check(asked == 2 && (bool)looked.GetValue(null), "with Realistic Combat there the mod looks for itself, not " + asked);
     }
 
     static int Searches(MethodInfo find, object aircraft, double at)
