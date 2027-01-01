@@ -4,9 +4,9 @@ Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Wo
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
-State of 31 December 2026: Modern Naval Operations 1.2.22 (built, not yet published; 1.2.21 is on Steam)
+State of 1 January 2027: Modern Naval Operations 1.2.23 (built, not yet published; 1.2.22 is on Steam)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
-MNO Loader 1.2.5 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
+MNO Loader 1.2.6 ([Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
 
 ## What ships
@@ -30,7 +30,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.21 were built with SDK 8.0.428, as are those of 1.2.22 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -66,7 +66,17 @@ SDK 8.0.134. Record: `docs/releases/1.2.15/loader-build-receipt.json`.
 | `MNO.Compat.dll` | `8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd` |
 | `MNO.Preparer.dll` | `690a0b1de8c8179dc736d1d5978ce64caedaa4e4482bbe282ad326c5f4f1e9d6` |
 
-### MNO 1.2.22 (built 31 December 2026, not yet published)
+### MNO 1.2.23 (built 1 January 2027, not yet published)
+
+SDK 8.0.428. Record: `docs/releases/1.2.23/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `RTF` |
+| `plugins/SEST.ContactsFix.dll` | `CTF` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `IDP` |
+
+### MNO 1.2.22 (built 31 December 2026)
 
 SDK 8.0.428. With MNO Loader 1.2.6. Record: `docs/releases/1.2.22/build-receipt.json`.
 
@@ -76,7 +86,7 @@ SDK 8.0.428. With MNO Loader 1.2.6. Record: `docs/releases/1.2.22/build-receipt.
 | `plugins/SEST.ContactsFix.dll` | `e5de6dce52114f55b41cda0f46e92cf1b0823b03e41c1bf4682f1fc36a837a40` |
 | `plugins/SEST.IdentifyDataPaths.dll` | `703ddd9a8a96ec9ff50bc712b7f2a89cda4d5a36e388103e4f47ffbe72325150` |
 
-### MNO Loader 1.2.6 (built 31 December 2026, not yet published)
+### MNO Loader 1.2.6 (built 31 December 2026)
 
 SDK 8.0.134, as 1.2.5. Record: `docs/releases/1.2.22/loader-build-receipt.json`. This is the build that was started on the owner's PC on 31 December (beta 0.9.3-261216b).
 
@@ -247,13 +257,13 @@ The item was updated three more times on 23 December 2026: commit
 source changed between the published commit and the last of them, and the build receipt is the same, so
 the three files above are still the ones in the item.
 
-### SEST.MenuBackground.dll (last changed 18 December 2026, commit a3bb1c19)
+### SEST.MenuBackground.dll (1.4.0, last changed 31 December 2026, commit 714b1b9d)
 
-Shipped file: SHA-256 `f55378b840e55ee9ee5f371727bc2e8d602347a4f0fc91c1fd557115037805df`,
+Shipped file: SHA-256 `f9dad783018afa7d0e71b2674043da4f721d7cafd1f0fa8c655938e0c361241b`,
 committed in the repository as a binary. It was built with Mono's `mcs`, which writes a new module
 id into every build, so a rebuild has the same code and different bytes.
 
-MNO 1.2.3 still ships that file. A coming update builds it with Roslyn instead, which is
+MNO 1.2.23 ships that file. A coming update may build it with Roslyn instead, which is
 deterministic:
 
 ```bash
@@ -271,7 +281,7 @@ csc $SW -target:library -out:<out>/SEST.MenuBackground.dll \
 `csc` is `dotnet <sdk>/Roslyn/bincore/csc.dll`; `<base>` is Mono's 4.5 profile or the game's
 `managed` folder. With SDK 8.0.428 this gave SHA-256
 `b4ed9929080efce2935c4414980e2404696f77d995c73388f62b11550c72656a` (36,352 bytes) in three builds on
-22 December 2026, with either base library. That file has not been run in the game yet and is not
+22 December 2026 from the 1.3.2 source, with either base library. That file has not been run in the game yet and is not
 the one on Steam.
 
 ### Known differences between this repository and the Workshop files
