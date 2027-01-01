@@ -1,6 +1,6 @@
 # Modern Naval Operations 1.2.25
 
-State on 1 January 2027: **built, not published, looked at briefly in the game.** It waits for the owner's play test. Nothing goes to Steam without the owner's yes.
+State on 1 January 2027: **published** to Workshop item 3849057685 at 22:20 UTC through the game's uploader, on the owner's choice of 21:53 UTC ("Yes, upload it and post the texts"). It was played in a Calm campaign before that. See *Published* at the end.
 
 An update of Workshop item 3849057685 over 1.2.24 with its hotfixes 1 and 2. It writes 50 files (36 of them new) and removes 14. Required Items, load order (249 entries) and MNO Loader (1.2.8) stay as they are. No unit file changes except 25 loadout lists; 14 reload patches for ships Turkish Navy Mod took away leave, 11 for its new ones join.
 
@@ -57,3 +57,11 @@ Seen and not repaired: the Space page keeps "pictures in about 2 hours" after th
 ## To see in the game
 
 `docs/playtests/gco-calm-20270101.md` and `docs/playtests/gco-satellites-20270101.md`. Not measured yet: a battle with the full 15 a side. Battles with many missiles over a crowded base were 4 to 8 frames a second in 1.2.24.
+
+## Published, 1 January 2027
+
+Uploaded at 22:20 UTC through the game from the checked copy (7,596 files). The game answered `k_EResultOK` for item 3849057685; Steam lists 938.844 MB. While it uploads, the game rewrites the `InputHash` line in the `[Measured]` block of some ammunition files, as in every release; nothing else in the copy changed.
+
+**Before the upload.** Ten Required Items had been updated since the build, among them Euromod - Main Pack and Modern US Navy. `tools/workshop_watch.py check` on the PC's copies: every unit MNO names is still defined. The game was then started once with those updates on the public beta (0.9.3-261216b): main menu reached, no `[SEST Catalog]` warning about the unit-class limit, no new error lines in Player.log, 130 mods running. Keel lists the same three Republic of China plugins as before. Not tried with those updates: starting a campaign or a battle.
+
+**Page texts.** Posted from `STEAM-PAGES.md`: the description, the Known issues topic, READ FIRST, the mod list and the collection text. They and the change note were read back from the public pages without a login and match word for word. Steam showed its "awaiting analysis" note on the item and the collection right after the edits; a few minutes later both opened without a login and without the note.
