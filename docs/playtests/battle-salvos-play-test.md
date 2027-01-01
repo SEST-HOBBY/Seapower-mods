@@ -25,7 +25,7 @@ at the target as before. One campaign message says what happened.
    best against the target base itself.
 3. In the battle, look along the strike's line. Expected: the missiles appear at
    the right minute (at once if they were already inside), in rows of six, with
-   one alert line "... missiles of <flight> are crossing this battle".
+   one alert line such as "24 AGM-158B-2 of Eagle 7 crossing the area for Ningbo Naval Base." for your own strikes.
 4. Watch them: do they fly to the target, are they engaged by the enemy's
    defences, do they hit?
 5. Leave the battle. Expected: one message on the campaign map, for example
