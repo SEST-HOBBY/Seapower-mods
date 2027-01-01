@@ -46,7 +46,7 @@ On the owner's PC (beta 261216b, Keel 0.10.0, Dynamic Campaign Mod 1.0.7), about
 Play test of the final build, same evening, in the owner's own GCO campaign on Calm (Rear Admiral, Task Group 20 off Bandar Abbas), everything put back afterwards:
 
 - Battle 1, Zumwalt group and two Mirages against a submarine and the coast: 44 frames a second at x1 to x3, 17 to 26 at x10, where the clock reaches about x5.9. A P-3F shot down, no losses.
-- Battle 2, "Win the surface action", ten own ships and submarines, four Mirages and a base against eight ships and the coast's defences, 21 neutrals: 41 frames a second at x1, 31 at x2, 9 to 16 at x10, where the clock reaches x4.3 to x5.2. Single frames up to 2 seconds. Most of a frame is GameMain.Update, 20 ms of it the game's fixed step. All 24 anti-ship missiles shot down; four enemy ships and a SAM site lost, none of ours.
+- Battle 2, "Win the surface action", ten own ships and submarines, four Mirages and a base against eight ships and the coast's defences, 21 neutrals: 41 frames a second at x1, 31 at x2, 9 to 16 at x10, where the clock reaches x4.3 to x5.2. Single frames up to 2 seconds. Most of a frame is GameMain.Update, 20 ms of it the game's fixed step. None of the 24 anti-ship missiles fired at us hit; four enemy ships and a SAM site lost, none of ours.
 - The battle report, F11 and the save agree on the ships lost; saved, loaded and run on, they stay lost and the costs stay the same.
 - Calm: 21 hours of campaign stopped twice, for a battle of the player's own group after 11.2 hours and for a staff decision.
 - Situation: a fight marked "yours" stops the clock when it comes. Space: a look ordered at Bandar Abbas came in two hours later with three groups at sea.
