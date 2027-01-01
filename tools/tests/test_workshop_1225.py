@@ -236,7 +236,7 @@ class UpdateTests(unittest.TestCase):
             self.assertIn(item, required)
         self.assertIn("247 Workshop items.", required)
         world = json.loads(rebuild.payload("dynamic_campaigns/sest-world-regions-2028/campaign.json"))
-        for unit in ("roc_ddg_keelung_class", "tdk_ffg_barbaros_2013", "tdk_ss_preveze"):
+        for unit in ("roc_ddg_keelung_class", "tdk_ffg_barbaros", "tdk_dd_savastepe", "tdk_ss_preveze"):
             self.assertIn(unit, world["values"])
         self.assertIn("civ_xinghai_ferry_179_blue", json.dumps(world))
 

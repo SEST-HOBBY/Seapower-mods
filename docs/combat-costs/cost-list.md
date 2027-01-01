@@ -9,11 +9,11 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 | Kind | References | Historical prices | Current prices |
 |---|---:|---:|---:|
 | weapon | 2865 | 2865 | 2865 |
-| vessel | 1475 | 1475 | 1475 |
+| vessel | 1472 | 1472 | 1472 |
 | aircraft | 1136 | 1136 | 1136 |
 | land | 702 | 702 | 702 |
 
-Preserved 8581 pre-existing usable price fields. Filled 3775 missing fields. No acquisition-point field was used as USD.
+Preserved 8575 pre-existing usable price fields. Filled 3775 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -3873,29 +3873,26 @@ Preserved 8581 pre-existing usable price fields. Filled 3775 missing fields. No 
 | `swe_norrkoping_r` | PTG | 50000000 | 50000000 | historical: rough model (small patrol/missile craft replacement proxy, excluding ammunition); current: rough model (small patrol/missile craft replacement proxy, excluding ammunition) | counted |
 | `swe_stockholm` | PTG | 50000000 | 50000000 | historical: rough model (small patrol/missile craft replacement proxy, excluding ammunition); current: rough model (small patrol/missile craft replacement proxy, excluding ammunition) | counted |
 | `tcg_Istanbul` | FFG | 320000000 | 650000000 | historical: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac); current: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac) | counted |
+| `tdk_dd_adatepe` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
 | `tdk_dd_alcitepe` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
-| `tdk_dd_gearing` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
-| `tdk_dd_gearing_75` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
-| `tdk_dd_gearing_84` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
-| `tdk_dd_gearing_85` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
-| `tdk_dd_gearing_fram2` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
-| `tdk_dd_gearing_fram2_74` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
-| `tdk_dd_gearing_fram2_77` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
-| `tdk_dd_gearing_fram2_80` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
-| `tdk_dd_gearing_harpoon` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_anittepe` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_cakmak` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_gayret` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_kilicalipasa` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_kocatepe1` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
+| `tdk_dd_kocatepe2` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
+| `tdk_dd_piyalepasa` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_savastepe` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
+| `tdk_dd_tinaztepe` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing_fram2) | counted |
+| `tdk_dd_yucetepe` | DD | 17000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing); current: existing usable value preserved (reviewed catalog mapping: usn_dd_gearing) | counted |
 | `tdk_dd_zafer` | DDH | 19000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2); current: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2) | counted |
-| `tdk_dd_zafer_77` | DDH | 19000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2); current: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2) | counted |
-| `tdk_dd_zafer_79` | DDH | 19000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2); current: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2) | counted |
 | `tdk_dm_muavenet` | DDH | 19000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2); current: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2) | counted |
-| `tdk_dm_muavenet_83` | DDH | 19000000 | 217000000 | historical: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2); current: existing usable value preserved (reviewed catalog mapping: ara_dd_sumner_fram2) | counted |
 | `tdk_ff_berk` | FF | 78000000 | 713000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_ff_garcia); current: existing usable value preserved (reviewed catalog mapping: usn_ff_garcia) | counted |
 | `tdk_ff_muavenet` | FF | 78000000 | 713000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_ff_knox_84); current: existing usable value preserved (reviewed catalog mapping: usn_ff_knox_84) | counted |
 | `tdk_ffg_barbaros` | FFG | 320000000 | 650000000 | historical: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac); current: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac) | counted |
-| `tdk_ffg_barbaros_2013` | FFG | 320000000 | 650000000 | historical: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac); current: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac) | counted |
 | `tdk_ffg_gabya` | FFG | 172000000 | 951000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_ffg_oliver_hazard_perry); current: existing usable value preserved (reviewed catalog mapping: usn_ffg_oliver_hazard_perry) | counted |
 | `tdk_ffg_gabya_genesis` | FFG | 172000000 | 951000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_ffg_oliver_hazard_perry); current: existing usable value preserved (reviewed catalog mapping: usn_ffg_oliver_hazard_perry) | counted |
 | `tdk_ffg_salihreis` | FFG | 320000000 | 650000000 | historical: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac); current: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac) | counted |
-| `tdk_ffg_salihreis_2015` | FFG | 320000000 | 650000000 | historical: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac); current: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac) | counted |
 | `tdk_ffg_yavuz` | FFG | 320000000 | 650000000 | historical: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac); current: existing usable value preserved (reviewed catalog mapping: ran_ffh_anzac) | counted |
 | `tdk_fs_burak` | FS | 85000000 | 218000000 | historical: existing usable value preserved (reviewed catalog mapping: ara_fs_drummond); current: existing usable value preserved (reviewed catalog mapping: ara_fs_drummond) | counted |
 | `tdk_ms_samsun` | MSC | 3000000 | 20000000 | historical: existing usable value preserved (reviewed catalog mapping: usn_msc_adjutant); current: existing usable value preserved (reviewed catalog mapping: usn_msc_adjutant) | counted |
