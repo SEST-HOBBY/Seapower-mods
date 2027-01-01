@@ -284,6 +284,9 @@ aircraft, land units and stores, columns that sort, headings that open and close
 without a Combat Cost Tracker too, or with a version of it MNO does not know. The prices
 come from the tracker in the Euromod Anchorchain Expansion Pack; the separate Combat Cost
 Tracker item is not needed any more.
+Aircraft that have fired come into your next battle with the weapons they have left, yours and
+the enemy's, instead of a whole new loadout. They rearm after landing, from the base's stock
+(FlightStores=0 turns this off).
 Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the campaign map
 at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
 turns this off). Missiles in flight on the campaign map fly on by the time your battle took

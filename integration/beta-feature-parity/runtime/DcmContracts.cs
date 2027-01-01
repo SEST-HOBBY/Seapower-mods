@@ -114,6 +114,7 @@ internal static class DcmContracts
         ["the world moving on during a battle"] = new string[] { },
         ["missiles in flight after a battle"] = new string[] { },
         ["missiles dropped in pallets"] = new string[] { },
+        ["weapons left aboard aircraft in battles"] = new string[] { },
         ["the GCO tutorial"] = new string[] { },
         ["world weather map"] = new string[] {
             "DynamicCampaignMod.UI.Map.WeatherMapLayer::Frame",
@@ -306,6 +307,12 @@ internal static class DcmContracts
             new Row("1.0.7"),
         },
         ["missiles dropped in pallets"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["weapons left aboard aircraft in battles"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),

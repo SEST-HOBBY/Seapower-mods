@@ -394,6 +394,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// missiles inside (PalletStrikes.cs). Any DCM campaign; binds DCM on
 			// its own, never throws into it.
 			if (Policy.TextOption(lines, "PalletStrikes", "1") == "1") PalletStrikes.Start(assembly);
+			// Default on: FlightStores=0 in [Runtime] leaves Dynamic Campaign Mod
+			// giving an aircraft its whole loadout again in every battle, though
+			// its flight has fired on the campaign map or in a battle before. On,
+			// it comes in with what the flight has left (FlightStores.cs). Any DCM
+			// campaign; binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "FlightStores", "1") == "1") FlightStores.Start(assembly);
 			// Default on: SalvosFlyOn=0 in [Runtime] leaves missiles on the
 			// campaign map where they were while the player fights a battle, as
 			// Dynamic Campaign Mod's clock does. On, they fly on by the time the
