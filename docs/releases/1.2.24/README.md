@@ -64,7 +64,7 @@ Not seen in the game: the P-8A patrol loadouts in GCO, the other Generated Force
 
 ## Hotfix 1
 
-State: **built and seen in the game, not published.** It waits for the owner's answer.
+State: **published 1 January 2027, 11:38 UTC**, uploaded by the owner through the game from the checked copy (7,574 files); Steam lists 938.668 MB. The entry went up without its change note; `STEAM-CHANGE-NOTE-HOTFIX-1.txt` and the Known issues line are still to be pasted on the pages.
 
 At 10:01 UTC on 1 January Steam brought an update of Turkish Navy Mod (3865216392) with new destroyers, and the game stopped on its loading screen: "The unit catalog contains 4040 classes, but classification supports at most 4032". The load order on the PC was the standard 249 entries without extras, so everyone with the full list is affected. Both game builds have the limit (`UnitMetadataProvider`, `ClassInfoUtils.BitCapacity`). It counts every unit file (3,459 that day) and one class per named loadout of a warship with several.
 
