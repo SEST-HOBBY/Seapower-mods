@@ -18,7 +18,7 @@ screen. Any GCO campaign will do, an old save too. Calm is the pace it was made 
 | 11 | **Straits and canals** | Who hears submarines there, and whose transports may pass |
 | 12 | Save with troops on the way, load | The same troops at the same point, the same places, the same bridges down |
 | 13 | A week at "regularly" for the enemy | Enemy troops on the way where somebody sees them, an attack on a place of yours now and then, in more than one part of the world |
-| 14 | **Forward a day** with troops of yours on the way | It stops when enemy troops are seen, when a road closes ahead of yours, and for the battle. **Go on to** then takes it to the same hour |
+| 14 | **Forward a day**, then **Forward a week**, with troops of yours on the way | It stops when enemy troops are seen, when a road closes ahead of yours, and for the battle. **Go on to** then takes it to the same hour. In a week your staff leaves these battles to you |
 
 To judge by playing: whether the clock stops too often or too rarely, whether places are too easy or too hard to take,
 whether a place taken is worth the trouble, and whether roads help the map or crowd it.

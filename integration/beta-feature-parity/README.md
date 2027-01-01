@@ -1340,6 +1340,41 @@ as does everything else that stops DCM's run under Options. DCM's own buttons ar
 - Off: `WorldSkip=0`. It does not need `WorldCalm`, but in a calm campaign far fewer contacts
   stop it. Tested in DCM's own simulation; the buttons have not been seen in the game.
 
+## Forward a week in GCO (`runtime/WorldWeek.cs`, `runtime/WeekRules.cs`)
+
+The owner's choice of 1 January 2027: a week with standing orders, and one report at the end.
+"Forward a week", under "Forward a day", unfolds the orders; a press on one takes the next
+choice, "Start the week" makes an autosave and begins DCM's run to the same hour in seven days.
+
+| Order | Choices (first = at the start) |
+|---|---|
+| Fuel and missiles | to port at 40, 50, 60 or 30 %, or never |
+| Contacts | fight when stronger (by a quarter); only to protect; avoid |
+| Orders from HQ | wait for me; staff takes what fits |
+| Base attacked, ship lost | wake me; let me sleep |
+| War will | wake me when down by 100, 150 or 50; never for that |
+
+Once an hour of the campaign the staff looks round and gives the orders the player could give
+himself, by DCM's own methods, to the groups that are his own to command:
+
+- **To port** at the level, or when the range left is under one and a half times the way there;
+  out again when full, or after two days; then back to its old task. Missiles alone send a
+  group home once in five days. Landing groups are left alone.
+- **Breaking away** is DCM's own attempt and can fail. An enemy group not yet identified counts
+  by its number of ships. Groups that escort, cover, guard, or hold an area or target for HQ
+  stand unless the order says avoid. An important battle (DCM's own measure) is never the staff's.
+- **HQ's orders** it takes: submarine hunts, lanes to cover and areas to hold, each by one idle,
+  sound group that is strong enough and can be there in time; three at once at most. An
+  operation only where a commander below can carry out its first phase in full.
+- **Not stopping the week:** a group without orders, low fuel or missiles, the next phase of an
+  operation. Decisions, lost bases, landings, peace offers, intelligence warnings and important battles always do.
+
+The last line of "While you were away" says what the staff did; each step is in the message
+log. The record is saved with the score (`mno-week/1`), so a group in port is not forgotten
+when a week is cut short: the next one sends it back to its task.
+
+- Off: `WorldWeek=0`; it needs `WorldSkip` and `WorldScore`. Tested in DCM's own simulation, not in the game.
+
 ## Ground missions of GCO (`integration/ground-war`)
 
 A plugin of its own, `MNO.GroundWar.dll`, with its own README. It uses this
