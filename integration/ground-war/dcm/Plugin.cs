@@ -34,6 +34,8 @@ public sealed class Plugin : IAnchorChainMod
             string[] lines = File.ReadAllLines(Path.Combine(pack, "plugins", "sest_runtime.ini"));
             bool Wanted(string option) => Policy.TextOption(lines, option, "1") == "1";
             if (!Wanted("GroundWar")) { Api.Log("MNO Ground War " + Version + " is switched off (GroundWar=0)"); return; }
+            // The Runtime's own classes are used, so only the Runtime this was built with will do.
+            if (Api.FileSha256Hex(BetaAssemblyPolicy.OriginalLocation(typeof(Api).Assembly)) != BuildPins.RuntimeSha256) { Api.Log("MNO Ground War " + Version + " not started: it belongs to another SEST Runtime Fixes. Update both, or let Steam check the Workshop files."); return; }
             if (!Wanted("WorldScore")) { Api.Log("MNO Ground War " + Version + " needs WorldScore=1, which keeps its record with the saved game"); return; }
             Assembly game = Api.FindType("SeaPower.ObjectBase").Assembly;
             Api.Log("MNO Ground War " + Version);

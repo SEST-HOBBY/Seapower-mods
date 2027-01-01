@@ -83,7 +83,9 @@ def outside(countries: Countries, lat: float, lon: float) -> str:
     return f"~{code} {name}"
 
 
-def airfields(folder: Path, countries: Countries, bases: Spread, taken: Spread):
+# Airfields keep apart from those of their own side only: Kinmen lies within sight of Xiamen, and both count.
+def airfields(folder: Path, countries: Countries, bases: Spread, red: set):
+    fields = {True: Spread(), False: Spread()}
     strips, rows = runways(folder), []
     for a in csv.DictReader(open(folder / "airports.csv", encoding="utf-8")):
         nation = BY_ISO.get(a["iso_country"])
@@ -103,6 +105,7 @@ def airfields(folder: Path, countries: Countries, bases: Spread, taken: Spread):
         rows.append((-score, a["ident"], name, nation, a["iso_country"], float(a["latitude_deg"]),
                      float(a["longitude_deg"]), metres, heading, paved, military))
     for score, ident, name, nation, iso, lat, lon, metres, heading, paved, military in sorted(rows):
+        taken = fields[nation in red]
         apart = 0 if nation[0] == "~" else ALONE_KM if -score < WORTH[0] else APART_KM[0] if bases.near(lat, lon, 300) else APART_KM[1]
         if -score < WORTH[1] or bases.near(lat, lon, NEAR_BASE_KM) or taken.near(lat, lon, apart):
             continue
@@ -174,13 +177,14 @@ NOTE = ("Made by integration/ground-war/data/places.py. Airfields: OurAirports (
 
 def main(airports: Path, ne: Path, campaign: Path, out: Path):
     bases = Spread()
-    known = json.loads(campaign.read_text(encoding="utf-8-sig"))["bases"]
+    gco = json.loads(campaign.read_text(encoding="utf-8-sig"))
+    known, red = gco["bases"], {n for s in gco["sides"] if s["id"] == "red" for n in s["nations"]}
     for b in known:
         b["lon"] = (b["lon"] + 180) % 360 - 180
         bases.add(b["lat"], b["lon"])
-    fields, sea = Spread(), Spread()
+    sea = Spread()
     countries = Countries(ne)
-    rows = list(fuel(bases, Spread(), sea)) + list(ports(ne, countries, bases, sea)) + list(airfields(airports, countries, bases, fields))
+    rows = list(fuel(bases, Spread(), sea)) + list(ports(ne, countries, bases, sea)) + list(airfields(airports, countries, bases, red))
     rows.sort(key=lambda r: (r["nation"], r["kind"], r["id"]))
     assert len({r["id"] for r in rows}) == len(rows)
     for ident in NEUTRAL["airfields"]:

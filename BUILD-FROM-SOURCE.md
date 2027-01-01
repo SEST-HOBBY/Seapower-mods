@@ -1,6 +1,6 @@
 # Building MNO's code from source
 
-Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Workshop. This page
+Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Workshop, seven from the release that brings ground missions. This page
 says which source each one is built from, how to build it, and which SHA-256 the build must give,
 so that anyone can check the Workshop files against this repository.
 
@@ -18,12 +18,14 @@ Each release adds a block under "Expected results".
 | `plugins/SEST.RuntimeFixes.dll` | MNO | `integration/beta-feature-parity/runtime` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.ContactsFix.dll` | MNO | `integration/beta-feature-parity/ui` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.IdentifyDataPaths.dll` | MNO | `integration/beta-feature-parity/identify` | `integration/mno-loader/build-keel-mods.sh` |
+| `plugins/MNO.GroundWar.dll` (not released yet) | MNO | `integration/ground-war/core`, `integration/ground-war/dcm`; its data in `plugins/ground/` is `integration/ground-war/pack` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.MenuBackground.dll` | MNO | `integration/menu-background/SestMenuBackground.cs`, `stubs/AnchorChain.cs` | `integration/menu-background/build_plugin.py` |
 
-Each of the three Keel plugins also compiles `integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs`.
+Each of the three SEST Keel plugins also compiles `integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs`;
+`MNO.GroundWar.dll` uses the Runtime's copy of it.
 `build-keel-mods.sh` copies the sources to a staging folder, adds one line above each plugin's
 `[ACPlugin]` (`[ACDependency("io.github.sest-hobby.mno-compat", "1.0.0", null)]`) and generates a
-one-line file that pins the Runtime's SHA-256 into the other two. It checks that the staged copy is
+one-line file that pins the Runtime's SHA-256 into the others. It checks that the staged copy is
 the original plus exactly that line. Nothing else is generated.
 
 ## What you need
@@ -45,7 +47,7 @@ the original plus exactly that line. Nothing else is generated.
 # MNO Loader (two DLLs)
 integration/mno-loader/build.sh  <out>/loader  <references>
 
-# The three Keel plugins; the second argument is the Loader build they call
+# The Keel plugins; the second argument is the Loader build they call
 integration/mno-loader/build-keel-mods.sh  <out>/plugins  <out>/loader  <references>
 
 sha256sum <out>/loader/*.dll <out>/plugins/*.dll

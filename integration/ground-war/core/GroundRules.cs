@@ -114,8 +114,17 @@ internal sealed class GroundWar
             lat > 5 && lon < -55 ? "North America and the Caribbean" : lon < -30 ? "South America" : lat <= 10 && lon < 60 ? "southern Africa" : "the rest of the world";
     }
     internal const double Restful = 20;                                                            // days after which a part of the world is as likely as any to see the next mission
-    internal readonly Dictionary<string, DateTime> Sent = new Dictionary<string, DateTime>(StringComparer.Ordinal); // side|area: when its commanders sent troops last
-    internal double Turn(string side, Place p, DateTime now) => Sent.TryGetValue(side + "|" + Area(p.Lat, p.Lon), out DateTime last) ? 0.08 + 0.92 * Math.Min(1, Math.Max(0, (now - last).TotalDays) / Restful) : 1;
+    internal readonly Dictionary<string, DateTime> Sent = new Dictionary<string, DateTime>(StringComparer.Ordinal); // side|area and side|place: when its commanders sent troops there last
+    internal double Turn(string side, Place p, DateTime now)
+    {
+        double Since(string where, double least) => Sent.TryGetValue(side + "|" + where, out DateTime last) ? least + (1 - least) * Math.Min(1, Math.Max(0, (now - last).TotalDays) / Restful) : 1;
+        return Since(Area(p.Lat, p.Lon), 0.08) * Since(p.Id, 0.2); // nor at the same place again and again
+    }
+    internal void SentTo(string side, Place p, DateTime now)
+    {
+        foreach (string old in Sent.Where(s => (now - s.Value).TotalDays > Restful).Select(s => s.Key).ToList()) Sent.Remove(old);
+        Sent[side + "|" + Area(p.Lat, p.Lon)] = Sent[side + "|" + p.Id] = now;
+    }
 
     // ---- Movement ------------------------------------------------------------------------------
 

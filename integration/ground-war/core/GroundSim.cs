@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 namespace Mno.Ground;
@@ -310,7 +311,7 @@ internal sealed partial class GroundSim
                 return;
             case GroundWar.Phase.Riding:
                 var station = At(m.Via);
-                if (Drive(m, station, Rails)) { m.Phase = GroundWar.Phase.Moving; PutOn(m, station, false); }
+                if (Drive(m, station, Rails)) { m.Phase = GroundWar.Phase.Moving; m.KmLeft = 0; PutOn(m, station, false); }
                 return;
             case GroundWar.Phase.Moving:
                 if (Meet(m, target)) return;
@@ -344,6 +345,12 @@ internal sealed partial class GroundSim
         var way = net.Find(new GroundRoads.Spot { Road = m.Link, Along = m.Along, Lat = la, Lon = lo }, goal, r => r.Number == m.Link ? Math.Max(speed(r), 8) : speed(r), Wait(rail, m.Passed), 1000, rail ? GroundWar.RailKmh : GroundWar.Fastest);
         if (way == null) return Stuck(m);
         m.Turned = 0;
+        // The road ahead has been closed and there is a way round. It may be very long: the player is told, others go home.
+        if (m.KmLeft > 0 && way.Km > m.KmLeft * 1.6 + 60)
+        {
+            if (!m.Own) { World.Tell(m.Side, "The road to " + to.Name + " is closed. " + Who(m) + (One(m) ? " turns back." : " turn back."), to, la, lo, false); Recall(m, now); return false; }
+            World.Tell(m.Side, "The road to " + to.Name + " is closed. The way round is " + Math.Round(way.Km - m.KmLeft).ToString("#,0", CultureInfo.InvariantCulture) + " km longer. Our troops take it unless you call them back.", to, la, lo, true);
+        }
         int next = 0; // the bridges ahead, in order
         foreach (var leg in way.Legs)
         {
@@ -585,13 +592,13 @@ internal sealed partial class GroundSim
             double lost = War.At(p.Id) != null && World.SideOf(p.Nation) == side ? 4 : 1; // what was ours comes first
             wishes.Add((p.Worth * lost * Key(p) * War.Turn(side, p, now) / (1 + km / 120) * (0.6 + 0.8 * Roll("wish " + stamp + p.Id)), near, p));
         }
-        bool Gone(Place p) { War.Sent[side + "|" + GroundWar.Area(p.Lat, p.Lon)] = now; return true; }
+        bool Gone(Place p) { War.SentTo(side, p, now); return true; }
         foreach (var (score, b, p) in wishes.OrderByDescending(w => w.score).Take(40))
         {
             double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
             int n = 1; while (n < most && GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.65) n++;
             if (GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.5) continue;
-            if (Way(b, p, side, arms, PlanHours) != null) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return Gone(p); continue; }
+            if (Way(b, p, side, arms, PlanHours) is GroundRoads.Way way && way.Km < Math.Max(200, b.Km(p) * 2.5)) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return Gone(p); continue; }
             // No road: a drop from the air, where few guns are and somebody can reach them afterwards, and not every time.
             if (!Transports(b) || n > 2 || War.Missions.Any(m => m.Side == side && !m.Own && m.Way == GroundWar.Drop) || Roll("drop " + stamp + p.Id) < 0.4) continue;
             int zone = World.Guns(p.Lat, p.Lon, side) > 1 ? 2 : 1;

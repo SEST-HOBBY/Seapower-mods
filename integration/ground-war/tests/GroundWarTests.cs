@@ -58,7 +58,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); gates = Gate.Read(File.ReadAllText(Path.Combine(pack, "gates.tsv"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -73,6 +73,25 @@ internal static class GroundWarTests
         Check(places.Select(p => p.Id).Distinct().Count() == places.Count, "no id twice");
         int road = places.Count(p => s.Spot(p) != null); Console.WriteLine("  a road within " + GroundSim.OffRoadKm + " km: " + road + " of " + places.Count + "; a railway within " + GroundSim.StationKm + " km: " + places.Count(p => s.Spot(p, true) != null));
         Check(road > places.Count * 0.7, "most places have a road");
+    }
+
+    // Long roads of every continent against the length their own encyclopedia article gives.
+    private static void Routes()
+    {
+        double worst = 0;
+        foreach (var (name, la, lo, lb, lob, km) in new[]
+        {
+            ("Seoul to Busan", 37.566, 126.978, 35.18, 129.075, 416.0), ("Milan to Naples", 45.4642, 9.19, 40.8518, 14.2681, 760), ("San Diego to the Canadian border", 32.543, -117.03, 49.002, -122.757, 2223),
+            ("Darwin to Port Augusta", -12.45, 130.85, -32.49, 137.77, 2720), ("Beijing to Shanghai", 39.90, 116.40, 31.23, 121.47, 1262), ("Cape Town to Beitbridge", -33.92, 18.42, -22.22, 30.0, 1929),
+            ("Lahore to Islamabad", 31.55, 74.34, 33.69, 73.05, 375), ("Dammam to Jeddah", 26.43, 50.10, 21.54, 39.17, 1395), ("Arica to Puerto Montt", -18.48, -70.32, -41.47, -72.94, 3000),
+            ("Moscow to Arkhangelsk", 55.75, 37.62, 64.54, 40.54, 1271), ("Moscow to Novorossiysk", 55.75, 37.62, 44.72, 37.77, 1517), ("Cairo to Alexandria", 30.04, 31.24, 31.2, 29.92, 220),
+            ("Oslo to Trondheim", 59.91, 10.75, 63.43, 10.4, 494), ("Hanoi to Ho Chi Minh City", 21.03, 105.85, 10.82, 106.63, 1719), ("Mombasa to Nairobi", -4.05, 39.67, -1.29, 36.82, 485)
+        })
+        {
+            var way = roads.Find(roads.Nearest(la, lo, 40).Value, roads.Nearest(lb, lob, 40).Value, r => name.StartsWith("Hanoi") && roads.Countries[r.Country].Code != "VNM" ? 0 : GroundWar.Speed(false, r, 1, 0), b => 0); // not through Laos
+            double off = way.Km / km - 1; worst = Math.Max(worst, Math.Abs(off)); Console.WriteLine("  " + name + ": " + way.Km.ToString("0") + " km, " + km.ToString("0") + " published, " + (off * 100).ToString("+0;-0") + " %");
+            Check(Math.Abs(off) < 0.15, name + " is " + way.Km + " km long, not " + km);
+        }
     }
 
     // Nobody plays: where the commanders of both sides send troops in a month.
@@ -192,6 +211,23 @@ internal static class GroundWarTests
         double weak = s.Stand(to); w.Line = (lat, lon, side) => side == "red" && lat > 54.2 && lat < 55 && lon > 19 && lon < 23.5; Check(s.Stand(to) == weak + GroundSim.ArmyNear, "an army on the spot joins in");
         w.Line = (lat, lon, side) => false;
         Check(s.Look(from, to, "blue", "road", 2, 0, 0, Start.AddHours(7)).No == null, "once it has gone the road is open");
+
+        // The direct road closes ahead of a column: the player's men go the long way and he is told, a commander's go home.
+        foreach (bool own in new[] { true, false })
+        {
+            s = Sim(out w); from = P(s, "Gdynia"); to = P(s, "Khrabrovo"); bool shut = false; w.War.Ticked = Start;
+            w.Line = (lat, lon, side) => shut && side == "red" && lat > 54 && lat < 54.75 && lon > 19.9 && lon < 21;
+            Check(s.Order(from, to, "blue", "road", 2, 0, 0, own, Start) == null, "they have their orders");
+            double ahead = w.War.Missions[0].KmLeft; shut = true; s.Step(Start.AddHours(12)); // closed while they form up
+            string told = string.Join(" / ", w.Said); Console.WriteLine("  " + ahead.ToString("0") + " km to go when the road closes: " + told);
+            Check(told.Contains("The road to Khrabrovo Airport is closed"), "nobody says that the road is closed: " + told);
+            Check(own ? w.War.Missions.Count == 1 && w.War.Missions[0].KmLeft > ahead * 1.6 : w.War.Missions.Count == 0, "the player's column goes round, a commander's goes home");
+            int once = w.Said.Count(x => x.Contains("is closed")); s.Step(Start.AddHours(24)); Check(w.Said.Count(x => x.Contains("is closed")) == once, "said once");
+        }
+
+        // The same place is not gone for again and again.
+        double fresh = w.War.Turn("red", to, Start); w.War.SentTo("red", to, Start); var beside = P(s, "Gdynia");
+        Check(fresh == 1 && w.War.Turn("red", to, Start) < w.War.Turn("red", beside, Start) && w.War.Turn("red", to, Start.AddDays(30)) == 1, "the place rests, then its part of the world, then both are as before");
     }
 
     // What the page offers to strike, and what a strike does to the army that needs the bridge.

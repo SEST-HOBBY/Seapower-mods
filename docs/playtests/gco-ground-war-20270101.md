@@ -1,0 +1,27 @@
+# Ground missions in GCO: play test
+
+For a later update. Checked in the cloud on Dynamic Campaign Mod 1.0.7's own code, for Blue and for Red; never seen on a
+screen. Any GCO campaign will do, an old save too. Calm is the pace it was made for.
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | New game, run the clock one hour, F11, **Ground** | The page opens without a pause, with a base of yours, a place in reach and your chances. All text fits |
+| 2 | The campaign map, zoomed out and then in | Roads: main roads from far, more the closer you look. The map moves as smoothly as with **Roads on the campaign map** at "none" |
+| 3 | Click a place on the map | The **Ground** page with that place as **To** |
+| 4 | **From** Gdynia by road to the nearest enemy place, two battalions, **Order** | A sign that moves along the road, and the hours the page said |
+| 5 | Wait for them to arrive | The clock stops: "You lead the attack". The contact window names the place and your battalions, with no ships in it |
+| 6 | Fight it | Your vehicles on land a few kilometres out, his at the place, all of today's types, nothing in the sea or in a hill. The battle ends when the place is taken or your column is gone |
+| 7 | After the battle | The place is yours, with its name on the map as a base. Aircraft can be sent there where it has a runway |
+| 8 | The same again, but leave it to the commander | A result in the messages, with losses on both sides |
+| 9 | **How**: "dropped from the air", **Drop them** "in open country, about 40 km out", to an island or a place behind the front | Transports take hours, the men walk the rest, then the same battle |
+| 10 | **Bridges to strike**, **Make it a target**, then a ship or a bomber in reach | The bridge in the strike menu. After the strike it is down on the map, and columns on that road wait or go round |
+| 11 | **Straits and canals** | Who hears submarines there, and whose transports may pass |
+| 12 | Save with troops on the way, load | The same troops at the same point, the same places, the same bridges down |
+| 13 | A week at "regularly" for the enemy | Enemy troops on the way where somebody sees them, an attack on a place of yours now and then, in more than one part of the world |
+
+To judge by playing: whether the clock stops too often or too rarely, whether places are too easy or too hard to take,
+whether a place taken is worth the trouble, and whether roads help the map or crowd it.
+
+If something goes wrong: `GroundWar=0` under `[Runtime]` in `plugins/sest_runtime.ini` turns all of it off, or one of
+`GroundPace`, `GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundGates`, `GroundMap`. Every line in the log that
+has to do with it says "ground", "land war pace" or "battles ashore".

@@ -1322,6 +1322,13 @@ want to engage in and how". They stand first on F11, Situation.
   same campaign draws the same zones.
 - Off: `WorldZones=0`; it needs `WorldCalm`. Tested in DCM's own simulation, not in the game.
 
+## Ground missions of GCO (`integration/ground-war`)
+
+A plugin of its own, `MNO.GroundWar.dll`, with its own README. It uses this
+plugin's classes (`InternalsVisibleTo` in `RuntimeFixesMod.cs`) and keeps its
+record in the score's (`CampaignScore.Part`), so the two are built and shipped
+together.
+
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 
 Dynamic Campaign Mod (DCM) fights the land war of `integration/land-warfare`.

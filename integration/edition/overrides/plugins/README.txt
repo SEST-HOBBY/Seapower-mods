@@ -57,6 +57,14 @@ SEST's other plugins share this folder:
                            has not reviewed.
   SEST.IdentifyDataPaths.dll  SEST Identify Data Paths 1.1.0, the data-path
                            bridge for Identify Expanded.
+  MNO.GroundWar.dll        MNO Ground War 1.0.0: troops by road, rail and
+  ground                   air to real places all over the world in Global
+                           Command Operations (F11, Ground). The folder
+                           holds its roads, places and battalions, made
+                           from Natural Earth and OurAirports (public
+                           domain). GroundWar=0 in sest_runtime.ini turns
+                           it off. It works only beside the
+                           SEST.RuntimeFixes.dll it came with.
 
 Quick Load moves to Ctrl+F9 where SEST UI Follow-up is on. Each time the
 game loads its key bindings, a Quick Load key of F9 alone (the game's
