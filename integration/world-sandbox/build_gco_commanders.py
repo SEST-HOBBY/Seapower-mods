@@ -64,6 +64,7 @@ LICENCES = {
     "Public domain (US government work)": "https://commons.wikimedia.org/wiki/Template:PD-USGov",
     "CC0 1.0": "https://creativecommons.org/publicdomain/zero/1.0/",
     "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+    "CC BY 2.5 in": "https://creativecommons.org/licenses/by/2.5/in/deed.en",
     "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
     "CC BY 3.0 cl": "https://creativecommons.org/licenses/by/3.0/cl/deed.en",
     "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",

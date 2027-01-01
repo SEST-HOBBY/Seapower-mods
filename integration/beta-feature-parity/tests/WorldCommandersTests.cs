@@ -97,8 +97,8 @@ static class WorldCommandersTests
         var faces = new HashSet<string>(((IList)Get(manifest, "Portraits")).Cast<object>().Where(o => (bool)Get(o, "Woman")).Select(o => (string)Get(o, "File")));
         var women = new Dictionary<string, object>();
         foreach (DictionaryEntry e in (IDictionary)Get(manifest, "Women")) women[(string)e.Key] = e.Value;
-        Check(women.Count == 13 && faces.Count == 27, "The shipped manifest has women's names for 13 navies and 27 women's portraits (" + women.Count + ", " + faces.Count + ")");
-        Check(Lines("women's names in 13 navies") == 1 && Lines("no women's names and portraits") == 0, "The line counts the navies with women");
+        Check(women.Count == 11 && faces.Count == 23, "The shipped manifest has women's names for 11 navies and 23 women's portraits (" + women.Count + ", " + faces.Count + ")");
+        Check(Lines("women's names in 11 navies") == 1 && Lines("no women's names and portraits") == 0, "The line counts the navies with women");
         Check(women.Keys.All(n => ((IEnumerable<string>)Get(women[n], "First")).All(First(book, n).Contains)), "Each of those navies has its women's names in GCO's book");
         Check(!First(dcmBook, "usn").Contains("Katherine") && !First(dcmBook, "soviet").Contains("Yelena"), "DCM's own book keeps its names");
         object campaign = Activator.CreateInstance(state);
@@ -132,7 +132,7 @@ static class WorldCommandersTests
         var senderName = senders.GetMethod("DrawName", All);
         var officerName = T("Sim.Events.EventLevers").GetMethod("OfficerName", All);
         var playerName = T("Sim.PlayerCommander").GetMethod("DrawName", All, null, new[] { navyType, typeof(string) }, null);
-        foreach (string navy in new[] { "egyptian", "nigerian", "usn", "kpan" })
+        foreach (string navy in new[] { "egyptian", "moroccan", "usn", "kpan" })
         {
             object definition = Call(book, "Navy", new[] { typeof(string) }, navy);
             var hers = (HashSet<string>)Get(women[navy], "First");
@@ -174,7 +174,7 @@ static class WorldCommandersTests
         foreach (object side in ((IEnumerable)Get(loaded, "sides")).Cast<object>())
             foreach (object fleet in ((IEnumerable)Get(loaded, "fleets")).Cast<object>().Where(f => Equals(Get(f, "side"), Get(side, "id"))))
             {
-                // The fleet's own name, and others beside it: 13 navies have women, too few for one draw a fleet.
+                // The fleet's own name, and others beside it: 11 navies have women, too few for one draw a fleet.
                 for (int i = 0; i < 12; i++)
                 {
                     object sender = made.Invoke(null, new[] { campaign, Get(side, "id"), (string)Get(fleet, "name") + (i == 0 ? "" : " " + i), null, null });
@@ -359,7 +359,7 @@ static class WorldCommandersTests
         string left = (string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mod:mno_ran_07.jpg", pictures, mineFolder);
         Check(!ownShipped.Contains("mno_ran_07.jpg") && File.Exists(left) && Path.GetFileName(left).StartsWith("mno_ran_"),
               "A career whose face MNO no longer ships gets another of the same navy's (" + Path.GetFileName(left) + ")");
-        foreach (string navy in new[] { "jmsdf", "ran", "rn", "soviet", "plan", "rokn", "rnln", "pakistani", "marine_nationale", "marina_militare", "rdn", "hellenic", "rnon", "rsn", "israeli", "bundesmarine", "rcn", "rnzn", "rtn", "swedish", "polish", "philippine", "belgian", "chilean", "saudi", "south_african", "rocn", "indian", "brazilian", "iranian", "kenyan", "spanish", "vpn", "turkish", "indonesian" })
+        foreach (string navy in new[] { "jmsdf", "ran", "rn", "soviet", "plan", "rokn", "rnln", "pakistani", "marine_nationale", "marina_militare", "rdn", "hellenic", "rnon", "rsn", "israeli", "bundesmarine", "rcn", "rnzn", "rtn", "swedish", "polish", "philippine", "belgian", "chilean", "saudi", "south_african", "rocn", "indian", "brazilian", "iranian", "kenyan", "spanish", "vpn", "turkish", "indonesian", "nigerian", "algerian" })
             Check(files.Where(f => f.StartsWith(navy + "_") || f.StartsWith("mno_" + navy + "_")).All(f => f.EndsWith(".png") && f.StartsWith("mno_")), navy + " is shown by photographs only");
         Check((string)Call(player, "PortraitPath", new[] { typeof(string), typeof(string), typeof(string) }, "mine:mno_rn_test_01.png", pictures, mineFolder) == Path.Combine(mineFolder, "mno_rn_test_01.png"),
               "A picture of the player's own (My portraits) is left to DCM");
@@ -482,13 +482,13 @@ static class WorldCommandersTests
         // Without SEST's pictures of a navy: its fallback picture is kept, and an added navy shows none.
         object manifest = Get(hook, "manifest");
         var listed = (IList)Get(manifest, "Portraits");
-        foreach (object o in listed.Cast<object>().Where(o => new[] { "rcn", "nigerian" }.Contains((string)Get(o, "Navy"))).ToList()) listed.Remove(o);
+        foreach (object o in listed.Cast<object>().Where(o => new[] { "rcn", "moroccan" }.Contains((string)Get(o, "Navy"))).ToList()) listed.Remove(o);
         object fewer = Get(Call(definition, "Load", new[] { typeof(string) }, campaign), "commanders");
         Check(Files(fewer).Contains("rcn_02.png") && Files(fewer).Count(f => f.Contains("rcn_")) == 1 && Lines("kept the last picture(s) of rcn") == 1,
               "Without SEST's, the Royal Canadian Navy keeps its fallback picture, its last, and the line says so");
-        Check(Call(fewer, "Portrait", new[] { typeof(string), typeof(string), typeof(int), typeof(int), typeof(string) }, "nigerian", "captain", 2028, 7, null) == null,
+        Check(Call(fewer, "Portrait", new[] { typeof(string), typeof(string), typeof(int), typeof(int), typeof(string) }, "moroccan", "captain", 2028, 7, null) == null,
               "An added navy without portraits shows none, not another country's");
-        Check(!First(fewer, "nigerian").Contains("Ngozi") && First(fewer, "usn").Contains("Katherine"), "A navy without a woman's portrait gets no women's names");
+        Check(!First(fewer, "moroccan").Contains("Salma") && First(fewer, "usn").Contains("Katherine"), "A navy without a woman's portrait gets no women's names");
 
         // No picture left at all for a navy without fallback marks: all of its own stay.
         var hide = (IList)Get(manifest, "Hide");

@@ -3353,6 +3353,112 @@
    "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Rob_Garside%2C_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_%2822276071158%29.jpg/3840px-Rob_Garside%2C_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_%2822276071158%29.jpg"
   },
   {
+   "file": "mno_nigerian_01.png",
+   "navy": "nigerian",
+   "from": 2016,
+   "kind": "photograph",
+   "subject": "Ibok Ekwe Ibas, Nigerian Navy",
+   "credit": "Mass Communication Specialist 1st Class Nathan Laird, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:Ibok-Ete_Ibas.jpg",
+   "sourceSha256": "fd2f9f64bbd706762311b543815a9c1fda2e2b9284d26b1fdd690f476296daae",
+   "crop": [
+    38,
+    0,
+    856,
+    1070
+   ]
+  },
+  {
+   "file": "mno_nigerian_02.png",
+   "navy": "nigerian",
+   "from": 2019,
+   "kind": "photograph",
+   "subject": "Oladele Daji, Nigerian Navy",
+   "credit": "Mass Communication Specialist 2nd Class Sara Eshleman, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:190729-N-EV253-0488_Nigerian_Navy_Rear_Adm._Oladele_Daji.jpg",
+   "sourceSha256": "51984f8651d9f8c15637efe9bc1c63ef0c9ac99a0fdbed67ca0088a755fde1c6",
+   "crop": [
+    1490,
+    400,
+    1000,
+    1250
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/190729-N-EV253-0488_Nigerian_Navy_Rear_Adm._Oladele_Daji.jpg/3840px-190729-N-EV253-0488_Nigerian_Navy_Rear_Adm._Oladele_Daji.jpg"
+  },
+  {
+   "file": "mno_nigerian_03.png",
+   "navy": "nigerian",
+   "from": 2019,
+   "kind": "photograph",
+   "subject": "B. E. E. Enwo, Nigerian Navy",
+   "credit": "Mass Communication Specialist 1st Class Kyle Steckler, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:190319-N-RG482-0084_(40454471893).jpg",
+   "sourceSha256": "30bd0259d90eef4834e8e84f47fbb12ee57cf135c022d8eef913f7ec110ef924",
+   "crop": [
+    849,
+    54,
+    668,
+    835
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/190319-N-RG482-0084_%2840454471893%29.jpg/1920px-190319-N-RG482-0084_%2840454471893%29.jpg"
+  },
+  {
+   "file": "mno_algerian_01.png",
+   "navy": "algerian",
+   "from": 2015,
+   "kind": "photograph",
+   "subject": "Tayeb Morseli, Algerian National Navy",
+   "credit": "Indian Navy",
+   "licence": "CC BY 2.5 in",
+   "source": "https://commons.wikimedia.org/wiki/File:Rear_Admiral_RB_Pandit_presenting_a_memento_to_Col_Tayeb_Morseli_of_the_Algerian_Navy.jpg",
+   "sourceSha256": "7e805cdf067deabd7480e0c3cbd5ef3cb7c6d0529a6e4149a1c18b463cd70374",
+   "crop": [
+    580,
+    10,
+    380,
+    475
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Rear_Admiral_RB_Pandit_presenting_a_memento_to_Col_Tayeb_Morseli_of_the_Algerian_Navy.jpg/960px-Rear_Admiral_RB_Pandit_presenting_a_memento_to_Col_Tayeb_Morseli_of_the_Algerian_Navy.jpg"
+  },
+  {
+   "file": "mno_algerian_02.png",
+   "navy": "algerian",
+   "from": 2018,
+   "kind": "photograph",
+   "subject": "Benayed Abdelhak, Algerian National Navy",
+   "credit": "Commander, U.S. Naval Forces Europe-Africa/U.S. 6th Fleet",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:181203-N-WO404-095_Benayed_Abdelhak.jpg",
+   "sourceSha256": "97ea1262fdafd86001e259afb4df9cd71881ade0caa67834ee1597e42ecfa5f8",
+   "crop": [
+    3018,
+    1130,
+    1324,
+    1655
+   ]
+  },
+  {
+   "file": "mno_algerian_03.png",
+   "navy": "algerian",
+   "from": 2022,
+   "kind": "photograph",
+   "subject": "Mahfoud Benmeddah, Algerian National Navy",
+   "credit": "Mass Communication Specialist 2nd Class Cameron C. Edy, U.S. Navy",
+   "licence": "Public domain (US government work)",
+   "source": "https://commons.wikimedia.org/wiki/File:NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_(7453706).jpg",
+   "sourceSha256": "38c18017b3418857c9e369ff30949bb99ec47b660d96df207446f549d6193866",
+   "crop": [
+    600,
+    60,
+    1440,
+    1800
+   ],
+   "sourceFile": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_%287453706%29.jpg/3840px-NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_%287453706%29.jpg"
+  },
+  {
    "file": "mno_uae_02.jpg",
    "navy": "uae",
    "kind": "painting",
@@ -3639,220 +3745,6 @@
     523,
     364,
     455
-   ]
-  },
-  {
-   "file": "mno_nigerian_01.jpg",
-   "navy": "nigerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    7,
-    517,
-    376,
-    470
-   ]
-  },
-  {
-   "file": "mno_nigerian_02.jpg",
-   "navy": "nigerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    395,
-    517,
-    376,
-    470
-   ]
-  },
-  {
-   "file": "mno_nigerian_03.jpg",
-   "navy": "nigerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    785,
-    517,
-    372,
-    465
-   ]
-  },
-  {
-   "file": "mno_nigerian_04.jpg",
-   "navy": "nigerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    1172,
-    517,
-    376,
-    470
-   ]
-  },
-  {
-   "file": "mno_nigerian_05.jpg",
-   "navy": "nigerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    1561,
-    517,
-    376,
-    470
-   ]
-  },
-  {
-   "file": "mno_nigerian_06.jpg",
-   "navy": "nigerian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    1949,
-    517,
-    376,
-    470
-   ]
-  },
-  {
-   "file": "mno_nigerian_07.jpg",
-   "navy": "nigerian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "South Africa, Nigeria, Kenya.jpeg",
-   "sourceSha256": "fb5c263a7fb54d77228320977dc84f3f4b76e41c62fd42de06c425307ff145b6",
-   "crop": [
-    2339,
-    517,
-    372,
-    465
-   ]
-  },
-  {
-   "file": "mno_algerian_01.jpg",
-   "navy": "algerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    22,
-    21,
-    408,
-    510
-   ]
-  },
-  {
-   "file": "mno_algerian_02.jpg",
-   "navy": "algerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    455,
-    21,
-    412,
-    515
-   ]
-  },
-  {
-   "file": "mno_algerian_03.jpg",
-   "navy": "algerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    890,
-    21,
-    412,
-    515
-   ]
-  },
-  {
-   "file": "mno_algerian_04.jpg",
-   "navy": "algerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    1325,
-    21,
-    412,
-    515
-   ]
-  },
-  {
-   "file": "mno_algerian_05.jpg",
-   "navy": "algerian",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    1761,
-    21,
-    408,
-    510
-   ]
-  },
-  {
-   "file": "mno_algerian_06.jpg",
-   "navy": "algerian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    2194,
-    21,
-    412,
-    515
-   ]
-  },
-  {
-   "file": "mno_algerian_07.jpg",
-   "navy": "algerian",
-   "sex": "f",
-   "kind": "painting",
-   "credit": "SocRefleX27 / SEST-DEV, generated with Google Gemini",
-   "licence": "CC BY-NC-ND 4.0",
-   "source": "Algeria, Egypt.jpeg",
-   "sourceSha256": "11d619adae2222701569f7428664f4cc4b7152efe0ac48c8a5e4f99494f67b71",
-   "crop": [
-    2629,
-    21,
-    412,
-    515
    ]
   },
   {
@@ -5420,22 +5312,6 @@
     "Houda",
     "Samira",
     "Karima"
-   ]
-  },
-  "algerian": {
-   "first": [
-    "Samira",
-    "Djamila",
-    "Farida",
-    "Lila"
-   ]
-  },
-  "nigerian": {
-   "first": [
-    "Ngozi",
-    "Folake",
-    "Amina",
-    "Chioma"
    ]
   }
  },

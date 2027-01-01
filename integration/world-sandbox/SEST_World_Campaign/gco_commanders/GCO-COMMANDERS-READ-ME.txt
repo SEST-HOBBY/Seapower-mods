@@ -22,7 +22,7 @@ plugins/sest_runtime.ini: GCO then shows DCM's book exactly as shipped.
 
 SEST's own portraits in this folder:
 
-56 painted portraits for 8 navies, 16 of them of women: SocRefleX27 /
+42 painted portraits for 6 navies, 12 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
 Navies with a woman's portrait have women's names too, and an officer's
@@ -943,6 +943,41 @@ name and face go together.
       Public domain (US government work)
       (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
       https://commons.wikimedia.org/wiki/File:Rob_Garside,_Robert_Fulford_and_Ayd%C4%B1n_%C5%9Eirin_151024-N-YL073-275_(22276071158).jpg,
+      cropped and scaled to 384 x 480.
+  mno_nigerian_01.png: photograph of Ibok Ekwe Ibas, Nigerian Navy by
+      Mass Communication Specialist 1st Class Nathan Laird, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:Ibok-Ete_Ibas.jpg, cropped
+      and scaled to 384 x 480.
+  mno_nigerian_02.png: photograph of Oladele Daji, Nigerian Navy by Mass
+      Communication Specialist 2nd Class Sara Eshleman, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:190729-N-EV253-0488_Nigerian_Navy_Rear_Adm._Oladele_Daji.jpg,
+      cropped and scaled to 384 x 480.
+  mno_nigerian_03.png: photograph of B. E. E. Enwo, Nigerian Navy by
+      Mass Communication Specialist 1st Class Kyle Steckler, U.S. Navy,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:190319-N-RG482-0084_(40454471893).jpg,
+      cropped and scaled to 384 x 480.
+  mno_algerian_01.png: photograph of Tayeb Morseli, Algerian National
+      Navy by Indian Navy, CC BY 2.5 in
+      (https://creativecommons.org/licenses/by/2.5/in/deed.en). From
+      https://commons.wikimedia.org/wiki/File:Rear_Admiral_RB_Pandit_presenting_a_memento_to_Col_Tayeb_Morseli_of_the_Algerian_Navy.jpg,
+      cropped and scaled to 384 x 480.
+  mno_algerian_02.png: photograph of Benayed Abdelhak, Algerian National
+      Navy by Commander, U.S. Naval Forces Europe-Africa/U.S. 6th Fleet,
+      Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:181203-N-WO404-095_Benayed_Abdelhak.jpg,
+      cropped and scaled to 384 x 480.
+  mno_algerian_03.png: photograph of Mahfoud Benmeddah, Algerian
+      National Navy by Mass Communication Specialist 2nd Class Cameron
+      C. Edy, U.S. Navy, Public domain (US government work)
+      (https://commons.wikimedia.org/wiki/Template:PD-USGov). From
+      https://commons.wikimedia.org/wiki/File:NAVEUR-NAVAF_attends_the_13th_Trans-Regional_Seapower_(7453706).jpg,
       cropped and scaled to 384 x 480.
 
 The photographs show real officers, used only as likenesses. A
