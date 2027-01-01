@@ -15,7 +15,7 @@
   },
   {
    "path": "Gallery/specs.js",
-   "sha256": "a8432b80072ff328c92946e1201489b4f69dcbabc4118f216aaa2016acaaacb3"
+   "sha256": "f00e1b600c3f8c54a132ea1de7f37492babdaade01a309bd05d1d373c4588a2f"
   },
   {
    "path": "LOAD-ORDER.txt",
@@ -35,15 +35,15 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "6774c4a9a48904a4c46530165f497c5d05676bd233a3e8391c8debe7342f865b"
+   "sha256": "f7c069da6871ee41f5f2fe96656e6532ddfb4bc92ab6518d55f87f6fc53c4829"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "abacbaaed0ea077ba1378e82f4571f377739b0647d27ad4d6996f76a19e97fe8"
+   "sha256": "31766f094acc0678c3ec608be8a69bf54bb399d140e963f7a3e0099c8dbf1064"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "b28c5d585a50b58f0a4b26273c5d5af3469efb0d742c55a756760800a023e061"
+   "sha256": "c64efecb02afd69eb73decaab3c81b8acd2a0489fb9edd210456febb3a631f31"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
@@ -104,6 +104,106 @@
   {
    "path": "vessels_overwrite/tdk_ffg_salihreis_Reload_SEST.ini",
    "sha256": "c9bb450cb758a305246db6d8f877ac3f6562a3b235668becd1d958a29fa458f3"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt1_051_2027_Catalog_SEST.ini",
+   "sha256": "ade7b02dc7dfad39cd249dfe7196962a9ee29d0aa52aacb5cd611bef9b6b43f7"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt1_052_2027_Catalog_SEST.ini",
+   "sha256": "985947a27a2d82e0e7e809d1a1947fe5daf77d1ecaeb0c7ec053a258993e503c"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt1_054_2027_Catalog_SEST.ini",
+   "sha256": "9600842da0da949564d42e132a390bc3b330684d79083befc0b1d8dcac86d4dc"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt1_062_2027_Catalog_SEST.ini",
+   "sha256": "326ec0d0b227c0b2db824d5278eb1eb562bdd7390c9d969b3e12e5097bbe3faa"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt1_064_2027_Catalog_SEST.ini",
+   "sha256": "a155ec544ec813a4a4d6dece21047f2d05474dbc8e132253e22194034c1c2b06"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_079_2027_Catalog_SEST.ini",
+   "sha256": "94cf699db5260206f8cf040e72c9d9671dd5ee3a2855ca450680416704bac75f"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_080_2027_Catalog_SEST.ini",
+   "sha256": "d7f397a5a83e9880679e648620c8b2e1e923d22c1182e979286ff74f00c7ce50"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_081_2027_Catalog_SEST.ini",
+   "sha256": "c7b333d9c9d035fa624e72066c52efb135edd40b1e4b417e4febad3fbe1d8732"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_084_2027_Catalog_SEST.ini",
+   "sha256": "95f270cc4d7b5ce5711c43fe974b2e95389bdc3ef387138a460cd1ba96e7c5ee"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_085_2027_Catalog_SEST.ini",
+   "sha256": "ec77d9769fa0f26939585d43d7706912232dc166b8c50981c8de348aec7b393b"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_088_2027_Catalog_SEST.ini",
+   "sha256": "c95ef47c4ef671fc6a8a392c05ce373d67f389fce2c37e3ca65792ddec7ade88"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_089_2027_Catalog_SEST.ini",
+   "sha256": "484cd31f0074ad2f83307e3b27e26d0df70a9b32a5079969f0405dd5db3b159c"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_091_2027_Catalog_SEST.ini",
+   "sha256": "6808096a52c78cc6a18e0070bc3c07f1d49684e60a7055546dac8f8b3edfd09d"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_092_2027_Catalog_SEST.ini",
+   "sha256": "a2e32408a8d44e224e0e65ed10009005f53b60605c112d29de7ca69b1eb5d4a2"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_097_2027_Catalog_SEST.ini",
+   "sha256": "68d2d433f71e5ccae9b92190a1d5ab16d073fb7990e4242b5a10142e66818908"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_098_2027_Catalog_SEST.ini",
+   "sha256": "70e6291b5d8fae4a0d36970225183c6a721780e04f573187cb5643e135836b72"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_099_2027_Catalog_SEST.ini",
+   "sha256": "b1246bb59febf72f9a3c3ded2e94f445856d4796da49f3264f9be854a2435b11"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_100_2027_Catalog_SEST.ini",
+   "sha256": "da1a76bf4b588ee14b281432cae86595c4c38980d6538833d796be0995a3f10f"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_108_2027_Catalog_SEST.ini",
+   "sha256": "f0bb4b4ba8d66b2b01e7d318e81d9bd1db3f6967c619f2a4819eb58d52896ebb"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_113_2027_Catalog_SEST.ini",
+   "sha256": "85e955e6b48584d6d1cfeca2cd99ee21fb6f7128d542441c65cadd47046e889c"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_117_2027_Catalog_SEST.ini",
+   "sha256": "85312d855bc03f65ea2769539263ff3684d46f96c6efa14b01fb9cd07ceff269"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2A_119_2027_Catalog_SEST.ini",
+   "sha256": "47b1ae96ce5c2040e35348662d6fe29f2fbb736ba7209a9ded43df78d3e0f574"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2_072_2027_Catalog_SEST.ini",
+   "sha256": "8b3ac012ab21f2280cee4e6ade431e916cbe4756066535a84ca18aacc4228c4c"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt2_075_2027_Catalog_SEST.ini",
+   "sha256": "628f7845dd8995fa58e712f747aaabfafeab10fc75650b6d4697afe1ffffc0f0"
+  },
+  {
+   "path": "vessels_overwrite/usn_ddg_arleigh_flt3_2027_Catalog_SEST.ini",
+   "sha256": "1135a4ae73ae69968f36df1f0e69b7ceecaff9aa1656479424949d55971012df"
   }
  ],
  "delete": [

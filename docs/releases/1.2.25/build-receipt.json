@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "b28c5d585a50b58f0a4b26273c5d5af3469efb0d742c55a756760800a023e061",
-    "SEST.ContactsFix.dll": "6774c4a9a48904a4c46530165f497c5d05676bd233a3e8391c8debe7342f865b",
-    "SEST.IdentifyDataPaths.dll": "abacbaaed0ea077ba1378e82f4571f377739b0647d27ad4d6996f76a19e97fe8"
+    "SEST.RuntimeFixes.dll": "c64efecb02afd69eb73decaab3c81b8acd2a0489fb9edd210456febb3a631f31",
+    "SEST.ContactsFix.dll": "f7c069da6871ee41f5f2fe96656e6532ddfb4bc92ab6518d55f87f6fc53c4829",
+    "SEST.IdentifyDataPaths.dll": "31766f094acc0678c3ec608be8a69bf54bb399d140e963f7a3e0099c8dbf1064"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -216,8 +216,8 @@
     "integration/beta-feature-parity/runtime/SalvoSelect.cs": "bee2823bfec5f02aa63b8234c69fedac155da5aea1c79f2207cfc133f97e0743",
     "integration/beta-feature-parity/runtime/SalvoSelectRules.cs": "865e4b7d8a9ce8603896024c461b4c54c5e17d469d35c943dcc5de465c40ee95",
     "integration/beta-feature-parity/runtime/SalvosFlyOn.cs": "e187c7cb4125792e16d5db278247f77fba7e981f8283a55f1d0094a356eed0fb",
-    "integration/beta-feature-parity/runtime/SaveUnitRenameRules.cs": "87510a2e8eff7c2dbd8c250feb34ddf468bd88329986f59c90cce89151ab10fb",
-    "integration/beta-feature-parity/runtime/SaveUnitRenames.cs": "36e32a1a2f3b3674cef2fbb818fa567b8c5f345be11f734bf533200c1be7878f",
+    "integration/beta-feature-parity/runtime/SaveUnitRenameRules.cs": "085191b323d8c53311d52b85e71135cefc3a3731fcdb326c9ab00500845d21bb",
+    "integration/beta-feature-parity/runtime/SaveUnitRenames.cs": "e8f95d88905f208775def459a28609becb3ba181b3ed24da5fd2d053b3a8b300",
     "integration/beta-feature-parity/runtime/SeaIceAntarcticData.g.cs": "3c09d8bed523e5f67cedf86acd9e179ef9379247e2532782c46dc412c0932d3a",
     "integration/beta-feature-parity/runtime/SeaIceArcticData.g.cs": "533e94bc4e1fff3631a306b5156039eb4aa5af031c7a183e26e792b6099446ab",
     "integration/beta-feature-parity/runtime/SeaIceBattle.cs": "8c9824032a41046ffef52b12f1ce3ca69d66750635b3dd41e21e3b4d0d49b276",
