@@ -1,5 +1,5 @@
 {
- "_comment": "MNO 1.2.25 as an update of the published MNO 1.2.24 Workshop item 3849057685. files: what 1.2.25 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.24 bytes of the files replaced or removed.",
+ "_comment": "MNO 1.2.25 as an update of MNO 1.2.24 hotfix 1, Workshop item 3849057685. files: what 1.2.25 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.24 bytes of the files replaced or removed.",
  "format": 4,
  "release": "1.2.25",
  "item": "3849057685",
@@ -31,7 +31,7 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "e0b8548ffe74a8ed29b9c4106cc57a8f00dfbffe71cf649010ac4c8584b62b04"
+   "sha256": "a503fd088a99eb1d1daec317f90526efdecfba7680310de1c89dbbec6419c681"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
@@ -78,7 +78,7 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "c7bf5e273947db42af4c9a2fb65e3e86f52b6a7fe9b368209d08779b29cc8759"
+   "sha256": "6435ed88b8d51122980e1ce278dad2f48809ff900f59804613878dea8f3f269e"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",

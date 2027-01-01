@@ -7,7 +7,7 @@
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
     "SEST.RuntimeFixes.dll": "7e2dae6a65066dc3b3d08bcf820fc27de487387d1f1c8cd11406e1dea02cd6fa",
-    "SEST.ContactsFix.dll": "e0b8548ffe74a8ed29b9c4106cc57a8f00dfbffe71cf649010ac4c8584b62b04",
+    "SEST.ContactsFix.dll": "a503fd088a99eb1d1daec317f90526efdecfba7680310de1c89dbbec6419c681",
     "SEST.IdentifyDataPaths.dll": "04d8f2a9732c5a2b16431023d2e7e4a5fcefeb7a88a511e8b1eb1ae51a6ff005"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
@@ -341,7 +341,7 @@
     "integration/beta-feature-parity/ui/ContactsSurfaceFix.cs": "fd2682e33ca5dd21bef3570db343fe6879bb1d6e98517f66ab86305b84eafc25",
     "integration/beta-feature-parity/ui/CostCatalogueCache.cs": "d0d352c276c206a3c81a91f10569657d05f778ec7f2e0d76813cc0e723188652",
     "integration/beta-feature-parity/ui/DcmImages.cs": "385ed899245328726066d10478fb8bcd34a18283018ee185150af949f627cd88",
-    "integration/beta-feature-parity/ui/DiagnosticModules.cs": "d34e8121156fc21535431eb0381e56fd56714657df043b13af20fbf187715910",
+    "integration/beta-feature-parity/ui/DiagnosticModules.cs": "b65c17e0c0330ef0c78a45fb10311fa16c5492956bf357f64c15d9411c7be1a0",
     "integration/beta-feature-parity/ui/FlightFlagReader.cs": "576a7e2790487e3121bc0d1a755d8850f98c916523ff7f3e4c02727c39aeaf7e",
     "integration/beta-feature-parity/ui/FormationBoard.cs": "53331443594daccb5cc6bb52ffae67a6c6969f1818df75a50516e6d1b3c8b3a7",
     "integration/beta-feature-parity/ui/FormationBoardRules.cs": "f667073f226284fc44edafbee32e6345b016fe94319bfad8075ba86ecd688c8e",
@@ -357,7 +357,7 @@
     "integration/beta-feature-parity/ui/GameBuilds.cs": "84198fec63657874bec1e15173c136c079f9812edca94aa6546965cb65d5247e",
     "integration/beta-feature-parity/ui/InputPolicy.cs": "c8dc05f5c7dd9800e61e894003172deb5d8685c39eaac737df68bd1bfdee1fdb",
     "integration/beta-feature-parity/ui/LookupCache.cs": "2e245a82cb12530f901020d23d00686ee75b0dacfe388d2e4fcb6fadd78d9e73",
-    "integration/beta-feature-parity/ui/PerformanceReview.cs": "574bb37eec8881e935247d4ce803df9ee8432ac590e980f2d65f546b06227193",
+    "integration/beta-feature-parity/ui/PerformanceReview.cs": "41a50020369b9f2c89091796943ba9fa4bebec33213907fa823019b74c6a1aa9",
     "integration/beta-feature-parity/ui/RiggingObservationWindow.cs": "dc21c4dfaabca690cd240130e336341e6c373c304791f13bcab99bc401e9d0d2",
     "integration/beta-feature-parity/ui/ScopeValueCache.cs": "0674cde78328213b771c0a82365938073dacb53eb38494591270b76953d839e5",
     "integration/beta-feature-parity/ui/SimulationProbe.cs": "a66ef1cf7c289ab446110152539ab4e23ef8be5e8294f254ff5f088d9abfb54a",

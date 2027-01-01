@@ -54,8 +54,8 @@
 //
 // Since 17 Oct 2026 (1.3.0) it also guards the campaign map against the
 // error box after a mission (TileGuard, TileGuard=1 in the ini, on unless
-// 0): see TileGuard below. It is the only part that patches game code, and
-// it does so through the HarmonyX BepInEx has already loaded.
+// 0): see TileGuard below. It and CatalogGuard (1.4.1) are the parts that patch
+// game code, and they do so through the HarmonyX BepInEx has already loaded.
 //
 // 1.3.1 (17 Dec 2026) asked Keel to start it before the game's first load
 // screen (Keel.BlockingStart). 1.3.2 (MNO 1.1.1) takes that back: Keel 0.9.0
@@ -85,6 +85,10 @@
 // config and writes nothing: the answer stays the player's, given to Keel.
 // The notice comes out again when Keel asks by itself on a blocking start.
 //
+// 1.4.1 (1 Jan 2027) keeps a full mod list under the game's limit of 4,032
+// unit classes (CatalogGuard below). It is here because it must be in place
+// before the first load screen, and this plugin is the one Keel starts then.
+//
 // Built by build_plugin.py against Unity's public API and Anchor Chain's
 // two public types (stubs/AnchorChain.cs).
 using System;
@@ -105,7 +109,7 @@ namespace Sest.MenuBackground
     // Anchor Chain creates this with Activator.CreateInstance, which a Unity
     // component cannot be, so the entry point builds the component itself on
     // a GameObject that survives scene changes.
-    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.4.0")]
+    [ACPlugin("io.github.sest-hobby.menu-background", "SEST Menu Background", "1.4.1")]
     public class MenuBackgroundMod : IAnchorChainMod
     {
         public void TriggerEntryPoint()
@@ -146,6 +150,7 @@ namespace Sest.MenuBackground
 
         void Awake()
         {
+            CatalogGuard.Install();   // first, and whatever the ini says: without it the game may not load
             try { Configure(); }
             catch (Exception e) { film = null; Debug.LogWarning(Tag + "not started: " + e.Message); }
             if (trust != null)
@@ -772,6 +777,164 @@ namespace Sest.MenuBackground
             foreach (var p in m.GetParameters()) names.Add(p.ParameterType.Name);
             return m.DeclaringType.FullName + "." + m.Name + "(" + string.Join(", ", names.ToArray()) +
                    ") -> " + m.ReturnType.Name;
+        }
+    }
+
+    // The game's limit on unit classes (1.4.1, 1 Jan 2027). While it loads, the
+    // game numbers every unit file and, for each warship with more than one
+    // loadout, one more class per named loadout (the "USS X, 1985 fit" rows of
+    // its unit lists). Its contact classification holds 4,032 numbers; one more
+    // and it stops on the loading screen ("The unit catalog contains 4040
+    // classes, but classification supports at most 4032"). That happened to the
+    // full MNO mod list on 1 Jan 2027, when one Required Item added destroyers.
+    //
+    // Under the limit this changes nothing. When the whole catalog would go
+    // over, the last warships in the list get no rows of their own for their
+    // named loadouts, as many as it takes. The ships stay, and so do their
+    // loadouts, chosen on the ship as for any ship without such rows. The
+    // numbers stay without gaps: the game indexes an array with them.
+    public static class CatalogRules
+    {
+        public const int GameLimit = 4032;
+        // Numbers left free.
+        public const int Spare = 4;
+
+        // next: the number this ship's first loadout would get. loadouts: how
+        // many it has (the plain ones included, so at most too many). filesLeft:
+        // unit files still to be numbered after this ship.
+        public static bool Fits(int next, int loadouts, int filesLeft, int limit)
+        {
+            return next + loadouts + filesLeft <= limit - Spare;
+        }
+    }
+
+    // Counts the unit files as the game lists them (GetIniNames) and decides
+    // ship by ship (AppendLoadoutUnits). If the list could not be counted, the
+    // rows are left out altogether rather than risk the limit.
+    public static class CatalogGuard
+    {
+        public const string Tag = "[SEST Catalog] ";
+        const BindingFlags Any = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public |
+                                 BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+        static int limit = CatalogRules.GameLimit;
+        static int files, seen, ships, rows;
+        static bool numbering;
+        static FieldInfo loadoutsField;
+
+        public static void Install()
+        {
+            try
+            {
+                Type harmonyType = null, methodType = null, provider = null, utils = null, unit = null;
+                foreach (var asm in AppDomain.CurrentDomain.GetAssemblies())
+                {
+                    if (harmonyType == null) harmonyType = asm.GetType("HarmonyLib.Harmony", false);
+                    if (methodType == null) methodType = asm.GetType("HarmonyLib.HarmonyMethod", false);
+                    if (provider == null) provider = asm.GetType("SeaPower.UnitMetadataProvider", false);
+                    if (utils == null) utils = asm.GetType("SeaPower.ClassInfoUtils", false);
+                    if (unit == null) unit = asm.GetType("SeaPower.SimpleObjectParameters", false);
+                }
+                MethodInfo list = provider == null ? null : provider.GetMethod("GetIniNames", Any);
+                MethodInfo append = provider == null ? null : provider.GetMethod("AppendLoadoutUnits", Any);
+                loadoutsField = unit == null ? null : unit.GetField("_loadouts", Any);
+                if (harmonyType == null || methodType == null || list == null || append == null || loadoutsField == null
+                    || list.ReturnType != typeof(IEnumerable<string>) || append.ReturnType != typeof(int)
+                    || !HasParameters(append, "folder", "objectIni", "simpleParams", "unitId"))
+                {
+                    Debug.Log(Tag + "not installed: this game build numbers its units another way");
+                    return;
+                }
+                var capacity = utils == null ? null : utils.GetProperty("BitCapacity", Any);
+                if (capacity != null) limit = (int)capacity.GetValue(null, null);
+
+                MethodInfo patch = null;
+                foreach (var m in harmonyType.GetMethods(BindingFlags.Instance | BindingFlags.Public))
+                {
+                    if (m.Name != "Patch") continue;
+                    var ps = m.GetParameters();
+                    if (ps.Length >= 3 && ps[0].ParameterType == typeof(MethodBase) && ps[1].Name == "prefix"
+                        && ps[2].Name == "postfix") { patch = m; break; }
+                }
+                var ctor = methodType.GetConstructor(new[] { typeof(MethodInfo) });
+                if (patch == null || ctor == null)
+                {
+                    Debug.Log(Tag + "not installed: this HarmonyX has no Patch(original, prefix, postfix)");
+                    return;
+                }
+                object harmony = Activator.CreateInstance(harmonyType, "io.github.sest-hobby.catalog-guard");
+                // The ship rule first: without the count it still keeps the game under its limit.
+                Patch(harmony, patch, ctor, append, 1, "BeforeAppend");
+                Patch(harmony, patch, ctor, list, 2, "AfterList");
+                Debug.Log(Tag + "ready: the game numbers at most " + limit + " unit classes");
+            }
+            catch (Exception e)
+            {
+                if (e is TargetInvocationException && e.InnerException != null) e = e.InnerException;
+                Debug.LogWarning(Tag + "not installed: " + e.GetType().Name + ": " + e.Message);
+            }
+        }
+
+        static bool HasParameters(MethodInfo m, params string[] names)
+        {
+            var ps = m.GetParameters();
+            if (ps.Length != names.Length) return false;
+            for (int i = 0; i < names.Length; i++) if (ps[i].Name != names[i]) return false;
+            return true;
+        }
+
+        static void Patch(object harmony, MethodInfo patch, ConstructorInfo ctor, MethodInfo target, int slot, string mine)
+        {
+            var args = new object[patch.GetParameters().Length];
+            args[0] = target;
+            args[slot] = ctor.Invoke(new object[] { typeof(CatalogGuard).GetMethod(mine, BindingFlags.Static | BindingFlags.NonPublic) });
+            patch.Invoke(harmony, args);
+        }
+
+        // The game lists four folders, then numbers what it listed. A list after
+        // numbering began is a new load.
+        static void AfterList(ref IEnumerable<string> __result)
+        {
+            if (__result != null) __result = Counted(__result);
+        }
+
+        static IEnumerable<string> Counted(IEnumerable<string> names)
+        {
+            if (numbering) { numbering = false; files = seen = ships = rows = 0; }
+            foreach (string name in names) { files++; yield return name; }
+        }
+
+        // Called once for every unit file, in the order of the list.
+        static bool BeforeAppend(string folder, object simpleParams, int unitId, ref int __result)
+        {
+            try
+            {
+                numbering = true;
+                seen++;
+                if (!string.Equals(folder, "vessels", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (rows > 0 && string.Equals(folder, "biologic", StringComparison.OrdinalIgnoreCase)) Report();
+                    return true;
+                }
+                var loadouts = simpleParams == null ? null : loadoutsField.GetValue(simpleParams) as System.Collections.ICollection;
+                int n = loadouts == null ? 0 : loadouts.Count;
+                if (n <= 1 || (files > 0 && CatalogRules.Fits(unitId, n, Math.Max(0, files - seen), limit))) return true;
+                ships++;
+                rows += n;
+                __result = unitId;
+                return false;
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning(Tag + "a ship was left to the game: " + e.Message);
+                return true;
+            }
+        }
+
+        static void Report()
+        {
+            Debug.Log(Tag + files + " unit files, limit " + limit + ": the last " + ships + " warships with several loadouts have no rows of their own for them in the unit lists (up to "
+                      + rows + " rows); the ships and their loadouts are all there");
+            rows = 0;
         }
     }
 

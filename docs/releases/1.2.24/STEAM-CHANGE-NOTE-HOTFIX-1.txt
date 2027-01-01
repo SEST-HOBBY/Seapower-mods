@@ -1,0 +1,6 @@
+Modern Naval Operations 1.2.24 hotfix 1 | The game starts again with the full mod list
+- Fixed: "The unit catalog contains 4040 classes, but classification supports at most 4032" on the loading screen. The game can number 4,032 unit classes and counts every named ship loadout as one. An update of Turkish Navy Mod on 1 January took the full MNO list over that.
+- If the game is stuck for you: let Steam update MNO and start the game. It asks whether to start with all mods disabled, because the last start did not finish. Press Ignore. Do not press Disable All Mods.
+- MNO now keeps the list under the limit when other mods add ships. If it is ever needed, the last ships in the list lose their separate loadout rows in the unit lists; the ships and their loadouts stay.
+- 18 entries that only changed a ship's looks left the unit lists: "no gunners" on ten German frigates and corvettes, "empty deck" on four Spanish carriers, and a misspelt double of Clemenceau.
+- Nothing else changes: same mods, same load order, MNO Loader stays 1.2.8. Saved games continue.
