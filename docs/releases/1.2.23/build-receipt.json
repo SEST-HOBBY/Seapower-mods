@@ -6,9 +6,9 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "800747b7dec0a16b6fa559fddf43a0d6a198d0941c78205373c9209a76fb3632",
-    "SEST.ContactsFix.dll": "491dab23ff52e665372cfdea2d3ee82c59ded59a686e68ee65cff0cf22438d7f",
-    "SEST.IdentifyDataPaths.dll": "b46efb09ee22c583eac800159c00ddca8d2efa035d8d91aa6384bd33ee8ac004"
+    "SEST.RuntimeFixes.dll": "075308d3217b57637b95f62b9c45372f3d4a204d89cb87735a03860c9e54a92f",
+    "SEST.ContactsFix.dll": "ac7c5b2ecf9474877e8786d9e50a7b934abc8b3e83e73370770822ea49ab94c8",
+    "SEST.IdentifyDataPaths.dll": "a5cecebe7b26fe0022329cd3fc998f268c805fe2c47a965f85e43d90cf8bd388"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -187,7 +187,7 @@
     "integration/beta-feature-parity/runtime/NuclearWeaponsData.g.cs": "e2a5294ee64525dc5da7b8a7cb94389bd507f4fe0f44d4fc4a66e239a80c63a6",
     "integration/beta-feature-parity/runtime/PageBoard.cs": "08cf98dee980fea4a829d29ad49f5f6b1536efe63f01fe602b94a8814cfe5e71",
     "integration/beta-feature-parity/runtime/PageBoardRules.cs": "fca5987e89ebbcbc7876d4926caea074d7fad390eb41200595ebe7c9fa32dfa8",
-    "integration/beta-feature-parity/runtime/PalletRelease.cs": "e8f007d5e88d638fb33b2c21e0690499ddd4924728d361a01beccaca55077e36",
+    "integration/beta-feature-parity/runtime/PalletRelease.cs": "0531b91ad8bddcf30361b6d58c6bc729aa6765144b8b795f824fc20bd7514dc7",
     "integration/beta-feature-parity/runtime/PalletStrikes.cs": "0663cfb533b231c58d047ac55240d4eb8a4cea00dc02ec0c12482c24bd710f23",
     "integration/beta-feature-parity/runtime/PalletStrikesRules.cs": "66cf4fea62d2610eb61c2b766c896f7c827a4e83d51ef9fe5be1412c47e1e895",
     "integration/beta-feature-parity/runtime/PatchCensus.cs": "c1fd5ec644654b4eb276200fac45202c0fcd247a1af7457db6a6dbba1bb3ad4e",
@@ -234,7 +234,7 @@
     "integration/beta-feature-parity/runtime/Straits.cs": "7542724832398f36deeffde830e93c1d6b327ec56d9f97de7d385dabc3b3bc82",
     "integration/beta-feature-parity/runtime/StraitsData.g.cs": "bd9948f081d6d59ffe6ed14564a006b2be5a705a77feb41dd330f0632aa24947",
     "integration/beta-feature-parity/runtime/StraitsRoutes.cs": "698e9f5d30add22efceb7d15db9fc23ebf479249ec5719c7c39bc83a529efed8",
-    "integration/beta-feature-parity/runtime/StrikeMenu.cs": "748f73a5cc9bdba88777ae0edbe14098ef5717614d9291e19a843a1471534b0e",
+    "integration/beta-feature-parity/runtime/StrikeMenu.cs": "e446030519cfc28b7e9075fcf46686ae1c0f9dac93aa00d3c1ac8c8d50b6313b",
     "integration/beta-feature-parity/runtime/StrikePanel.cs": "3727306c73f8252b31b53b36285e9e66105941066a9c05001da77b4632fce598",
     "integration/beta-feature-parity/runtime/StrikePanelViewModel.cs": "5064403b9f413704c2a8787060d284932eb3e37bf99fe06fe134820d72d583be",
     "integration/beta-feature-parity/runtime/StrikePlanner.cs": "ec1c017e2a9bec7c3148dedb9d47ac5f2a9aed9c38e241dd2459311ebbb69be8",

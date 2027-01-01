@@ -8,8 +8,8 @@ ships sail in the convoys and the world's traffic.
 Euromod's Anchorchain Expansion Pack has left the list, because Steam no longer offers it. MNO
 runs without it; nuclear explosions are smaller and hull damage and smoke plainer.
 Missile pallets (Rapid Dragon and MNO's own) let out their missiles in a battle without that
-pack, and share them over the strike plan's targets or the hostile ships within 10 nm of the
-one attacked. Right-click the aircraft to send all of them at one target. PalletRelease=0 and
+pack, and share them over the strike plan's targets or the hostile ships or land
+targets near the one attacked. Right-click the aircraft to send all of them at one target. PalletRelease=0 and
 PalletTargets=0 turn this off.
 A citation opened from Global Command Operations' Service Record comes up in front of it
 (CitationInFront=0 leaves it where it was).

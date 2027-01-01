@@ -191,11 +191,11 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "491dab23ff52e665372cfdea2d3ee82c59ded59a686e68ee65cff0cf22438d7f"
+   "sha256": "ac7c5b2ecf9474877e8786d9e50a7b934abc8b3e83e73370770822ea49ab94c8"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "b46efb09ee22c583eac800159c00ddca8d2efa035d8d91aa6384bd33ee8ac004"
+   "sha256": "a5cecebe7b26fe0022329cd3fc998f268c805fe2c47a965f85e43d90cf8bd388"
   },
   {
    "path": "plugins/SEST.MenuBackground.dll",
@@ -203,15 +203,15 @@
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "800747b7dec0a16b6fa559fddf43a0d6a198d0941c78205373c9209a76fb3632"
+   "sha256": "075308d3217b57637b95f62b9c45372f3d4a204d89cb87735a03860c9e54a92f"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "ae56bb85743ceff98416e08744345e52856ab76526192fa4ddba0597d2dafb74"
+   "sha256": "fd57876a537a2d86204b92a82ecd1a85ad44bfe7226d5d8d276a674f73f73d5e"
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "9c564e0c985da1f7fcb111caa6f27c34a1bfd84bdb007c5783b3bb8e9e617c6d"
+   "sha256": "155d471e1bd158197e9d683f8131a7d3867fd1b1cd6d4687121404c2208a7378"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",

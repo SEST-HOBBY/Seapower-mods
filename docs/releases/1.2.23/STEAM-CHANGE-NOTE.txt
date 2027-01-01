@@ -3,7 +3,7 @@ Modern Naval Operations 1.2.23 | 30 new mods, missile pallets work again, GBU-31
 - Euromod - Anchorchain Expansion Pack leaves the list: Steam no longer offers it. MNO runs without it.
 - GCO: the shipyard sells the new ships and aircraft of each nation, South Africa sails and flies its own forces, and the new merchant ships sail in convoys and the world's traffic. Taiwan's Kang Ding frigates use Republic of China Armed Forces' model.
 - Fixed: GBU-31 and GBU-32 bombs release at every height. The MALD-N decoy flies to its full 500 nmi.
-- Fixed: missile pallets (Rapid Dragon) release their missiles again. They share them over the strike plan's targets, or over the hostile ships near the one you attack; right-click the aircraft to send all at one target.
+- Fixed: missile pallets (Rapid Dragon) release their missiles again. They share them over the strike plan's targets, or over the hostile ships or land targets near the one you attack; right-click the aircraft to send all at one target.
 - Fixed: a citation opened from the Service Record comes up in front of it.
 - Strike planner (Ctrl+F8): it says what is wrong, with which unit, and what would mend it. Missile pallets are timed by the missiles in them.
 - The MNO Gallery opens its browser outside the game, so Steam no longer keeps showing Sea Power as running because of it.
