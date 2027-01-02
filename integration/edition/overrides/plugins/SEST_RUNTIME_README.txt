@@ -6,7 +6,8 @@ takes the button out).
 MNO Gallery (Ctrl+F1): Print / PDF puts a unit on one page. Your own aircraft loadouts and saved
 ship loadouts stand in the gallery and can be printed too.
 Global Command Operations, F11 in five pages: Situation, Forces, Orders, Costs and Campaign.
-Every order opens on a page of its own. Eight settings that change how hard the war is can be set
+Every order opens on a page of its own. On the campaign map's left bar it is called War Room, in
+place of the small Combat Costs button, and Fly Out has a row of its own under Fleet. Eight settings that change how hard the war is can be set
 in the first three days of a campaign and are fixed after that; a running campaign gets three
 days from now (WorldRulesFixed=0 leaves them free).
 Global Command Operations, satellites: "Threats to me" shows when the enemy's satellites see your

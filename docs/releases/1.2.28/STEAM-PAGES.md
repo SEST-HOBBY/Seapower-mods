@@ -81,7 +81,7 @@ No Required Item joined or left (253 mods and MNO Loader), and the collection st
     [b]New in 1.2.28: what to know and what to report[/b]
     [list]
     [*][b]GCO, rules of a campaign:[/b] eight settings on F11, Campaign are fixed after three days. Tell us if that is too soon. WorldRulesFixed=0 in plugins\sest_runtime.ini leaves them free.
-    [*][b]GCO, F11:[/b] the old pages Overview, Service, Land war, Nuclear, Space and Ground are now under Forces, Orders and Campaign. Tell us if something you used often is hard to find.
+    [*][b]GCO, F11:[/b] the old pages Overview, Service, Land war, Nuclear, Space and Ground are now under Forces, Orders and Campaign. The map's left bar opens it with "War Room", in place of "Combat Costs". Tell us if something you used often is hard to find.
     [*][b]Time compression:[/b] tell us if ships or aircraft turn oddly at 5x or 10x, or if aircraft fly into the sea. WarpSteps=0 takes it back.
     [*][b]LOADOUTS:[/b] tell us if a loadout made there is missing on a flight deck or in the mission editor.
     [/list]

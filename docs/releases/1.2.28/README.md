@@ -15,7 +15,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | Loadouts picked on the aircraft itself in the Encyclopedia (`EncyclopediaLoadouts`, **off** until it has worked in the game) | PR 222 |
 | Smoother time compression from 4x to 10x, contact classes worked out once, GCO planning rounds without a vain search (`WarpSteps`, `ContactClasses`, `WorldPlanning`) | PR 224 |
 | The satellite view with one look at a time, a 12-hour timeline and orders from the map | PR 225 |
-| F11 in five pages, eight rules of a campaign fixed after three days (`WorldRulesFixed`) | PR 226 |
+| F11 in five pages, named War Room on the map's left bar, eight rules of a campaign fixed after three days (`WorldRulesFixed`) | PR 226 |
 | The Ghost Bat's round is named "GBU-75/B JDAM-LR, Maritime Strike" | PR 220, last two commits |
 | Runtime 1.39.0; the other three plugins are built with it because they pin its hash | this branch |
 

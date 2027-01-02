@@ -62,6 +62,10 @@
    "sha256": "b5d3bec0bc6c7af5e403e425627d32962e21e31676672c4607d9a24c3e56ec23"
   },
   {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "47be6431c30fea4622caaee404047b55907dd0fc2da0910b9eb1c27a3214f5b8"
+  },
+  {
    "path": "_info.ini",
    "sha256": "ffec5d40a47d914bad5ecb3323855c7fd01cb69edba5235adc1a26a894ddbf83"
   },
@@ -75,7 +79,7 @@
   },
   {
    "path": "plugins/MNO.GroundWar.dll",
-   "sha256": "8ed74a907e23e518dbc7583061fb278a90e4fe7e4827fa448783de13d96d77e1"
+   "sha256": "548ce28dcc3e1b35dc8929b9ca5f20b033e070078f8da7e3f6ffd046814e0509"
   },
   {
    "path": "plugins/README.txt",
@@ -83,19 +87,19 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "dd4703e8adc1aff04c15c4a2a1b5f10c9b24906c91a4af9575b0908803fc6db9"
+   "sha256": "371abee8ecbbe9ac89266cc8d272619495579c10bfb0b40f55069772aa7ad4bb"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "774a9d4948be599041a1a10105170a5ed7b168fad156c01cc14f5dbf33d25261"
+   "sha256": "7436a9af9e14b6c2a1ce8db065cfa44ffa9bc56d341002b42f231f8f13406c59"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "b48410b6a69273558ffb45da8356049c3931fe0f49a4740f0d2ff01d4e54aaf6"
+   "sha256": "6d1f41e7d42949bed6a02e055e6363310085bcd3e8c934744dbb1c5236b7b75d"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "d87aba2d1ed3575b9149ddbe46b1c95ffd2ca0563b8c15cc2f75e83804edd1ec"
+   "sha256": "d8336573e7f12dc49870dbf71f563709e2050a44c952468a6a1e4fbdcc6172b3"
   },
   {
    "path": "plugins/sest_runtime.ini",
@@ -155,6 +159,10 @@
   {
    "path": "RIBBONS.txt",
    "sha256": "285da32163733d0bdf19243f876e3c4fd49fe548ed7007f1dd4bda523eb8551a"
+  },
+  {
+   "path": "WORLD-CAMPAIGN-READ-ME.txt",
+   "sha256": "6b239e88b986f6c694725deece4204159c47b3f9b350ccc5118ad316801b3ccb"
   },
   {
    "path": "_info.ini",
