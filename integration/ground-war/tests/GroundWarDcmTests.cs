@@ -337,7 +337,25 @@ static class GroundWarDcmTests
         bound = New(G("GroundWar+Bound")); foreach (var (f, x) in new[] { ("Division", "MNO-3"), ("Name", "MNO-3"), ("Nation", (string)nation), ("To", souda) }) Set(bound, f, x);
         ((IList)Get(War, "Divisions")).Add(bound); Call(state, "SetOwner", souda, foe); Advance(1);
         Check((string)Get(Bounds.Last(), "To") == "" && (string)Get(v, "ToBaseId") == front, "a lost port is no goal any more"); Check(Each(War, "Ashore").Count == 0, "and who was there is lost with it");
+        ByCountry();
         foreach (string x in new[] { "WorldPace", "WorldGround", "WorldDivisions" }) Check((bool)G(x).GetProperty("Running", All).GetValue(null, null), x + " still runs");
+    }
+
+    // A theatre commander steps a country at a time, every base of it can be reached, and no click moves the rows above "Order".
+    static void ByCountry()
+    {
+        string Row(string label) => Page().Select(r => r.Key).FirstOrDefault(r => r.StartsWith(" > " + label + ": ", StringComparison.Ordinal));
+        void Press(string label) => Page().First(r => r.Key.StartsWith(" > " + label + ": ", StringComparison.Ordinal)).Value(1);
+        int At(string label) => Page().FindIndex(r => r.Key.StartsWith(" > " + label + ": ", StringComparison.Ordinal));
+        Press("How many"); // clears the last order's answer
+        Check(Row("Country") != null, "a country can be picked first: " + string.Join("\n", Page().Select(r => r.Key).SkipWhile(r => !r.Contains("SEND TROOPS")).Take(8)));
+        Check(Page().Any(r => r.Key.Contains("An order is given with its right arrow")), "the answer's line is there before there is an answer");
+        var seen = new List<string>(); int row = At("Country");
+        do { seen.Add(Row("Country")); string from = Row("From"); Press("Country"); Check(Row("From") != from, "another country is another base: " + Row("Country") + Row("From")); Check(At("Country") == row, "the rows stay where they are"); } while (!seen.Contains(Row("Country")) && seen.Count < 80);
+        Check(seen.Count > 2 && Row("Country") == seen[0], seen.Count + " countries, and round to the first");
+        string land = Row("Country"); var bases = new HashSet<string>(); for (int i = 0; i < 40; i++) { bases.Add(Row("From")); Press("From"); Check(Row("Country") == land, "stepping the bases stays in the country"); }
+        for (int i = 0; i < 4; i++) { string from = Row("From"); Press("How"); string now = Row("From"); Check(now.Split(',')[0] == from.Split(',')[0] || now.Contains("nobody to go to that way from "), "a base changed by the way says so: " + now); }
+        Console.WriteLine(seen.Count + " countries, " + bases.Count + " base rows in " + land);
     }
 
     // The divisions a captain asked for before the update are found by his requests' records; the others are not his.
