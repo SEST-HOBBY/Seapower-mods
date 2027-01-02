@@ -45,6 +45,7 @@ public sealed class Plugin : IAnchorChainMod
             if (!Wanted("GroundMissions")) return;
             WorldGround.WantGates = Wanted("GroundGates");
             WorldGround.Commanders = Policy.TextOption(lines, "GroundCommanders", "1");
+            WorldGround.Trains = Wanted("GroundCommandersRail");
             WorldGround.Start(game);
             if (Wanted("GroundBattles")) WorldAttack.Start(game);
             if (Wanted("GroundDivisions")) WorldDivisions.Start(game);

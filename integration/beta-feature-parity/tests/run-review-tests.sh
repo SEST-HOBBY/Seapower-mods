@@ -135,6 +135,7 @@ MONO_PATH="$deps:$fork" mono "$out/Publicise.exe" "$dcm" "$out/generated/Dynamic
 mkdir -p "$out/builder"
 csc "${switches[@]}" -unsafe -target:library "-out:$out/builder/DCMBuildings.dll" "${refargs[@]}" "-r:$out/generated/DynamicCampaignMod.public.dll" "$here/BuilderStandIn.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+t OwnAirLoadsStaffTests "$here/OwnAirLoadsStaffTests.cs"
 t WorldAirliftersTests "$here/WorldAirliftersTests.cs"
 t GroundRequestsTests "$here/GroundRequestsTests.cs"
 # MNO Ground War, the plugin beside the Runtime, with its data as it ships.
@@ -334,6 +335,7 @@ run builder-nuclear-loaded-later mono "$out/BuilderNuclearTests.exe" "$flat" "$o
 # MNO_CONSTRUCTION: the installed folder of the Construction Extension itself (Workshop 3849094699).
 if [ -n "${MNO_CONSTRUCTION:-}" ]; then run builder-nuclear-real mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$MNO_CONSTRUCTION"; fi
+run own-loadouts-for-commanders mono "$out/OwnAirLoadsStaffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run ground-requests mono "$out/GroundRequestsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

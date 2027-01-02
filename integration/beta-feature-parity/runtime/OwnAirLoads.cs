@@ -90,6 +90,10 @@ internal static class OwnAirLoads
         catch (Exception ex) { Api.LogFailure("own aircraft loadouts skipped " + ____filePath, ex); }
     }
 
+    // For the campaign's commanders (OwnAirLoadsStaff.cs).
+    internal static bool Any => byUnit.Count > 0;
+    internal static OwnAirLoadsRules.Load Known(string key) => key == null || !key.StartsWith(OwnAirLoadsRules.KeyStart, StringComparison.Ordinal) ? null : loads.FirstOrDefault(l => l.Key == key);
+
     private static string NameOf(string key)
     {
         if (key == null || !key.StartsWith(OwnAirLoadsRules.KeyStart, StringComparison.Ordinal)) return null;

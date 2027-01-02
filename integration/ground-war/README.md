@@ -61,7 +61,10 @@ screen.
   transports go through a canal on whose bank the enemy stands.
 - **Commanders.** Both sides send troops by the same rules, in every part of the world in turn, as often as the page
   says. They send help to a place they took when the enemy is seen coming for it or few troops hold it, in the place of a
-  new attack (`GroundCommanders`: 1 both sides, 2 the player's side only, 0 nobody). They never go into a country that is in nobody's camp unless the enemy has bases there; only the player can.
+  new attack (`GroundCommanders`: 1 both sides, 2 the player's side only, 0 nobody). They load a train where it is there
+  sooner than the lorries, loading included, or where the road takes more than three days (`GroundCommandersRail=0`: never).
+  In four model wars of 60 days both ways 31 of 230 missions went by rail, and the time from departure to arrival fell from
+  15 to 13.6 hours; what each side took stayed the same (49 and 56 places, 51 and 56 before). They never go into a country that is in nobody's camp unless the enemy has bases there; only the player can.
 - **The land war's pace.** Crossings take time to load and unload, each army has a stock in days that attacks use up, and
   dug-in ground holds longer.
 
@@ -109,7 +112,7 @@ python3 data/battalions.py build
 ## Switches
 
 In `sest_runtime.ini`, `[Runtime]`, all 1 when missing: `GroundWar` (the whole plugin), `GroundPace`,
-`GroundVehicles`, `GroundMissions`, `GroundCommanders`, `GroundBattles`, `GroundDivisions`, `GroundGates`, `GroundMap`. It needs `WorldScore=1`, which keeps its
+`GroundVehicles`, `GroundMissions`, `GroundCommanders`, `GroundCommandersRail`, `GroundBattles`, `GroundDivisions`, `GroundGates`, `GroundMap`. It needs `WorldScore=1`, which keeps its
 record in the saved game. A fault switches a part off with a line in the log, and DCM's own rules apply again. On a DCM
 version MNO has not reviewed (`data/dcm-images.json`) the plugin waits for the next MNO update: no fingerprints of the
 methods it relies on are recorded in `data/dcm-contracts.json` yet.

@@ -915,6 +915,14 @@ by reference after it has taken the aircraft from its squadron.
 `LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
 (`tests/LoadoutFlexTests.cs`).
 
+**Own aircraft loadouts for GCO's commanders** (`OwnAirLoadsStaff.cs`). Dynamic Campaign Mod goes by how a loadout's
+name begins ("AirToAir", "Strike"). Own ones are called "My_...", so they were for nothing: no commander took them, a
+flight with one did not count as fighters and could not be ordered against a base. They are now for what the loadout
+they were made from is for, if they have the weapons. The commanders of the player's side take them before the author's;
+against ships the longer reach decides, as before. The enemy never picks one, and nobody picks a deleted one or one with
+a nuclear weapon. Nothing is saved. `OwnLoadoutsForCommanders=0` leaves it out (`tests/OwnAirLoadsStaffTests.cs`, in
+DCM 1.0.7's own code; not run in the game yet).
+
 **Own loadouts in the gallery** (`GallerySheet.cs`, `GallerySheetRules.cs`). Each time the gallery is
 opened from the game, the own aircraft loadouts and saved ship loadouts are written beside its page as
 `Gallery/my-loadouts.js`, which the page lists in "Your loadouts" and prints on a unit's one-page sheet.

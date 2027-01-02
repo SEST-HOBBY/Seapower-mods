@@ -59,7 +59,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); gates = Gate.Read(File.ReadAllText(Path.Combine(pack, "gates.tsv"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["staff"] = Staffed, ["rules"] = Rules, ["convoy"] = Convoy, ["landed"] = Landed, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["staff"] = Staffed, ["trains"] = Trained, ["rules"] = Rules, ["convoy"] = Convoy, ["landed"] = Landed, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -116,6 +116,27 @@ internal static class GroundWarTests
         Check(sum[0, 4] == 0 && sum[1, 4] >= 10, "places that were taken get help");
         Check(Math.Abs(sum[1, 0] / sum[0, 0] - 1) < 0.1, "no more missions than before");
         Check(sum[1, 3] < sum[0, 3], "fewer attacks are beaten off");
+    }
+
+    // Commanders who may load a train, against those who only know the road: the same four wars of 60 days both ways.
+    private static void Trained()
+    {
+        var sum = new double[2, 6]; string[] what = { "missions", "by rail", "hours from order to arrival", "blue took", "red took", "beaten off" }; var clock = System.Diagnostics.Stopwatch.StartNew(); var some = new List<string>();
+        System.Threading.Tasks.Parallel.For(0, 8, k =>
+        {
+            var s = Sim(out var w, "trains" + k % 4, 3, 3); int how = k / 4; s.Trains = side => how == 1; var seen = new HashSet<int>(); var n = new double[6];
+            for (int h = 0; h <= 1440; h += 6)
+            {
+                s.Step(Start.AddHours(h));
+                foreach (var m in w.War.Missions) if (seen.Add(m.Id)) { n[0]++; n[2] += m.HoursLeft; if (m.Way == GroundWar.Rail) { n[1]++; lock (some) if (some.Count < 6) some.Add(m.Side + ": " + s.At(m.From).Name + " > " + s.At(m.To).Name + ", " + m.HoursLeft.ToString("0") + " h"); } }
+            }
+            n[3] = w.Said.Count(x => x.Contains(" blue STOP Our troops have taken")); n[4] = w.Said.Count(x => x.Contains(" red STOP Our troops have taken")); n[5] = w.Said.Count(x => x.Contains(" The attack on "));
+            lock (sum) for (int j = 0; j < 6; j++) sum[how, j] += n[j];
+        });
+        for (int how = 0; how < 2; how++) { sum[how, 2] = Math.Round(sum[how, 2] / sum[how, 0], 1); Console.WriteLine("  " + (how == 0 ? "roads only" : "with trains") + ": " + string.Join(", ", what.Select((x, j) => x + " " + sum[how, j]))); }
+        foreach (string x in some) Console.WriteLine("  " + x);
+        Check(sum[0, 1] == 0 && sum[1, 1] >= 5, "the commanders send troops by rail");
+        Check(Math.Abs(sum[1, 0] / sum[0, 0] - 1) < 0.1, "and no more missions than before");
     }
 
     // Nobody plays: where the commanders of both sides send troops in a month.

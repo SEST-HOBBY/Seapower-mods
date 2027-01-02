@@ -135,6 +135,7 @@ internal static partial class WorldGround
             }
             Refresh(); Lines();
             Sim = new GroundSim(WorldGround.Roads, Rails, WorldGround.Places, this, War);
+            if (!Trains) Sim.Trains = side => false;
             if (Commanders != "1") Sim.Helps = side => Commanders == "2" && side == Player;
             if (WantGates) { Sim.Gates = gates.Value; Sim.Station = p => StationAt(p) != null; }
         }
