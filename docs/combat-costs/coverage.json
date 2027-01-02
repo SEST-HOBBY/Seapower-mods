@@ -8425,6 +8425,10 @@
         "AircraftCosts": "375500000",
         "CurrentYearCost": "493504166"
       },
+      "civ_b777_300ersf_kalitta": {
+        "AircraftCosts": "375500000",
+        "CurrentYearCost": "493504166"
+      },
       "civ_md11": {
         "AircraftCosts": "132000000",
         "CurrentYearCost": "262664683"
@@ -17895,6 +17899,36 @@
       "sources": [
         {
           "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "aircraft",
+      "target": "civ_b777_300ersf_kalitta",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added",
+      "fields": {
+        "AircraftCosts": "375500000",
+        "CurrentYearCost": "493504166"
+      },
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 2 Jan 2027)",
           "url": "https://en.wikipedia.org/wiki/Boeing_777"
         },
         {
@@ -108862,12 +108896,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1137,
-      "historical_known": 1137,
-      "current_known": 1137,
-      "sest_eligible": 88,
-      "sest_historical_known": 88,
-      "sest_current_known": 88,
+      "eligible": 1138,
+      "historical_known": 1138,
+      "current_known": 1138,
+      "sest_eligible": 89,
+      "sest_historical_known": 89,
+      "sest_current_known": 89,
       "unknown": []
     },
     "land": {
@@ -233127,6 +233161,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "civ_b777_300ersf_kalitta",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/civ_b777_300ersf_kalitta.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "375500000",
+        "current": "493504166",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added",
+          "current": "SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added; original reference-year basis retained",
+        "historical_reference_year": "2019",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "civ_c340",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/aircraft/civ_c340.ini",
@@ -283916,7 +283974,7 @@
       "aircraft": 290,
       "land": 1381
     },
-    "known_fields_preserved": 8599,
+    "known_fields_preserved": 8601,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
@@ -284008,7 +284066,7 @@
       "SEPTAR": 2,
       "SSGN": 13,
       "T-AKR": 1,
-      "Aircraft": 1135,
+      "Aircraft": 1136,
       "Installation": 43,
       "AAA": 22,
       "Radar": 79,

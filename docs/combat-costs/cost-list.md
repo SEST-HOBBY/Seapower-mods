@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2870 | 2870 | 2870 |
 | vessel | 1478 | 1478 | 1478 |
-| aircraft | 1137 | 1137 | 1137 |
+| aircraft | 1138 | 1138 | 1138 |
 | land | 704 | 704 | 704 |
 
-Preserved 8599 pre-existing usable price fields. Filled 3779 missing fields. No acquisition-point field was used as USD.
+Preserved 8601 pre-existing usable price fields. Filled 3779 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -4585,6 +4585,7 @@ Preserved 8599 pre-existing usable price fields. Filled 3779 missing fields. No 
 | `civ_b777_300er_jal` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)) | counted |
 | `civ_b777_300er_qatar` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)) | counted |
 | `civ_b777_300er_singapore` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)) | counted |
+| `civ_b777_300ersf_kalitta` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added) | counted |
 | `civ_c340` | Aircraft | 150000 | 500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `civ_dc-10` | Aircraft | 20000000 | 15000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `civ_e100` | Aircraft | 1300000 | 8500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

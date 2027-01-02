@@ -26,7 +26,7 @@ from common.effective_ini import effective  # noqa: E402
 FAMM = ROOT / "mods-source/3849836588"
 import review_data  # noqa: E402
 
-UNPATCHED = {"usaf_c-17a_rd", "wp_il-76md", "usn_p-3c"}
+UNPATCHED = {"usaf_c-17a_rd", "wp_il-76md", "usn_p-3c", "civ_b777_300er_ana"}
 
 
 def patrols(uid):
@@ -54,7 +54,8 @@ class OwnAircraftTests(unittest.TestCase):
             text = (PACK / f"aircraft/{uid}.ini").read_text(encoding="utf-8")
             self.assertEqual(text, own_aircraft.unit_text(a))
             self.assertTrue(text.startswith(f"#!alias aircraft/{a['base']}.ini\n"))
-            fits = re.search(r"^AvailableLoadouts=([^\n#/]*)", b.text_of(a["base"]), re.M)[1].strip().split(",")
+            # An airliner has no loadouts.
+            fits = (re.search(r"^AvailableLoadouts=([^\n#/]*)", b.text_of(a["base"]), re.M) or ["", ""])[1].strip().split(",")
             keys = a.get("keys", {})
             ours = keys.get("WeaponSystems", {}).get("AvailableLoadouts", fits[0])
             added = {s.removeprefix("WeaponSystem1") for s in keys if re.fullmatch(r"WeaponSystem1[A-Z]\w+", s)}
@@ -63,16 +64,26 @@ class OwnAircraftTests(unittest.TestCase):
             # The author's own Empty fit need not be on the author's list.
             self.assertLessEqual(set(ours.split(",")), set(fits) | added | {"Empty"})
             rows = [r for r in self.world["catalogue"] if r["unit"] == uid]
-            self.assertEqual([r["nation"] for r in rows], [a["nation"]])
+            self.assertEqual([r["nation"] for r in rows], [a["nation"]] if a.get("for_sale", True) else [])
             if "Role" not in keys.get("AI", {}):
                 self.assertEqual(self.world["values"][uid], self.world["values"][a["base"]])
             self.assertIn(f"[{uid}]", (PACK / "language_en/aircraft_names.ini").read_text(encoding="utf-8"))
+
+    def test_the_777_freighter_wears_our_paint_and_has_no_windows(self):
+        a = own_aircraft.OWN["civ_b777_300ersf_kalitta"]
+        folder, picture = a["livery"]
+        self.assertEqual((PACK / folder / picture).read_bytes(), (HERE / "liveries" / picture).read_bytes())
+        base = b.text_of(a["base"])
+        # The game repaints the parts that have the unit's main material, so the cabin's glass must have it too.
+        hull = re.search(r"^ResourcesMaterial=(\S+)", base, re.M)[1]
+        self.assertEqual(a["keys"]["CabinPanes"], {"Material": hull})
+        self.assertIn("\nMesh=CabinPanes\n", re.search(r"(?ms)^\[CabinPanes\].*?(?=^\[)", base)[0])
 
     def test_mno_s_patches_to_the_base_reach_the_alias(self):
         # The game reads an alias target as shipped, so each patch is needed under our id too.
         for uid, a in own_aircraft.OWN.items():
             patches = own_aircraft.base_patches(a["base"])
-            # MNO patches every base today but these three, whose figures it leaves alone.
+            # MNO patches every base today but these four, whose figures it leaves alone.
             if a["base"] not in UNPATCHED:
                 self.assertTrue(patches, a["base"])
             ours = {p.name: p for p in (PACK / "aircraft_overwrite").glob(f"{uid}_SEST_*.ini")}
@@ -212,7 +223,7 @@ class OwnAircraftTests(unittest.TestCase):
         seen = set()
         for uid, a in own_aircraft.OWN.items():
             eff = effective(f"aircraft/{uid}.ini")
-            listed = eff.get("WeaponSystems", "AvailableLoadouts").split(",")
+            listed = (eff.get("WeaponSystems", "AvailableLoadouts") or "").split(",")
             wanted = a.get("keys", {}).get("WeaponSystems", {}).get("AvailableLoadouts")
             if wanted:
                 self.assertEqual(listed, wanted.split(","), uid)

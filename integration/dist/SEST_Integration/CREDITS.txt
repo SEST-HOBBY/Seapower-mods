@@ -16,6 +16,10 @@ RAAF F-35A Lighting II by Greene (workshop 3514484654):
       assets/models/vehicle/aircraft/f-35/textures/f-35a_tex.png
       assets/textures/f-35/raaf_f-35a.png
 
+The picture in gco_liveries is the paint of Kalitta Air's 777
+freighter, drawn by SEST. The aircraft is MayaVT's 777-300ER
+from Civil Aviation (workshop 3858093696), loaded from there.
+
 SEST's own code is in plugins/ and in the beta-support/ feature
 archive. On Sea Power 0.9.3 Build 261130 the bundled features adapt
 Dynamic Campaign Mod by Bungalow (workshop 3813157776), a required
