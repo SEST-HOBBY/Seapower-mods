@@ -21960,10 +21960,10 @@
    "unit": "usn_ssn_los_angeles_flt2_90",
    "supplier": "3390330875",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_ssn_los_angeles_flt2_90_Reload_SEST.ini"
+    "vessels_overwrite/usn_los_angeles_flt2_ods_subroc_OVWR.ini"
    ]
   },
   "vessels/usn_ssn_los_angeles_flt3_2026": {

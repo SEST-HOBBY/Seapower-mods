@@ -1496,7 +1496,7 @@
         "modern-us-navy (3390330875)"
       ],
       "load_order": "Directly below Euromod - Modern US Navy, as its page asks. Its changes are #!extend files, read over the boats' own files.",
-      "notes": "Rewrites [TorpedoRoom] of the game's Los Angeles Flight I and of ten Euromod boats with key-level extends: 8 usn_uum-125c on each Virginia, 4 or 5 usn_uum-44b on each Los Angeles. MNO's own patches to those boats set other keys (reloading at sea), so both apply. The Virginias of U.S. Navy 2027 (usn_ssn_virginia*) are not changed. Sea Lance was cancelled in 1990 and never served. Data only, no code; 2 MB. Not yet run in the game with MNO. Added at the owner's request (1 Jan 2027)."
+      "notes": "Rewrites [TorpedoRoom] of the game's Los Angeles Flight I and of ten Euromod boats with key-level extends: 8 usn_uum-125c on each Virginia, 4 or 5 usn_uum-44b on each Los Angeles. MNO's own patches to those boats set other keys (reloading at sea), so both apply. The Virginias of U.S. Navy 2027 (usn_ssn_virginia*) are not changed. Its file for usn_ssn_los_angeles_flt2_ods names a boat no mod ships, which the game would build as a unit with no name; SEST_Collection_Fixes replaces that file with one that changes nothing. Sea Lance was cancelled in 1990 and never served. Data only, no code; 2 MB. Not yet run in the game with MNO. Added at the owner's request (1 Jan 2027)."
     },
     {
       "id": "plan-submarines",

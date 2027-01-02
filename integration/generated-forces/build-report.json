@@ -22,8 +22,8 @@
       1
      ],
      "seed": "South China Sea|Surface action|core",
-     "types_installed": 15,
-     "types_in_file": 15
+     "types_installed": 16,
+     "types_in_file": 16
     },
     "Taskforce2Vessel1": {
      "draws": "main",
@@ -177,8 +177,8 @@
       2
      ],
      "seed": "South China Sea|Air raid|core",
-     "types_installed": 18,
-     "types_in_file": 18
+     "types_installed": 19,
+     "types_in_file": 19
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -387,8 +387,8 @@
       1
      ],
      "seed": "Luzon Strait|Air raid|core",
-     "types_installed": 21,
-     "types_in_file": 21
+     "types_installed": 22,
+     "types_in_file": 22
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -452,8 +452,8 @@
       2
      ],
      "seed": "Norwegian Sea|Surface action|core",
-     "types_installed": 22,
-     "types_in_file": 22
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce2Vessel1": {
      "draws": "main",
@@ -607,7 +607,7 @@
       1
      ],
      "seed": "Norwegian Sea|Air raid|core",
-     "types_installed": 27,
+     "types_installed": 28,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
@@ -752,8 +752,8 @@
       1
      ],
      "seed": "Coral Sea|Surface action|core",
-     "types_installed": 18,
-     "types_in_file": 18
+     "types_installed": 19,
+     "types_in_file": 19
     },
     "Taskforce2Vessel1": {
      "draws": "main",
@@ -907,8 +907,8 @@
       2
      ],
      "seed": "Coral Sea|Air raid|core",
-     "types_installed": 22,
-     "types_in_file": 22
+     "types_installed": 23,
+     "types_in_file": 23
     },
     "Taskforce1Vessel2": {
      "draws": "screen",
@@ -972,7 +972,7 @@
       1
      ],
      "seed": "Eastern Mediterranean|Surface action|core",
-     "types_installed": 34,
+     "types_installed": 35,
      "types_in_file": 24
     },
     "Taskforce2Vessel1": {
@@ -1127,7 +1127,7 @@
       1
      ],
      "seed": "Eastern Mediterranean|Air raid|core",
-     "types_installed": 37,
+     "types_installed": 38,
      "types_in_file": 24
     },
     "Taskforce1Vessel2": {
