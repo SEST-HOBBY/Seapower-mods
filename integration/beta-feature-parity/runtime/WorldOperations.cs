@@ -69,7 +69,7 @@ internal static class WorldOperations
     {
         ledger = new WorldServiceLedger(file);
         NativeCombatSurface.Bind();
-        Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
+        Api.Log("World Operations enabled: the War Room (F11) with situation, forces, orders, costs and campaign; Dynamic Campaign Mod state and saves are read, never written");
     }
 
     // Five pages in place of nine (owner, 2 Jan 2027): what happens and needs
@@ -106,9 +106,7 @@ internal static class WorldOperations
     }
     private static void Refresh() { report = null; nextView = 0; }
 
-    internal static void OpenCosts() => Open("Costs");
-
-    // F11: what needs the player comes first.
+    // F11 and the War Room row of the map: what needs the player comes first.
     internal static void ToggleMapReport()
     {
         if (!StrategicActive) return;
@@ -225,7 +223,7 @@ internal static class WorldOperations
             if (StrategicActive != wasStrategic)
             {
                 shown = false; report = null; nextSample = 0; mapPrices = null;
-                WorldMapCostsButton.Remove();
+                WarRoomButton.Remove();
                 if (StrategicActive) CombatHistory.Observe(null, null);
                 if (wasStrategic) NativeCombatSurface.Close();
                 wasStrategic = StrategicActive;
@@ -247,7 +245,7 @@ internal static class WorldOperations
                 UpdateService();
             }
             if (!StrategicActive || !NativeCombatSurface.EnsureReady(false)) return;
-            WorldMapCostsButton.Ensure(Get(Prop(session, "UI"), "_strategyView") as Noesis.FrameworkElement, Now);
+            WarRoomButton.Ensure(Get(Prop(session, "UI"), "_strategyView") as Noesis.FrameworkElement, Now);
             if (UnityEngine.Input.GetKeyDown(UnityEngine.KeyCode.F11) && !Modified())
                 ToggleMapReport();
             if (shown && (report == null || Now >= nextView))
@@ -264,7 +262,7 @@ internal static class WorldOperations
         catch (Exception ex)
         {
             if (wasStrategic) NativeCombatSurface.Close();
-            WorldMapCostsButton.Remove();
+            WarRoomButton.Remove();
             stopped = true; StrategicActive = false;
             Api.LogFailure("World Operations unavailable; native campaign and combat costs retained", ex);
         }
@@ -575,8 +573,7 @@ internal static class WorldOperations
     private static CampaignCosts.CostView View()
     {
         string key = Tab == CostsTab || Tab == ForcesTab || Tab == CampaignTab ? null : PageOrders.Open;
-        var v = new CampaignCosts.CostView { Title = Tab == CostsTab ? "COMBAT COSTS: THIS CAMPAIGN" : "GLOBAL COMMAND OPERATIONS: " + Tabs[Tab].ToUpperInvariant(), Subtitle = Subtitle(), World = true, Changed = Refresh, Place = Tab + "|" + key };
-        if (!IsRegional && Tab != CostsTab) v.Title = "CAMPAIGN: " + Tabs[Tab].ToUpperInvariant();
+        var v = new CampaignCosts.CostView { Title = "WAR ROOM: " + Tabs[Tab].ToUpperInvariant(), Subtitle = Subtitle(), World = true, Changed = Refresh, Place = Tab + "|" + key };
         v.Notes[0] = v.Notes[1] = v.Notes[2] = "";
         object sim = Prop(session, "Sim");
         if (key != null && Alone(v, sim, key)) return v;

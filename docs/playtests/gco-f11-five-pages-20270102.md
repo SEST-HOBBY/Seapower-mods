@@ -18,7 +18,9 @@ Land war, Nuclear, Space, Ground) and the arrows.
 | 10 | Send them | Back to the list of orders, with the answer on top and the troops under "Under way"; "Call them back" works there |
 | 11 | As a captain in a Career, Orders | Orders above your rank stand under "Not yours yet" with whose they are |
 | 12 | Satellite look at a place, and "Look at it" on an action zone of Situation | Each opens on a page of its own; Back returns |
-| 13 | The map's **Combat Costs** button | The Costs page, as before |
+| 13 | The left bar of the map, shut and open | **War Room** over Victory and, in a Career, **Fly Out** under Fleet: rows like the others, with an icon, red under the mouse, a tooltip of two lines. No small grey boxes under Economy |
+| 13a | Click **War Room**, then again; then F11, and close with the window's X | The window opens on Situation and closes. The row is orange while the window is open, whichever way it was opened or closed |
+| 13b | **Fly Out** | The menu opens beside the bar; the row is orange while it is open |
 | 14 | F11 in a battle | As before |
 | 15 | The tutorial campaign | The F11 steps are ticked when you open Costs and Campaign; no rules to fix |
 
