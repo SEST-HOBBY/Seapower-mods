@@ -1,0 +1,74 @@
+MODERN NAVAL OPERATIONS 1.2.27 - WHAT THIS ITEM CONTAINS
+
+SEST-DEV's own work: the Global Command Operations world campaign, the
+six Task Force campaigns, their missions, briefings and service records,
+the Gallery catalogue, and the SEST plugins in plugins\. The code is
+copyright SocRefleX27 / SEST-DEV, all rights reserved: play it and read
+its source, but ask before you copy, change, share or reuse any of it.
+Full terms: LICENSE.md at https://github.com/SEST-HOBBY/Seapower-mods.
+Earlier releases published under MIT stay under MIT.
+The original campaigns and art are CC BY-NC-ND 4.0 (copyright SocRefleX27 /
+SEST-DEV). The photographs (Gallery, loading screens, menu film) keep
+their own licences, listed in Gallery\PHOTO_CREDITS.txt,
+LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt. The 35 painted
+commander portraits in gco_commanders\ were generated with Google Gemini by
+SocRefleX27 / SEST-DEV and show no real person; all were redrawn with
+OpenAI image generation. The 176 portraits of real officers there are
+redrawn from photographs with OpenAI image generation. Exception: the 20
+made from share-alike photographs are not CC BY-NC-ND and not all rights
+reserved. They are shared under CC BY-SA 4.0. Which ones, and every
+photographer, licence and source: gco_commanders\GCO-COMMANDERS-READ-ME.txt.
+
+Edited copies of other authors' unit, weapon and base files (more than
+600 files, most under vessels\, ammunition\, aircraft\ and land_units\). They
+correct data and add the loadouts, bases and cross-deck entries the
+campaigns use. They stay under their original authors' terms, and
+CREDITS.txt credits the authors whose work they build on. This item
+contains no other author's DLL, 3D model or model texture: those come
+from the authors' own Workshop items, listed in REQUIRED-MODS.txt.
+
+Published-figure corrections (SEST Stat Fixes, new in 1.1): 410 small
+files named *_SEST_stat.ini under aircraft_overwrite\, vessels_overwrite\
+and ammunition_overwrite\. Each changes only the values the December
+2026 stat audit sourced (mass, fuel, thrust, ceiling, span,
+displacement, weapon range, speed and warhead) on another author's unit
+or round, names its source, and copies no author file.
+
+Code that adapts author mods to the game build is in the separate MNO
+Loader item, which Keel runs only after you choose Trust.
+
+Nuclear weapons (new in 1.2.10): 29 small files named *_SEST_nuclear.ini
+under ammunition_overwrite\. Each sets only the blast values of another
+author's nuclear round, and the explosion shown, and copies no
+author file.
+
+MNO's own air bases and S-500 (new in 1.2.17): airbase_us,
+pla_airbase_modern, wp_airbase_modern, wp_S-500_*, wp_91n6_bigbird and
+wp_96l6 under land_units\, and ammunition\wp_77n6.ini. They build on the
+game's own units and models; nothing is taken from the Workshop items
+of the same names.
+
+Game versions: 1.2.27 runs on Sea Power's Default Public Version
+(0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
+The two land add-ons of the world campaign, DCM: Expanded Ground Forces
+(3847479552) and DCM Construction Extension (3849094699), are Required
+Items since 1.2.11. They come from their authors' own Workshop items;
+none of their files is in this one.
+
+Changes from earlier MNO releases that remove author content:
+- The RAAF F-35A is the Modern RAN RAAF F-35A item's own aircraft, model,
+  animation and squadrons; MNO no longer ships a copy. Mission loadouts
+  use its names: AirToAirStealth and Intercept260Stealth become
+  AirToAirLongRange (four internal date-selected AMRAAMs), and
+  StrikeLongRangeStealth becomes StrikeLongRange (GBU-12). The
+  scenario-play Maritime Strike slots of Southern Watch 05, which fly
+  AntiShip (JSM) on MNO's own F-35A, also fly StrikeLongRange: the
+  Modern RAN aircraft carries no anti-ship missile, and a laser-guided
+  bomb can hit a ship under way. Mission
+  Squadron1 (No.77) becomes its Squadron2 (No.77) and Squadron2 (No.3)
+  its Squadron1 (No.3); Squadron3 stays No.75.
+- The YF-23 and FQ-44 Fury AIM-424 overrides are left out; their
+  authors' settings apply.
+- 21 Gallery images without a documented source, and the 24 unit
+  profile pictures made from them, are left out. Those Gallery entries
+  show no image, and the game uses another installed profile picture.

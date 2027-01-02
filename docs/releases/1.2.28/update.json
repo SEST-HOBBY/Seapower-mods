@@ -1,0 +1,200 @@
+{
+ "_comment": "MNO 1.2.28 as an update of MNO 1.2.27, Workshop item 3849057685. files: what 1.2.28 writes, with SHA-256. delete: files that leave the item. baseline: the 1.2.27 bytes of the files replaced or removed.",
+ "format": 4,
+ "release": "1.2.28",
+ "item": "3849057685",
+ "over": "1.2.27",
+ "files": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "5eeac59daaf7a388e4179e10a2f3554d4e9b0e04917048d3dbd99109cdf9be89"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "19bc182e5bd2042f1589fe2e7e2c4b2abf7b652e378d9a9d37837e861d5eb114"
+  },
+  {
+   "path": "Gallery/PHOTO_CREDITS.txt",
+   "sha256": "6f0cb9c23ee49eb39c409072d923d51fe89d1c9223ae352d6aa58d76be37f724"
+  },
+  {
+   "path": "Gallery/README.txt",
+   "sha256": "1daa2ccbbe95083d98a8d1d2cf3347175e449ede5ff401d50b20e715c430c5f9"
+  },
+  {
+   "path": "Gallery/VISUAL_CREDITS.txt",
+   "sha256": "300458a698ae36b0346d0a75f7d4d80d4bfcbee24f163c861598d93a46d76f91"
+  },
+  {
+   "path": "Gallery/catalogue.js",
+   "sha256": "16db1d1472090d1c92aa161084edf920d8f8cfcf3e01951b546a387352955725"
+  },
+  {
+   "path": "Gallery/data/unit_image_mapping.csv",
+   "sha256": "fb43b3ca7360cffe32742ea518ed254b083c82ae15fecba96455814ae8e0ca5c"
+  },
+  {
+   "path": "Gallery/gallery.html",
+   "sha256": "4fb6f26255dcf8fd5405e58a5ab7878e753f9e9c32b32c813b72505a33a14eb1"
+  },
+  {
+   "path": "Gallery/gallery.js",
+   "sha256": "a4136cdda4cf81e2d429f244a22282dcdafcd4bcbf4ece31bb206aa80e108945"
+  },
+  {
+   "path": "Gallery/horizon-1920.jpg",
+   "sha256": "77d63846fb9ac5b525ea3d84d81c0aca3d5625967a5be18cc1df9c9cb17e9008"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "c7c34138a8495af1086cdd8200635590f6c7c752aeacd3b87488a08c6ab84e9b"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "8dd98d8ab10082a1c36f28458e4f575b7d028162877d197e1a4a0b28c5e0bdd9"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "4ea40f879d0f14cb265d7e557601ec150cc3c97b44d0c21a6a90184585cbf99a"
+  },
+  {
+   "path": "RIBBONS.txt",
+   "sha256": "b5d3bec0bc6c7af5e403e425627d32962e21e31676672c4607d9a24c3e56ec23"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "ffec5d40a47d914bad5ecb3323855c7fd01cb69edba5235adc1a26a894ddbf83"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+   "sha256": "34f59b4e0fcf6c8bf5f0bb8bdb0c18339784a10d87d635424890a4ae27de505b"
+  },
+  {
+   "path": "language_en/ammunition_names.ini",
+   "sha256": "7497e23c259c5610dd0bd297c673a10b8d3880634b37d9ddacfbbc5e1c812e21"
+  },
+  {
+   "path": "plugins/MNO.GroundWar.dll",
+   "sha256": "8ed74a907e23e518dbc7583061fb278a90e4fe7e4827fa448783de13d96d77e1"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "93639fe6321138729870d97fc8461733069d4581edc2c4e33d23257333f29bcb"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "dd4703e8adc1aff04c15c4a2a1b5f10c9b24906c91a4af9575b0908803fc6db9"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "774a9d4948be599041a1a10105170a5ed7b168fad156c01cc14f5dbf33d25261"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "b48410b6a69273558ffb45da8356049c3931fe0f49a4740f0d2ff01d4e54aaf6"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "d87aba2d1ed3575b9149ddbe46b1c95ffd2ca0563b8c15cc2f75e83804edd1ec"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "4c3271f901267bbd4d8b4328ec174f14bba3ea4ea03b10598cdbd566d8416b67"
+  }
+ ],
+ "delete": [],
+ "baseline": [
+  {
+   "path": "CREDITS.txt",
+   "sha256": "3e9cb9e4d9438f9b4566776e5b8e004427978f0cf7acc5f3e0a3de5bd4648b1d"
+  },
+  {
+   "path": "DISTRIBUTION-SCOPE.txt",
+   "sha256": "915b59996b4e187eb221a46c6bcd78eb9929d91d65cddc1fdbbb5dcc34eff8e1"
+  },
+  {
+   "path": "Gallery/PHOTO_CREDITS.txt",
+   "sha256": "e43adb9a19024a1b12b21bcf005f9f541e11439cb6d3f92c42e937e29a8c95f7"
+  },
+  {
+   "path": "Gallery/README.txt",
+   "sha256": "b0b2d1198e1fc3ff3b4c9de6934d5ee3ae0c4da6585cc5092abaafb46f4bb5a9"
+  },
+  {
+   "path": "Gallery/VISUAL_CREDITS.txt",
+   "sha256": "2d2b7a1a680483947cfb431c48b1db33dbb81d9525d8ea886324913e16d8d217"
+  },
+  {
+   "path": "Gallery/catalogue.js",
+   "sha256": "dc31d5a87e8191bcf23744bbc3804ed8e1a1b9f0ce93cc2402e92e88f1cd7fd2"
+  },
+  {
+   "path": "Gallery/data/unit_image_mapping.csv",
+   "sha256": "6b1b5f2da23f84f2967737b7e1c6148155ab4ca49aae1bd9bfa8e69dfc3eee59"
+  },
+  {
+   "path": "Gallery/gallery.html",
+   "sha256": "ff2947990e07de34bd8294260e475c54f32c6986f3ba261168efc7ef1585703c"
+  },
+  {
+   "path": "Gallery/gallery.js",
+   "sha256": "e136701807ac3cf3e2ccc6d00b590b6b642e8ceb0f7d7c008fe6f14568d710aa"
+  },
+  {
+   "path": "Gallery/specs.js",
+   "sha256": "11f099877581bf0e13979da071aba079fee066a4e21d8748a4d8e340780ad663"
+  },
+  {
+   "path": "LOAD-ORDER.txt",
+   "sha256": "d315c40b44a1a8be1ad5d17ec8873259757156f0623a75e436d21da43a40f4f2"
+  },
+  {
+   "path": "MOD-LIST.txt",
+   "sha256": "fc3ffb758d54d778edca43fde32494b43194422f45675d43d4eae31668c17f98"
+  },
+  {
+   "path": "RIBBONS.txt",
+   "sha256": "285da32163733d0bdf19243f876e3c4fd49fe548ed7007f1dd4bda523eb8551a"
+  },
+  {
+   "path": "_info.ini",
+   "sha256": "e3622c9691992f71bc61a4ffac85778e7764080b742712276d615efc37972065"
+  },
+  {
+   "path": "dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json",
+   "sha256": "e6d995ac2471727616710da8949ad9b0199da46f7d58b2863c43acf7449be80c"
+  },
+  {
+   "path": "language_en/ammunition_names.ini",
+   "sha256": "89418f335d41cf1fcea27c1d79f16a578731ad1c9f122d633460501ec6a1445b"
+  },
+  {
+   "path": "plugins/MNO.GroundWar.dll",
+   "sha256": "6cba038dbd14629c20ae5cc59a8a77a1efa58b694e88fca276c2ced3bd076e92"
+  },
+  {
+   "path": "plugins/README.txt",
+   "sha256": "3ce64cdbe5348afff6755905eac66fddfafcd09ee728d844de07525eae3965ae"
+  },
+  {
+   "path": "plugins/SEST.ContactsFix.dll",
+   "sha256": "8f4b529536a289a52ea526258ec14c9b24d0e7433713c85e295ab333a9f48cff"
+  },
+  {
+   "path": "plugins/SEST.IdentifyDataPaths.dll",
+   "sha256": "3a898744639a41d6da3da5e538096a4ed8805eb2b6a58bbd6b9b78df5cf93fa7"
+  },
+  {
+   "path": "plugins/SEST.RuntimeFixes.dll",
+   "sha256": "931e4f62295be826ba33ab6dd82556975bfed8e81f2ac2787cda5a07f1e3b7be"
+  },
+  {
+   "path": "plugins/SEST_RUNTIME_README.txt",
+   "sha256": "ff40c6ba57232625b2ee2a1fc27f1934c5539991ded38e72a8c94e023091582b"
+  },
+  {
+   "path": "plugins/sest_runtime.ini",
+   "sha256": "a49f11ac93cc5858c2603fb12e18248044182db4ef240e95952b8ab2ab5d236d"
+  }
+ ]
+}
