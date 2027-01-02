@@ -1,10 +1,10 @@
 # Steam texts for MNO 1.2.26
 
-Drafts. **Not posted**: every post and the upload need the owner's yes.
+**Posted** on 2 January 2027, 04:39 to 04:49 UTC, and read back from the public pages without a login: they match word for word.
 
 The change note is `STEAM-CHANGE-NOTE.txt`.
 
-Six Required Items join (253 mods and MNO Loader): 3826433579, 3864626995, 3864604906, 3865606948, 3556629790, 3851194199. The same six join the collection (255 items). The load order topic says 255 entries. The MNO Loader description needs no change.
+Six Required Items joined (253 mods and MNO Loader): 3826433579, 3864626995, 3864604906, 3865606948, 3556629790, 3851194199. The same six joined the collection (255 items). The load order topic names no number and did not change. The MNO Loader description needs no change.
 
 ## 01 Item description, 3849057685
 
