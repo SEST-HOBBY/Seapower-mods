@@ -1683,7 +1683,11 @@ against DCM's book in `mods-source/3813157776` and ships it as
   `gco_commanders/sheets.json`, which also lists the repeats left out and the
   cap badges of republics whose royal crown is painted out; its text says
   how to swap a nation's row for a new sheet. A photograph needs a free
-  licence, credit and source page (`make_gco_portrait.py`).
+  licence, credit and source page (`make_gco_portrait.py`). Since 2 Jan 2027
+  all 211 portraits are redrawn in one painted style, 176 of them from
+  photographs of real officers in 39 navies (`take_redrawn_portraits.py`,
+  `"redrawn"`); `kind` still says what a portrait was made from, and the
+  read-me gives each photographer, licence and source.
 - `women`: women's first names (and the woman's form of a surname) for a navy
   with a woman's portrait (`"sex": "f"`). DCM's lists are men's names, and it
   draws name and face apart; `WorldCommanderWomen.cs` keeps them together

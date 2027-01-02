@@ -12,7 +12,12 @@ SEST-DEV). The photographs (Gallery, loading screens, menu film) keep
 their own licences, listed in Gallery\PHOTO_CREDITS.txt,
 LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt. The 35 painted
 commander portraits in gco_commanders\ were generated with Google Gemini by
-SocRefleX27 / SEST-DEV and show no real person.
+SocRefleX27 / SEST-DEV and show no real person; seven were redrawn with
+OpenAI image generation. The 176 portraits of real officers there are
+redrawn from photographs with OpenAI image generation. Exception: the 20
+made from share-alike photographs are not CC BY-NC-ND and not all rights
+reserved. They are shared under CC BY-SA 4.0. Which ones, and every
+photographer, licence and source: gco_commanders\GCO-COMMANDERS-READ-ME.txt.
 
 Edited copies of other authors' unit, weapon and base files (more than
 600 files, most under vessels\, ammunition\, aircraft\ and land_units\). They

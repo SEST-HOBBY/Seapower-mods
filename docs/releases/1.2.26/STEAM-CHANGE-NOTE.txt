@@ -6,7 +6,7 @@ Modern Naval Operations 1.2.26 | GCO: ground missions, satellites in orbit, acti
 - GCO, action zones: F11, Situation shows places near you where something is at stake, with real enemy ships on their way. Take one, leave it to others or let it go; how many and how strong is set on the page. On in new Calm campaigns, off in others until you ask for them.
 - GCO, FAST-FORWARD: two new buttons, Forward a day and Forward a week, the week with standing orders for your staff. They stop when something needs you.
 - Loadouts: ships' vertical launchers that are really one launcher take each other's missiles; save a ship's loadout under a name and load it on her sisters; "Own..." on a flight deck makes an aircraft loadout of your own.
-- Commanders: sixteen more navies have photographs of real officers, 39 in all.
+- Commanders: all 211 portraits are redrawn in one painted style, and sixteen more navies show real officers, 39 in all.
 - Six mods join: R.A.T.S. Radio Net with its male and female voices, French and Polish intelligence ships with a US sea base, ICBM silos, and Sea Lance and SUBROC for American submarines.
 - MNO's own code is no longer under the MIT licence: all rights reserved. Playing it, and videos of it, need no permission.
 - What to do: let Steam download the six new mods, then load "MNO recommended order" in the Mod Manager again (255 entries). Saved games continue.

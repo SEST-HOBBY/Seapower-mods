@@ -79,6 +79,16 @@ LICENCES = {
 
 # SEST's own artwork, under the repository's terms (LICENSE.md, section 2).
 PAINTING_LICENCE = "CC BY-NC-ND 4.0"
+# A redrawn version of a share-alike photograph is shared under this licence,
+# which every ShareAlike licence above allows as its later version.
+SHARE_ALIKE = "CC BY-SA 4.0"
+# What the terms of a government's photographs ask to be said of a changed copy.
+NOTICES = {
+    "UK Open Government Licence v3.0": "Contains public sector information licensed under the Open Government "
+                                       "Licence v3.0. Not an official picture, and not endorsed by the Royal Navy.",
+    "Government of Japan Standard Terms of Use 2.0": "An edited picture, not made by the Government of Japan.",
+}
+REDRAWN = {"Google Gemini", "OpenAI image generation"}
 # DCM's paintings hidden only because their navy is shown by photographs.
 PHOTOGRAPHED = "a painting, in a navy shown by photographs"
 RANK_WORDS = [r + s for r in ("captain", "flag1", "rear_admiral", "vice_admiral") for s in ("", "Short")]
@@ -201,6 +211,8 @@ def check(spec):
             problems.append(f"{f}: licence {p['licence']!r} is not one of the free licences listed in the builder")
         if not painting and p.get("kind") != "photograph":
             problems.append(f"{f}: kind is not painting (SEST's own, owner 26 Dec 2026) or photograph")
+        if p.get("redrawn") is not None and p["redrawn"] not in REDRAWN:
+            problems.append(f"{f}: redrawn is not one of {sorted(REDRAWN)}")
         if p.get("sex") not in (None, "f"):
             problems.append(f"{f}: sex is 'f' or left out")
         if p.get("sex") == "f" and p.get("navy") not in spec.get("women", {}):
@@ -324,11 +336,35 @@ def readme_text(spec):
                 f"{len(painted)} painted portraits for {len({p['navy'] for p in painted})} navies, {women} of them "
                 f"of women: {', '.join(sorted({p['credit'] for p in painted}))}. The officers are invented and show "
                 f"no real person. {PAINTING_LICENCE}, as SEST's other artwork.", 72)
+            again = sorted({p["navy"] for p in painted if p.get("redrawn") == "OpenAI image generation"})
+            if again:
+                lines += textwrap.wrap(f"Redrawn with OpenAI image generation: {', '.join(again)}.", 72)
             if spec.get("women"):
                 lines += textwrap.wrap("Navies with a woman's portrait have women's names too, and an officer's name "
                                        "and face go together.", 72)
+        redrawn = [p for p in photographs if p.get("redrawn")]
+        if redrawn:
+            shared = sum(1 for p in redrawn if "BY-SA" in p["licence"])
+            lines += [""] + textwrap.wrap(
+                f"{len(redrawn)} portraits of real officers, redrawn from photographs with "
+                f"{' and '.join(sorted({p['redrawn'] for p in redrawn}))}. They are not photographs: backgrounds, "
+                "uniforms, badges, rank marks and name tags can differ from the photograph. Each line names the "
+                f"photographer, the photograph's licence and its page. {shared} are made from share-alike photographs; "
+                f"those redrawn versions, and only those, are shared under {SHARE_ALIKE} ({LICENCES[SHARE_ALIKE]}), as "
+                f"their line says. The others are SEST's artwork, {PAINTING_LICENCE}; the photographer's terms stay on "
+                "what is theirs.", 72) + [""] + textwrap.wrap(
+                "The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW "
+                "endorsement. No photographer, navy or government has approved these portraits.", 72) + [""]
         for p in photographs:
             who = f" of {p['subject']}" if p.get("subject") else ""
+            if p.get("redrawn"):
+                lines += textwrap.wrap(
+                    f"{p['file']}: portrait{who}, redrawn with {p['redrawn']} from the photograph by {p['credit']}, "
+                    f"{p['licence']} ({LICENCES[p['licence']]}). From {p['source']}. Changed: cropped and redrawn."
+                    + (f" This portrait is shared under {SHARE_ALIKE} ({LICENCES[SHARE_ALIKE]})." if "BY-SA" in p["licence"] else "")
+                    + (f" {NOTICES[p['licence']]}" if p["licence"] in NOTICES else ""), 72,
+                    initial_indent="  ", subsequent_indent="      ", break_long_words=False, break_on_hyphens=False)
+                continue
             lines += textwrap.wrap(f"{p['file']}: {p['kind']}{who} by {p['credit']}, {p['licence']} "
                                    f"({LICENCES[p['licence']]}). From {p['source']}, cropped and "
                                    f"scaled to {SIZE[0]} x {SIZE[1]}.", 72,
@@ -336,7 +372,7 @@ def readme_text(spec):
                                    break_on_hyphens=False)
         if any(p["kind"] == "photograph" for p in own):
             lines += [""] + textwrap.wrap(
-                "The photographs show real officers, used only as likenesses. A commander's "
+                f"The {'portraits listed above' if redrawn else 'photographs'} show real officers, used only as likenesses. A commander's "
                 "name, rank, career, strengths and flaws in the game are made up by the "
                 "campaign and say nothing about the person pictured.", 72)
     else:
