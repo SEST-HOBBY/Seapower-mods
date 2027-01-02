@@ -57,3 +57,22 @@ Found, for a later update: a Career player whose stage reads "Force Commander" s
 - `docs/playtests/encyclopedia-pdf-20270102.md`
 - `docs/playtests/encyclopedia-loadouts-20270102.md`
 - a clean start, and a career from 1.2.27 that loads
+
+## Hotfix 1
+
+State: built and tested outside the game on 2 January 2027, **not played**. The owner asked for the bundle at 14:19 UTC and, when asked whether it should go to Steam after a short test on the PC, answered "no test post" (14:20 UTC).
+
+Seven files, none new, the item stays 7,602 files: the four plugins (Runtime 1.39.1), `plugins/sest_runtime.ini` and two text files. `update.json` and `build-receipt.json` describe 1.2.28 with the hotfix; the bytes of 14:06 UTC are in commit 279cc9188. Required Items, load order and MNO Loader 1.2.8 stay.
+
+| What | Switch | Running campaigns | Source |
+|---|---|---|---|
+| The main menu says ENCYCLOPEDIA again (owner, 14:19 UTC) | the switch `EncyclopediaMenuLabel` is gone | | branch project-thread-8yy5tc |
+| The enemy has to find the player's ships ("realism focused") | `WorldSpaceEnemyLooks` | keep what they have | PR 228 |
+| Commanders of both sides send help to places they took | `GroundCommanders` | at once | PR 228 |
+| Commanders of both sides send troops by rail where it is quicker | `GroundCommandersRail` | from their next mission on | PR 228 |
+| Battles for a place: defenders face the attack, a dry way in, at most one anti-aircraft vehicle in four in a drop | only with `GroundBattles` | at once | PR 228 |
+| Commanders of the player's side fly the player's own aircraft loadouts; an own strike loadout can be ordered against a base | `OwnLoadoutsForCommanders` | at once | PR 228 |
+
+Left for the next update: commanders who move divisions across the sea (still being simulated), and the button from the LOADOUTS page to the 3D model (never seen in the game).
+
+What to try: `docs/playtests/ai-in-ground-battles-20270102.md`.

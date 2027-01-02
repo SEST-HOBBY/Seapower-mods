@@ -17,7 +17,8 @@ No Required Item joined or left (253 mods and MNO Loader), and the collection st
 
     [h2]New in 1.2.28[/h2]
     [list]
-    [*][b]LOADOUTS on the main menu:[/b] make your own aircraft and ship loadouts without a mission. [b]LOADOUT EDITOR[/b] (the Encyclopedia's new name there) hangs an aircraft's weapons on the model.
+    [*][b]Hotfix 1, GCO:[/b] in a new campaign the enemy has to find your ships. Commanders hold what they take, send troops by rail and, on your side, fly your own aircraft loadouts.
+    [*][b]LOADOUTS on the main menu:[/b] make your own aircraft and ship loadouts without a mission. In the [b]ENCYCLOPEDIA[/b], "Build a loadout" hangs an aircraft's weapons on the model.
     [*][b]GCO, F11:[/b] five clear pages, and the war's rules are chosen once, in its first three days.
     [*][b]GCO, satellites:[/b] see on a timeline when the enemy's look at you and when yours look at him.
     [*][b]Smoother time compression[/b] in heavy battles and on the GCO map, and a unit of the MNO Gallery on one printed page.
@@ -78,13 +79,21 @@ No Required Item joined or left (253 mods and MNO Loader), and the collection st
     [h1]Known issues in 1.2.28[/h1]
     For Sea Power 0.9.3 on Windows: the Default Public Version (261116) and the stable Public Beta (261216b). Updated as things are fixed.
 
+    [b]New in 1.2.28 hotfix 1: what to know and what to report[/b]
+    [list]
+    [*][b]Not play tested:[/b] this hotfix was tested outside the game only. Each new part has its own switch in plugins\sest_runtime.ini.
+    [*][b]GCO, the enemy has to find your ships:[/b] in new campaigns. Tell us if he becomes too passive. Running ones keep what they have. WorldSpaceEnemyLooks=0 takes it back.
+    [*][b]GCO, commanders:[/b] they help places they took and use trains. Tell us if ground missions come too often or stop. GroundCommanders=0 and GroundCommandersRail=0 turn these off.
+    [*][b]GCO, your own aircraft loadouts:[/b] your side's commanders fly them. OwnLoadoutsForCommanders=0 stops that.
+    [/list]
+
     [b]New in 1.2.28: what to know and what to report[/b]
     [list]
     [*][b]GCO, rules of a campaign:[/b] eight settings on F11, Campaign are fixed after three days. Tell us if that is too soon. WorldRulesFixed=0 in plugins\sest_runtime.ini leaves them free.
     [*][b]GCO, F11:[/b] the old pages Overview, Service, Land war, Nuclear, Space and Ground are now under Forces, Orders and Campaign. The map's left bar opens it with "War Room", in place of "Combat Costs". Tell us if something you used often is hard to find.
     [*][b]Time compression:[/b] tell us if ships or aircraft turn oddly at 5x or 10x, or if aircraft fly into the sea. WarpSteps=0 takes it back.
     [*][b]LOADOUTS:[/b] tell us if a loadout made there is missing on a flight deck or in the mission editor.
-    [*][b]LOADOUT EDITOR[/b] on the main menu is the game's Encyclopedia. With the 3D view on a second monitor the numbers on the aircraft stay away; use the rows.
+    [*][b]ENCYCLOPEDIA, "Build a loadout":[/b] with the 3D view on a second monitor the numbers on the aircraft stay away; use the rows.
     [/list]
 
     [b]New in 1.2.27: what to know and what to report[/b]
@@ -112,12 +121,10 @@ No Required Item joined or left (253 mods and MNO Loader), and the collection st
     [*][b]GCO, battles with an aim:[/b] tell us if an objective can't be met or a battle is too small or too large. WorldBattleShapes=0 turns them off.
     [*][b]GCO, satellites:[/b] WorldSpace=0 turns them off.
     [*][b]Large battles at x10:[/b] the clock runs at about x4 to x6 and the frame rate drops.
-    [*][b]Arleigh Burkes of U.S. Navy 2027:[/b] the Battle Flag loadouts are gone on purpose, to make room under the game's limit on units.
     [/list]
 
     [b]New in 1.2.24: what to know and what to report[/b]
     [list]
-    [*][b]"The unit catalog contains ... classes" on the loading screen, or "this game has no tdk_dd_gearing":[/b] fixed on 1 January. Let Steam update MNO and restart. If the game asks about the last start, press [b]Ignore[/b], not Disable All Mods.
     [*][b]GCO, strikes in battles:[/b] many missiles over a crowded base slow the game down for a short time. Tell us if they fly past their target. BattleSalvos=0 turns them off.
     [*][b]GCO Career, base access:[/b] only in Careers started with 1.2.24 or later. Tell us if the first jobs are too long or too easy. WorldBaseAccess=0 opens every base.
     [/list]

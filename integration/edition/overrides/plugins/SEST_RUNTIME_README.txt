@@ -1,4 +1,12 @@
-MNO 1.2.28 hotfix 1 | WHAT CHANGED (Runtime 1.39.1, MNO Ground War 1.1.0)
+MNO 1.2.28 | WHAT CHANGED (Runtime 1.39.1, MNO Ground War 1.1.0)
+Hotfix 1. The main menu says ENCYCLOPEDIA again. Global Command Operations: in a new campaign the
+enemy has to find your ships before he can act on them; F11, Campaign changes it in the first
+three days (WorldSpaceEnemyLooks=0: he knows where they are, as before). Running campaigns keep
+what they have. The commanders of both sides send help to places they took (GroundCommanders=0)
+and load trains where that is quicker than the road (GroundCommandersRail=0). In battles for a
+place the defenders face the attack, vehicles keep off the water on the way in, and a drop from
+the air brings fewer anti-aircraft vehicles. Commanders of your side fly your own aircraft
+loadouts, and an own strike loadout can be ordered against a base (OwnLoadoutsForCommanders=0).
 Encyclopedia: on an aircraft's page, "Build a loadout" hangs the weapons on the model
 (EncyclopediaLoadouts=0 takes it out).
 LOADOUTS on the main menu, above ENCYCLOPEDIA: your own aircraft loadouts and saved loadouts of
