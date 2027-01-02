@@ -76,6 +76,15 @@ static class LoadoutsPageTests
                 if (from == "Seapower-Scripts" && other != null && !member.DeclaringType.IsGenericInstance)
                     Check(other.GetType(member.DeclaringType.FullName)?.Methods.Any(m => m.Name == member.Name && m.Parameters.Count == member.Parameters.Count) == true, member.FullName + " in the other build");
             }
+            // What is typed in the three boxes is not taken for the game's keys.
+            var typing = mod.MainModule.GetType("Sest.RuntimeFixes.ToolUi").Methods.Where(m => m.Name == "Typing").ToList();
+            foreach (string field in new[] { "typingActive", "typingElement" })
+            {
+                Check(typing.Any(m => m.Body.Instructions.Any(i => i.OpCode == OpCodes.Stfld && ((FieldReference)i.Operand).Name == field && ((FieldReference)i.Operand).Resolve() != null)), "typing sets " + field);
+                if (other != null) Check(other.GetType("SeaPower.InputHandler").Fields.Any(f => f.Name == field && f.IsPublic), field + " in the other build");
+            }
+            foreach (string type in new[] { "LoadoutsPage", "OwnAirLoadsView", "SavedLoadouts" })
+                Check(types.Single(t => t.Name == type).NestedTypes.SelectMany(t => t.Methods).Where(m => m.IsConstructor && m.HasBody).SelectMany(m => m.Body.Instructions).Count(i => i.Operand is MethodReference r && r.Name == "Typing") == 1, "the text box of " + type + " tells the game");
             // Only from the main menu, and not twice by a double click.
             Check(types[0].Methods.Single(m => m.Name == "Open").Body.Instructions.Count(i => i.OpCode == OpCodes.Isinst && ((TypeReference)i.Operand).Name == "MainMenuView") == 1, "a second click opens nothing");
         }

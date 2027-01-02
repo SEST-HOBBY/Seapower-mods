@@ -215,6 +215,7 @@ internal static class LoadoutsPage
             ToolUi.Show(air, withAircraft); ToolUi.Show(sea, stores != null);
             air.Click += (s, e) => { e.Handled = true; Act(() => Side(true)); };
             sea.Click += (s, e) => { e.Handled = true; Act(() => Side(false)); };
+            ToolUi.Typing(search);
             search.TextChanged += (s, e) => Filter();
             nation.SelectionChanged += (s, e) => Filter();
             mine.Click += (s, e) => Filter();
