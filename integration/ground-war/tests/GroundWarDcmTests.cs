@@ -367,8 +367,12 @@ static class GroundWarDcmTests
         foreach (object m in Missions) ((IList)Get(War, "Missions")).Remove(m);
 
         // Several battalions for one army: each of its bases keeps one, a harbour and its airfield the same, and a column takes its base's.
-        var armies = (IList)G("WorldBattalions").GetField("battalions", All).GetValue(null); string host = side == "blue" ? "US" : "China"; object first = armies.Cast<object>().First(b => (string)Get(b, "Nation") == host && !(bool)Get(b, "Landing"));
+        var armies = (IList)G("WorldBattalions").GetField("battalions", All).GetValue(null); string host = side == "blue" ? "US" : "China"; var listed = armies.Cast<object>().ToList(); object first = listed.First(b => (string)Get(b, "Nation") == host && !(bool)Get(b, "Landing"));
         object invasions = Get(sim, "Invasions"); List<string> Stand(object b) => (List<string>)Call(invasions, "GarrisonUnits", b);
+        string[] gone = { "usa_mbt_m60", "usa_apc_m113", "wp_mbt_t-55", "wp_mbt_t-62" }; var stand = Each(definition, "bases").Where(b => Owner((string)Get(b, "id")) != null).ToDictionary(b => (string)Get(b, "id"), Stand);
+        Console.WriteLine("  the garrisons of " + stand.Count + " bases have " + stand.Values.Min(u => u.Count) + " to " + stand.Values.Max(u => u.Count) + " vehicles of " + stand.Values.SelectMany(u => u).Distinct().Count() + " kinds; with one of " + string.Join(", ", gone) + ": " + string.Join(", ", Each(definition, "bases").Where(b => stand.TryGetValue((string)Get(b, "id"), out var u) && u.Intersect(gone).Any()).Select(b => (string)Get(b, "nation")).Distinct()));
+        Check(stand.Values.All(u => u.Count >= 4 && u.Count <= 24), "a garrison of up to 24 vehicles: " + string.Join("; ", stand.Where(u => u.Value.Count > 24 || u.Value.Count < 4).Select(u => u.Key + " " + u.Value.Count)));
+        foreach (object b in listed.Where(b => (string)Get(b, "Nation") == host && !(bool)Get(b, "Landing") && b != first)) armies.Remove(b); // one, and a made-up second
         var homes = Each(definition, "bases").Where(b => (string)Get(b, "nation") == host && Owner((string)Get(b, "id")) == side).ToList(); string plain = string.Join(" ", Stand(homes[0]).Distinct());
         object second = Activator.CreateInstance(first.GetType(), true); foreach (string f in new[] { "Nation", "Name", "Support" }) Set(second, f, Get(first, f));
         Set(second, "Kind", "garrison 2"); Set(second, "Vehicles", new List<(string, int, string)> { ("test_ifv", 4, "AntiTank") }); armies.Insert(armies.IndexOf(first) + 1, second);
@@ -377,7 +381,7 @@ static class GroundWarDcmTests
         Check(homes.All(b => string.Join(" ", Stand(b).Distinct()) == garrisons[(string)Get(b, "id")]), "and keep it");
         foreach (object b in homes) if (Call(definition, "ColocatedPort", b) is object harbour) Check(string.Join(" ", Stand(harbour).Distinct()) == garrisons[(string)Get(b, "id")], "a harbour and its airfield have one garrison");
         foreach (var g in garrisons.Take(40)) Check((Get(On(G("WorldBattalions"), null, "Army", host, side, g.Key), "Kind").ToString() == "garrison 2") == g.Value.Contains("test_ifv") || Call(definition, "ColocatedPort", homes.First(b => (string)Get(b, "id") == g.Key)) != null, "a column from " + g.Key + " is of its base's battalion");
-        armies.Remove(second);
+        armies.Clear(); foreach (object b in listed) armies.Add(b);
 
         // On the road through a saved game: the same column, as far as it was.
         string from = side == "blue" ? "Gdynia" : "Baltiysk";
