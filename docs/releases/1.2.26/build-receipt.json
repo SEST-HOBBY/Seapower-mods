@@ -6,10 +6,10 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "dd645f9228d348e5d8c4648fa17d2c46043a3e08f748f24713350e3ad99a6f4a",
-    "SEST.ContactsFix.dll": "563c28f44e0864a77653fe3eb6a1eb9297b350cd03f549be9575de098a50e931",
-    "SEST.IdentifyDataPaths.dll": "d3e84eb9622036d65cd6698ba625c40bd7c1a7e26b8a2969f659c535b7c472e5",
-    "MNO.GroundWar.dll": "187def0a98812bfeb8779138e842bb8c74ca86598d3f8815939fd1a9e27f448e"
+    "SEST.RuntimeFixes.dll": "a367f68ef84c479a0061ce31e363833ebb672bb262302518e6ef3aff2afbea32",
+    "SEST.ContactsFix.dll": "621d6fe8c4aa0f58bed9d8678e72a9465956fdbde235943b920dd1f60ee83f52",
+    "SEST.IdentifyDataPaths.dll": "06af56fd6cd12bab13fe71f4a86df30ebc762b2e5e3d7c2e08f1a1cb97137bbd",
+    "MNO.GroundWar.dll": "284c93b95bdb8697f32a3609034dfc870e6f6bb82c55a21bb2ddada1681e8ae5"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -247,8 +247,8 @@
     "integration/beta-feature-parity/runtime/SpacePage.cs": "6864cb4de22571c21601989d6573826499bd03783fd24361765a71244ca48c3b",
     "integration/beta-feature-parity/runtime/SpaceRules.cs": "3b614abc46e8a8f24a671690bfc92ccb53a193e342cbaaac730bf705a7b73d1a",
     "integration/beta-feature-parity/runtime/SpaceStations.cs": "948402dbfa8a458e0941553396e21fbe8f84f70cc95b4813cb988c76f2cdf2ea",
-    "integration/beta-feature-parity/runtime/SpaceView.cs": "cc4e3d107648b597228ecf6867b5ac95062282181a717f64aee4f8409c3852cb",
-    "integration/beta-feature-parity/runtime/SpaceViewRules.cs": "1fe011fd76b626c86fc3b0b63d8370cff1d30b23bee9e43247a404e82eb8229b",
+    "integration/beta-feature-parity/runtime/SpaceView.cs": "3951379be3933ebd2ab90a4cbc7db1b85047c655fd2fd3699b63b09efa3e239a",
+    "integration/beta-feature-parity/runtime/SpaceViewRules.cs": "34a29a838f5d5f485a5038a832b9729fd5b4566076d9d19d7e8c9528bcd87388",
     "integration/beta-feature-parity/runtime/StaleCopies.cs": "bb765a4f72cbb7d6a2fd460a48ad8607e5cd11240c5c62ad77d6a98659971e70",
     "integration/beta-feature-parity/runtime/StaleCopyRules.cs": "3fe40ac980a4aeed3e4d7458d41ef625259d26dd5c800cb663a8c9b7e8caadc1",
     "integration/beta-feature-parity/runtime/StartupClock.cs": "6a3fd4bdc5b6d348967795c788256180e51f0e1cd49d49496ce2bb5003a99b00",
@@ -331,7 +331,7 @@
     "integration/beta-feature-parity/runtime/WorldSeas.g.cs": "ea14e3eb33c768260d6ddcbea22370bb8488b006a1c91dd94d78ef557d219f74",
     "integration/beta-feature-parity/runtime/WorldServiceLedger.cs": "ed3c93e155a6cfb4817267e64456ed42e62084b6fa4bd87167653305d5024955",
     "integration/beta-feature-parity/runtime/WorldShipyard.cs": "3b7a72f6e247b9c89e144a594e84c9ab828c770171275b278c675c2d1c744b91",
-    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "efda1ea787e37f2e327ea587337e96329bf111aa40c1e39df3eda65ea9509aa3",
+    "integration/beta-feature-parity/runtime/WorldShipyardYears.cs": "34c4b7e856bbb9b6255d39ff92fef6cb6ff6dc812cd7206fbf1c71106178fc36",
     "integration/beta-feature-parity/runtime/WorldSideChoice.cs": "221f4781a3ec270a661b7dcc1052e34a6368b6135bdf59d87a703170e77b9031",
     "integration/beta-feature-parity/runtime/WorldSidesJoin.cs": "c478d8f89cc563b98f3e15bde00fe54dd6a3bb9abe8a9b7cdbc465abdcfcb63e",
     "integration/beta-feature-parity/runtime/WorldSidesRules.cs": "fb0494a79721a4f7014b247d380fe9c7352201904128a179ea4182a4ae31c839",
@@ -339,7 +339,7 @@
     "integration/beta-feature-parity/runtime/WorldSituation.cs": "a5033da7c4f69dbd8d6ca89ace6f273b310bdf9a5e61f0c544c7369fb8dac24a",
     "integration/beta-feature-parity/runtime/WorldSkip.cs": "772f4a874d304d65f04c91e9d0f1d8a2c6ade983f284ba342f55f32ddfc9bd73",
     "integration/beta-feature-parity/runtime/WorldSpace.cs": "bf1fa84645e038cba2e142dbcc389eb9b7b49a0ad5950796a947bfd4a0b95fc3",
-    "integration/beta-feature-parity/runtime/WorldSpaceView.cs": "8436bcbb8bc76c6a07278afb503dea89bbdb457f95818c02ea41596a784dbcaf",
+    "integration/beta-feature-parity/runtime/WorldSpaceView.cs": "41a721a94f888c730a738b790bfd3f58d5c66a16c9e36d15f382b0bf0677535b",
     "integration/beta-feature-parity/runtime/WorldStartChart.cs": "296a2ed394a0ef7bc4fc589333c2e6d1410a0975de223b77a30a13e8a465d40a",
     "integration/beta-feature-parity/runtime/WorldStartPages.cs": "7c607dd2c920b8b002223b0d2c4ac0829837604758c243e3ce603077cdc085d2",
     "integration/beta-feature-parity/runtime/WorldStorms.cs": "159b8c7bd36fe73a4a7dd05d0df4cdea8d798766d4a56b3ef89706b24b317369",

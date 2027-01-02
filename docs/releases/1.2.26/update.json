@@ -19,7 +19,7 @@
   },
   {
    "path": "Gallery/specs.js",
-   "sha256": "ed2726ba434df1607b52dffa7581367c8b71d722a6ea3a759225bebdd6d1e12a"
+   "sha256": "9a821bf497bfda023653e8d77eec323cf3561d442dd06b82a9c51ee37f4d5bf0"
   },
   {
    "path": "LOAD-ORDER.txt",
@@ -35,7 +35,7 @@
   },
   {
    "path": "WORLD-CAMPAIGN-READ-ME.txt",
-   "sha256": "5cc09a2388c5b49790d265821c5b4f6d03eeae8431d329d30cc1c17b76456f3e"
+   "sha256": "6b239e88b986f6c694725deece4204159c47b3f9b350ccc5118ad316801b3ccb"
   },
   {
    "path": "_info.ini",
@@ -63,15 +63,59 @@
   },
   {
    "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
-   "sha256": "26b986b1a9341795bc38740279ed0764dfd05114cf71861c6e48560bc3fd7c55"
+   "sha256": "6297b4df04346c11990fe4de07cfd8ebc1aa3bcf99094f98cb19d37ff28fc137"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/campaign.ini",
+   "sha256": "c5464257edf4cd4622306eac982c0f92531a2c1824477b1b2e1e984555cc5e00"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/campaign_rules_en.xml",
+   "sha256": "c11eb0353a259d279f5c7de7da159db6440ffea8ce630d34103d9c87cd026f2e"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/player_task_force_roster.ini",
+   "sha256": "7dd862944165cb5f90fb48281d474b3c62054daaa5a94d94f5d5946d3d2e33ae"
+  },
+  {
+   "path": "campaigns/sest-red-line/campaign.ini",
+   "sha256": "50d614977fdc58464fb082ac3b37db89ab0ab29d1978bc4b2d68a2216486d4a1"
+  },
+  {
+   "path": "campaigns/sest-red-line/player_task_force_roster.ini",
+   "sha256": "2ccb70968201a014888fba7d8cc3236a494c284e49d1a346a7cc7baec4f4e330"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/campaign.ini",
+   "sha256": "3e9ddbb9b8abfd9fe248fe973b7093c1c02bcd9d1a7cbba8e72661fa1844fdaa"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/campaign_rules_en.xml",
+   "sha256": "ff893fb9dd8cd5c944baf52b84301f7a720b1c72881aa80a718e38bf4a80b514"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/player_task_force_roster.ini",
+   "sha256": "3c76dde532494ce11074a97c8dc31903f7c6c066fbe064198a54fe41fbc02773"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/campaign.ini",
+   "sha256": "25fb767b51552e2afb72a0e979d5692aa575f9f536d66f52b96be154032cddcb"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/campaign_rules_en.xml",
+   "sha256": "581ac118643bbc2807bd7d8b7c6a0c352df41d1cfc487d343f972ae01a43420c"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/player_task_force_roster.ini",
+   "sha256": "e6e3ef396f9f3b2b5a9762243569728a2dc455dfeed8da72d3d260e0273d8014"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-   "sha256": "cc67d2586645d5a1781ea0444a24e8a1a0ef32e0e538b5dc7cc1f086f12996e0"
+   "sha256": "0d5022ecff1f69a50b8286a27b0e4609ba6b60037f3e494932c600b023c56a10"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
-   "sha256": "7f93cc3fcc71193148af1c7e28c09d466a854f61d745c50cd759530c9d66bbbb"
+   "sha256": "b0f8d83baae0e402d12add06c4a5185da16b72d29b84689cda3719b2eb803aef"
   },
   {
    "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
@@ -967,7 +1011,7 @@
   },
   {
    "path": "plugins/MNO.GroundWar.dll",
-   "sha256": "187def0a98812bfeb8779138e842bb8c74ca86598d3f8815939fd1a9e27f448e"
+   "sha256": "284c93b95bdb8697f32a3609034dfc870e6f6bb82c55a21bb2ddada1681e8ae5"
   },
   {
    "path": "plugins/README.txt",
@@ -975,19 +1019,19 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "563c28f44e0864a77653fe3eb6a1eb9297b350cd03f549be9575de098a50e931"
+   "sha256": "621d6fe8c4aa0f58bed9d8678e72a9465956fdbde235943b920dd1f60ee83f52"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "d3e84eb9622036d65cd6698ba625c40bd7c1a7e26b8a2969f659c535b7c472e5"
+   "sha256": "06af56fd6cd12bab13fe71f4a86df30ebc762b2e5e3d7c2e08f1a1cb97137bbd"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "dd645f9228d348e5d8c4648fa17d2c46043a3e08f748f24713350e3ad99a6f4a"
+   "sha256": "a367f68ef84c479a0061ce31e363833ebb672bb262302518e6ef3aff2afbea32"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "e936ca73440403f0e991228226dddf759e04e60e2fbaf1384119f0532863a7e6"
+   "sha256": "21bccd2438c92ba027dea06c481c4574cda1eaa52a022ec54d391099c7860379"
   },
   {
    "path": "plugins/ground/battalions.tsv",
@@ -1224,6 +1268,50 @@
   {
    "path": "campaigns/sest-northern-watch/REQUIRED-MODS.txt",
    "sha256": "5374a39a10fd75330acac96bd13a3ecaf651ee7ff0e7b9cb92b9e9060f84e11f"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/campaign.ini",
+   "sha256": "64aab5fe860af4cb34ae803983c72254157e9b1bd2172d611d9e8ede948a3340"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/campaign_rules_en.xml",
+   "sha256": "166782b6e9663948372a2dda7eca16d217aad93e629b963e51caed596e561043"
+  },
+  {
+   "path": "campaigns/sest-northern-watch/player_task_force_roster.ini",
+   "sha256": "95fb12b38ddb4d2f6bc7736df85efc64ddae7bfd3067df3751c0c8c2191fbe47"
+  },
+  {
+   "path": "campaigns/sest-red-line/campaign.ini",
+   "sha256": "04593f06220a9b3257291c0ed44c2b212f63dfe912e9af8f8a41caf0e7a2ee77"
+  },
+  {
+   "path": "campaigns/sest-red-line/player_task_force_roster.ini",
+   "sha256": "3a00898956b842492b2089e31a509114a870d2bc84cedf9e1ed4e3c96fd8fcbd"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/campaign.ini",
+   "sha256": "e03792ba66c3f16423f4dcda61157743b414159766d6ce8403f12fc2c0ba4746"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/campaign_rules_en.xml",
+   "sha256": "17d9c9c7d1433690ed4819e384187499a3322abaf2d04dfcf1cefd1206649a7f"
+  },
+  {
+   "path": "campaigns/sest-southern-reach/player_task_force_roster.ini",
+   "sha256": "d2e6bb501585c59c505395ee262fafb342d358e3d6803410e1a089dc9b2a3c61"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/campaign.ini",
+   "sha256": "7a78fded80dd7f027e75ff010bce384e8adc66425b36aab62473922b0d247f93"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/campaign_rules_en.xml",
+   "sha256": "1bb4f9e2eda5c977d1556e66b77fc727b26826447973b9b7f3d164c210d5462a"
+  },
+  {
+   "path": "campaigns/sest-southern-watch/player_task_force_roster.ini",
+   "sha256": "69d68d95f22409fb5b62601286e60134c7ea21e2c82b1ffc67d634778c03d6bc"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
