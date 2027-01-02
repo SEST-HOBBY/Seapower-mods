@@ -4438,6 +4438,19 @@ gm_a_einn	Shannon Airport	airfield	~IRL Ireland	52.702	-8.9248	3200	52	1	6.7	5.1
 gm_a_kh_0001	Dara Sakor International Airport	airfield	~KHM Cambodia	10.9142	103.227	3199	30	1	6.7	34.7	OurAirports KH-0001
 gm_a_pcis	Canton Island Airport	airfield	~KIR Kiribati	-2.7681	-171.71	1898	102	1	3.4	-1	OurAirports PCIS
 gm_a_plch	Cassidy International Airport	airfield	~KIR Kiribati	1.9863	-157.35	2103	90	1	5.6	-1	OurAirports PLCH
+gm_a_hlgd	Sirt International Airport / Ghardabiya Airbase	airfield	~LBY Libya	31.0586	16.5971	3598	179.6	1	8	4.6	OurAirports HLGD
+gm_a_hlkf	Kufra Airport	airfield	~LBY Libya	24.1787	23.314	3659	15	1	5.5	1.1	OurAirports HLKF
+gm_a_hllb	Benina International Airport	airfield	~LBY Libya	32.0968	20.2695	3575	150.5	1	7	0.8	OurAirports HLLB
+gm_a_hllm	Mitiga International Airport	airfield	~LBY Libya	32.8918	13.2879	3400	103	1	6.9	3.7	OurAirports HLLM
+gm_a_hllq	Al Abraq International Airport	airfield	~LBY Libya	32.789	21.9549	3603	102.8	1	7	1.5	OurAirports HLLQ
+gm_a_hlls	Sabha Airport	airfield	~LBY Libya	26.9925	14.4662	3589	133	1	5.5	1.4	OurAirports HLLS
+gm_a_hlmb	Marsa al Brega Airport	airfield	~LBY Libya	30.3781	19.5764	2200	146.4	1	3.7	0.8	OurAirports HLMB
+gm_a_hlms	Misrata International Airport	airfield	~LBY Libya	32.325	15.061	3400	144	1	3.9	3.3	OurAirports HLMS
+gm_a_hltq	Tobruk International Airport	airfield	~LBY Libya	31.861	23.907	3015	20	1	3	2.4	OurAirports HLTQ
+gm_f_brega	Brega oil terminal and refinery	fuel	~LBY Libya	30.435	19.6669		0		6	1.8	Wikipedia, Brega
+gm_f_ras_lanuf	Ras Lanuf oil terminal and refinery	fuel	~LBY Libya	30.5867	18.4119		0		6	1.9	Wikipedia, Ras Lanuf
+gm_f_zuwetina	Zuwetina oil terminal	fuel	~LBY Libya	30.9522	20.1203		0		6	6.5	Wikipedia, Zuwetina
+gm_p_1730088161	Port of Tripoli	port	~LBY Libya	32.9075	13.1936		0		1.6	2.3	Natural Earth ports 1730088161
 gm_a_vcct	China Bay Airport	airfield	~LKA Sri Lanka	8.5392	81.1813	2392	59.3	1	4.4	3.3	OurAirports VCCT
 gm_a_vcri	Mattala Rajapaksa International Airport	airfield	~LKA Sri Lanka	6.2839	81.1242	3500	50	1	5.5	11	OurAirports VCRI
 gm_p_1730088799	Port of Trincomalee	port	~LKA Sri Lanka	8.5583	81.2039		0		2.4	2.7	Natural Earth ports 1730088799

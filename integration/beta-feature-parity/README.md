@@ -671,9 +671,12 @@ gets them once, at its next load. Transports the player buys join the airlift
 of the nearest depot, where DCM removed them. The computer's landings use ship
 classes GCO's navies have in service. The troops each amphibious class carries
 and each nation's transport aircraft are campaign data
-(`integration/world-sandbox/landings_airlift.py`). `WorldLift=0` leaves DCM's
-own airlift. `tests/WorldLiftTests.cs` runs it on DCM itself, from the order to
-the delivery.
+(`integration/world-sandbox/landings_airlift.py`). A Career's commander of one
+task force may ask for landing ships too, which DCM keeps for a task group and
+up: the dock landing ships at once, the larger ones one and two promotions
+later. `WorldLift=0` leaves DCM's own rules. `tests/WorldLiftTests.cs` runs it
+on DCM itself, from the airlift order to the delivery and from a captain's
+request at Souda Bay to his landing at Tobruk.
 
 `runtime/LoadOrderOffer.cs` puts "MNO recommended order" in the Mod Manager's
 Mod Profiles, always with the list of the installed MNO (`LOAD-ORDER.txt`).

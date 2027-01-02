@@ -150,7 +150,7 @@ internal static partial class WorldGround
         // A country that is in nobody's camp takes the other side's as soon as troops have gone in.
         public string SideOf(string nation) => nation == null ? null : sideOf.TryGetValue(nation, out string s) ? s : War.Entered.TryGetValue(nation, out string by) ? GroundSim.Other(by) : null;
         // The nation that runs a place as a base of the campaign: its own, and in a country that is no nation of GCO's war the one whose troops came.
-        private string Runs(Place p, string side, string nation) => sideOf.ContainsKey(p.Nation) ? p.Nation : nation != null && SideOf(nation) == side && sideOf.ContainsKey(nation) ? nation : new[] { "US", "Russia", "China" }.Concat(sideOf.Keys).First(n => sideOf.TryGetValue(n, out string s) && s == side);
+        private string Runs(Place p, string side, string nation) => sideOf.ContainsKey(p.Nation) ? p.Nation : Sim.Host(p.Nation, p.Lat, p.Lon) is Place h && SideOf(h.Nation) == side ? h.Nation : nation != null && SideOf(nation) == side && sideOf.ContainsKey(nation) ? nation : new[] { "US", "Russia", "China" }.Concat(sideOf.Keys).First(n => sideOf.TryGetValue(n, out string s) && s == side);
         public string HolderOf(Place p) => owner.TryGetValue(p.Id, out string s) ? s : p.Base ? null : War.At(p.Id)?.Side ?? Ground(p.Lat, p.Lon, p.Nation);
         public string Ground(double lat, double lon, string nation)
         {
@@ -191,7 +191,7 @@ internal static partial class WorldGround
         // DCM's record of a place, as a base of whoever holds it now.
         internal object Real(Place p, GroundWar.Mission m)
         {
-            if (!defined.ContainsKey(p.Id)) { string side = HolderOf(p) ?? GroundSim.Other(m.Side); Found(this, p, side, Runs(p, side, null)); }
+            if (!defined.ContainsKey(p.Id)) { string side = Sim.Holder(p) ?? GroundSim.Other(m.Side); Found(this, p, side, Runs(p, side, null)); }
             return defined.TryGetValue(p.Id, out object b) ? b : null;
         }
         internal Dictionary<string, int> Gone(object b) => (Dictionary<string, int>)lostAt.Invoke(simInvasions.GetValue(Game), new[] { b });

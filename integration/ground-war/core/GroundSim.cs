@@ -58,7 +58,7 @@ internal sealed partial class GroundSim
         foreach (var p in Places) byId[p.Id] = p;
         foreach (var b in world.Bases) byId[b.Id] = b;
         foreach (var p in places.Where(p => p.Kind == "base")) if (byId.TryGetValue(p.Id, out var b)) b.Road = p.Road;
-        Fit();
+        Hosts(); Fit();
     }
 
     // Somebody else took it: a landing, or the front of the land war went over it.
@@ -66,7 +66,22 @@ internal sealed partial class GroundSim
 
     internal Place At(string id) => id != null && byId.TryGetValue(id, out var p) ? p : null;
     internal void Add(Place p) => byId[p.Id] = p;
-    internal string Holder(Place p) => World.HolderOf(p);
+    internal string Holder(Place p) => World.HolderOf(p) ?? (Host(p.Nation, p.Lat, p.Lon) is Place h ? World.SideOf(h.Nation) : null);
+
+    // A country in nobody's camp that has let one side's forces in, as Libya has Russia's. Round their bases its places are
+    // theirs until they are taken, and its roads belong to whoever holds the nearest of those bases. Farther off, and where
+    // both sides have a base as in Djibouti, the country keeps out of the war.
+    internal const double HostKm = 300;
+    private readonly Dictionary<string, List<Place>> hosts = new Dictionary<string, List<Place>>(StringComparer.Ordinal);
+    private void Hosts()
+    {
+        foreach (var b in World.Bases)
+            if (World.SideOf(b.Nation) != null && Spot(b) is GroundRoads.Spot s && NationOf(Roads, Roads.Roads[s.Road]) is string land && land[0] == '~')
+            { if (!hosts.TryGetValue(land, out var there)) hosts[land] = there = new List<Place>(); there.Add(b); }
+        foreach (string land in hosts.Where(h => h.Value.Select(b => World.SideOf(b.Nation)).Distinct().Count() > 1).Select(h => h.Key).ToList()) hosts.Remove(land);
+    }
+    internal Place Host(string nation, double lat, double lon) => nation != null && hosts.TryGetValue(nation, out var there) ? there.Select(b => (b, km: GroundRoads.Km(lat, lon, b.Lat, b.Lon))).Where(x => x.km <= HostKm).OrderBy(x => x.km).Select(x => x.b).FirstOrDefault() : null;
+    private string Whose(double lat, double lon, string nation) => Host(nation, lat, lon) is Place h ? World.HolderOf(h) : World.Ground(lat, lon, nation);
 
     // The same question always gets the same answer in the same campaign.
     internal double Roll(string what)
@@ -105,7 +120,7 @@ internal sealed partial class GroundSim
         if (!ground.TryGetValue(key, out int who))
         {
             int mid = r.Lat.Length / 2;
-            string holder = World.Ground(r.Lat[mid], r.Lon[mid], NationOf(net, r));
+            string holder = Whose(r.Lat[mid], r.Lon[mid], NationOf(net, r));
             ground[key] = who = holder == null ? NationOf(net, r) == into ? side == Blue ? 2 : 1 : 0 : (holder == Blue ? 1 : 2) + (World.Army(r.Lat[mid], r.Lon[mid], holder) ? 2 : 0);
         }
         bool ours = (who & 1) == 1 == (side == Blue);
@@ -268,7 +283,7 @@ internal sealed partial class GroundSim
     {
         var o = Look(from, to, side, way, battalions, arms, zone, at);
         if (o.No != null) return o.No;
-        if (War.At(from.Id) is GroundWar.Held held) held.Troops -= battalions; else War.Take(from.Id, Pool(from), battalions, now);
+        if (War.At(from.Id) is GroundWar.Held held) held.Troops = Math.Max(GroundWar.Guard, held.Troops - battalions); else War.Take(from.Id, Pool(from), battalions, now);
         War.Missions.Add(new GroundWar.Mission
         {
             Id = ++War.Made, Side = side, Nation = from.Nation, From = from.Id, To = to.Id, Way = way, Via = o.Via?.Id ?? "", Battalions = battalions, Strength = battalions, Arms = arms, Zone = zone, Own = own, Why = why,
@@ -448,7 +463,7 @@ internal sealed partial class GroundSim
     // The other side looks for them, and hits what it has seen from the air. True: nothing is left.
     private bool Meet(GroundWar.Mission m, Place target)
     {
-        string foe = Other(m.Side), here = m.Link >= 0 ? World.Ground(m.Lat, m.Lon, NationOf(Roads, Roads.Roads[m.Link])) : Holder(target);
+        string foe = Other(m.Side), here = m.Link >= 0 ? Whose(m.Lat, m.Lon, NationOf(Roads, Roads.Roads[m.Link])) : Holder(target);
         bool theirs = here == foe;
         if (!m.Seen && Roll("seen " + m.Id + " " + now.Ticks / TimeSpan.TicksPerHour) < (theirs ? 0.06 + (m.KmLeft < 30 ? 0.2 : 0) : 0.01))
         {
@@ -598,7 +613,7 @@ internal sealed partial class GroundSim
         var wishes = new List<(double score, Place from, Place to)>();
         foreach (var p in open)
         {
-            if (taken.Contains(p.Id) || World.HolderOf(p) != foe) continue;
+            if (taken.Contains(p.Id) || Holder(p) != foe) continue;
             Place near = null; double km = PlanKm;
             foreach (var b in from) if (Math.Abs(b.Lat - p.Lat) < 4.1 && b.Km(p) is double d && d < km) { km = d; near = b; }
             if (near == null) continue;

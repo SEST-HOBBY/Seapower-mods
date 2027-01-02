@@ -301,6 +301,7 @@ internal static class GroundPage
         {
             yield return "Who holds it | " + (o.Garrison < 0.4 ? "a guard" : o.Garrison < 0.75 ? "about half a battalion" : "about " + GroundWar.Count(o.Garrison)) + " | our chances are " + GroundWar.OddsWord(o.Odds);
             if (t.Sim.Neutral(goal)) yield return GroundSim.Country(goal) + " is not in the war | going in costs " + -CampaignScore.Invasion + " points and goodwill in every neutral country, and it goes over to the enemy";
+            else if (!goal.Base && t.Sim.Host(goal.Nation, goal.Lat, goal.Lon) is Place host) yield return GroundSim.Country(goal) + " has let the enemy in | his base is " + host.Name + ", so going in costs nothing";
             yield return "What it gives | " + Gives(goal);
             foreach (string more in Extra(t, goal, side)) yield return more;
             yield return "Supplies once we have it | " + (o.Share >= 0.9 ? "all it needs" : o.Share >= 0.6 ? "most of what it needs" : o.Share >= GroundWar.Short ? "half of what it needs" : "next to nothing: they have to be joined within a few days");

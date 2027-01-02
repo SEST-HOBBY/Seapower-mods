@@ -24,6 +24,14 @@ room of all in the buy list. So that they do not sail museum ships,
 beta-feature-parity/runtime/WorldLift.cs keeps them to the classes GCO's navies
 have in service (the campaign's own forces).
 
+RANK. modern_world.py opens the buy list by price, which kept every American
+landing ship back until theatre commander: nobody below could take a port with
+his own navy's ships. STAGES opens the smaller ones at once, the larger docks
+one stage and the big decks two stages later; a ship that was open earlier
+stays so. That a Career's commander of one task force is shown them at all is
+WorldLift.cs's part (owner, 2 January 2027: "Doesn't appear to be any landing
+ship in the shipyard I can buy").
+
 TRANSPORTS. `convoys.airlifts` names one transport aircraft per nation. GCO
 used its side's leading nation's for almost everyone, which gave Iran and North
 Korea Chinese Y-20s. TRANSPORTS names the nation's own where the collection has
@@ -150,6 +158,8 @@ TRANSPORTS = {
     "North_Korea": "wp_il-76md", "Pakistan": "wp_il-76md", "Vietnam": "wp_il-76md",
 }
 FLIGHTS = 2
+# What a landing ship costs at most, and the stage of the buy list she opens at.
+STAGES = ((400, 0), (520, 1), (float("inf"), 2))
 
 AMPHIBIOUS_ID = re.compile(r"_(lhd|lha|lpd|lsd|lst|lph|lsl|lsh|lpa|lka|lsm|acv|bdk)([_\-]|$)", re.I)
 UNIT = re.compile(r"\S+")
@@ -191,6 +201,10 @@ def check(campaign):
 def write(campaign):
     campaign["ground"]["lift"] = {u: LIFT[u][0] for u in LIFT}
     campaign["convoys"]["airlifts"].update(TRANSPORTS)
+    for row in campaign["catalogue"]:
+        if row["unit"] in LIFT and not row.get("aircraft") and not row.get("ground"):
+            price = campaign["values"][row["unit"]]
+            row["tier"] = min(row["tier"], next(stage for most, stage in STAGES if price <= most))
     for base in campaign["bases"]:
         if base.get("airlifts"):
             base["airlifts"] = FLIGHTS
