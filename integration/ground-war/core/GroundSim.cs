@@ -648,9 +648,39 @@ internal sealed partial class GroundSim
         int pace = side == Red ? War.Enemy : War.Allies;
         if (pace == 0 || now < (side == Red ? War.NextEnemy : War.NextAllies)) return;
         double days = GroundWar.PaceDays[pace] * (0.7 + 0.6 * Roll("pace " + side + now.Ticks / TimeSpan.TicksPerHour));
-        bool sent = War.Missions.Count(m => m.Side == side && !m.Own) <= pace && Send(side);
+        bool sent = War.Missions.Count(m => m.Side == side && !m.Own) <= pace && (Helps(side) && Reinforce(side) || Send(side));
         DateTime next = now.AddHours(Math.Round(24 * (sent ? days : Math.Min(days, 1.5))));
         if (side == Red) War.NextEnemy = next; else War.NextAllies = next;
+    }
+
+    // The commanders send help to a place they took that is about to be attacked or has too few troops (ini GroundCommanders,
+    // WorldGround.cs). Help counts as their mission, so the pace stays the same.
+    internal Func<string, bool> Helps = side => true;
+    private const double Thin = 1.5;
+
+    // A base of the campaign keeps the garrison it has, whoever is sent there; a place that was taken has who stands in it.
+    private bool Reinforce(string side)
+    {
+        var from = World.Bases.Where(b => World.HolderOf(b) == side && War.At(b.Id) == null && Ready(b) - OfDivisions(b) >= 1).ToList(); if (from.Count == 0) return false;
+        var coming = new HashSet<string>(War.Missions.Where(m => m.Side == side).Select(m => m.To));
+        var wishes = new List<(double Hours, double Worth, Place P)>();
+        foreach (var h in War.Places.Where(h => h.Side == side && !coming.Contains(h.Place)))
+        {
+            var p = At(h.Place); if (p == null || h.Supply < GroundWar.Short) continue; // more mouths do not help where nothing gets through
+            double hours = War.Missions.Where(m => m.Side != side && m.To == p.Id && m.Seen).Select(m => m.HoursLeft).DefaultIfEmpty(double.MaxValue).Min();
+            if (hours < double.MaxValue || h.Troops < Thin) wishes.Add((hours, p.Worth, p));
+        }
+        foreach (var (hours, _, p) in wishes.OrderBy(w => w.Hours).ThenByDescending(w => w.Worth).ThenBy(w => w.P.Id, StringComparer.Ordinal).Take(3))
+            foreach (var b in from.Where(b => b.Id != p.Id && Math.Abs(b.Lat - p.Lat) < 4.1 && b.Km(p) < PlanKm).OrderBy(b => b.Km(p)).Take(2))
+            {
+                int n = Math.Min(2, (int)(Ready(b) - OfDivisions(b)));
+                foreach (string way in new[] { GroundWar.Road, GroundWar.Lift })
+                {
+                    var o = Look(b, p, side, way, n, 0, 0, now); if (o.No != null || o.Risk > 0.2 || o.Muster + o.Hours > Math.Min(hours, PlanHours)) continue;
+                    if (Order(b, p, side, way, n, 0, 0, false, now) == null) return true;
+                }
+            }
+        return false;
     }
 
     // The best target within reach of a base that has troops: what is worth most, lies near and can be had.

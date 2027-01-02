@@ -460,6 +460,13 @@ static class GroundWarDcmTests
         Check(on.Count <= 60, on.Count + " vehicles");
         string vehicles = string.Join(" ", on.Where(Fights).Select(u => (string)Get(u, "UnitIni")).Distinct());
         foreach (string old in new[] { "usa_mbt_m60", "usa_apc_m113", "wp_mbt_t-55", "wp_mbt_t-62" }) Check(!vehicles.Contains(old), old + " in " + vehicles);
+        // Both sides look at each other, and the column has a dry way in.
+        (double Lat, double Lon) Spot(object p) => ((double)Get(p, "Lat"), (double)Get(p, "Lon"));
+        double Toward((double Lat, double Lon) a, (double Lat, double Lon) b) { double x = (b.Lon - a.Lon) * Math.Cos(a.Lat * Math.PI / 180); return (Math.Atan2(x, b.Lat - a.Lat) * 180 / Math.PI + 360) % 360; }
+        var column = on.Where(u => Convert.ToInt32(Get(u, "AshoreShipId")) < -500000).ToList(); var facing = on.Where(u => (bool)Get(u, "Ashore") && (bool)Get(u, "Objective") && !column.Contains(u)).ToList();
+        var centre = (column.Average(u => Spot(Get(u, "Position")).Lat), column.Average(u => Spot(Get(u, "Position")).Lon));
+        foreach (object u in facing) { double turned = Math.Abs(((double)Get(u, "HeadingDeg") - Toward(Spot(Get(u, "Position")), centre) + 540) % 360 - 180); Check(turned < 45, "a defender looks " + turned.ToString("0") + " degrees away from the column"); }
+        Check(column.All(u => Get(u, "Waypoint") != null), "a vehicle of the column has nowhere to go"); Console.WriteLine("  " + facing.Count + " defenders face " + column.Count + " attackers, " + column.Count(u => Get(u, "Path") != null) + " of them go round water");
         object brief = On(T("Core.Sim.ContactBriefing"), null, "Build", sim, contact, none);
         string words = string.Join(" ", Each(brief, "Sections").SelectMany(x => (IEnumerable<string>)Get(x, "Item2")));
         Check(words.Contains("Gdansk"), "the briefing names the place: " + words);

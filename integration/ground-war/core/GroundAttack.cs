@@ -12,14 +12,16 @@ internal static class GroundAttack
     private static readonly string[] Light = { "Carrier", "LightTank", "AntiTank", "AntiAir" };
 
     // The vehicles of one battalion: a second tank for an armoured column in the place of an infantry vehicle, nothing heavy for
-    // troops that came by parachute. The guns behind them come with every other battalion, as in DCM.
+    // troops that came by parachute, and of their four vehicles one against aircraft at most: it can do next to nothing
+    // against a garrison, and half of a US drop was Avengers. The guns behind them come with every other battalion, as in DCM.
     internal static List<string> Vehicles(Battalion b, string way, int arms, int number)
     {
         var all = b.Vehicles.SelectMany(v => Enumerable.Repeat((v.Unit, v.Role), v.Count)).ToList();
         if (way == GroundWar.Drop)
         {
             var light = all.Where(v => Light.Contains(v.Role)).ToList(); if (light.Count == 0) light = all;
-            return Enumerable.Range(0, 4).Select(i => light[i % light.Count].Unit).ToList();
+            var fight = light.Where(v => v.Role != "AntiAir").ToList(); var flak = light.Where(v => v.Role == "AntiAir").Take(fight.Count == 0 ? 4 : 1).ToList();
+            return Enumerable.Range(0, 4).Select(i => (i < 4 - flak.Count ? fight[i % fight.Count] : flak[i - (4 - flak.Count)]).Unit).ToList();
         }
         if (arms == 1 && all.FindIndex(v => v.Role == "Tank") is int tank && tank >= 0 && all.FindIndex(v => v.Role == "Carrier" || v.Role == "AntiTank") is int infantry && infantry >= 0) all[infantry] = all[tank];
         var units = all.Select(v => v.Unit).ToList();
@@ -55,6 +57,34 @@ internal static class GroundAttack
                 return At(high);
             }
         return Away(lat, lon, Bearing(lat, lon, fromLat, fromLon), km);
+    }
+
+    // The way a vehicle drives to its aim: straight, else straight to the place, else by one point to the side of the way, else
+    // as far towards the place as it is dry. The game finds no way round, and water ahead stops a vehicle for good.
+    internal static List<(double Lat, double Lon)> Route(Func<double, double, double> height, (double Lat, double Lon) from, (double Lat, double Lon) aim, (double Lat, double Lon) place)
+    {
+        foreach (var end in new[] { aim, place }) if (Dry(height, from, end)) return new List<(double, double)> { end };
+        double km = GroundRoads.Km(from.Lat, from.Lon, place.Lat, place.Lon), bearing = Bearing(from.Lat, from.Lon, place.Lat, place.Lon);
+        foreach (int turn in new[] { 15, 30, 45, 60 }) foreach (int side in new[] { 1, -1 }) foreach (var end in new[] { aim, place })
+        {
+            var by = Away(from.Lat, from.Lon, bearing + side * turn, km / 2 / Math.Cos(turn * Math.PI / 180));
+            if (Dry(height, from, by) && Dry(height, by, end)) return new List<(double, double)> { by, end };
+        }
+        return new List<(double, double)> { Reach(height, from, place) };
+    }
+
+    private const double StepKm = 0.1, Shore = 1; // metres above the sea, as Dynamic Campaign Mod asks of the way from a beach
+    private static bool Dry(Func<double, double, double> height, (double Lat, double Lon) from, (double Lat, double Lon) to) => Reach(height, from, to) == to;
+    private static (double Lat, double Lon) Reach(Func<double, double, double> height, (double Lat, double Lon) from, (double Lat, double Lon) to)
+    {
+        int steps = Math.Max(1, (int)Math.Ceiling(GroundRoads.Km(from.Lat, from.Lon, to.Lat, to.Lon) / StepKm)); double turn = ((to.Lon - from.Lon) % 360 + 540) % 360 - 180; var last = from;
+        for (int i = 1; i <= steps; i++)
+        {
+            var p = i == steps ? to : (from.Lat + (to.Lat - from.Lat) * i / steps, from.Lon + turn * i / steps);
+            if (height(p.Item1, p.Item2) < Shore) return last;
+            last = p;
+        }
+        return to;
     }
 
     internal static double Bearing(double lat, double lon, double lat2, double lon2)
