@@ -136,6 +136,9 @@ internal static class DcmContracts
             "DynamicCampaignMod.Core.Sim.WeatherModel::At",
         },
         ["the GCO calm pace"] = new string[] { },
+        ["the GCO action zones"] = new string[] { },
+        ["the GCO forward a day"] = new string[] { },
+        ["the GCO forward a week"] = new string[] { },
         ["the GCO battle shapes"] = new string[] { },
     };
 
@@ -356,6 +359,24 @@ internal static class DcmContracts
             new Row("1.0.7", "58ccd3d72353ffbc", "8b73b2e2fc13876a", "6cd0f491790a8b78", "9c059c241f85b630", "5a4928ad1d48a3be", "6ddf5ab5d32e1257", "b0eb78e21a6ba55e", "4de28efd689f6f19", "4338d8f274fe3b06", "29a0868cec0f029a", "d57cd177221e8b27", "d79e8335f47262f6"),
         },
         ["the GCO calm pace"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO action zones"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO forward a day"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["the GCO forward a week"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),
