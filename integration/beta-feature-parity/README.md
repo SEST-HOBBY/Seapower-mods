@@ -841,6 +841,17 @@ Both were run with the real add-on in `integration/land-warfare/headless` style,
 as shop and as Career request; nothing of the add-on may be copied here, so the
 suite only checks the words.
 
+`runtime/GroundRequests.cs` (words in `GroundRequestRules.cs`, same switch) puts
+right what a Career says about a division asked for. DCM's request is made for
+ships: the superior promised it "at Souda Bay in eight hours", could hand over
+another nation's division instead, and no ship could be asked for while one
+mustered. Now the answer names the front, a division comes as asked or not at
+all, ships and divisions are counted apart, and the Requests tab shows its own
+flag and nation and, for an offer taken before, which division comes. It works on
+DCM's own methods after the add-on's hooks and knows a division by the arrow in
+its name. `tests/GroundRequestsTests.cs` runs it on DCM's own Career and window,
+with a stand-in for what the add-on writes there.
+
 `runtime/BaseDamage.cs` (words in `BaseDamageRules.cs`) shows what a battle did to
 a base. DCM closes the runway of an air base destroyed in a battle the player
 fights, but tells it only under the report's Details and in a message that opens

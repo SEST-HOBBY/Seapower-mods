@@ -436,7 +436,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Expanded Ground Forces as that add-on makes them on Dynamic Campaign
 			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).
 			// Acts only on the add-on's own additions, never throws.
-			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1") GroundOrderLine.Start(assembly);
+			// The same switch keeps what DCM and the add-on say about a division asked
+			// for in a Career (GroundRequests.cs).
+			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1")
+			{
+				GroundOrderLine.Start(assembly);
+				GroundRequests.Start(assembly);
+			}
 			// Default on: BaseDamage=0 in [Runtime] leaves Dynamic Campaign Mod's
 			// battle report and campaign map as they are: a runway put out in a
 			// battle the player fought is told only under the report's Details, and
