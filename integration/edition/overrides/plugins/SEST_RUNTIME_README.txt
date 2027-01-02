@@ -1,4 +1,4 @@
-MNO 1.2.28 | WHAT CHANGED (Runtime 1.39.0, MNO Ground War 1.1.0)
+MNO 1.2.28 hotfix 1 | WHAT CHANGED (Runtime 1.39.1, MNO Ground War 1.1.0)
 Encyclopedia: on an aircraft's page, "Build a loadout" hangs the weapons on the model
 (EncyclopediaLoadouts=0 takes it out).
 LOADOUTS on the main menu, above ENCYCLOPEDIA: your own aircraft loadouts and saved loadouts of

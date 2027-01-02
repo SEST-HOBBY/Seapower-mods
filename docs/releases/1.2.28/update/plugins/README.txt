@@ -29,7 +29,7 @@ Source: integration/menu-background/ in github.com/SEST-HOBBY/Seapower-mods
 
 SEST's other plugins share this folder:
 
-  SEST.RuntimeFixes.dll    SEST Runtime 1.39.0. SEST_RUNTIME_README.txt
+  SEST.RuntimeFixes.dll    SEST Runtime 1.39.1. SEST_RUNTIME_README.txt
   SEST_RUNTIME_README.txt  says what it does; sest_runtime.ini turns its
   sest_runtime.ini         corrections off one at a time.
   editor-places            lists of places SEST Runtime shows on the
