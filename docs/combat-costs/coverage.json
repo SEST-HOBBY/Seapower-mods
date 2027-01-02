@@ -41,6 +41,11 @@
         "CurrentYearCost": "45000",
         "Category": "Bomb"
       },
+      "dts_gbu-75": {
+        "WeaponCosts": "100000",
+        "CurrentYearCost": "150000",
+        "Category": "Bomb"
+      },
       "f16_gbu-31": {
         "WeaponCosts": "28000",
         "CurrentYearCost": "45000",
@@ -205,6 +210,16 @@
         "WeaponCosts": "535000",
         "CurrentYearCost": "1040000",
         "Category": "SAM"
+      },
+      "mq28_gbu-53": {
+        "WeaponCosts": "185000",
+        "CurrentYearCost": "240000",
+        "Category": "Bomb"
+      },
+      "mq28_gbu-54": {
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "Bomb"
       },
       "plaaf_j36_pl15": {
         "WeaponCosts": "800000",
@@ -809,11 +824,6 @@
         "WeaponCosts": "5000",
         "CurrentYearCost": "5000",
         "Category": "Pod"
-      },
-      "dts_gbu-75": {
-        "WeaponCosts": "2000000",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
       },
       "dts_lau-68_apkws-ii": {
         "WeaponCosts": "16000",
@@ -1776,16 +1786,6 @@
       "mq28_gbu-32": {
         "WeaponCosts": "28000",
         "CurrentYearCost": "45000",
-        "Category": "ASM"
-      },
-      "mq28_gbu-53": {
-        "WeaponCosts": "1750598",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "mq28_gbu-54": {
-        "WeaponCosts": "1469617",
-        "CurrentYearCost": "2000000",
         "Category": "ASM"
       },
       "mr_gripen_brimstone_rail": {
@@ -71148,44 +71148,14 @@
     {
       "kind": "weapon",
       "target": "dts_gbu-75",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
+      "source": "usn_gbu-75_jdam_lr",
+      "origin": "mapping",
+      "basis": "GBU-75 JDAM LR: the same weapon as usn_gbu-75_jdam_lr; no unit price is published, so this is a floor; it was priced as an anti-ship missile",
       "fields": {
-        "WeaponCosts": "2000000",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "2000000",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2026,
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "WeaponCosts": "100000",
+        "CurrentYearCost": "150000",
+        "Category": "Bomb"
+      }
     },
     {
       "kind": "weapon",
@@ -79865,86 +79835,26 @@
     {
       "kind": "weapon",
       "target": "mq28_gbu-53",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
+      "source": "dts_gbu-53",
+      "origin": "mapping",
+      "basis": "GBU-53/B StormBreaker: the same bomb as dts_gbu-53; it was priced as an anti-ship missile",
       "fields": {
-        "WeaponCosts": "1750598",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "1750598",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2022,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "WeaponCosts": "185000",
+        "CurrentYearCost": "240000",
+        "Category": "Bomb"
+      }
     },
     {
       "kind": "weapon",
       "target": "mq28_gbu-54",
-      "origin": "completion",
-      "source": null,
-      "basis": "anti-ship missile complete-round proxy",
+      "source": "usn_gbu-38_10",
+      "origin": "mapping",
+      "basis": "GBU-54 Laser JDAM-ER: a GBU-38 500-lb JDAM plus a laser sensor and a wing kit, neither priced separately, so this is a floor; it was priced as an anti-ship missile",
       "fields": {
-        "WeaponCosts": "1469617",
-        "CurrentYearCost": "2000000",
-        "Category": "ASM"
-      },
-      "completion": {
-        "model": "asm",
-        "historical": "1469617",
-        "current": "2000000",
-        "category": "ASM",
-        "source": null,
-        "basis": "anti-ship missile complete-round proxy",
-        "source_id": "policy",
-        "historical_year": 2017,
-        "historical_basis": "configured service-year CPI model",
-        "confidence": "rough model",
-        "current_low": "1000000",
-        "current_high": "4000000",
-        "disposition": "counted"
-      },
-      "field_methods": {
-        "historical": "rough model",
-        "current": "rough model"
-      },
-      "prior_origin": null,
-      "sources": [
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        },
-        {
-          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
-          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
-        }
-      ]
+        "WeaponCosts": "28000",
+        "CurrentYearCost": "45000",
+        "Category": "Bomb"
+      }
     },
     {
       "kind": "weapon",
@@ -112516,38 +112426,24 @@
         "id": "dts_gbu-75",
         "owner": "3760871384",
         "path": "mods-source/3760871384/ammunition/dts_gbu-75.ini",
-        "category": "ASM",
+        "category": "Bomb",
         "type": "Missile",
-        "historical": "2000000",
-        "current": "2000000",
+        "historical": "100000",
+        "current": "150000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
+          "historical": "reviewed catalog mapping: usn_gbu-75_jdam_lr",
+          "current": "reviewed catalog mapping: usn_gbu-75_jdam_lr"
         },
-        "completion": {
-          "model": "asm",
-          "historical": "2000000",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2026,
-          "historical_basis": "2026 replacement proxy; IOC unknown",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "2026 replacement proxy; IOC unknown",
-        "historical_reference_year": 2026,
-        "current_low": "1000000",
-        "current_high": "4000000"
+        "historical_basis": "reviewed catalog mapping: usn_gbu-75_jdam_lr; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
@@ -128574,76 +128470,48 @@
         "id": "mq28_gbu-53",
         "owner": "3855033344",
         "path": "mods-source/3855033344/ammunition/mq28_gbu-53.ini",
-        "category": "ASM",
+        "category": "Bomb",
         "type": "Missile",
-        "historical": "1750598",
-        "current": "2000000",
+        "historical": "185000",
+        "current": "240000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
+          "historical": "reviewed catalog mapping: dts_gbu-53",
+          "current": "reviewed catalog mapping: dts_gbu-53"
         },
-        "completion": {
-          "model": "asm",
-          "historical": "1750598",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2022,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 2022,
-        "current_low": "1000000",
-        "current_high": "4000000"
+        "historical_basis": "reviewed catalog mapping: dts_gbu-53; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
         "id": "mq28_gbu-54",
         "owner": "3855033344",
         "path": "mods-source/3855033344/ammunition/mq28_gbu-54.ini",
-        "category": "ASM",
+        "category": "Bomb",
         "type": "Missile",
-        "historical": "1469617",
-        "current": "2000000",
+        "historical": "28000",
+        "current": "45000",
         "field_methods": {
-          "historical": "rough model",
-          "current": "rough model"
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
         },
         "field_sources": {
-          "historical": "anti-ship missile complete-round proxy",
-          "current": "anti-ship missile complete-round proxy"
+          "historical": "reviewed catalog mapping: usn_gbu-38_10",
+          "current": "reviewed catalog mapping: usn_gbu-38_10"
         },
-        "completion": {
-          "model": "asm",
-          "historical": "1469617",
-          "current": "2000000",
-          "category": "ASM",
-          "source": null,
-          "basis": "anti-ship missile complete-round proxy",
-          "source_id": "policy",
-          "historical_year": 2017,
-          "historical_basis": "configured service-year CPI model",
-          "confidence": "rough model",
-          "current_low": "1000000",
-          "current_high": "4000000",
-          "disposition": "counted"
-        },
+        "completion": null,
         "disposition": "counted",
-        "historical_basis": "configured service-year CPI model",
-        "historical_reference_year": 2017,
-        "current_low": "1000000",
-        "current_high": "4000000"
+        "historical_basis": "reviewed catalog mapping: usn_gbu-38_10; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "weapon",
@@ -283911,17 +283779,17 @@
       }
     ],
     "filled_fields": {
-      "weapon": 1790,
+      "weapon": 1784,
       "vessel": 318,
       "aircraft": 290,
       "land": 1381
     },
-    "known_fields_preserved": 8599,
+    "known_fields_preserved": 8605,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
       "Gun": 310,
-      "ASM": 475,
+      "ASM": 472,
       "AAM": 305,
       "Rocket": 48,
       "Pod": 286,
@@ -283931,7 +283799,7 @@
       "Other": 85,
       "Land Attack": 93,
       "Fuel tank": 96,
-      "Bomb": 139,
+      "Bomb": 142,
       "ARM": 51,
       "ASW": 77,
       "Torpedo": 255,

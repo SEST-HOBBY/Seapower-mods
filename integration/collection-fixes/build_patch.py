@@ -1903,7 +1903,8 @@ def build_missing_loadout_names():
             "# names, which the picker would otherwise show as the raw key.\n"
             "# language_*/ merges key-by-key, so nothing upstream is replaced.\n"
             "[LoadoutNames]\n"
-            + "".join(f"{k}={v}\n" for k, v in MISSING_LOADOUT_NAMES.items()))
+            + "".join(f"{k}={v}\n" for k, v in MISSING_LOADOUT_NAMES.items())
+            + "".join(corrected_names(MISNAMED_LOADOUTS, "loadout_names.ini")))
     (OUT / "language_en").mkdir(parents=True, exist_ok=True)
     (OUT / "language_en" / "loadout_names.ini").write_text(body, encoding="utf-8")
     return list(MISSING_LOADOUT_NAMES)
@@ -1977,9 +1978,35 @@ ENGLISH_STORE_NAMES = {
         "bomber's anti-ship missiles."),
 }
 
+# Rounds named after a weapon they are not: id -> (owning mod, the line's start today, the corrected start).
+# The rest of the author's line is kept. The build stops when the author changes the line.
+MISNAMED_STORES = {
+    # There is no powered GBU-32: Boeing's Powered JDAM / JDAM LR is the GBU-75, with a 500 lb warhead.
+    "mq28_gbu-32": ("3855033344",
+        "GBU-32(V)2/B JDAM-LR,Powered JDAM,Long-Range Cruise Bomb,1000-lb Boeing PJDAM turbojet-powered "
+        "Long-Range penetrator weapon with",
+        "GBU-75/B JDAM-LR,Powered JDAM,Long-Range Cruise Bomb,Boeing's turbojet-powered JDAM with a 500-lb warhead and"),
+}
+MISNAMED_LOADOUTS = {
+    "Heavy_JDAM": ("3855033344", "1x GBU-32 JDAM-LR", "1x GBU-75 JDAM-LR"),
+}
+
+
+def corrected_names(table, filename):
+    out = []
+    for key, (mod, was, now) in table.items():
+        donor = MODS / mod / "language_en" / filename
+        m = re.search(rf"^{re.escape(key)}=(.*)$", read_file(donor), re.M) if donor.exists() else None
+        if not m:
+            continue
+        if was not in m.group(1):
+            sys.exit(f"{key}: {mod} changed its name line - review its entry in MISNAMED_*")
+        out.append(f"{key}={m.group(1).strip().replace(was, now)}\n")
+    return out
+
 
 def build_english_store_names():
-    named = []
+    named = corrected_names(MISNAMED_STORES, "ammunition_names.ini")
     for sid, (mod, line) in ENGLISH_STORE_NAMES.items():
         donor = MODS / mod / "language_en" / "ammunition_names.ini"
         if not donor.exists():
@@ -1993,7 +2020,8 @@ def build_english_store_names():
     if not named:
         return []
     body = ("# SEST Collection Fixes - English names for stores whose only provider\n"
-            "# names them in another language under language_en/. Key-by-key merge:\n"
+            "# names them in another language under language_en/, or names them after\n"
+            "# another weapon. Key-by-key merge:\n"
             "# one key renames one store, nothing else is touched.\n"
             "[AmmunitionNames]\n" + "".join(named))
     (OUT / "language_en").mkdir(parents=True, exist_ok=True)
