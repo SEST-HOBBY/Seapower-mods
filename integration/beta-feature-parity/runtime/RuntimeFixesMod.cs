@@ -839,6 +839,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			if (Policy.TextOption(lines, "LauncherShare", "1") == "1") LauncherShare.Start(assembly);
 			if (Policy.TextOption(lines, "SavedLoadouts", "1") == "1") SavedLoadouts.Start();
 			if (Policy.TextOption(lines, "OwnAircraftLoadouts", "1") == "1") OwnAirLoads.Start(assembly);
+			// Off until it has been seen in the game (owner, 2 Jan 2027: "mix and
+			// match a loadout" in the Encyclopedia): "Build a loadout" on the main
+			// menu's Encyclopedia, on the aircraft itself (EncyclopediaLoads.cs).
+			// Needs OwnAircraftLoadouts. Never throws.
+			if (Policy.TextOption(lines, "EncyclopediaLoadouts", "0") == "1") EncyclopediaLoads.Start(assembly);
 			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
 			// campaign's task force planner and in battle): R.A.T.S. Topographic
 			// Map also draws on the planning maps (campaign Task Force map, DCM's

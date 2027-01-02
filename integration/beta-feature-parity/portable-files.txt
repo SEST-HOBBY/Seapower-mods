@@ -23,6 +23,7 @@ CostBounds.cs
 CostCompactRules.cs
 CostLineKind.cs
 CostReportLine.cs
+EncyclopediaLoadsRules.cs
 PageBoardRules.cs
 DcmContracts.cs
 DcmImages.cs
