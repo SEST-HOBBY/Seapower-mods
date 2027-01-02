@@ -359,6 +359,9 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// the enemy has to find the player's ships; F11, Space changes it.
 			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
 			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
+			// SpaceChinaLooks: China's radar satellites, and as many with a
+			// camera (default 24; 12 = as in MNO 1.2.25).
+			if (int.TryParse(Policy.TextOption(lines, "SpaceChinaLooks", "24"), out int china)) SpaceWar.China = china;
 			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
 			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
 			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
@@ -369,6 +372,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Needs WorldScore, which keeps its record.
 			WorldCalm.Chosen = WorldCalm.Usual = Policy.TextOption(lines, "WorldCalmChosen", "0") == "1";
 			if (Policy.TextOption(lines, "WorldCalm", "1") == "1") WorldCalm.Start(assembly);
+			// Default on: WorldZones=0 in [Runtime] takes the action zones off F11,
+			// Situation (WorldZones.cs, ZoneRules.cs). Needs WorldCalm, whose page
+			// shows them, and WorldScore, which keeps their record.
+			if (Policy.TextOption(lines, "WorldZones", "1") == "1") WorldZones.Start(assembly);
+			// Default on: WorldSkip=0 in [Runtime] takes "Forward a day" and "Go
+			// on" off Dynamic Campaign Mod's fast-forward menu in GCO (WorldSkip.cs).
+			if (Policy.TextOption(lines, "WorldSkip", "1") == "1") WorldSkip.Start(assembly);
+			// Default on: WorldWeek=0 in [Runtime] takes "Forward a week" and its
+			// standing orders off that menu (WorldWeek.cs). It needs WorldSkip and WorldScore.
+			if (Policy.TextOption(lines, "WorldWeek", "1") == "1") WorldWeek.Start(assembly);
 			// Default on: WorldBattleShapes=0 leaves GCO's battles as large as
 			// Dynamic Campaign Mod makes them, and without an aim of their own,
 			// also where a campaign has "Compact" (WorldBattleSize.cs).

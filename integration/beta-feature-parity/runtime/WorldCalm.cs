@@ -169,6 +169,7 @@ internal static class WorldCalm
         {
             var p = s.Calm;
             p.Calm = p.Compact = true;
+            if (WorldZones.Running) s.Zones.Begin(); // fights to choose from, in place of a stream of contacts
             object map = sectors.GetValue(state);
             if (near == null || map == null) return;
             var at = (Array)sectorLabels.GetValue(map);

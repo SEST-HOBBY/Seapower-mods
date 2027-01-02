@@ -1247,6 +1247,9 @@ GCO, instead:
   Career officer may not order, headquarters does.
 - **An enemy that has to find you.** A switch on the F11 page, off at first
   (`WorldSpaceEnemyLooks=1` turns it on for new campaigns).
+  `SpaceChinaLooks=24` is the number of China's radar satellites, and as many
+  with a camera; 12 is the number MNO 1.2.25 has. A running campaign
+  follows it when loaded.
 - **With other mods.** Missile sites, nuclear rules, the score and the satellite-linked
   missile families are MNO's own. The Construction Extension (Workshop 3849094699) is
   optional: its satellites fly along, its jammers, warning radars and anti-satellite
@@ -1300,6 +1303,89 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
   is settled is a forecast, not a promise.
 - Off: `WorldCalm=0`, `WorldBattleShapes=0`; `WorldCalmChosen=1` has the first page
   say "Calm". Tested in DCM's own simulation (`tests/WorldCalmTests.cs`), not in the game.
+
+## Action zones in GCO (`runtime/ZoneRules.cs`, `runtime/WorldZones.cs`)
+
+The owner's wish of 1 January 2027: a sandbox of "different action zones", with escalation,
+enemy capability and chance in them, and the freedom to "pick and choose which ones you
+want to engage in and how". They stand first on F11, Situation.
+
+- **A zone** is a place within 600 nm of the player's forces: a supply lane, open sea, a base of
+  ours or a port of his. It says what threatens it and how strong he is said to be, which is
+  right six times in ten. A satellite look confirms it.
+- **What to do with it.** Take it, leave it to the other commanders, or let it go; after 72 hours
+  it has passed. Taken, there are up to two ways in: sink him, or hold the area, cover the lane,
+  guard the base or raid his lanes. Only ways DCM itself finds the player's forces fit for are
+  offered (`Admiralty.Fits`).
+- **The enemy is real.** GCO has no patterns to make new groups from, and MNO makes up no ships: his
+  group comes out of his own fleet within 1,200 nm, either one at sea on patrol or ships that lie in one
+  port, put together as DCM's own screens do it (`Orders.FormTaskForce`). Once the zone is
+  taken or left to others it patrols there by DCM's own patrol task, and goes back to DCM's commanders when the zone is over. A
+  zone is only reported where somebody of his could come, and the strength on the page is that
+  group's, against the player's strongest group at sea. Submarines are counted.
+- **The order** is one of DCM's own, so its progress, points and deadline are DCM's. Harder zones pay more.
+- **Escalation.** Submarines and small groups first, then stronger ones, carrier groups, and everything in
+  company: by the days since the first zone, by what he was let have, and by satellites or nuclear
+  weapons being released. Losing or passing a zone makes him stronger in those waters, a win weaker.
+- **Settings** on the same page: how many at a time (off to four), his strength, what he may send,
+  how it escalates, and how often a new one comes. On with three in a campaign begun as "Calm"; off in any other
+  until asked for.
+- `ZoneRules.cs` uses no game or DCM type; the record is kept with the score (`mno-zones/1`). The
+  same campaign draws the same zones.
+- Off: `WorldZones=0`; it needs `WorldCalm`. Tested in DCM's own simulation, not in the game.
+
+## Forward a day in GCO (`runtime/WorldSkip.cs`)
+
+The owner's wish of 1 January 2027: "being able to skip set time sets forward". Dynamic
+Campaign Mod has a fast-forward (FAST-FORWARD, top right: until something needs the player,
+or to a date within 30 days) that stops, settles and reports by its own rules. This adds to
+the head of its menu, in GCO only:
+
+- **Forward a day:** DCM's run to the same hour tomorrow, after an autosave.
+- **Go on to ...:** to that hour, after something has stopped the run on the way.
+
+In a run begun with them, decorations and newspapers wait for its end, and so do HQ's offers,
+which would lapse after twelve hours: they are kept open until twelve hours after the run. An
+offer with a time limit of its own (a rescue), a base to defend and a counter-landing stop it,
+as does everything else that stops DCM's run under Options. DCM's own buttons are unchanged.
+
+- Off: `WorldSkip=0`. It does not need `WorldCalm`, but in a calm campaign far fewer contacts
+  stop it. Tested in DCM's own simulation; the buttons have not been seen in the game.
+
+## Forward a week in GCO (`runtime/WorldWeek.cs`, `runtime/WeekRules.cs`)
+
+The owner's choice of 1 January 2027: a week with standing orders, and one report at the end.
+"Forward a week", under "Forward a day", unfolds the orders; a press on one takes the next
+choice, "Start the week" makes an autosave and begins DCM's run to the same hour in seven days.
+
+| Order | Choices (first = at the start) |
+|---|---|
+| Fuel and missiles | to port at 40, 50, 60 or 30 %, or never |
+| Contacts | fight when stronger (by a quarter); only to protect; avoid |
+| Orders from HQ | wait for me; staff takes what fits |
+| Base attacked, ship lost | wake me; let me sleep |
+| War will | wake me when down by 100, 150 or 50; never for that |
+
+Once an hour of the campaign the staff looks round and gives the orders the player could give
+himself, by DCM's own methods, to the groups that are his own to command:
+
+- **To port** at the level, or when the range left is under one and a half times the way there;
+  out again when full, or after two days; then back to its old task. Missiles alone send a
+  group home once in five days. Landing groups are left alone.
+- **Breaking away** is DCM's own attempt and can fail. An enemy group not yet identified counts
+  by its number of ships. Groups that escort, cover, guard, or hold an area or target for HQ
+  stand unless the order says avoid. An important battle (DCM's own measure) is never the staff's.
+- **HQ's orders** it takes: submarine hunts, lanes to cover and areas to hold, each by one idle,
+  sound group that is strong enough and can be there in time; three at once at most. An
+  operation only where a commander below can carry out its first phase in full.
+- **Not stopping the week:** a group without orders, low fuel or missiles, the next phase of an
+  operation. Decisions, lost bases, landings, peace offers, intelligence warnings and important battles always do.
+
+The last line of "While you were away" says what the staff did; each step is in the message
+log. The record is saved with the score (`mno-week/1`), so a group in port is not forgotten
+when a week is cut short: the next one sends it back to its task.
+
+- Off: `WorldWeek=0`; it needs `WorldSkip` and `WorldScore`. Tested in DCM's own simulation, not in the game.
 
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 

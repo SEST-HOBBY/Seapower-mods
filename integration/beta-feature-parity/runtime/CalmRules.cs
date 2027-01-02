@@ -115,6 +115,14 @@ internal sealed class CalmPlay
         Changed = true;
     }
 
+    // Every fight against this group is his, whoever of ours meets it (an action zone he took), but for one he has left since.
+    internal void Hold(int theirs, DateTime now)
+    {
+        if (Picks.FirstOrDefault(k => k.Theirs.Contains(theirs) && (k.Left || k.Ours.Count == 0)) is Pick had) { if (!had.Left) had.At = now; return; }
+        Picks.Add(new Pick { Theirs = { theirs }, At = now });
+        Changed = true;
+    }
+
     internal void Forget(DateTime now, bool met)
     {
         if (Picks.RemoveAll(k => met && k.Met || now >= k.At.AddHours(KeepHours)) > 0) Changed = true;
