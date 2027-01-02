@@ -59,7 +59,7 @@ SEST's other plugins share this folder:
                            bridge for Identify Expanded.
   MNO.GroundWar.dll        MNO Ground War 1.0.0: troops by road, rail and
   ground                   air to real places all over the world in Global
-                           Command Operations (F11, Ground). The folder
+                           Command Operations (F11, Orders). The folder
                            holds its roads, places and battalions, made
                            from Natural Earth and OurAirports (public
                            domain). GroundWar=0 in sest_runtime.ini turns

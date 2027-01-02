@@ -238,13 +238,18 @@ internal static class WorldNeutrals
 
     internal static void Due(object state, List<string> nations) { dueState = state; due = nations; }
 
+    // Ends a fast-forward with the next frame: not from within one of its steps.
+    private static bool stopForward;
+    internal static void StopForward() => stopForward = true;
+
     // After a frame of the campaign map: not in a battle or a contact, and with
     // the clock running, so no plan of the player's is cut short.
     internal static void AfterFrame()
     {
-        if (due.Count == 0 || stopped || !On) return;
+        if (due.Count == 0 && !stopForward || stopped || !On) return;
         try
         {
+            if (stopForward) { stopForward = false; if ((bool)fastActive.GetValue(null, null)) stopFast.Invoke(null, null); if (due.Count == 0) return; }
             bool Is(PropertyInfo p, object on = null) => (bool)p.GetValue(on, null);
             if (!Is(active) || Is(battleActive) || Is(testing) || !(currentSim.GetValue(null, null) is object sim)) return;
             object state = simState.GetValue(sim);

@@ -24,7 +24,7 @@ namespace Sest.RuntimeFixes;
 //   - At most one decision memo a day, and no new order while one is under way.
 //   - A new Career with a task force starts one rank up, with a task group of
 //     DCM's own choosing, and the war reaches the seas one after another.
-// The row "Pace" on GCO's first page sets it for a new game; F11, Situation
+// The row "Pace" on GCO's first page sets it for a new game; F11, Campaign
 // changes it in any. The record is kept with the score, so it needs WorldScore.
 internal static class WorldCalm
 {
@@ -136,8 +136,8 @@ internal static class WorldCalm
         on = true;
         bool row = false;
         try { row = WorldTutorial.Rows(a, FirstPage); }
-        catch (Exception ex) { Api.LogFailure("GCO calm pace: no row on the first page; F11, Situation has the choice", ex); }
-        Api.Log("GCO calm pace installed: F11, Situation" + (row ? ", and a row on the first page" : ""));
+        catch (Exception ex) { Api.LogFailure("GCO calm pace: no row on the first page; F11, Campaign has the choice", ex); }
+        Api.Log("GCO calm pace installed: F11, Situation and Campaign" + (row ? ", and a row on the first page" : ""));
     }
 
     private static IEnumerable<object> Each(object list) => ((IEnumerable)list).Cast<object>();

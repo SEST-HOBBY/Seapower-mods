@@ -85,7 +85,7 @@ internal static partial class WorldGround
         BridgeSite.Open(a);
         if (WantGates) OpenGates(a);
         System.Threading.Tasks.Task.Run(() => { try { _ = Roads; _ = Rails; } catch (Exception) { } }); // read again, and reported, where they are needed
-        Api.Log("GCO ground missions installed: troops by road, rail and air to " + Places.Count(p => p.Kind != "base").ToString("#,0") + " real places (F11, Ground)");
+        Api.Log("GCO ground missions installed: troops by road, rail and air to " + Places.Count(p => p.Kind != "base").ToString("#,0") + " real places (F11, Orders)");
     }
 
     // ---- The data, read once ------------------------------------------------------------------
@@ -336,7 +336,7 @@ internal static partial class WorldGround
     }
 
     // A campaign that has just begun has commanders of both sides who send troops now and then; one that was
-    // already under way goes on as it was until the player turns them on (F11, Ground).
+    // already under way goes on as it was until the player turns them on (F11, Orders).
     private static void Begin(Theatre t)
     {
         if (t.War.Ticked != default) return;

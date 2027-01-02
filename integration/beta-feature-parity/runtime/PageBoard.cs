@@ -61,14 +61,171 @@ internal sealed class PageBoard
     internal void Show(CampaignCosts.CostView view, float inside)
     {
         if (inside > 60f && Math.Abs(inside - width) >= 0.5f) { width = inside; dirty = true; }
-        if (ReferenceEquals(view, shown) && !dirty) return;
-        shown = view; dirty = false;
+        // A list that is open stays as it is until something is picked or pressed: a new report every campaign hour would close it under the hand.
+        if (!dirty && (ReferenceEquals(view, shown) || listOf != null && shown != null && view.Place == shown.Place)) return;
+        if (shown == null || view.Place != shown.Place) { listOf = null; typed = ""; Scroll.ScrollToVerticalOffset(0f); }
+        shown = view; dirty = false; Inner = null; search = null;
         ToolUi.Set(lead, view.Lead ?? "");
         ToolUi.Show(lead, !string.IsNullOrEmpty(view.Lead));
         ToolUi.Set(status, Resting);
         Cards(view.Cards);
         list.Children.Clear();
+        if (view.Back != null) list.Children.Add(Back(view));
         foreach (var line in PageBoardRules.Lines(view.DetailRows, turned)) list.Children.Add(Make(line));
+        search?.Focus();
+    }
+
+    // ---- Something to choose or to press (PageChoice) ------------------------------------
+
+    private const string LockShape = "M 2 5 L 2 3.5 A 2.5 2.5 0 0 1 7 3.5 L 7 5 L 6 5 L 6 3.5 A 1.5 1.5 0 0 0 3 3.5 L 3 5 Z M 0.5 5 L 8.5 5 L 8.5 11 L 0.5 11 Z";
+    private const float FormLabel = 92f, ListHeight = 196f;
+    private const int MostRows = 60;
+    private string listOf, typed = "";        // the list that is open, and what was typed into it
+    private TextBox search;
+    internal ScrollViewer Inner { get; private set; } // the open list: the wheel turns it where the mouse is over it
+
+    // What was pressed is carried out at once; the page is drawn anew with the next tick.
+    private void Act(Action what) { listOf = null; typed = ""; dirty = true; what(); redraw(); }
+
+    // The one that stands out has brighter words only: a lit button is a choice that is made (Lit).
+    private Button Press(string text, Action what, bool main = false) { var b = ToolUi.Button(text, null, () => Act(what)); b.Height = 24f; b.FontSize = 12f; b.Padding = new Thickness(9f, 0f, 9f, 0f); if (main) { b.Foreground = bright; b.FontWeight = FontWeight.DemiBold; } return b; }
+    private ToggleButton Lit(string text, bool on, Action what) { var b = ToolUi.Toggle(text, null, on, _ => Act(what)); b.Height = 24f; b.FontSize = 12f; b.Padding = new Thickness(9f, 0f, 9f, 0f); return b; }
+    private FrameworkElement[] Buttons(PageChoice c) => c.Buttons.Select((x, i) => (FrameworkElement)Press(x.Key, x.Value, i == c.Main)).ToArray();
+    private TextBlock Words(string text, float size, Brush ink) => new TextBlock { Text = text, FontSize = size, Foreground = ink, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center };
+
+    private FrameworkElement Back(CampaignCosts.CostView view)
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0f, 2f, 0f, 6f) };
+        row.Children.Add(Press("Back", view.Return));
+        row.Children.Add(new TextBlock { Text = view.Back, FontSize = 15f, FontWeight = FontWeight.DemiBold, Foreground = bright, Margin = new Thickness(10f, 0f, 0f, 0f), VerticalAlignment = VerticalAlignment.Center });
+        return row;
+    }
+
+    private Border Choice(PageChoice c)
+    {
+        var root = new Border { Background = clear, Padding = new Thickness(c.Form ? 6f : 20f, 3f, 6f, 3f) };
+        var rows = new StackPanel();
+        root.Child = rows;
+        var grid = new Grid();
+        rows.Children.Add(grid);
+        bool right = !c.Form && c.Names == null;       // the words take the room, what can be pressed stands at the right
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = c.Form ? new GridLength(FormLabel, GridUnitType.Pixel) : new GridLength(1f, GridUnitType.Star) });
+        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = c.Form ? new GridLength(1f, GridUnitType.Star) : new GridLength(1f, GridUnitType.Auto) });
+        var said = new StackPanel { VerticalAlignment = c.Form ? VerticalAlignment.Top : VerticalAlignment.Center, Margin = new Thickness(0f, c.Form && c.Label.Length > 0 ? 5f : 0f, 8f, 0f) };
+        if (c.Label.Length > 0) said.Children.Add(Words(c.Label, 12f, c.Form || c.Locked ? normal : bright));
+        if (right && !string.IsNullOrEmpty(c.Note)) said.Children.Add(Words(c.Note, 11f, normal));
+        grid.Children.Add(said);
+
+        Panel control;
+        if (c.Names != null && c.List) control = List(c);
+        else
+        {
+            control = c.Form || c.Names != null ? new WrapPanel() : (Panel)new StackPanel { Orientation = Orientation.Horizontal };
+            if (c.Names != null)
+                for (int i = 0; i < c.Names.Count; i++)
+                {
+                    int n = i;
+                    var one = Lit(c.Names[i], i == c.Now, () => c.Pick(n));
+                    // A control that is off shows no tip of its own: what holds it says why in the last line.
+                    var hold = new Border { Background = clear, Child = one };
+                    if (!c.May(i)) { one.IsEnabled = false; string why = c.Off[i]; hold.MouseEnter += (s, e) => ToolUi.Set(status, why); hold.MouseLeave += (s, e) => ToolUi.Set(status, Resting); }
+                    control.Children.Add(hold);
+                }
+            else if (!string.IsNullOrEmpty(c.Value))
+            {
+                var value = Words(c.Value, 12f, bright); value.Margin = new Thickness(0f, 0f, 8f, 0f);
+                control.Children.Add(value);
+                if (c.Locked) control.Children.Add(new Path { Data = Geometry.Parse(LockShape), Fill = normal, Width = 9f, Height = 11f, Margin = new Thickness(0f, 0f, c.Buttons.Count > 0 ? 8f : 2f, 0f), VerticalAlignment = VerticalAlignment.Center });
+            }
+            foreach (var b in Buttons(c)) control.Children.Add(b);
+        }
+        control.VerticalAlignment = VerticalAlignment.Center;
+        Grid.SetColumn(control, 1);
+        grid.Children.Add(control);
+        if (!right && !string.IsNullOrEmpty(c.Note)) { var note = Words(c.Note, 11f, normal); note.Margin = new Thickness(c.Form ? FormLabel + 2f : 0f, 2f, 0f, 2f); rows.Children.Add(note); }
+        return root;
+    }
+
+    // The value with an arrow; clicked, the names stand under it, with a line to type in where there are many.
+    private StackPanel List(PageChoice c)
+    {
+        var all = new StackPanel();
+        string key = shown.Place + "|" + c.Label;
+        bool open = listOf == key;
+        var face = new Grid();
+        face.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1f, GridUnitType.Star) });
+        face.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1f, GridUnitType.Auto) });
+        face.Children.Add(new TextBlock { Text = c.Value, FontSize = 12f, Foreground = bright, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center });
+        var arrow = ToolUi.Parse<Path>(ArrowXaml); arrow.Margin = new Thickness(8f, 0f, 2f, 0f); arrow.RenderTransform = new RotateTransform(open ? 180f : 0f);
+        Grid.SetColumn(arrow, 1); face.Children.Add(arrow);
+        var box = new Border { Background = Theme("Brush.Window.BackgroundDark", "#0F1114"), BorderBrush = Theme("Brush.Border.Normal", "#3A3E44"), BorderThickness = new Thickness(1f), Padding = new Thickness(8f, 4f, 6f, 4f), Child = face };
+        if (!c.Form) box.MinWidth = 210f;
+        box.MouseEnter += (s, e) => box.Background = hover;
+        box.MouseLeave += (s, e) => box.Background = Theme("Brush.Window.BackgroundDark", "#0F1114");
+        box.MouseLeftButtonDown += (s, e) => { listOf = open ? null : key; typed = ""; dirty = true; redraw(); e.Handled = true; };
+        all.Children.Add(box);
+        if (!open) return all;
+
+        var names = new StackPanel();
+        Inner = new ScrollViewer { Content = names, MaxHeight = ListHeight, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled, CanContentScroll = false, Focusable = false };
+        var inside = new StackPanel();
+        List<int> found = null;
+        void Fill()
+        {
+            names.Children.Clear();
+            found = c.Found(typed);
+            foreach (int i in found.Take(MostRows)) names.Children.Add(Name(c, i));
+            if (found.Count == 0) names.Children.Add(Small("Nothing fits what you typed."));
+            if (found.Count > MostRows) names.Children.Add(Small((found.Count - MostRows) + " more: type to find them."));
+        }
+        if (c.Names.Count >= PageChoice.SearchFrom)
+        {
+            var line = ToolUi.Parse<Grid>(SearchXaml);
+            search = ToolUi.Find<TextBox>(line, "Search");
+            var hint = ToolUi.Find<TextBlock>(line, "Hint");
+            search.Text = typed; ToolUi.Show(hint, typed.Length == 0);
+            PageTyping.Watch(search); ToolUi.Typing(search);
+            var field = search;
+            search.TextChanged += (s, e) => { if (field.Text == typed) return; typed = field.Text; ToolUi.Show(hint, typed.Length == 0); Fill(); Inner?.ScrollToVerticalOffset(0f); };
+            search.PreviewKeyDown += (s, e) =>
+            {
+                if (e.Key == Key.Escape) { e.Handled = true; Act(() => { }); }
+                else if (e.Key == Key.Return && found.FirstOrDefault(c.May) is int first && found.Contains(first)) { e.Handled = true; Act(() => c.Pick(first)); }
+            };
+            inside.Children.Add(line);
+        }
+        Fill();
+        inside.Children.Add(Inner);
+        all.Children.Add(new Border { BorderBrush = Theme("Brush.Border.Normal", "#3A3E44"), BorderThickness = new Thickness(1f, 0f, 1f, 1f), Background = Theme("Brush.Window.BackgroundDark", "#0F1114"), Child = inside });
+        return all;
+    }
+
+    private const string SearchXaml = "<Grid" + ToolUi.Ns + " Height='28'><TextBox Name='Search' Padding='6,2' FontSize='12' VerticalContentAlignment='Center' MaxLength='40'/>" +
+        "<TextBlock Name='Hint' Text='Type a name or a country' Margin='10,0,0,0' FontSize='12' VerticalAlignment='Center' IsHitTestVisible='False' Foreground='{DynamicResource Brush.Foreground.Normal}'/></Grid>";
+
+    private TextBlock Small(string text) { var t = Words(text, 11f, normal); t.Margin = new Thickness(8f, 4f, 8f, 4f); return t; }
+
+    private Border Name(PageChoice c, int i)
+    {
+        var line = new Grid();
+        line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1f, GridUnitType.Auto) });
+        line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1f, GridUnitType.Star) });
+        bool now = i == c.Now, may = c.May(i);
+        var name = new TextBlock { Text = c.Names[i], FontSize = 12f, FontWeight = now ? FontWeight.DemiBold : FontWeight.Normal, Foreground = may ? bright : normal, VerticalAlignment = VerticalAlignment.Center };
+        line.Children.Add(name);
+        string more = may ? c.More?[i] : c.Off[i];
+        if (!string.IsNullOrEmpty(more))
+        {
+            var words = new TextBlock { Text = more, FontSize = 11f, Foreground = normal, TextTrimming = TextTrimming.CharacterEllipsis, TextAlignment = TextAlignment.Right, Margin = new Thickness(12f, 0f, 0f, 0f), VerticalAlignment = VerticalAlignment.Center };
+            Grid.SetColumn(words, 1); line.Children.Add(words);
+        }
+        Brush rest = now ? header : clear;
+        var row = new Border { Background = rest, Padding = new Thickness(8f, 3f, 10f, 3f), Child = line };
+        if (!may) return row;
+        row.MouseEnter += (s, e) => row.Background = hover;
+        row.MouseLeave += (s, e) => row.Background = rest;
+        row.MouseLeftButtonDown += (s, e) => { e.Handled = true; Act(() => c.Pick(i)); };
+        return row;
     }
 
     private void Cards(List<PageCard> all)
@@ -96,6 +253,7 @@ internal sealed class PageBoard
 
     private Border Make(PageLine now)
     {
+        if (now.Kind == PageLineKind.Choice) return Choice(now.Choice);
         var root = ToolUi.Parse<Border>(LineXaml);
         var left = ToolUi.Find<StackPanel>(root, "Left");
         TextBlock text = ToolUi.Find<TextBlock>(root, "Text"), value = ToolUi.Find<TextBlock>(root, "Value");
@@ -130,14 +288,6 @@ internal sealed class PageBoard
             case PageLineKind.Note:
                 text.FontSize = 11f;
                 text.Foreground = normal;
-                break;
-            case PageLineKind.Choice:
-                // Label, the two arrows and the value side by side.
-                left.Children.Add(new TextBlock { Text = now.Text, MinWidth = 72f, FontSize = 12f, Foreground = normal, VerticalAlignment = VerticalAlignment.Center });
-                left.Children.Add(ToolUi.Button("<", null, () => now.Step(-1)));
-                left.Children.Add(ToolUi.Button(">", null, () => now.Step(1)));
-                ToolUi.Set(text, now.Value); ToolUi.Set(value, "");
-                text.Margin = new Thickness(8f, 0f, 0f, 0f);
                 break;
         }
         if (heading || now.Hint != null)

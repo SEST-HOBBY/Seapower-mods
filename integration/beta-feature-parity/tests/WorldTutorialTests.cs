@@ -290,7 +290,7 @@ static class WorldTutorialTests
         w.Note("deploy"); w.Settle(); w.Passed("battle");
         Check(w.Ended("battle") == "fought" && w.Fights[0].Contains(Name(gravely)), "Gravely fights the boats: " + w.Ended("battle") + "; " + w.Fights[0]);
 
-        if (marks) { At("costs"); w.Note("f11:costs"); w.Note("f11:overview"); w.Passed("costs"); }
+        if (marks) { At("costs"); w.Note("f11:costs"); w.Note("f11:campaign"); w.Passed("costs"); }
 
         At("intel");
         w.Note("intel"); w.Note("intel.satellites"); w.Note("intel.base:reg_rus_alkhadim"); w.Passed("intel");
@@ -373,7 +373,7 @@ static class WorldTutorialTests
         w.Order(Call(Get(w.Sim, "Missions"), "Search", armed(), at, 40.0), "search");
         w.Run(24, () => w.Pending != null, "the P-8A meets the boats");
         w.settle = true; w.Settle(); w.Passed("battle");
-        w.Note("f11:costs"); w.Note("f11:overview"); w.Passed("costs");
+        w.Note("f11:costs"); w.Note("f11:campaign"); w.Passed("costs");
         w.Note("intel"); w.Note("intel.satellites"); w.Note("intel.base:reg_rus_alkhadim"); w.Passed("intel");
         Down("eagles"); w.Passed("strike");
         Sink("bataan"); w.Passed("landing");

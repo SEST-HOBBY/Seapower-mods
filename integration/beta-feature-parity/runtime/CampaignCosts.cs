@@ -61,12 +61,33 @@ internal static class CampaignCosts
 			DetailRows.Add(new CostReportLine(CostLineKind.Item, text) { Value = value, Hint = hint });
 		}
 
-		// A value the player steps through with two arrows (Land war page).
-		internal void AddChoice(string label, string value, Action<int> step)
+		// Something to choose or to press (PageChoice).
+		internal PageChoice AddChoice(PageChoice choice)
 		{
-			Details.Add(label + ": " + value);
-			DetailRows.Add(new CostReportLine(label + ": " + value, step));
+			var row = new CostReportLine(choice);
+			Details.Add(row.Text);
+			DetailRows.Add(row);
+			return choice;
 		}
+
+		// A heading with its value, closed until it is clicked if the page says so.
+		internal void AddHeading(string text, string value = null, bool closed = false, CostLineKind kind = CostLineKind.Section)
+		{
+			Details.Add(text + (value == null ? "" : " | " + value));
+			DetailRows.Add(new CostReportLine(kind, text) { Value = value, Closed = closed });
+		}
+
+		// A heading over rows that are there already.
+		internal void Insert(int at, string text, string value)
+		{
+			Details.Insert(at, text + " | " + value);
+			DetailRows.Insert(at, new CostReportLine(CostLineKind.Section, text) { Value = value });
+		}
+
+		// The page this view is of (WorldOperations), what an order changes, and
+		// the way back from an order that stands on a page of its own.
+		internal string Place = "", Back;
+		internal Action Changed = delegate { }, Return;
 	}
 
 	private sealed class Side
