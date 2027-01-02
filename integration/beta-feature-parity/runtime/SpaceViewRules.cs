@@ -116,8 +116,9 @@ internal sealed class SpaceFar
 }
 
 // Ships and satellites: a group a satellite of ours found and where it was then,
-// or a group of ours the enemy's satellites saw. On the map until something
-// else reports it, Hours at most.
+// or a group of ours the enemy's satellites saw and where it was then. The mark
+// stays at that place and fades; it does not follow the ships. On the map until
+// something else reports it, Hours at most.
 internal sealed class SpaceShip
 {
     internal const double Hours = 6;
@@ -129,11 +130,21 @@ internal sealed class SpaceShip
     internal double Nm;             // from the force the map speaks of
 }
 
-// The launch of a ballistic or as fast a missile, as the warning satellites see
-// it: by its heat. They see no slower missile, and no ships.
+// The launch of a ballistic missile or a glider on a big booster, as the warning
+// satellites see it: by its heat. They see no other missile, and no ships.
 internal sealed class SpaceLaunch
 {
-    internal const double Minutes = 45, Knots = 1950; // the slowest ballistic missile of MNO's lists does 2,000, the fastest nuclear cruise missile 1,890
+    internal const double Minutes = 45;
+    // Speed alone does not tell them apart: Zircon does 5,300 knots, Kh-22 2,400 and HARM 2,100, Iskander
+    // and ATACMS 2,000. So by how high the missile's own file lets it climb, in feet, and its speed:
+    // above High whatever its speed, above Low a fast one, and any as fast as Fast (warheads and some
+    // missiles have no height, or a low one, in their files).
+    internal const double High = 140000, Low = 89000, Quick = 1950, Fast = 4400;
+    // Those that fly on an engine that breathes air, as high and fast as they are.
+    private static readonly string[] breathing = { "3m22", "ss-n-33", "yj-19", "yj_19", "hycore", "wz-8" };
+    internal static bool Ballistic(string weapon, double knots, double feet) =>
+        !breathing.Any(b => (weapon ?? "").IndexOf(b, StringComparison.OrdinalIgnoreCase) >= 0) &&
+        (feet >= High || feet >= Low && knots >= Quick || knots >= Fast);
     internal bool Ours;
     internal double Lat, Lon;
     internal DateTime At;
@@ -629,7 +640,9 @@ internal static class SpaceViewRules
         Gap(enemy, now, to, out a, out b);
         lines.Add("Longest gap, radiating: " + Span(a, b, now));
         lines.Add(ours.Count == 0 ? "No satellite of ours over it in that time" : "Ours next: " + Clock(ours[0].At, now) + "  " + Name(ours[0].Orbit.Service).Replace(" satellites", ""));
-        if (knows) lines.Add("He knows where your ships are without them (F11, Space)");
+        // What a look does to the player, and where to change it.
+        lines.Add(knows ? "For information: he knows where your ships are anyway" : "A look gives him your place, and he plans on it");
+        lines.Add("To change: F11, Space, \"The enemy\"");
         return lines;
     }
     private static string Span(DateTime a, DateTime b, DateTime now) => Clock(a, now) + " to " + Clock(b, now);

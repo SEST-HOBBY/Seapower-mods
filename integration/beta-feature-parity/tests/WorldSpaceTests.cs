@@ -314,9 +314,16 @@ static class WorldSpaceTests
         Console.WriteLine("  ships on the map: " + theirsFound + " groups our satellites found, " + mineSeen + " of ours the enemy's saw");
         Check(theirsFound == fresh.Count && mineSeen > 0, "the map's ships are the reports themselves, no more and no fewer: " + theirsFound + " of " + fresh.Count + ", " + mineSeen);
         Check(marked.Where(m => !(bool)Get(m, "Ours")).All(m => fresh.Any(c => (double)Get(Get(c, "Position"), "Lat") == (double)Get(m, "Lat") && (DateTime)Get(c, "LastSeen") == (DateTime)Get(m, "Seen") && (int)Get(c, "Count") == (int)Get(m, "Ships") && ((string)Get(c, "Source")).Contains(Get(m, "By") + " satellites"))), "where and when they were seen, and by which satellites");
-        Check(marked.Where(m => (bool)Get(m, "Ours")).All(m => Each(Get(state, "TaskForces")).Any(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (double)Get(Get(f, "Position"), "Lat") == (double)Get(m, "Lat"))), "ours are his own, and stand where they are");
+        Check(marked.Where(m => (bool)Get(m, "Ours")).All(m => Each(Get(state, "TaskForces")).Any(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f))), "ours are his own");
         Check(((ICollection)Get(sight, "Launches")).Count == 0, "no launch, nothing from the warning satellites");
-        foreach (var (round, knots, hot1) in new[] { ("usn_trident", 12000.0, true), ("pla_df-21d", 6000.0, true), ("wp_as-15_nuclear", 550.0, false), ("test_cruise", 480.0, false) })
+        // A mark stays where the look was, while the group sails on, and ends after six hours.
+        object sailor = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && ((IDictionary)ws0.GetField("watched", All).GetValue(null)).Contains(Get(f, "Id")));
+        object sailed = Get(sailor, "Position"), looked = ((IDictionary)ws0.GetField("watched", All).GetValue(null))[Get(sailor, "Id")]; double seenLat = (double)Get(looked, "Lat"), seenLon = (double)Get(looked, "Lon"); DateTime seenAt = (DateTime)Get(looked, "Seen");
+        bool Marked() => Each(Get(Sight(), "Ships")).Any(m => (bool)Get(m, "Ours") && (double)Get(m, "Lat") == seenLat && (double)Get(m, "Lon") == seenLon && (DateTime)Get(m, "Seen") == seenAt);
+        Set(sailor, "Position", Call(sailed.GetType(), "Offset", sailed, 90.0, 90.0));
+        Check(Marked() == ((Now() - seenAt).TotalHours <= 6), "the enemy's mark stays where he saw the group, not where it is now"); Set(sailor, "Position", sailed);
+        ws0.GetField("Climb", All).SetValue(null, (Func<string, double>)(r => r == "pla_df-21d" ? 660000 : r == "wp_ss-26" ? 165000 : r == "wp_3m22_mw" ? 200000 : r == "wp_as-4b" ? 82000 : 0));
+        foreach (var (round, knots, hot1) in new[] { ("usn_trident", 12000.0, true), ("pla_df-21d", 6000.0, true), ("wp_ss-26", 2000.0, true), ("wp_3m22_mw", 5292.0, false), ("wp_as-4b", 2400.0, false), ("wp_as-15_nuclear", 550.0, false), ("test_cruise", 480.0, false) })
         {
             object salvo = Activator.CreateInstance(T("Core.State.Salvo"), true); var salvos = (IList)Get(state, "Salvos");
             Set(salvo, "SideId", "red"); Set(salvo, "Weapon", round); Set(salvo, "SpeedKnots", knots); Set(salvo, "LaunchedAt", Now().AddMinutes(-5)); Set(salvo, "LaunchedFrom", Get(Hostile(), "Position"));
