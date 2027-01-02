@@ -276,19 +276,61 @@ internal sealed partial class GroundSim
     internal int Pool(Place p) => p.Base ? GroundWar.PoolOf(p.Kind, World.SideOf(p.Nation) == Holder(p)) : 0;
     internal double Ready(Place p)
     {
-        if (p.Base && War.At(p.Id) == null) return War.Ready(p.Id, Pool(p), now);
+        if (p.Base && War.At(p.Id) == null) return War.Ready(p.Id, Pool(p), now) + OfDivisions(p);
         return War.At(p.Id) is GroundWar.Held h ? Math.Floor(h.Troops) : 0; // who took a place can go on from there
     }
     internal double Ready(Place p, DateTime at) { now = at; return Ready(p); }
+
+    // What is left of a division landed here or so near by that it uses this base too.
+    private IEnumerable<GroundWar.Landed> Near(Place p) => War.Ashore.Where(l => l.Side == Holder(p) && (l.Place == p.Id || At(l.Place) is Place q && q.Km(p) <= GroundWar.PortKm)).OrderBy(l => l.Place != p.Id);
+    internal double OfDivisions(Place p) => War.At(p.Id) is GroundWar.Held h ? Math.Min(h.Of, h.Troops) : p.Base ? Near(p).Sum(l => l.Battalions) : 0;
+    // A rank says how many of the bases' battalions go at once; a division goes as one.
+    internal int Most(Place from, int rank) => Math.Max(GroundWar.BattalionsFor(rank), Math.Min(GroundWar.OfDivision, (int)Math.Floor(OfDivisions(from) + 1e-6)));
+
+    // A division goes ashore at a base of ours: what is left of it can be sent on from there.
+    internal double Land(Place p, double battalions, DateTime at)
+    {
+        now = at; string side = Holder(p); if (battalions <= 0 || side == null) return 0;
+        if (War.At(p.Id) is GroundWar.Held h) { h.Troops += battalions; h.Of += battalions; }
+        else Ashore(p, side, battalions);
+        return battalions;
+    }
+    private void Ashore(Place p, string side, double battalions)
+    {
+        var l = Near(p).FirstOrDefault(x => x.Side == side); // those of a port and of the airfield beside it are one
+        if (l == null) War.Ashore.Add(l = new GroundWar.Landed { Place = p.Id, Side = side });
+        l.Battalions += battalions;
+    }
+    // Where the enemy has come, nobody of it is left.
+    private void Ashore()
+    {
+        foreach (var l in War.Ashore.ToList())
+        {
+            var p = At(l.Place);
+            if (p != null && Holder(p) == l.Side) { if (l.Battalions < 0.05 && !War.Missions.Any(m => m.Of > 0 && m.Side == l.Side)) War.Ashore.Remove(l); continue; }
+            War.Ashore.Remove(l);
+            if (p != null && l.Battalions >= 0.5) World.Tell(l.Side, GroundWar.Count(l.Battalions) + " of our division at " + p.Name + " are lost with the base.", p, p.Lat, p.Lon, GroundNews.Lost);
+        }
+    }
+    // Who goes: of a division first, then of the base's own.
+    private double Leave(Place from, int battalions, bool own)
+    {
+        double of = own ? Math.Min(battalions, OfDivisions(from)) : 0; // the other commanders leave it alone
+        if (War.At(from.Id) is GroundWar.Held h) { h.Troops = Math.Max(GroundWar.Guard, h.Troops - battalions); h.Of = Math.Max(0, Math.Min(h.Of - of, h.Troops)); return of; }
+        double left = of;
+        foreach (var l in Near(from).ToList()) { double n = Math.Min(left, l.Battalions); l.Battalions -= n; left -= n; }
+        if (battalions - of > 1e-6) War.Take(from.Id, Pool(from), battalions - of, now);
+        return of;
+    }
 
     internal string Order(Place from, Place to, string side, string way, int battalions, int arms, int zone, bool own, DateTime at, string why = "")
     {
         var o = Look(from, to, side, way, battalions, arms, zone, at);
         if (o.No != null) return o.No;
-        if (War.At(from.Id) is GroundWar.Held held) held.Troops = Math.Max(GroundWar.Guard, held.Troops - battalions); else War.Take(from.Id, Pool(from), battalions, now);
+        double of = Leave(from, battalions, own);
         War.Missions.Add(new GroundWar.Mission
         {
-            Id = ++War.Made, Side = side, Nation = from.Nation, From = from.Id, To = to.Id, Way = way, Via = o.Via?.Id ?? "", Battalions = battalions, Strength = battalions, Arms = arms, Zone = zone, Own = own, Why = why,
+            Id = ++War.Made, Side = side, Nation = from.Nation, From = from.Id, To = to.Id, Way = way, Via = o.Via?.Id ?? "", Battalions = battalions, Strength = battalions, Of = of, Arms = arms, Zone = zone, Own = own, Why = why,
             Phase = GroundWar.Phase.Muster, Begun = at, Leaves = at.AddHours(o.Muster), At = at, Lat = from.Lat, Lon = from.Lon, KmLeft = o.RailKm + o.Km, HoursLeft = o.Hours
         });
         return null;
@@ -298,9 +340,16 @@ internal sealed partial class GroundSim
     internal void Recall(GroundWar.Mission m, DateTime at)
     {
         now = at; War.Missions.Remove(m);
-        if (At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m.Strength);
+        if (At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m);
     }
-    private void GiveBack(Place p, double battalions) { if (War.At(p.Id) is GroundWar.Held h) h.Troops += battalions; else if (p.Base) War.GiveBack(p.Id, Pool(p), battalions, now); }
+    private void GiveBack(Place p, GroundWar.Mission m)
+    {
+        double of = Math.Min(m.Of, m.Strength);
+        if (War.At(p.Id) is GroundWar.Held h) { h.Troops += m.Strength; h.Of += of; return; }
+        if (!p.Base) return;
+        if (of > 0) Ashore(p, m.Side, of);
+        if (m.Strength - of > 1e-6) War.GiveBack(p.Id, Pool(p), m.Strength - of, now);
+    }
 
     // ---- Every hour --------------------------------------------------------------------------------------
 
@@ -310,7 +359,7 @@ internal sealed partial class GroundSim
         for (int i = 0; i < 72 && War.Ticked.AddHours(1) <= to; i++)
         {
             now = War.Ticked = War.Ticked.AddHours(1);
-            War.Mend(now);
+            War.Mend(now); if (War.Ashore.Count > 0) Ashore();
             foreach (var m in War.Missions.ToList()) { About = m; Move(m); }
             About = null;
             if (now.Hour % 6 == 0) foreach (var h in War.Places.ToList()) Live(h);
@@ -490,7 +539,7 @@ internal sealed partial class GroundSim
         m.Lat = target.Lat; m.Lon = target.Lon; m.KmLeft = m.HoursLeft = 0;
         if (Holder(target) != m.Side) { m.Phase = GroundWar.Phase.Arrived; return; }
         War.Missions.Remove(m);
-        GiveBack(target, m.Strength);
+        GiveBack(target, m);
         World.Tell(m.Side, Who(m) + (One(m) ? " has arrived at " : " have arrived at ") + target.Name + ".", target, target.Lat, target.Lon, m.Own ? GroundNews.Ours : GroundNews.Plain);
     }
 
@@ -527,10 +576,10 @@ internal sealed partial class GroundSim
             War.Won++;
             War.Places.RemoveAll(h => h.Place == target.Id); War.Worn.Remove(target.Id);
             World.Captured(target, m.Side, m);
-            if (World.SideOf(target.Nation) == m.Side) { if (At(m.From) is Place own && Holder(own) == m.Side) GiveBack(own, m.Strength); } // back in its own country's hands
+            if (World.SideOf(target.Nation) == m.Side) { if (At(m.From) is Place own && Holder(own) == m.Side) GiveBack(own, m); } // back in its own country's hands
             else
             {
-                var held = new GroundWar.Held { Place = target.Id, Side = m.Side, Troops = m.Strength, Supply = m.Supply, Since = now, At = now };
+                var held = new GroundWar.Held { Place = target.Id, Side = m.Side, Troops = m.Strength, Of = Math.Min(m.Of, m.Strength), Supply = m.Supply, Since = now, At = now };
                 War.Places.Add(held);
                 var feed = Feed(target, m.Side); held.Share = feed.Share; held.From = feed.From; held.How = feed.How;
             }
@@ -544,7 +593,7 @@ internal sealed partial class GroundSim
         }
         War.Lost++;
         if (War.At(target.Id) is GroundWar.Held h) h.Troops *= s.Defenders; else if (!counted) War.Wear(target.Id, 1 - s.Defenders, now);
-        if (m.Strength > 0.1 && m.Way != GroundWar.Drop && At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m.Strength);
+        if (m.Strength > 0.1 && m.Way != GroundWar.Drop && At(m.From) is Place home && Holder(home) == m.Side) GiveBack(home, m);
         World.Tell(m.Side, "The attack on " + target.Name + " has failed" + (m.Strength > 0.1 && m.Way != GroundWar.Drop ? "; what is left goes home." : "; nobody came back."), target, target.Lat, target.Lon, m.Own ? GroundNews.Failed : GroundNews.Plain);
         World.Tell(foe, "The enemy has attacked " + target.Name + " and was thrown back.", target, target.Lat, target.Lon, m.Seen ? GroundNews.Repelled : GroundNews.Plain);
         War.Note(now, "attack on " + target.Name + " by " + m.Side + " failed");
@@ -608,7 +657,7 @@ internal sealed partial class GroundSim
     private bool Send(string side)
     {
         string foe = Other(side), stamp = side + War.Made + now.ToString("yyyyMMdd");
-        var from = World.Bases.Where(b => World.HolderOf(b) == side && Ready(b) >= 1).ToList();
+        var from = World.Bases.Where(b => World.HolderOf(b) == side && Ready(b) - OfDivisions(b) >= 1).ToList(); // a division is the player's to send
         if (from.Count == 0) return false;
         var taken = new HashSet<string>(War.Missions.Where(m => m.Side == side).Select(m => m.To));
         var open = Places.Concat(War.Places.Where(h => h.Side == foe).Select(h => At(h.Place)).Where(p => p != null && p.Base));
@@ -625,7 +674,7 @@ internal sealed partial class GroundSim
         bool Gone(Place p) { War.SentTo(side, p, now); return true; }
         foreach (var (score, b, p) in wishes.OrderByDescending(w => w.score).Take(40))
         {
-            double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
+            double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b) - OfDivisions(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
             int n = 1; while (n < most && GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.65) n++;
             if (GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.5) continue;
             if (Way(b, p, side, arms, PlanHours) is GroundRoads.Way way && way.Km < Math.Max(200, b.Km(p) * 2.5)) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return Gone(p); continue; }

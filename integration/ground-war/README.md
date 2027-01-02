@@ -29,6 +29,12 @@ screen.
 - **Orders.** F11, **Ground**: from, how, where to, how many, with what. A rank decides how many battalions in one mission
   and how many missions at once. In a Career the player commands his own base's troops, otherwise all of them.
 - **By air.** A mission flies in the transports of its base's nation, which the order names: C-17As reach 4,500 km, Y-20s 4,500, Il-76s 4,000, A400Ms 3,500 and C-130s 3,000. They are the types the campaign's airlift flies (`landings_airlift.py`).
+- **Divisions.** A division that is bought goes to the front it was bought for. The page lists the player's, and sends
+  each somewhere else while it musters, loads, is at sea or stands ashore: to a port of another front, where it stays a
+  division of the land war, or to any other port of ours near by, such as Souda Bay. There it becomes six battalions (a brigade
+  three, fewer after losses) ready for missions from that port and the airfields within 20 km, and they may go as one
+  force at any rank. They are not made good: what is lost of them is gone, and all of them with the port. In a Career these
+  are the divisions the player asked for; a theatre commander also sends the others at sea.
 - **On the way.** Along the road or rail network by class, country, mountains and whose ground it is, with the halts
   columns make. Lines held by an army are closed. Parachute troops take light vehicles only and lose aircraft to fighters
   and air defences near by.
@@ -93,7 +99,7 @@ python3 data/battalions.py build
 ## Switches
 
 In `sest_runtime.ini`, `[Runtime]`, all 1 when missing: `GroundWar` (the whole plugin), `GroundPace`,
-`GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundGates`, `GroundMap`. It needs `WorldScore=1`, which keeps its
+`GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundDivisions`, `GroundGates`, `GroundMap`. It needs `WorldScore=1`, which keeps its
 record in the saved game. A fault switches a part off with a line in the log, and DCM's own rules apply again. On a DCM
 version MNO has not reviewed (`data/dcm-images.json`) the plugin waits for the next MNO update: no fingerprints of the
 methods it relies on are recorded in `data/dcm-contracts.json` yet.
@@ -117,7 +123,7 @@ cannot follow keeps this plugin out (seen once, with a generic method of the ter
 integration/beta-feature-parity/tests/run-review-tests.sh <scratch folder> <references folder>
 ```
 
-runs both, the second one for Blue and for Red. `GroundWarTests` also takes the name of one part, such as `attack` or
+runs both, the second one for Blue and for Red, each in two parts (`divisions` behind the side is the second), and `captain` a Career at Souda Bay. `GroundWarTests` also takes the name of one part, such as `attack` or
 `bridges`, as its third argument.
 
 Two runs of GCO for 30 days with nobody playing, on 1 January 2027, in DCM's own simulation with stand-in unit data:

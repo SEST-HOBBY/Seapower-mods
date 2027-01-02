@@ -26,7 +26,8 @@ internal static class GroundWarTests
         public string Ground(double lat, double lon, string nation) => SideOf(nation);
         internal Func<double, double, string, bool> Line = (lat, lon, side) => false;
         public bool Army(double lat, double lon, string side) => Line(lat, lon, side);
-        public double Garrison(Place p) => p.Kind == "NavalBase" ? 3 : p.Kind == "AirBase" ? 2 : 1;
+        internal int Guard = -1;
+        public double Garrison(Place p) => Guard >= 0 ? Guard : p.Kind == "NavalBase" ? 3 : p.Kind == "AirBase" ? 2 : 1;
         public int Guns(double lat, double lon, string side)
         {
             int n = 0; foreach (var b in All) if (b.Kind == "AirBase" && Math.Abs(b.Lat - lat) < 4.6 && GroundRoads.Km(lat, lon, b.Lat, b.Lon) < 500) n += HolderOf(b) == side ? -1 : 2;
@@ -58,7 +59,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); gates = Gate.Read(File.ReadAllText(Path.Combine(pack, "gates.tsv"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["landed"] = Landed, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -382,6 +383,29 @@ internal static class GroundWarTests
         double fed = Run(false, out string a), starved = Run(true, out string b2);
         Console.WriteLine("  after ten days supplied " + fed.ToString("0.00") + " (" + a + "), cut off " + starved.ToString("0.00") + " (" + b2 + ")");
         Check(fed > 0.6 && starved < 0.15, "a place that is cut off falls behind one that is supplied");
+    }
+
+    // A division that has come ashore at a base: who may send it, and what becomes of it.
+    private static void Landed()
+    {
+        var s = Sim(out var w); s.Step(Start); var port = P(s, "Support Activity Souda Bay"); var field = w.All.Where(b => b.Kind == "AirBase" && b.Km(port) < GroundWar.PortKm).OrderBy(b => b.Km(port)).First(); var far = P(s, "Sigonella");
+        double own = s.Ready(field), away = s.Ready(far); Check(s.Most(field, 0) == GroundWar.BattalionsFor(0), "without one the rank decides");
+        s.Land(port, 5.4, Start);
+        Check(Math.Abs(s.Ready(field) - own - 5.4) < 1e-9 && s.Ready(far) == away && s.Most(field, 0) == 5 && s.Most(port, 0) == 5, "it is ready at the port and the airfield beside it, and goes as one");
+        var goal = places.Where(x => w.SideOf(x.Nation) == "red" && x.Kind == "airfield").OrderBy(x => x.Km(field)).First();
+        Check(s.Order(field, goal, "blue", GroundWar.Drop, 5, 0, 0, true, Start) == null, "five battalions at once"); var m = w.War.Missions.Single();
+        Check(m.Of == 5 && Math.Abs(s.OfDivisions(port) - 0.4) < 1e-9 && Math.Abs(s.Ready(field) - own - 0.4) < 1e-9, "they are the division's, not the base's: " + m.Of + ", " + s.OfDivisions(port));
+        s.Recall(m, Start); for (int h = 1; h < 24; h++) s.Step(Start.AddHours(h)); Check(w.War.Missions.Count == 0 && Math.Abs(s.OfDivisions(port) - 5.4) < 1e-9 && Math.Abs(s.Ready(field) - own) - 5.4 < 1e-9, "called back they are there again: " + s.OfDivisions(port));
+        w.War.Divisions.Add(new GroundWar.Bound { Order = 7, Division = "d", Name = "Test division \u2192 Baltic (X)", Nation = "US", To = port.Id, Since = Start, There = true }); w.War.Asked = 9;
+        var back = GroundWar.Load(w.War.Save()); var b = back.Divisions.Single(); Check(b.Order == 7 && b.Division == "d" && b.Name.Contains("\u2192") && b.Nation == "US" && b.To == port.Id && b.Since == Start && b.There && back.Asked == 9 && Math.Abs(back.Ashore.Single().Battalions - 5.4) < 1e-9, "the record keeps them");
+        var old = w.War.Save(); old.Remove("bound"); old.Remove("ashore"); old.Remove("asked"); Check(GroundWar.Load(old).Divisions.Count == 0, "and one from before opens");
+        // It takes a place and can go on from there.
+        s.Land(port, 0.6, Start.AddDays(1)); w.Guard = 0; Check(s.Order(field, goal, "blue", GroundWar.Drop, 6, 0, 1, true, Start.AddDays(1)) == null, "six"); w.War.Missions.Single().Strength = 400;
+        for (int h = 24; h < 96 && w.War.Missions.Count > 0; h++) s.Step(Start.AddHours(h)); var held = w.War.At(goal.Id);
+        Check(held != null && held.Of > 3 && held.Of <= held.Troops && s.Most(goal, 0) >= 3, "it holds the place and can go on: " + (held == null ? "lost" : held.Of + " of " + held.Troops));
+        s.Land(port, 3, Start.AddDays(5)); w.Owner[port.Id] = "red"; s.Step(Start.AddDays(5)); Check(w.War.Ashore.Count == 0 && w.Said.Any(x => x.Contains("blue STOP") && x.Contains("lost with the base")), "with the port it is lost");
+        // The other commanders never send it.
+        s = Sim(out w, "landed", 0, 3); s.Step(Start); s.Land(P(s, "Support Activity Souda Bay"), 6, Start); for (int d = 1; d <= 25; d++) s.Step(Start.AddDays(d)); Check(w.War.Made > 0 && w.War.Ashore.Single().Battalions == 6, "the other commanders leave it where it is: " + w.War.Made + " missions");
     }
 
     private static void Dropped()
