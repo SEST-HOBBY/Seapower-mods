@@ -28,7 +28,7 @@
 # battles, weather for infrared seekers and sonars against the game, MNO's own
 # contacts window, strike planner and map tools, resupply at sea from the
 # right-click menu, the mouse wheel in menus, and the
-# MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle,
+# MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle, the player's own loadouts on its pages,
 # a citation opened from DCM's Service Record over it,
 # the commander's face in the game's Task Force campaigns, and loading screens by the player's nation.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
@@ -222,6 +222,7 @@ t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GcoMenuTests "$here/GcoMenuTests.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
+t GallerySheetTests "$here/GallerySheetTests.cs" "$beta/runtime/GallerySheetRules.cs" "$beta/runtime/OwnAirLoadsRules.cs" "$beta/runtime/SavedLoadoutsRules.cs"
 t CitationFrontTests "$here/CitationFrontTests.cs"
 t TaskForcePortraitTests "$here/TaskForcePortraitTests.cs" "$beta/runtime/TaskForcePortraitRules.cs"
 t NationLoadingTests "$here/NationLoadingTests.cs" "$beta/runtime/NationLoadingRules.cs"
@@ -430,6 +431,7 @@ run resupply-menu mono "$out/ResupplyMenuTests.exe" "$flat" "$out/SEST.RuntimeFi
 run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini"
 run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run gallery-sheet mono "$out/GallerySheetTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/mods-source"
 run gco-menu mono "$out/GcoMenuTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "$dcm" \
     "$root/integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run citation-front mono "$out/CitationFrontTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm"
