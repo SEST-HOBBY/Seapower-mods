@@ -267,13 +267,16 @@ static class WorldLiftTests
         Set(due, "Days", 1 / 1440.0);
         Call(his, "Advance", ((DateTime)Get(career, "Now")).AddMinutes(5));
         // She sails to join his group and merges as they meet: here at once.
-        object With(string unit) => Each(career, "TaskForces").FirstOrDefault(g => (string)Get(g, "SideId") == "blue" && Each(g, "Ships").Any(h => (string)Get(h, "UnitIni") == unit));
-        object post = Get(Get(career, "Command"), "PlayerNode"), joins = With("usn_lsd_whidbey_island");
+        // Other groups of the world have ships of her class too, so the group is looked for that is on its way to him.
+        bool Has(object g, string unit) => Each(g, "Ships").Any(h => (string)Get(h, "UnitIni") == unit);
+        object post = Get(Get(career, "Command"), "PlayerNode");
         object group = Each(career, "TaskForces").Single(g => (int)Get(g, "Id") == (int)Get(post, "MoverId"));
-        Check(joins != null && ((List<int>)Get(Get(career, "Command"), "Reinforcing")).Contains((int)Get(joins, "Id")), "she sails to join his group");
+        Check(!Has(group, "usn_lsd_whidbey_island"), "his group has none of her class yet");
+        object joins = Each(career, "TaskForces").SingleOrDefault(g => ((List<int>)Get(Get(career, "Command"), "Reinforcing")).Contains((int)Get(g, "Id")) && Has(g, "usn_lsd_whidbey_island"));
+        Check(joins != null, "she sails to join his group");
         Set(joins, "Position", Get(group, "Position"));
         Call(his, "Advance", ((DateTime)Get(career, "Now")).AddMinutes(5));
-        Check(With("usn_lsd_whidbey_island") == group, "and is one of his ships");
+        Check(Has(group, "usn_lsd_whidbey_island"), "and is one of his ships");
         object tobruk = Each(definition, "bases").Single(b => Id(b) == "reg_rus_tobruk");
         string no = (string)Call(Get(his, "Invasions"), "AssaultRefused", group, tobruk, false) ?? (string)Call(Get(his, "Missions"), "Invade", group, tobruk);
         Check(no == null, Get(group, "Name") + " may land at Tobruk: " + no);
