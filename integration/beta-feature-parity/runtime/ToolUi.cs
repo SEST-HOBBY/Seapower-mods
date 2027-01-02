@@ -25,7 +25,7 @@ internal static class ToolUi
         box.Unloaded += (s, e) => Typing(box, false);
     }
 
-    private static void Typing(TextBox box, bool on)
+    internal static void Typing(TextBox box, bool on)
     {
         if (NoesisTeardown.InProgress || !Singleton<InputHandler>.InstanceExists()) return;
         var keys = Singleton<InputHandler>.Instance;

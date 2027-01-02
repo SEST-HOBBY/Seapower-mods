@@ -357,8 +357,7 @@ internal static class EncyclopediaLoads
             name = Find<TextBox>("Name");
             name.Text = draft.Name ?? "";
             var box = name;
-            box.GotFocus += (s, e) => Typing(box, true);        // or its letters are the game's keys too
-            box.LostFocus += (s, e) => Typing(box, false);
+            ToolUi.Typing(box);        // or its letters are the game's keys too
             status = Find<TextBlock>("Status");
             dates = Find<TextBlock>("Dates");
             save = Find<Button>("Save");
@@ -484,15 +483,6 @@ internal static class EncyclopediaLoads
             return found;
         }
 
-        private static void Typing(TextBox box, bool on)
-        {
-            if (!Singleton<InputHandler>.InstanceExists()) return;
-            var input = Singleton<InputHandler>.Instance;
-            if (!on && !ReferenceEquals(input.typingElement, box)) return;
-            input.typingActive = on;
-            input.typingElement = on ? box : null;
-        }
-
         private void Preview()
         {
             var preview = Rules.PreviewText(data, draft);
@@ -565,7 +555,7 @@ internal static class EncyclopediaLoads
             {
                 if (!NoesisTeardown.InProgress)
                 {
-                    if (name != null) Typing(name, false);
+                    if (name != null) ToolUi.Typing(name, false);
                     if (home != null && layer != null) home.Children.Remove(layer);
                     ToolUi.Set(open, "Build a loadout");
                     open.ToolTip = "Pick stores on the aircraft";
