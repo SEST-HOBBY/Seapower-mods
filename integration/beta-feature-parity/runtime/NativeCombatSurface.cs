@@ -638,6 +638,10 @@ internal static class NativeCombatSurface
 	private static void OnWheel(object sender, MouseWheelEventArgs e)
 	{
 		ScrollViewer area = (boardPlace == null || boardPlace.Visibility != Visibility.Visible || boardPlace.Children.Count == 0) ? scroll : (page != null && object.ReferenceEquals(boardPlace.Children[0], page.Root)) ? page.Scroll : (board != null) ? board.Scroll : scroll;
+		if (page?.Inner != null && area == page.Scroll && page.Inner.IsMouseOver && page.Inner.ScrollableHeight > 0f)
+		{
+			area = page.Inner;
+		}
 		if (area != null)
 		{
 			ToolUi.Wheel(area, e);

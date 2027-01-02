@@ -90,17 +90,20 @@ static class WorldSpaceTests
     }
 
     // The page as the player has it: its lines, and what each arrow does.
-    static readonly List<string> lines = new List<string>();
-    static readonly Dictionary<string, Action<int>> arrows = new Dictionary<string, Action<int>>();
-    static readonly Dictionary<string, string> shown = new Dictionary<string, string>();
+    static PageView page;
+    static List<string> lines => page.Lines;
+    static Dictionary<string, Action<int>> arrows => page.Steps;
+    static Dictionary<string, string> shown => page.Values;
     static int redrawn;
-    static void Line<K>(K kind, string text) => lines.Add(text);
     static bool Draw(object state)
     {
-        lines.Clear(); arrows.Clear(); shown.Clear();
-        var line = Delegate.CreateDelegate(typeof(Action<,>).MakeGenericType(R("CostLineKind"), typeof(string)), typeof(WorldSpaceTests).GetMethod(nameof(Line), All).MakeGenericMethod(R("CostLineKind")));
-        return (bool)R("SpacePage").GetMethod("Page", All).Invoke(null, new object[] { state, "blue", (Action<string, string, string, int>)((n, v, note, tone) => lines.Add("[" + n + ": " + v + " (" + note + ")]")), line, line,
-            (Action<string, string, Action<int>>)((label, value, step) => { shown[label] = value; arrows[label] = step; }), (Action)(() => redrawn++), null });
+        page = page ?? new PageView(rt) { Changed = () => redrawn++ }; page.Clear();
+        var orders = R("PageOrders"); orders.GetProperty("Open", All).SetValue(null, "space:any", null); // one of them is open, so that what is armed stays so
+        page.Said();
+        page.Add(v => PageView.Call(R("SpacePage"), "All", v, state, "blue"));
+        page.Orders((System.Collections.IEnumerable)PageView.Call(R("SpacePage"), "Orders", state, "blue"));
+        page.Add(v => PageView.Call(R("SpacePage"), "Rule", v, state));
+        return lines.Any(l => l.StartsWith("WHAT SATELLITES DO FOR US"));
     }
 
     static void Main(string[] args)
@@ -260,15 +263,15 @@ static class WorldSpaceTests
         DateTime Now() => (DateTime)Get(state, "Now");
         void Run(double hours) { for (var end = Now().AddHours(hours); Now() < end; ) { Set(state, "PendingEngagement", null); Set(state, "PendingMerge", null); var was = Now(); Call(sim, "Advance", was.AddMinutes(10)); Runs(); if (Now() <= was) throw new Exception("the clock stands still at " + was); } }
         List<string> Told() => Each(Get(state, "Messages")).Where(m => (string)Get(m, "SideId") == "blue").Select(m => (string)Get(m, "Text")).ToList();
-        string Signed() => (string)Call(R("SpacePage"), "Signature", state);
-        void Press(string row, int step) { int n = redrawn; string was = Signed(); arrows[row](step); Runs(); Check(redrawn == n + 1, row + " draws the page again"); Draw(state); }
+        string Signed() => (string)Call(R("PageOrders"), "Signature", state, Now()) + Call(R("SpacePage"), "Signature", state);
+        void Press(string row, int step) { int n = redrawn; string was = Signed(); arrows[row](step); Runs(); Check(redrawn == n + 1, row + " draws the page again"); Signed(); Draw(state); }
         IDictionary Contacts(string side) => (IDictionary)Get(Call(state, "IntelOf", side), "Contacts");
         object Hostile() => Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "red");
         Check((bool)Get(definition, "fogOfWar"), "the campaign has fog of war");
 
         // What the map shows (WorldSpaceView.cs), before the clock has moved and after.
         var ws0 = R("WorldSpace"); var sent = (IList)New(typeof(List<>).MakeGenericType(R("SpaceCraft")));
-        object Sight(double hours = 0, object chosen = null) { sent.Clear(); object seen = ws0.GetMethod("Sight", All).Invoke(null, new[] { sim, chosen, Now().AddHours(hours), sent }); Runs(); return seen; }
+        object Sight(double hours = 0, object chosen = null, string city = null) { sent.Clear(); object seen = ws0.GetMethod("Sight", All).Invoke(null, new[] { sim, chosen, Now().AddHours(hours), sent, city }); Runs(); return seen; }
         var opened = Now();
         Check(ws0.GetField("day", All).GetValue(null) == null || !ReferenceEquals(Get(ws0.GetField("day", All).GetValue(null), "State"), state), "no passes yet");
         object sight = Sight();
@@ -335,6 +338,25 @@ static class WorldSpaceTests
             salvos.Remove(salvo);
             Check(((ICollection)Get(hot, "Launches")).Count == (hot1 ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile: " + round);
         }
+        // The enemy chosen on the map: at the place of his last report, whatever he has done since, and the order of F11, Orders on a button.
+        object met = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "red" && Contacts("blue").Contains(Get(f, "Id")) && Get(Contacts("blue")[Get(f, "Id")], "Kind").ToString() == "Surface"), lastReport = Contacts("blue")[Get(met, "Id")];
+        object truth = Get(met, "Position"); Set(met, "Position", Call(truth.GetType(), "Offset", truth, 45.0, 300.0));
+        object aim = Get(Sight(0, met), "Target"); Set(met, "Position", truth);
+        Check((string)Get(aim, "Place") == "c:" + Get(met, "Id") && (double)Get(aim, "Lat") == (double)Get(Get(lastReport, "Position"), "Lat") && (double)Get(aim, "Lon") == (double)Get(Get(lastReport, "Position"), "Lon"), "where he was reported, not where he is");
+        Check((string)Get(aim, "Name") == ((bool)Get(lastReport, "Identified") ? (string)Get(lastReport, "Name") : "the contact you chose"), "and by no name we do not know: " + Get(aim, "Name"));
+        foreach (object over in Each(Get(Sight(0, met), "Own"))) Check(eyes.Any(p => ReferenceEquals(Get(p, "Orbit"), Get(over, "Orbit")) && (bool)Call(p, "Covers", (double)Get(aim, "Lat"), (double)Get(aim, "Lon"), 0.0)), "our looks are passes over him");
+        object stranger = Each(Get(state, "TaskForces")).FirstOrDefault(f => (string)Get(f, "SideId") == "red" && !Contacts("blue").Contains(Get(f, "Id")));
+        if (stranger != null) Check(Get(Get(Sight(0, stranger), "Target"), "Place") == null, "nothing of a group we have no report of");
+        Check(Get(Get(Sight(), "Target"), "Place") == null && (string)Get(Get(Sight(), "Target"), "Name") == (string)Get(own1, "Name"), "without one, our looks at his own force");
+        object port = Each(Get(definition, "bases")).First(b => (string)Call(state, "OwnerOf", (string)Get(b, "id")) == "red"), home = Each(Get(definition, "bases")).First(b => (string)Call(state, "OwnerOf", (string)Get(b, "id")) == "blue");
+        Check((string)Get(Get(Sight(0, null, (string)Get(port, "name")), "Target"), "Place") == (string)Get(port, "id") && Get(Get(Sight(0, null, (string)Get(home, "name")), "Target"), "Place") == null, "an enemy's base, and none of ours");
+        var asks = (IList)Get(w, "Asks"); int asked = asks.Count; var turn = ws0.GetMethod("TurnTo", All);
+        Check((bool)Get(aim, "May") && ((string)Get(aim, "Order")).StartsWith("Turn a satellite to it: "), "the button: " + Get(aim, "Order"));
+        string answer = (string)turn.Invoke(null, new[] { sim, aim }); object turned = Get(Sight(0, met), "Target");
+        Check(asks.Count == asked + 1 && answer.StartsWith("A satellite is being turned to the last known place of ") && !(bool)Get(turned, "May") && ((string)Get(turned, "Order")).StartsWith("A satellite is turned to it: pictures at "), "a satellite is turned to him: " + answer + " | " + Get(turned, "Order"));
+        Check(turn.Invoke(null, new[] { sim, aim }) == null && asks.Count == asked + 1, "once, however often it is pressed");
+        asks.RemoveAt(asked);
+
         // A group sent on its way: the map's forecast is where the campaign then brings it, and the enemy's looks are those it told.
         object sail = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && Get(f, "Convoy") == null);
         object from = Get(sail, "Position"); var legs = (IList)Get(sail, "Route"); legs.Clear();
@@ -364,12 +386,12 @@ static class WorldSpaceTests
         // The page.
         Check(Draw(state), "the page is there");
         foreach (string l in lines.Concat(shown.Select(p => p.Key + " < " + p.Value + " >"))) Console.WriteLine("  | " + l);
-        Check(string.Join(",", arrows.Keys) == "Place,Look,Against,Jam,For,Launch,Release,The enemy", "a theatre commander's orders: " + string.Join(",", arrows.Keys));
+        Check(string.Join(",", arrows.Keys) == "Place,Order the look,Against,Jam them,For,Launch,Release,The enemy and our ships", "a theatre commander's orders: " + string.Join(",", arrows.Keys));
         string place = shown["Place"]; Press("Place", 1); Check(shown["Place"] != place, "another place");
         int messages = Told().Count(m => m.StartsWith("The look you asked for") || m.StartsWith("The look at"));
-        Press("Look", 1);
+        Press("Order the look", 1);
         Check(((ICollection)Get(w, "Asks")).Count == 1 && lines.Any(l => l.StartsWith("A satellite is being turned to ")), "a look is ordered");
-        string signed = Signed(); Press("Jam", 1);
+        string signed = Signed(); Press("Jam them", 1);
         Check(((ICollection)Get(w, "Jams")).Count >= 1 && lines.Any(l => l.StartsWith("Jamming the enemy's radar satellites until ")) && Signed() != signed, "jammed");
         var purse = (Dictionary<string, int>)Get(state, "Points"); purse["blue"] = 1000;
         Press("For", 1); Press("Launch", 1);
@@ -377,7 +399,7 @@ static class WorldSpaceTests
         purse["blue"] = 10; Press("Launch", 1); Check(lines.Any(l => l.StartsWith("It costs 150 points")), "and not without");
         Run(5);
         Check(Told().Count(m => m.StartsWith("The look you asked for") || m.StartsWith("The look at")) == messages + 1, "the look brings an answer");
-        Draw(state); Check(!lines.Any(l => l.StartsWith("A satellite is being turned to ") || l.StartsWith("It costs 150 points")), "and the page no longer says that pictures are on their way");
+        Signed(); Draw(state); Check(!lines.Any(l => l.StartsWith("A satellite is being turned to ") || l.StartsWith("It costs 150 points")), "and the page no longer says that pictures are on their way");
         foreach (string m in Told().Where(m => m.StartsWith("The look"))) Console.WriteLine("  > " + m);
 
         // A look at an airfield by night: there is a radar, but only a camera has anything to say of an airfield.
@@ -421,11 +443,11 @@ static class WorldSpaceTests
         Check(TruthOf("blue") == blues, "ours is untouched");
         ((IDictionary)Get(w, "Fleet")).Clear(); Set(w, "Changed", true); Run(1.2);
         Check(Truth() && Told().Any(m => m.EndsWith("satellites see our ships again.")), "and back");
-        Draw(state); Press("The enemy", 1); Check(!Truth() && shown["The enemy"].StartsWith("has to find"), "he can be made to look for us");
+        Draw(state); Press("The enemy and our ships", 1); Check(!Truth() && shown["The enemy and our ships"].StartsWith("has to find"), "he can be made to look for us");
         Run(30); int seenNow = Each(Contacts("red").Values).Count(c => Get(c, "Source") is string s && s.StartsWith("satellite "));
         Console.WriteLine("  hunted: " + seenNow + " of Red's " + Contacts("red").Count + " contacts from his satellites");
         Check(seenNow > 0, "then his satellites give him contacts");
-        Draw(state); Press("The enemy", 1); Check(Truth(), "and back again");
+        Draw(state); Press("The enemy and our ships", 1); Check(Truth(), "and back again");
 
         // Ground stations under attack.
         ((IDictionary)Get(state, "AiSides")).Clear();
@@ -519,7 +541,7 @@ static class WorldSpaceTests
         // A junior commander.
         Set(state, "Mode", Enum.Parse(T("Core.State.CampaignMode"), "Career")); object career = New(T("Core.State.CareerState")); Set(state, "CareerProgress", career);
         Draw(state);
-        Check(string.Join(",", arrows.Keys.Where(k => k != "Place" && k != "Look")) == "The enemy" && lines.Any(l => l.StartsWith("Headquarters orders this.")), "a task force's commander only asks for looks: " + string.Join(",", arrows.Keys));
+        Check(string.Join(",", arrows.Keys.Where(k => k != "Place" && k != "Order the look")) == "The enemy and our ships" && lines.Any(l => l.StartsWith("# Jam enemy satellites") && l.EndsWith("Sector commander")), "a task force's commander only asks for looks: " + string.Join(",", arrows.Keys));
         foreach (string order in new[] { "Jam", "Launch", "Fire" }) Check(((string)Call(R("WorldSpace"), order, state, "blue", S("Radar"))).StartsWith("The order was refused"), "nor behind the page's back");
         Check(((string)Call(R("WorldSpace"), "Blast", state, "blue")).StartsWith("The order was refused"), "nor that");
         Set(career, "Rank", 2); Draw(state); Check(arrows.ContainsKey("Against") && !arrows.ContainsKey("For"), "a sector's may jam");

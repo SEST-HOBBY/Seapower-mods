@@ -29,6 +29,18 @@ so its numbers always match the installed version:
 The Encyclopedia tab lists every one of those units and shows its picture as
 the game draws it.
 
+PRINT A UNIT, OR SAVE IT AS A PDF
+In the Compendium, Print / PDF (or Ctrl+P) puts the unit on show on one page,
+A4 or US Letter: photograph, figures, sensors, weapons and loadouts. Long lists
+are shortened to fit, with a line that says how many are left out. "Loadout on
+the PDF" chooses one loadout to be listed in full.
+
+YOUR LOADOUTS
+Aircraft loadouts you made and ship loadouts you saved in the game are in the
+Your loadouts tab, and can be chosen for the unit's PDF. They come with the
+page when you open the gallery from the game (Ctrl+F1 or the MNO Gallery
+button); the game then writes them to my-loadouts.js in this folder.
+
 IN THE GAME
 The same photographs appear in the game in two places:
 - the encyclopedia: each unit in the Encyclopedia tab shows its photograph,

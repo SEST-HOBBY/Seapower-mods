@@ -21,8 +21,12 @@ namespace Sest.RuntimeFixes;
 //   the map.
 // - DCM's own switch "Satellite passes" (the map's Intel layers) still turns it
 //   all on and off, and it goes where DCM's layer goes.
-// - A small bar at the lower left of the map: what to show, which satellites,
-//   whose, and up to twelve hours ahead. The choices are kept for the next time.
+// - A panel at the lower left of the map: who sees me, what do I see, or all of
+//   it, over a line of the coming twelve hours with every look on it. Click a
+//   look to see it on the map, drag the line to see the satellites at that time.
+//   The choices are kept for the next time.
+// - Beside an enemy chosen on the map, the next looks at him, and a button that
+//   turns a satellite to him: the order of F11, Orders.
 // - Drawn anew when the map or the clock moved, a few paths for the lot. What a
 //   drawing costs is measured, and a slow one is drawn less often.
 // - A fault ends this alone: DCM's lines come back.
@@ -99,7 +103,7 @@ internal static class SpaceView
     private static object layer, sim;
     private static bool mine, hidden;      // this draws and DCM's layer does not; DCM's switch is off or a battle is on
     private static Canvas canvas, areas, lines, words;
-    private static Border bar;
+    private static Border bar, card;
 
     internal static void AfterAttach(object __instance)
     {
@@ -121,7 +125,8 @@ internal static class SpaceView
         notes?.Withdraw(MapCursorRules.Space); notes = null;
         if (canvas != null && VisualTreeHelper.GetParent(canvas) is Panel p) p.Children.Remove(canvas);
         if (bar != null && VisualTreeHelper.GetParent(bar) is Panel q) q.Children.Remove(bar);
-        canvas = null; bar = null;
+        if (card != null && VisualTreeHelper.GetParent(card) is Panel o) o.Children.Remove(card);
+        canvas = null; bar = card = null; dragging = false;
         if (back && was && old != null) layerRevision.SetValue(old, -1);
     }
 
@@ -185,6 +190,7 @@ internal static class SpaceView
     private static void Gone()
     {
         if (bar != null) ToolUi.Show(bar, false);
+        if (card != null) ToolUi.Show(card, false);
         if (picture == null) return;
         picture = null; dirty = true;
         notes?.Refresh();
@@ -235,10 +241,10 @@ internal static class SpaceView
     private static void Look(double now, DateTime at)
     {
         nextSight = now + 1;
-        object session = mirror.GetValue(null, null), chosen = Singleton<CampaignViewModel>.Instance.SelectedGroup;
-        if (chosen != null) chosen = session == null ? null : moverOf.Invoke(session, new[] { chosen });
+        object session = mirror.GetValue(null, null), there = Singleton<CampaignViewModel>.Instance.SelectedGroup, chosen = there == null || session == null ? null : moverOf.Invoke(session, new[] { there });
         var sent = new List<SpaceCraft>();
-        sight = WorldSpace.Sight(sim, chosen, at, sent);
+        sight = WorldSpace.Sight(sim, chosen, at, sent, (there as CampaignCity)?.Name);
+        if (choice.PickOrbit != null && sight != null && choice.PickAt < sight.Now.AddMinutes(-3)) choice.Pick(null); // it is over
         foreach (var c in sent) beams[c.Orbit.Id] = now + BeamSeconds;
         dirty = true;
         Say(at);
@@ -257,7 +263,7 @@ internal static class SpaceView
         var clock = System.Diagnostics.Stopwatch.StartNew();
         view = seen; shownAt = at; dirty = false;
         canvas.Margin = new Thickness(origin.X, origin.Y, 0f, 0f);
-        if (sight == null) { picture = null; Lay(new SpacePicture()); return; }
+        if (sight == null) { picture = null; Lay(new SpacePicture()); Beside(default, false); return; }
         var camera = new SpaceCamera(middle.Latitude, middle.Longitude, m.M11 * EarthMetres, m.M12 * EarthMetres, m.M21 * EarthMetres, m.M22 * EarthMetres, m.OffsetX, m.OffsetY, map.ActualWidth, map.ActualHeight);
         List<double[]> ground = null;
         foreach (var c in sight.Crafts)
@@ -265,8 +271,10 @@ internal static class SpaceView
             bool sends = choice.Hours <= 0 && beams.TryGetValue(c.Orbit.Id, out double until) && until > now;
             c.Beam = sends ? SpaceViewRules.Way(c, sight.Crafts, ground ?? (ground = WorldSpace.Receivers(sim)), at) : null;
         }
-        picture = SpaceViewRules.Draw(camera, at, sight.Crafts, sight.Far, choice, sight.Scene(sight.Coming, o => sight.Crafts.Any(c => c.Ours && ReferenceEquals(c.Orbit, o))));
+        picture = SpaceViewRules.Draw(camera, at, sight.Crafts, sight.Far, choice, sight.Scene);
         Lay(picture);
+        bool up = camera.Project(SpaceVector.At(sight.Target?.Lat ?? 0, sight.Target?.Lon ?? 0), out double tx, out double ty) && tx > 0 && ty > 0 && tx < camera.Width && ty < camera.Height;
+        Beside(new Point((float)tx, (float)ty), up);
         notes?.Refresh();
         cost = clock.Elapsed.TotalSeconds;
         nextDraw = now + Math.Max(0.066, IceMapStyle.ProjectGap(0, cost * 1000));
@@ -278,14 +286,14 @@ internal static class SpaceView
     private static readonly List<Border> labels = new List<Border>();
     private static readonly Dictionary<int, SolidColorBrush> inks = new Dictionary<int, SolidColorBrush>();
     private static int inkVersion = int.MinValue;
-    private static readonly Color[] usual = { Color.FromArgb(255, 110, 200, 255), Color.FromArgb(255, 255, 106, 88), Color.FromArgb(255, 255, 192, 74) };
+    private static readonly Color[] usual = { Color.FromArgb(255, 110, 200, 255), Color.FromArgb(255, 255, 106, 88), Color.FromArgb(255, 255, 192, 74), Color.FromArgb(255, 223, 231, 238) };
 
     // In the colours the player chose for his side and the enemy's.
     private static SolidColorBrush Ink(SpaceInk ink, int alpha)
     {
         int key = (int)ink * 256 + alpha;
         if (inks.TryGetValue(key, out var known)) return known;
-        var c = colourOf == null ? usual[(int)ink] : (Color)colourOf.Invoke(null, new[] { meanings[(int)ink], (object)usual[(int)ink] });
+        var c = colourOf == null || ink == SpaceInk.Plain ? usual[(int)ink] : (Color)colourOf.Invoke(null, new[] { meanings[(int)ink], (object)usual[(int)ink] });
         return inks[key] = new SolidColorBrush(Color.FromArgb((byte)alpha, c.R, c.G, c.B));
     }
 
@@ -320,98 +328,245 @@ internal static class SpaceView
         n = 0;
         foreach (var l in p.Labels)
         {
-            if (labels.Count <= n)
-            {
-                var made = new Border { IsHitTestVisible = false, Background = new SolidColorBrush(Color.FromArgb(190, 16, 20, 24)), CornerRadius = new CornerRadius(2f), Padding = new Thickness(4f, 0f, 4f, 1f), Child = new TextBlock { FontSize = 11f } };
-                labels.Add(made); words.Children.Add(made);
-            }
-            var box = labels[n++]; var text = (TextBlock)box.Child;
-            ToolUi.Set(text, l.Text); text.Foreground = Ink(l.Ink, 240);
+            if (labels.Count <= n) { var made = ToolUi.Parse<Border>(LabelXaml); labels.Add(made); words.Children.Add(made); }
+            var box = labels[n++]; var lines = (StackPanel)box.Child; TextBlock first = (TextBlock)lines.Children[0], second = (TextBlock)lines.Children[1];
+            lines.Orientation = l.Stack ? Orientation.Vertical : Orientation.Horizontal;
+            lines.HorizontalAlignment = l.Stack ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+            first.HorizontalAlignment = second.HorizontalAlignment = l.Stack ? HorizontalAlignment.Center : HorizontalAlignment.Left;
+            second.Margin = new Thickness(l.Stack || l.Rest.Length == 0 ? 0f : 6f, 0f, 0f, 0f);
+            ToolUi.Set(first, l.Head); ToolUi.Set(second, l.Rest); ToolUi.Show(second, l.Rest.Length > 0);
+            // A chip says by its edge whose satellites it is about, a mark by its ring.
+            box.BorderThickness = new Thickness(l.Stack ? 0f : 3f, 0f, 0f, 0f); box.BorderBrush = Ink(l.Ink, 255);
+            box.MinWidth = (float)l.Width; box.Height = (float)l.Height;
             Canvas.SetLeft(box, (float)l.X); Canvas.SetTop(box, (float)l.Y);
             ToolUi.Show(box, true);
         }
         for (; n < labels.Count; n++) ToolUi.Show(labels[n], false);
     }
 
+    internal const string LabelXaml = "<Border" + ToolUi.Ns + " IsHitTestVisible='False' Background='#C0101418' CornerRadius='2' Padding='4,0,5,0'><StackPanel VerticalAlignment='Center'>" +
+        "<TextBlock FontSize='11.5' FontWeight='Bold' Foreground='#F2F5F8' VerticalAlignment='Center'/><TextBlock FontSize='11' Foreground='#B7C2CC' VerticalAlignment='Center'/></StackPanel></Border>";
+
     // ---- Words -------------------------------------------------------------------------------
 
     private static string Under(double x, double y)
     {
         if (!mine || hidden || picture == null || sight == null || !(SpaceViewRules.Nearest(picture, x, y) is SpaceMark m)) return null;
-        return m.Craft != null ? SpaceViewRules.Words(m.Craft, shownAt, sight.Next(m.Craft, shownAt), sight.Force, sight.Delay, sight.Now.AddHours(SpaceViewRules.AheadHours)) : SpaceViewRules.Words(m.Far);
+        return m.Craft != null ? SpaceViewRules.Words(m.Craft, shownAt, sight.Next(m.Craft, shownAt), m.Craft.Ours && sight.Target != null ? sight.Target.Name : sight.Force, sight.Delay, sight.Now.AddHours(SpaceViewRules.AheadHours)) : SpaceViewRules.Words(m.Far);
     }
 
-    private static TextBlock head, body, time;
-    private static StackPanel list;
-    private static Slider ahead;
+    // ---- The panel -----------------------------------------------------------------------------
+
+    private static string ChoiceFile => System.IO.Path.Combine(MnoWindow.Folder, "satellite-view.txt");
+    private static bool read, dragging;
+    private const float Long = 560f, From = 84f, Row = 21f; // the line: its length, where it begins, and the height of a row
+
+    internal const string BarXaml = "<Border" + ToolUi.Ns + " Background='#EB0D1217' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='1' CornerRadius='4' Padding='8,6' HorizontalAlignment='Left' VerticalAlignment='Bottom'><StackPanel>" +
+        "<StackPanel Orientation='Horizontal'><StackPanel Name='Views' Orientation='Horizontal'/><StackPanel Name='More' Orientation='Horizontal' Margin='10,0,0,0'/></StackPanel>" +
+        "<StackPanel Name='Body'><Grid Margin='2,7,0,3' Width='656' HorizontalAlignment='Left'><TextBlock Name='Title' FontSize='12.5' FontWeight='Bold' Foreground='White' TextTrimming='CharacterEllipsis' HorizontalAlignment='Left' VerticalAlignment='Center' MaxWidth='420'/>" +
+        "<StackPanel Orientation='Horizontal' HorizontalAlignment='Right' VerticalAlignment='Center'><TextBlock Name='Time' FontSize='12' Foreground='#B7C2CC' VerticalAlignment='Center'/><StackPanel Name='Back'/></StackPanel></Grid>" +
+        "<Canvas Name='Line' Width='664' Height='80' HorizontalAlignment='Left'><Canvas Name='Under'/><Canvas Name='Marks' IsHitTestVisible='False'/><Border Name='Surface' Background='#01000000'/></Canvas>" +
+        "<TextBlock Name='Note' FontSize='11.5' Foreground='#B7C2CC' Margin='2,2,0,0' Width='656' TextWrapping='Wrap' HorizontalAlignment='Left'/></StackPanel>" +
+        "</StackPanel></Border>";
+    internal const string GapXaml = "<Border" + ToolUi.Ns + " CornerRadius='3' IsHitTestVisible='False'><Border CornerRadius='3' Background='#D0141B21' Padding='6,0,6,1' HorizontalAlignment='Center' VerticalAlignment='Center'><TextBlock FontSize='11.5' FontWeight='Bold'/></Border></Border>";
+
+    private static TextBlock title, time, note;
+    private static StackPanel body;
+    private static Canvas marks;
+    private static Border surface, gap, head;
+    private static Button back;
+    private static SpaceLine line;
+    private static readonly List<Border> ticks = new List<Border>();
+    private static readonly List<TextBlock> hours = new List<TextBlock>();
+    private static Brush silent, dark, pale, grey, amber, white, none, lit; // made with the first panel: not before the game has its interface
+    private static Brush Solid(byte a, byte r, byte g, byte b) => new SolidColorBrush(Color.FromArgb(a, r, g, b));
 
     private static void Say(DateTime at)
     {
         if (bar == null) return;
-        ToolUi.Show(list, sight != null && choice.Looks && choice.Mode != SpaceViewMode.Off);
-        ToolUi.Set(time, SpaceViewRules.Ahead(choice.Hours, at));
+        ToolUi.Show(body, sight != null && choice.Timeline && choice.Mode != SpaceViewMode.Off);
         if (sight == null) return;
-        var words = SpaceViewRules.Panel(sight.Force, sight.Enemy, sight.Own, sight.Now, sight.Knows, sight.Route?.Moves == true);
-        ToolUi.Set(head, words[0]); ToolUi.Set(body, string.Join("\n", words.Skip(1)));
+        line = SpaceViewRules.Timeline(sight.Scene, at, choice, sight.Force, sight.Route?.Moves == true, sight.Knows, sight.Target, sight.Delay);
+        ToolUi.Set(title, line.Title); ToolUi.Set(note, line.Note);
+        int n = 0;
+        foreach (var t in line.Ticks)
+        {
+            if (ticks.Count <= n) { var made = new Border { CornerRadius = new CornerRadius(2f), IsHitTestVisible = false, BorderThickness = new Thickness(1f), Width = 14f, Height = 19f, Child = new Border { Width = 6f, Height = 13f, CornerRadius = new CornerRadius(1.5f), HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center } }; ticks.Add(made); marks.Children.Add(made); }
+            var box = ticks[n++];
+            box.BorderBrush = t.Focus ? white : none; box.Background = t.Focus ? lit : none;
+            ((Border)box.Child).Background = Ink(t.Ours ? SpaceInk.Ours : SpaceInk.Theirs, t.Look.Orbit.Service == SpaceService.Signals ? 150 : 255);
+            Canvas.SetLeft(box, From + (float)t.Share * Long - 7f); Canvas.SetTop(box, t.Row * Row + 1f);
+            ToolUi.Show(box, true);
+        }
+        for (; n < ticks.Count; n++) ToolUi.Show(ticks[n], false);
+        for (int i = 0; i < hours.Count; i++) ToolUi.Set(hours[i], line.Hour(2 * i));
+        ToolUi.Show(gap, line.Gap != null);
+        if (line.Gap != null)
+        {
+            bool ours = choice.Mode == SpaceViewMode.Ours; var words = (TextBlock)((Border)gap.Child).Child;
+            gap.Background = ours ? dark : silent; words.Foreground = ours ? grey : pale; ToolUi.Set(words, line.Gap);
+            // Too short for its words: they stand on the strip all the same, over its middle.
+            double wide = Math.Max(1, (line.GapTo - line.GapFrom) * Long), need = line.Gap.Length * 6.4 + 14, left = From + line.GapFrom * Long;
+            gap.Width = (float)wide; Canvas.SetLeft(gap, (float)left);
+            double over = Math.Max(0, need - wide) / 2, shift = Math.Max(From - (left - over), Math.Min(0, From + Long - (left + wide + over)));
+            ((Border)gap.Child).Margin = new Thickness((float)(-over + shift), 0f, (float)(-over - shift), 0f);
+        }
+        Head(at);
     }
 
-    // ---- The bar -------------------------------------------------------------------------------
+    // The time the map shows, as the mouse moves it.
+    private static void Head(DateTime at)
+    {
+        bool later = choice.Hours > 0;
+        ToolUi.Set(time, (later ? "The map shows " : "Now ") + SpaceViewRules.Clock(at, sight?.Now ?? at)); time.Foreground = later ? amber : grey;
+        ToolUi.Show(back, later);
+        Canvas.SetLeft(head, From + (float)(choice.Hours / SpaceViewChoice.HoursMost) * Long - 1f);
+    }
 
-    private static string ChoiceFile => System.IO.Path.Combine(MnoWindow.Folder, "satellite-view.txt");
-    private static bool read;
+    private static void Press(Point p)
+    {
+        int row = (int)Math.Floor(p.Y / Row);
+        if (line?.Hit(p.X - 8f, row, Long) is SpaceTick t) { choice.Pick(t.Look); dirty = true; nextSight = 0; return; }
+        if (!surface.CaptureMouse()) return;
+        dragging = true;
+        Drag(p);
+    }
 
-    internal const string BarXaml = "<Border" + ToolUi.Ns + " Background='#E0101418' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='1' CornerRadius='3' Padding='6,4' HorizontalAlignment='Left' VerticalAlignment='Bottom'><StackPanel>" +
-        "<StackPanel Name='List' Margin='1,0,1,5' IsHitTestVisible='False'><TextBlock Name='Head' FontSize='12' FontWeight='Bold' Foreground='White'/><TextBlock Name='Body' FontSize='12' Foreground='#CDD4DC'/></StackPanel>" +
-        "<StackPanel Name='Shows' Orientation='Horizontal'/><StackPanel Name='Kinds' Orientation='Horizontal'/>" +
-        "<StackPanel Orientation='Horizontal'><Slider Name='Ahead' Width='150' Minimum='0' Maximum='12' SmallChange='0.25' LargeChange='1' TickFrequency='0.25' IsSnapToTickEnabled='True' IsMoveToPointEnabled='True' Focusable='False' VerticalAlignment='Center' Margin='2,2,8,0'/><TextBlock Name='Time' FontSize='12' Foreground='White' VerticalAlignment='Center'/></StackPanel>" +
-        "</StackPanel></Border>";
+    private static void Drag(Point p)
+    {
+        double to = SpaceLine.Hours(p.X - 8f, Long);
+        choice.Pick(null);
+        if (to == choice.Hours) return;
+        choice.Hours = to; dirty = true;
+        nextSight = Math.Min(nextSight, Clock + 0.1);
+        Head(WorldSpace.SimNow(sim).AddHours(to));
+    }
 
     // Just above the map in the campaign screen's grid: every window and bar lies over it.
     private static void Build()
     {
         if (!(CampaignView.Instance?.Content is Grid screen) || screen.Children.Count == 0) return;
         Read();
-        choice.Hours = 0;
+        choice.Hours = 0; choice.Pick(null); dragging = false; line = null;
+        if (silent == null)
+        {
+            silent = Solid(0x36, 0x63, 0xC9, 0x8A); dark = Solid(0x30, 0xA8, 0xB2, 0xBC); pale = Solid(0xFF, 0x9B, 0xE8, 0xB8); grey = Solid(0xFF, 0xC3, 0xCC, 0xD4);
+            amber = Solid(0xFF, 0xFF, 0xC0, 0x4A); white = Solid(0xFF, 0xFF, 0xFF, 0xFF); none = Solid(0, 0, 0, 0); lit = Solid(0x30, 0xFF, 0xFF, 0xFF);
+        }
         var made = ToolUi.Parse<Border>(BarXaml);
-        head = ToolUi.Find<TextBlock>(made, "Head"); body = ToolUi.Find<TextBlock>(made, "Body"); list = ToolUi.Find<StackPanel>(made, "List"); time = ToolUi.Find<TextBlock>(made, "Time"); ahead = ToolUi.Find<Slider>(made, "Ahead");
-        StackPanel shows = ToolUi.Find<StackPanel>(made, "Shows"), kinds = ToolUi.Find<StackPanel>(made, "Kinds");
-        var modes = new List<ToggleButton>();
+        title = ToolUi.Find<TextBlock>(made, "Title"); time = ToolUi.Find<TextBlock>(made, "Time"); note = ToolUi.Find<TextBlock>(made, "Note"); body = ToolUi.Find<StackPanel>(made, "Body");
+        marks = ToolUi.Find<Canvas>(made, "Marks"); surface = ToolUi.Find<Border>(made, "Surface"); var under = ToolUi.Find<Canvas>(made, "Under");
+        StackPanel views = ToolUi.Find<StackPanel>(made, "Views"), more = ToolUi.Find<StackPanel>(made, "More");
+        void Safe(Action act) { if (stopped || !ReferenceEquals(bar, made)) return; try { act(); } catch (Exception ex) { Stop(ex); } }
+
+        var modes = new List<KeyValuePair<SpaceViewMode, ToggleButton>>();
         void Mode(SpaceViewMode mode, string text, string tip)
         {
-            modes.Add(ToolUi.Toggle(text, tip, choice.Mode == mode, _ =>
+            var b = ToolUi.Toggle(text, tip, choice.Mode == mode, _ => Safe(() =>
             {
-                choice.Mode = mode;
-                for (int i = 0; i < modes.Count; i++) modes[i].IsChecked = i == (int)mode;
+                choice.Mode = mode; choice.Pick(null);
+                foreach (var m in modes) m.Value.IsChecked = m.Key == mode;
+                ToolUi.Show(more, mode != SpaceViewMode.Off);
                 Chosen();
             }));
-            shows.Children.Add(modes[modes.Count - 1]);
+            modes.Add(new KeyValuePair<SpaceViewMode, ToggleButton>(mode, b)); views.Children.Add(b);
         }
+        Mode(SpaceViewMode.Threats, "Threats to me", "The enemy's satellites that come over your forces, and when they see the group you chose on the map.");
+        Mode(SpaceViewMode.Ours, "My coverage", "Our satellites, what they found, and when they see the enemy you chose on the map.");
+        Mode(SpaceViewMode.All, "All", "Both sides' satellites with their orbits.");
         Mode(SpaceViewMode.Off, "Off", "No satellites on the map.");
-        Mode(SpaceViewMode.Threats, "Threats only", "Only the enemy's satellites that look at your forces within " + SpaceViewRules.SoonMinutes.ToString("0") + " minutes.");
-        Mode(SpaceViewMode.All, "All satellites", "Both sides' satellites. Those that do not come over your forces soon are faint.");
-        shows.Children.Add(ToolUi.Toggle("Next looks", "The list of the next looks at the group you chose on the map, along its planned route.", choice.Looks, v => { choice.Looks = v; Chosen(); }));
-        shows.Children.Add(ToolUi.Toggle("Passes", "The strips on the map that the next satellites will see, with the time they come over the group you chose, where its route takes it by then: a small ring shows the place.", choice.Passes, v => { choice.Passes = v; Chosen(); }));
-        shows.Children.Add(ToolUi.Toggle("Ships", "Brackets round the ships our satellites found, and round the places where the enemy's satellites saw those you command. They stay where the look was and fade for six hours. The nearest have words.", choice.Ships, v => { choice.Ships = v; Chosen(); }));
-        void Kind(string text, string tip, bool now, Action<bool> set) => kinds.Children.Add(ToolUi.Toggle(text, tip, now, v => { set(v); Chosen(); }));
-        Kind("Cameras", "Camera satellites (diamonds), the lowest. They need daylight and a clear sky.", choice.Camera, v => choice.Camera = v);
-        Kind("Radar", "Radar satellites (squares). They look to both sides, by day and night and through cloud.", choice.Radar, v => choice.Radar = v);
-        Kind("Signals", "Signals satellites (dots). They find only who radiates.", choice.Signals, v => choice.Signals = v);
-        Kind("Ours", "Our satellites.", choice.Ours, v => choice.Ours = v);
-        Kind("Enemy", "The enemy's satellites.", choice.Theirs, v => choice.Theirs = v);
-        ahead.ToolTip = "Where the satellites will be, up to twelve hours from now. The campaign's clock does not move.";
-        ahead.ValueChanged += (s, e) =>
+        void More(string text, string tip, bool now, Action<bool> set) => more.Children.Add(ToolUi.Toggle(text, tip, now, v => Safe(() => { set(v); Chosen(); })));
+        More("Timeline", "The looks of the coming twelve hours. Click a mark to see that look on the map; drag along the line to see the satellites at that time.", choice.Timeline, v => { choice.Timeline = v; if (!v) { choice.Hours = 0; choice.Pick(null); } });
+        More("Strip", "The strip of sea the next satellite will see, or the one you clicked on the timeline.", choice.Strip, v => choice.Strip = v);
+        More("Ships", "Rings round the ships our satellites found, and round the places where the enemy's saw yours. They stay where the look was and empty in six hours.", choice.Ships, v => choice.Ships = v);
+        ToolUi.Show(more, choice.Mode != SpaceViewMode.Off);
+
+        ticks.Clear(); hours.Clear();
+        gap = ToolUi.Parse<Border>(GapXaml); gap.Height = 3 * Row; under.Children.Add(gap); Canvas.SetTop(gap, 0f);
+        string[] kinds = { "Radar", "Camera", "Signals" }, tips = { "Radar satellites look to both sides, by day and night and through cloud.", "Camera satellites fly lowest. They need daylight and a clear sky.", "Signals satellites find only who radiates." };
+        for (int i = 0; i < 3; i++)
         {
-            choice.Hours = Math.Max(0, Math.Min(SpaceViewChoice.HoursMost, Math.Round(ahead.Value * 4) / 4));
-            dirty = true;
-            nextSight = Math.Min(nextSight, Clock + 0.1);
-        };
+            var kind = SpaceViewRules.Rows[i]; float y = i * Row;
+            var rule = new Border { Width = Long, Height = 1f, Background = lit, IsHitTestVisible = false }; under.Children.Add(rule); Canvas.SetLeft(rule, From); Canvas.SetTop(rule, y + 10f);
+            // The symbol it has on the map.
+            var symbol = new SpacePicture(); SpaceViewRules.Symbol(symbol, kind, SpaceInk.Plain, 1, 10, y + 10.5, 1, 0, 0.55);
+            foreach (var a in symbol.Areas) under.Children.Add(new Noesis.Path { IsHitTestVisible = false, Fill = Ink(SpaceInk.Plain, a.Alpha), Data = Shape(a.Rings, true) });
+            foreach (var l in symbol.Strokes) under.Children.Add(new Noesis.Path { IsHitTestVisible = false, Stroke = Ink(SpaceInk.Plain, l.Alpha), StrokeThickness = 1f, Data = Shape(l.Lines, false) });
+            var b = ToolUi.Toggle(kinds[i], tips[i] + " Click to take them off the map or put them back.", choice.Shows(kind), v => Safe(() => { choice.Show(kind, v); Chosen(); }));
+            b.Width = 54f; b.Height = 19f; b.Padding = new Thickness(2f, 0f, 2f, 0f); b.Margin = new Thickness(0f); under.Children.Add(b); Canvas.SetLeft(b, 21f); Canvas.SetTop(b, y + 1f);
+        }
+        for (int i = 0; i <= 6; i++)
+        {
+            var t = new TextBlock { FontSize = 11f, Foreground = grey, Width = 40f, TextAlignment = TextAlignment.Center, IsHitTestVisible = false }; hours.Add(t); under.Children.Add(t);
+            Canvas.SetLeft(t, From + i * Long / 6f - 20f); Canvas.SetTop(t, 3 * Row + 2f);
+        }
+        head = new Border { Width = 2f, Height = 3 * Row + 1f, Background = amber, IsHitTestVisible = false }; marks.Children.Add(head); Canvas.SetLeft(head, From - 1f);
+        // Eight more at each end, for the hand.
+        surface.Width = Long + 16f; surface.Height = 80f; Canvas.SetLeft(surface, From - 8f);
+        surface.ToolTip = "Click a mark to see that look on the map. Drag along the line to see where the satellites will be; the campaign's clock does not move.";
+        var mine = surface;
+        surface.MouseLeftButtonDown += (s, e) => Safe(() => { Press(e.GetPosition(mine)); e.Handled = true; });
+        surface.MouseMove += (s, e) => Safe(() => { if (dragging) Drag(e.GetPosition(mine)); });
+        surface.MouseLeftButtonUp += (s, e) => Safe(() => { if (!dragging) return; dragging = false; mine.ReleaseMouseCapture(); e.Handled = true; });
+        surface.LostMouseCapture += (s, e) => Safe(() => dragging = false);
+        back = ToolUi.Button("Back to now", "The map shows the campaign's own time again.", () => Safe(() => { choice.Hours = 0; choice.Pick(null); Head(WorldSpace.SimNow(sim)); dirty = true; nextSight = 0; }));
+        back.Margin = new Thickness(8f, 0f, 0f, 0f); ToolUi.Find<StackPanel>(made, "Back").Children.Add(back);
+
         float size = (float)(double)scale.GetValue(null, null);
         made.LayoutTransform = new ScaleTransform(size, size);
         made.Margin = new Thickness(64f * size, 0f, 0f, 60f * size);
+        Over(screen, made);
+        bar = made;
+        card = Carded(screen, size);
+        nextSight = 0;
+    }
+
+    private static void Over(Grid screen, Border made)
+    {
         Grid.SetRowSpan(made, Math.Max(1, screen.RowDefinitions.Count)); Grid.SetColumnSpan(made, Math.Max(1, screen.ColumnDefinitions.Count));
         screen.Children.Insert(1, made);
-        bar = made;
-        nextSight = 0;
+    }
+
+    // ---- The card beside an enemy --------------------------------------------------------------
+
+    internal const string CardXaml = "<Border" + ToolUi.Ns + " Background='#EB0D1217' BorderBrush='{DynamicResource Brush.Border.Normal}' BorderThickness='1' CornerRadius='4' Padding='10,7' HorizontalAlignment='Left' VerticalAlignment='Top' Visibility='Collapsed'><StackPanel>" +
+        "<TextBlock Name='Who' FontSize='12.5' FontWeight='Bold' Foreground='White' Margin='0,0,0,4' MaxWidth='290' TextTrimming='CharacterEllipsis' HorizontalAlignment='Left'/>" +
+        "<StackPanel Orientation='Horizontal' Margin='0,0,0,6'><TextBlock Name='When' FontSize='12' FontWeight='Bold'/><TextBlock Name='By' FontSize='12' Foreground='#B7C2CC' Margin='16,0,0,0'/></StackPanel>" +
+        "<StackPanel Name='Order'/></StackPanel></Border>";
+    private static TextBlock who, when, by;
+    private static Button order;
+    private static float cardSize;
+
+    private static Border Carded(Grid screen, float size)
+    {
+        var made = ToolUi.Parse<Border>(CardXaml);
+        who = ToolUi.Find<TextBlock>(made, "Who"); when = ToolUi.Find<TextBlock>(made, "When"); by = ToolUi.Find<TextBlock>(made, "By");
+        order = ToolUi.Button("", "As on F11, Orders: each look you ask for counts against those your rank has in a day.", () =>
+        {
+            if (stopped || !ReferenceEquals(card, made) || !(sight?.Target is SpaceTarget t) || t.Place == null || !t.May) return;
+            try { WorldSpace.TurnTo(sim, t); dirty = true; nextSight = 0; } catch (Exception ex) { Stop(ex); }
+        });
+        order.Height = 24f; order.Margin = new Thickness(0f); ToolUi.Find<StackPanel>(made, "Order").Children.Add(order);
+        made.LayoutTransform = new ScaleTransform(size, size); cardSize = size;
+        Over(screen, made);
+        return made;
+    }
+
+    // at: on the map. Left of the enemy where there is room, else right of him.
+    private static void Beside(Point at, bool seen)
+    {
+        if (card == null) return;
+        var target = sight?.Target;
+        bool on = seen && target?.Place != null && choice.Mode == SpaceViewMode.Ours;
+        ToolUi.Show(card, on);
+        if (!on) return;
+        var lines = SpaceViewRules.Card(sight.Scene, target, sight.Delay);
+        ToolUi.Set(who, "Satellites over " + target.Name); ToolUi.Set(when, string.Join("\n", lines.Select(l => l[0]))); ToolUi.Set(by, string.Join("\n", lines.Select(l => l[1])));
+        when.Foreground = Ink(SpaceInk.Ours, 255);
+        ToolUi.Set(order, target.Order); if (order.IsEnabled != target.May) order.IsEnabled = target.May;
+        var screen = (UIElement)VisualTreeHelper.GetParent(card); var p = Map.TranslatePoint(at, screen);
+        float wide = card.ActualWidth > 0 ? card.ActualWidth * cardSize : 300f * cardSize, x = p.X - wide - 54f * cardSize;
+        card.Margin = new Thickness(x > 70f * cardSize ? x : p.X + 54f * cardSize, Math.Max(60f * cardSize, p.Y + 8f), 0f, 0f);
     }
 
     private static void Chosen()

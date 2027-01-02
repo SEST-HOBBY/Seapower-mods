@@ -94,7 +94,8 @@ New-Item -ItemType Directory -Force -Path $generated | Out-Null
 # Match Unity's actual Mono profile, as build.py does.
 $names = 'mscorlib.dll', 'netstandard.dll', 'System.dll', 'System.Core.dll', 'System.Xml.dll', 'System.Numerics.dll',
     'Seapower-Scripts.dll', 'Noesis.NoesisGUI.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
-    'UnityEngine.IMGUIModule.dll', 'UnityEngine.InputLegacyModule.dll', 'UnityEngine.ParticleSystemModule.dll'
+    'UnityEngine.IMGUIModule.dll', 'UnityEngine.InputLegacyModule.dll', 'UnityEngine.ParticleSystemModule.dll',
+    'Unity.Entities.dll', 'Unity.Collections.dll', 'Unity.Mathematics.dll'
 $references = @($names | ForEach-Object { J $managed $_ })
 $references += (J $core '0Harmony.dll'), (J $core 'BepInEx.dll'), (J $core 'Mono.Cecil.dll'), $preloader
 

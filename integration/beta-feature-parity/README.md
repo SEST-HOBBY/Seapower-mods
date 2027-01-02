@@ -118,7 +118,7 @@ who renumbers a hull's systems still needs a rebuild.
   `WorldStartChart` keeps the base names on DCM's start chart from printing
   over each other (DCM frames all of a navy's starts on one chart and labels
   the 8 nearest bases with no overlap check). `WorldRestation` adds *Fly Out*
-  beside Economy: a task force or air base commander takes over a group or
+  under Fleet: a task force or air base commander takes over a group or
   field already in another start zone through DCM's own
   `Promotions.Relieve(..., demote: false)`, with the relief post replaced for
   that one call; the ships left behind keep their commander.
@@ -915,6 +915,12 @@ by reference after it has taken the aircraft from its squadron.
 `LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
 (`tests/LoadoutFlexTests.cs`).
 
+**Own loadouts in the gallery** (`GallerySheet.cs`, `GallerySheetRules.cs`). Each time the gallery is
+opened from the game, the own aircraft loadouts and saved ship loadouts are written beside its page as
+`Gallery/my-loadouts.js`, which the page lists in "Your loadouts" and prints on a unit's one-page sheet.
+The file is the player's and is never part of a release: build an upload from the repository, not from an
+installed copy of the item. Tested by `tests/GallerySheetTests.cs`; not run in the game yet.
+
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
 file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the
@@ -983,7 +989,7 @@ own reason.
 
 A running score for Blue and Red in Global Command Operations, with GCO's own
 sides or the player's, and an opinion of the war for every neutral country.
-F11, Overview, shows both. All values are constants at the top of
+F11, Campaign, shows both. All values are constants at the top of
 `CampaignScoreRules.cs`; a save keeps what happened, never points, so a changed
 value also applies to games under way.
 
@@ -1160,8 +1166,8 @@ come from submarines."
   unit each. France and Britain have theirs aboard submarines only.
 - Same lock, release, costs, damage and answer as above. A site counts for the
   side its country fights on at that moment; a neutral country's is out of it.
-- **F11, Nuclear** shows both locks and each site, and gives the order: from,
-  country, target, missiles, launch. Launch takes two presses. In a Career the
+- **F11, Orders, Nuclear missiles** shows both locks and each site, and gives the order: from,
+  target, missiles, launch. Launch takes two presses. In a Career the
   missile forces are the player's from the rank that may order the first use.
 - An AI side fires from a submarine on the map first, then from ashore, then
   from a submarine that is not on the map.
@@ -1183,14 +1189,14 @@ make sense to be able to initiate", "attacking strategic sites, such as these. t
 negate opponents ability to utilise", and that strikes settled by the campaign
 should use what was built for strikes on airfields.
 
-- **Rank.** In a Career, F11, Nuclear has a Release row from DCM's rank 4 on, the
+- **Rank.** In a Career, the order on F11, Orders has a Release row from DCM's rank 4 on, the
   one that commands the whole theatre. Two presses; it releases our side only and
   cannot be taken back. A message tells of it when the rank is reached. Release
   itself costs nothing: the costs come with the first strike, as before.
   `NuclearFirstUseRank` sets the rank (0 to 5), 9 = never. As Theatre Commander
   the lock stays as the owner chose it on 26 Dec: locked until the war escalates.
 - **Sites as targets.** Each site stands in the ship's, submarine's and aircraft's
-  strike menus beside the bases, and in the target list of F11, Nuclear. DCM
+  strike menus beside the bases, and in the target list of F11, Orders. DCM
   strikes it as one of its Admiralty's land sites: flight time, air defences,
   release point, fighters met on the way and report are DCM's. The site's order
   has a number below zero (`MissileSite.Order`, never change one) and is in no list.
@@ -1220,7 +1226,7 @@ its own that carry a conventional round's name. In GCO they now follow them.
 
 | What | Rule |
 |---|---|
-| Lock | `Nuclear.Refusal`, which its windows, AI and battles ask before a launch, says "Nuclear weapons are locked (F11, Nuclear)" until the side is released |
+| Lock | `Nuclear.Refusal`, which its windows, AI and battles ask before a launch, says "Nuclear weapons are locked (F11, Orders)" until the side is released |
 | The add-on's AI | Never fires nuclear missiles on its own account. MNO decides when an AI side strikes, and its strikes may come from these silos: after submarines on the map and MNO's own sites, before a submarine that is not on the map |
 | Release | A side that is losing is released if a silo is all it has; the rank that may order the first use counts it too |
 | Costs, answer | As above, each missile that arrives, shot down or not. One with several warheads is one use, counted with its first warhead. One fired in a battle counts when it goes off |
@@ -1228,7 +1234,7 @@ its own that carry a conventional round's name. In GCO they now follow them.
 | A base in the blast | Devastated as above. DCM's SAM sites no longer shoot the missile down after it has gone off: the add-on's own missile defence came before |
 | Left to the add-on | Building, uranium, reach, blast, cities, fallout, missile defence, its escalation, and conventional missiles |
 
-- The player fires from the add-on's own windows. F11, Nuclear has a line on it.
+- The player fires from the add-on's own windows. F11, Orders has a line on it.
 - The add-on's window before a launch still names its own price for the attacker.
 - Its escalation meter reads MNO's 60 for the first use as a heavy blow, so a
   first strike brings "Total war" there.
@@ -1327,44 +1333,51 @@ finds ships.
   cannot be tilted: straight above its middle, height does not show.
 - **Shells**, in Earth radii, in the real order but not to scale: cameras 1.05, radar
   1.08, signals 1.115, Russia's long warning orbits 1.15 to 1.32, far satellites 1.40.
-- **Drawn:** a mark for each satellite, 72 degrees of fading tail, 48 of dashes ahead,
-  and the ground it sees now, as wide as the swath that finds ships. Groups that look
-  at the player's forces within 90 minutes are strong, the others faint. A camera over
-  night or heavy cloud has a broken edge. An enemy signals group brightens over a force
-  of ours that radiates. An amber ring means pictures are on their way; when they
-  arrive, the way to a working ground station shows for three seconds.
-- **The coming passes** (the owner, 1 Jan 2027: "passes should be shown on the map"): the
-  strips the next three enemy looks and our next one will see, with the time over the
-  chosen group. The next of each side is filled, the later ones are outlines. They are
-  the looks of the panel, so of `day.Passes`. They are worked out for where the group is
-  when each pass ends, along its planned route at its present speed on the map (DCM moves
-  ships at three times their own speed), with stops and the wait in port (`SpaceRoute`).
-  A small ring shows that place when it is 20 nm or more away. New orders, or a stop that
-  takes longer than an hour, change the list.
-- **Ships** ("the ship should show for some satellites"): blue brackets round a group
-  whose last report is a satellite's (contact source, place, time and count as they
-  stand), with the ships for a camera or radar and only "radiates" for a listener. Red
-  brackets round a group the player commands that an enemy pass saw, written where the pass is flown
-  (`WorldSpace.Flown`). Both stay at the place of the look and fade; neither follows the
-  ships. Six hours each, and the red ones are not in the save. A campaign
-  has fifty of them, so the ten nearest to the chosen group have words.
-- **Launches:** all a warning satellite shows. An amber mark where a ballistic missile of
-  the campaign was launched, for 45 minutes: told by how high its file lets it climb
-  (`MaxLoftAlt`) and its speed (`SpaceLaunch.Ballistic`), so no cruise missile, nuclear or
-  not, and no Zircon, Kh-22 or HARM, which are as fast. The enemy's only while warning satellites of ours
-  work; ground radars alone do not show it.
+- **One question at a time** (the owner, 2 Jan 2027: "some modernization / revamp", and
+  his choice of the full one). Three views in place of eleven switches: *Threats to me*,
+  *My coverage* and *All*. In the first two the map has one look (`SpaceViewRules.Focus`):
+  the next from the time the map shows, or the one clicked on the timeline. *All* has every
+  orbit and a strip only for a clicked look.
+- **The timeline** (`SpaceViewRules.Timeline`): twelve hours, a row each for radar, camera
+  and signals, a mark for each look of `day.Passes` at the chosen group. Shaded: the longest
+  time without a radar or camera over it, whatever rows the player took off. Dragging along it
+  moves the time the map shows; the campaign's clock stays. Clouds, and who radiates, are
+  not shown for later times.
+- **The looks** are worked out for where the group is when each pass ends, along its
+  planned route at its present speed on the map (DCM moves ships at three times their own
+  speed), with stops and the wait in port (`SpaceRoute`). A ring "You are here at" shows that
+  place when it is 20 nm or more away.
+- **The strip** is as wide as the swath that finds ships. Its soft ends are ten shapes one
+  over the other, each in a layer of its own: one shape does not get darker where it overlaps.
+- **The satellites:** a symbol for a group, turned the way it flies: a long antenna across
+  for radar, a tube with two wings for a camera, a cross for signals; hollow over night or
+  heavy cloud. "Hears your radars" stands at an enemy listener over a force of ours that
+  radiates. An amber ring means pictures are on their way; when they arrive, the way to a
+  working ground station shows for three seconds.
+- **Ships:** a ring that empties in six hours, with what was seen, by which satellites and how
+  long ago. Blue round a group whose last report is a satellite's (contact source, place, time
+  and count as they stand), only "radar heard" for a listener. Red where an enemy pass saw a
+  group the player commands, written where the pass is flown (`WorldSpace.Flown`). Both stay at the
+  place of the look; the red ones are not in the save. The ten nearest have words.
+- **An enemy chosen on the map** (`WorldSpace.TargetOf`): our looks are then at him, at the
+  place of his last report and by the name the player knows, never where he really is. A card
+  beside him has the next three with the time the pictures arrive, says when he is too far off for
+  the player's rank, and has a button that turns a satellite to him: `WorldSpace.AskFor`, the
+  order and the daily number of F11, Orders. Ships and bases; not aircraft or submarines.
+- **Launches:** all a warning satellite shows, and the only time those satellites are drawn.
+  An amber mark where a ballistic missile of the campaign was launched, for 45 minutes: told
+  by how high its file lets it climb (`MaxLoftAlt`) and its speed (`SpaceLaunch.Ballistic`), so
+  no cruise missile, nuclear or not, and no Zircon, Kh-22 or HARM, which are as fast. The
+  enemy's only while warning satellites of ours work; ground radars alone do not show it. The
+  rules have a number for these satellites and no place: where they stand is a picture.
 - **When hiding changes nothing:** unless the campaign has "The enemy has to find our
   ships", or is blinded, it knows where they are. The panel says so, or that a look gives
-  him the place, and where the switch is (F11, Space).
-- **Not drawn as finding ships:** the far satellites. The rules have a number for them
-  and no place, and the words under the cursor say so.
-- **The bar** at the lower left: off, threats only or all; cameras, radar, signals;
-  ours, enemy; the next looks at the chosen group; up to twelve hours ahead. Clouds,
-  and who radiates, are not shown for later times. Choices are in
-  `SEST/satellite-view.txt`.
-- **Cost.** A few dozen paths for everything, drawn anew only when the map or the clock
-  moved, less often when a drawing is slow. About 2 ms to work out in the tests; not
-  measured in the game.
+  him the place, and where it is chosen (F11, Campaign).
+- **Choices** are in `SEST/satellite-view.txt`. Of the first view's file only "off" and that
+  DCM's switch was turned on once are taken over.
+- **Cost.** About thirty paths for everything, drawn anew only when the map or the clock
+  moved, less often when a drawing is slow. Under 1 ms to work out in the preview (the
+  first view: 2 ms); not measured in the game.
 - Off: `SpaceView=0`; a fault brings DCM's tracks back. Tests: `tests/SpaceViewTests.cs`
   (against the game's own projection) and `tests/WorldSpaceTests.cs`;
   `tests/SpaceViewPreview.cs` makes a picture without the game.
@@ -1395,7 +1408,7 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
   at DCM's own pace, its report and messages come as they do there.
 - **In line with the satellites.** The board says how well each side's satellites see
   the sea and whether the enemy knows where our ships are, and orders a satellite look
-  at a coming fight, out of the same looks a day by rank as F11, Space. In a calm
+  at a coming fight, out of the same looks a day by rank as F11, Orders. In a calm
   campaign what satellites find goes into the morning summary instead of messages of
   its own. With `WorldSpace=0` the board has none of this.
 - **Battles.** In "Compact" campaigns about 15 ships and aircraft a side join, one
@@ -1409,6 +1422,42 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
   is settled is a forecast, not a promise.
 - Off: `WorldCalm=0`, `WorldBattleShapes=0`; `WorldCalmChosen=1` has the first page
   say "Calm". Tested in DCM's own simulation (`tests/WorldCalmTests.cs`), not in the game.
+
+## The F11 window of the GCO map (`runtime/WorldOperations.cs`, `runtime/PageBoard.cs`, `runtime/PageChoice.cs`, `runtime/PageOrders.cs`, `runtime/WorldRules.cs`)
+
+The owner, 2 January 2027: "The F11 menu, I feel, should be refined and also maybe limited in terms
+of what you can do and change, but I do like it in its depth", and then the choice "New layout,
+settings locked". Nine pages became five, and nothing that was told is gone but two lines: the list
+of other mods in use, and "Orders on both sides", which counted what the enemy builds.
+
+| Page | What is on it |
+|---|---|
+| Situation (F11 opens here) | What needs the player, his fights and action zones, Admiralty tasks, his orders under way, who can see whom |
+| Forces | Ships, aircraft ashore, troops, and the fronts of the land war |
+| Orders | One line for each order he can give; opened, it has the page to itself. Those above his rank stand under "Not yours yet" with whose they are |
+| Costs | The cost board, unchanged |
+| Campaign | Progress, score, ribbons, the campaign's rules, how he likes to play |
+
+- **The window is called War Room** and has a row of that name in the map's left bar, over Victory
+  (`WarRoomButton.cs`; it was the small box "Combat Costs" under Economy). It opens and closes the
+  window as F11 does and is lit while the window is open. Fly Out (`WorldRestation.cs`) is a row
+  under Fleet. Both are made by `CampaignBarRow.cs`, which takes the whole look from DCM's own
+  Economy row, so there is no copy of its styles here; on a bar without such rows they are the
+  small boxes they were. F11 in a battle keeps its name, combat costs.
+- **A line with something to choose** is a `PageChoice`: names side by side, a list with a line to
+  type in from nine names on, buttons, or a value with a lock. A name that cannot be had now is grey
+  and the window's last line says why. A list that is open is not redrawn under the mouse.
+- **The eight settings that change the war** (five of the action zones, whether the enemy has to find
+  our ships, how often he and our other commanders send troops) are free for the first 72 hours of
+  campaign time and then fixed (`WorldRules`). The hours begin with the clock's first step, in a new
+  campaign and in one begun before this. The player is told then, and again 12 hours before the end,
+  which also stops a "Forward a day" or "a week". "Fix them now" does it at once. The date is kept
+  with the score; a save without it has its three days to come. `WorldRulesFixed=0` leaves all free.
+- **Comfort stays free:** pace, size of battles, who fights the battles for a place, roads on the map.
+- **Another plugin's part** (MNO Ground War) joins through `WorldOperations.Page`.
+- F11 in a battle has not changed.
+
+Tests read the pages without a window (`tests/PageView.cs`).
 
 ## Action zones in GCO (`runtime/ZoneRules.cs`, `runtime/WorldZones.cs`)
 
@@ -1493,6 +1542,23 @@ when a week is cut short: the next one sends it back to its task.
 
 - Off: `WorldWeek=0`; it needs `WorldSkip` and `WorldScore`. Tested in DCM's own simulation, not in the game.
 
+## Time compression (`runtime/WarpSteps.cs`, `runtime/ContactClasses.cs`, `runtime/WorldPlanning.cs`)
+
+Owner, 2 January 2027: "Smooth the gameplay through high time warp". Three switches in
+`sest_runtime.ini`, each 1 by default and 0 for the way it was.
+
+| Switch | Where | What it does |
+|---|---|---|
+| `WarpSteps` | Battles, 4x to 10x | The game makes ten steps a frame at 10x however slow the frame is. Under 30 frames a second it now makes five of double length (three at 5x), one more at a time once there is room. No step is longer than the game's own at 20x. Above 10x nothing changes. |
+| `ContactClasses` | Battles, every speed | Once a second the game compares each new detection with all unit classes (about 4,000 here). The answer is worked out once for each signature and is the same. |
+| `WorldPlanning` | GCO's fast-forward | Each half hour of campaign time the computer's side looks for group patterns (`groupTemplates`), which GCO does not have, by counting its whole fleet about two hundred times. That search is left out in a campaign without patterns. It stands down when Dynamic Campaign Mod's `Cast.Decide` is another one than was read. |
+
+- `WarpTests` compares the classes with the game's own rule; `WorldCalmTests ... Planning` runs the same
+  war with and without the search and compares the saved games letter by letter.
+- Not seen in the game. Play test: `docs/playtests/time-warp-20270102.md`.
+- Not MNO's, and left alone: sensors, the computer's tactics and flight in the game; Dynamic Campaign
+  Mod's 50 ms of simulation a frame while it fast-forwards, and the rest of its planning round.
+
 ## Ground missions of GCO (`integration/ground-war`)
 
 A plugin of its own, `MNO.GroundWar.dll`, with its own README. It uses this
@@ -1521,7 +1587,7 @@ MNO adds what neither DCM nor Expanded Ground Forces does, beside both:
 - **American divisions embark at home.** DCM ships from a nation's first main
   base by name, for the US Bahrain. Fronts between 100 W and 70 E are served from
   Norfolk, the others from Puget Sound, or the other one when the first is lost.
-- **F11, Land war.** For each front fought: who attacks, the ground, own supply
+- **F11, Forces.** For each front fought: who attacks, the ground, own supply
   and what brings it, bases in danger, and what ships and aircraft can do about
   it; then the next free division, the reinforcements with their dates and the
   divisions at sea. Of the enemy it tells what DCM's Fronts window tells in the

@@ -64,9 +64,10 @@ restore the default single-entry layout when the mod receives an update.
 
 UI AND COSTS
 Native campaign credits remain separate from estimated USD combat prices.
-Under Keel on Sea Power 0.9.3 Build 261216, use F11 World Operations
-for Overview, Forces, Combat Costs and Service. Combat Costs uses recorded
-manual engagements in the loaded save. Service keeps ribbon progress per
+Under Keel on Sea Power 0.9.3 Build 261216, use the War Room
+(F11, or its row in the map's left bar) for Situation, Forces, Orders, Costs
+and Campaign. Costs uses recorded manual engagements in the loaded save.
+Campaign keeps ribbon progress per
 playthrough: every save of one campaign start shares it, and a new start
 begins a new record.
 Native completion ribbons for the five authored campaigns use Service Record.

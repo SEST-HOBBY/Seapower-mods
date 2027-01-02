@@ -39,7 +39,7 @@ internal static partial class WorldGround
     private static void OpenGates(Assembly a)
     {
         WorldPace.Round = Around;
-        Api.Log("GCO straits, canals and satellite stations: " + gates.Value.Count + " waters give their shore's holder something (F11, Ground)");
+        Api.Log("GCO straits, canals and satellite stations: " + gates.Value.Count + " waters give their shore's holder something (F11, Orders)");
     }
 
     // Days a division's transports lose because the enemy stands at a canal on their way; why, in words.

@@ -31,7 +31,7 @@ namespace Sest.RuntimeFixes;
 internal static class BuilderNuclear
 {
     private const string HarmonyId = "io.github.sest-hobby.builder-nuclear";
-    internal const string Locked = "Nuclear weapons are locked (F11, Nuclear)";
+    internal const string Locked = "Nuclear weapons are locked (F11, Orders)";
     internal static bool Wanted = true; // WorldBuilderNuclear in sest_runtime.ini
     private static bool tried, on, stopped;
     private static int asking; // inside MNO's own question or launch: the lock does not answer
