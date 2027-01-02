@@ -1,0 +1,2476 @@
+{
+ "_comment": "The battalion of each nation's army, and of its marines where it has them: what stands ashore in a battle of Global Command Operations and what a landing ship puts ashore. Four vehicles a battalion, and one of 'support' for every second battalion, as in Dynamic Campaign Mod. claims: what a unit stands for where ../../land-warfare/forces.json does not already say it for that nation; basis, page, find and checked mean what they mean there. data/battalions.py checks this file, looks its claims up and writes pack/battalions.tsv.",
+ "format": "mno-ground-battalions/1",
+ "nations": {
+  "US": {
+   "garrison": {
+    "name": "US Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "US Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_car_hmmwv_tow",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Australia": {
+   "garrison": {
+    "name": "Australian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m1a1hc",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Japan": {
+   "garrison": {
+    "name": "JGSDF battalion",
+    "vehicles": [
+     {
+      "unit": "jsdf_apc_type73",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "jsdf_mbt_type74",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "brd_spaa_gepard1a2",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "JGSDF amphibious battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "France": {
+   "garrison": {
+    "name": "French Army battalion",
+    "vehicles": [
+     {
+      "unit": "fr_ifv_vbci",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "fr_mbt_leclerc",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "French Marine Troops battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_griffon",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_afv_jaguar",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Italy": {
+   "garrison": {
+    "name": "Italian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "it_spaa_sidam_25",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "San Marco battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "it_spaa_sidam_25",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "UK": {
+   "garrison": {
+    "name": "British Army battalion",
+    "vehicles": [
+     {
+      "unit": "uk_ifv_fv510",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "uk_mbt_fv4030_4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Royal Marines commando",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Norway": {
+   "garrison": {
+    "name": "Norwegian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Spain": {
+   "garrison": {
+    "name": "Spanish Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Spanish Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_car_hmmwv_tow",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Germany": {
+   "garrison": {
+    "name": "German Army battalion",
+    "vehicles": [
+     {
+      "unit": "brd_ifv_marder_1a3",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "brd_spaa_gepard1a2",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Netherlands": {
+   "garrison": {
+    "name": "Netherlands Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "brd_spaa_gepard1a2",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Netherlands Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Greece": {
+   "garrison": {
+    "name": "Hellenic Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Poland": {
+   "garrison": {
+    "name": "Polish Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-1",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "ko_mbt_k2",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Turkey": {
+   "garrison": {
+    "name": "Turkish Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Turkish amphibious battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m60",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Sweden": {
+   "garrison": {
+    "name": "Swedish Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Belgium": {
+   "garrison": {
+    "name": "Belgian Army battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_griffon",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_afv_jaguar",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Denmark": {
+   "garrison": {
+    "name": "Danish Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Canada": {
+   "garrison": {
+    "name": "Canadian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "South_Korea": {
+   "garrison": {
+    "name": "ROK Army battalion",
+    "vehicles": [
+     {
+      "unit": "skr_k21_705",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "skr_k2_705",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "skr_chunma_705",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "ROK Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "skr_k1_705",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Philippines": {
+   "garrison": {
+    "name": "Philippine Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "rn_lt_scorpion",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Philippine Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_car_hmmwv_tow",
+      "count": 1,
+      "role": "anti-tank"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Thailand": {
+   "garrison": {
+    "name": "Royal Thai Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m60",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Royal Thai Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_car_hmmwv_tow",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "NewZealand": {
+   "garrison": {
+    "name": "New Zealand Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_car_hmmwv_tow",
+      "count": 1,
+      "role": "anti-tank"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "RoC": {
+   "garrison": {
+    "name": "ROC Army battalion",
+    "vehicles": [
+     {
+      "unit": "roc_ifv_cm34",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "roc_mbt_m1a2t",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "roc_car_tc1l",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "roc_spa_m109",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "ROC Marine battalion",
+    "vehicles": [
+     {
+      "unit": "roc_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "roc_mbt_m60a3",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "roc_car_hmmwv_tow",
+      "count": 1,
+      "role": "anti-tank"
+     }
+    ],
+    "support": {
+     "unit": "roc_spa_m109",
+     "role": "artillery"
+    }
+   }
+  },
+  "Israel": {
+   "garrison": {
+    "name": "Israeli Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "UAE": {
+   "garrison": {
+    "name": "UAE Land Forces battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "fr_mbt_leclerc",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_sa-19",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Qatar": {
+   "garrison": {
+    "name": "Qatari Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Kuwait": {
+   "garrison": {
+    "name": "Kuwait Army battalion",
+    "vehicles": [
+     {
+      "unit": "uk_ifv_fv510",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Saudi": {
+   "garrison": {
+    "name": "Royal Saudi Land Forces battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Brazil": {
+   "garrison": {
+    "name": "Brazilian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "adf_mbt_leopard1",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "brd_spaa_gepard1a2",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Brazilian Marine battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_aav7",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "rn_lt_scorpion",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "India": {
+   "garrison": {
+    "name": "Indian Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72m1",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_sa-19",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Egypt": {
+   "garrison": {
+    "name": "Egyptian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m1a1hc",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Chile": {
+   "garrison": {
+    "name": "Chilean Army battalion",
+    "vehicles": [
+     {
+      "unit": "brd_ifv_marder_1a3",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Singapore": {
+   "garrison": {
+    "name": "Singapore Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Morocco": {
+   "garrison": {
+    "name": "Royal Moroccan Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m1a1hc",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Nigeria": {
+   "garrison": {
+    "name": "Nigerian Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR70",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "pla_mbt_ztz-96",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   }
+  },
+  "Kenya": {
+   "garrison": {
+    "name": "Kenya Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "rn_mbt_mk13",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "China": {
+   "garrison": {
+    "name": "PLA Army battalion",
+    "vehicles": [
+     {
+      "unit": "pla_ifv_zbd-04a",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "pla_mbt_ztz-99a",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "pla_spaa_pgz-09",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "pla_spa_plz-83",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "PLA Navy Marine battalion",
+    "vehicles": [
+     {
+      "unit": "pla_ifv_zbd-04a",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "pla_td_ztl-11",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "pla_spaa_pgz-09",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "pla_spa_plz-83",
+     "role": "artillery"
+    }
+   }
+  },
+  "Russia": {
+   "garrison": {
+    "name": "Russian motor rifle battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "ru_spaa_mt-lb_sosna",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_spa_2s3",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Russian naval infantry battalion",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR70",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "ru_spaa_mt-lb_sosna",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_spa_2s3",
+     "role": "artillery"
+    }
+   }
+  },
+  "Iran": {
+   "garrison": {
+    "name": "Iranian battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72m1",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   }
+  },
+  "North_Korea": {
+   "garrison": {
+    "name": "KPA battalion",
+    "vehicles": [
+     {
+      "unit": "pla_apc_type63",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_mbt_t-55",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_aaa_ural_zu-23",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "KPA amphibious battalion",
+    "vehicles": [
+     {
+      "unit": "wp_lt_pt-85",
+      "count": 2,
+      "role": "light tank"
+     },
+     {
+      "unit": "pla_apc_type63",
+      "count": 1,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_aaa_ural_zu-23",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   }
+  },
+  "Vietnam": {
+   "garrison": {
+    "name": "Vietnamese Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-1",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-55",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Vietnamese naval infantry battalion",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR60PB",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_lt_pt-76",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   }
+  },
+  "Indonesia": {
+   "garrison": {
+    "name": "Indonesian Army battalion",
+    "vehicles": [
+     {
+      "unit": "brd_ifv_marder_1a3",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "landing": {
+    "name": "Indonesian Marine battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_lt_pt-76",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "wp_aaa_ural_zu-23",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   }
+  },
+  "Pakistan": {
+   "garrison": {
+    "name": "Pakistan Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "pla_mbt_ztz-96",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "pla_aaa_type65",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Algeria": {
+   "garrison": {
+    "name": "Algerian Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_sa-19",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_spa_2s3",
+     "role": "artillery"
+    }
+   }
+  },
+  "South_Africa": {
+   "garrison": {
+    "name": "South African Army battalion",
+    "vehicles": [
+     {
+      "unit": "fr_ifv_vbci",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "rn_mbt_mk13",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "nato_aaa_gdf",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Finland": {
+   "garrison": {
+    "name": "Finnish Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "swe_spaa_ito_90m",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Estonia": {
+   "garrison": {
+    "name": "Estonian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 3,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   }
+  },
+  "Latvia": {
+   "garrison": {
+    "name": "Latvian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Lithuania": {
+   "garrison": {
+    "name": "Lithuanian Army battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 3,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   }
+  },
+  "Belarus": {
+   "garrison": {
+    "name": "Belarusian Army battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_sa-13_launcher",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_spa_2s3",
+     "role": "artillery"
+    }
+   }
+  }
+ },
+ "claims": {
+  "US": {
+   "usa_ifv_bradley": {
+    "stands_for": "M2A4 Bradley",
+    "basis": "in service",
+    "page": "M2 Bradley",
+    "find": "M2A4",
+    "checked": "2027-01-01"
+   },
+   "usa_mbt_abrams": {
+    "stands_for": "M1A2 SEPv3 Abrams",
+    "basis": "closest type",
+    "page": "M1 Abrams",
+    "find": "SEPv3",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "AN/TWQ-1 Avenger; for the Marines it stands for MADIS",
+    "basis": "in service",
+    "page": "AN/TWQ-1 Avenger",
+    "find": "United States Army",
+    "checked": "2027-01-01"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "M109A7 Paladin; for the Marines it stands for the M777A2",
+    "basis": "closest type",
+    "page": "M109 howitzer",
+    "find": "M109A7",
+    "checked": "2027-01-01"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "ACV-P (stands for the vehicle that replaced the AAV7)",
+    "basis": "closest type",
+    "page": "Amphibious Combat Vehicle",
+    "find": "Marine Corps",
+    "checked": "2027-01-01"
+   },
+   "usa_car_hmmwv_tow": {
+    "stands_for": "HMMWV with TOW (the JLTV with TOW follows it)",
+    "basis": "in service",
+    "page": "BGM-71 TOW",
+    "find": "Marine",
+    "checked": "2027-01-01"
+   }
+  },
+  "Australia": {
+   "kr_k9": {
+    "stands_for": "AS9 Huntsman",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "Huntsman",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Short-range air defence (stands for NASAMS with AIM-9X)",
+    "basis": "stand-in"
+   }
+  },
+  "Japan": {
+   "brd_spaa_gepard1a2": {
+    "stands_for": "Type 87 (the same twin 35 mm Oerlikon guns on a tank hull)",
+    "basis": "closest type",
+    "page": "Type 87 self-propelled anti-aircraft gun",
+    "find": "Oerlikon",
+    "checked": "2027-01-01"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "Type 99 155 mm howitzer",
+    "basis": "stand-in"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "AAV7A1 RAM/RS",
+    "basis": "in service",
+    "page": "Amphibious Rapid Deployment Brigade",
+    "find": "AAV7",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Type 93 (missiles on a light truck)",
+    "basis": "stand-in"
+   }
+  },
+  "France": {
+   "fr_ifv_vbci": {
+    "stands_for": "VBCI",
+    "basis": "in service",
+    "page": "Véhicule blindé de combat d'infanterie",
+    "find": "French Army",
+    "checked": "2027-01-01"
+   },
+   "fr_mbt_leclerc": {
+    "stands_for": "Leclerc XLR",
+    "basis": "in service",
+    "page": "Leclerc tank",
+    "find": "XLR",
+    "checked": "2027-01-01"
+   },
+   "ei_aaa_sidam_mistral": {
+    "stands_for": "Mistral (here on an Italian vehicle; France has it on the Serval)",
+    "basis": "stand-in"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "CAESAR",
+    "basis": "stand-in"
+   },
+   "fr_apc_griffon": {
+    "stands_for": "Griffon",
+    "basis": "in service",
+    "page": "VBMR Griffon",
+    "find": "French",
+    "checked": "2027-01-01"
+   },
+   "fr_afv_jaguar": {
+    "stands_for": "Jaguar",
+    "basis": "in service",
+    "page": "EBRC Jaguar",
+    "find": "French Army",
+    "checked": "2027-01-01"
+   }
+  },
+  "Italy": {
+   "usa_spa_m109a2": {
+    "stands_for": "PzH 2000",
+    "basis": "stand-in"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "AAV7",
+    "basis": "in service",
+    "page": "San Marco Marine Brigade",
+    "find": "AAV7",
+    "checked": "2027-01-01"
+   }
+  },
+  "UK": {
+   "uk_ifv_fv510": {
+    "stands_for": "Warrior",
+    "basis": "in service",
+    "page": "Warrior tracked armoured vehicle",
+    "find": "British Army",
+    "checked": "2027-01-01"
+   },
+   "uk_mbt_fv4030_4": {
+    "stands_for": "Challenger (stands for the Challenger 2 and 3)",
+    "basis": "closest type",
+    "page": "Challenger 2",
+    "find": "Challenger 3",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Stormer with Starstreak",
+    "basis": "stand-in"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "Archer",
+    "basis": "stand-in"
+   },
+   "usa_apc_m113": {
+    "stands_for": "Viking (BvS 10)",
+    "basis": "stand-in"
+   }
+  },
+  "Norway": {
+   "kr_k9": {
+    "stands_for": "K9 VIDAR",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "VIDAR",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "NOMADS with IRIS-T",
+    "basis": "stand-in"
+   }
+  },
+  "Spain": {
+   "ei_aaa_sidam_mistral": {
+    "stands_for": "Mistral (here on an Italian vehicle)",
+    "basis": "stand-in"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "AAV7",
+    "basis": "in service",
+    "page": "Spanish Marine Infantry",
+    "find": "AAV",
+    "checked": "2027-01-01"
+   },
+   "usa_car_hmmwv_tow": {
+    "stands_for": "Anti-tank missiles on a light vehicle",
+    "basis": "stand-in"
+   }
+  },
+  "Netherlands": {
+   "brd_spaa_gepard1a2": {
+    "stands_for": "Skyranger 30",
+    "basis": "stand-in"
+   },
+   "usa_apc_m113": {
+    "stands_for": "Viking (BvS 10)",
+    "basis": "stand-in"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Stinger on a light vehicle",
+    "basis": "stand-in"
+   }
+  },
+  "Greece": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Stinger on a light vehicle",
+    "basis": "stand-in"
+   }
+  },
+  "Poland": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Poprad (missiles on a light truck)",
+    "basis": "stand-in"
+   },
+   "kr_k9": {
+    "stands_for": "K9PL, and the Krab on the same hull",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "Poland",
+    "checked": "2027-01-01"
+   }
+  },
+  "Turkey": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Zıpkın (Stinger on a light vehicle)",
+    "basis": "stand-in"
+   },
+   "kr_k9": {
+    "stands_for": "T-155 Fırtına, derived from the K9",
+    "basis": "closest type",
+    "page": "T-155 Fırtına",
+    "find": "K9",
+    "checked": "2027-01-01"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "FNSS ZAHA",
+    "basis": "stand-in"
+   }
+  },
+  "Sweden": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "RBS 98 (IRIS-T)",
+    "basis": "stand-in"
+   }
+  },
+  "Belgium": {
+   "fr_afv_jaguar": {
+    "stands_for": "Jaguar",
+    "basis": "in service",
+    "page": "EBRC Jaguar",
+    "find": "Belgi",
+    "checked": "2027-01-01"
+   },
+   "ei_aaa_sidam_mistral": {
+    "stands_for": "Mistral (here on an Italian vehicle)",
+    "basis": "stand-in"
+   }
+  },
+  "Denmark": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Skyranger 30",
+    "basis": "stand-in"
+   }
+  },
+  "Canada": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "RBS 70 NG",
+    "basis": "stand-in"
+   }
+  },
+  "South_Korea": {
+   "kr_k9": {
+    "stands_for": "K9A1",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "South Korea",
+    "checked": "2027-01-01"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "KAAV7A1",
+    "basis": "in service",
+    "page": "Republic of Korea Marine Corps",
+    "find": "KAAV",
+    "checked": "2027-01-01"
+   },
+   "skr_k1_705": {
+    "stands_for": "K1",
+    "basis": "in service",
+    "page": "Republic of Korea Marine Corps",
+    "find": "K1 Main Battle Tank",
+    "checked": "2027-01-01"
+   }
+  },
+  "Philippines": {
+   "rn_lt_scorpion": {
+    "stands_for": "Sabrah light tank; the army has also used the Scorpion itself",
+    "basis": "closest type",
+    "page": "FV101 Scorpion",
+    "find": "Philippine",
+    "checked": "2027-01-01"
+   },
+   "usa_aaa_vulcan": {
+    "stands_for": "20 mm guns against aircraft",
+    "basis": "stand-in"
+   },
+   "usa_apc_aav7": {
+    "stands_for": "KAAV7A1",
+    "basis": "in service",
+    "page": "Philippine Marine Corps",
+    "find": "KAAV",
+    "checked": "2027-01-01"
+   },
+   "usa_car_hmmwv_tow": {
+    "stands_for": "Anti-tank missiles on a light vehicle",
+    "basis": "stand-in"
+   }
+  },
+  "Thailand": {
+   "usa_apc_aav7": {
+    "stands_for": "AAV7A1",
+    "basis": "in service",
+    "page": "Royal Thai Marine Corps",
+    "find": "AAV",
+    "checked": "2027-01-01"
+   },
+   "usa_car_hmmwv_tow": {
+    "stands_for": "HMMWV with TOW",
+    "basis": "in service",
+    "page": "Royal Thai Marine Corps",
+    "find": "TOW",
+    "checked": "2027-01-01"
+   }
+  },
+  "NewZealand": {
+   "usa_apc_m113": {
+    "stands_for": "NZLAV and Bushmaster",
+    "basis": "stand-in"
+   },
+   "usa_car_hmmwv_tow": {
+    "stands_for": "Javelin on a light vehicle",
+    "basis": "stand-in"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "L118 light gun",
+    "basis": "stand-in"
+   }
+  },
+  "RoC": {
+   "roc_ifv_cm34": {
+    "stands_for": "CM-34",
+    "basis": "in service",
+    "page": "CM-32",
+    "find": "CM-34",
+    "checked": "2027-01-01"
+   },
+   "roc_mbt_m1a2t": {
+    "stands_for": "M1A2T",
+    "basis": "in service",
+    "page": "M1 Abrams",
+    "find": "M1A2T",
+    "checked": "2027-01-01"
+   },
+   "roc_car_tc1l": {
+    "stands_for": "Antelope (Sky Sword TC-1)",
+    "basis": "in service",
+    "page": "Antelope air defence system",
+    "find": "Taiwan",
+    "checked": "2027-01-01"
+   },
+   "roc_spa_m109": {
+    "stands_for": "M109A5",
+    "basis": "in service",
+    "page": "Republic of China Army",
+    "find": "M109A5",
+    "checked": "2027-01-01"
+   },
+   "roc_apc_aav7": {
+    "stands_for": "AAV7",
+    "basis": "in service",
+    "page": "Republic of China Marine Corps",
+    "find": "AAV",
+    "checked": "2027-01-01"
+   },
+   "roc_mbt_m60a3": {
+    "stands_for": "M60A3 TTS",
+    "basis": "in service",
+    "page": "Republic of China Marine Corps",
+    "find": "M60A3",
+    "checked": "2027-01-01"
+   },
+   "roc_car_hmmwv_tow": {
+    "stands_for": "HMMWV with TOW",
+    "basis": "in service",
+    "page": "BGM-71 TOW",
+    "find": "Taiwan",
+    "checked": "2027-01-01"
+   }
+  },
+  "Israel": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Short-range air defence",
+    "basis": "stand-in"
+   }
+  },
+  "UAE": {
+   "wp_ifv_bmp-2": {
+    "stands_for": "BMP-3",
+    "basis": "closest type",
+    "page": "BMP-3",
+    "find": "United Arab Emirates",
+    "checked": "2027-01-01"
+   },
+   "wp_spaa_sa-19": {
+    "stands_for": "Pantsir-S1",
+    "basis": "closest type",
+    "page": "Pantsir missile system",
+    "find": "United Arab Emirates",
+    "checked": "2027-01-01"
+   }
+  },
+  "Qatar": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Short-range air defence",
+    "basis": "stand-in"
+   }
+  },
+  "Kuwait": {
+   "uk_ifv_fv510": {
+    "stands_for": "Desert Warrior",
+    "basis": "in service",
+    "page": "Warrior tracked armoured vehicle",
+    "find": "Kuwait",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Short-range air defence",
+    "basis": "stand-in"
+   }
+  },
+  "Brazil": {
+   "usa_apc_aav7": {
+    "stands_for": "AAV7A1 (CLAnf)",
+    "basis": "in service",
+    "page": "Brazilian Marine Corps",
+    "find": "AAV",
+    "checked": "2027-01-01"
+   },
+   "rn_lt_scorpion": {
+    "stands_for": "SK-105 Kürassier",
+    "basis": "stand-in"
+   },
+   "ei_aaa_sidam_mistral": {
+    "stands_for": "Mistral (here on an Italian vehicle)",
+    "basis": "stand-in"
+   }
+  },
+  "India": {
+   "kr_k9": {
+    "stands_for": "K9 Vajra-T",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "Vajra",
+    "checked": "2027-01-01"
+   }
+  },
+  "Egypt": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "AN/TWQ-1 Avenger",
+    "basis": "in service",
+    "page": "AN/TWQ-1 Avenger",
+    "find": "Egypt",
+    "checked": "2027-01-01"
+   }
+  },
+  "Chile": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Mistral on light vehicles",
+    "basis": "stand-in"
+   }
+  },
+  "Singapore": {
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Igla and Mistral on light vehicles",
+    "basis": "stand-in"
+   }
+  },
+  "Morocco": {
+   "usa_apc_m113": {
+    "stands_for": "M113",
+    "basis": "in service",
+    "page": "M113 armored personnel carrier",
+    "find": "Morocco",
+    "checked": "2027-01-01"
+   },
+   "usa_mbt_m1a1hc": {
+    "stands_for": "M1A1 SA",
+    "basis": "in service",
+    "page": "M1 Abrams",
+    "find": "Morocco",
+    "checked": "2027-01-01"
+   },
+   "usa_aaa_vulcan": {
+    "stands_for": "M163",
+    "basis": "in service",
+    "page": "M163 VADS",
+    "find": "Morocco",
+    "checked": "2027-01-01"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "M109A5",
+    "basis": "in service",
+    "page": "M109 howitzer",
+    "find": "Morocco",
+    "checked": "2027-01-01"
+   }
+  },
+  "Nigeria": {
+   "wp_apc_BTR70": {
+    "stands_for": "BTR-3U",
+    "basis": "closest type",
+    "page": "BTR-3",
+    "find": "Nigeria",
+    "checked": "2027-01-01"
+   },
+   "pla_mbt_ztz-96": {
+    "stands_for": "VT-4",
+    "basis": "closest type",
+    "page": "VT-4",
+    "find": "Nigeria",
+    "checked": "2027-01-01"
+   },
+   "wp_spaa_zsu-23-4": {
+    "stands_for": "ZSU-23-4",
+    "basis": "in service",
+    "page": "ZSU-23-4 Shilka",
+    "find": "Nigeria",
+    "checked": "2027-01-01"
+   },
+   "wp_mlrs_bm-21": {
+    "stands_for": "BM-21 Grad",
+    "basis": "in service",
+    "page": "BM-21 Grad",
+    "find": "Nigeria",
+    "checked": "2027-01-01"
+   }
+  },
+  "Kenya": {
+   "usa_apc_m113": {
+    "stands_for": "Wheeled carriers",
+    "basis": "stand-in"
+   },
+   "rn_mbt_mk13": {
+    "stands_for": "Vickers Mk 3",
+    "basis": "stand-in"
+   },
+   "usa_aaa_vulcan": {
+    "stands_for": "20 mm guns against aircraft",
+    "basis": "stand-in"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "Nora B-52",
+    "basis": "stand-in"
+   }
+  },
+  "China": {
+   "pla_td_ztl-11": {
+    "stands_for": "ZTL-11, and the ZTD-05 with the same 105 mm gun",
+    "basis": "in service",
+    "page": "People's Liberation Army Navy Marine Corps",
+    "find": "ZTL-11",
+    "checked": "2027-01-01"
+   }
+  },
+  "Russia": {
+   "wp_apc_BTR70": {
+    "stands_for": "BTR-82A",
+    "basis": "closest type",
+    "page": "Russian Naval Infantry",
+    "find": "BTR-82A",
+    "checked": "2027-01-01"
+   }
+  },
+  "North_Korea": {
+   "wp_lt_pt-85": {
+    "stands_for": "Type 82 (M1981), 85 mm gun",
+    "basis": "closest type",
+    "page": "PT-76",
+    "find": "North Korean Type 82",
+    "checked": "2027-01-01"
+   }
+  },
+  "Vietnam": {
+   "wp_apc_BTR60PB": {
+    "stands_for": "BTR-60PB",
+    "basis": "in service",
+    "page": "BTR-60",
+    "find": "Vietnam",
+    "checked": "2027-01-01"
+   },
+   "wp_lt_pt-76": {
+    "stands_for": "PT-76",
+    "basis": "in service",
+    "page": "PT-76",
+    "find": "Vietnam",
+    "checked": "2027-01-01"
+   }
+  },
+  "Indonesia": {
+   "ei_aaa_sidam_mistral": {
+    "stands_for": "Mistral (here on an Italian vehicle)",
+    "basis": "stand-in"
+   },
+   "wp_ifv_bmp-2": {
+    "stands_for": "BMP-3F",
+    "basis": "closest type",
+    "page": "BMP-3",
+    "find": "Indonesia",
+    "checked": "2027-01-01"
+   },
+   "wp_lt_pt-76": {
+    "stands_for": "PT-76",
+    "basis": "in service",
+    "page": "PT-76",
+    "find": "Indonesia",
+    "checked": "2027-01-01"
+   },
+   "wp_aaa_ural_zu-23": {
+    "stands_for": "Guns against aircraft on a truck",
+    "basis": "stand-in"
+   },
+   "wp_mlrs_bm-21": {
+    "stands_for": "RM-70",
+    "basis": "closest type",
+    "page": "RM-70 multiple rocket launcher",
+    "find": "Indonesia",
+    "checked": "2027-01-01"
+   }
+  },
+  "Algeria": {
+   "wp_ifv_bmp-2": {
+    "stands_for": "BMP-2M",
+    "basis": "in service",
+    "page": "BMP-2",
+    "find": "Algeria",
+    "checked": "2027-01-01"
+   },
+   "wp_mbt_t-72b-1989": {
+    "stands_for": "T-90SA",
+    "basis": "closest type",
+    "page": "T-90",
+    "find": "Algeria",
+    "checked": "2027-01-01"
+   },
+   "wp_spaa_sa-19": {
+    "stands_for": "Pantsir-S1",
+    "basis": "closest type",
+    "page": "Pantsir missile system",
+    "find": "Algeria",
+    "checked": "2027-01-01"
+   },
+   "wp_spa_2s3": {
+    "stands_for": "2S3 Akatsiya",
+    "basis": "in service",
+    "page": "2S3 Akatsiya",
+    "find": "{{ALG}}",
+    "checked": "2027-01-01"
+   }
+  },
+  "South_Africa": {
+   "fr_ifv_vbci": {
+    "stands_for": "Ratel (wheeled, 20 mm gun)",
+    "basis": "stand-in"
+   },
+   "rn_mbt_mk13": {
+    "stands_for": "Olifant, derived from the Centurion",
+    "basis": "closest type",
+    "page": "Olifant (tank)",
+    "find": "Centurion",
+    "checked": "2027-01-01"
+   },
+   "nato_aaa_gdf": {
+    "stands_for": "Oerlikon GDF",
+    "basis": "in service",
+    "page": "Oerlikon GDF",
+    "find": "South Africa",
+    "checked": "2027-01-01"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "G6",
+    "basis": "stand-in"
+   }
+  },
+  "Finland": {
+   "wp_ifv_bmp-2": {
+    "stands_for": "BMP-2MD",
+    "basis": "in service",
+    "page": "BMP-2",
+    "find": "Finland",
+    "checked": "2027-01-01"
+   },
+   "brd_mbt_leo2a4": {
+    "stands_for": "Leopard 2A4 and 2A6",
+    "basis": "in service",
+    "page": "Leopard 2",
+    "find": "Finland",
+    "checked": "2027-01-01"
+   },
+   "swe_spaa_ito_90m": {
+    "stands_for": "ITO 90M (Crotale NG)",
+    "basis": "in service",
+    "page": "Crotale (missile)",
+    "find": "Finland",
+    "checked": "2027-01-01"
+   },
+   "kr_k9": {
+    "stands_for": "K9 Moukari",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "Finland",
+    "checked": "2027-01-01"
+   }
+  },
+  "Estonia": {
+   "usa_ifv_bradley": {
+    "stands_for": "CV90",
+    "basis": "stand-in"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Mistral and Piorun on light vehicles",
+    "basis": "stand-in"
+   },
+   "kr_k9": {
+    "stands_for": "K9EST Kõu",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "Estonia",
+    "checked": "2027-01-01"
+   }
+  },
+  "Latvia": {
+   "usa_apc_m113": {
+    "stands_for": "CVR(T) and Patria 6x6",
+    "basis": "stand-in"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "Stinger on light vehicles",
+    "basis": "stand-in"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "M109A5",
+    "basis": "in service",
+    "page": "Latvian Land Forces",
+    "find": "M109",
+    "checked": "2027-01-01"
+   }
+  },
+  "Lithuania": {
+   "usa_apc_m113": {
+    "stands_for": "M113",
+    "basis": "in service",
+    "page": "M113 armored personnel carrier",
+    "find": "Lithuania",
+    "checked": "2027-01-01"
+   },
+   "usa_spaa_hmmwv_avenger": {
+    "stands_for": "AN/TWQ-1 Avenger",
+    "basis": "in service",
+    "page": "AN/TWQ-1 Avenger",
+    "find": "{{LTU}}",
+    "checked": "2027-01-01"
+   },
+   "usa_spa_m109a2": {
+    "stands_for": "PzH 2000",
+    "basis": "stand-in"
+   }
+  },
+  "Belarus": {
+   "wp_ifv_bmp-2": {
+    "stands_for": "BMP-2",
+    "basis": "in service",
+    "page": "BMP-2",
+    "find": "Belarus",
+    "checked": "2027-01-01"
+   },
+   "wp_mbt_t-72b-1989": {
+    "stands_for": "T-72B3",
+    "basis": "closest type",
+    "page": "Belarusian Ground Forces",
+    "find": "T-72",
+    "checked": "2027-01-01"
+   },
+   "wp_sa-13_launcher": {
+    "stands_for": "Strela-10",
+    "basis": "in service",
+    "page": "9K35 Strela-10",
+    "find": "{{BLR}}",
+    "checked": "2027-01-01"
+   },
+   "wp_spa_2s3": {
+    "stands_for": "2S3 Akatsiya",
+    "basis": "in service",
+    "page": "2S3 Akatsiya",
+    "find": "{{BLR}}",
+    "checked": "2027-01-01"
+   }
+  }
+ }
+}

@@ -4,6 +4,9 @@ using System.Reflection;
 using System.Security.Cryptography;
 using AnchorChain;
 
+// The ground war is a project and a plugin of its own (integration/ground-war).
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("MNO.GroundWar")]
+
 namespace Sest.RuntimeFixes;
 
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]

@@ -16,7 +16,8 @@
 # (the fleet ledger, no warships built, the enemy's groups from his reserve); allied
 # bases earned by jobs for the host nation in a Career (every such start); GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
-# Land war page); GCO's tutorial, every lesson played through; and MNO's
+# Land war page); MNO Ground War from both sides (its rules, an order, a battle for
+# a place and a bridge through a saved game); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
 # ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier, Z-20 and AC-130 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
@@ -134,6 +135,16 @@ MONO_PATH="$deps:$fork" mono "$out/Publicise.exe" "$dcm" "$out/generated/Dynamic
 mkdir -p "$out/builder"
 csc "${switches[@]}" -unsafe -target:library "-out:$out/builder/DCMBuildings.dll" "${refargs[@]}" "-r:$out/generated/DynamicCampaignMod.public.dll" "$here/BuilderStandIn.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+# MNO Ground War, the plugin beside the Runtime, with its data as it ships.
+ground="$root/integration/ground-war"
+printf 'namespace Mno.Ground { internal static class BuildPins { internal const string RuntimeSha256 = "%s"; } }\n' \
+    "$(sha256sum "$out/SEST.RuntimeFixes.dll" | cut -d' ' -f1)" > "$out/generated/Mno.Ground.Pins.cs"
+mapfile -t groundcore < <(ls "$ground"/core/*.cs | LC_ALL=C sort)
+mapfile -t grounddcm < <(ls "$ground"/dcm/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$out/MNO.GroundWar.dll" "${refargs[@]}" "-r:$out/SEST.RuntimeFixes.dll" "${groundcore[@]}" "${grounddcm[@]}" "$out/generated/Mno.Ground.Pins.cs"
+rm -rf "$out/ground"; cp -r "$ground/pack" "$out/ground"
+t GroundWarTests "$ground/tests/GroundWarTests.cs" "${groundcore[@]}"
+t GroundWarDcmTests "$ground/tests/GroundWarDcmTests.cs"
 t WorldTutorialTests "$here/WorldTutorialTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
@@ -317,6 +328,11 @@ run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dl
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-tutorial mono "$out/WorldTutorialTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run ground-war-rules mono "$out/GroundWarTests.exe" "$ground" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+for side in blue red; do
+    run "ground-war-$side" mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+        "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" "$side"
+done
 for side in blue red; do
     run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
         "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$side"
