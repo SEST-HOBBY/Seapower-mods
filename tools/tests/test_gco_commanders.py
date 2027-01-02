@@ -200,7 +200,7 @@ class GcoCommanders(unittest.TestCase):
 
     def test_redrawn_portraits_keep_their_credits(self):
         spec = source()
-        self.assertEqual({p.get("redrawn") for p in spec["portraits"]}, build.REDRAWN)
+        self.assertEqual({p.get("redrawn") for p in spec["portraits"]}, {retake.WITH})
         readme = build.readme_text(spec)
         flat = " ".join(readme.split())
         photographs = [p for p in spec["portraits"] if p["kind"] == "photograph"]
