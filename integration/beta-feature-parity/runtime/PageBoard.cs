@@ -133,7 +133,7 @@ internal sealed class PageBoard
                 break;
             case PageLineKind.Choice:
                 // Label, the two arrows and the value side by side.
-                left.Children.Add(new TextBlock { Text = now.Text, Width = 72f, FontSize = 12f, Foreground = normal, VerticalAlignment = VerticalAlignment.Center });
+                left.Children.Add(new TextBlock { Text = now.Text, MinWidth = 72f, FontSize = 12f, Foreground = normal, VerticalAlignment = VerticalAlignment.Center });
                 left.Children.Add(ToolUi.Button("<", null, () => now.Step(-1)));
                 left.Children.Add(ToolUi.Button(">", null, () => now.Step(1)));
                 ToolUi.Set(text, now.Value); ToolUi.Set(value, "");

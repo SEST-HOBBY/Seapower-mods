@@ -317,7 +317,7 @@ def credits_text(staged):
         photographs = [p for p in _json.loads(staged["gco_commanders/manifest.json"].decode("utf-8-sig"))["portraits"] if p["kind"] == "photograph"]
         if painted:
             again = sum(1 for p in painted if p.get("redrawn") == "OpenAI image generation")
-            words = {7: "seven"}
+            words = {7: "seven", len(painted): "all"}
             L += [""] + textwrap.wrap(
                 f"The {len(painted)} painted commander portraits in gco_commanders "
                 "were generated with Google Gemini by SocRefleX27 / SEST-DEV"

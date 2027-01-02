@@ -44,7 +44,7 @@ gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 map data (naturalearthdata.com, public domain).
 
 The 35 painted commander portraits in gco_commanders were
-generated with Google Gemini by SocRefleX27 / SEST-DEV, seven of
+generated with Google Gemini by SocRefleX27 / SEST-DEV, all of
 them redrawn with OpenAI image generation. The officers are
 invented and show no real person.
 

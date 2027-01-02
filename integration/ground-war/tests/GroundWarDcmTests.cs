@@ -329,6 +329,13 @@ static class GroundWarDcmTests
         Check(Goals()[0].Id == "med_souda_bay_nsa", "his own base comes first: " + Goals()[0].Name);
         Choose("Send it to", "Souda Bay"); Press("Send it there"); Console.WriteLine(Lines());
         Check((string)Get(Voyage("MNO-1"), "ToBaseId") == "med_souda_bay_nsa" && (string)Get(Voyage("MNO-2"), "ToBaseId") == front, "and goes where he sends it");
+
+        // One asked for "where most needed" has no front in its name, and its order carries a cargo ship.
+        object order = New(T("Core.State.BuildOrder")), asked = New(T("Core.State.RequestRecord"));
+        foreach (var (f, x) in new (string, object)[] { ("Id", 2320), ("SideId", "blue"), ("UnitIni", "civ_ms_sealift_pacific"), ("Nation", "US"), ("Started", Now), ("Days", 0.5), ("YardId", "med_souda_bay_nsa"), ("Requested", true) }) Set(order, f, x);
+        foreach (var (f, x) in new (string, object)[] { ("OrderId", 2320), ("At", Now), ("Name", "US airborne division"), ("Nation", "US") }) Set(asked, f, x);
+        ((IList)Get(state, "BuildOrders")).Add(order); ((IList)Get(Get(state, "CareerProgress"), "Requests")).Add(asked);
+        Has("US airborne division"); Has("then to where it is needed most");
     }
 
     static void Main(string[] args)
