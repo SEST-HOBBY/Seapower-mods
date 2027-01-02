@@ -205,18 +205,24 @@ Don't propose new ports, bases or straits. The campaign's map is baked and can't
 
 
 def dossiers(_every):
-    form = {"package": "dossiers", "theatre": "gulf", "summary": "150 words a player reads before the first mission",
+    form = {"package": "dossiers", "theatre": "baltic", "summary": "150 words a player reads before the first mission",
             "places": [{"name": "", "lat": 0.0, "lon": 0.0, "why_it_matters": "", "source": "https://...", "words": ""}],
             "depth_and_sound": {"text": "water depth, layers, noise, what that does to sonar", "source": "https://...", "words": ""},
             "weather_october": {"text": "wind, sea state, visibility, ice", "source": "https://...", "words": ""},
             "order_of_battle": [{"nation": "", "force": "", "home": "", "ships_or_aircraft": "", "as_of": "2026-12",
                                  "source": "https://...", "words": ""}],
-            "what_each_side_wants": "", "rules_and_limits": "territorial waters, straits transit, treaties that bind a commander",
+            "what_each_side_wants": {"text": "", "source": "https://...", "words": ""},
+            "rules_and_limits": {"text": "territorial waters, straits transit, treaties that bind a commander",
+                                 "source": "https://...", "words": ""},
             "reading": [{"title": "", "source": "https://..."}]}
     return page("Work package M2: a dossier for each new theatre", "Gemini (with Deep Research)", """
 Six theatres have no MNO campaign of their own yet. Write one dossier per chat. It becomes the briefing room of a
-campaign, so it has to be right, and every line has to carry its source. Order: Gulf, Baltic, Taiwan, Korea, eastern
-Mediterranean, Cape.
+campaign, so it has to be right, and every line has to carry its source. The Gulf is done. Order of the rest: Baltic,
+Taiwan, Korea, eastern Mediterranean, Cape.
+
+Two lessons from the Gulf: the words you quote must support the sentence beside them (a list of lighthouses proves a
+position, not that a port is a navy's headquarters), and where a small news site and a navy, a parliament, Janes or USNI
+News both have the fact, quote the second.
 
 Give 10 to 15 places a commander would know (channels, banks, chokepoints, islands, ports) with their position to a
 tenth of a degree, and the order of battle of each navy and air force there as it stands now, with the date of the
@@ -355,6 +361,9 @@ def main():
     args.path.mkdir(parents=True, exist_ok=True)
     for name, build in PACKAGES.items():
         text = build(every)
+        checked = ROOT / "docs/campaigns" / name[len("G3-CAMPAIGN-"):-3].lower()
+        for extra in sorted(checked.glob("*-DOSSIER-CHECKED.md")) if name.startswith("G3-CAMPAIGN-") else ():
+            text += "\n---\n\n" + extra.read_text(encoding="utf-8")
         (args.path / name).write_text(text, encoding="utf-8")
         print(f"{name}: {len(text) // 1024} KB")
 

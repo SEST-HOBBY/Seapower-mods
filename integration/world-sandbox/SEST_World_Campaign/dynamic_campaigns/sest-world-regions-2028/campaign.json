@@ -6360,9 +6360,9 @@
       "base": "home_irn_bandar_abbas",
       "type": "Surface",
       "units": [
-        "ir_ffg_alvand_95 x2",
         "ir_ptg_combattante_II x2",
         "ir_ptg_peykaap_3 x4",
+        "irgcn_ptg_ashura x4",
         "irgcn_ptg_zolfaghar x4",
         "irgcn_ptt_peykaap x4"
       ]
@@ -6632,7 +6632,7 @@
       "base": "home_irn_jask",
       "type": "Surface",
       "units": [
-        "ir_ffg_alvand",
+        "ir_ptg_peykaap_2 x2",
         "ir_ptg_peykaap_3 x4"
       ]
     },
@@ -7862,7 +7862,7 @@
       "name": "Iranian Makran coastal patrol",
       "type": "Surface",
       "units": [
-        "ir_ffg_alvand_95",
+        "ir_ptg_combattante_II",
         "ir_ptg_peykaap_3 x3"
       ],
       "at": [
@@ -11846,11 +11846,10 @@
     "ins_ddg_kolkata": 204,
     "ins_ddg_visakhapatnam": 204,
     "ins_ptg_hetz": 33,
-    "ir_ffg_alvand": 70,
-    "ir_ffg_alvand_95": 70,
     "ir_ptg_combattante_II": 22,
     "ir_ptg_peykaap_2": 5,
     "ir_ptg_peykaap_3": 5,
+    "irgcn_ptg_ashura": 5,
     "iriaf_f-14a": 110,
     "iriaf_f-4e": 46,
     "ita_ddg_orizzonte_18": 197,
@@ -13018,13 +13017,14 @@
     "ins_ss_gal": 33,
     "ir_aor_delvar": 16,
     "ir_fab_boghammar": 5,
+    "ir_ffg_alvand": 70,
+    "ir_ffg_alvand_95": 70,
     "ir_pf_bayandor": 57,
     "ir_pt_kaivan": 15,
     "ir_pt_parvin": 15,
     "ir_ptg_kaivan": 15,
     "ir_ptg_peykaap_3_export": 5,
     "irgcn_fsg_shahid_soleimani": 37,
-    "irgcn_ptg_ashura": 5,
     "irgcn_ptg_bavar": 5,
     "irgcn_ptg_bavar_late": 5,
     "irgcn_ptg_zolfaghar": 5,
