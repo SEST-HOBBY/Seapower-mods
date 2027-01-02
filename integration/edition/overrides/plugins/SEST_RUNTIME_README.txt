@@ -31,7 +31,8 @@ for sister classes too (SavedLoadouts=0). Aircraft: the button "Own..." beside t
 loadouts on a flight deck, in the mission editor and in Global Command Operations makes a
 loadout of your own from what that aircraft already hangs at each place (OwnAircraftLoadouts=0).
 Deleted ones stay known to your saves.
-Commanders: sixteen more navies have photographs of real officers, 39 in all.
+Commanders: all 211 portraits are redrawn in one painted style. Sixteen more navies show officers
+drawn from photographs of real ones, 39 in all.
 Six mods join: R.A.T.S. Radio Net with its male and female voices, the French and Polish
 intelligence ships with the sea base Hershel Woody Williams, ICBM silo fields, and Sea Lance
 and SUBROC for American submarines. MOD-LIST.txt names them. Load "MNO recommended order"

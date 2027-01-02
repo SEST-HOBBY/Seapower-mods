@@ -12,7 +12,7 @@ Never publish this folder, the update files or the development tree as a whole W
 |---|---|
 | Action zones on F11, Situation; Forward a day and Forward a week; China's 24 radar and 24 camera satellites | PR 203 |
 | Satellites as orbits round the globe | PR 206 |
-| Photographs of real officers for sixteen more navies, 39 in all | PR 207 |
+| All 211 commander portraits redrawn in one painted style, sixteen more navies after photographs of real officers, 39 in all | PR 207 |
 | MNO's own code: all rights reserved instead of MIT | PR 208 |
 | Launchers that share missiles, saved ship loadouts, own aircraft loadouts | PR 209 |
 | Ground missions all over the world: a fourth plugin, `MNO.GroundWar.dll`, with its maps in `plugins/ground/` | PR 210 |
