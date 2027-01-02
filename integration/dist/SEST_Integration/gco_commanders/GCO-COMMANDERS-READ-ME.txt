@@ -25,7 +25,7 @@ SEST's own portraits in this folder:
 35 painted portraits for 5 navies, 10 of them of women: SocRefleX27 /
 SEST-DEV, generated with Google Gemini. The officers are invented and
 show no real person. CC BY-NC-ND 4.0, as SEST's other artwork.
-Redrawn with OpenAI image generation: uae.
+Redrawn with OpenAI image generation: all of them.
 Navies with a woman's portrait have women's names too, and an officer's
 name and face go together.
 
