@@ -144,6 +144,9 @@ static class GroundRequestsTests
         bool Is(string name) => (bool)rules.GetMethod("Division", All).Invoke(null, new object[] { name });
         Check(Is(Finns) && Is(Germans) && !Is("DDG-51 Arleigh Burke") && !Is(null) && !Is("A \u2192 division"), "only a division's name has an arrow and a front");
         Check(Say("Granted", Finns) == "Approved: a Finnish armored division for the Baltic front (Vilnius 2). It leaves as soon as it has mustered.", Say("Granted", Finns));
+        const string Airborne = "US airborne division"; // as Expanded Ground Forces names one for "where most needed"
+        Check(Is(Airborne) && !Is("Newport-class") && !Is("Division-class") && Say("Plain", Airborne) == Airborne && Say("Front", Airborne) == null, "a division without a front is one too");
+        Check(Say("Granted", Airborne) == "Approved: a US airborne division, to go where we are needed most. It leaves as soon as it has mustered." && Say("Subject", Airborne) == "YOUR REQUEST FOR A US AIRBORNE DIVISION", Say("Granted", Airborne));
         Check(Say("A", "Italian x") == "an Italian x" && Say("A", "US x") == "a US x" && Say("A", "Ukrainian x") == "a Ukrainian x", "articles");
         Check(Say("Taken", Marines, Germans) == Marines + ", in place of the German marine division", Say("Taken", Marines, Germans));
         Check(Say("Label", "Vs north koreans") == "Against them" && Say("Label", "Attack") == "Attack", "labels");

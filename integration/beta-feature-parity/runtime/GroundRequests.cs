@@ -187,6 +187,7 @@ internal static class GroundRequests
             bool division = GroundRequestRules.Division(name);
             if (!((bool)Get(__1, "Aircraft") && (int)Get(__1, "Count") > 1)) Put(__0, "Subject", GroundRequestRules.Subject((name ?? "").Replace("-class", "").Replace(" class", "")));
             if (!division && !GroundRequestRules.Division(offer)) return;
+            if (division && GroundRequestRules.Front(name) == null) return; // where most needed: Expanded Ground Forces' own words say how it comes
             string now = division && (answer == "Approved" || answer == "Delayed") ? GroundRequestRules.Granted(name) : GroundRequestRules.Said(reply, name, offer);
             if (now != reply) Put(__0, "Lines", sentences.Invoke(null, new object[] { now }));
         }
@@ -207,7 +208,7 @@ internal static class GroundRequests
             if (!GroundRequestRules.Division(name)) return;
             Put(__instance, "DetailFlag", Flag(__instance, nation));
             Put(__instance, "DetailType", GroundRequestRules.Kind(Text(__instance, "DetailType"), name));
-            if (!string.IsNullOrEmpty(Text(__instance, "JoinText"))) Put(__instance, "JoinText", GroundRequestRules.Front(name));
+            if (!string.IsNullOrEmpty(Text(__instance, "JoinText")) && GroundRequestRules.Front(name) != null) Put(__instance, "JoinText", GroundRequestRules.Front(name));
             foreach (object line in lines.SelectMany(l => l.Cast<object>()).ToList())
                 if (Text(line, "Label") == "Nationality" && string.IsNullOrEmpty(Text(line, "Value")) && string.IsNullOrEmpty(Text(line, "More"))) Put(line, "Value", nation);
         }
