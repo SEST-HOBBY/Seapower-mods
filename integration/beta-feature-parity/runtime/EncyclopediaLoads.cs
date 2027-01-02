@@ -221,6 +221,7 @@ internal static class EncyclopediaLoads
         private float deadline;
         private readonly List<(Button Button, Vector3 Point)> markers = new();
         private FrameworkElement over;      // the builder's own panel
+        private static bool told;
         internal Aircraft Unit;
 
         internal ScreenView(UserControl view)
@@ -469,17 +470,25 @@ internal static class EncyclopediaLoads
             }
         }
 
-        // No marker on top of the builder's panel or the Encyclopedia's window.
+        // No marker on top of the builder's panel or the Encyclopedia's window, unless
+        // that window stands on the desktop (Pop-Out Windows): its places are not ours.
         private List<Rect> Covered()
         {
             var found = new List<Rect>();
             FrameworkElement window = view;
             for (DependencyObject p = view; p != null; p = (p as FrameworkElement)?.Parent ?? VisualTreeHelper.GetParent(p)) if (p is SeapowerUI.Window w) window = w;
-            foreach (var e in view.View == layer.View ? new[] { over, window } : new[] { over })
+            bool away = PopOutBridge.Contains(view.DataContext);
+            foreach (var e in away ? new[] { over } : new[] { over, window })
             {
                 if (e == null || e.ActualWidth <= 0f) continue;
                 Point a = layer.PointFromScreen(e.PointToScreen(new Point(0f, 0f))), b = layer.PointFromScreen(e.PointToScreen(new Point(e.ActualWidth, e.ActualHeight)));
                 found.Add(new Rect(a, b));
+            }
+            if (!told && found.Count > 0)
+            {
+                told = true;
+                Api.Log("Encyclopedia loadouts: numbers on a screen of " + layer.ActualWidth + " x " + layer.ActualHeight + ", kept off " + string.Join(" and ", found.Select(r => r.X.ToString("0") + "," + r.Y.ToString("0") + " " + r.Width.ToString("0") + " x " + r.Height.ToString("0")))
+                    + (away ? ", the Encyclopedia is on the desktop" : "") + "; " + window.GetType().Name + ", same view " + (view.View == layer.View));
             }
             return found;
         }
