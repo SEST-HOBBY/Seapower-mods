@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using Noesis;
 using SeaPower;
 using SeapowerUI;
@@ -81,41 +80,6 @@ internal static class EncyclopediaLoads
         try { Api.Method(typeof(MainMenuView), "ButtonEncyclopedia_Click", typeof(void), typeof(object), typeof(RoutedEventArgs)).Invoke(MainMenuView.Instance, new object[] { null, null }); }
         catch (Exception ex) { wantedUnit = wantedKey = null; Api.LogFailure("the Encyclopedia could not be opened at " + unit, ex); return false; }
         return true;
-    }
-
-    // The main menu's own ENCYCLOPEDIA entry reads LOADOUT EDITOR (owner, 2 Jan 2027).
-    // It opens the same Encyclopedia. Started last of the menu's parts: the others
-    // find this entry by the binding that the new words replace.
-    internal const string MenuText = "LOADOUT EDITOR", MenuTip = "The Encyclopedia: every unit, and \"Build a loadout\" on an aircraft's page";
-
-    internal static void Label(Assembly game, bool wanted)
-    {
-        if (!enabled || !wanted) { Api.Log("the main menu keeps the word ENCYCLOPEDIA"); return; }
-        try
-        {
-            Api.Postfix(GalleryLink.Maker(game, "SeapowerUI.MainMenuView"), typeof(EncyclopediaLoads), nameof(AfterMenu), Id + ".menu");
-            LabelOpenMenu();
-            Api.Log("main menu: ENCYCLOPEDIA reads " + MenuText);
-        }
-        catch (Exception ex) { Api.LogFailure("the main menu keeps the word ENCYCLOPEDIA", ex); }
-    }
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static void LabelOpenMenu() { AfterMenu(MainMenuView.Instance); }
-
-    internal static void AfterMenu(object __instance)
-    {
-        if (NoesisTeardown.InProgress || !(__instance is UserControl menu) || menu.Content == null) return;
-        try
-        {
-            var entry = ((menu.FindName("scrollViewer") as ScrollViewer)?.Content as Panel)?.Children.OfType<Button>().FirstOrDefault(b =>
-                BindingOperations.GetBinding(b, ContentControl.ContentProperty)?.Path?.Path?.Contains("[mainmenuencyclopedia]") == true);
-            if (entry == null) return;      // has the words already
-            BindingOperations.ClearBinding(entry, ContentControl.ContentProperty);
-            entry.Content = MenuText;
-            entry.ToolTip = MenuTip;
-        }
-        catch (Exception ex) { Api.LogFailure("the main menu keeps the word ENCYCLOPEDIA", ex); }
     }
 
     private static void Bind(Assembly game)
