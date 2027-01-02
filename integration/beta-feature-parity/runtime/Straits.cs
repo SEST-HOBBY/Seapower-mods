@@ -135,20 +135,28 @@ internal static class Straits
 		}
 	}
 
+	// EditGrid<T>.Builder.Set by a delegate. MNO Loader 1.2.8 looks up every game member a library names
+	// before it lets a plugin beside it start, cannot follow this one, and would keep MNO Ground War out.
+	private static Action<long, TerrainEdit<T>> Setter<T>(object builder) =>
+		(Action<long, TerrainEdit<T>>)Delegate.CreateDelegate(typeof(Action<long, TerrainEdit<T>>), builder, "Set");
+
 	// The edits there are, with water where a canal lies; deeper ones stay.
 	internal static TerrainEditLayer Widened(TerrainEditLayer own, int[] channels)
 	{
 		var made = new TerrainEditLayer.Builder();
-		foreach (KeyValuePair<long, TerrainEdit<EditHeight>> edit in own.Heights.Edits) made.Heights.Set(edit.Key, edit.Value);
-		foreach (KeyValuePair<long, TerrainEdit<byte>> edit in own.Splat.Edits) made.Splat.Set(edit.Key, edit.Value);
-		foreach (KeyValuePair<long, TerrainEdit<bool>> edit in own.VegetationMask.Edits) made.VegetationMask.Set(edit.Key, edit.Value);
+		Action<long, TerrainEdit<EditHeight>> heights = Setter<EditHeight>(made.Heights);
+		Action<long, TerrainEdit<byte>> splat = Setter<byte>(made.Splat);
+		Action<long, TerrainEdit<bool>> green = Setter<bool>(made.VegetationMask);
+		foreach (KeyValuePair<long, TerrainEdit<EditHeight>> edit in own.Heights.Edits) heights(edit.Key, edit.Value);
+		foreach (KeyValuePair<long, TerrainEdit<byte>> edit in own.Splat.Edits) splat(edit.Key, edit.Value);
+		foreach (KeyValuePair<long, TerrainEdit<bool>> edit in own.VegetationMask.Edits) green(edit.Key, edit.Value);
 		EquirectGrid grid = TerrainEditLayer.HeightLattice;
 		for (int i = 0; i < channels.Length; i += 3)
 		{
 			long node = grid.Node(channels[i], channels[i + 1]);
 			if (own.Heights.TryGet(node, out TerrainEdit<EditHeight> there) && there.Value.Metres <= channels[i + 2]) continue;
 			grid.NodeGeo(node, out double latitude, out double longitude);
-			made.Heights.Set(node, new TerrainEdit<EditHeight>(latitude, longitude, EditHeight.FromMetres(channels[i + 2])));
+			heights(node, new TerrainEdit<EditHeight>(latitude, longitude, EditHeight.FromMetres(channels[i + 2])));
 		}
 		return made.Build();
 	}

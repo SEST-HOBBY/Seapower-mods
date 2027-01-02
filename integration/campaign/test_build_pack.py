@@ -4855,8 +4855,8 @@ class SameNationDiscount(unittest.TestCase):
                       "commander, ", page)
         self.assertIn(f"the {counts['Italy']} classes registered to Italy for an Italian commander", page)
         # A count of one is a word (review of 10 Nov 2026).
-        self.assertIn("the one class registered to Norway for a Norwegian commander and the one "
-                      "class registered to Denmark for a Danish commander. Every other class costs "
+        self.assertIn("the one class registered to Norway for a Norwegian commander and the "
+                      f"{counts['Denmark']} classes registered to Denmark for a Danish commander. Every other class costs "
                       "its listed price.", page)
         self.assertIn("no class for a New Zealand commander (none is registered to New Zealand)", page)
         self.assertNotRegex(page, r"\b1 classes|\bthe 1 class\b")

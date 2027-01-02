@@ -9,6 +9,9 @@
 3826122523	tools	-	Kanalratte (R.A.T.S.)	Land heights and sea depths on the tactical map.
 3826396311	tools	-	Kanalratte (R.A.T.S.)	Moves the game's windows out onto a second monitor.
 3833019654	tools	-	Kanalratte (R.A.T.S.)	A sensor board and sensor pictures for your own units.
+3826433579	tools	1.2.26	Kanalratte (R.A.T.S.)	Your ships and aircraft talk on the radio, each with its own voice and callsign. The voices are the two packs below.
+3864626995	tools	1.2.26	Kanalratte (R.A.T.S.)	30 male English voices for Radio Net, in seven accents.
+3864604906	tools	1.2.26	Kanalratte (R.A.T.S.)	13 female English voices for Radio Net, in six accents.
 3774105087	tools	-	AlbertKJ	Sends helicopters to pick up survivors on their own.
 3790594162	tools	-	Yoshi	Extra radio calls for identifying and challenging ships and aircraft.
 3813157776	campaign	-	Bungalow	The campaign engine. Global Command Operations (GCO) runs on it.
@@ -45,6 +48,7 @@
 3599752717	europe	-	5_12	The modern Royal Navy, with Astute and Vanguard submarines.
 3488139470	europe	-	Mitchell600	The modern Italian navy: FREMM and PPX among them.
 3390330875	usa	-	Mitchell600	The modern US Navy: Arleigh Burke, Wasp, Freedom, Zumwalt, F-35C, Super Hornet and MH-60.
+3851194199	usa	1.2.26	小蓝熊我囸你仙人	Anti-submarine missiles fired from torpedo tubes: Sea Lance on Virginia-class and SUBROC on Los Angeles-class submarines.
 3456859157	pacific	-	ManeuverWarfare	Japanese Mogami-class frigates.
 3802216383	pacific	-	Tanaka1224	The Japanese helicopter carriers Hyūga and Ise.
 3432592449	usa	-	Steam user "Username"	The last eight Nimitz-class carriers with their own numbers and emblems.
@@ -156,6 +160,7 @@
 3601891050	shared	-	FallschimJager705	Small reconnaissance drones: Orlan-10, Forpost-R, RQ-7 and quadcopters.
 3408662804	russia	-	misaka	The Iskander ballistic missile launcher.
 3470643173	pacific	-	FallschimJager705	Japan's Type 12 shore-based anti-ship missiles, with the 900 km version.
+3556629790	shared	1.2.26	ManeuverWarfare	ICBM silo fields for the mission editor: Minuteman III for the United States and RT-23 (SS-24) for the Soviet side.
 3571718093	shared	-	ManeuverWarfare	Road-mobile ICBMs: Topol-M and DF-41.
 3603306548	russia	-	FallschimJager705	Russian self-propelled guns: Msta-S and Malva.
 3603367264	europe	-	FallschimJager705	Self-propelled guns: PzH 2000 and K9 for several NATO armies and South Korea.
@@ -197,6 +202,7 @@
 3866773268	civil	1.2.23	General Consensus	Five classes of gas-powered container ship, from a 170 m feeder to a 400 m giant, in thirty named ships.
 3866809813	civil	1.2.23	General Consensus	Seventeen working cargo ships: refrigerated ships, a bulk carrier, a fish carrier and small coasters.
 3866888270	civil	1.2.23	General Consensus	Fifty unarmed fishing boats from eight nations, from 21 m trawlers to 64 m squid jiggers.
+3865606948	civil	1.2.26	General Consensus	Two intelligence ships, the French Dupuy de Lôme and the Polish Jerzy Różycki, and the US sea base Hershel Woody Williams.
 3584490776	pacific	1.2	DerEkLeE, MayaVT, ManeuverWarfare, MackerelPurpura	The Taiwanese navy: eight ships and submarines and the MD 500 helicopter.
 3814016483	pacific	1.2	knee_mortar, TofuFallingFromSky	Japanese destroyers in several fits, from Kongo to the new frigates.
 3833955155	pacific	1.2	TofuFallingFromSky	Japanese submarines: Oyashio, Soryu and Taigei classes.

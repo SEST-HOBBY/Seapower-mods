@@ -17,8 +17,9 @@ Its decisions come from GPT's own records in gpt-20261130/:
              overrides/BASIS.json records the canonical bytes each one was
              reconciled against; a canonical change stops the build until the
              override is merged again;
-  plugins    SEST.ContactsFix, SEST.IdentifyDataPaths and SEST.RuntimeFixes
-             come from the current candidate (--candidate), not the pack;
+  plugins    SEST.ContactsFix, SEST.IdentifyDataPaths, SEST.RuntimeFixes and
+             MNO.GroundWar come from the current candidate (--candidate), not
+             the pack; plugins/ground/ is integration/ground-war/pack;
   recipes    files that are mostly an author's or the game's text are not
              shipped; tools/mno_local_recipes.py derives their local-assembly
              recipes against the current sources (GPT's recipe paths, renames,
@@ -44,7 +45,9 @@ import publish  # noqa: E402
 
 GPT = HERE / 'gpt-20261130'
 OVERRIDES = HERE / 'overrides'
-PLUGINS = ('SEST.ContactsFix.dll', 'SEST.IdentifyDataPaths.dll', 'SEST.RuntimeFixes.dll')
+PLUGINS = ('SEST.ContactsFix.dll', 'SEST.IdentifyDataPaths.dll', 'SEST.RuntimeFixes.dll', 'MNO.GroundWar.dll')
+# The ground war's maps and tables, read from plugins/ground beside its plugin.
+GROUND = ROOT / 'integration' / 'ground-war' / 'pack'
 # Canonical paths a capture renamed: GPT's recipe path -> current path.
 RENAMES = {'vessels/usn_cvn_gerald_r_ford_easr.ini': 'vessels/usn_cvn_ford_easr.ini'}
 # GPT's recipe paths MNO no longer ships. Collection Fixes restored the game's
@@ -142,6 +145,8 @@ def main():
         final[p] = b
     for name in PLUGINS:
         final[f'plugins/{name}'] = (a.candidate / name).read_bytes()
+    for f in sorted(GROUND.iterdir()):
+        final[f'plugins/ground/{f.name}'] = f.read_bytes()
     for p in sorted(edited - set(canon)):            # GPT's additions (DISTRIBUTION-SCOPE.txt)
         if (OVERRIDES / p).is_file():
             final[p] = (OVERRIDES / p).read_bytes()

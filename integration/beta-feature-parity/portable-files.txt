@@ -38,6 +38,7 @@ IcebergField.cs
 IniSaveRules.cs
 InventoryLedger.cs
 LandWarRules.cs
+LauncherShareRules.cs
 LoadOrderOfferRules.cs
 LoadoutMergeRules.cs
 LocalWeatherPolicy.cs
@@ -48,10 +49,12 @@ MissionEndRules.cs
 MissionStormRules.cs
 MissionWeatherMapRules.cs
 MissionWeatherRules.cs
+OwnAirLoadsRules.cs
 PalletStrikesRules.cs
 PlacedWeatherRules.cs
 Policy.cs
 RegionalWatch.cs
+SavedLoadoutsRules.cs
 SeaIceMapRules.cs
 SeaIceModel.cs
 SeaIceRules.cs
@@ -79,3 +82,15 @@ SeaIceAntarcticData.g.cs
 SeaIceArcticData.g.cs
 SeaIceData.g.cs
 UnitRulesData.g.cs
+
+# MNO Ground War's rules (integration/ground-war/core), all of them.
+../../ground-war/core/Battalions.cs
+../../ground-war/core/Gates.cs
+../../ground-war/core/GroundAttack.cs
+../../ground-war/core/GroundBridges.cs
+../../ground-war/core/GroundRoads.cs
+../../ground-war/core/GroundRules.cs
+../../ground-war/core/GroundSim.cs
+../../ground-war/core/Pace.cs
+../../ground-war/core/Places.cs
+../../ground-war/core/RoadTiles.cs

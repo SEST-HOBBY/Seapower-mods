@@ -7,7 +7,7 @@ Modern Naval Operations collection subscribes you to everything
 below in one press. This list is here to check against;
 MOD-LIST.txt says what each mod is for and what changed.
 
-247 Workshop items. The first group each supply a file a mission or
+253 Workshop items. The first group each supply a file a mission or
 the world campaign names directly - by Type=, SquadronReference=,
 VariantReference=, a loadout's store, or a model folder a placed
 unit's own file draws from. A missing one leaves that unit out of
@@ -48,6 +48,10 @@ of Combat Cost Tracker (3807187341), and THE REDFOR MOD includes
 MORE SU-24M VARIANTS (3716049886). The two Royal Navy mods their author
 marks [OLD], Type 23 (3378409795) and Lynx (3373356293), are replaced by
 Euromod - Modern British Navy and MNO's own Wildcat.
+In 1.2.26 six join: R.A.T.S. Radio Net (3826433579) with its male and
+female voices (3864626995, 3864604906), the intelligence ships
+(3865606948), ICBM silos (3556629790, back on the list), Sea Lance
+and SUBROC (3851194199).
 
 Workshop id   supplies                         mod
 
@@ -245,6 +249,9 @@ TRAM runs on the default version only.
 3813157776    library                          Dynamic Campaign Mod
 3790594162    library                          Identify Expanded
 3432592449    shadowed                         Nimitz Expanded
+3864604906    library                          R.A.T.S. Radio - English Female Pack
+3864626995    library                          R.A.T.S. Radio - English Male Pack
+3826433579    library                          R.A.T.S. Radio Net
 3843688859    library                          R.A.T.S. Rigging
 3833019654    library                          R.A.T.S. Sensor Views
 3796706214    library                          Real photos of airplanes and helicopters
@@ -299,6 +306,7 @@ its nations, and South Africa sails and flies its own there.
 3866847655    other campaigns                  Gulf Navies
 3867192260    other campaigns                  Hospital and Rescue Ships: Macaone and Olterra
 3856830765    other campaigns                  Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)
+3556629790    other campaigns                  ICBM silos
 3866850054    other campaigns                  IRGC Navy
 3867190309    other campaigns                  Italian Aircraft Carrier Cavour (C 550)
 3867328938    other campaigns                  Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F
@@ -333,11 +341,13 @@ its nations, and South Africa sails and flies its own there.
 3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3836992660    other campaigns                  Swedish Armed Forces - Combined pack
+3865606948    other campaigns                  Tell me Spies, tell me sweet little spies
 3866888270    other campaigns                  Trawlers, Jiggers, Fishing Vessels
 3865216392    other campaigns                  Turkish Navy Mod
 3672072359    other campaigns                  Ultimate Missile Workshop
 3854695894    other campaigns                  US Army Long Range Fires
 3865502006    other campaigns                  US Navy - Whidbey Island-class LSD
+3851194199    other campaigns                  USN Submarine Standoff ASW: UUM-125 Sea Lance & UUM-44 SUBROC
 3862627016    other campaigns                  Whales & Dolphins of the World
 3862178424    other campaigns                  六代机补全计划 (F-47)
 

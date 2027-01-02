@@ -7,10 +7,12 @@ What the collection can field for a Royal Navy led NATO task group in the
 High North in 2028: the Type 45 and Type 23 with their Merlin and Wildcat
 flights, a Tide-class tanker, the Danish Iver Huitfeldt class, the Dutch
 De Zeven Provincien and Karel Doorman classes, the Norwegian Skjold class,
-and the Royal Air Force's Poseidon and Typhoon. It has no Type 26 or Type
-31, no Fridtjof Nansen class, no Norwegian F-35A and no Norwegian P-8
-airframe of its own (the Poseidon file carries a Norwegian squadron, which
-the missions place).
+and the Royal Air Force's Poseidon and Typhoon. The Type 26 (HMS Glasgow
+alone is due by October 2028), the Danish Absalon class and the Norwegian
+F-35A came with later mods and joined the roster on 2 Jan 2027. There is no
+Fridtjof Nansen class and no Norwegian P-8 airframe of its own (the Poseidon
+file carries a Norwegian squadron, which the missions place). The Type 31 is
+left out: the Ministry of Defence gives it only "by the end of this decade".
 
 The rule this campaign is built around: the tanker is the campaign. Bodo
 and Tromso are two days' steaming from the Bear Gap, so the group rearms
@@ -84,6 +86,8 @@ ROSTER = [
     dict(unit="rn_ff_type23", picks=["Variant7", "Variant3", "Variant8", "Variant9",
                                      "Variant10", "Variant11", "Variant12"], points=260,
          note="the Type 23 after her life extension: towed array, Sea Ceptor, a Merlin's deck"),
+    dict(unit="rn_ffg_type26_asw", picks=["Variant1"], points=400,
+         note="HMS Glasgow, the first Type 26, on her first operational deployment"),
     dict(unit="rn_aor_tide", picks=["Variant1", "Variant2", "Variant3", "Variant4"],
          points=160,
          note="SUPPLY: the Tide-class tanker; on sale only where the story brings her up"),
@@ -93,6 +97,8 @@ ROSTER = [
          note="Wildcat HMA2; anti-ship missiles and a light torpedo"),
     dict(unit="hdms_iver_huitfeldt", picks=["Variant2", "Variant3"], points=400,
          note="the Royal Danish Navy's Iver Huitfeldt class; air defence"),
+    dict(unit="hdms_absalon", picks=["Variant3", "Variant4"], points=260,
+         note="Absalon and Esbern Snare, frigates since 2020; anti-submarine, a big deck"),
     dict(unit="rnn_ddg_zeven_mlu", picks=["Variant1", "Variant2"], points=430,
          note="the Royal Netherlands Navy's De Zeven Provincien class; air defence"),
     dict(unit="rnn_ffg_karel_eol", picks=["Variant1", "Variant2"], points=240,
@@ -104,6 +110,8 @@ ROSTER = [
          note="Royal Air Force Poseidon MRA1 out of Andoya or Banak"),
     dict(unit="raf_ef2000_fgr4_late", picks=["Squadron1", "Squadron2"], points=45,
          note="Royal Air Force Typhoon FGR4, forward at Evenes and Banak"),
+    dict(unit="nor_f-35a", picks=["Squadron1"], points=65,
+         note="Royal Norwegian Air Force F-35A, on alert at Evenes"),
 ]
 
 # Air-tasking rows in the fit vocabulary of the aircraft this roster sells.
@@ -121,9 +129,10 @@ SHIPS = ["rn_ddg_type45_26", "rn_ff_type23", "rn_merlin_hm2", "rn_wildcat"]
 OPENING = SHIPS + SUPPLY + ["usn_p8"]
 # The partner navies join from the second week; the Typhoons deploy forward
 # to Norway from the third.
-PARTNERS = ["hdms_iver_huitfeldt", "rnn_ddg_zeven_mlu", "rnn_ffg_karel_eol",
+PARTNERS = ["rn_ffg_type26_asw", "hdms_iver_huitfeldt", "hdms_absalon",
+            "rnn_ddg_zeven_mlu", "rnn_ffg_karel_eol",
             "knm_cor_skjold"]
-AIR = ["raf_ef2000_fgr4_late"]
+AIR = ["raf_ef2000_fgr4_late", "nor_f-35a"]
 WHOLE = SHIPS + ["usn_p8"] + PARTNERS + AIR
 
 # The commander. CommanderNations is the game's own key (nations.ini UK), the

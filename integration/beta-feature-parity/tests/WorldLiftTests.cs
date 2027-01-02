@@ -12,7 +12,7 @@ using System.Runtime.Remoting.Proxies;
 // game's). First without WorldLift, to show what a player reported on 27
 // December 2026; then with it: a new campaign on each side, a campaign begun
 // before the fix, a bought transport, an airlift ordered and flown off, and
-// the ships of the computer's landings.
+// the ships of the computer's landings; then a captain who asks for a landing ship.
 // Usage: WorldLiftTests <flat refs> <SEST.RuntimeFixes.dll> <DynamicCampaignMod.dll> <campaign.json>
 static class WorldLiftTests
 {
@@ -55,7 +55,7 @@ static class WorldLiftTests
                 {
                     case "Ship":
                         value = New("Core.Data.ShipSpec");
-                        Set(value, "IniName", unit); Set(value, "FuelT", 1000.0); Set(value, "EnduranceNm", 6000.0); Set(value, "Value", 300.0); Set(value, "IsMobile", true);
+                        Set(value, "IniName", unit); Set(value, "TypeAbbr", landing.Contains(unit) ? "LSD" : "DDG"); Set(value, "FuelT", 1000.0); Set(value, "EnduranceNm", 6000.0); Set(value, "Value", 300.0); Set(value, "IsMobile", true);
                         ((Dictionary<string, int>)Get(value, "Ammo"))["gun"] = 100;
                         break;
                     case "Aircraft":
@@ -78,6 +78,25 @@ static class WorldLiftTests
     }
 
     static object nav, units;
+    static readonly HashSet<string> landing = new HashSet<string>();
+
+    // A Career begun at Souda Bay, the start of the player who wrote on 2 January 2027
+    // that his shipyard had no landing ship and he wanted to cross to Libya.
+    static object Captain(object definition, string id, out object sim)
+    {
+        object start = Each(Get(definition, "careerStarts"), "starts").Single(s => Id(s) == id), options = New("Core.State.StartOptions");
+        string nation = ((List<string>)Get(start, "nations"))[0];
+        Set(options, "PlayerSideId", "blue"); Set(options, "GroupSeed", 7); Set(options, "NewRules", true);
+        Set(options, "Mode", Enum.Parse(T("Core.State.CampaignMode"), "Career")); Set(options, "CareerStartId", id); Set(options, "CareerNation", nation);
+        Set(options, "CareerPick", T("Core.Sim.CareerStarts").GetMethod("DefaultPick", All).Invoke(null, new[] { definition, units, start, nation, null }));
+        object state = T("Core.Sim.StateFactory").GetMethod("Create", All).Invoke(null, new[] { definition, units, options });
+        sim = Open(state);
+        string why = (string)T("Core.Sim.GameStart").GetMethods(All).Single(m => m.Name == "Apply" && m.GetParameters().Length == 2).Invoke(null, new[] { sim, options });
+        Check(why == null, id + " begins: " + why);
+        Call(sim, "Open");
+        return state;
+    }
+    static List<object> Offered(object sim) => ((IEnumerable)Call(Get(sim, "Admiralty"), "RequestList", false, false)).Cast<object>().ToList();
 
     static object Create(object definition, string side)
     {
@@ -121,6 +140,7 @@ static class WorldLiftTests
         object map = T("Core.Geo.Heightmap").GetMethod("Made", All).Invoke(null, new object[] { bounds, (Func<double, double, short>)((la, lo) => -2000) });
         nav = T("Core.Geo.NavGrid").GetConstructors(All).First(c => c.GetParameters().Length == 2).Invoke(new[] { map, bounds });
         units = new Units().GetTransparentProxy();
+        landing.UnionWith(((Dictionary<string, int>)Get(Get(definition, "ground"), "lift")).Keys);
 
         // DCM alone: two depots of 53 have an airfield.
         object old = Create(definition, "blue");
@@ -130,6 +150,8 @@ static class WorldLiftTests
         object bought = Squadron(old, "Bought", "blue", "ops_ita_sigonella", "usmc_kc-130t", 4);
         Call(Get(Open(old), "Airlift"), "Update");
         Check(!Each(old, "Squadrons").Contains(bought), "without the fix DCM removes a transport squadron of the player's");
+        Captain(definition, "gco_us_navbase_souda", out object alone);
+        Check(Offered(alone).Count > 5 && !Offered(alone).Any(c => landing.Contains((string)Get(c, "Unit"))), "without the fix a captain is shown no landing ship");
 
         fixes.GetMethod("Install", All).Invoke(null, new object[] { dcm });
         bool Stopped() => (bool)fixes.GetField("stopped", All).GetValue(null);
@@ -228,6 +250,37 @@ static class WorldLiftTests
         string Pick(int battalions, params string[] of) => (string)pick.Invoke(null, new object[] { of, battalions, (Func<string, int>)(u => lifts[u]) });
         Check(Pick(1, "wp_bdk_alligator", "usn_lst_newport", "wp_bdk_ropucha") == "wp_bdk_ropucha", "a Ropucha before a museum ship");
         Check(Pick(1, "usn_lst_newport", "wp_bdk_alligator") == "usn_lst_newport", "DCM's own choice when no class of the list is in service");
+        Check(!Stopped(), "no fault on the way");
+
+        // A captain at Souda Bay asks for a landing ship, gets her and may take her ashore in Libya.
+        object career = Captain(definition, "gco_us_navbase_souda", out object his);
+        var shown = Offered(his).Where(c => landing.Contains((string)Get(c, "Unit"))).ToDictionary(c => (string)Get(c, "Unit"));
+        Console.WriteLine("  a captain is shown: " + string.Join(", ", shown.Values.Select(c => Get(c, "Unit") + ((bool)Get(c, "Open") ? "" : " later"))));
+        Check(new[] { "usn_lsd_whidbey_island", "usn_lpd_austin" }.All(u => shown.TryGetValue(u, out object c) && (bool)Get(c, "Open")), "a captain may ask for a dock landing ship");
+        Check(!(bool)Get(shown["usn_lpd_san_antonio"], "Open") && !(bool)Get(shown["usn_lhd_wasp"], "Open") && (int)Get(shown["usn_lhd_wasp"], "Tier") == 2, "the larger ones one and two promotions later");
+        ((IDictionary)Get(career, "Points"))["blue"] = 5000;
+        object admiralty = Get(his, "Admiralty"); admiralty.GetType().GetProperty("NoCounterRoll", All).SetValue(admiralty, true, null);
+        object answer = Call(admiralty, "Ask", shown["usn_lsd_whidbey_island"], false);
+        Check((bool)Get(answer, "Granted"), "she is granted: " + Get(answer, "Refused") + Get(answer, "Reply"));
+        // Her eight hours are cut short: a Career's world takes a minute an hour here.
+        object due = Get(answer, "Order"); Check(((DateTime)Get(due, "Due") - (DateTime)Get(career, "Now")).TotalHours == 8, "in eight hours");
+        Set(due, "Days", 1 / 1440.0);
+        Call(his, "Advance", ((DateTime)Get(career, "Now")).AddMinutes(5));
+        // She sails to join his group and merges as they meet: here at once.
+        // Other groups of the world have ships of her class too, so the group is looked for that is on its way to him.
+        bool Has(object g, string unit) => Each(g, "Ships").Any(h => (string)Get(h, "UnitIni") == unit);
+        object post = Get(Get(career, "Command"), "PlayerNode");
+        object group = Each(career, "TaskForces").Single(g => (int)Get(g, "Id") == (int)Get(post, "MoverId"));
+        Check(!Has(group, "usn_lsd_whidbey_island"), "his group has none of her class yet");
+        object joins = Each(career, "TaskForces").SingleOrDefault(g => ((List<int>)Get(Get(career, "Command"), "Reinforcing")).Contains((int)Get(g, "Id")) && Has(g, "usn_lsd_whidbey_island"));
+        Check(joins != null, "she sails to join his group");
+        Set(joins, "Position", Get(group, "Position"));
+        Call(his, "Advance", ((DateTime)Get(career, "Now")).AddMinutes(5));
+        Check(Has(group, "usn_lsd_whidbey_island"), "and is one of his ships");
+        object tobruk = Each(definition, "bases").Single(b => Id(b) == "reg_rus_tobruk");
+        string no = (string)Call(Get(his, "Invasions"), "AssaultRefused", group, tobruk, false) ?? (string)Call(Get(his, "Missions"), "Invade", group, tobruk);
+        Check(no == null, Get(group, "Name") + " may land at Tobruk: " + no);
+        Console.WriteLine("  " + Get(group, "Name") + " has her at " + Get(career, "Now") + " and sails to take " + Get(tobruk, "name"));
         Check(!Stopped(), "no fault on the way");
 
         // Another campaign keeps DCM's rules.

@@ -98,6 +98,7 @@ from own_aircraft_europe import EUROPE, F35A_BASE, F35A_LIVERY, LOADOUTS_EUROPE,
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import own_airlifters  # noqa: E402
 import own_pacific  # noqa: E402
 import own_royal_navy  # noqa: E402
 import own_us_navy  # noqa: E402
@@ -492,6 +493,9 @@ OWN_LOADOUTS.update(own_us_navy.OWN_LOADOUTS)
 OWN.update(own_royal_navy.OWN)
 OWN_ROUNDS.update(own_royal_navy.OWN_ROUNDS)
 
+# The plain C-17A of GCO's airlift.
+OWN.update(own_airlifters.OWN)
+
 
 def unit_text(a, folder="aircraft"):
     """The alias file: the base unit, and the keys that differ from it."""
@@ -525,15 +529,17 @@ def write(pack=PACK):
             raise SystemExit(f"own_aircraft.py: neither the game nor a mod has aircraft/{a['base']}.ini any more")
         (out / f"{ours}.ini").write_text(unit_text(a), encoding="utf-8")
         paint = "ResourcesLiveryFolder={}\nLiveryTexture={}\n".format(*a["livery"]) if "livery" in a else ""
-        body = f"ServiceDate={a['since']}\n{paint}Nation={a['nation']}\n"
+        def body(q={}):
+            return f"ServiceDate={q.get('since', a['since'])}\n{paint}Nation={q.get('nation', a['nation'])}\n"
+
         general, squadron = (lines(a.get("markings", {}).get(s, {})) for s in ("General", "Squadron1"))
         more = a.get("squadrons", [])
         (out / f"{ours}_squadrons.ini").write_text(
             f"# MNO: {a['base']} under {a['nation']}'s flag (integration/world-sandbox/own_aircraft.py)\n"
             f"# The aircraft itself is loaded from its author's own mod.\n"
             f"[General]\n{general}NationFlagReference=Flag1\nNumberOfSquadrons={1 + len(more)}\n\n"
-            f"[Default]\n{body}\n[Squadron1]\n{squadron}{body}"
-            + "".join(f"\n[Squadron{n}]\n{lines(q.get('markings', {}))}{body}" for n, q in enumerate(more, 2)),
+            f"[Default]\n{body()}\n[Squadron1]\n{squadron}{body()}"
+            + "".join(f"\n[Squadron{n}]\n{lines(q.get('markings', {}))}{body(q)}" for n, q in enumerate(more, 2)),
             encoding="utf-8")
         text = re.sub(rf"(?ms)^\[{re.escape(ours)}\]\n.*?(?=^\[|\Z)", "", text).rstrip("\n")
         text += ("\n\n" if text else "") + (

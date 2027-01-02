@@ -94,6 +94,11 @@ internal static class DcmContracts
         ["GCO's neutral countries"] = new string[] { },
         ["the GCO nuclear rules"] = new string[] { },
         ["the GCO satellites"] = new string[] { },
+        ["the GCO satellite view"] = new string[] {
+            "DynamicCampaignMod.UI.Map.SatelliteLayer::Attach",
+            "DynamicCampaignMod.UI.Map.SatelliteLayer::Detach",
+            "DynamicCampaignMod.UI.Map.SatelliteLayer::Refresh",
+        },
         ["the GCO land war"] = new string[] {
             "DynamicCampaignMod.Core.Sim.LandBattle::Wave",
             "DynamicCampaignMod.Core.Sim.LandBattle::ProduceFor",
@@ -255,6 +260,12 @@ internal static class DcmContracts
             new Row("1.0.5"),
             new Row("1.0.6"),
             new Row("1.0.7"),
+        },
+        ["the GCO satellite view"] = new Row[] {
+            new Row("1.0.4", "fa6281834a1123a1", "206f44cd4b467dbc", "7599a41b36983f21"),
+            new Row("1.0.5", "fa6281834a1123a1", "206f44cd4b467dbc", "7599a41b36983f21"),
+            new Row("1.0.6", "fa6281834a1123a1", "206f44cd4b467dbc", "7d063d3d1287f92f"),
+            new Row("1.0.7", "fa6281834a1123a1", "206f44cd4b467dbc", "7d063d3d1287f92f"),
         },
         ["the GCO land war"] = new Row[] {
             new Row("1.0.4", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),

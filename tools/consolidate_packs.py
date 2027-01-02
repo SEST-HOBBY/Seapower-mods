@@ -312,11 +312,27 @@ def credits_text(staged):
         painted = [p for p in _json.loads(staged["gco_commanders/manifest.json"].decode("utf-8-sig"))["portraits"] if p["kind"] == "painting"]
         photographs = [p for p in _json.loads(staged["gco_commanders/manifest.json"].decode("utf-8-sig"))["portraits"] if p["kind"] == "photograph"]
         if painted:
+            again = sum(1 for p in painted if p.get("redrawn") == "OpenAI image generation")
+            words = {7: "seven", len(painted): "all"}
             L += [""] + textwrap.wrap(
                 f"The {len(painted)} painted commander portraits in gco_commanders "
-                "were generated with Google Gemini by SocRefleX27 / SEST-DEV. The "
-                "officers are invented and show no real person.", 66)
-        if photographs:
+                "were generated with Google Gemini by SocRefleX27 / SEST-DEV"
+                + (f", {words.get(again, again)} of them redrawn with OpenAI image generation" if again else "")
+                + ". The officers are invented and show no real person.", 66)
+        redrawn = [p for p in photographs if p.get("redrawn")]
+        if redrawn:
+            shared = sum(1 for p in redrawn if "BY-SA" in p["licence"])
+            L += [""] + textwrap.wrap(
+                f"The {len(redrawn)} portraits of real officers in gco_commanders are "
+                "redrawn from photographs with OpenAI image generation and used only "
+                "as likenesses of invented commanders. Each is listed with its "
+                "photographer, licence and source in "
+                f"gco_commanders/GCO-COMMANDERS-READ-ME.txt. The {shared} made from "
+                "share-alike photographs are shared under CC BY-SA 4.0 "
+                "(creativecommons.org/licenses/by-sa/4.0/), as their lines there "
+                "say. The appearance of U.S. Department of War (DoW) visual "
+                "information does not imply or constitute DoW endorsement.", 66)
+        elif photographs:
             L += [""] + textwrap.wrap(
                 f"The {len(photographs)} photographs in gco_commanders show real officers, "
                 "used only as likenesses of invented commanders. Each is listed "

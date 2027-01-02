@@ -44,6 +44,9 @@ Everything else in such a row goes by where the officer stands on the sheet.
 Such a row may be shorter than seven, so a sheet of 2 x 2 or 1 x 4 larger
 faces works too: it has two rows of two "faces", or one of four.
 The nation's own row must have the replaced place under "skip".
+
+Paintings redrawn since (take_redrawn_portraits.py, "redrawn" in their entry)
+are not cut again; take "redrawn" out of a navy's entries to go back to its sheet.
 """
 import argparse
 import hashlib
@@ -314,17 +317,18 @@ def main(argv=None):
     folder = a.parse_args(argv).folder
     book = json.loads((SOURCE / "sheets.json").read_text(encoding="utf-8"))
     text = (SOURCE / "commanders.json").read_text(encoding="utf-8")
-    made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet, book["photographs"])]
+    before = json.loads(text)["portraits"]
+    redrawn = {p["navy"] for p in before if p["kind"] == "painting" and "redrawn" in p}
+    made = [face for data, sheet in zip(find(book["sheets"], folder), book["sheets"]) for face in cut(data, sheet, redrawn.union(book["photographs"]))]
     names = [entry["file"] for entry, _ in made]
     if len(set(names)) != len(names):
         raise SystemExit(f"cut_gco_sheet: two faces have the same navy and place: {sorted({n for n in names if names.count(n) > 1})}")
-    before = json.loads(text)["portraits"]
     for p in before:
-        if p["kind"] == "painting":
+        if p["kind"] == "painting" and "redrawn" not in p:
             (SOURCE / p["file"]).unlink(missing_ok=True)
     for entry, data in made:
         (SOURCE / entry["file"]).write_bytes(data)
-    kept = [p for p in before if p["kind"] != "painting"]
+    kept = [p for p in before if p["kind"] != "painting" or "redrawn" in p]
     (SOURCE / "commanders.json").write_text(with_portraits(text, kept + [e for e, _ in made]), encoding="utf-8", newline="\n")
     (SOURCE / "sheets.json").write_text(sheets_text(book), encoding="utf-8", newline="\n")
     print(f"{len(made)} faces of {len({e['navy'] for e, _ in made})} navies from {len(book['sheets'])} sheets")

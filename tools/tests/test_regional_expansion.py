@@ -65,6 +65,9 @@ class RegionalExpansionTest(unittest.TestCase):
     def test_original_is_archived_and_gco_and_its_regional_cuts_are_the_menu_entries(self):
         shipped = json.loads((DIST / VARIANT).read_text(encoding="utf-8"))
         self.assertEqual(self.variant, shipped)
+        # The layer of January 2027 has its own test (test_new_arrivals.py).
+        import new_arrivals
+        world = new_arrivals.take_out(self.variant)
         self.assertEqual(json.loads((DIST / ORIGINAL).read_text(encoding="utf-8")), self.original)
         # GCO is the one dynamic campaign (its two regional cuts left after 1.2.3).
         self.assertEqual(sorted(p.parent.name for p in PACK.glob("*/campaign.json")),
@@ -83,9 +86,9 @@ class RegionalExpansionTest(unittest.TestCase):
         harbours = json.loads((ROOT / "integration/land-warfare/theatres.json").read_text(encoding="utf-8"))["harbours"]
         self.assertEqual(len(self.variant["bases"]),
                          len(self.original["bases"]) + 55 + ARCTIC_BASES + len(south["bases"]) + AFRICA_BASES + len(harbours) - 1)
-        self.assertEqual(len(self.variant["forces"]),
+        self.assertEqual(len(world["forces"]),
                          len(self.original["forces"]) + 26 + DETAIL_FORCES + ARCTIC_FORCES + AFRICA_FORCES - len(left))
-        self.assertEqual(len(self.variant["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS
+        self.assertEqual(len(world["patrols"]), len(self.original["patrols"]) + 5 + DETAIL_PATROLS + ARCTIC_PATROLS
                          + AFRICA_PATROLS)
         # MNO's own aircraft for the nations that joined after the original's purchase list was made.
         joined = {uid: a for uid, a in own_aircraft.OWN.items() if a["nation"] in africa_antarctica.NATION_SIDE}
@@ -103,9 +106,9 @@ class RegionalExpansionTest(unittest.TestCase):
         # The names of its ships are in the game's own spelling since (hull_name_match.py).
         import hull_name_match
         kept = hull_name_match.apply(dict(self.original, forces=kept))[0]["forces"]
-        self.assertEqual([without_detail(f) for f in self.variant["forces"][:len(kept)]], kept,
+        self.assertEqual([without_detail(f) for f in world["forces"][:len(kept)]], kept,
                          "Combined campaign must retain every original forces entry but those 1.2.2 took out")
-        self.assertEqual(self.variant["patrols"][:len(self.original["patrols"])], self.original["patrols"],
+        self.assertEqual(world["patrols"][:len(self.original["patrols"])], self.original["patrols"],
                          "Combined campaign must retain every original patrols entry")
         self.assertEqual({b["id"] for b in self.variant["bases"][:len(self.original["bases"])]},
                          {b["id"] for b in self.original["bases"]})
@@ -113,7 +116,10 @@ class RegionalExpansionTest(unittest.TestCase):
                           if r["unit"] not in joined],
                          [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]
                           if r["unit"] not in lacks])
-        self.assertEqual({unit: value for unit, value in self.variant["values"].items() if unit not in joined},
+        # The civil aircraft of the airlift are worth what its other transports are (landings_airlift.py).
+        hired = {unit for unit in self.variant["values"] if unit.startswith("civ_")} - set(self.original["values"])
+        self.assertEqual({self.variant["values"][unit] for unit in hired}, {46})
+        self.assertEqual({unit: value for unit, value in self.variant["values"].items() if unit not in joined and unit not in hired},
                          {unit: value for unit, value in self.original["values"].items() if unit not in lacks})
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
         bases = {b["id"]: b for b in self.variant["bases"]}
@@ -121,7 +127,7 @@ class RegionalExpansionTest(unittest.TestCase):
         red_arctic = sum(f["side"] == "red" for f in arctic_theatre.FORCES)
         red_africa = sum(bases[f["base"]]["side"] == "red" for f in africa_antarctica.FORCES)
         red_left = sum(f["side"] == "red" and f["name"] in left for f in builder_world_before_122(self))
-        self.assertEqual(sum(f["side"] == "red" for f in self.variant["forces"]),
+        self.assertEqual(sum(f["side"] == "red" for f in world["forces"]),
                          123 + red_detail + red_arctic + red_africa - red_left)
 
     def test_shipped_variant_is_exactly_the_spec_rebuilt(self):
@@ -149,7 +155,8 @@ class RegionalExpansionTest(unittest.TestCase):
         for unit, load in added.items():
             self.assertEqual(self.variant["replenishment"][unit], load)
             self.assertNotIn(unit, self.original["replenishment"])
-        cargo = [f for f in self.variant["forces"] if f.get("cargo")]
+        import new_arrivals
+        cargo = [f for f in new_arrivals.take_out(self.variant)["forces"] if f.get("cargo")]
         self.assertEqual(len(cargo), sum(bool(f.get("cargo")) for f in self.original["forces"]) + 4 + DETAIL_CARGO + ARCTIC_CARGO)
         for f in cargo:
             self.assertEqual(f["type"], "Surface")

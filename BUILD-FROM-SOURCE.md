@@ -1,10 +1,11 @@
 # Building MNO's code from source
 
-Modern Naval Operations and MNO Loader ship six compiled plugins on the Steam Workshop. This page
-says which source each one is built from, how to build it, and which SHA-256 the build must give,
-so that anyone can check the Workshop files against this repository.
+Modern Naval Operations and MNO Loader ship seven compiled plugins on the Steam Workshop (six before
+1.2.26, which brought ground missions). This page says which source each one is built from, how to
+build it, and which SHA-256 the build must give, so that anyone can check the Workshop files against
+this repository.
 
-State of 1 January 2027: Modern Naval Operations 1.2.24 (published)
+State of 2 January 2027: Modern Naval Operations 1.2.26 (published)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.8 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -18,19 +19,21 @@ Each release adds a block under "Expected results".
 | `plugins/SEST.RuntimeFixes.dll` | MNO | `integration/beta-feature-parity/runtime` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.ContactsFix.dll` | MNO | `integration/beta-feature-parity/ui` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.IdentifyDataPaths.dll` | MNO | `integration/beta-feature-parity/identify` | `integration/mno-loader/build-keel-mods.sh` |
+| `plugins/MNO.GroundWar.dll` (from 1.2.26) | MNO | `integration/ground-war/core`, `integration/ground-war/dcm`; its data in `plugins/ground/` is `integration/ground-war/pack` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.MenuBackground.dll` | MNO | `integration/menu-background/SestMenuBackground.cs`, `stubs/AnchorChain.cs` | `integration/menu-background/build_plugin.py` |
 
-Each of the three Keel plugins also compiles `integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs`.
+Each of the three SEST Keel plugins also compiles `integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs`;
+`MNO.GroundWar.dll` uses the Runtime's copy of it.
 `build-keel-mods.sh` copies the sources to a staging folder, adds one line above each plugin's
 `[ACPlugin]` (`[ACDependency("io.github.sest-hobby.mno-compat", "1.0.0", null)]`) and generates a
-one-line file that pins the Runtime's SHA-256 into the other two. It checks that the staged copy is
+one-line file that pins the Runtime's SHA-256 into the others. It checks that the staged copy is
 the original plus exactly that line. Nothing else is generated.
 
 ## What you need
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.25 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.26, with the ground missions plugin in 1.2.26 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -45,7 +48,7 @@ the original plus exactly that line. Nothing else is generated.
 # MNO Loader (two DLLs)
 integration/mno-loader/build.sh  <out>/loader  <references>
 
-# The three Keel plugins; the second argument is the Loader build they call
+# The Keel plugins; the second argument is the Loader build they call
 integration/mno-loader/build-keel-mods.sh  <out>/plugins  <out>/loader  <references>
 
 sha256sum <out>/loader/*.dll <out>/plugins/*.dll
@@ -57,7 +60,18 @@ builds from the same inputs give the same bytes.
 
 ## Expected results
 
-### MNO 1.2.25 (built 1 January 2027, not published)
+### MNO 1.2.26 (published 2 January 2027)
+
+SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.26/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `34ac0a5e30b183c12efdb6cf6682b2710d9c4f4d6aee982327f802ed7a013f81` |
+| `plugins/SEST.ContactsFix.dll` | `c7b35a4d82cb63f853231f785d97ca4c18e4e1189032d44d3c37ccec73d89ca6` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `4c3e026e7c765134873b696c9424a45d51b7562117915e1eb4ec21f0488688cb` |
+| `plugins/MNO.GroundWar.dll` | `659ef800cea5e7e5cad2bd6399738713b052eb8dfee8dc829d3ea5a05583f30e` |
+
+### MNO 1.2.25 (published 1 January 2027)
 
 SDK 8.0.428. Record: `docs/releases/1.2.25/build-receipt.json`.
 
@@ -329,6 +343,8 @@ the one on Steam.
 
 ## Licence
 
-MNO's own code is MIT, © SocRefleX27 / SEST-DEV. The Anchor Chain policy and adapter files MNO
-Loader builds on keep their own MIT notice (`integration/beta-anchorchain/LICENSE.md`, shipped with
-MNO Loader as `LICENSE-beta-anchorchain.md`).
+MNO's own code is © SocRefleX27 / SEST-DEV, all rights reserved. Versions
+published with an MIT notice (for example MNO 1.2.24 and MNO Loader 1.2.8) stay under MIT. Anyone may
+build the code privately to check the Workshop files against it. Terms: [`LICENSE.md`](LICENSE.md),
+section 1. The Anchor Chain code MNO Loader builds on keeps its own MIT notice
+(`integration/beta-anchorchain/LICENSE.md`, shipped with MNO Loader as `LICENSE-beta-anchorchain.md`).

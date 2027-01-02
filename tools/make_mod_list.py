@@ -39,7 +39,7 @@ ITEM = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 OWN = (order.MNO_LOADER, order.MNO)
 STEAM_LIMIT = 8000   # characters in one Steam discussion post
 STEAM_VERSIONS = 2   # how many versions' changes the Steam post repeats
-STEAM_JOINED = 8     # more mods than this joining at once are named, not described, in the Steam post
+STEAM_JOINED = 5     # more mods than this joining at once are named, not described, in the Steam post
 GROUPS = {
     "tools": "Loaders, tools and windows",
     "campaign": "Campaign and resupply",

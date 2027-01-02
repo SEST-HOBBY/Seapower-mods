@@ -119,6 +119,10 @@ def world(original, cfg, resolves=None):
     # that were land on the route planner's map.
     import shipping_canals
     new = shipping_canals.apply(new)
+    # What the collection gained since those layers: ships and aircraft that could
+    # be bought and were nowhere in the world.
+    import new_arrivals
+    new = new_arrivals.apply(new, resolves)
     # Named ships spelled the way the game's own hull list spells them, so each
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match
@@ -133,6 +137,7 @@ def world(original, cfg, resolves=None):
     import land_warfare
     land_warfare.apply(new)
     land_warfare.apply_land(new)
+    new = new_arrivals.apply_after_land(new, resolves)
     # The troops every amphibious ship carries, and each nation's airlift transport.
     import landings_airlift
     landings_airlift.apply(new)

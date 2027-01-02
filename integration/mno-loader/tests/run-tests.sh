@@ -51,7 +51,7 @@ tests="$root/integration/beta-feature-parity/tests"
 csc "${switches[@]}" -target:exe "-out:$fork/AssemblyPolicyTests.exe" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "$tests/AssemblyPolicyTests.cs"
 mapfile -t betaapi < <(ls "$tests"/BetaApiTests*.cs | LC_ALL=C sort)
 csc "${switches[@]}" -target:exe "-out:$fork/BetaApiTests.exe" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "${betaapi[@]}"
-# The three SEST beta mods, fork flavour, from their unchanged sources with
+# The three SEST beta mods and the ground war, fork flavour, from their unchanged sources with
 # this compiler, as build-roslyn.ps1 builds them (the Keel flavour tests
 # compare the Keel flavour's IL with these, method by method).
 beta="$root/integration/beta-feature-parity"
@@ -60,12 +60,14 @@ mkdir -p "$forkmods/generated"
 mapfile -t runtimesrc < <(ls "$beta"/runtime/*.cs | LC_ALL=C sort)
 csc "${switches[@]}" -target:library "-out:$forkmods/SEST.RuntimeFixes.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "${runtimesrc[@]}"
 runtimesha=$(sha256sum "$forkmods/SEST.RuntimeFixes.dll" | cut -d' ' -f1)
-for ns in Sest.UiFixes Sest.IdentifyDataPaths; do
+for ns in Sest.UiFixes Sest.IdentifyDataPaths Mno.Ground; do
     printf 'namespace %s { internal static class BuildPins { internal const string RuntimeSha256 = "%s"; } }\n' "$ns" "$runtimesha" > "$forkmods/generated/$ns.Pins.cs"
 done
 mapfile -t uisrc < <(ls "$beta"/ui/*.cs | LC_ALL=C sort)
 csc "${switches[@]}" -target:library "-out:$forkmods/SEST.ContactsFix.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "${uisrc[@]}" "$forkmods/generated/Sest.UiFixes.Pins.cs"
 csc "${switches[@]}" -target:library "-out:$forkmods/SEST.IdentifyDataPaths.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "$beta"/identify/*.cs "$forkmods/generated/Sest.IdentifyDataPaths.Pins.cs"
+mapfile -t groundsrc < <(ls "$root"/integration/ground-war/core/*.cs "$root"/integration/ground-war/dcm/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$forkmods/MNO.GroundWar.dll" "${refargs[@]}" "-r:$fork/AnchorChain.dll" "-r:$forkmods/SEST.RuntimeFixes.dll" "${groundsrc[@]}" "$forkmods/generated/Mno.Ground.Pins.cs"
 # The Keel flavour, twice, to show the build is reproducible.
 "$root/integration/mno-loader/build-keel-mods.sh" "$work/keel-mods" "$build" "$refs" > "$work/keel-mods.log" 2>&1
 "$root/integration/mno-loader/build-keel-mods.sh" "$work/keel-mods-again" "$build" "$refs" > "$work/keel-mods-again.log" 2>&1
@@ -101,7 +103,7 @@ t() {
 }
 reproducible() {
     local n
-    for n in SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll build-receipt.json; do
+    for n in SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll MNO.GroundWar.dll build-receipt.json; do
         cmp "$work/keel-mods/$n" "$work/keel-mods-again/$n" || return 1
     done
     echo "Keel flavour checks passed: two builds are byte-identical"

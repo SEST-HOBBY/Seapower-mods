@@ -39,14 +39,20 @@ gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 (gco_briefing/charts.bin) are drawn by SEST from Natural Earth
 map data (naturalearthdata.com, public domain).
 
-The 147 painted commander portraits in gco_commanders were
-generated with Google Gemini by SocRefleX27 / SEST-DEV. The
-officers are invented and show no real person.
+The 35 painted commander portraits in gco_commanders were
+generated with Google Gemini by SocRefleX27 / SEST-DEV, all of
+them redrawn with OpenAI image generation. The officers are
+invented and show no real person.
 
-The 122 photographs in gco_commanders show real officers, used
-only as likenesses of invented commanders. Each is listed with its
+The 176 portraits of real officers in gco_commanders are redrawn
+from photographs with OpenAI image generation and used only as
+likenesses of invented commanders. Each is listed with its
 photographer, licence and source in gco_commanders/GCO-COMMANDERS-
-READ-ME.txt.
+READ-ME.txt. The 20 made from share-alike photographs are shared
+under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/), as
+their lines there say. The appearance of U.S. Department of War
+(DoW) visual information does not imply or constitute DoW
+endorsement.
 
 Commander portraits from Pacific 2027 - Dynamic Campaign by
 TofuFallingFromSky (workshop 3820272150), with its author's
@@ -294,10 +300,6 @@ listed whatever the percentage: they are still that author's.
        95%  aircraft/usn_fa-18f_squadrons.ini
        99%  ammunition/usn_agm-84d.ini
 
-  FAMM and MACE Loadouts  (workshop 3849836588)
-       90%  land_units/usa_ifpc_usa-8nm_sam_variants.ini from usa_agm-188a_container_launcher_variants.ini
-       90%  land_units/usa_typhon_battery_ssm_variants.ini from usa_agm-188a_container_launcher_variants.ini
-
   French Air Force  (workshop 3758943352)
        95%  aircraft/fr_rafale_b_l.ini
        95%  aircraft/fr_rafale_c_l.ini
@@ -322,6 +324,10 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_rgm-111e.ini
       100%  ammunition/usn_rim-111e-a.ini
       100%  ammunition/usn_ugm-111e.ini
+
+  ICBM silos  (workshop 3556629790)
+       90%  land_units/usa_ifpc_usa-8nm_sam_variants.ini from usaf_icbm_silo_variants.ini
+       90%  land_units/usa_typhon_battery_ssm_variants.ini from usaf_icbm_silo_variants.ini
 
   IRGC Navy  (workshop 3866850054)
       100%  ammunition/mfw_sayyad3.ini

@@ -671,9 +671,28 @@ gets them once, at its next load. Transports the player buys join the airlift
 of the nearest depot, where DCM removed them. The computer's landings use ship
 classes GCO's navies have in service. The troops each amphibious class carries
 and each nation's transport aircraft are campaign data
-(`integration/world-sandbox/landings_airlift.py`). `WorldLift=0` leaves DCM's
-own airlift. `tests/WorldLiftTests.cs` runs it on DCM itself, from the order to
-the delivery.
+(`integration/world-sandbox/landings_airlift.py`). A Career's commander of one
+task force may ask for landing ships too, which DCM keeps for a task group and
+up: the dock landing ships at once, the larger ones one and two promotions
+later. `WorldLift=0` leaves DCM's own rules. `tests/WorldLiftTests.cs` runs it
+on DCM itself, from the airlift order to the delivery and from a captain's
+request at Souda Bay to his landing at Tobruk.
+
+`runtime/WorldAirlifters.cs` and `WorldSealift.cs` give that airlift, and the
+divisions at sea, the aircraft and ships that would carry them. A depot's
+transports come in pairs of the types on its nation's list (`AirliftTypes.cs`):
+C-17As for the eight air forces that fly them and for NATO's shared wing, Y-20s,
+Il-76s, A400Ms and C-130s, and beside them civil aircraft such as Atlas Air's
+and Cargolux's 747-8F. Each carries its own load (C-17A 58 t, 747-8F 100 t; DCM
+has 15 t for all), and a flight still goes for 7.5 t, where DCM would wait for
+half a load. A campaign begun earlier keeps its number of transports and gets
+the types once, at its next load; the squadrons fly their own nation's flag. The
+plain C-17A is MNO's alias of FAMM and MACE Loadouts' missile carrier
+(`world-sandbox/own_airlifters.py`). Divisions sail in roll-on ships, vehicle
+carriers and ferries, not in bulk carriers and tankers. The lists, loads and
+their sources are in `world-sandbox/landings_airlift.py`. `WorldTransports=0`
+leaves DCM's one type per nation. `tests/WorldAirliftersTests.cs` runs it on DCM
+itself.
 
 `runtime/LoadOrderOffer.cs` puts "MNO recommended order" in the Mod Manager's
 Mod Profiles, always with the list of the installed MNO (`LOAD-ORDER.txt`).
@@ -822,6 +841,17 @@ Both were run with the real add-on in `integration/land-warfare/headless` style,
 as shop and as Career request; nothing of the add-on may be copied here, so the
 suite only checks the words.
 
+`runtime/GroundRequests.cs` (words in `GroundRequestRules.cs`, same switch) puts
+right what a Career says about a division asked for. DCM's request is made for
+ships: the superior promised it "at Souda Bay in eight hours", could hand over
+another nation's division instead, and no ship could be asked for while one
+mustered. Now the answer names the front, a division comes as asked or not at
+all, ships and divisions are counted apart, and the Requests tab shows its own
+flag and nation and, for an offer taken before, which division comes. It works on
+DCM's own methods after the add-on's hooks and knows a division by the arrow in
+its name. `tests/GroundRequestsTests.cs` runs it on DCM's own Career and window,
+with a stand-in for what the add-on writes there.
+
 `runtime/BaseDamage.cs` (words in `BaseDamageRules.cs`) shows what a battle did to
 a base. DCM closes the runway of an air base destroyed in a battle the player
 fights, but tells it only under the report's Details and in a message that opens
@@ -867,6 +897,18 @@ DCM's share of the flight's rounds; guns, chaff and drop tanks stay, and a full
 flight's battle is DCM's file byte for byte. Rearming stays DCM's, after landing,
 with its time and from the base's stock. `FlightStores=0` leaves it out
 (`tests/FlightStoresTests.cs`).
+
+`runtime/LauncherShare.cs` (table and rules in `LauncherShareRules.cs`) lets vertical
+launchers that are one launcher under several names take each other's missiles. It widens
+the one list every stores editor asks, keeps guided missiles to ships with the fire control,
+pools a ship's only launcher of a kind, and in the battle lends a swapped cell the sensors
+of a launcher that carries that kind as built. `runtime/SavedLoadouts.cs` adds the line of
+saved ship loadouts to the game's stores editor (mission editor, Task Force campaigns) and
+DCM's; `runtime/OwnAirLoads.cs` and `OwnAirLoadsView.cs` make a player's own aircraft
+loadout one more loadout in the game's memory of the aircraft's file, so that everything
+that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the screen.
+`LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
+(`tests/LoadoutFlexTests.cs`).
 
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
@@ -1251,6 +1293,65 @@ GCO, instead:
   `SpaceNuclearBurst`. Tested in DCM's own simulation (`tests/WorldSpaceTests.cs`,
   with the real Construction Extension under `MNO_CONSTRUCTION`), not in the game.
 
+## Satellites round the globe (`runtime/SpaceViewRules.cs`, `runtime/SpaceView.cs`, `runtime/WorldSpaceView.cs`)
+
+The owner (1 Jan 2027): the flat satellite lines on GCO's map should be "a true 3D
+orbital shell around the globe", driven by "the exact same clock and pass state" that
+finds ships.
+
+- **Whose lines they were.** `UI.Map.SatelliteLayer` of DCM draws the flat tracks;
+  `WorldSpace.cs` only says which passes. In a campaign with MNO's satellites
+  `SpaceView.cs` now draws in that layer's place. DCM's switch "Satellite passes" (the
+  map's Intel layers, off at first) turns it on and off; `SpaceView` turns it on once,
+  the first time, and then leaves it to the player.
+- **No model of a globe.** The campaign map is the Earth in an orthographic
+  projection, so a point at any height has an exact place on the screen
+  (`SpaceCamera.Project`) and is hidden when the Earth is in front of it. The view
+  cannot be tilted: straight above its middle, height does not show.
+- **Shells**, in Earth radii, in the real order but not to scale: cameras 1.05, radar
+  1.08, signals 1.115, Russia's long warning orbits 1.15 to 1.32, far satellites 1.40.
+- **Drawn:** a mark for each satellite, 72 degrees of fading tail, 48 of dashes ahead,
+  and the ground it sees now, as wide as the swath that finds ships. Groups that look
+  at the player's forces within 90 minutes are strong, the others faint. A camera over
+  night or heavy cloud has a broken edge. An enemy signals group brightens over a force
+  of ours that radiates. An amber ring means pictures are on their way; when they
+  arrive, the way to a working ground station shows for three seconds.
+- **The coming passes** (the owner, 1 Jan 2027: "passes should be shown on the map"): the
+  strips the next three enemy looks and our next one will see, with the time over the
+  chosen group. The next of each side is filled, the later ones are outlines. They are
+  the looks of the panel, so of `day.Passes`. They are worked out for where the group is
+  when each pass ends, along its planned route at its present speed on the map (DCM moves
+  ships at three times their own speed), with stops and the wait in port (`SpaceRoute`).
+  A small ring shows that place when it is 20 nm or more away. New orders, or a stop that
+  takes longer than an hour, change the list.
+- **Ships** ("the ship should show for some satellites"): blue brackets round a group
+  whose last report is a satellite's (contact source, place, time and count as they
+  stand), with the ships for a camera or radar and only "radiates" for a listener. Red
+  brackets round a group the player commands that an enemy pass saw, written where the pass is flown
+  (`WorldSpace.Flown`). Both stay at the place of the look and fade; neither follows the
+  ships. Six hours each, and the red ones are not in the save. A campaign
+  has fifty of them, so the ten nearest to the chosen group have words.
+- **Launches:** all a warning satellite shows. An amber mark where a ballistic missile of
+  the campaign was launched, for 45 minutes: told by how high its file lets it climb
+  (`MaxLoftAlt`) and its speed (`SpaceLaunch.Ballistic`), so no cruise missile, nuclear or
+  not, and no Zircon, Kh-22 or HARM, which are as fast. The enemy's only while warning satellites of ours
+  work; ground radars alone do not show it.
+- **When hiding changes nothing:** unless the campaign has "The enemy has to find our
+  ships", or is blinded, it knows where they are. The panel says so, or that a look gives
+  him the place, and where the switch is (F11, Space).
+- **Not drawn as finding ships:** the far satellites. The rules have a number for them
+  and no place, and the words under the cursor say so.
+- **The bar** at the lower left: off, threats only or all; cameras, radar, signals;
+  ours, enemy; the next looks at the chosen group; up to twelve hours ahead. Clouds,
+  and who radiates, are not shown for later times. Choices are in
+  `SEST/satellite-view.txt`.
+- **Cost.** A few dozen paths for everything, drawn anew only when the map or the clock
+  moved, less often when a drawing is slow. About 2 ms to work out in the tests; not
+  measured in the game.
+- Off: `SpaceView=0`; a fault brings DCM's tracks back. Tests: `tests/SpaceViewTests.cs`
+  (against the game's own projection) and `tests/WorldSpaceTests.cs`;
+  `tests/SpaceViewPreview.cs` makes a picture without the game.
+
 ## A calmer GCO (`runtime/CalmRules.cs`, `runtime/WorldCalm.cs`, `runtime/WorldSituation.cs`, `runtime/SituationPage.cs`, `runtime/WorldBattleSize.cs`)
 
 The owner's wish of 1 January 2027: keep the overview, the planning and dropping into
@@ -1374,6 +1475,13 @@ log. The record is saved with the score (`mno-week/1`), so a group in port is no
 when a week is cut short: the next one sends it back to its task.
 
 - Off: `WorldWeek=0`; it needs `WorldSkip` and `WorldScore`. Tested in DCM's own simulation, not in the game.
+
+## Ground missions of GCO (`integration/ground-war`)
+
+A plugin of its own, `MNO.GroundWar.dll`, with its own README. It uses this
+plugin's classes (`InternalsVisibleTo` in `RuntimeFixesMod.cs`) and keeps its
+record in the score's (`CampaignScore.Part`), so the two are built and shipped
+together.
 
 ## The land war of GCO (`runtime/WorldLandWar.cs`, `runtime/LandWarRules.cs`)
 
@@ -1579,7 +1687,11 @@ against DCM's book in `mods-source/3813157776` and ships it as
   `gco_commanders/sheets.json`, which also lists the repeats left out and the
   cap badges of republics whose royal crown is painted out; its text says
   how to swap a nation's row for a new sheet. A photograph needs a free
-  licence, credit and source page (`make_gco_portrait.py`).
+  licence, credit and source page (`make_gco_portrait.py`). Since 2 Jan 2027
+  all 211 portraits are redrawn in one painted style, 176 of them from
+  photographs of real officers in 39 navies (`take_redrawn_portraits.py`,
+  `"redrawn"`); `kind` still says what a portrait was made from, and the
+  read-me gives each photographer, licence and source.
 - `women`: women's first names (and the woman's form of a surname) for a navy
   with a woman's portrait (`"sex": "f"`). DCM's lists are men's names, and it
   draws name and face apart; `WorldCommanderWomen.cs` keeps them together

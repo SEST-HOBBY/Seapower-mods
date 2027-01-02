@@ -21,9 +21,7 @@ already one a side can buy, so its price and tier are the catalogue's.
 
 Realism: each entry is the 2028 home port or air base of the type, or the
 nearest base GCO has (the world has no Fleet Base East, Sasebo or
-Nyutabaru), and names are given only where the hull is known. A stand-in is
-labelled where the collection lacks the type (the PLA Navy's Type 002
-Shandong is drawn by the Type 001 hull she copies). Units a mod labels
+Nyutabaru), and names are given only where the hull is known. Units a mod labels
 fictional (Red Storm Arsenal's Tripoli class, Type 001 class and Udaloy III)
 are left out: GCO's 2028 is hypothetical, its ships are not. One
 exception, by the owner's choice of 16 Dec 2026 (Ghost Bat required for
@@ -195,12 +193,11 @@ NEW_FORCES = [
          units=["rok_f35a x12"]),
 
     # --- Red: China ----------------------------------------------------------------
-    # The Type 002 Shandong copies Liaoning's Type 001 hull; the collection has
-    # no Type 002, so the Liaoning mod's Type 001 draws her (Red Storm
-    # Arsenal's plan_cv_liaoning is its fictional Type 001 class, so not it).
+    # Shandong on her own hull (PLAN Type 001A Aircraft Carrier), which the
+    # collection gained after this layer: until then Liaoning's drew her.
     dict(name="PLANS Shandong CV17 group", base="chn_hainan_yulin_naval_base", type="Surface",
          at=[17.2, 112.6],
-         units=["plan_cv16_liaoning named PLANS Shandong CV17",
+         units=["plan_cv17_shandong named PLAN CV-17 Shandong (2024)",
                 "plan_type_055_2026 x2 named Dalian (105); Yan'an (106)",
                 "plan_type_052d_p4 x2",
                 "plan_type_054b_p1 named Qinzhou (555)", "plan_type_054a_p5",

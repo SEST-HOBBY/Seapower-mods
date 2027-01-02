@@ -32,6 +32,11 @@ tool_.loader.exec_module(tool)
 cutter_ = importlib.util.spec_from_file_location("cut_gco_sheet", ROOT / "integration/world-sandbox/cut_gco_sheet.py")
 cutter = importlib.util.module_from_spec(cutter_)
 cutter_.loader.exec_module(cutter)
+sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
+retake_ = importlib.util.spec_from_file_location("take_redrawn_portraits", ROOT / "integration/world-sandbox/take_redrawn_portraits.py")
+retake = importlib.util.module_from_spec(retake_)
+retake_.loader.exec_module(retake)
+sys.path.pop(0)
 
 
 def source():
@@ -177,10 +182,12 @@ class GcoCommanders(unittest.TestCase):
                 faces = row.get("faces") or [[row["navy"], place] for place in range(1, 8)]
                 self.assertLessEqual(len(faces), 7)
                 for at, (navy, place) in enumerate(faces, 1):
-                    if str(at) not in row.get("skip", {}) and navy not in book["photographs"]:
+                    if str(at) not in row.get("skip", {}) and navy not in book["photographs"] and navy not in retake.SHEETS:
                         name = f"mno_{navy}_{place:02d}.jpg"
                         self.assertNotIn(name, expected)
                         expected[name] = (navy, sheet["name"], sheet["sha256"], at in row.get("women", [6, 7]), str(at) in edited)
+        for navy, (name, sha) in retake.SHEETS.items():
+            expected.update({f"mno_{navy}_{n:02d}.jpg": (navy, name, sha, n > 5, False) for n in range(1, 8)})
         painted = {p["file"]: (p["navy"], p["source"], p["sourceSha256"], p.get("sex") == "f", "edited" in p)
                    for p in spec["portraits"] if p["kind"] == "painting"}
         self.assertEqual(painted, expected)
@@ -190,6 +197,28 @@ class GcoCommanders(unittest.TestCase):
         # Every nation has its seven painted officers, or photographs (Russia wears DCM's Soviet navy, soviet).
         self.assertEqual({p[0] for p in painted.values()} | set(book["photographs"]), {navy_of.get(n, "soviet") for n in nations})
         self.assertEqual({len([p for p in painted.values() if p[0] == navy]) for navy in {p[0] for p in painted.values()}}, {7})
+
+    def test_redrawn_portraits_keep_their_credits(self):
+        spec = source()
+        self.assertEqual({p.get("redrawn") for p in spec["portraits"]}, {retake.WITH})
+        readme = build.readme_text(spec)
+        flat = " ".join(readme.split())
+        photographs = [p for p in spec["portraits"] if p["kind"] == "photograph"]
+        shared = [p for p in photographs if "BY-SA" in p["licence"]]
+        self.assertEqual((len(photographs), len(shared)), (176, 20))
+        for p in photographs:
+            line = flat.split(f"{p['file']}: ")[1].split(" mno_")[0]
+            for part in (p["subject"], p["credit"], p["licence"], build.LICENCES[p["licence"]], p["source"], "redrawn with"):
+                self.assertIn(" ".join(part.split()), line)
+            self.assertEqual("This portrait is shared under CC BY-SA 4.0" in line, p in shared, p["file"])
+        self.assertIn("does not imply or constitute DoW endorsement", flat)
+        for name in ("integration/edition/overrides/CREDITS.txt", "integration/edition/overrides/DISTRIBUTION-SCOPE.txt"):
+            words = " ".join((ROOT / name).read_text(encoding="utf-8").split())
+            self.assertIn("CC BY-SA 4.0", words)
+            self.assertRegex(words, r"[Tt]he 20 made from share-alike photographs")
+        bad = copy.deepcopy(spec)
+        bad["portraits"][0]["redrawn"] = "x"
+        self.assertIn("redrawn is not one of", "\n".join(build.check(bad)))
 
     def test_photographed_navies_have_only_photographs(self):
         spec, book = source(), json.loads((build.SOURCE / "sheets.json").read_text(encoding="utf-8"))
@@ -289,13 +318,13 @@ class GcoCommanders(unittest.TestCase):
     def test_women_refusals(self):
         bad = copy.deepcopy(source())
         bad["women"]["usn"] = {"first": ["Katherine", "Ann"]}
-        bad["women"]["belgian"]["last"] = {"Nobody": "Nobodya"}
+        bad["women"]["qatari"]["last"] = {"Nobody": "Nobodya"}
         bad["women"]["klingon"] = {"first": ["a", "b", "c", "d"]}
-        bad["women"].pop("turkish")
+        bad["women"].pop("kuwaiti")
         bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "egyptian" and p.get("sex"))]
         problems = "\n".join(build.check(bad))
         for expected in ("women: usn gives first (four names or more)", "['Nobody'] are not among its surnames", "women: klingon is not",
-                         "navy turkish has no women's names", "women: egyptian has no woman's portrait"):
+                         "navy kuwaiti has no women's names", "women: egyptian has no woman's portrait"):
             self.assertIn(expected, problems)
 
     def test_external_source_is_checked(self):

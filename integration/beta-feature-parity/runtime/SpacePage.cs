@@ -11,10 +11,13 @@ internal static class SpacePage
 {
     private static object of;              // the campaign the choices below belong to
     private static string place, said, armed;
+    private static DateTime saidAt;       // the campaign's time the answer in "said" was given
     private static SpaceService jam, lift, shot;
 
     private static void Here(object state)
     {
+        // An answer is about the hour it was given in: "pictures in about 2 hours" is wrong once they are in.
+        if (said != null && Math.Abs((WorldSpace.Now(state) - saidAt).TotalHours) >= 1) said = null;
         if (ReferenceEquals(of, state)) return;
         of = state; place = said = armed = null; jam = SpaceService.Radar; lift = SpaceService.Radar; shot = SpaceService.Radar;
     }
@@ -58,14 +61,14 @@ internal static class SpacePage
         void Section(string text) => detail(CostLineKind.Section, text);
         void Item(string text) => detail(CostLineKind.Item, text);
         void Pick(string label, string value, Action<int> change) => choose(label, value, step => { said = armed = null; change(step); changed(); });
-        void Do(string label, string idle, Func<string> order) => choose(label, idle + ": right arrow to order", step => { armed = null; said = step < 0 ? null : order(); changed(); });
+        void Do(string label, string idle, Func<string> order) => choose(label, idle + ": right arrow to order", step => { armed = null; said = step < 0 ? null : order(); saidAt = at; changed(); });
         // Two presses for what cannot be taken back.
         void Arm(string label, string key, Func<string> order) => choose(label, armed == key ? "ARMED: right arrow again to order, left to stand down" : "Safe: right arrow to arm", step =>
         {
             said = null;
             if (step < 0) armed = null;
             else if (armed != key) armed = key;
-            else { armed = null; said = order(); }
+            else { armed = null; said = order(); saidAt = at; }
             changed();
         });
 

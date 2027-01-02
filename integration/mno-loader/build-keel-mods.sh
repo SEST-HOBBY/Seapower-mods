@@ -2,7 +2,8 @@
 # Builds the Keel flavour of the SEST beta mods: SEST.RuntimeFixes.dll,
 # SEST.ContactsFix.dll and SEST.IdentifyDataPaths.dll, from the same sources
 # as the R16 fork flavour (integration/beta-feature-parity/runtime, ui and
-# identify), for R.A.T.S. Keel with MNO Loader. It never installs or changes a
+# identify), and MNO.GroundWar.dll (integration/ground-war, core and dcm),
+# for R.A.T.S. Keel with MNO Loader. It never installs or changes a
 # game, BepInEx or Workshop file, and it changes nothing in the repository.
 #
 #   integration/mno-loader/build-keel-mods.sh <output folder> <MNO Loader build folder> [references folder]
@@ -39,6 +40,7 @@ if [ $# -lt 2 ]; then echo "usage: $0 <output folder> <MNO Loader build folder> 
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 root=$(cd "$here/../.." && pwd)
 beta="$root/integration/beta-feature-parity"
+ground="$root/integration/ground-war"
 mno=$(cd "$2" && pwd)
 refs=$(cd "${3:-${SEST_REFERENCES:?give the references folder as the third argument or in SEST_REFERENCES}}" && pwd)
 mkdir -p "$1"
@@ -123,11 +125,11 @@ sorted() { LC_ALL=C sort; }
 # Copies one source folder into the stage; in its plugin file, adds the
 # dependency line above the [ACPlugin("<guid>" line, with the same indent.
 stage_folder() {
-    local folder=$1 plugin=$2 guid=$3
+    local folder=$1 plugin=$2 guid=$3 from=${4:-$beta}
     mkdir -p "$stage/$folder"
     local f
-    for f in "$beta/$folder"/*.cs; do cp "$f" "$stage/$folder/"; done
-    local src="$beta/$folder/$plugin" dst="$stage/$folder/$plugin"
+    for f in "$from/$folder"/*.cs; do cp "$f" "$stage/$folder/"; done
+    local src="$from/$folder/$plugin" dst="$stage/$folder/$plugin"
     [ "$(grep -c "^[[:space:]]*\[ACPlugin(\"$guid\"" "$src")" -eq 1 ] || { echo "Expected one [ACPlugin(\"$guid\" in $folder/$plugin." >&2; exit 1; }
     ! grep -q "ACDependency" "$src" || { echo "$folder/$plugin already declares an ACDependency; review the Keel flavour." >&2; exit 1; }
     awk -v guid="$guid" -v dep="$dependency" '
@@ -140,6 +142,8 @@ stage_folder() {
 stage_folder runtime RuntimeFixesMod.cs io.github.sest-hobby.runtime-fixes
 stage_folder ui ContactsFix.cs io.github.sest-hobby.contacts-input-fix
 stage_folder identify IdentifyDataPaths.cs io.github.sest-hobby.identify-data-paths
+stage_folder dcm Plugin.cs io.github.sest-hobby.ground-war "$ground"
+mkdir -p "$stage/core"; cp "$ground"/core/*.cs "$stage/core/"
 
 # Runtime first: the other two pin its hash, as in the fork flavour.
 mapfile -t runtime_src < <(ls "$stage"/runtime/*.cs | sorted)
@@ -156,9 +160,13 @@ mapfile -t ui_src < <(ls "$stage"/ui/*.cs | sorted)
 csc "${switches[@]}" -target:library "-out:$out/SEST.ContactsFix.dll" "${refargs[@]}" "${ui_src[@]}" "$ui_pins" "$shim"
 mapfile -t identify_src < <(ls "$stage"/identify/*.cs | sorted)
 csc "${switches[@]}" -target:library "-out:$out/SEST.IdentifyDataPaths.dll" "${refargs[@]}" "${identify_src[@]}" "$identify_pins" "$shim"
+# The ground war uses the Runtime's own classes (InternalsVisibleTo), the shim's too.
+ground_pins=$(pins_file Mno.Ground)
+mapfile -t ground_src < <(ls "$stage"/core/*.cs "$stage"/dcm/*.cs | sorted)
+csc "${switches[@]}" -target:library "-out:$out/MNO.GroundWar.dll" "${refargs[@]}" "-r:$out/SEST.RuntimeFixes.dll" "${ground_src[@]}" "$ground_pins"
 rm -rf "$stage"
 
-outputs=(SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll)
+outputs=(SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll MNO.GroundWar.dll)
 {
     printf '{\n  "format": 1,\n  "flavour": "keel",\n  "status": "compiled-not-gameplay-verified",\n'
     printf '  "target_game_sha256": "%s",\n' "$target"
@@ -171,7 +179,7 @@ outputs=(SEST.RuntimeFixes.dll SEST.ContactsFix.dll SEST.IdentifyDataPaths.dll)
     i=0; for rel in "${reflist[@]}"; do i=$((i+1)); printf '    "%s": "%s",\n' "$rel" "$(sha "$refs/$rel")"; done
     printf '    "MNO.Compat.dll": "%s"\n' "$compat_sha"
     printf '  },\n  "source_files": {\n'
-    mapfile -t all < <( { ls "$beta"/runtime/*.cs "$beta"/ui/*.cs "$beta"/identify/*.cs; echo "$shim"; echo "$here/build-keel-mods.sh"; } | sorted | uniq)
+    mapfile -t all < <( { ls "$beta"/runtime/*.cs "$beta"/ui/*.cs "$beta"/identify/*.cs "$ground"/core/*.cs "$ground"/dcm/*.cs; echo "$shim"; echo "$here/build-keel-mods.sh"; } | sorted | uniq)
     i=0; for f in "${all[@]}"; do i=$((i+1)); sep=","; [ $i -eq ${#all[@]} ] && sep=""; printf '    "%s": "%s"%s\n' "${f#$root/}" "$(sha "$f")" "$sep"; done
     printf '  }\n}\n'
 } > "$out/build-receipt.json"

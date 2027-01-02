@@ -4,12 +4,15 @@ using System.Reflection;
 using System.Security.Cryptography;
 using AnchorChain;
 
+// The ground war is a project and a plugin of its own (integration/ground-war).
+[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("MNO.GroundWar")]
+
 namespace Sest.RuntimeFixes;
 
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.36.0";
+	internal const string Version = "1.37.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -365,6 +368,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
 			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
 			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
+			// Default on: SpaceView=0 in [Runtime] leaves the satellites on GCO's
+			// map as Dynamic Campaign Mod draws them, flat tracks on the ground
+			// (SpaceView.cs, SpaceViewRules.cs).
+			if (Policy.TextOption(lines, "SpaceView", "1") == "1") SpaceView.Start(assembly);
 			// Default on: WorldCalm=0 in [Runtime] takes the row "Pace" off GCO's
 			// first page and the choices off F11, Situation: every contact stops
 			// the clock, as in Dynamic Campaign Mod (WorldCalm.cs, CalmRules.cs).
@@ -408,6 +415,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// ships for the computer's landings (WorldLift.cs). Transports a depot
 			// already has stay in the save. Binds DCM on its own, never throws.
 			if (Policy.TextOption(lines, "WorldLift", "1") == "1") WorldLift.Start(assembly);
+			// Default on: WorldTransports=0 in [Runtime] leaves that campaign's
+			// airlift one aircraft type per nation and DCM's 15 t a load
+			// (WorldAirlifters.cs, AirliftTypes.cs), and its divisions the ships
+			// of a supply convoy (WorldSealift.cs). Depots already equipped keep
+			// the aircraft they have. Each binds DCM on its own, never throws.
+			if (Policy.TextOption(lines, "WorldTransports", "1") == "1")
+			{
+				WorldAirlifters.Start(assembly);
+				WorldSealift.Start(assembly);
+			}
 			// Default on: WorldLandWar=0 in [Runtime] leaves the land war of Global
 			// Command Operations as Dynamic Campaign Mod runs it: named
 			// reinforcements begin to arrive in the first hour, the next free
@@ -419,7 +436,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Expanded Ground Forces as that add-on makes them on Dynamic Campaign
 			// Mod 1.0.7, without the Shipyard's Request button (GroundOrderLine.cs).
 			// Acts only on the add-on's own additions, never throws.
-			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1") GroundOrderLine.Start(assembly);
+			// The same switch keeps what DCM and the add-on say about a division asked
+			// for in a Career (GroundRequests.cs).
+			if (Policy.TextOption(lines, "GroundForcesWindows", "1") == "1")
+			{
+				GroundOrderLine.Start(assembly);
+				GroundRequests.Start(assembly);
+			}
 			// Default on: BaseDamage=0 in [Runtime] leaves Dynamic Campaign Mod's
 			// battle report and campaign map as they are: a runway put out in a
 			// battle the player fought is told only under the report's Details, and
@@ -792,6 +815,17 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// for it, not only the highest mod's list (LoadoutMerge.cs,
 			// LoadoutMergeRules.cs). LoadoutMerge=0 keeps the game's rule.
 			LoadoutMerge.Start(assembly, Policy.TextOption(lines, "LoadoutMerge", "1") == "1");
+			// Default on (owner, 1 Jan 2027: saved and swappable loadouts for
+			// ships and aircraft, in GCO, the campaigns, scenarios and the
+			// mission editor). LauncherShare=0 leaves launchers of one kind
+			// under several names apart, as the game has them (LauncherShare.cs);
+			// SavedLoadouts=0 takes the saved ship loadouts out of the stores
+			// editors (SavedLoadouts.cs); OwnAircraftLoadouts=0 takes the
+			// player's own aircraft loadouts out (OwnAirLoads.cs). Each binds on
+			// its own and never throws.
+			if (Policy.TextOption(lines, "LauncherShare", "1") == "1") LauncherShare.Start(assembly);
+			if (Policy.TextOption(lines, "SavedLoadouts", "1") == "1") SavedLoadouts.Start();
+			if (Policy.TextOption(lines, "OwnAircraftLoadouts", "1") == "1") OwnAirLoads.Start(assembly);
 			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
 			// campaign's task force planner and in battle): R.A.T.S. Topographic
 			// Map also draws on the planning maps (campaign Task Force map, DCM's

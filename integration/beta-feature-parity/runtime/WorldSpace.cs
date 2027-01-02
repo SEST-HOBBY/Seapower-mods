@@ -32,7 +32,7 @@ namespace Sest.RuntimeFixes;
 // gives a side join in, its jammers count as transmitters, its warning radars
 // for the warning, and its own shots at satellites wait for the same step as
 // ours. Nothing of it is copied or needed.
-internal static class WorldSpace
+internal static partial class WorldSpace
 {
     private const string HarmonyId = "io.github.sest-hobby.world-space", Core = "DynamicCampaignMod.Core.", Feature = "the GCO satellites";
     internal static bool EnemyHunts;     // WorldSpaceEnemyLooks in sest_runtime.ini: how a campaign begins
@@ -406,8 +406,9 @@ internal static class WorldSpace
         {
             if ((string)moverSide.GetValue(groups[i]) == side) continue;
             double la = spots[i][0], lo = spots[i][1];
-            if (!kept && under || ours && !Within(la, lo, reach) || !p.Covers(la, lo) || !(bool)sees.Invoke(day.Watch, new[] { p.Orbit.Shown, groups[i] })) continue;
+            if (ours && !Within(la, lo, reach) || !p.Covers(la, lo) || !(bool)sees.Invoke(day.Watch, new[] { p.Orbit.Shown, groups[i] })) continue;
             under = true;
+            if (!ours) Watched(state, groups[i], la, lo, p.Orbit.Service, at); // the map shows the player that it did
             if (kept) w.Looks.Add(new SpaceWar.Look { Side = side, Source = "satellite " + satName.GetValue(p.Orbit.Shown) + " pass", Mover = (int)moverId.GetValue(groups[i]), Lat = la, Lon = lo, Known = p.Orbit.Service != SpaceService.Signals, Seen = at, At = at.AddMinutes(minutes) });
         }
         if (!ours && under) w.Under++;
