@@ -901,6 +901,34 @@ static class WorldCalmTests
         Runs();
     }
 
+    // The computer's planning rounds without the search for patterns GCO has not
+    // (WorldPlanning.cs): the same war to the letter, in less time.
+    static void Planning()
+    {
+        Type type = R("WorldPlanning");
+        R("WorldCalm").GetField("Chosen", All).SetValue(null, false);
+        var m = (MethodInfo)type.GetMethod("MethodOf", All).Invoke(null, new object[] { dcm });
+        Check((uint)type.GetMethod("Print", All).Invoke(null, new object[] { m }) == (uint)type.GetField("Known", All).GetValue(null), "Cast.Decide is the one that was read");
+        Check(HarmonyLib.Harmony.GetPatchInfo(m)?.Prefixes.Any(x => x.owner == (string)type.GetField("HarmonyId", All).GetValue(null)) == true, "the hook is in");
+        string[] wars = new string[2]; double[] longest = new double[2];
+        for (int way = 0; way < 2; way++)
+        {
+            type.GetField("stopped", All).SetValue(null, way == 0);
+            object state = Theatre(out object sim); var clock = new System.Diagnostics.Stopwatch();
+            for (int i = 0; i < Hours * 30; i++)
+            {
+                if (Get(state, "PendingEngagement") is object pending) { Call(Get(sim, "Battles"), "Part", pending); Set(state, "PendingEngagement", null); }
+                Set(state, "PendingMerge", null);
+                clock.Restart(); Call(sim, "Advance", Now(state).AddMinutes(1)); if (i > 20) longest[way] = Math.Max(longest[way], clock.Elapsed.TotalMilliseconds);
+            }
+            var save = T("Core.State.CampaignSave"); wars[way] = (string)Call(save, "Write", state, New(save.GetMethod("Write", All).GetParameters()[1].ParameterType));
+        }
+        type.GetField("stopped", All).SetValue(null, false);
+        int at = Enumerable.Range(0, Math.Min(wars[0].Length, wars[1].Length)).FirstOrDefault(i => wars[0][i] != wars[1][i]);
+        Check(wars[0].Length > 100000 && wars[0] == wars[1], "the same war after " + Hours / 2.0 + " hours; first difference: " + wars[0].Substring(Math.Max(0, at - 80), 120) + " / " + wars[1].Substring(Math.Max(0, at - 80), 120));
+        Console.WriteLine("  planning rounds: the same saved war (" + wars[0].Length + " letters), longest step " + longest[0].ToString("0") + " ms, now " + longest[1].ToString("0") + " ms");
+    }
+
     static void Main(string[] args)
     {
         string refs = Path.GetFullPath(args[0]);
@@ -916,7 +944,7 @@ static class WorldCalmTests
             Console.WriteLine("World calm: " + checks + " rule checks passed; this older Dynamic Campaign Mod is not run.");
             return;
         }
-        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm); Call(R("WorldSkip"), "Install", dcm); Call(R("WorldWeek"), "Install", dcm);
+        Call(R("WorldScore"), "Install", dcm); Call(R("WorldNuclear"), "Install", dcm); Call(R("WorldSpace"), "Install", dcm); Call(R("WorldCalm"), "Install", dcm); Call(R("WorldBattleSize"), "Install", dcm); Call(R("WorldZones"), "Install", dcm); Call(R("WorldSkip"), "Install", dcm); Call(R("WorldWeek"), "Install", dcm); Call(R("WorldLand"), "Install", dcm); Call(R("WorldPlanning"), "Install", dcm);
         Check((bool)R("WorldCalm").GetProperty("Running", All).GetValue(null, null) && (bool)R("WorldBattleSize").GetProperty("Running", All).GetValue(null, null), "both installed"); Runs();
         definition = Call(T("Core.Data.CampaignDefinition"), "Load", file);
         object map = Call(T("Core.Geo.Heightmap"), "Made", Get(definition, "bounds"), (Func<double, double, short>)((a, o) => -2000));
@@ -924,7 +952,7 @@ static class WorldCalmTests
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
         if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All, null, Type.EmptyTypes, null).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
-        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Fixed(); Skip(); Week(); War();
+        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Fixed(); Skip(); Week(); War(); Planning();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
 }

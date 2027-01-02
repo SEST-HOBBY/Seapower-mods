@@ -72,7 +72,7 @@ for f in "$managed"/*.dll "$core"/*.dll "$plugins/AnchorChain.Preloader.dll"; do
 done
 refargs=()
 for n in mscorlib netstandard System System.Core System.Xml System.Numerics Seapower-Scripts Noesis.NoesisGUI UniRx UnityEngine \
-    UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule; do refargs+=("-r:$managed/$n.dll"); done
+    UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule Unity.Entities Unity.Collections Unity.Mathematics; do refargs+=("-r:$managed/$n.dll"); done
 refargs+=("-r:$core/0Harmony.dll" "-r:$core/BepInEx.dll" "-r:$core/Mono.Cecil.dll" "-r:$plugins/AnchorChain.Preloader.dll")
 switches=(-nostdlib -noconfig -deterministic -optimize+ -langversion:12 -platform:anycpu -nologo -warn:0)
 
@@ -191,6 +191,7 @@ t BattleProfileTests "$here/BattleProfileTests.cs"
 t ModRepeatsTests "$here/ModRepeatsTests.cs"
 t IdleWeaponsTests "$here/IdleWeaponsTests.cs"
 t ClockCatchUpTests "$here/ClockCatchUpTests.cs"
+t WarpTests "$here/WarpTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t MissileNetworkTests "$here/MissileNetworkTests.cs" "$beta/runtime/MissileNetworkRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
@@ -403,6 +404,7 @@ run battle-profile mono "$out/BattleProfileTests.exe" "$flat" "$out/SEST.Contact
 run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll "$ws"/3559495372/AirborneSideGuns.dll 2>/dev/null)
 run idle-weapons mono "$out/IdleWeaponsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run clock-catch-up mono "$out/ClockCatchUpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run warp mono "$out/WarpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3784474738/SATCOM.dll" "$ws/3784474738/ExtendedGuidance.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"

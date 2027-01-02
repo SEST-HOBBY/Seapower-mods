@@ -413,6 +413,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
 			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
 			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
+			// Default on: WorldPlanning=0 in [Runtime] leaves the computer's planning
+			// rounds in GCO looking for group patterns GCO does not have, which
+			// holds the map every half hour of campaign time (WorldPlanning.cs).
+			if (Policy.TextOption(lines, "WorldPlanning", "1") == "1") WorldPlanning.Start(assembly);
 			// Default on: WorldLift=0 in [Runtime] leaves a Global Command
 			// Operations campaign with Dynamic Campaign Mod's own airlift, which
 			// finds an airfield for two of its depots only, and its choice of
@@ -796,6 +800,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// two steps, so that the clock keeps up (ClockCatchUp.cs).
 			// ClockCatchUp=0 = as the game has it. Never throws.
 			ClockCatchUp.Start(assembly, Policy.TextOption(lines, "ClockCatchUp", "2"));
+			// Default on (owner, 2 Jan 2027: "Smooth the gameplay through high time
+			// warp"): slow frames from 4x to 10x make fewer, longer steps, none
+			// longer than the game's own at 20x (WarpSteps.cs), and the unit
+			// classes a contact can be are worked out once for each signature
+			// (ContactClasses.cs). 0 = as the game has them. Neither throws.
+			WarpSteps.Start(assembly, Policy.TextOption(lines, "WarpSteps", "1") == "1");
+			ContactClasses.Start(assembly, Policy.TextOption(lines, "ContactClasses", "1") == "1");
 			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
 			// missiles with a link in flight follow the live contacts of their
 			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0

@@ -338,7 +338,7 @@ static class WorldSpaceTests
             salvos.Remove(salvo);
             Check(((ICollection)Get(hot, "Launches")).Count == (hot1 ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile: " + round);
         }
-        // The enemy chosen on the map: at the place of his last report, whatever he has done since, and the order of F11, Space on a button.
+        // The enemy chosen on the map: at the place of his last report, whatever he has done since, and the order of F11, Orders on a button.
         object met = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "red" && Contacts("blue").Contains(Get(f, "Id")) && Get(Contacts("blue")[Get(f, "Id")], "Kind").ToString() == "Surface"), lastReport = Contacts("blue")[Get(met, "Id")];
         object truth = Get(met, "Position"); Set(met, "Position", Call(truth.GetType(), "Offset", truth, 45.0, 300.0));
         object aim = Get(Sight(0, met), "Target"); Set(met, "Position", truth);

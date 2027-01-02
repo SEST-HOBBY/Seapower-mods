@@ -109,6 +109,7 @@ internal static class DcmContracts
             "DynamicCampaignMod.Core.Sim.LandBattle::CapFactor",
             "DynamicCampaignMod.Core.Sim.LandBattle::ProductionDays",
         },
+        ["the GCO planning rounds"] = new string[] { },
         ["the GCO start pages"] = new string[] { },
         ["ship routes in the straits"] = new string[] { },
         ["the GCO unit lists"] = new string[] { },
@@ -276,6 +277,12 @@ internal static class DcmContracts
             new Row("1.0.5", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
             new Row("1.0.6", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
             new Row("1.0.7", "7d873b60021dea59", "7ef1595cf36fc975", "2e210e50ba61e882", "f1251af77fedb19b", "984f7408d2df014c", "aa0f164741196bad", "44b86f8b226f7d66", "1114d0e4c4b03906"),
+        },
+        ["the GCO planning rounds"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
         },
         ["the GCO start pages"] = new Row[] {
             new Row("1.0.4"),
