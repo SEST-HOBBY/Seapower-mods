@@ -69,7 +69,7 @@ SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.26/build-receipt.
 | `plugins/SEST.RuntimeFixes.dll` | `dd645f9228d348e5d8c4648fa17d2c46043a3e08f748f24713350e3ad99a6f4a` |
 | `plugins/SEST.ContactsFix.dll` | `563c28f44e0864a77653fe3eb6a1eb9297b350cd03f549be9575de098a50e931` |
 | `plugins/SEST.IdentifyDataPaths.dll` | `d3e84eb9622036d65cd6698ba625c40bd7c1a7e26b8a2969f659c535b7c472e5` |
-| `plugins/MNO.GroundWar.dll` | `a84a5a67ac63fab08d5327ed625faf19e858cf1e223dd2c53ffc78aaaf3be54a` |
+| `plugins/MNO.GroundWar.dll` | `187def0a98812bfeb8779138e842bb8c74ca86598d3f8815939fd1a9e27f448e` |
 
 ### MNO 1.2.25 (published 1 January 2027)
 

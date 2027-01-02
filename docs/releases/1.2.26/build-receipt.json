@@ -9,7 +9,7 @@
     "SEST.RuntimeFixes.dll": "dd645f9228d348e5d8c4648fa17d2c46043a3e08f748f24713350e3ad99a6f4a",
     "SEST.ContactsFix.dll": "563c28f44e0864a77653fe3eb6a1eb9297b350cd03f549be9575de098a50e931",
     "SEST.IdentifyDataPaths.dll": "d3e84eb9622036d65cd6698ba625c40bd7c1a7e26b8a2969f659c535b7c472e5",
-    "MNO.GroundWar.dll": "a84a5a67ac63fab08d5327ed625faf19e858cf1e223dd2c53ffc78aaaf3be54a"
+    "MNO.GroundWar.dll": "187def0a98812bfeb8779138e842bb8c74ca86598d3f8815939fd1a9e27f448e"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -397,8 +397,8 @@
     "integration/ground-war/core/GroundAttack.cs": "fdb74c2b761571c009c3865a6c4593318f0fe86dd2c5e244b91a4e6e0da60473",
     "integration/ground-war/core/GroundBridges.cs": "7eb03cfa52a7c8e9bbdd2ae1a45f3f038f3829c05f61d4092ef2522f25d2840b",
     "integration/ground-war/core/GroundRoads.cs": "6e7d734cd970c3e35a9ccd4f9e4ae4de60e2897711d2abe13aa3fbc9b7971cb7",
-    "integration/ground-war/core/GroundRules.cs": "292858d8a39294090d00f81a9bfcf224ed86fc1959615bbfe113ecc9a10f47e9",
-    "integration/ground-war/core/GroundSim.cs": "75bfaec7f51f100d14a0d86814604e779eb8700aec559e3b14f020fe28331d69",
+    "integration/ground-war/core/GroundRules.cs": "78103d23dad098eb8d2252f23f43697dcb86760d6d6039d834fad3c95c40368b",
+    "integration/ground-war/core/GroundSim.cs": "586e245bc9b98d728cf8eeef0894af3d1d194a097fdaf33e166dee19d8165d82",
     "integration/ground-war/core/Pace.cs": "6d3dbd9727413ee5df32b74550f9cef64458d9e7d48a10552f60b276297c9615",
     "integration/ground-war/core/Places.cs": "aa52f74ba02e1295fb9dfd2fc9b7dcd4102a855ddf96f3a7f45f1207b6f653c3",
     "integration/ground-war/core/RoadTiles.cs": "564b85d319ec84282e04406755532237a4046d49a78afd957f8360a604b977fb",
@@ -406,13 +406,14 @@
     "integration/ground-war/dcm/BridgeSites.cs": "047f28fbfb8a46200eb62fe4c659d29d88b6d84612b19943f54c18c0c7911bd9",
     "integration/ground-war/dcm/Dcm.cs": "5ebe7d213572fc0648a4cf2d802415cb7c0b4eeb5762c26436f61c881d2bc0f4",
     "integration/ground-war/dcm/GroundMap.cs": "369f1addddaf9008381580adb0e7ffc4cf45fa6c7651e10ca437c96bf4d16443",
-    "integration/ground-war/dcm/GroundPage.cs": "988456521c84fae5fe0322ead7a79d7f478b14cfd711f6da16258e28e64dfb30",
-    "integration/ground-war/dcm/Plugin.cs": "ca319d7a671384c1cceb1632a6bd9900a3c01d6b72f0ed9541ccb30b6985ba8d",
+    "integration/ground-war/dcm/GroundPage.cs": "698a04981d7d183fd506de1e0db8308236abddc4552afc21ef4105dab412f934",
+    "integration/ground-war/dcm/Plugin.cs": "96a29aa12856cdd00cdaa92ed37e029d8ee4f2c5be0864fd680b29e72ed4dc67",
     "integration/ground-war/dcm/WorldAttack.cs": "ce587da3b940877a09b3ea65200ec92f5d2633dc5ae6b6c0cffacf39ff61d88e",
     "integration/ground-war/dcm/WorldBattalions.cs": "285475c4195803336cbc55e687eebd85d94d0dfa3c1ce479972e6fd7fc29981d",
+    "integration/ground-war/dcm/WorldDivisions.cs": "0afcf070ba9986e8e5ec983ec5c2048140bacd3c5f06a995ba6cb52ef38fdeb8",
     "integration/ground-war/dcm/WorldGates.cs": "dfec000a1647362e7a43be59c98e5c0cc59d487f9db9bbadba91fc29b9860c04",
-    "integration/ground-war/dcm/WorldGround.cs": "697244d01d3822ad5c1f5a880abbca58c28afffeb45554f27099e81e596491d3",
-    "integration/ground-war/dcm/WorldPace.cs": "f2992ed91cd9d6d9a27aeea252ca4c3c31609532c40cc5cf63d07a85c83c16f2",
+    "integration/ground-war/dcm/WorldGround.cs": "ba757b9b5b0424f39a24703ccb5b2edce09ab58365bd7cdc702202146db8b899",
+    "integration/ground-war/dcm/WorldPace.cs": "8022004499b2ccfc388fc50f0d72913076b41e39a82d7b027cb28d7b84b44b99",
     "integration/mno-loader/build-keel-mods.sh": "f769040334fe0dd5e0f83b8bed977306425bcb43f281f3bd8953a089c1ee4ddf",
     "integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs": "b518bb8ec4f07dd112c988ce502f5cdd79f409cb2647a21aa956ebd9c6543029"
   }

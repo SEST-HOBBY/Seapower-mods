@@ -339,7 +339,7 @@
   },
   {
    "path": "plugins/MNO.GroundWar.dll",
-   "sha256": "a84a5a67ac63fab08d5327ed625faf19e858cf1e223dd2c53ffc78aaaf3be54a"
+   "sha256": "187def0a98812bfeb8779138e842bb8c74ca86598d3f8815939fd1a9e27f448e"
   },
   {
    "path": "plugins/README.txt",
@@ -359,7 +359,7 @@
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "9d2f73522d8197d7fe51f3b5ddda1828cee8955d60b8ea1ad1f0fe9ffe3259dd"
+   "sha256": "afae8d3b80181172288962070d8462121920b4c97e62fd4fc4458f34910097d9"
   },
   {
    "path": "plugins/ground/battalions.tsv",
@@ -383,7 +383,7 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "9ff9f9176fa788eee95a3f7116ee988e9a784cede064e6814c6142376d9e814c"
+   "sha256": "e7918d8fbbb062e9fcafdbfd15986ad867f02acad48606c416318c8b06958539"
   },
   {
    "path": "systems/sest_aircraft_costs.ini",
