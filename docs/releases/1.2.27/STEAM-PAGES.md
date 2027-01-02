@@ -1,10 +1,10 @@
 # Steam texts for MNO 1.2.27
 
-**Posted** on 2 January 2027, 04:39 to 04:49 UTC, and read back from the public pages without a login: they match word for word.
+**Posted** on 2 January 2027, 11:36 to 11:42 UTC, and read back from the public pages without a login: they match word for word.
 
 The change note is `STEAM-CHANGE-NOTE.txt`.
 
-Six Required Items joined (253 mods and MNO Loader): 3826433579, 3864626995, 3864604906, 3865606948, 3556629790, 3851194199. The same six joined the collection (255 items). The load order topic names no number and did not change. The MNO Loader description needs no change.
+No Required Item joined or left (253 mods and MNO Loader), and the collection stays at 255 items. The load order topic and the MNO Loader description need no change.
 
 ## 01 Item description, 3849057685
 
@@ -82,6 +82,7 @@ Six Required Items joined (253 mods and MNO Loader): 3826433579, 3864626995, 386
     [list]
     [*][b]GCO, sea traffic:[/b] tell us your frame rate in a battle in a busy sea, such as the English Channel.
     [*][b]GCO, garrisons:[/b] the new troops and air defence at bases come with a new campaign. Running ones keep what they have.
+    [*][b]GCO, ground battles:[/b] the defenders of a place now stand and shoot. Tell us if it is too hard or too easy to take.
     [*][b]GCO, medals:[/b] tell us if one comes too easily or never. MedalsEarned=0 in plugins\sest_runtime.ini brings the old rules back.
     [*][b]GCO, stealth:[/b] tell us if stealth aircraft still fall too often, or never. StealthStrikes=0 takes it back.
     [/list]
@@ -114,8 +115,6 @@ Six Required Items joined (253 mods and MNO Loader): 3826433579, 3864626995, 386
 
     [b]New in 1.2.23[/b]
     [list]
-    [*][b]Messages at the start about "Scx" or "Litening":[/b] fixed with 1.2.23 hotfix 1 and MNO Loader 1.2.8. Let Steam update both, press Trust when Keel asks, then quit the game completely and start it again.
-    [*][b]30 new Required Items:[/b] the collection has them all. Without them GCO names units the game does not have: press Subscribe to all on the collection, wait for the downloads, then load "MNO recommended order".
     [*][b]Other authors' updates:[/b] MNO's copies of their units now take over the author's later changes. If a unit looks wrong after its mod updated, tell us and try StaleCopies=0 in plugins\sest_runtime.ini.
     [*][b]Missile pallets (Rapid Dragon):[/b] they release their missiles again. Tell us if one still falls without releasing any.
     [/list]
