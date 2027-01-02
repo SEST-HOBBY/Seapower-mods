@@ -147,7 +147,7 @@ def world(original, cfg, resolves=None):
     # Missile batteries a player can buy for a base.
     import coastal_batteries
     coastal_batteries.apply(new)
-    return new
+    return without_working_notes(new)
 
 
 # Notes the register's own rows carry in a name ("unnamed in R01" is a source
@@ -177,7 +177,6 @@ def main():
     import world_cable_taps
     new = world(json.loads(ORIGINAL.read_text(encoding="utf-8")), cfg,
                 resolves=lambda uid: bp.unit_file(uid)[1] is not None)
-    new = without_working_notes(new)
     # Shipyard service years for the SEST runtime (WorldShipyard.cs). DCM's
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years

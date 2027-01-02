@@ -90,7 +90,7 @@ internal static class OwnAirLoadsView
             this.list = list; this.campaign = campaign;
             pop = ToolUi.Find<Popup>(Root, "Pop");
             title = ToolUi.Find<TextBlock>(Root, "Title"); status = ToolUi.Find<TextBlock>(Root, "Status");
-            start = ToolUi.Find<ComboBox>(Root, "Base"); rows = ToolUi.Find<StackPanel>(Root, "Rows"); name = ToolUi.Find<TextBox>(Root, "Name");
+            start = ToolUi.Find<ComboBox>(Root, "Base"); rows = ToolUi.Find<StackPanel>(Root, "Rows"); name = ToolUi.Find<TextBox>(Root, "Name"); ToolUi.Typing(name);
             delete = ToolUi.Find<Button>(Root, "Delete");
             var open = ToolUi.Find<Button>(Root, "Open");
             pop.PlacementTarget = open;

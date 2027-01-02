@@ -1,5 +1,6 @@
 using System;
 using Noesis;
+using SeaPower;
 
 namespace Sest.RuntimeFixes;
 
@@ -13,6 +14,25 @@ internal static class ToolUi
 
     internal static T Parse<T>(string xaml) where T : class => GUI.ParseXaml(xaml) as T ?? throw new InvalidOperationException("a tool window control could not be made");
     internal static T Find<T>(FrameworkElement root, string name) where T : class => root.FindName(name) as T ?? throw new MissingMemberException("tool window control " + name);
+
+    // While a name is typed its letters are not the game's keys (pause, speed,
+    // windows): the switch the game's own text boxes set. Taken back only by
+    // the box that set it, also when its window goes while the box has focus.
+    internal static void Typing(TextBox box)
+    {
+        box.GotKeyboardFocus += (s, e) => Typing(box, true);
+        box.LostKeyboardFocus += (s, e) => Typing(box, false);
+        box.Unloaded += (s, e) => Typing(box, false);
+    }
+
+    private static void Typing(TextBox box, bool on)
+    {
+        if (NoesisTeardown.InProgress || !Singleton<InputHandler>.InstanceExists()) return;
+        var keys = Singleton<InputHandler>.Instance;
+        if (!on && !ReferenceEquals(keys.typingElement, box)) return;
+        keys.typingActive = on;
+        keys.typingElement = on ? box : null;
+    }
 
     internal static Button Button(string text, string tip, Action click)
     {

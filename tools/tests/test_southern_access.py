@@ -75,6 +75,9 @@ class SouthernAccess(unittest.TestCase):
         self.addCleanup(patch.stop)
         published = force_nations.apply(hull_name_match.apply(shipping_canals.apply(turkish_straits.apply(
             africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))))[0])
+        # The register's working notes left the names a player reads (January 2027).
+        import build_regions
+        published = build_regions.without_working_notes(published)
         # Shandong has her own hull since January 2027 (fleet_detail.py).
         for force in published["forces"]:
             force["units"] = ["plan_cv17_shandong named PLAN CV-17 Shandong (2024)"

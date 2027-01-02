@@ -234,6 +234,7 @@ internal static class SavedLoadouts
         {
             this.groups = groups;
             sets = ToolUi.Find<ComboBox>(Root, "Sets"); name = ToolUi.Find<TextBox>(Root, "Name"); status = ToolUi.Find<TextBlock>(Root, "Status"); delete = ToolUi.Find<Button>(Root, "Delete");
+            ToolUi.Typing(name);
             Click(ToolUi.Find<Button>(Root, "Load"), Load);
             Click(ToolUi.Find<Button>(Root, "Save"), Save);
             Click(delete, Delete);

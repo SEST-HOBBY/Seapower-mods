@@ -336,7 +336,7 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual((real["mno_usn"], real["mno_jmsdf"], real["mno_plan"]), (26, 6, 5))
         self.assertFalse(navies & {f"gco_commanders/{navy}" for navy in real})
         for name in photos:
-            self.assertTrue(name in older_1221.manifest()[1] or name in self.files, name)
+            self.assertTrue(any(name in release.manifest()[1] for release in (older_1221, before)), name)
 
     def test_the_russian_airbase_is_mnos_own(self):
         # 1.2.16 shipped the author's list with wp_il-20m and wp_a40, two aircraft
