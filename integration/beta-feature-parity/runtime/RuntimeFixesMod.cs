@@ -12,7 +12,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.37.0";
+	internal const string Version = "1.38.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -460,6 +460,19 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// missiles inside (PalletStrikes.cs). Any DCM campaign; binds DCM on
 			// its own, never throws into it.
 			if (Policy.TextOption(lines, "PalletStrikes", "1") == "1") PalletStrikes.Start(assembly);
+			// Default on: StealthStrikes=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// SAM sites hitting a stealth aircraft as easily as any other in strikes
+			// on the campaign map (StealthStrikes.cs), StrikeWording=0 its reports
+			// saying "before they launched" (StrikeWording.cs). Any DCM campaign;
+			// each binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "StealthStrikes", "1") == "1") StealthStrikes.Start(assembly);
+			if (Policy.TextOption(lines, "StrikeWording", "1") == "1") StrikeWording.Start(assembly);
+			// Default on: MedalsEarned=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// medals in MNO's campaigns as easy to get as elsewhere (Medals.cs).
+			if (Policy.TextOption(lines, "MedalsEarned", "1") == "1") Medals.Start(assembly);
+			// Default on: WorldPress=0 in [Runtime] leaves GCO without a newspaper and
+			// with DCM's own memos and words (WorldPress.cs).
+			if (Policy.TextOption(lines, "WorldPress", "1") == "1") WorldPress.Start(assembly);
 			// Default on: FlightStores=0 in [Runtime] leaves Dynamic Campaign Mod
 			// giving an aircraft its whole loadout again in every battle, though
 			// its flight has fired on the campaign map or in a battle before. On,
@@ -922,6 +935,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// entry, a button on the menus before a battle and Ctrl+F1 open the MNO
 			// Gallery in the browser (GalleryLink.cs). GalleryLink=0 leaves it out.
 			GalleryLink.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback), fullName);
+			// Default on (owner, 2 Jan 2027: "The idea of GCO having its own menu
+			// button at the home screen"): GCO CAMPAIGN under the main menu's
+			// CAMPAIGNS opens GCO's first page (GcoMenu.cs). GcoMenuButton=0 leaves
+			// the menu as it is. Never throws.
+			GcoMenu.Start(assembly, Policy.TextOption(lines, "GcoMenuButton", "1") == "1");
 			// Default on (owner, 30 Dec 2026: "Maybe add the custom portraits to
 			// the task force campaigns"): the commander of a Task Force campaign
 			// gets one of MNO's painted faces of their navy in the game's Service

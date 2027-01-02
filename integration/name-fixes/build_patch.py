@@ -60,6 +60,18 @@ NAME_KEY = re.compile(r"^(Type|Default|Variant\d+|Squadron\d+|Callsigns)$")
 
 # (file, section, key): (the winning text today, the correction)
 EXPLICIT = {
+    # A pack's working tag ("eu-VLS") in the class name the player reads, and
+    # Chile's boat that also sails as South Korea's and others' Type 209.
+    ("vessel_names.ini", "[usn_cg_bunker_hill_vls_2004]", "Default"):
+        ("Ticonderoga-class (eu-VLS),Ticonderoga", "Ticonderoga-class (VLS 2004),Ticonderoga"),
+    ("vessel_names.ini", "[usn_cg_bunker_hill_vls_2014]", "Default"):
+        ("Ticonderoga-class (eu-VLS),Ticonderoga", "Ticonderoga-class (VLS 2014),Ticonderoga"),
+    ("vessel_names.ini", "[usn_cg_bunker_hill_vls_2024]", "Default"):
+        ("Ticonderoga-class (eu-VLS),Ticonderoga", "Ticonderoga-class (VLS 2024),Ticonderoga"),
+    ("vessel_names.ini", "[usn_cg_bunker_hill_vls_2024_late]", "Default"):
+        ("Ticonderoga-class (eu-VLS_Late),Ticonderoga", "Ticonderoga-class (VLS 2024 Late),Ticonderoga"),
+    ("vessel_names.ini", "[ch_ss_thomson_mlu]", "Default"):
+        ("Thomson-class,Thomson", "Type 209/1400 (Thomson-class),Thomson"),
     # 7 Nov capture: Mogami now ships the corrected Mikuma spelling.
     ("vessel_names.ini", "[ko_ddg-991]", "Variant2"):
         ("Yulgok YiYi DDG-992 ,Sejong the Great", "Yulgok Yi I DDG-992,Sejong the Great"),

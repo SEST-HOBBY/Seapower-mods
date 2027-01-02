@@ -77,7 +77,7 @@ internal static class GroundPage
         var sim = t.Sim; var war = t.War; DateTime at = Dcm.Time(t.State); int rank = WorldGround.Rank(t.State); string enemy = GroundSim.Other(side);
         void Section(string text) => detail(CostLineKind.Section, text);
         void Item(string text) => detail(CostLineKind.Item, text);
-        void Pick(string label, string value, Action<int> change) => choose(label, value, step => { said = null; change(step); changed(); });
+        void Pick(string label, string value, Action<int> change) => choose(label, value, step => { said = moved = null; change(step); changed(); });
         void Do(string label, string idle, Func<string> order) => choose(label, idle, step => { said = step < 0 ? null : order(); asked = null; changed(); });
 
         var bases = t.Within(side, SpaceWar.ReachNm(rank));
@@ -86,7 +86,8 @@ internal static class GroundPage
         card("Troops ready", ready == 0 ? "None" : ready.ToString(), ready == 0 ? "at the bases in your reach" : (ready == 1 ? "battalion" : "battalions") + " at " + bases.Count + (bases.Count == 1 ? " base" : " bases") + " in your reach", 0);
         card("On the way", ours.Count == 0 ? "None" : ours.Count.ToString(), ours.Count(m => m.Own) + " on your orders, " + ours.Count(m => !m.Own) + " on others'", 1);
         card("Places taken", held.Count == 0 ? "None" : held.Count.ToString(), held.Count(h => h.Supply < GroundWar.Short) is int thin && thin > 0 ? thin + " short of supplies" : war.Places.Count(h => h.Side == enemy) + " taken by the enemy", 2);
-        if (said != null) detail(CostLineKind.Amount, said);
+        // The line is always there, so that an answer never pushes the row just clicked from under the mouse.
+        detail(CostLineKind.Amount, said ?? "The arrows change a line. An order is given with its right arrow.");
 
         if (ours.Count > 0) Section("OUR TROOPS ON THE WAY");
         foreach (var m in ours)
@@ -125,9 +126,18 @@ internal static class GroundPage
                 var first = bases.Where(b => sim.Ready(b, at) >= 1).Take(10).Select(b => (b, goals: Goals(t, b, side, at))).Where(x => x.goals.Count > 0).OrderBy(x => x.goals[0].Far).FirstOrDefault().b;
                 from = (first ?? bases[0]).Id; to = null;
             }
+            else moved = null;
             var start = bases.First(b => b.Id == from);
-            Pick("From", start.Name + ", " + Ready(sim, start, at) + " ready", step => { from = Step(bases.Select(b => b.Id).ToList(), from, step); to = null; });
-            Pick("How", WayWords[Array.IndexOf(Ways, way)], step => { way = Step(Ways, way, step); if (Goals(t, start, side, at).Count == 0) from = to = null; });
+            // A country at a time first: a theatre commander has close to two hundred bases.
+            var lands = bases.Select(Land).Distinct().OrderBy(x => x, StringComparer.Ordinal).ToList();
+            if (lands.Count > 1) Pick("Country", Land(start) + (bases.Count(b => Land(b) == Land(start)) is int many && many > 1 ? ", " + many + " bases" : ", one base") + " (" + lands.Count + " countries)", step =>
+            {
+                string land = Step(lands, Land(start), step); var there = bases.Where(b => Land(b) == land).ToList();
+                from = (there.FirstOrDefault(b => sim.Ready(b, at) >= 1) ?? there[0]).Id; to = null;
+            });
+            Pick("From", start.Name + ", " + Ready(sim, start, at) + " ready" + (moved != null ? " (nobody to go to that way from " + moved + ")" : ""), step => { from = Step(bases.Where(b => Land(b) == Land(start)).Select(b => b.Id).ToList(), from, step); to = null; });
+            // Where the new way leads nowhere from this base, the page goes to one where it does, and says so.
+            Pick("How", WayWords[Array.IndexOf(Ways, way)], step => { way = Step(Ways, way, step); moved = start.Name; if (Goals(t, start, side, at).Count == 0) { from = ""; to = null; } });
             Pick("Looking for", SortWords[Array.IndexOf(Sorts, sort)], step => { sort = Step(Sorts, sort, step); to = null; });
             var goals = Goals(t, start, side, at);
             if (chosen != null && chosen.Id == to && !goals.Any(g => g.Place == chosen)) goals = goals.Prepend((chosen, start.Km(chosen), start.Km(chosen).ToString("#,0") + " km")).ToList();
@@ -295,6 +305,8 @@ internal static class GroundPage
 
     private static string Ready(GroundSim sim, Place b, DateTime at) { int n = (int)Math.Floor(sim.Ready(b, at)); int of = (int)Math.Floor(sim.OfDivisions(b) + 1e-6); return n == 0 ? "nobody" : GroundWar.Count(n) + (of > 0 ? ", " + of + " of a division," : ""); }
     private static string Cap(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
+    private static string moved;
+    private static string Land(Place b) { string land = GroundSim.Country(b); return land.Length == 0 ? "Other" : Cap(land); }
     private static double Reach(string way, GroundSim sim = null, Place from = null, string side = null) => // kilometres
          way == GroundWar.Drop || way == GroundWar.Lift ? sim == null ? GroundWar.AirReachKm : sim.Flyers(from, side).Km : way == GroundWar.Rail ? 1500 : 700;
 
@@ -359,7 +371,7 @@ internal static class GroundPage
         if (next > 800) yield return "Our next air base | " + next.ToString("#,0") + " km away: aircraft from here reach where ours do not today";
     }
 
-    private static string Gives(Place p) => p.Kind == "fuel" ? WorldGround.FuelPoints + " credits a day, no longer the enemy's" : p.Base ? "a base of the enemy's, with all that stands there" :
+    private static string Gives(Place p) => p.Kind == "fuel" ? WorldGround.FuelPoints + " credits a day, no longer the enemy's; your troops take it on the map, without a battle to play" : p.Base ? "a base of the enemy's, with all that stands there" :
         p.Kind == "airfield" ? "a runway of " + p.Runway.ToString("#,0") + " m, room for " + WorldGround.Capacity(p.Runway) + " aircraft" : "a port for our ships and convoys";
 
     private static string Head(GroundSim sim, GroundWar.Mission m) => Cap(GroundWar.Count(m.Battalions)) + (m.Arms == 1 ? ", tanks and infantry" : "") + " | " + (sim.At(m.From)?.Name ?? "") + " to " + (sim.At(m.To)?.Name ?? "") + (m.Own ? "" : " | ordered by others");

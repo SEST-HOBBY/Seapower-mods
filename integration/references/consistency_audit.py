@@ -48,6 +48,13 @@ G = 9.81
 KN_PER_MACH = 661.5  # sea level, ISA
 
 
+# MNO's own ships on another ship's hull, sizes included (integration/common/ras.py,
+# integration/ran-fleet/build_fleet.py). Until MNO 1.2.27 their names said "(stand-in)".
+STAND_INS = {"usn_taoe_supply", "usn_take_lewis_clark", "usn_tao_kaiser", "jmsdf_aoe_mashuu", "rn_aor_tide",
+             "plan_aor_type901", "plan_aor_type903a", "rfn_aor_pashin", "ran_lsd_choules", "ran_aor_supply",
+             "ran_opv_arafura"}
+
+
 def load_order():
     return [t.strip() for t in (ROOT / "data/load-order.tokens.txt").read_text().splitlines() if t.strip().isdigit()]
 
@@ -324,7 +331,7 @@ def copies(rows, use):
         cl = clusters(g)
         if len(cl) < 2:
             continue
-        stand_in = sum(1 for c in cl if all("stand-in" in r["name"].lower() for r in c))
+        stand_in = sum(1 for c in cl if all("stand-in" in r["name"].lower() or r["unit_id"] in STAND_INS for r in c))
         out.append({"kind": "aircraft" if key[0] else "ship",
                     "note": "stand-in hulls named as such" if stand_in >= len(cl) - 1 else "",
                     "shared": ("EmptyMass {:g}, MaxFuel {:g}" if key[0] else "Length {:g}, Beam {:g}, Displacement {:g}")

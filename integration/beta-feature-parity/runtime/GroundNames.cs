@@ -13,6 +13,9 @@ internal static class GroundNames
     private const string HarmonyId = "io.github.sest-hobby.ground-names";
     private static bool tried, today;
 
+    // A campaign of MNO's is being played.
+    internal static bool Today => today;
+
     internal static readonly Dictionary<string, string> Words = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["Germany"] = "German", ["Russia"] = "Russian", ["Belarus"] = "Belarusian", ["Estonia"] = "Estonian",

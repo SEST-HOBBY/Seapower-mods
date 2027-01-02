@@ -43,6 +43,7 @@ LoadOrderOfferRules.cs
 LoadoutMergeRules.cs
 LocalWeatherPolicy.cs
 MapCursorRules.cs
+MedalRules.cs
 Metoc.cs
 MetocLive.cs
 MissionEndRules.cs
@@ -60,6 +61,7 @@ SeaIceModel.cs
 SeaIceRules.cs
 SeaIceWake.cs
 StartupClock.cs
+StealthRules.cs
 StormMapGeometry.cs
 StormSidecar.cs
 StrikePanelViewModel.cs

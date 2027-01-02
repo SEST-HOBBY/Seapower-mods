@@ -20,15 +20,15 @@ internal static class OwnAirLoadsView
     private const string PanelXaml = @"<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
 <Button x:Name='Open' Height='20' Padding='6,0' FontSize='11' Focusable='False' Content='Own…' ToolTip='Make a loadout of your own for this aircraft: any weapon one of its loadouts hangs at a place, kept for every mission and campaign'/>
 <Popup x:Name='Pop' Placement='Bottom' StaysOpen='True' AllowsTransparency='True'>
-<Border Background='#F0161B20' BorderBrush='#FF4A5560' BorderThickness='1' Padding='10' Width='460'>
+<Border Background='#F0161B20' BorderBrush='#FF4A5560' BorderThickness='1' Padding='10' Width='500'>
 <StackPanel TextElement.Foreground='#FFE4E8EC' TextElement.FontSize='12'>
 <DockPanel><Button x:Name='Close' DockPanel.Dock='Right' Height='20' Padding='6,0' FontSize='11' Focusable='False' Content='Close'/><TextBlock x:Name='Title' FontSize='14' FontWeight='Bold' VerticalAlignment='Center' TextTrimming='CharacterEllipsis'/></DockPanel>
-<DockPanel Margin='0,8,0,6'><TextBlock Text='Start from' Width='90' VerticalAlignment='Center'/><ComboBox x:Name='Base' Height='22' FontSize='12'/></DockPanel>
+<DockPanel Margin='0,8,0,6'><TextBlock Text='Start from' Width='90' VerticalAlignment='Center'/><ComboBox x:Name='Base' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
 <ScrollViewer x:Name='Scroll' MaxHeight='330' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled'><StackPanel x:Name='Rows'/></ScrollViewer>
-<DockPanel Margin='0,8,0,0'><TextBlock Text='Name' Width='90' VerticalAlignment='Center'/><Button x:Name='Delete' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Delete'/><Button x:Name='Save' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Save'/><TextBox x:Name='Name' Height='22' MaxLength='40' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
+<DockPanel Margin='0,8,0,0'><TextBlock Text='Name' Width='90' VerticalAlignment='Center'/><Button x:Name='Delete' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Delete'/><Button x:Name='Save' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Save'/><TextBox x:Name='Name' Height='28' Padding='6,2' MaxLength='40' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
 <TextBlock x:Name='Status' Margin='0,6,0,0' TextWrapping='Wrap' Opacity='0.85'/>
 </StackPanel></Border></Popup></Grid>";
-    private const string RowXaml = @"<DockPanel xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' Margin='0,1,6,1'><TextBlock x:Name='Where' Width='150' VerticalAlignment='Center'/><ComboBox x:Name='What' Height='22' FontSize='12'/></DockPanel>";
+    private const string RowXaml = @"<DockPanel xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' Margin='0,1,6,1'><TextBlock x:Name='Where' Width='180' VerticalAlignment='Center'/><ComboBox x:Name='What' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>";
 
     internal static void Seen(ItemsControl list)
     {
@@ -90,7 +90,7 @@ internal static class OwnAirLoadsView
             this.list = list; this.campaign = campaign;
             pop = ToolUi.Find<Popup>(Root, "Pop");
             title = ToolUi.Find<TextBlock>(Root, "Title"); status = ToolUi.Find<TextBlock>(Root, "Status");
-            start = ToolUi.Find<ComboBox>(Root, "Base"); rows = ToolUi.Find<StackPanel>(Root, "Rows"); name = ToolUi.Find<TextBox>(Root, "Name");
+            start = ToolUi.Find<ComboBox>(Root, "Base"); rows = ToolUi.Find<StackPanel>(Root, "Rows"); name = ToolUi.Find<TextBox>(Root, "Name"); ToolUi.Typing(name);
             delete = ToolUi.Find<Button>(Root, "Delete");
             var open = ToolUi.Find<Button>(Root, "Open");
             pop.PlacementTarget = open;
@@ -186,7 +186,7 @@ internal static class OwnAirLoadsView
             foreach (var place in places.OrderBy(p => OwnAirLoadsRules.Now(data, draft, p).Length > 0 ? 0 : 1))
             {
                 var row = ToolUi.Parse<DockPanel>(RowXaml);
-                ToolUi.Find<TextBlock>(row, "Where").Text = Where(place);
+                ToolUi.Find<TextBlock>(row, "Where").Text = Named(place);
                 var what = ToolUi.Find<ComboBox>(row, "What");
                 var choices = new List<string> { "" };
                 choices.AddRange(place.Options);
@@ -199,7 +199,7 @@ internal static class OwnAirLoadsView
                     Act(() =>
                     {
                         var cleared = OwnAirLoadsRules.Hang(data, draft, places, at, choices[what.SelectedIndex]);
-                        ToolUi.Set(status, cleared.Count == 0 ? "" : "Taken down from the same spot: " + string.Join(", ", cleared.Select(Where)) + ".");
+                        ToolUi.Set(status, cleared.Count == 0 ? "" : "Taken down from the same spot: " + string.Join(", ", cleared.Select(Named)) + ".");
                         if (cleared.Count > 0) Redo();
                     });
                 };
@@ -225,6 +225,14 @@ internal static class OwnAirLoadsView
             double metres = Math.Abs(p.Side) * 67;
             if (metres < 0.15) return "Centre";
             return (p.Stations.Count > 1 ? "Both sides, " : p.Side < 0 ? "Left, " : "Right, ") + metres.ToString("0.0", CultureInfo.InvariantCulture) + " m out";
+        }
+
+        // Places that would read the same are told apart by a number.
+        private string Named(OwnAirLoadsRules.Place p)
+        {
+            string where = Where(p);
+            var alike = places.Where(x => Where(x) == where).ToList();
+            return alike.Count < 2 ? where : where + ", no. " + (alike.IndexOf(p) + 1);
         }
 
         private void Save()
@@ -264,9 +272,10 @@ internal static class OwnAirLoadsView
         {
             if (campaign) return OwnAirLoads.ShowInCampaign(list.DataContext, unit, load);
             if (!(list is ComboBox box)) return false;
-            if (list.DataContext is FlightDeckViewModel deck && deck.SelectedAircraftType?._loadouts != null) OwnAirLoads.Show(deck.SelectedAircraftType._loadouts, unit, load);
+            bool deck = OwnAirLoads.ShowOnDeck(list.DataContext, unit, load, out var made);
             if (!(list.ItemsSource is IList source)) return false;
-            var made = OwnAirLoads.Show(source, unit, load);
+            if (!deck) made = OwnAirLoads.Show(source, unit, load);
+            else if (made != null && !source.Contains(made)) made = null;   // the deck does not offer it now
             if (made != null) box.SelectedItem = made;
             else if (box.SelectedItem == null && source.Count > 0) box.SelectedItem = source[0];
             return made != null || load.Deleted;

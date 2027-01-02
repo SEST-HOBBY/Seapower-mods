@@ -26,5 +26,24 @@ internal static class LoadoutLists
         if (NoesisTeardown.InProgress || !(sender is ItemsControl list)) return;
         if (Ships) SavedLoadouts.Seen(list);
         if (Aircraft) OwnAirLoadsView.Seen(list);
+        Wait(list);
+    }
+
+    // The game makes its stores editor with the window, before there is a ship
+    // in it: the list is loaded with no data behind it, and never loaded again
+    // when the ship comes. So the lists of an editor are looked at once more
+    // when their data changes.
+    private static void Wait(ItemsControl list)
+    {
+        if (list.GetType() != typeof(ItemsControl)) return;
+        string path = BindingOperations.GetBinding(list, ItemsControl.ItemsSourceProperty)?.Path?.Path;
+        if (path != "Groups" && path != "Loadouts") return;
+        list.DataContextChanged -= Changed;
+        list.DataContextChanged += Changed;
+    }
+
+    private static void Changed(object sender, DependencyPropertyChangedEventArgs args)
+    {
+        if (!NoesisTeardown.InProgress && sender is ItemsControl list && list.DataContext != null) Seen(list);
     }
 }

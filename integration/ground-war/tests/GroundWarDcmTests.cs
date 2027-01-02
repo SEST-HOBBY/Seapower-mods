@@ -153,6 +153,30 @@ static class GroundWarDcmTests
         return null;
     }
 
+    // ---- Room for a garrison ------------------------------------------------------
+
+    static Func<K, double> Hill<K>(Func<object, double> h) => p => h(p);
+    // An airfield at so many metres: level ground to the north of it, a mountain to the south.
+    static (int Garrison, int Landing, double South) Room(double at, int garrison, int landing)
+    {
+        Type point = T("Core.Geo.GeoPoint"); object here = Activator.CreateInstance(point, 32.0, 22.0);
+        Func<object, double> h = p => at + ((double)Get(p, "Lat") < 31.995 ? 600 : 0);
+        var height = typeof(GroundWarDcmTests).GetMethod("Hill", All).MakeGenericMethod(point).Invoke(null, new object[] { h });
+        object placed = On(T("Core.Sim.PortAssault"), null, "Place", height, here, here, garrison, landing, false);
+        var spots = Each(placed, "Garrison");
+        return (spots.Count, Each(placed, "Landing").Count, spots.Count == 0 ? 90 : spots.Min(p => (double)Get(p, "Lat")));
+    }
+    static void Hills()
+    {
+        foreach (double at in new[] { 20.0, 240, 660, 2300 })
+        {
+            var r = Room(at, 6, 0);
+            Check(r.Garrison == 6 && r.South >= 31.99, "a garrison at " + at + " m: " + r);
+        }
+        var sea = Room(660, 6, 4);
+        Check(sea.Garrison == 0 && sea.Landing == 0, "a landing from the sea keeps DCM's rule: " + sea);
+    }
+
     // ---- The page ----------------------------------------------------------------
 
     static List<KeyValuePair<string, Action<int>>> Page() => ((IEnumerable)On(G("GroundPage"), null, "Rows", sim, side)).Cast<object>()
@@ -164,9 +188,11 @@ static class GroundWarDcmTests
 
     static object run;
     static void Saved(string name, bool a, bool b, bool c) { }
+    static bool quiet; // the player has DCM's own "important battle" stop off
     static string Go<K>(K target, DateTime? until, int operation)
     {
-        var a = new object[] { sim, Call(New(T("Game.Session.ModOptions")), "FastForwardStops"), target, until, operation, null };
+        object options = New(T("Game.Session.ModOptions")); if (quiet) Set(options, "StopOnImportantBattle", false);
+        var a = new object[] { sim, Call(options, "FastForwardStops"), target, until, operation, null };
         run = T("Core.Sim.FastForward").GetMethod("Start", All).Invoke(null, a);
         return (string)a[5];
     }
@@ -311,7 +337,25 @@ static class GroundWarDcmTests
         bound = New(G("GroundWar+Bound")); foreach (var (f, x) in new[] { ("Division", "MNO-3"), ("Name", "MNO-3"), ("Nation", (string)nation), ("To", souda) }) Set(bound, f, x);
         ((IList)Get(War, "Divisions")).Add(bound); Call(state, "SetOwner", souda, foe); Advance(1);
         Check((string)Get(Bounds.Last(), "To") == "" && (string)Get(v, "ToBaseId") == front, "a lost port is no goal any more"); Check(Each(War, "Ashore").Count == 0, "and who was there is lost with it");
+        ByCountry();
         foreach (string x in new[] { "WorldPace", "WorldGround", "WorldDivisions" }) Check((bool)G(x).GetProperty("Running", All).GetValue(null, null), x + " still runs");
+    }
+
+    // A theatre commander steps a country at a time, every base of it can be reached, and no click moves the rows above "Order".
+    static void ByCountry()
+    {
+        string Row(string label) => Page().Select(r => r.Key).FirstOrDefault(r => r.StartsWith(" > " + label + ": ", StringComparison.Ordinal));
+        void Press(string label) => Page().First(r => r.Key.StartsWith(" > " + label + ": ", StringComparison.Ordinal)).Value(1);
+        int At(string label) => Page().FindIndex(r => r.Key.StartsWith(" > " + label + ": ", StringComparison.Ordinal));
+        Press("How many"); // clears the last order's answer
+        Check(Row("Country") != null, "a country can be picked first: " + string.Join("\n", Page().Select(r => r.Key).SkipWhile(r => !r.Contains("SEND TROOPS")).Take(8)));
+        Check(Page().Any(r => r.Key.Contains("An order is given with its right arrow")), "the answer's line is there before there is an answer");
+        var seen = new List<string>(); int row = At("Country");
+        do { seen.Add(Row("Country")); string from = Row("From"); Press("Country"); Check(Row("From") != from, "another country is another base: " + Row("Country") + Row("From")); Check(At("Country") == row, "the rows stay where they are"); } while (!seen.Contains(Row("Country")) && seen.Count < 80);
+        Check(seen.Count > 2 && Row("Country") == seen[0], seen.Count + " countries, and round to the first");
+        string land = Row("Country"); var bases = new HashSet<string>(); for (int i = 0; i < 40; i++) { bases.Add(Row("From")); Press("From"); Check(Row("Country") == land, "stepping the bases stays in the country"); }
+        for (int i = 0; i < 4; i++) { string from = Row("From"); Press("How"); string now = Row("From"); Check(now.Split(',')[0] == from.Split(',')[0] || now.Contains("nobody to go to that way from "), "a base changed by the way says so: " + now); }
+        Console.WriteLine(seen.Count + " countries, " + bases.Count + " base rows in " + land);
     }
 
     // The divisions a captain asked for before the update are found by his requests' records; the others are not his.
@@ -373,6 +417,23 @@ static class GroundWarDcmTests
         Press("Call them back"); Check(Missions.Count == had || Get(Missions.Last(), "Phase").ToString() == "Back", "the page calls them back");
         foreach (object m in Missions) ((IList)Get(War, "Missions")).Remove(m);
 
+        // Several battalions for one army: each of its bases keeps one, a harbour and its airfield the same, and a column takes its base's.
+        var armies = (IList)G("WorldBattalions").GetField("battalions", All).GetValue(null); string host = side == "blue" ? "US" : "China"; var listed = armies.Cast<object>().ToList(); object first = listed.First(b => (string)Get(b, "Nation") == host && !(bool)Get(b, "Landing"));
+        object invasions = Get(sim, "Invasions"); List<string> Stand(object b) => (List<string>)Call(invasions, "GarrisonUnits", b);
+        string[] gone = { "usa_mbt_m60", "usa_apc_m113", "wp_mbt_t-55", "wp_mbt_t-62" }; var stand = Each(definition, "bases").Where(b => Owner((string)Get(b, "id")) != null).ToDictionary(b => (string)Get(b, "id"), Stand);
+        Console.WriteLine("  the garrisons of " + stand.Count + " bases have " + stand.Values.Min(u => u.Count) + " to " + stand.Values.Max(u => u.Count) + " vehicles of " + stand.Values.SelectMany(u => u).Distinct().Count() + " kinds; with one of " + string.Join(", ", gone) + ": " + string.Join(", ", Each(definition, "bases").Where(b => stand.TryGetValue((string)Get(b, "id"), out var u) && u.Intersect(gone).Any()).Select(b => (string)Get(b, "nation")).Distinct()));
+        Check(stand.Values.All(u => u.Count >= 4 && u.Count <= 24), "a garrison of up to 24 vehicles: " + string.Join("; ", stand.Where(u => u.Value.Count > 24 || u.Value.Count < 4).Select(u => u.Key + " " + u.Value.Count)));
+        foreach (object b in listed.Where(b => (string)Get(b, "Nation") == host && !(bool)Get(b, "Landing") && b != first)) armies.Remove(b); // one, and a made-up second
+        var homes = Each(definition, "bases").Where(b => (string)Get(b, "nation") == host && Owner((string)Get(b, "id")) == side).ToList(); string plain = string.Join(" ", Stand(homes[0]).Distinct());
+        object second = Activator.CreateInstance(first.GetType(), true); foreach (string f in new[] { "Nation", "Name", "Support" }) Set(second, f, Get(first, f));
+        Set(second, "Kind", "garrison 2"); Set(second, "Vehicles", new List<(string, int, string)> { ("test_ifv", 4, "AntiTank") }); armies.Insert(armies.IndexOf(first) + 1, second);
+        var garrisons = homes.ToDictionary(b => (string)Get(b, "id"), b => string.Join(" ", Stand(b).Distinct()));
+        Check(garrisons.Values.Any(g => g.Contains("test_ifv")) && garrisons.Values.Any(g => g == plain) && garrisons.Values.All(g => g == plain || g.Contains("test_ifv")), host + "'s bases have one or the other: " + string.Join("; ", garrisons.Values.GroupBy(g => g).Select(g => g.Key + " at " + g.Count())));
+        Check(homes.All(b => string.Join(" ", Stand(b).Distinct()) == garrisons[(string)Get(b, "id")]), "and keep it");
+        foreach (object b in homes) if (Call(definition, "ColocatedPort", b) is object harbour) Check(string.Join(" ", Stand(harbour).Distinct()) == garrisons[(string)Get(b, "id")], "a harbour and its airfield have one garrison");
+        foreach (var g in garrisons.Take(40)) Check((Get(On(G("WorldBattalions"), null, "Army", host, side, g.Key), "Kind").ToString() == "garrison 2") == g.Value.Contains("test_ifv") || Call(definition, "ColocatedPort", homes.First(b => (string)Get(b, "id") == g.Key)) != null, "a column from " + g.Key + " is of its base's battalion");
+        armies.Clear(); foreach (object b in listed) armies.Add(b);
+
         // On the road through a saved game: the same column, as far as it was.
         string from = side == "blue" ? "Gdynia" : "Baltiysk";
         object goal = Place("Gdansk Lech");
@@ -421,9 +482,34 @@ static class GroundWarDcmTests
         contact = Advance(6);
         Check(contact != null, "a battle waits at " + onto + ": " + string.Join("; ", Each(War, "Ended")));
         plan = On(T("Core.Sim.ContactDefaults"), null, "Plan", sim, contact, none);
+        // No value lost on either side is a draw to DCM; who has the place has won.
+        var guards = Each(plan, "Units").Where(u => Get(u, "Kind").ToString() == "Land" && (string)Get(u, "SideId") == foe).Select(u => (string)Get(u, "Tag")).ToList();
+        // A minute into the battle DCM asks whether any enemy is left: the vehicles are, until the last is gone.
+        Type exit = T("Core.Sim.BattleExit"), point = T("Core.Geo.GeoPoint");
+        bool Gone(Func<string, bool> lives)
+        {
+            object back = New(exit.GetNestedType("Readback", All));
+            var alive = (IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(string), point));
+            foreach (object u in Each(plan, "Units")) if (lives((string)Get(u, "Tag"))) alive[(string)Get(u, "Tag")] = Get(u, "Position");
+            Set(back, "Alive", alive); Set(back, "Destroyed", new HashSet<string>(guards.Where(t => !lives(t)))); Set(back, "Hours", 0.1);
+            return (bool)exit.GetMethods(All).Single(m => m.Name == "EnemyGone" && m.GetParameters().Length == 2).Invoke(null, new[] { plan, back });
+        }
+        Check(!Gone(t => true), "the defenders stand, and the battle says no enemy is left");
+        // Those who hold the place count; the flak of an airfield nearby does not.
+        var holders = Each(plan, "Units").Where(u => guards.Contains((string)Get(u, "Tag")) && (bool)Get(u, "Objective")).Select(u => (string)Get(u, "Tag")).ToList();
+        Check(holders.Count > 0, "nobody holds the place");
+        foreach (string last in holders) Check(!Gone(t => !guards.Contains(t) || t == last), "one defender stands, and the battle says no enemy is left: " + last);
+        Check(Gone(t => !guards.Contains(t)), "every defender gone, and the battle does not notice");
+        object Blank() { object r = New(T("Core.State.BattleReport")); Set(r, "PlayerSideId", side); foreach (string s in new[] { side, foe }) { object x = New(T("Core.State.SideResult")); Set(x, "SideId", s); ((IDictionary)Get(r, "Sides"))[s] = x; } return r; }
+        object blank = Blank(); On(G("WorldAttack"), null, "AfterScored", plan, new HashSet<string>(guards), blank);
+        Check((string)Get(blank, "Outcome") == "Victory" && (int)Get(Get(blank, "Player"), "Renown") == 5, "every defender gone: " + Get(blank, "Outcome"));
+        blank = Blank(); On(G("WorldAttack"), null, "AfterScored", plan, new HashSet<string>(), blank);
+        Check((string)Get(blank, "Outcome") == "Draw", "both still stand: " + Get(blank, "Outcome"));
         object outcome = On(T("Core.Sim.ContactDefaults"), null, "Fight", sim, plan, 5);
         On(T("Core.Sim.ContactDefaults"), null, "Apply", sim, plan, outcome);
         Check(Holder(goal) == side, onto + " is held by " + Holder(goal));
+        object stamped = Each(state, "Reports").Last(r => (int)Get(r, "EngagementId") == (int)Get(contact, "Id"));
+        Check((string)Get(stamped, "Outcome") == "Victory", "the report of a place taken says " + Get(stamped, "Outcome"));
         Check(Each(definition, "bases").Count > bases, "it is a base of the campaign");
         var kept = Each(War, "Places").Select(h => Get(h, "Place") + " " + Get(h, "Side")).ToList();
         Check(kept.Any(h => h == Get(goal, "Id") + " " + side), "held: " + string.Join("; ", kept));
@@ -431,13 +517,15 @@ static class GroundWarDcmTests
         Reload();
         Check(Each(definition, "bases").Count == count && Holder(Call(Sim, "At", Get(goal, "Id"))) == side, "the base and its holder are there after loading");
 
+        Hills();
+
         // "Forward a day" and "Forward a week" stop for a battle for a place, for a question about a mission and for enemy troops on the move.
         bool Ours(string x) => Get(state, "PendingEngagement") is object e && Get(e, "Landing") is object l && (int)Get(l, "TaskForceId") <= -500000;
         foreach (bool week in new[] { false, true })
         {
             ((IList)Get(War, "Missions")).Clear();
             goal = Before(side == "blue" ? "Zhangzhou" : "Ching Chuan", onto, foe, "drop", 2); // they want it back
-            var stop = Forward(Ours, week);
+            quiet = true; var stop = Forward(Ours, week); quiet = false; // he asked for it on the page: that is enough
             Check(stop.As == "ImportantBattle", "a battle for a place stops it: " + stop); Console.WriteLine("  " + stop);
             Check((bool)On(T("Core.Sim.CommandBattles"), null, "PlayersBattle", state, Get(state, "PendingEngagement")), "and is the player's");
             Set(state, "PendingEngagement", null); ((IList)Get(War, "Missions")).Clear();

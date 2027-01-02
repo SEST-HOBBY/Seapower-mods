@@ -281,6 +281,10 @@ def credits_text(staged):
               "carried here so it still looks as its author made it.",
               "RAAF F-35A Lighting II by Greene (workshop 3514484654):"]
         L += [f"      {rel}" for rel in carried]
+    if any(rel.startswith("gco_liveries/") for rel in staged):
+        L += ["", "The picture in gco_liveries is the paint of Kalitta Air's 777",
+              "freighter, drawn by SEST. The aircraft is MayaVT's 777-300ER",
+              "from Civil Aviation (workshop 3858093696), loaded from there."]
     # The bundled feature archive carries SEST's in-memory adapter for
     # Dynamic Campaign Mod (AssemblyAdapters.Campaign261123.cs): the owner's
     # 25 Nov 2026 decision is that CREDITS names it as a required item that

@@ -75,11 +75,26 @@ class SouthernAccess(unittest.TestCase):
         self.addCleanup(patch.stop)
         published = force_nations.apply(hull_name_match.apply(shipping_canals.apply(turkish_straits.apply(
             africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))))[0])
+        # The register's working notes left the names a player reads (January 2027).
+        import build_regions
+        published = build_regions.without_working_notes(published)
         # Shandong has her own hull since January 2027 (fleet_detail.py).
         for force in published["forces"]:
             force["units"] = ["plan_cv17_shandong named PLAN CV-17 Shandong (2024)"
                               if unit.startswith("plan_cv16_liaoning named PLANS Shandong") else unit
                               for unit in force["units"]]
+        # Iran's Alvand-class frigates were all sunk in 2026: missile boats in their
+        # place since January 2027 (test_iran_2028.py).
+        iran = {"Bandar Abbas Naval Base harbour": ("ir_ffg_alvand_95 x2", None),
+                "Jask Naval Base harbour": ("ir_ffg_alvand", "ir_ptg_peykaap_2 x2"),
+                "Iranian Makran coastal patrol": ("ir_ffg_alvand_95", "ir_ptg_combattante_II")}
+        for force in published["forces"]:
+            lost, instead = iran.get(force["name"], (None, None))
+            if lost:
+                force["units"] = [unit if unit != lost else instead for unit in force["units"]
+                                  if unit != lost or instead]
+                if force["name"].startswith("Bandar Abbas"):
+                    force["units"].append("irgcn_ptg_ashura x4")
         published["standIns"] = [name for name in published["standIns"]
                                  if name != "plan_cv16_liaoning named PLANS Shandong CV17"]
         # 1.2.7 writes Kadena's longitude with five decimals: the game's Mono reads
@@ -150,6 +165,12 @@ class SouthernAccess(unittest.TestCase):
             return value
         for key in ("convoys", "traffic"):
             built[key] = without_roro(built[key])
+        # Each nation's own garrisons, air defence, troops and batteries (2 January 2027):
+        # the nations stay, what stands on their bases is new (test_land_units.py).
+        for key in ("garrisons", "airDefence", "troops"):
+            self.assertEqual(set(built["ground"].pop(key)), set(published["ground"].pop(key)), key)
+        published["ground"].pop("defences", None)
+        built["ground"].pop("defences", None)
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
                 self.assertEqual(built[key], published[key], key)

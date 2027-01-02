@@ -196,7 +196,8 @@ class CompatibilityBuild(unittest.TestCase):
         # traffic copies).
         # 2 Jan 2027: + Dupuy de Lome and Jerzy Rozycki with their traffic copies, and the
         # Minuteman III of ICBM Silo Fields, and MNO's own C-17A transport entry (the C-17A figure again).
-        self.assertEqual(count, 328)
+        # 2 Jan 2027: + the 777 freighter, at the price of the airliner it was made from.
+        self.assertEqual(count, 329)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

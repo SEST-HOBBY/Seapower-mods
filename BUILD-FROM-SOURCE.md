@@ -5,7 +5,7 @@ Modern Naval Operations and MNO Loader ship seven compiled plugins on the Steam 
 build it, and which SHA-256 the build must give, so that anyone can check the Workshop files against
 this repository.
 
-State of 2 January 2027: Modern Naval Operations 1.2.26 (published)
+State of 2 January 2027: Modern Naval Operations 1.2.27 (published)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.8 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -33,7 +33,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.26, with the ground missions plugin in 1.2.26 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.27, with the ground missions plugin from 1.2.26 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -59,6 +59,17 @@ The output folder must be outside the repository. Compiler switches, the same in
 builds from the same inputs give the same bytes.
 
 ## Expected results
+
+### MNO 1.2.27 (published 2 January 2027)
+
+SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.27/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `931e4f62295be826ba33ab6dd82556975bfed8e81f2ac2787cda5a07f1e3b7be` |
+| `plugins/SEST.ContactsFix.dll` | `8f4b529536a289a52ea526258ec14c9b24d0e7433713c85e295ab333a9f48cff` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `3a898744639a41d6da3da5e538096a4ed8805eb2b6a58bbd6b9b78df5cf93fa7` |
+| `plugins/MNO.GroundWar.dll` | `6cba038dbd14629c20ae5cc59a8a77a1efa58b694e88fca276c2ced3bd076e92` |
 
 ### MNO 1.2.26 (published 2 January 2027)
 

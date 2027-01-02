@@ -335,6 +335,12 @@ internal static class GroundWarTests
         Check(nations.Count == 44 && nations.All(n => Battalion.Of(all, n, false) != null && Battalion.Of(all, n, true) != null), "every nation of the campaign has its battalion: " + string.Join(", ", nations.Where(n => Battalion.Of(all, n, false) == null)));
         Check(all.All(b => b.Vehicles.Sum(v => v.Count) == 4 && b.Support.Unit.Length > 0), "four vehicles and one in support");
         Check(Battalion.Of(all, "US", true).Landing && !Battalion.Of(all, "Greece", true).Landing && Battalion.Of(all, "Taiwan", false).Nation == "RoC" && Battalion.Of(all, "Peru", true) == null, "marines where there are any");
+        // Several for one army: each place keeps its own, all of them come up, and without a place it is the first.
+        string line = "\tJapanese\t2*a:Carrier,2*b:Tank\tc:Artillery\n", text = Battalion.Format + "\nJapan\tgarrison" + line + "Japan\tgarrison 2" + line.Replace("a:", "d:") + "Japan\tgarrison 3" + line.Replace("a:", "e:") + "Japan\tlanding" + line;
+        var three = Battalion.Read(text); var at = w.All.ToDictionary(b => b.Id, b => Battalion.Of(three, "Japan", false, b.Id).Kind);
+        Check(at.Values.GroupBy(k => k).Count() == 3 && at.Values.GroupBy(k => k).All(g => g.Count() > at.Count / 5) && at.Values.All(k => k != "landing"), "the places share them out: " + string.Join(", ", at.Values.GroupBy(k => k).Select(g => g.Key + " " + g.Count())));
+        Check(at.All(p => Battalion.Of(Battalion.Read(text), "Japan", false, p.Key).Kind == p.Value) && Battalion.Of(three, "Japan", false).Kind == "garrison" && Battalion.Of(three, "Japan", true, "x").Kind == "landing", "always the same at one place, the first without one, the marines as before");
+        Check(Battalion.Choice(three, "Japan", false, at.First(p => p.Value == "garrison 2").Key).Select(b => b.Kind).SequenceEqual(new[] { "garrison 2", "garrison 3", "garrison" }) && !Battalion.Choice(three, "Peru", false, "x").Any(), "and the others stand in for one that can't be used");
     }
 
     private static void Rules()
