@@ -2,7 +2,7 @@
   "meta": {
     "game": "Sea Power: Naval Combat in the Missile Age",
     "source": "Steam Workshop subscription list pasted by user, 2026-08-23 (see data/raw-workshop-list.txt) Extended 2026-08-24: +18 new subscriptions (titles only — file-level fields pending a mods-source re-export); 1 unsubscribed; Tu-95K-22 re-subscription was a duplicate of an existing entry. Extended 2026-09-20: mods-source re-exported after a long gap, which is what brought these in - only the Anzac Class Frigate is a NEW subscription (user-stated). The other 10 folders that appeared (F-2A, J-16 Multirole, PLA AEP, Auto Time-on-Target, RQ-180, YF-23, MiG-31, CH-53E, J-36, and the already-catalogued Y-8/Y-9 family) were subscribed earlier and simply never exported; the repo cannot date them, since data/raw-workshop-list.txt is the 109-item list from 2026-08-23 and predates all of them. Y-8/Y-9 proves the backlog was real: it was catalogued and in the load order already, with no files. 3 mods unsubscribed and pruned (F-35C MyGo, F/A-18E/F MyGo, AI Doctrine Overhaul). meta.count now tracks catalog entries, which is what tools/generate_catalog.py asserts. Extended 2026-09-30: RC-135V/W Rivet Joint and Coordinated Strike Tool subscribed (user-stated; both in the 30 Sep export). The Dassault Rafale (3504168760) has been absent from the PC's subscriptions since the 28 Sep snapshot and the 30 Sep export pruned its folder; it stays active here until the player says whether it is coming back. Extended 2026-10-03: Auto Time-on-Target unsubscribed by the user (Coordinated Strike Tool is the one salvo planner kept). Extended 2026-10-03 (evening): four new subscriptions in the export - Moloti's Armed Merchantmen, French Air Force (which brings the Rafale family back under the old ids), MV-75 Cheyenne II and the PLAAF Aircraft Pack. Extended 2026-10-04: ten further subscriptions (Hyuga class, AS350, S-350 Vityaz, Shahed 238, EMAD, Fattah-1, Fattah-2, Iran Bell-212, Project 2498 Zyetseth, Thailand: The Siam Shield). Extended 2026-10-11: Dynamic Campaign Mod (3813157776) added to the load order at the user's request. Extended 2026-10-13: five new subscriptions placed in the order on the player's decision - BUK-M3, ISKANDER-K, ICBM silos, Road Mobile ICBMs (Topol-M, DF-41) and Prithvi TBM. Extended 2026-10-14: Anduril Maritime Drones (3819522350) subscribed by the user and placed below Saronic Corsair ASV. Extended 2026-10-17: Steelfin (3820576916) subscribed by the user and placed directly above Saronic Corsair ASV. Extended 2026-10-20: Combat Cost Tracker and Formation Manager Replacement installed and selected by the player; their current text exports are captured. Extended 2026-10-28: the 28 Oct export holds four new subscriptions, all catalogued and placed in the order on the owner's decision - Contact Log, Sea Power Topographic Map and Sea Power Pop-Out Windows (code mods, directly below Group Manager, where the PC has them) and the B-21 Raider (with the bombers, directly below the B-2 Spirit). 3818251045, catalogued on 20 Oct as Formation Manager Replacement, is retitled Group Manager, the name its own _info.ini and Steam give it. Extended 2026-11-12: the 12 Nov capture finds three folders no longer subscribed - Shenyang J-8 (3433577445), Shenyang J-11 (3436170138) and the Y-8/Y-9 family (3637954857), all three removed from the Workshop by their author and unsubscribed by the owner - so they are retired from the order and every required-mods list (status unsubscribed). The PLAAF Aircraft Pack carries the J-8 and J-11 and the PLAN Pack the Y-8/Y-9 family; SEST Collection Fixes defines the two sensors only the Y-8/Y-9 family defined, [KQT-8] and [Morden_RWR]. Extended 21 November 2026: the 21:16 Brisbane capture adds nine subscriptions to the R15 candidate. The export has 209 Workshop dependencies measured separately from the SEST item. Extended 19 December 2026: [CT] UNREP (3817593145) and Controls & Settings (3839698527) become Required Items of MNO 1.2 at the owner's request (decision card); both are code mods whose licences forbid reuse, so neither is exported to mods-source. Extended 19 December 2026 (later): [CT] TRAM (3851022357), seven kept unit mods (Modern ROC Navy, JMSDF Fleet, Modern JMSDF Submarines, Saab JAS 39 Gripen A/C, PLAN Shandong, MQ-9B LoyalEye, FAMM and MACE Loadouts) and the two Civil Airliners packs become Required Items of MNO 1.2 on the owner's decisions; Pacific 2027, Pacific 2027 Extras and the two DCM add-ons stay supported optional mods. TRAM, like UNREP, is not exported to mods-source. ISKANDER-K (3569219326) and wp_sattelite_center (3636213685) leave the Required Items in 1.2 (owner, 19 Dec 2026): THE REDFOR MOD ships all their files, so they loaded nothing. Extended 23 December 2026: ISKANDER-M (3681748718), Tu-16N (3673908868), Su-30SM2 (3762023575) and 3M25 Meteorit (3587091564) leave the Required Items on the owner's card: THE REDFOR MOD ships all their unit, round and model files, and its copies are now the ones read. Extended 23 December 2026 (later): Swedish Armed Forces - Combined pack (3836992660) becomes a Required Item in place of its author's six separate Swedish mods (owner's card). 23 Dec 2026 (owner: 'with next update trim other campaigns'): The Second Northern War, Mare Nostrum '28, Operation STEADFAST LANTERN, Prithvi TBM and ICBM silos become optional (status unsubscribed here = not in MNO's order); Ground Upgrade MBT and IFV stay.",
-    "count": 296,
+    "count": 302,
     "field_notes": {
       "faction": "Primary operator the content represents (usa, russia, china, japan, australia, europe, france, italy, spain, iran, thailand, multi, civilian, utility)",
       "type": "framework | weapons | fixed-wing | rotary | uav | ship | submarine | land | airbase | patch (modifies other mods or vanilla units) | civilian | campaign (a third-party mission or campaign pack that ships no units of its own)",
@@ -594,16 +594,16 @@
       "id": "icbm-silos",
       "workshop_id": "3556629790",
       "title": "ICBM silos",
-      "author": "unknown (Workshop 3556629790)",
+      "author": "ManeuverWarfare",
       "faction": "multi",
       "type": "land",
-      "status": "unsubscribed",
-      "load_order": "Directly below Type 12 SSM-ER Anti-Ship Missile System, above Road Mobile ICBMs (Topol-M, DF-41), with the ballistic-missile land launchers. Nothing changes hands: its animations/animations_icbm_silo.ini is byte-identical to THE REDFOR MOD's (no REDFOR unit uses it) and it sits above REDFOR; its one systems section, [ICBM_Launchers], is byte-identical to Road Mobile ICBMs'.",
+      "status": "active",
+      "load_order": "Directly above Road Mobile ICBMs (Topol-M, DF-41), with the ballistic-missile land launchers. Nothing changes hands: its animations/animations_icbm_silo.ini is byte-identical to THE REDFOR MOD's (no REDFOR unit uses it) and it sits above REDFOR; its one systems section, [ICBM_Launchers], is byte-identical to Road Mobile ICBMs'.",
       "overlaps": [
         "road-mobile-icbms (identical [ICBM_Launchers] launcher system)",
         "the-redfor-mod (byte-identical animations/animations_icbm_silo.ini)"
       ],
-      "notes": "OPTIONAL FROM THE UPDATE AFTER 1.2.3 (owner, 23 Dec 2026: 'with next update trim other campaigns'): no longer an MNO Required Item. No MNO mission or campaign places a silo, and no mod left in the order names its units or rounds; Road Mobile ICBMs (3571718093) defines the shared [ICBM_Launchers] section itself. Two fixed silo fields of six silos each (LandUnitSubType=MissileSite; the editor lists them as 'AShM Site'), kitbashed from vanilla meshes: usaf_icbm_silo (Nation=US, six usaf_lgm-30g Minuteman III) and wp_icbm_silo (Nation=Soviet, six wp_rt-23 RT-23 Molodets / SS-24). Rounds are unguided, attack Installation targets only (never ships), 100 nm minimum, 7,500 nm (LGM-30G) / 5,900 nm (RT-23), 12,000 kt. WarheadType=0 Power=10000 ImpactSize=5000 - the collection's strategic-nuclear figure, as its SLBMs (Trident, R-29RMU, R-39, JL-3). Kept for the mission editor: no SEST mission, Range Week or world campaign places it, since no nuclear weapons go into campaign magazines (campaign-bible.md). No dependencies; ApproximateVersion 0.8.0. Catalogued 13 Oct 2026 from the export (11 files)."
+      "notes": "REQUIRED AGAIN FROM 1.2.26 (owner, 1 Jan 2027), after being optional since 23 Dec 2026. Two fixed silo fields of six silos each (LandUnitSubType=MissileSite; the editor lists them as 'AShM Site'), its launchers on vanilla meshes and, since 18 Nov 2026, missiles of its own: usaf_icbm_silo (Nation=US, six usaf_lgm-30g Minuteman III) and wp_icbm_silo (Nation=Soviet, six wp_rt-23 RT-23 Molodets / SS-24). Rounds are unguided, attack Installation targets only (never ships), 100 nm minimum, 7,500 nm (LGM-30G) / 5,900 nm (RT-23), 12,000 kt. WarheadType=0 Power=10000 ImpactSize=5000 - the collection's strategic-nuclear figure, as its SLBMs (Trident, R-29RMU, R-39, JL-3). Kept for the mission editor: no SEST mission, Range Week or world campaign places it, since no nuclear weapons go into campaign magazines (campaign-bible.md). No dependencies; ApproximateVersion 0.9.0. Catalogued 13 Oct 2026 from the export (11 files). Recaptured 2 Jan 2027. SEST Nuclear Weapons gives both rounds the common blast rule."
     },
     {
       "id": "road-mobile-icbms",
@@ -1483,6 +1483,20 @@
         "3737267013 (stated: a Required Item on its Workshop page, per the player 17 Oct 2026; the MH-60R Phase II's Hellfire, Penguin and tank rounds are shipped only by US Naval Aviation)",
         "euromod-anchorchain-expansion (shown by its files: 22 of its hulls, its late Flight IIA and Flight III Burkes, two Ticonderogas and the OHP MLU, name AnimationFile eu_nulka_hatches, which only that mod ships)"
       ]
+    },
+    {
+      "id": "usn-sub-standoff-asw",
+      "workshop_id": "3851194199",
+      "title": "USN Submarine Standoff ASW: UUM-125 Sea Lance & UUM-44 SUBROC",
+      "author": "小蓝熊我囸你仙人",
+      "faction": "usa",
+      "type": "weapons",
+      "status": "active",
+      "requires": [
+        "modern-us-navy (3390330875)"
+      ],
+      "load_order": "Directly below Euromod - Modern US Navy, as its page asks. Its changes are #!extend files, read over the boats' own files.",
+      "notes": "Rewrites [TorpedoRoom] of the game's Los Angeles Flight I and of ten Euromod boats with key-level extends: 8 usn_uum-125c on each Virginia, 4 or 5 usn_uum-44b on each Los Angeles. MNO's own patches to those boats set other keys (reloading at sea), so both apply. The Virginias of U.S. Navy 2027 (usn_ssn_virginia*) are not changed. Sea Lance was cancelled in 1990 and never served. Data only, no code; 2 MB. Not yet run in the game with MNO. Added at the owner's request (1 Jan 2027)."
     },
     {
       "id": "plan-submarines",
@@ -3266,6 +3280,49 @@
       "notes": "Re-subscribed by the owner on 24 Nov after the 23:53 capture; files from the 23:48 capture, DLLs from the 24 Nov extras. dll 0.6.1 (224a3478) and a copy of SeaPowerRigging.dll 1.0.1 (478fcaa8). A sensor board, radar scope and sonar display as game windows. On 0.9.3-261116 every game member its code names exists, so SEST's loader would have run it; it never ran on the PC. R.A.T.S. Source License 1.0. Kept as the record only."
     },
     {
+      "id": "rats-radio-net",
+      "workshop_id": "3826433579",
+      "title": "R.A.T.S. Radio Net",
+      "author": "Lukas Struckl (Ratte)",
+      "faction": "utility",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "rats-rigging (stated: [Keel] Requires=3843688859)",
+        "rats-keel (3835527459), 0.10.0 or newer: it speaks through Keel Audio"
+      ],
+      "load_order": "Directly below R.A.T.S. Sensor Views, with its two voice packs directly below it. Contests no game file.",
+      "notes": "Ships, aircraft and shore units say the game's reports in a voice and under a callsign of their own. Code only: SeaPowerRadio.dll 2.0.1 (088b4b73) and a copy of SeaPowerRigging.dll 1.1.1 (4cd413a7), the same file as the Rigging item's. Checked from the files against the stored 0.9.3-261116 and 261216 game assemblies: no missing reference, and every game method it hooks exists on both (VoiceMessage.UpdatePlaybackMode and StartTransmission, MainGameViewModel.set_AlertyMcAlertFace, ObjectSpeed.RaiseSpeedAlert, FlightDeck.launchVehicle, OptionsMenuView); no MNO plugin hooks any of them. Its page names build 261116. The voice packs cover 17 Western nations; every other nation keeps the game's own voices. R.A.T.S. Source License 1.0: MNO ships none of its files. Not yet run in the game with MNO. Added at the owner's request (1 Jan 2027)."
+    },
+    {
+      "id": "rats-radio-english-male",
+      "workshop_id": "3864626995",
+      "title": "R.A.T.S. Radio - English Male Pack",
+      "author": "Lukas Struckl (Ratte)",
+      "faction": "utility",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "rats-radio-net (3826433579)"
+      ],
+      "load_order": "Directly below R.A.T.S. Radio Net. Its voices folder is read by Radio Net alone.",
+      "notes": "30 male voices, 43,063 clips, about 373 MB on disk. No code, no unit. R.A.T.S. Source License 1.0; the clips derive from the CSTR VCTK Corpus (CC BY 4.0). The capture holds only its _info.ini, licence, credits and change log. Added at the owner's request (1 Jan 2027)."
+    },
+    {
+      "id": "rats-radio-english-female",
+      "workshop_id": "3864604906",
+      "title": "R.A.T.S. Radio - English Female Pack",
+      "author": "Lukas Struckl (Ratte)",
+      "faction": "utility",
+      "type": "framework",
+      "status": "active",
+      "requires": [
+        "rats-radio-net (3826433579)"
+      ],
+      "load_order": "Directly below the male pack.",
+      "notes": "13 female voices, 18,552 clips, about 168 MB on disk. Same pack id (nato-en) and licence as the male pack; Radio Net reads both as one pack. Added at the owner's request (1 Jan 2027)."
+    },
+    {
       "id": "sensor-view",
       "workshop_id": "3822119548",
       "title": "Sensor View",
@@ -3763,6 +3820,22 @@
       "requires": [],
       "load_order": "Directly below RORO, Coaster and Dredgers, by the same author. It needs no other mod and shares no file with any mod on the list.",
       "notes": "27 unarmed modern merchant ships with their own models, in 159 liveries under 26 flags: seven container ships of 135 to 400 m (each also in light and medium load), five LNG carriers, two very large crude carriers and a bulk carrier (also in ballast), seven bunker vessels, four offshore vessels and the seabed survey ship RFA Proteus (uk_rfa_proteus). civ_ prefix, Role=Merchant, service dates 2005 to 2026; each hull also has a hidden _traffic copy. No code; the only_if_needed folder holds the author's optional replacement files and is not loaded. About 3.1 GB. GCO sails the ships in convoys and as the world's merchant traffic. Added at the owner's request (31 Dec 2026: 'added it as well'). Read from the files, not yet run in the game with MNO."
+    },
+    {
+      "id": "aster-sea-base-spy-ships",
+      "workshop_id": "3865606948",
+      "title": "Tell me Spies, tell me sweet little spies",
+      "author": "General Consensus",
+      "faction": "multi",
+      "type": "ship",
+      "status": "active",
+      "requires": [],
+      "overlaps": [
+        "aster-merchant-shipping (28 same-named flag pictures in assets/flag, different bytes: the higher mod's are read)",
+        "lewis-b-puller (the same class of sea base under another id, usn_esb_puller)"
+      ],
+      "load_order": "Directly below the same author's merchant ships, whose flag pictures keep their place.",
+      "notes": "fr_agi_dupuy_de_lome (France, 2006) and pl_agi_rozycki (Poland, 2027, with Henryk Zygalski 2028) are Role=Spy and unarmed; usn_esb_williams is the sea base ESB-4 with ESB-3 and ESB-5 as variants. Each has a hidden _traffic copy. Data only, no code; about 216 MB. Its usn_esb_williams stands beside Panos's usn_esb_puller (3866050661): GCO fleets name only the Puller; the player can buy either and sees both in the editor. Its _info.ini calls itself Aster Merchant Shipping, so the game's mod list shows that name twice. Not yet run in the game with MNO. Added at the owner's request (1 Jan 2027)."
     },
     {
       "id": "euromod-singapore",

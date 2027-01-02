@@ -8810,9 +8810,14 @@
     "hdms_tug_alsin",
     "roc_aoe_panshi_preview",
     "uk_rfa_proteus",
-    "uk_rfa_proteus_traffic"
+    "uk_rfa_proteus_traffic",
+    "usn_esb_williams_traffic"
    ],
    "role Spy": [
+    "fr_agi_dupuy_de_lome",
+    "fr_agi_dupuy_de_lome_traffic",
+    "pl_agi_rozycki",
+    "pl_agi_rozycki_traffic",
     "ran_msa_act_1",
     "wp_agi_okean",
     "wp_agi_okean_mod",
@@ -8854,7 +8859,7 @@
   },
   "catalogue_by_side_nation": {
    "blue US": {
-    "ships": 270,
+    "ships": 271,
     "aircraft": 187
    },
    "blue Australia": {
@@ -10878,6 +10883,7 @@
   "usn_ddg_oldendorf": "Displacement 8040 t",
   "usn_ddg_richard_morris": "Displacement 9900 t",
   "usn_esb_puller": "Displacement 90000 t",
+  "usn_esb_williams": "Displacement 90000 t",
   "usn_ff_garcia": "Displacement 3400 t",
   "usn_ff_knox": "Displacement 4130 t",
   "usn_ff_knox_72": "Displacement 4130 t",
@@ -11091,8 +11097,8 @@
    "Air": 116
   },
   "patrols": 51,
-  "catalogue": 2035,
-  "values": 2047,
+  "catalogue": 2036,
+  "values": 2048,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

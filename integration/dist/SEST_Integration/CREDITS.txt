@@ -294,10 +294,6 @@ listed whatever the percentage: they are still that author's.
        95%  aircraft/usn_fa-18f_squadrons.ini
        99%  ammunition/usn_agm-84d.ini
 
-  FAMM and MACE Loadouts  (workshop 3849836588)
-       90%  land_units/usa_ifpc_usa-8nm_sam_variants.ini from usa_agm-188a_container_launcher_variants.ini
-       90%  land_units/usa_typhon_battery_ssm_variants.ini from usa_agm-188a_container_launcher_variants.ini
-
   French Air Force  (workshop 3758943352)
        95%  aircraft/fr_rafale_b_l.ini
        95%  aircraft/fr_rafale_c_l.ini
@@ -322,6 +318,10 @@ listed whatever the percentage: they are still that author's.
       100%  ammunition/usn_rgm-111e.ini
       100%  ammunition/usn_rim-111e-a.ini
       100%  ammunition/usn_ugm-111e.ini
+
+  ICBM silos  (workshop 3556629790)
+       90%  land_units/usa_ifpc_usa-8nm_sam_variants.ini from usaf_icbm_silo_variants.ini
+       90%  land_units/usa_typhon_battery_ssm_variants.ini from usaf_icbm_silo_variants.ini
 
   IRGC Navy  (workshop 3866850054)
       100%  ammunition/mfw_sayyad3.ini

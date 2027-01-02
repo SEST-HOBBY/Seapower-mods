@@ -47,5 +47,7 @@ internal static class NuclearWeaponsData
         ["wp_ss-n-19_500kt"] = new KeyValuePair<double, int>(500, 1),
         ["ru_rs28_sarmat"] = new KeyValuePair<double, int>(500, 1),
         ["mno_lgm-30g"] = new KeyValuePair<double, int>(300, 1),
+        ["usaf_lgm-30g"] = new KeyValuePair<double, int>(300, 1),
+        ["wp_rt-23"] = new KeyValuePair<double, int>(550, 10),
     };
 }

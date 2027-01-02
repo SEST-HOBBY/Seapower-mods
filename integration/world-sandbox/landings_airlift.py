@@ -108,6 +108,8 @@ LIFT = {
     "usn_lpd_san_antonio_lpd17": (2, "as the San Antonio"),
     "usn_lsd_whidbey_island": (2, "about 400 troops, 500 for a short voyage"),
     "usn_esb_puller": (1, "an afloat base: about 250 embarked troops"),
+    # The same class by General Consensus (2 Jan 2027).
+    "usn_esb_williams": (1, "as the Puller"),
     "usn_mv_ocean_trader": (1, "about 200 special forces"),
     "rfa_bay": (2, "356 troops, 700 for a short voyage"),
     "rn_mrss": (2, "a design study; taken as the Bay class"),

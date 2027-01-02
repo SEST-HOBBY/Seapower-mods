@@ -750,6 +750,54 @@
       "target": "scx_bs2500",
       "source": "usa_prsm",
       "basis": "fictional ballistic missile: the author's PrSM figure"
+    },
+    {
+      "target": "usaf_lgm-30g",
+      "category": "ICBM",
+      "basis": "LGM-30G Minuteman III: USD 7M each in 1978",
+      "estimate": {
+        "historical": "7000000",
+        "historical_year": "1978",
+        "historical_method": "published price",
+        "current": "31773000",
+        "current_year": "1978",
+        "current_method": "CPI conversion",
+        "note": "current: x 334.4 / 73.68 (policy CPI anchors, interpolated for 1978) = 31.8M; no Minuteman has been built since 1978"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, LGM-30 Minuteman (unit cost USD 7M, 1978, citing FAS)",
+          "url": "https://en.wikipedia.org/wiki/LGM-30_Minuteman"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "wp_rt-23",
+      "source": "usn_trident",
+      "basis": "RT-23 Molodets, a three-stage solid-fuel ICBM with ten warheads: catalog Trident II pair as comparator; not a published price",
+      "category": "ICBM"
+    },
+    {
+      "target": "usn_uum-125c",
+      "source": "usn_rum-139c",
+      "basis": "UUM-125C Sea Lance, never produced: catalog RUM-139C VL-ASROC pair, the round it shares its body with, as comparator",
+      "category": "ASW"
+    },
+    {
+      "target": "usn_uum-44b",
+      "source": "usn_rur-5",
+      "basis": "UUM-44B SUBROC with a Mk 46: catalog RUR-5 ASROC pair as comparator",
+      "category": "ASW"
+    },
+    {
+      "target": "usn_mk54_sealance",
+      "source": "usn_mk54_asroc",
+      "basis": "Mk 54 torpedo of the Sea Lance: the catalog's Mk 54 for ASROC",
+      "category": "Torpedo"
     }
   ],
   "aircraft": [
@@ -10387,6 +10435,114 @@
       "target": "fr_fdi_xl_strike",
       "source": "fr_fdi_amiral_ronarc'h",
       "basis": "fictional enlarged FDI: the author's Amiral Ronarc'h figure"
+    },
+    {
+      "target": "fr_agi_dupuy_de_lome",
+      "category": "AGI",
+      "basis": "Dupuy de Lôme, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included",
+      "estimate": {
+        "historical": "109000000",
+        "historical_year": "2001",
+        "historical_method": "published price",
+        "current": "206200000",
+        "current_year": "2001",
+        "current_method": "CPI conversion",
+        "note": "EUR 122M at about 0.90 dollars to the euro (2001 average, SEST's own conversion) = 109.3M, rounded; current: x 334.4 / 176.8 (policy CPI anchors, interpolated for 2001) = 206.2M"
+      },
+      "sources": [
+        {
+          "title": "Equipment database entry, Dupuy de Lôme (DGA contract EUR 122M) - search excerpt",
+          "url": "https://armsnet.duckdns.org/equipment/47745f24-11e8-4a36-96fd-08decdca92d5"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "pl_agi_rozycki",
+      "category": "AGI",
+      "basis": "Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each",
+      "estimate": {
+        "historical": "316000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "361000000",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "EUR 310M at about 1.02 dollars to the euro (November 2022, SEST's own conversion) = 316.2M, rounded; current: x 334.4 / 292.7 (policy CPI anchors) = 361.0M"
+      },
+      "sources": [
+        {
+          "title": "Janes, First new Polish SIGINT ship enters the water (EUR 620M for two) - search excerpt",
+          "url": "https://www.janes.com/osint-insights/defence-news/sea/first-new-polish-sigint-ship-enters-the-water"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usn_esb_williams",
+      "source": "ae_lpd_galicia",
+      "basis": "Lewis B. Puller-class expeditionary sea base: the same figure as usn_esb_puller; comparator, not a published price",
+      "category": "Other"
+    },
+    {
+      "target": "fr_agi_dupuy_de_lome_traffic",
+      "category": "AGI",
+      "basis": "Dupuy de Lôme, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included",
+      "estimate": {
+        "historical": "109000000",
+        "historical_year": "2001",
+        "historical_method": "published price",
+        "current": "206200000",
+        "current_year": "2001",
+        "current_method": "CPI conversion",
+        "note": "EUR 122M at about 0.90 dollars to the euro (2001 average, SEST's own conversion) = 109.3M, rounded; current: x 334.4 / 176.8 (policy CPI anchors, interpolated for 2001) = 206.2M"
+      },
+      "sources": [
+        {
+          "title": "Equipment database entry, Dupuy de Lôme (DGA contract EUR 122M) - search excerpt",
+          "url": "https://armsnet.duckdns.org/equipment/47745f24-11e8-4a36-96fd-08decdca92d5"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "pl_agi_rozycki_traffic",
+      "category": "AGI",
+      "basis": "Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each",
+      "estimate": {
+        "historical": "316000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "361000000",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "EUR 310M at about 1.02 dollars to the euro (November 2022, SEST's own conversion) = 316.2M, rounded; current: x 334.4 / 292.7 (policy CPI anchors) = 361.0M"
+      },
+      "sources": [
+        {
+          "title": "Janes, First new Polish SIGINT ship enters the water (EUR 620M for two) - search excerpt",
+          "url": "https://www.janes.com/osint-insights/defence-news/sea/first-new-polish-sigint-ship-enters-the-water"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "usn_esb_williams_traffic",
+      "source": "ae_lpd_galicia",
+      "basis": "Lewis B. Puller-class expeditionary sea base: the same figure as usn_esb_puller; comparator, not a published price",
+      "category": "Other"
     }
   ],
   "land": [
