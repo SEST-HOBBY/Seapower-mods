@@ -289,13 +289,13 @@ class GcoCommanders(unittest.TestCase):
     def test_women_refusals(self):
         bad = copy.deepcopy(source())
         bad["women"]["usn"] = {"first": ["Katherine", "Ann"]}
-        bad["women"]["belgian"]["last"] = {"Nobody": "Nobodya"}
+        bad["women"]["qatari"]["last"] = {"Nobody": "Nobodya"}
         bad["women"]["klingon"] = {"first": ["a", "b", "c", "d"]}
-        bad["women"].pop("turkish")
+        bad["women"].pop("kuwaiti")
         bad["portraits"] = [p for p in bad["portraits"] if not (p["navy"] == "egyptian" and p.get("sex"))]
         problems = "\n".join(build.check(bad))
         for expected in ("women: usn gives first (four names or more)", "['Nobody'] are not among its surnames", "women: klingon is not",
-                         "navy turkish has no women's names", "women: egyptian has no woman's portrait"):
+                         "navy kuwaiti has no women's names", "women: egyptian has no woman's portrait"):
             self.assertIn(expected, problems)
 
     def test_external_source_is_checked(self):
