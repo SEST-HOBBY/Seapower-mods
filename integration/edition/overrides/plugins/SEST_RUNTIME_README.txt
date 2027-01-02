@@ -5,6 +5,11 @@ Lead the battle for it or leave it to the commander. Places with a runway serve 
 afterwards. Bridges can be struck: troops on that road wait or go round. The enemy does the
 same, as often as you set on the page. Roads are drawn on the campaign map. Each GroundWar,
 GroundMissions, GroundBattles, GroundMap... line in sest_runtime.ini turns a part off.
+Global Command Operations, transport: the airlift flies C-17As, Y-20s, Il-76s, A400Ms and C-130s,
+each for the nations that have them, and civil freighters such as the 747-8F beside them, each
+with its own load. Divisions sail in roll-on ships, vehicle carriers and ferries
+(WorldTransports=0). Smaller landing ships are for sale earlier, and a captain may ask for them
+in the Shipyard (WorldLift=0). Running campaigns get both when you load them.
 Global Command Operations, satellites: they fly as orbits round the globe instead of flat
 lines, with the times they pass over your group and the ships they found. The switch
 "Satellite passes" on the map shows or hides them (SpaceView=0 brings back the flat lines).
