@@ -100,6 +100,6 @@ class WorldOperationsRealism(unittest.TestCase):
         convoys={k:{n:v for n,v in table.items() if n not in africa_antarctica.NATION_SIDE} if isinstance(table,dict) else table
                  for k,table in self.world['convoys'].items()}
         import landings_airlift
-        self.assertEqual(convoys,{**original['convoys'],'airlifts':{**original['convoys']['airlifts'],**landings_airlift.TRANSPORTS}})
+        self.assertEqual(convoys,{**original['convoys'],'airlifts':{**original['convoys']['airlifts'],**{n:u for n,u in landings_airlift.TRANSPORTS.items() if n in original['convoys']['airlifts']}}})
 
 if __name__=='__main__': unittest.main()

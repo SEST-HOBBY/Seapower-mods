@@ -127,9 +127,11 @@ class WorldPoseidonModelTests(unittest.TestCase):
                 bought = [e["unit"] for e in source["catalogue"]]
                 placed = {u for f in source["forces"] for u in unit_counts(f)}
                 # Every unit for sale has a value and every value is for sale,
-                # except a replaced type a running career may still own.
+                # except a replaced type a running career may still own and the
+                # civil aircraft the airlift hires (landings_airlift.py).
                 self.assertEqual(len(bought), len(set(bought)))
-                self.assertEqual(set(bought), set(source["values"]) - set(self.facts["still_priced"]))
+                hired = {u for u in source["values"] if u.startswith("civ_")} - set(bought)
+                self.assertEqual(set(bought), set(source["values"]) - hired - set(self.facts["still_priced"]))
                 self.assertEqual(bought.count(CURRENT), 1)
                 entry = next(e for e in source["catalogue"] if e["unit"] == CURRENT)
                 self.assertEqual((entry["side"], entry.get("aircraft")), ("blue", True))

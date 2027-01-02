@@ -85,6 +85,7 @@ class SouthernAccess(unittest.TestCase):
         sys.path.insert(0, str(ROOT / "integration/world-sandbox"))
         # Troops for every amphibious ship and the depots' transports (27 December 2026).
         import landings_airlift
+        valued = set(published["values"])
         landings_airlift.write(published)
         # The harbours of the land war come with apply_land above, on both sides here.
         # Taiwan's naval base and three air bases of 31 December 2026 (Republic of
@@ -159,7 +160,9 @@ class SouthernAccess(unittest.TestCase):
                           if u not in new and u not in aircraft and u not in replaced},
                          {u: v for u, v in published["values"].items()
                           if u not in gone and u not in aircraft})
-        self.assertEqual(sorted(set(built["values"]) - set(published["values"])), sorted(new))
+        # Its civil aircraft are worth something and not for sale.
+        hired = {u for fleet in landings_airlift.FLEETS.values() for u in fleet if u.startswith("civ_")}
+        self.assertEqual(set(built["values"]) - valued, set(new) | hired)
 
     @staticmethod
     def leave_out(world, bases):

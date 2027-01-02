@@ -208,6 +208,14 @@ internal static class GroundWarTests
         Check(road.No != null && road.No.Contains("army"), "an army closes the road: " + road.No);
         Check(s.Look(air, to, "blue", "drop", 2, 0, 1, Start).No == null, "but not the sky: " + s.Look(air, to, "blue", "drop", 2, 0, 1, Start).No);
         Check(s.Look(air, to, "blue", "drop", 2, 0, 1, Start).Share < 0.2 || !s.Feed(to, "blue").How.Contains("road"), "behind it nothing comes by road: " + s.Feed(to, "blue").How);
+        // Greece's C-130s turn back where Britain's C-17As still fly.
+        bool Far(Place p, Place q) { double km = GroundRoads.Km(p.Lat, p.Lon, q.Lat, q.Lon); return km > 3100 && km < 4400; }
+        List<Place> Bases(string nation) => s.World.Bases.Where(p => p.Nation == nation && p.Kind == "AirBase" && s.Holder(p) == "blue").ToList();
+        var (greek, british) = (Bases("Greece")[0], Bases("UK"));
+        var (b, far) = s.World.Bases.Concat(places).Where(p => s.Holder(p) == "red" && p.Airfield && Far(greek, p)).SelectMany(p => british.Where(x => Far(x, p)).Select(x => (x, p))).First();
+        string short_ = s.Look(greek, far, "blue", "drop", 1, 0, 1, Start).No, long_ = s.Look(b, far, "blue", "drop", 1, 0, 1, Start).No;
+        Check(short_ == "Too far for the C-130s: they reach 3,000 km.", greek.Name + " to " + far.Name + ": " + short_);
+        Check(long_ == null, b.Name + " to " + far.Name + ": " + long_);
         double weak = s.Stand(to); w.Line = (lat, lon, side) => side == "red" && lat > 54.2 && lat < 55 && lon > 19 && lon < 23.5; Check(s.Stand(to) == weak + GroundSim.ArmyNear, "an army on the spot joins in");
         w.Line = (lat, lon, side) => false;
         Check(s.Look(from, to, "blue", "road", 2, 0, 0, Start.AddHours(7)).No == null, "once it has gone the road is open");

@@ -63,22 +63,22 @@ class AircraftValues(unittest.TestCase):
         self.assertGreaterEqual(len({self.values[u] for u in fighters}), 10)
 
     def test_only_aircraft_changed_and_no_stage_moved(self):
-        """No ship's value, and no entry of the purchase list (its stage included), differs from 1.2.4."""
+        """No ship's value, and no entry of the purchase list (its stage included), differs from 1.2.4.
+        But a landing ship may open earlier (landings_airlift.STAGES, 1.2.26)."""
         changed = {u for u, v in self.values.items() if self.published["values"].get(u, v) != v}
         self.assertTrue(changed)
         # An aircraft no longer for sale keeps its price for running careers (F-47A Talon, F/A-38A Specter).
         sold_then = {e["unit"] for e in self.published["catalogue"] if e.get("aircraft")}
         # Nor does an id older versions sold and that is an alias now: it has the newer unit's.
         from legacy_units import SOLD_BEFORE
-        from landings_airlift import LIFT
         self.assertLessEqual(changed, self.aircraft | sold_then | set(SOLD_BEFORE))
         published = {(e["unit"], e["side"]): e for e in self.published["catalogue"]}
         for entry in self.world["catalogue"]:
-            if (entry["unit"], entry["side"]) in published:
-                then = published[(entry["unit"], entry["side"])]
-                if entry["unit"] in LIFT:  # Landing ships open earlier since 1.2.26, never later.
-                    self.assertLessEqual(entry["tier"], then["tier"])
-                    entry = {**entry, "tier": then["tier"]}
+            then = published.get((entry["unit"], entry["side"]))
+            if then and entry["unit"] in self.world["ground"]["lift"]:
+                self.assertLessEqual(entry["tier"], then["tier"], entry["unit"])
+                then = dict(then, tier=entry["tier"])
+            if then:
                 self.assertEqual(entry, then)
 
     def test_tankers_and_drones_are_valued_as_what_they_are(self):

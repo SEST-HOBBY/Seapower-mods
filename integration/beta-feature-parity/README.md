@@ -678,6 +678,22 @@ later. `WorldLift=0` leaves DCM's own rules. `tests/WorldLiftTests.cs` runs it
 on DCM itself, from the airlift order to the delivery and from a captain's
 request at Souda Bay to his landing at Tobruk.
 
+`runtime/WorldAirlifters.cs` and `WorldSealift.cs` give that airlift, and the
+divisions at sea, the aircraft and ships that would carry them. A depot's
+transports come in pairs of the types on its nation's list (`AirliftTypes.cs`):
+C-17As for the eight air forces that fly them and for NATO's shared wing, Y-20s,
+Il-76s, A400Ms and C-130s, and beside them civil aircraft such as Atlas Air's
+and Cargolux's 747-8F. Each carries its own load (C-17A 58 t, 747-8F 100 t; DCM
+has 15 t for all), and a flight still goes for 7.5 t, where DCM would wait for
+half a load. A campaign begun earlier keeps its number of transports and gets
+the types once, at its next load; the squadrons fly their own nation's flag. The
+plain C-17A is MNO's alias of FAMM and MACE Loadouts' missile carrier
+(`world-sandbox/own_airlifters.py`). Divisions sail in roll-on ships, vehicle
+carriers and ferries, not in bulk carriers and tankers. The lists, loads and
+their sources are in `world-sandbox/landings_airlift.py`. `WorldTransports=0`
+leaves DCM's one type per nation. `tests/WorldAirliftersTests.cs` runs it on DCM
+itself.
+
 `runtime/LoadOrderOffer.cs` puts "MNO recommended order" in the Mod Manager's
 Mod Profiles, always with the list of the installed MNO (`LOAD-ORDER.txt`).
 The line shows the version, for example "MNO recommended order (1.2.14)". A

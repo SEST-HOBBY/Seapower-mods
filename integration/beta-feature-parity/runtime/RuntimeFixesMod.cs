@@ -415,6 +415,16 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// ships for the computer's landings (WorldLift.cs). Transports a depot
 			// already has stay in the save. Binds DCM on its own, never throws.
 			if (Policy.TextOption(lines, "WorldLift", "1") == "1") WorldLift.Start(assembly);
+			// Default on: WorldTransports=0 in [Runtime] leaves that campaign's
+			// airlift one aircraft type per nation and DCM's 15 t a load
+			// (WorldAirlifters.cs, AirliftTypes.cs), and its divisions the ships
+			// of a supply convoy (WorldSealift.cs). Depots already equipped keep
+			// the aircraft they have. Each binds DCM on its own, never throws.
+			if (Policy.TextOption(lines, "WorldTransports", "1") == "1")
+			{
+				WorldAirlifters.Start(assembly);
+				WorldSealift.Start(assembly);
+			}
 			// Default on: WorldLandWar=0 in [Runtime] leaves the land war of Global
 			// Command Operations as Dynamic Campaign Mod runs it: named
 			// reinforcements begin to arrive in the first hour, the next free

@@ -165,6 +165,7 @@ internal sealed partial class GroundSim
         internal double Whole => Muster + Hours;
     }
 
+    internal (string Name, int Km) Flyers(Place from, string side) => GroundWar.Transport(from != null && World.SideOf(from.Nation) == side ? from.Nation : null);
     internal static bool Transports(Place p) => p.Runway >= 1500 || p.Kind == "AirBase";
 
     internal Outlook Look(Place from, Place to, string side, string way, int battalions, int arms, int zone, DateTime at)
@@ -181,7 +182,8 @@ internal sealed partial class GroundSim
         {
             o.Km = from.Km(to); o.Hours = o.Km / GroundWar.AirKmh + 1;
             if (!Transports(from)) return No(from.Name + " has no runway for transports.");
-            if (o.Km > GroundWar.AirReachKm) return No("Too far for the transports: they reach " + GroundWar.AirReachKm.ToString("#,0") + " km.");
+            var fly = Flyers(from, side);
+            if (o.Km > fly.Km) return No("Too far for the " + fly.Name + ": they reach " + fly.Km.ToString("#,0") + " km.");
             if (arms == 1) return No("Tanks do not go by parachute, and transports bring too few.");
             if (way == GroundWar.Lift)
             {

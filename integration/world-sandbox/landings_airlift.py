@@ -32,12 +32,15 @@ stays so. That a Career's commander of one task force is shown them at all is
 WorldLift.cs's part (owner, 2 January 2027: "Doesn't appear to be any landing
 ship in the shipyard I can buy").
 
-TRANSPORTS. `convoys.airlifts` names one transport aircraft per nation. GCO
-used its side's leading nation's for almost everyone, which gave Iran and North
-Korea Chinese Y-20s. TRANSPORTS names the nation's own where the collection has
-one, or the nearest type. FLIGHTS is how many flights of four an air station that is a depot keeps:
-DCM 1.0.7 reads a depot's `airlifts` as that, and GCO's 10 meant 40 aircraft.
-Which airfield a depot's transports use is WorldLift.cs's part.
+TRANSPORTS. `convoys.airlifts` names one transport aircraft per nation: the
+first of FLEETS, in which a nation has the types it would really send (owner, 2
+January 2027: no commercial craft and no C-17 among them). A depot's transports
+come in pairs, each of the next type; that and LOADS, the tonnes each carries
+where DCM knows only 15 t, are runtime/AirliftTypes.cs and WorldAirlifters.cs, and
+tools/tests/test_landings_airlift.py compares the two. FLIGHTS is how many
+flights of four an air station that is a depot keeps: DCM 1.0.7 reads a depot's
+`airlifts` as that, and GCO's 10 meant 40 aircraft. Which airfield a depot's
+transports use is WorldLift.cs's part.
 """
 from __future__ import annotations
 
@@ -139,24 +142,88 @@ NO_TROOPS = {
     "ir_aor_delvar": _SUPPLY, "tha_aor_chula": _SUPPLY, "wp_pb_don": _SUPPLY,
 }
 
-TRANSPORTS = {
-    "France": "fr_a400m_airdroop-para", "Germany": "ger_a400m_airdroop-para",
-    "Spain": "spa_a400m_airdroop-para", "Belgium": "bel_a400m_airdroop-para",
-    "Turkey": "tur_a400m_airdroop-para", "Indonesia": "ind_a400m_airdroop-para",
-    "Iran": "ir_il-76md",
-    # Greece's own C-130H, of 356 Mira (Modern Hellenic Air Force, 27 Dec 2026).
-    "Greece": "haf_c-130h",
-    # The Navy reserve's logistics squadrons fly it, and most allies a C-130.
-    # Not the KC-130J: DCM takes every squadron of a transport type into the
-    # airlift, and GCO's KC-130Js are tankers ("tankers" in campaign.json).
-    **{n: "usmc_kc-130t" for n in (
-        "US", "Australia", "Brazil", "Canada", "Chile", "Denmark", "Egypt", "India", "Israel", "Italy",
-        "Japan", "Kuwait", "Netherlands", "NewZealand", "Norway", "Philippines", "Poland", "Qatar", "RoC", "Saudi",
-        "Singapore", "South_Korea", "Sweden", "Thailand", "UAE")},
-    # North Korea and Pakistan fly the Il-76 family. Vietnam's An-26s are not in
-    # the collection; the Il-76 is the nearest Soviet type.
-    "North_Korea": "wp_il-76md", "Pakistan": "wp_il-76md", "Vietnam": "wp_il-76md",
+C17, C130, IL76 = "usaf_c-17a", "usmc_kc-130t", "wp_il-76md"
+CARGOLUX = "civ_b747_8f_cargolux"
+# The nation's transports, first the military type. Not in the collection, so not
+# here: the C-5M, Japan's C-2 (only its jammer, the EC-2), the KC-390, the An-124
+# NATO charters, the 777F, and a C-17 in any paint but the US Air Force's.
+FLEETS = {
+    # The eight air forces with C-17s (Boeing, "C-17 Globemaster III"): US, UK,
+    # Australia, Canada, India, Qatar, the Emirates, Kuwait. Kuwait has two and
+    # flies its Hercules more. Twelve nations share three more at Papa, Hungary
+    # (Strategic Airlift Capability); those of GCO are the Netherlands, Norway,
+    # Poland and Sweden. Own-built by own_aircraft.py: the collection's two C-17As
+    # are missile carriers, and DCM takes a whole transport type into the airlift.
+    # Atlas Air flies for the US Civil Reserve Air Fleet.
+    "US": (C17, "civ_b747_8f_atlas_air"),
+    "UK": (C17, "uk_a400m_airdroop-para"),
+    **{n: (C17, C130) for n in ("Australia", "Canada", "India", "Qatar", "UAE")},
+    **{n: (C130, C17) for n in ("Kuwait", "Netherlands", "Norway", "Poland", "Sweden")},
+    # Cargolux (Luxembourg, and its Italian arm) is Europe's 747-8F operator.
+    "Belgium": ("bel_a400m_airdroop-para", CARGOLUX),
+    "Denmark": (C130, CARGOLUX), "Italy": (C130, CARGOLUX),
+    # Airliners a government can call on: the flag carrier's largest in the
+    # collection. They bring people and belly freight (LOADS).
+    "Germany": ("ger_a400m_airdroop-para", "civ_b747_8i_lufthansa"),
+    "Turkey": ("tur_a400m_airdroop-para", "civ_a330_200_turkish"),
+    "Japan": (C130, "civ_b777_300er_ana"),
+    "South_Korea": (C130, "civ_b747_8i_korean_air"),
+    "RoC": (C130, "civ_b747_400_china_airlines"),
+    "Singapore": (C130, "civ_b777_300er_singapore"),
+    "China": ("plaaf_y-20a", "civ_b747_400_air_china"),
+    # Mahan Air is known for flying the Revolutionary Guards' people and goods.
+    "Iran": ("ir_il-76md", "civ_a340_600_mahan_air"),
+    # Russia's civil Il-76s, and Air Koryo's, the only ones North Korea has.
+    "Russia": (IL76, "civ_il-76td"), "North_Korea": (IL76, "civ_il-76td"),
+    "France": ("fr_a400m_airdroop-para",), "Spain": ("spa_a400m_airdroop-para",),
+    "Indonesia": ("ind_a400m_airdroop-para", C130),
+    # Greece's own C-130H, of 356 Mira (Modern Hellenic Air Force).
+    "Greece": ("haf_c-130h",),
+    # The Navy reserve's logistics squadrons fly this one, and these a C-130. Not
+    # the KC-130J: GCO's are tankers ("tankers" in campaign.json), and DCM would
+    # take them into the airlift.
+    **{n: (C130,) for n in ("Brazil", "Chile", "Egypt", "Israel", "NewZealand", "Philippines", "Saudi", "Thailand")},
+    **{n: ("usaf_c-130",) for n in ("Morocco", "Nigeria", "Kenya", "South_Africa")},
+    # Pakistan and Algeria fly the Il-76 family. Vietnam's An-26s are not in the
+    # collection; the Il-76 is the nearest Soviet type.
+    **{n: (IL76,) for n in ("Pakistan", "Vietnam", "Algeria")},
 }
+TRANSPORTS = {nation: fleet[0] for nation, fleet in FLEETS.items()}
+# Tonnes on a mission. A cargo aircraft: three quarters of the most it can lift,
+# as DCM's own C-141B has it (30 t); DCM's 15 t is that for a C-130. An airliner:
+# half, with no main deck for pallets. The most, in tonnes, from Wikipedia's
+# articles on each type, 2 January 2027; "about" is MNO's own estimate.
+LOADS = {
+    C17: (58, "77.5"),
+    **{f"{n}_a400m_airdroop-para": (28, "37") for n in ("bel", "fr", "ger", "ind", "spa", "tur", "uk")},
+    "plaaf_y-20a": (50, "66"),
+    IL76: (36, "48"), "ir_il-76md": (36, "48"), "civ_il-76td": (36, "50, taken as the MD"),
+    "civ_b747_8f_atlas_air": (100, "132.6"), CARGOLUX: (100, "132.6"),
+    "civ_b747_8i_lufthansa": (38, "76.1"), "civ_b747_8i_korean_air": (38, "76.1"),
+    "civ_b747_400_air_china": (35, "about 70"), "civ_b747_400_china_airlines": (35, "about 70"),
+    "civ_b777_300er_ana": (35, "about 70"), "civ_b777_300er_singapore": (35, "about 70"),
+    "civ_a340_600_mahan_air": (33, "about 66"),
+    "civ_a330_200_turkish": (25, "49.4"),
+}
+# The ships that carry a nation's divisions (runtime/WorldSealift.cs): roll-on
+# ships, where a supply convoy has bulk carriers and tankers. "" is everybody else.
+SEALIFT = {
+    # The Navy's fast sealift ships and the vehicle ships it charters. Its large
+    # roll-on ships (Bob Hope, Watson) are not in the collection, nor Britain's Point class.
+    "US": ("usn_takr_algol", "civ_ms_roro_c", "civ_ms_roro_a"),
+    "Australia": ("ran_ms_roro_a",),
+    "Japan": ("civ_ms_car_carrier_a", "civ_ms_roro_ferry"),
+    "Norway": ("civ_ms_car_carrier_a", "civ_ms_roro_a"),
+    "Sweden": ("civ_ms_roro_ferry", "civ_ms_car_carrier_a"),
+    "UK": ("civ_ms_roro_a", "civ_ms_roro_ferry"),
+    # China's navy exercises with its civil ferries and vehicle carriers.
+    "China": ("civ_xinghai_ferry_179_red", "civ_aster_vehicle_220_red"),
+    "Russia": ("civ_ms_roro_a", "civ_ms_roro_b"),
+    "": ("civ_ms_roro_a", "civ_ms_car_carrier_a", "civ_ms_roro_ferry"),
+}
+# What one is worth in the campaign, as its other transports. The builder values
+# military units only; an airliner's figure (4) is a passing civil flight's.
+TRANSPORT_VALUE = 46
 FLIGHTS = 2
 # What a landing ship costs at most, and the stage of the buy list she opens at.
 STAGES = ((400, 0), (520, 1), (float("inf"), 2))
@@ -193,7 +260,17 @@ def check(campaign):
     missing = sorted(set(TRANSPORTS) - set(airlifts))
     if missing:
         raise ValueError(f"landings_airlift.TRANSPORTS names no nation of the campaign: {missing}")
-    tankers = sorted(set({**airlifts, **TRANSPORTS}.values()) & set(campaign["tankers"]))
+    unlisted = sorted(set(airlifts) - set(FLEETS))
+    if unlisted:
+        raise ValueError(f"landings_airlift.FLEETS: give these nations their transports: {unlisted}")
+    flown = {u for fleet in FLEETS.values() for u in fleet}
+    absent = sorted(u for u in flown if bp.winning(f"aircraft/{u}.ini") is None)
+    if absent:
+        raise ValueError(f"landings_airlift.FLEETS: no mod has these aircraft any more: {absent}")
+    absent = sorted({u for fleet in SEALIFT.values() for u in fleet if bp.winning(f"vessels/{u}.ini") is None})
+    if absent:
+        raise ValueError(f"landings_airlift.SEALIFT: no mod has these ships any more: {absent}")
+    tankers = sorted(flown & set(campaign["tankers"]))
     if tankers:
         raise ValueError(f"landings_airlift: DCM would take these tanker squadrons into the airlift: {tankers}")
 
@@ -201,6 +278,8 @@ def check(campaign):
 def write(campaign):
     campaign["ground"]["lift"] = {u: LIFT[u][0] for u in LIFT}
     campaign["convoys"]["airlifts"].update(TRANSPORTS)
+    for unit in sorted({u for fleet in FLEETS.values() for u in fleet} - set(campaign["values"])):
+        campaign["values"][unit] = TRANSPORT_VALUE
     for row in campaign["catalogue"]:
         if row["unit"] in LIFT and not row.get("aircraft") and not row.get("ground"):
             price = campaign["values"][row["unit"]]

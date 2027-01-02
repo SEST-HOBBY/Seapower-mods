@@ -21,6 +21,9 @@ screen. Any GCO campaign will do, an old save too. Calm is the pace it was made 
 | 14 | **Forward a day**, then **Forward a week**, with troops of yours on the way | It stops when enemy troops are seen, when a road closes ahead of yours, and for the battle. **Go on to** then takes it to the same hour. In a week your staff leaves these battles to you |
 | 15 | A US Career at Souda Bay: Shipyard, **Requests**, ask for a dock landing ship (Whidbey Island or Austin). With her in your group, right-click Tobruk, **Invade** | She is offered at your first rank, and the larger ones one and two promotions later. Her battalions take the port |
 | 16 | F11, **Ground**, **From** Tobruk by road to Al-Khadim | About 340 km and 40 hours, and no word that the road is closed. Tobruk's airport, Benghazi and the oil ports are on the list too |
+| 17 | Your running campaign, **Supply**, airlift | Sigonella and the other US depots list C-17As and 747-8Fs of Atlas Air, each other nation its own (Japan C-130s and ANA 777s, Greece its C-130H). Order an airlift: the aircraft that take most go first |
+| 18 | F11, **Ground**, **How** "dropped from the air" from a US and from a Greek base | "km by air in C-17As" and "in C-130s", with 4,500 and 3,000 km of reach |
+| 19 | A division that sails after the update | Fast sealift ships and vehicle carriers in its convoy, and no tanker |
 
 To judge by playing: whether the clock stops too often or too rarely, whether places are too easy or too hard to take,
 whether a place taken is worth the trouble, and whether roads help the map or crowd it.

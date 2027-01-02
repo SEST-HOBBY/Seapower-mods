@@ -113,7 +113,10 @@ class RegionalExpansionTest(unittest.TestCase):
                           if r["unit"] not in joined],
                          [{k:v for k,v in r.items() if k != "tier"} for r in self.original["catalogue"]
                           if r["unit"] not in lacks])
-        self.assertEqual({unit: value for unit, value in self.variant["values"].items() if unit not in joined},
+        # The civil aircraft of the airlift are worth what its other transports are (landings_airlift.py).
+        hired = {unit for unit in self.variant["values"] if unit.startswith("civ_")} - set(self.original["values"])
+        self.assertEqual({self.variant["values"][unit] for unit in hired}, {46})
+        self.assertEqual({unit: value for unit, value in self.variant["values"].items() if unit not in joined and unit not in hired},
                          {unit: value for unit, value in self.original["values"].items() if unit not in lacks})
         self.assertNotIn("ch_ffg_jvh", self.variant["values"])
         bases = {b["id"]: b for b in self.variant["bases"]}

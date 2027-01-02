@@ -4272,6 +4272,30 @@
       ]
     },
     {
+      "target": "usaf_c-17a",
+      "category": "Aircraft",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)",
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
       "target": "usaf_c-17a_rd",
       "category": "Aircraft",
       "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price",
