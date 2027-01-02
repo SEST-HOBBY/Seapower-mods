@@ -702,7 +702,7 @@ internal static class SpaceViewRules
         lines.Add(ours.Count == 0 ? "No satellite of ours over it in that time" : "Ours next: " + Clock(ours[0].At, now) + "  " + Name(ours[0].Orbit.Service).Replace(" satellites", ""));
         // What a look does to the player, and where to change it.
         lines.Add(knows ? "For information: he knows where your ships are anyway" : "A look gives him your place, and he plans on it");
-        lines.Add("To change: F11, Space, \"The enemy\"");
+        lines.Add("Chosen at the start: F11, Campaign");
         return lines;
     }
     private static string Span(DateTime a, DateTime b, DateTime now) => Clock(a, now) + " to " + Clock(b, now);

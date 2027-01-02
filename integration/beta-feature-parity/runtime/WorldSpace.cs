@@ -140,7 +140,7 @@ internal static partial class WorldSpace
         Api.Postfix(advance, me, nameof(AfterAdvance), HarmonyId);
         on = true;
         if (Stations && !MissileSiteStrikes.Hook(a)) Stations = false;
-        Api.Log("GCO satellites installed: each side has its countries' own, " + GroundStation.All.Length + " ground stations" + (Stations ? "" : " (not to be struck)") + ", F11, Space");
+        Api.Log("GCO satellites installed: each side has its countries' own, " + GroundStation.All.Length + " ground stations" + (Stations ? "" : " (not to be struck)") + ", F11, Orders");
     }
 
     // ---- The campaign ---------------------------------------------------------------
@@ -634,7 +634,7 @@ internal static partial class WorldSpace
             if (!w.Open(side) && !SpaceWar.Never && (bool)willOn.Invoke(null, new[] { state }) && SpaceWar.Losing(Will(state, side), (double)willStart.Invoke(null, new object[] { state, side }), Will(state, CampaignScore.Other(side))) && Shooters(state, w, side, at).Any())
             {
                 w.Release(side, SpaceWar.Loses, at);
-                Tell(state, side == player ? "We are behind in this war: weapons against satellites are released. " + (Orders(state, side, TopRank) ? "Order them with F11, Space." : "The theatre commander decides on their use.")
+                Tell(state, side == player ? "We are behind in this war: weapons against satellites are released. " + (Orders(state, side, TopRank) ? "Order them with F11, Orders." : "The theatre commander decides on their use.")
                     : "Intelligence: the enemy has released his weapons against satellites.", otherKind, notice);
             }
             Staff(sim, state, w, side, at, side == player);

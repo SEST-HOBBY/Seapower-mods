@@ -18,7 +18,7 @@ internal enum CostLineKind
 	// A side's heading in the mission report, set like that side's total.
 	PlayerSection,
 	EnemySection,
-	// A label and a value with an arrow on each side (Land war page).
+	// A label with something to choose or to press (PageChoice).
 	Choice,
 	// A section of explanations: closed until it is clicked.
 	Help

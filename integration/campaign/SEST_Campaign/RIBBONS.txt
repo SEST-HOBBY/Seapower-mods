@@ -1,7 +1,7 @@
 SEST R12 - RIBBONS AND NATIONAL AWARDS
 13 November 2026 | SEST-DEV
 
-WORLD OPERATIONS - F11 > SERVICE (BETA)
+WORLD OPERATIONS - F11 > CAMPAIGN (BETA)
 World Operations needs SEST's code, which SETUP installs on the Sea Power
 0.9.3 Build 261130 public beta only (the 0.9.3 Build 261116 beta and public
 release are other files); on any other build the world map has no SEST window and

@@ -983,7 +983,7 @@ own reason.
 
 A running score for Blue and Red in Global Command Operations, with GCO's own
 sides or the player's, and an opinion of the war for every neutral country.
-F11, Overview, shows both. All values are constants at the top of
+F11, Campaign, shows both. All values are constants at the top of
 `CampaignScoreRules.cs`; a save keeps what happened, never points, so a changed
 value also applies to games under way.
 
@@ -1160,8 +1160,8 @@ come from submarines."
   unit each. France and Britain have theirs aboard submarines only.
 - Same lock, release, costs, damage and answer as above. A site counts for the
   side its country fights on at that moment; a neutral country's is out of it.
-- **F11, Nuclear** shows both locks and each site, and gives the order: from,
-  country, target, missiles, launch. Launch takes two presses. In a Career the
+- **F11, Orders, Nuclear missiles** shows both locks and each site, and gives the order: from,
+  target, missiles, launch. Launch takes two presses. In a Career the
   missile forces are the player's from the rank that may order the first use.
 - An AI side fires from a submarine on the map first, then from ashore, then
   from a submarine that is not on the map.
@@ -1183,14 +1183,14 @@ make sense to be able to initiate", "attacking strategic sites, such as these. t
 negate opponents ability to utilise", and that strikes settled by the campaign
 should use what was built for strikes on airfields.
 
-- **Rank.** In a Career, F11, Nuclear has a Release row from DCM's rank 4 on, the
+- **Rank.** In a Career, the order on F11, Orders has a Release row from DCM's rank 4 on, the
   one that commands the whole theatre. Two presses; it releases our side only and
   cannot be taken back. A message tells of it when the rank is reached. Release
   itself costs nothing: the costs come with the first strike, as before.
   `NuclearFirstUseRank` sets the rank (0 to 5), 9 = never. As Theatre Commander
   the lock stays as the owner chose it on 26 Dec: locked until the war escalates.
 - **Sites as targets.** Each site stands in the ship's, submarine's and aircraft's
-  strike menus beside the bases, and in the target list of F11, Nuclear. DCM
+  strike menus beside the bases, and in the target list of F11, Orders. DCM
   strikes it as one of its Admiralty's land sites: flight time, air defences,
   release point, fighters met on the way and report are DCM's. The site's order
   has a number below zero (`MissileSite.Order`, never change one) and is in no list.
@@ -1220,7 +1220,7 @@ its own that carry a conventional round's name. In GCO they now follow them.
 
 | What | Rule |
 |---|---|
-| Lock | `Nuclear.Refusal`, which its windows, AI and battles ask before a launch, says "Nuclear weapons are locked (F11, Nuclear)" until the side is released |
+| Lock | `Nuclear.Refusal`, which its windows, AI and battles ask before a launch, says "Nuclear weapons are locked (F11, Orders)" until the side is released |
 | The add-on's AI | Never fires nuclear missiles on its own account. MNO decides when an AI side strikes, and its strikes may come from these silos: after submarines on the map and MNO's own sites, before a submarine that is not on the map |
 | Release | A side that is losing is released if a silo is all it has; the rank that may order the first use counts it too |
 | Costs, answer | As above, each missile that arrives, shot down or not. One with several warheads is one use, counted with its first warhead. One fired in a battle counts when it goes off |
@@ -1228,7 +1228,7 @@ its own that carry a conventional round's name. In GCO they now follow them.
 | A base in the blast | Devastated as above. DCM's SAM sites no longer shoot the missile down after it has gone off: the add-on's own missile defence came before |
 | Left to the add-on | Building, uranium, reach, blast, cities, fallout, missile defence, its escalation, and conventional missiles |
 
-- The player fires from the add-on's own windows. F11, Nuclear has a line on it.
+- The player fires from the add-on's own windows. F11, Orders has a line on it.
 - The add-on's window before a launch still names its own price for the attacker.
 - Its escalation meter reads MNO's 60 for the first use as a heavy blow, so a
   first strike brings "Total war" there.
@@ -1355,7 +1355,7 @@ finds ships.
   work; ground radars alone do not show it.
 - **When hiding changes nothing:** unless the campaign has "The enemy has to find our
   ships", or is blinded, it knows where they are. The panel says so, or that a look gives
-  him the place, and where the switch is (F11, Space).
+  him the place, and where it is chosen (F11, Campaign).
 - **Not drawn as finding ships:** the far satellites. The rules have a number for them
   and no place, and the words under the cursor say so.
 - **The bar** at the lower left: off, threats only or all; cameras, radar, signals;
@@ -1395,7 +1395,7 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
   at DCM's own pace, its report and messages come as they do there.
 - **In line with the satellites.** The board says how well each side's satellites see
   the sea and whether the enemy knows where our ships are, and orders a satellite look
-  at a coming fight, out of the same looks a day by rank as F11, Space. In a calm
+  at a coming fight, out of the same looks a day by rank as F11, Orders. In a calm
   campaign what satellites find goes into the morning summary instead of messages of
   its own. With `WorldSpace=0` the board has none of this.
 - **Battles.** In "Compact" campaigns about 15 ships and aircraft a side join, one
@@ -1409,6 +1409,36 @@ are "more efficient". All of it is a choice; the pace of before stays beside it.
   is settled is a forecast, not a promise.
 - Off: `WorldCalm=0`, `WorldBattleShapes=0`; `WorldCalmChosen=1` has the first page
   say "Calm". Tested in DCM's own simulation (`tests/WorldCalmTests.cs`), not in the game.
+
+## The F11 window of the GCO map (`runtime/WorldOperations.cs`, `runtime/PageBoard.cs`, `runtime/PageChoice.cs`, `runtime/PageOrders.cs`, `runtime/WorldRules.cs`)
+
+The owner, 2 January 2027: "The F11 menu, I feel, should be refined and also maybe limited in terms
+of what you can do and change, but I do like it in its depth", and then the choice "New layout,
+settings locked". Nine pages became five, and nothing that was told is gone but two lines: the list
+of other mods in use, and "Orders on both sides", which counted what the enemy builds.
+
+| Page | What is on it |
+|---|---|
+| Situation (F11 opens here) | What needs the player, his fights and action zones, Admiralty tasks, his orders under way, who can see whom |
+| Forces | Ships, aircraft ashore, troops, and the fronts of the land war |
+| Orders | One line for each order he can give; opened, it has the page to itself. Those above his rank stand under "Not yours yet" with whose they are |
+| Costs | The cost board, unchanged; the map's Combat Costs button opens it |
+| Campaign | Progress, score, ribbons, the campaign's rules, how he likes to play |
+
+- **A line with something to choose** is a `PageChoice`: names side by side, a list with a line to
+  type in from nine names on, buttons, or a value with a lock. A name that cannot be had now is grey
+  and the window's last line says why. A list that is open is not redrawn under the mouse.
+- **The eight settings that change the war** (five of the action zones, whether the enemy has to find
+  our ships, how often he and our other commanders send troops) are free for the first 72 hours of
+  campaign time and then fixed (`WorldRules`). The hours begin with the clock's first step, in a new
+  campaign and in one begun before this. The player is told then, and again 12 hours before the end,
+  which also stops a "Forward a day" or "a week". "Fix them now" does it at once. The date is kept
+  with the score; a save without it has its three days to come. `WorldRulesFixed=0` leaves all free.
+- **Comfort stays free:** pace, size of battles, who fights the battles for a place, roads on the map.
+- **Another plugin's part** (MNO Ground War) joins through `WorldOperations.Page`.
+- F11 in a battle has not changed.
+
+Tests read the pages without a window (`tests/PageView.cs`).
 
 ## Action zones in GCO (`runtime/ZoneRules.cs`, `runtime/WorldZones.cs`)
 
@@ -1521,7 +1551,7 @@ MNO adds what neither DCM nor Expanded Ground Forces does, beside both:
 - **American divisions embark at home.** DCM ships from a nation's first main
   base by name, for the US Bahrain. Fronts between 100 W and 70 E are served from
   Norfolk, the others from Puget Sound, or the other one when the first is lost.
-- **F11, Land war.** For each front fought: who attacks, the ground, own supply
+- **F11, Forces.** For each front fought: who attacks, the ground, own supply
   and what brings it, bases in danger, and what ships and aircraft can do about
   it; then the next free division, the reinforcements with their dates and the
   divisions at sea. Of the enemy it tells what DCM's Fronts window tells in the

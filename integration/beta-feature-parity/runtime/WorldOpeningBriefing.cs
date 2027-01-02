@@ -29,7 +29,7 @@ internal static class WorldOpeningBriefing
         new[] { "THREAT", "Expect surface groups, submarines and land-based aviation. Reports are estimates; identify contacts before committing weapons. Civil traffic remains present." },
         new[] { "EXECUTION", "Concentrate locally, maintain air cover and retain a reserve. Accept Admiralty assignments whose conditions and deadlines your force can meet." },
         new[] { "SUSTAINMENT", "Check fuel, magazines and base stocks before sailing. Set supply priorities, escort exposed convoys and use airlift for urgent ammunition. Load replenishment ships from friendly port stocks." },
-        new[] { "COMMAND", "Renown opens eight command stages. Escort, surveillance and area-control assignments can earn renown and credits when offered and completed. F11 or Combat Costs beside Economy opens cumulative combat costs; Overview shows command progress." },
+        new[] { "COMMAND", "Renown opens eight command stages. Escort, surveillance and area-control assignments can earn renown and credits when offered and completed. F11 shows what needs you; its Campaign page has your command progress, and Combat Costs beside Economy what the war has cost." },
         new[] { "BATTLE HANDOVER", "Begin engagements paused, prepare aircraft and issue orders, then unpause. Esc > End battle... returns through the debrief without requiring victory. The campaign assesses losses, expenditure and unresolved fighting." },
         new[] { "SCENARIO", "Hypothetical 2028 coalition access, deployments and stocks. Real facility locations do not establish current national policy or readiness." }
     };

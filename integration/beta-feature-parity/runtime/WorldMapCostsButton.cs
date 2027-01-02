@@ -5,7 +5,7 @@ using Noesis;
 namespace Sest.RuntimeFixes;
 
 // A normal button beside DCM's Economy control. Preserve every author's
-// existing command and binding; the new entry opens the same F11 report.
+// existing command and binding; the new entry opens the F11 window's Costs.
 internal static class WorldMapCostsButton
 {
     private static FrameworkElement view;
@@ -31,7 +31,7 @@ internal static class WorldMapCostsButton
             var entry = new Button {
                 Name = "SestWorldCombatCosts", Focusable = false, Width = 44f, Height = 44f,
                 Padding = new Thickness(0f),
-                ToolTip = "Cumulative Combat Costs (F11): recorded weapons expenditure, losses and battle history in estimated USD.",
+                ToolTip = "Cumulative Combat Costs (F11, Costs): recorded weapons expenditure, losses and battle history in estimated USD.",
                 Content = new TextBlock { Text = "Combat\nCosts", TextAlignment = TextAlignment.Center,
                     TextWrapping = TextWrapping.Wrap, FontSize = 10f, FontWeight = FontWeight.DemiBold }
             };
@@ -39,7 +39,7 @@ internal static class WorldMapCostsButton
             entry.Click += Open;
             parent.Children.Insert(parent.Children.IndexOf(economy) + 1, entry);
             view = current; strip = parent; button = entry;
-            Api.Log("world-map Combat Costs button attached beside Economy; F11 opens cumulative combat costs");
+            Api.Log("world-map Combat Costs button attached beside Economy; F11, Costs shows the same");
         }
         catch (Exception ex)
         {

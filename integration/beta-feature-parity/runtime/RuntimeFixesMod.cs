@@ -359,7 +359,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// strike; SpaceWeapons=0 keeps satellites from being shot down;
 			// SpaceNuclearBurst=0 takes out the nuclear burst in orbit.
 			// WorldSpaceEnemyLooks=1 (default 0): in campaigns begun from now on
-			// the enemy has to find the player's ships; F11, Space changes it.
+			// the enemy has to find the player's ships; F11, Campaign changes it.
 			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
 			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
 			// SpaceChinaLooks: China's radar satellites, and as many with a
@@ -373,7 +373,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (SpaceView.cs, SpaceViewRules.cs).
 			if (Policy.TextOption(lines, "SpaceView", "1") == "1") SpaceView.Start(assembly);
 			// Default on: WorldCalm=0 in [Runtime] takes the row "Pace" off GCO's
-			// first page and the choices off F11, Situation: every contact stops
+			// first page and the choices off F11, Campaign: every contact stops
 			// the clock, as in Dynamic Campaign Mod (WorldCalm.cs, CalmRules.cs).
 			// WorldCalmChosen=1 (default 0) has the row say "Calm" from the start.
 			// Needs WorldScore, which keeps its record.
@@ -383,6 +383,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Situation (WorldZones.cs, ZoneRules.cs). Needs WorldCalm, whose page
 			// shows them, and WorldScore, which keeps their record.
 			if (Policy.TextOption(lines, "WorldZones", "1") == "1") WorldZones.Start(assembly);
+			// Default on: WorldRulesFixed=0 in [Runtime] leaves the eight settings
+			// that change GCO's war open for the whole campaign, and not for its
+			// first three days only (WorldRules.cs).
+			WorldRules.On = Policy.TextOption(lines, "WorldRulesFixed", "1") == "1";
 			// Default on: WorldSkip=0 in [Runtime] takes "Forward a day" and "Go
 			// on" off Dynamic Campaign Mod's fast-forward menu in GCO (WorldSkip.cs).
 			if (Policy.TextOption(lines, "WorldSkip", "1") == "1") WorldSkip.Start(assembly);

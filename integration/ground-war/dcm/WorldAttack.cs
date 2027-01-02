@@ -15,7 +15,7 @@ namespace Mno.Ground;
 // are, where they stand and what becomes of them. Ships and aircraft that are
 // near can join, as in any contact.
 //
-// Left to the commander, by the page (F11, Ground), by the contact screen or by
+// Left to the commander, by the page (F11, Orders), by the contact screen or by
 // the campaign, it is settled by the same rules as every other ground mission.
 internal static class WorldAttack
 {
@@ -94,7 +94,7 @@ internal static class WorldAttack
         WorldAttackGround.Install(a, place);
         Api.Hooks(build, typeof(WorldAttack), null, nameof(AfterBriefed), HarmonyId); Api.Hooks(chosen, typeof(WorldAttack), nameof(Planned), null, HarmonyId); Api.Hooks(made, typeof(WorldAttack), null, nameof(AfterShown), HarmonyId);
         on = true;
-        Api.Log("GCO ground missions: the player can fight the battle for a place himself (F11, Ground)");
+        Api.Log("GCO ground missions: the player can fight the battle for a place himself (F11, Orders)");
     }
 
     // ---- The contact ---------------------------------------------------------------------------------------
