@@ -27,7 +27,7 @@ Six Required Items join (253 mods and MNO Loader): 3826433579, 3864626995, 38646
     [b]Keys:[/b] Ctrl+Shift+D/N/A sets day, night or automatic map lighting, Ctrl+Alt+D/N/A the topographic one.
 
     [h2]Global Command Operations[/h2]
-    Set in October 2028, Global Command Operations puts you in charge of a coalition's growing naval force. Recruit ships and aircraft, support deployed units, respond to Admiralty assignments and fight engagements in Sea Power before returning to the strategic situation. The world begins with 279 bases, 399 forces and 68 patrols, from Antarctica to the Russian Arctic. Land fronts come with a new campaign and new rules.
+    Set in October 2028, Global Command Operations puts you in charge of a coalition's growing naval force. Recruit ships and aircraft, support deployed units, respond to Admiralty assignments and fight engagements in Sea Power before returning to the strategic situation. The world begins with 279 bases, 450 forces and 70 patrols, from Antarctica to the Russian Arctic. Land fronts come with a new campaign and new rules.
 
     GCO builds on Bungalow's [b]Dynamic Campaign Mod[/b], which remains a separate required subscription.
 

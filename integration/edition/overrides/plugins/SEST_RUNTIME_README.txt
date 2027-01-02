@@ -33,6 +33,10 @@ loadout of your own from what that aircraft already hangs at each place (OwnAirc
 Deleted ones stay known to your saves.
 Commanders: all 211 portraits are redrawn in one painted style. Sixteen more navies show officers
 drawn from photographs of real ones, 39 in all.
+Global Command Operations has 51 more forces at sea and in port, from ships and aircraft that
+could only be bought before. They need a new campaign. The Task Force shops have more to buy:
+San Antonio, Queen Elizabeth, Type 26 and Absalon in Southern Watch and Southern Reach, Type 26,
+Absalon and Norway's F-35A in Northern Watch, the Type 052B in Red Line.
 Six mods join: R.A.T.S. Radio Net with its male and female voices, the French and Polish
 intelligence ships with the sea base Hershel Woody Williams, ICBM silo fields, and Sea Lance
 and SUBROC for American submarines. MOD-LIST.txt names them. Load "MNO recommended order"

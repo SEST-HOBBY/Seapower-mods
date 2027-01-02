@@ -17,6 +17,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | Launchers that share missiles, saved ship loadouts, own aircraft loadouts | PR 209 |
 | Ground missions all over the world: a fourth plugin, `MNO.GroundWar.dll`, with its maps in `plugins/ground/` | PR 210 |
 | C-17As, civil freighters and roll-on ships for GCO's airlift and sealift; landing ships a captain can ask for; 13 more places in Libya; ordered divisions can go to another port | PR 210 |
+| 51 more forces in GCO; more ships in four Task Force shops | PR 214 |
 | Radio Net and its two voice packs, intelligence ships, ICBM silos, Sea Lance and SUBROC | branch sest-dev/project-thread-k39a8a |
 | The Space page drops its answer about pictures once it is an hour old; the Situation page writes names with capitals | this branch |
 | Runtime 1.37.0; the other three plugins are built with it because they pin its hash | this branch |
