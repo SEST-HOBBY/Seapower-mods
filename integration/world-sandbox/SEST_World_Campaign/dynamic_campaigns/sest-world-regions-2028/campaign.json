@@ -29735,6 +29735,704 @@
             50.5
           ]
         ]
+      },
+      {
+        "name": "English Channel and Dover Strait",
+        "weight": 4,
+        "points": [
+          [
+            49.0,
+            -6.5
+          ],
+          [
+            49.8,
+            -3.5
+          ],
+          [
+            50.3,
+            -1.0
+          ],
+          [
+            51.05,
+            1.55
+          ],
+          [
+            52.1,
+            3.6
+          ]
+        ]
+      },
+      {
+        "name": "North Sea: Rotterdam to the Skagerrak",
+        "weight": 3,
+        "points": [
+          [
+            52.1,
+            3.6
+          ],
+          [
+            53.8,
+            5.0
+          ],
+          [
+            54.3,
+            7.2
+          ],
+          [
+            56.5,
+            7.5
+          ],
+          [
+            57.8,
+            8.5
+          ]
+        ]
+      },
+      {
+        "name": "Skagerrak and the Great Belt",
+        "weight": 2,
+        "points": [
+          [
+            57.8,
+            8.5
+          ],
+          [
+            57.9,
+            10.7
+          ],
+          [
+            56.65,
+            10.95
+          ],
+          [
+            56.3,
+            11.3
+          ],
+          [
+            55.75,
+            10.85
+          ],
+          [
+            55.1,
+            11.05
+          ],
+          [
+            54.8,
+            10.85
+          ],
+          [
+            54.5,
+            11.3
+          ]
+        ]
+      },
+      {
+        "name": "Baltic Sea: Fehmarn Belt to the Gulf of Finland",
+        "weight": 3,
+        "points": [
+          [
+            54.5,
+            11.3
+          ],
+          [
+            54.55,
+            12.35
+          ],
+          [
+            55.45,
+            14.75
+          ],
+          [
+            57.3,
+            19.6
+          ],
+          [
+            59.1,
+            20.8
+          ],
+          [
+            59.8,
+            25.0
+          ],
+          [
+            60.0,
+            27.5
+          ]
+        ]
+      },
+      {
+        "name": "Aegean Sea to the Dardanelles",
+        "weight": 3,
+        "points": [
+          [
+            36.0,
+            23.5
+          ],
+          [
+            40.0,
+            25.85
+          ]
+        ]
+      },
+      {
+        "name": "Sea of Marmara",
+        "weight": 2,
+        "points": [
+          [
+            40.45,
+            26.95
+          ],
+          [
+            40.75,
+            27.65
+          ],
+          [
+            40.9,
+            28.8
+          ]
+        ]
+      },
+      {
+        "name": "Black Sea: Bosporus to Novorossiysk",
+        "weight": 3,
+        "points": [
+          [
+            41.35,
+            29.25
+          ],
+          [
+            43.0,
+            31.5
+          ],
+          [
+            44.3,
+            37.5
+          ]
+        ]
+      },
+      {
+        "name": "Panama Canal to the US East Coast",
+        "weight": 3,
+        "points": [
+          [
+            9.5,
+            -79.9
+          ],
+          [
+            13.5,
+            -78.5
+          ],
+          [
+            18.5,
+            -75.0
+          ],
+          [
+            20.0,
+            -73.8
+          ],
+          [
+            21.5,
+            -74.4
+          ],
+          [
+            22.8,
+            -74.5
+          ],
+          [
+            24.5,
+            -74.0
+          ],
+          [
+            32.0,
+            -74.5
+          ],
+          [
+            35.2,
+            -74.8
+          ],
+          [
+            36.9,
+            -75.6
+          ]
+        ]
+      },
+      {
+        "name": "Panama Canal to Europe",
+        "weight": 2,
+        "points": [
+          [
+            9.5,
+            -79.9
+          ],
+          [
+            13.5,
+            -74.0
+          ],
+          [
+            17.5,
+            -67.9
+          ],
+          [
+            18.7,
+            -67.6
+          ],
+          [
+            25.0,
+            -56.0
+          ],
+          [
+            36.0,
+            -35.0
+          ],
+          [
+            46.0,
+            -14.0
+          ],
+          [
+            49.0,
+            -6.5
+          ]
+        ]
+      },
+      {
+        "name": "Gulf of Mexico to the US East Coast",
+        "weight": 3,
+        "points": [
+          [
+            29.0,
+            -94.5
+          ],
+          [
+            26.0,
+            -88.0
+          ],
+          [
+            24.2,
+            -83.0
+          ],
+          [
+            24.2,
+            -80.5
+          ],
+          [
+            26.0,
+            -79.7
+          ],
+          [
+            29.5,
+            -79.5
+          ],
+          [
+            34.0,
+            -76.0
+          ]
+        ]
+      },
+      {
+        "name": "North Pacific: Japan to Puget Sound",
+        "weight": 2,
+        "points": [
+          [
+            41.5,
+            143.0
+          ],
+          [
+            47.0,
+            158.0
+          ],
+          [
+            53.3,
+            177.5
+          ],
+          [
+            54.35,
+            195.1
+          ],
+          [
+            53.5,
+            197.0
+          ],
+          [
+            51.5,
+            218.0
+          ],
+          [
+            48.5,
+            234.5
+          ]
+        ]
+      },
+      {
+        "name": "US West Coast to Mexico",
+        "weight": 2,
+        "points": [
+          [
+            33.3,
+            241.6
+          ],
+          [
+            30.0,
+            243.0
+          ],
+          [
+            26.0,
+            245.5
+          ],
+          [
+            22.3,
+            249.8
+          ],
+          [
+            17.3,
+            257.5
+          ]
+        ]
+      },
+      {
+        "name": "Central America to the Panama Canal",
+        "weight": 2,
+        "points": [
+          [
+            13.5,
+            -99.5
+          ],
+          [
+            11.0,
+            -90.0
+          ],
+          [
+            7.0,
+            -81.0
+          ],
+          [
+            7.0,
+            -79.8
+          ],
+          [
+            8.5,
+            -79.5
+          ]
+        ]
+      },
+      {
+        "name": "Korea Strait to the Tsugaru Strait",
+        "weight": 2,
+        "points": [
+          [
+            32.0,
+            126.5
+          ],
+          [
+            34.5,
+            128.8
+          ],
+          [
+            38.5,
+            134.5
+          ],
+          [
+            41.2,
+            139.6
+          ],
+          [
+            41.35,
+            140.3
+          ],
+          [
+            41.65,
+            140.9
+          ],
+          [
+            41.5,
+            143.0
+          ]
+        ]
+      },
+      {
+        "name": "Yellow Sea and the Bohai Strait",
+        "weight": 3,
+        "points": [
+          [
+            31.0,
+            123.4
+          ],
+          [
+            34.5,
+            123.0
+          ],
+          [
+            37.5,
+            123.2
+          ],
+          [
+            38.55,
+            121.0
+          ],
+          [
+            38.8,
+            118.5
+          ]
+        ]
+      },
+      {
+        "name": "Lombok and Makassar Straits",
+        "weight": 2,
+        "points": [
+          [
+            -9.5,
+            115.6
+          ],
+          [
+            -8.6,
+            115.8
+          ],
+          [
+            -6.5,
+            116.6
+          ],
+          [
+            -3.8,
+            117.6
+          ],
+          [
+            0.5,
+            119.0
+          ],
+          [
+            3.0,
+            121.0
+          ],
+          [
+            5.0,
+            124.5
+          ],
+          [
+            6.0,
+            129.0
+          ]
+        ]
+      },
+      {
+        "name": "Sunda Strait to Singapore",
+        "weight": 1,
+        "points": [
+          [
+            -6.9,
+            104.8
+          ],
+          [
+            -6.5,
+            105.05
+          ],
+          [
+            -5.9,
+            105.85
+          ],
+          [
+            -4.5,
+            106.7
+          ],
+          [
+            -3.0,
+            107.2
+          ],
+          [
+            -1.0,
+            106.5
+          ],
+          [
+            1.3,
+            104.8
+          ]
+        ]
+      },
+      {
+        "name": "Port Hedland to the Lombok Strait",
+        "weight": 2,
+        "points": [
+          [
+            -19.8,
+            118.4
+          ],
+          [
+            -15.0,
+            117.0
+          ],
+          [
+            -9.5,
+            115.6
+          ]
+        ]
+      },
+      {
+        "name": "Gladstone to the Coral Sea",
+        "weight": 1,
+        "points": [
+          [
+            -23.5,
+            152.3
+          ],
+          [
+            -18.0,
+            156.0
+          ],
+          [
+            -11.5,
+            163.5
+          ],
+          [
+            -5.0,
+            163.0
+          ],
+          [
+            5.0,
+            155.0
+          ]
+        ]
+      },
+      {
+        "name": "Brazil to Europe",
+        "weight": 2,
+        "points": [
+          [
+            -24.3,
+            -46.2
+          ],
+          [
+            -23.5,
+            -41.5
+          ],
+          [
+            -10.0,
+            -33.5
+          ],
+          [
+            5.0,
+            -29.0
+          ],
+          [
+            15.0,
+            -20.5
+          ],
+          [
+            28.0,
+            -19.0
+          ],
+          [
+            36.0,
+            -10.0
+          ]
+        ]
+      },
+      {
+        "name": "Rio de la Plata to the Panama Canal",
+        "weight": 1,
+        "points": [
+          [
+            -35.5,
+            -55.0
+          ],
+          [
+            -34.5,
+            -52.0
+          ],
+          [
+            -25.0,
+            -45.5
+          ],
+          [
+            -23.5,
+            -41.5
+          ],
+          [
+            -17.0,
+            -37.0
+          ],
+          [
+            -7.5,
+            -34.0
+          ],
+          [
+            -4.0,
+            -35.0
+          ],
+          [
+            6.5,
+            -50.0
+          ],
+          [
+            11.7,
+            -61.0
+          ],
+          [
+            12.9,
+            -70.0
+          ],
+          [
+            11.5,
+            -76.5
+          ],
+          [
+            9.5,
+            -79.9
+          ]
+        ]
+      },
+      {
+        "name": "Bay of Bengal: Sri Lanka to Chittagong",
+        "weight": 2,
+        "points": [
+          [
+            5.7,
+            80.5
+          ],
+          [
+            6.5,
+            82.2
+          ],
+          [
+            13.5,
+            84.5
+          ],
+          [
+            17.5,
+            85.5
+          ],
+          [
+            21.2,
+            89.8
+          ]
+        ]
+      },
+      {
+        "name": "Arabian Sea: Gulf of Oman to Sri Lanka",
+        "weight": 3,
+        "points": [
+          [
+            23.5,
+            59.5
+          ],
+          [
+            21.0,
+            67.0
+          ],
+          [
+            18.5,
+            71.5
+          ],
+          [
+            10.5,
+            75.0
+          ],
+          [
+            7.0,
+            77.5
+          ],
+          [
+            5.5,
+            80.5
+          ]
+        ]
       }
     ],
     "merchants": [
@@ -29745,10 +30443,15 @@
       "civ_aster_vehicle_220_blue",
       "civ_box_feeder135_medium",
       "civ_box_feeder160",
+      "civ_box_feeder160_medium",
       "civ_box_feedermax215",
+      "civ_box_feedermax215_medium",
+      "civ_box_neopanamax366",
       "civ_box_neopanamax366_medium",
+      "civ_box_panamax294",
       "civ_box_panamax294_light",
       "civ_box_postpanamax335",
+      "civ_box_postpanamax335_medium",
       "civ_box_ulcv400",
       "civ_cmx_bahia",
       "civ_cmx_nord",
@@ -29765,10 +30468,13 @@
       "civ_supramax",
       "civ_supramax_ballast",
       "civ_tanker_lng298",
+      "civ_tanker_moss289",
       "civ_tanker_moss300",
       "civ_tanker_qflex315",
       "civ_tanker_qmax345",
       "civ_tanker_vlcc333",
+      "civ_tanker_vlcc333_ballast",
+      "civ_tanker_vlcc336",
       "civ_tanker_vlcc336_ballast",
       "civ_xinghai_ferry_179_blue"
     ],
@@ -29795,21 +30501,73 @@
       "Indonesia": [
         "civ_id_fishing_1",
         "civ_id_fishing_3",
-        "civ_id_fallnet_61"
+        "civ_id_fallnet_61",
+        "civ_my_fishing_1",
+        "civ_my_fishing_3"
       ],
       "Philippines": [
         "civ_ph_fishing_1",
-        "civ_ph_fishing_3"
+        "civ_ph_fishing_3",
+        "civ_my_fishing_1",
+        "civ_my_fishing_3"
       ],
       "Thailand": [
         "civ_th_fishing_1",
         "civ_th_fishing_3",
-        "civ_th_fallnet_61"
+        "civ_th_fallnet_61",
+        "civ_my_fishing_1",
+        "civ_my_fishing_3"
       ],
       "Vietnam": [
         "civ_vn_fishing_1",
         "civ_vn_fishing_3",
-        "civ_vn_fallnet_61"
+        "civ_vn_fallnet_61",
+        "civ_my_fishing_1",
+        "civ_my_fishing_3"
+      ],
+      "Singapore": [
+        "civ_my_fishing_1",
+        "civ_my_fishing_3"
+      ],
+      "Belgium": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Canada": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Denmark": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Germany": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Netherlands": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Norway": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Poland": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Sweden": [
+        "civ_fv_fishingboat_b",
+        "civ_fv_sterntrawler_b"
+      ],
+      "Brazil": [
+        "civ_fv_sidetrawler",
+        "civ_fv_fishingboat_d"
+      ],
+      "Chile": [
+        "civ_fv_sidetrawler",
+        "civ_fv_fishingboat_d"
       ],
       "default": [
         "civ_fv_fishingboat_a",
@@ -29844,9 +30602,13 @@
       "civ_a380/Squadron2",
       "civ_a380_800_british_airways/Squadron1",
       "civ_a380_800_emirates/Squadron1",
+      "civ_a380_800_korean_air/Squadron1",
       "civ_a380_800_qantas/Squadron1",
+      "civ_a380_800_singapore/Squadron1",
       "civ_b737_800_southwest/Squadron1",
       "civ_b737_800_united/Squadron1",
+      "civ_b747_8i_korean_air/Squadron1",
+      "civ_b777_300er_air_france/Squadron1",
       "civ_b777_300er_american/Squadron1",
       "civ_b777_300er_ana/Squadron1",
       "civ_b777_300er_cathay/Squadron1",
@@ -30062,6 +30824,417 @@
         "airliners": [
           "civ_b777_300er_emirates/Squadron1",
           "civ_a340_600_south_african/Squadron1"
+        ]
+      },
+      {
+        "name": "Los Angeles to Tokyo",
+        "weight": 2,
+        "suspended": false,
+        "points": [
+          [
+            33.9,
+            241.6
+          ],
+          [
+            46.0,
+            215.0
+          ],
+          [
+            52.0,
+            185.0
+          ],
+          [
+            45.0,
+            155.0
+          ],
+          [
+            35.5,
+            139.8
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_ana/Squadron1",
+          "civ_b777_300er_jal/Squadron1",
+          "civ_b777_300er_american/Squadron1"
+        ]
+      },
+      {
+        "name": "Sydney to San Francisco",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            -33.9,
+            151.2
+          ],
+          [
+            -18.0,
+            175.0
+          ],
+          [
+            5.0,
+            198.0
+          ],
+          [
+            24.0,
+            220.0
+          ],
+          [
+            37.6,
+            237.6
+          ]
+        ],
+        "airliners": [
+          "civ_a380_800_qantas/Squadron1"
+        ]
+      },
+      {
+        "name": "London to Cape Town",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            51.5,
+            -0.5
+          ],
+          [
+            38.0,
+            -10.0
+          ],
+          [
+            18.0,
+            -17.5
+          ],
+          [
+            -5.0,
+            5.0
+          ],
+          [
+            -33.9,
+            18.6
+          ]
+        ],
+        "airliners": [
+          "civ_a380_800_british_airways/Squadron1"
+        ]
+      },
+      {
+        "name": "Paris to Sao Paulo",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            49.0,
+            2.5
+          ],
+          [
+            33.0,
+            -12.0
+          ],
+          [
+            15.0,
+            -24.0
+          ],
+          [
+            -5.0,
+            -34.0
+          ],
+          [
+            -23.4,
+            -46.5
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_air_france/Squadron1"
+        ]
+      },
+      {
+        "name": "Dubai to Sydney",
+        "weight": 2,
+        "suspended": false,
+        "points": [
+          [
+            25.3,
+            55.4
+          ],
+          [
+            10.0,
+            76.0
+          ],
+          [
+            -8.0,
+            102.0
+          ],
+          [
+            -24.0,
+            128.0
+          ],
+          [
+            -33.9,
+            151.2
+          ]
+        ],
+        "airliners": [
+          "civ_a380_800_emirates/Squadron1",
+          "civ_b777_300er_emirates/Squadron1"
+        ]
+      },
+      {
+        "name": "Seoul to Los Angeles",
+        "weight": 2,
+        "suspended": false,
+        "points": [
+          [
+            37.5,
+            126.4
+          ],
+          [
+            46.0,
+            155.0
+          ],
+          [
+            51.0,
+            185.0
+          ],
+          [
+            45.0,
+            218.0
+          ],
+          [
+            33.9,
+            241.6
+          ]
+        ],
+        "airliners": [
+          "civ_a380_800_korean_air/Squadron1",
+          "civ_b747_8i_korean_air/Squadron1"
+        ]
+      },
+      {
+        "name": "London to Tokyo",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            51.5,
+            -0.5
+          ],
+          [
+            68.0,
+            -25.0
+          ],
+          [
+            74.0,
+            -99.0
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_ana/Squadron1",
+          "civ_b777_300er_jal/Squadron1"
+        ]
+      },
+      {
+        "name": "Tokyo to London",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            35.5,
+            139.8
+          ],
+          [
+            58.0,
+            175.0
+          ],
+          [
+            74.0,
+            240.0
+          ],
+          [
+            74.0,
+            257.5
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_ana/Squadron1",
+          "civ_b777_300er_jal/Squadron1"
+        ]
+      },
+      {
+        "name": "London to Singapore",
+        "weight": 2,
+        "suspended": false,
+        "points": [
+          [
+            51.5,
+            -0.5
+          ],
+          [
+            40.0,
+            26.0
+          ],
+          [
+            25.0,
+            56.0
+          ],
+          [
+            12.0,
+            82.0
+          ],
+          [
+            1.4,
+            104.0
+          ]
+        ],
+        "airliners": [
+          "civ_a380_800_british_airways/Squadron1",
+          "civ_a380_800_singapore/Squadron1",
+          "civ_a380_800_qantas/Squadron1"
+        ]
+      },
+      {
+        "name": "Perth to Johannesburg",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            -31.9,
+            116.0
+          ],
+          [
+            -34.0,
+            90.0
+          ],
+          [
+            -33.0,
+            60.0
+          ],
+          [
+            -29.0,
+            38.0
+          ],
+          [
+            -26.1,
+            28.2
+          ]
+        ],
+        "airliners": [
+          "civ_a340_600_south_african/Squadron1"
+        ]
+      },
+      {
+        "name": "Miami to London",
+        "weight": 2,
+        "suspended": false,
+        "points": [
+          [
+            25.8,
+            -80.3
+          ],
+          [
+            34.0,
+            -65.0
+          ],
+          [
+            43.0,
+            -40.0
+          ],
+          [
+            49.0,
+            -15.0
+          ],
+          [
+            51.5,
+            -0.5
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_american/Squadron1",
+          "civ_a380_800_british_airways/Squadron1"
+        ]
+      },
+      {
+        "name": "New York to Singapore",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            40.6,
+            -73.8
+          ],
+          [
+            50.0,
+            -25.0
+          ],
+          [
+            36.0,
+            25.0
+          ],
+          [
+            15.0,
+            75.0
+          ],
+          [
+            1.4,
+            104.0
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_singapore/Squadron1"
+        ]
+      },
+      {
+        "name": "Honolulu to Tokyo",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            21.3,
+            202.1
+          ],
+          [
+            27.0,
+            185.0
+          ],
+          [
+            32.0,
+            165.0
+          ],
+          [
+            35.5,
+            139.8
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_ana/Squadron1",
+          "civ_b777_300er_jal/Squadron1",
+          "civ_a330_200_hawaiian/Squadron1"
+        ]
+      },
+      {
+        "name": "Auckland to Los Angeles",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            -37.0,
+            174.8
+          ],
+          [
+            -15.0,
+            192.0
+          ],
+          [
+            10.0,
+            212.0
+          ],
+          [
+            33.9,
+            241.6
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_american/Squadron1"
         ]
       }
     ]
