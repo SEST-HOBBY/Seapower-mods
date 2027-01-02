@@ -184,7 +184,7 @@ internal sealed class PageBoard
             search = ToolUi.Find<TextBox>(line, "Search");
             var hint = ToolUi.Find<TextBlock>(line, "Hint");
             search.Text = typed; ToolUi.Show(hint, typed.Length == 0);
-            PageTyping.Watch(search);
+            PageTyping.Watch(search); ToolUi.Typing(search);
             var field = search;
             search.TextChanged += (s, e) => { if (field.Text == typed) return; typed = field.Text; ToolUi.Show(hint, typed.Length == 0); Fill(); Inner?.ScrollToVerticalOffset(0f); };
             search.PreviewKeyDown += (s, e) =>
