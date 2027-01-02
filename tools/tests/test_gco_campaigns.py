@@ -70,7 +70,8 @@ class GcoCampaignList(unittest.TestCase):
         # a fixed fleet is a choice of GCO's world alone, never of its tutorial.
         # so is base access, for the Careers begun in it;
         # the types its airlift flies and its divisions sail in follow its nations.
-        self.assertEqual(uses, {"DcmAttach.cs", "WorldAirlifters.cs", "WorldBaseAccess.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldFixedFleet.cs", "WorldHullPrices.cs",
+        # the main menu's GCO button opens that one campaign.
+        self.assertEqual(uses, {"DcmAttach.cs", "GcoMenu.cs", "WorldAirlifters.cs", "WorldBaseAccess.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldFixedFleet.cs", "WorldHullPrices.cs",
                                 "WorldLand.cs", "WorldLandWar.cs", "WorldLift.cs", "WorldNeutrals.cs", "WorldNuclear.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
                                 "WorldSealift.cs", "WorldSites.cs", "WorldStartPages.cs", "WorldTutorial.cs", "WorldUnitLists.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
