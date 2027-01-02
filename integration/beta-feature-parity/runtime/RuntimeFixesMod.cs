@@ -380,6 +380,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Situation (WorldZones.cs, ZoneRules.cs). Needs WorldCalm, whose page
 			// shows them, and WorldScore, which keeps their record.
 			if (Policy.TextOption(lines, "WorldZones", "1") == "1") WorldZones.Start(assembly);
+			// Default on: WorldSkip=0 in [Runtime] takes "Forward a day" and "Go
+			// on" off Dynamic Campaign Mod's fast-forward menu in GCO (WorldSkip.cs).
+			if (Policy.TextOption(lines, "WorldSkip", "1") == "1") WorldSkip.Start(assembly);
+			// Default on: WorldWeek=0 in [Runtime] takes "Forward a week" and its
+			// standing orders off that menu (WorldWeek.cs). It needs WorldSkip and WorldScore.
+			if (Policy.TextOption(lines, "WorldWeek", "1") == "1") WorldWeek.Start(assembly);
 			// Default on: WorldBattleShapes=0 leaves GCO's battles as large as
 			// Dynamic Campaign Mod makes them, and without an aim of their own,
 			// also where a campaign has "Compact" (WorldBattleSize.cs).

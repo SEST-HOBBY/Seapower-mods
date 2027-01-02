@@ -83,6 +83,7 @@ internal static class SituationPage
         detail(CostLineKind.Body, p.Calm
             ? "Ships against ships, carriers, landings and large air battles stop the clock. Commanders settle the small ones: they may lose aircraft without asking you, but never knowingly a ship. For " + CalmPlay.GapHours.ToString("0") + " hours after each contact you were asked about, only the most important ones come to you."
             : "Every contact of your own forces stops the clock, as Dynamic Campaign Mod has it.");
+        if (WorldSkip.Running && !WorldNuclear.InTutorial(state)) detail(CostLineKind.Body, "To let a day go by, press FAST-FORWARD at the top right, then Forward a day. It stops when something needs you, and sums up the day at the end." + (WorldWeek.Running ? " Forward a week does the same for seven days, with standing orders for your staff." : ""));
         choose("Battles", p.Compact ? "Compact" : "As now", step => Change(x => x.Compact = !x.Compact));
         detail(CostLineKind.Body, p.Compact
             ? "About " + BattleShape.MostASide + " ships and aircraft a side join, with one carrier group and one airfield each. Those in contact always do. Convoy escorts, surface actions, raids on a base and submarine barriers have an aim of their own."
