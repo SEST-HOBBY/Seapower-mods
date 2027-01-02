@@ -964,10 +964,6 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// ship loadouts without a mission (LoadoutsPage.cs). After the two it
 			// shows. LoadoutsMenuButton=0 leaves the menu as it is.
 			LoadoutsPage.Start(assembly, Policy.TextOption(lines, "LoadoutsMenuButton", "1") == "1");
-			// Default on (owner, 2 Jan 2027: "for main menu label the encyclopedia as
-			// loadout editor or something alike"). After every part that looks for
-			// that entry. EncyclopediaMenuLabel=0 keeps the game's word.
-			EncyclopediaLoads.Label(assembly, Policy.TextOption(lines, "EncyclopediaMenuLabel", "1") == "1");
 			// Default on (owner, 30 Dec 2026: "Maybe add the custom portraits to
 			// the task force campaigns"): the commander of a Task Force campaign
 			// gets one of MNO's painted faces of their navy in the game's Service
