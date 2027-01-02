@@ -141,7 +141,7 @@ static class WorldAirliftersTests
         Open(old);
         Check(!Stopped(), "no fault on the way");
         foreach (var f in Fleets(old, "blue").OrderBy(f => f.Key)) Console.WriteLine("  " + f.Key + " (" + Get(f.Value, "Nation") + "): " + Types(f.Value));
-        Check(Types(Shown(old, rota)) == "4 usaf_c-17a + 3 civ_b747_8f_atlas_air", "seven KC-130Ts became C-17As and civil 747s: " + Types(Shown(old, rota)));
+        Check(Types(Shown(old, rota)) == "3 usaf_c-17a + 2 civ_b747_8f_atlas_air + 2 civ_b777_300ersf_kalitta", "seven KC-130Ts became C-17As and civil freighters: " + Types(Shown(old, rota)));
         Check(Types(Shown(old, away)) == "4 usmc_kc-130t" && Get(Shown(old, away), "Nation") == null, "a squadron with aircraft in the air waits");
         Check(Fleets(old, "blue").All(f => Each(f.Value, "Airframes").Count() == counts[f.Key]), "nobody gained or lost an aircraft");
         double grown = Fuel(old, "TargetOf", at) - target;
@@ -162,7 +162,7 @@ static class WorldAirliftersTests
         Check(Ids(Shown(again, rota)) == same && (string)Get(Shown(again, rota), "Nation") == "US", "saved and loaded, they stay");
 
         // What they carry, and what they are called.
-        Check(Payload("usaf_c-17a") == 58 && Payload("civ_b747_8f_atlas_air") == 100 && Payload("usmc_kc-130t") == 15 && Payload("usaf_c-141b") == 30, "each its own load");
+        Check(Payload("usaf_c-17a") == 58 && Payload("civ_b747_8f_atlas_air") == 100 && Payload("civ_b777_300ersf_kalitta") == 76 && Payload("usmc_kc-130t") == 15 && Payload("usaf_c-141b") == 30, "each its own load");
         Check((string)Get(Spec("civ_b747_8f_atlas_air"), "DisplayName") == "747-8F (Atlas Air)", "the freighter has its type's name");
         Check(fleets.Values.SelectMany(f => f).All(u => Transport(definition, u)) && !Transport(definition, "usaf_c-17a_rd"), "all are transports, the missile carrier is not");
 
@@ -176,7 +176,8 @@ static class WorldAirliftersTests
                 var want = fleets[nation];
                 Check((string)Get(f.Value, "Nation") == nation, f.Key + " flies " + nation + "'s flag");
                 int n = (int)Call(airlift, "Wanted", Call(state, "Base", f.Key));
-                Check(types == (want.Length == 1 ? n + " " + want[0] : n / 2 + " " + want[0] + " + " + n / 2 + " " + want[1]), f.Key + ": " + types);
+                // Pairs in the order of the list, and round again.
+                Check(n % 2 == 0 && types == string.Join(" + ", want.Select((u, i) => new { u, k = 2 * Enumerable.Range(0, n / 2).Count(p => p % want.Length == i) }).Where(x => x.k > 0).Select(x => x.k + " " + x.u)), f.Key + ": " + types);
                 if (side == "red") Console.WriteLine("  " + f.Key + " (" + nation + "): " + types);
             }
             Call(airlift, "Update");
@@ -188,7 +189,8 @@ static class WorldAirliftersTests
             int half = Each(mine[depot], "Airframes").Count() / 2;
             ((IList)Get(mine[depot], "Airframes")).Remove(Each(mine[depot], "Airframes").Last());
             ((IDictionary)Get(state, "Points"))[side] = 100;
-            Check(Call(airlift, "BuyAt", side, port) == null && Types(mine[depot]) == (half + 2) + " " + first + " + " + (half + 1) + " " + second, "a flight bought at " + depot + ": " + Types(mine[depot]));
+            string bought = side == "blue" ? "3 " + first + " + 4 " + second + " + 4 civ_b777_300ersf_kalitta" : (half + 2) + " " + first + " + " + (half + 1) + " " + second;
+            Check(Call(airlift, "BuyAt", side, port) == null && Types(mine[depot]) == bought, "a flight bought at " + depot + ": " + Types(mine[depot]));
 
             // Nine tonnes are worth one aircraft, whatever it could carry; six are not.
             object to = Each(definition, "bases").Where(b => Get(b, "kind").ToString() == "AirBase" && Owner(state, Id(b)) == side && !(bool)Call(state, "IsDepot", b) && mine.Values.All(f => (string)Get(f, "BaseId") != Id(b)) && Get(b, "port") == null)
@@ -225,13 +227,13 @@ static class WorldAirliftersTests
         }
 
         // A mod that is not there has no aircraft to fly.
-        object gone = Spec("civ_b747_8f_atlas_air"); Set(gone, "CruiseRangeNm", 0.0);
+        object gone = Spec("civ_b747_8f_atlas_air"), other = Spec("civ_b777_300ersf_kalitta"); Set(gone, "CruiseRangeNm", 0.0); Set(other, "CruiseRangeNm", 0.0);
         object without = Create(definition, "blue"); Open(without);
         Check(Types(Shown(without, rota)) == "8 usaf_c-17a", "without the airliners' mod the US flies C-17As only: " + Types(Shown(without, rota)));
         object c17 = Spec("usaf_c-17a"); Set(c17, "CruiseRangeNm", 0.0);
         without = Create(definition, "blue"); Open(without);
         Check(Types(Shown(without, rota)) == "8 usaf_c-17a" && Get(Shown(without, rota), "Nation") == null, "with none of them the campaign file's choice stands");
-        Set(gone, "CruiseRangeNm", 4000.0); Set(c17, "CruiseRangeNm", 4000.0);
+        Set(gone, "CruiseRangeNm", 4000.0); Set(other, "CruiseRangeNm", 4000.0); Set(c17, "CruiseRangeNm", 4000.0);
 
         // Another campaign keeps DCM's rules.
         object foreign = Load(); Set(foreign, "id", "someone.elses");

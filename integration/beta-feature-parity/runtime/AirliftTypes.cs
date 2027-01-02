@@ -18,11 +18,11 @@ namespace Sest.RuntimeFixes;
 // Pure C#, no types of the game or of DCM.
 internal static class AirliftTypes
 {
-    private const string C17 = "usaf_c-17a", C130 = "usmc_kc-130t", Cargolux = "civ_b747_8f_cargolux", Il76 = "wp_il-76md", C130E = "usaf_c-130";
+    private const string C17 = "usaf_c-17a", C130 = "usmc_kc-130t", Cargolux = "civ_b747_8f_cargolux", Kalitta = "civ_b777_300ersf_kalitta", Il76 = "wp_il-76md", C130E = "usaf_c-130";
 
     private static readonly Dictionary<string, string[]> Fleets = new Dictionary<string, string[]>(StringComparer.Ordinal)
     {
-        ["US"] = new[] { C17, "civ_b747_8f_atlas_air" },
+        ["US"] = new[] { C17, "civ_b747_8f_atlas_air", Kalitta },
         ["UK"] = new[] { C17, "uk_a400m_airdroop-para" },
         ["Australia"] = new[] { C17, C130 },
         ["Canada"] = new[] { C17, C130 },
@@ -76,7 +76,7 @@ internal static class AirliftTypes
         ["spa_a400m_airdroop-para"] = 28, ["tur_a400m_airdroop-para"] = 28, ["uk_a400m_airdroop-para"] = 28,
         ["plaaf_y-20a"] = 50,
         [Il76] = 36, ["ir_il-76md"] = 36, ["civ_il-76td"] = 36,
-        ["civ_b747_8f_atlas_air"] = 100, [Cargolux] = 100,
+        ["civ_b747_8f_atlas_air"] = 100, [Cargolux] = 100, [Kalitta] = 76,
         ["civ_b747_8i_lufthansa"] = 38, ["civ_b747_8i_korean_air"] = 38,
         ["civ_b747_400_air_china"] = 35, ["civ_b747_400_china_airlines"] = 35,
         ["civ_b777_300er_ana"] = 35, ["civ_b777_300er_singapore"] = 35,
@@ -87,7 +87,7 @@ internal static class AirliftTypes
     // The airliners' own names give the airline and a registration, not the type.
     internal static readonly Dictionary<string, string> Names = new Dictionary<string, string>(StringComparer.Ordinal)
     {
-        ["civ_b747_8f_atlas_air"] = "747-8F (Atlas Air)", [Cargolux] = "747-8F (Cargolux)",
+        ["civ_b747_8f_atlas_air"] = "747-8F (Atlas Air)", [Cargolux] = "747-8F (Cargolux)", [Kalitta] = "777-300ERSF (Kalitta Air)",
         ["civ_b747_8i_lufthansa"] = "747-8 (Lufthansa)", ["civ_b747_8i_korean_air"] = "747-8 (Korean Air)",
         ["civ_b747_400_air_china"] = "747-400 (Air China)", ["civ_b747_400_china_airlines"] = "747-400 (China Airlines)",
         ["civ_b777_300er_ana"] = "777-300ER (ANA)", ["civ_b777_300er_singapore"] = "777-300ER (Singapore Airlines)",
