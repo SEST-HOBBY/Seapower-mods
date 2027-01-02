@@ -23,7 +23,7 @@ namespace Mno.Ground;
 [ACPlugin("io.github.sest-hobby.ground-war", "MNO Ground War", Plugin.Version, null, new[] { "io.github.sest-hobby.runtime-fixes" })]
 public sealed class Plugin : IAnchorChainMod
 {
-    internal const string Version = "1.0.0";
+    internal const string Version = "1.1.0";
 
     public void TriggerEntryPoint()
     {

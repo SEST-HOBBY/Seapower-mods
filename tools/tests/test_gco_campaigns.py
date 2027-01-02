@@ -69,9 +69,10 @@ class GcoCampaignList(unittest.TestCase):
         # the tutorial's row stands on GCO's first page only;
         # a fixed fleet is a choice of GCO's world alone, never of its tutorial.
         # so is base access, for the Careers begun in it;
+        # the main menu's button opens GCO; its medals and its newspapers are its own;
         # the types its airlift flies and its divisions sail in follow its nations.
-        self.assertEqual(uses, {"DcmAttach.cs", "WorldAirlifters.cs", "WorldBaseAccess.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldFixedFleet.cs", "WorldHullPrices.cs",
-                                "WorldLand.cs", "WorldLandWar.cs", "WorldLift.cs", "WorldNeutrals.cs", "WorldNuclear.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldScore.cs", "WorldSideChoice.cs",
+        self.assertEqual(uses, {"DcmAttach.cs", "GcoMenu.cs", "Medals.cs", "WorldAirlifters.cs", "WorldBaseAccess.cs", "WorldBattleBriefing.cs", "WorldCableTap.cs", "WorldCommanderName.cs", "WorldFixedFleet.cs", "WorldHullPrices.cs",
+                                "WorldLand.cs", "WorldLandWar.cs", "WorldLift.cs", "WorldNeutrals.cs", "WorldNuclear.cs", "WorldOpeningBriefing.cs", "WorldOperations.cs", "WorldPress.cs", "WorldScore.cs", "WorldSideChoice.cs",
                                 "WorldSealift.cs", "WorldSites.cs", "WorldStartPages.cs", "WorldTutorial.cs", "WorldUnitLists.cs"})
         # The shipyard rows follow the opening brief's test of the loaded campaign.
         self.assertIn("WorldOpeningBriefing.IsWorldCampaign()", (RUNTIME / "WorldShipyard.cs").read_text(encoding="utf-8"))

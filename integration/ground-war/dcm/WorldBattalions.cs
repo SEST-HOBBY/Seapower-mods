@@ -20,8 +20,9 @@ internal static class WorldBattalions
     private static bool on, stopped, here;
     internal static bool Running => on && !stopped;
     private static Type mixType;
-    private static FieldInfo mixId, mixName, mixFlag, mixVehicles, mixSupport, roles, definitionId;
-    private static MethodInfo unknown;
+    private static string place; // the base whose garrison DCM is putting together
+    private static FieldInfo mixId, mixName, mixFlag, mixVehicles, mixSupport, roles, definitionId, invasionsState;
+    private static MethodInfo unknown, garrisonUnits, portOf;
     internal static Func<string[], List<string>> Missing; // the units the game does not have; a test without the game answers itself
     private static List<Battalion> battalions;
     private static readonly Dictionary<Battalion, object> mixes = new Dictionary<Battalion, object>();
@@ -45,6 +46,8 @@ internal static class WorldBattalions
         if (roles == null || !roles.IsStatic || roles.FieldType != typeof(Dictionary<,>).MakeGenericType(text, role)) throw new MissingFieldException(tables.FullName, "Roles");
         definitionId = Dcm.F(Dcm.Definition, "id", text);
         unknown = Dcm.M(Api.Type(a, "DynamicCampaignMod.Game.Units.UnitCatalog"), "Unknown", typeof(List<string>), typeof(IEnumerable<string>));
+        garrisonUnits = Dcm.M(Dcm.T(a, "Sim.Invasions"), "GarrisonUnits", typeof(List<string>), Dcm.Base); portOf = Dcm.M(Dcm.Definition, "ColocatedPort", Dcm.Base, Dcm.Base);
+        invasionsState = Dcm.F(Dcm.T(a, "Sim.Invasions"), "_state", Dcm.State);
         Missing ??= units => (List<string>)unknown.Invoke(null, new object[] { units });
         foreach (string name in new[] { "Tank", "LightTank", "AntiTank", "Carrier", "AntiAir", "Artillery" }) Enum.Parse(role, name);
         battalions = Battalion.Read(File.ReadAllText(Path.Combine(WorldGround.Folder, "battalions.tsv")));
@@ -57,6 +60,7 @@ internal static class WorldBattalions
         ConstructorInfo made = invasions.GetConstructors(Api.All).Single(c => !c.IsStatic && c.GetParameters().Length > 0 && c.GetParameters()[0].ParameterType == Dcm.State);
         MethodInfo garrison = Dcm.M(tables, "GarrisonMixOf", mixType, typeof(string), list), landing = Dcm.M(tables, "LandingMixOf", mixType, typeof(string), list);
         Api.Hooks(made, typeof(WorldBattalions), null, nameof(Made), HarmonyId);
+        Api.Hooks(garrisonUnits, typeof(WorldBattalions), nameof(BeforeUnits), null, HarmonyId, nameof(AfterUnits));
         Api.Hooks(garrison, typeof(WorldBattalions), null, nameof(Garrison), HarmonyId);
         Api.Hooks(landing, typeof(WorldBattalions), null, nameof(Landing), HarmonyId);
         on = true;
@@ -72,29 +76,37 @@ internal static class WorldBattalions
         catch (Exception ex) { here = false; Stop(ex); }
     }
 
-    private static void Garrison(string __0, object __1, ref object __result) { if (here && !stopped) __result = Mix(__0, __1, false) ?? __result; }
+    // A harbour and the airfield that belongs to it have one garrison.
+    private static void BeforeUnits(object __instance, object __0)
+    {
+        place = null; if (!here || stopped || __0 == null) return;
+        try { place = (string)Dcm.BaseId.GetValue(portOf.Invoke(Dcm.DefinitionOf.GetValue(invasionsState.GetValue(__instance)), new[] { __0 }) ?? __0); } catch (Exception ex) { Stop(ex); }
+    }
+    private static void AfterUnits() => place = null;
+
+    private static void Garrison(string __0, object __1, ref object __result) { if (here && !stopped) __result = Mix(__0, __1, false, place) ?? __result; }
     private static void Landing(string __0, object __1, ref object __result) { if (here && !stopped) __result = Mix(__0, __1, true) ?? __result; }
 
     // A country of the land war without a battalion here fights with its side's first, as in DCM.
-    internal static object Mix(string nation, object side, bool landing)
+    internal static object Mix(string nation, object side, bool landing, string at = null)
     {
         try
         {
-            Battalion b = Battalion.Of(battalions, nation, landing);
-            if (b == null && side is IEnumerable<string> others) b = others.Select(n => Battalion.Of(battalions, n, landing)).FirstOrDefault(x => x != null);
-            if (b == null) return null;
-            if (mixes.TryGetValue(b, out object known)) return known;
-            return mixes[b] = Make(b);
+            var choice = Battalion.Choice(battalions, nation, landing, at).ToList();
+            if (choice.Count == 0 && side is IEnumerable<string> others) choice = others.Select(n => Battalion.Choice(battalions, n, landing, at).ToList()).FirstOrDefault(x => x.Count > 0) ?? choice;
+            return choice.Select(Built).FirstOrDefault(x => x != null);
         }
         catch (Exception ex) { Stop(ex); return null; }
     }
 
-    // The battalion a column of ours is made of: its nation's, else its side's first that the game has every vehicle of.
-    internal static Battalion Army(string nation, string side)
+    private static object Built(Battalion b) => mixes.TryGetValue(b, out object known) ? known : mixes[b] = Make(b);
+
+    // The battalion a column of ours is made of: its nation's at the base it comes from, else its side's first that the game has every vehicle of.
+    internal static Battalion Army(string nation, string side, string from)
     {
         if (!Running) return null;
         string[] first = side == GroundSim.Blue ? new[] { "US", "UK" } : new[] { "Russia", "China" };
-        return new[] { nation }.Concat(first).Select(n => Battalion.Of(battalions, n, false)).FirstOrDefault(b => b != null && Mix(b.Nation, null, false) != null);
+        return new[] { nation }.Concat(first).SelectMany(n => Battalion.Choice(battalions, n, false, from)).FirstOrDefault(b => Built(b) != null);
     }
 
     private static object Make(Battalion b)
@@ -106,7 +118,7 @@ internal static class WorldBattalions
         Type role = roles.FieldType.GetGenericArguments()[1];
         foreach (var (unit, what) in b.Units) if (!known.Contains(unit)) known[unit] = Enum.Parse(role, what);
         object mix = Activator.CreateInstance(mixType, true);
-        mixId.SetValue(mix, "mno." + b.Nation + (b.Landing ? ".landing" : "")); mixName.SetValue(mix, b.Name); mixFlag.SetValue(mix, b.Nation); mixSupport.SetValue(mix, b.Support.Unit);
+        mixId.SetValue(mix, "mno." + b.Nation + (b.Kind == "garrison" ? "" : "." + b.Kind.Replace(' ', '_'))); mixName.SetValue(mix, b.Name); mixFlag.SetValue(mix, b.Nation); mixSupport.SetValue(mix, b.Support.Unit);
         mixVehicles.SetValue(mix, b.Vehicles.Select(v => (v.Unit, v.Count)).ToArray());
         return mix;
     }

@@ -89,6 +89,7 @@ and Kh-35UE are left out).
     python3 integration/world-sandbox/own_aircraft.py --patches   # MNO's patches under our ids
 """
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -97,6 +98,8 @@ from own_aircraft_europe import EUROPE, F35A_BASE, F35A_LIVERY, LOADOUTS_EUROPE,
 
 ROOT = Path(__file__).resolve().parents[2]
 PACK = ROOT / "integration" / "world-sandbox" / "SEST_World_Campaign"
+# The pack's folder for paint MNO drew itself (world-sandbox/liveries).
+OWN_LIVERIES = "gco_liveries/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import own_airlifters  # noqa: E402
 import own_pacific  # noqa: E402
@@ -493,7 +496,7 @@ OWN_LOADOUTS.update(own_us_navy.OWN_LOADOUTS)
 OWN.update(own_royal_navy.OWN)
 OWN_ROUNDS.update(own_royal_navy.OWN_ROUNDS)
 
-# The plain C-17A of GCO's airlift.
+# The plain C-17A and the 777 freighter of GCO's airlift.
 OWN.update(own_airlifters.OWN)
 
 
@@ -528,6 +531,9 @@ def write(pack=PACK):
                 for p in (ROOT / "mods-source").glob(f"{mod}/aircraft/{a['base']}.ini")]:
             raise SystemExit(f"own_aircraft.py: neither the game nor a mod has aircraft/{a['base']}.ini any more")
         (out / f"{ours}.ini").write_text(unit_text(a), encoding="utf-8")
+        if a.get("livery", ("",))[0] == OWN_LIVERIES:
+            (pack / OWN_LIVERIES).mkdir(exist_ok=True)
+            shutil.copyfile(Path(__file__).resolve().parent / "liveries" / a["livery"][1], pack / OWN_LIVERIES / a["livery"][1])
         paint = "ResourcesLiveryFolder={}\nLiveryTexture={}\n".format(*a["livery"]) if "livery" in a else ""
         def body(q={}):
             return f"ServiceDate={q.get('since', a['since'])}\n{paint}Nation={q.get('nation', a['nation'])}\n"

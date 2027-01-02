@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / 'integration/world-sandbox'))
 import land_map  # noqa: E402
 
 # Nations forces.json leaves as the campaign has them; the African five are chosen in world-sandbox/africa_antarctica.py.
-KEPT = {'US', 'France', 'UK', 'NewZealand', 'Algeria', 'Kenya', 'Morocco', 'Nigeria', 'South_Africa'}
+KEPT = {'US', 'NewZealand', 'Algeria', 'Kenya', 'Morocco', 'Nigeria', 'South_Africa'}
 
 
 class LandWarfareTests(unittest.TestCase):

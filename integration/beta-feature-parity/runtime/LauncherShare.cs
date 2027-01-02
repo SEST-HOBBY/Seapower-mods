@@ -31,6 +31,12 @@ namespace Sest.RuntimeFixes;
 //    of the same ship that carries that kind of missile as built, and a sensor
 //    never guides a kind it does not serve as built.
 //
+// 5. The uplink. The game offers a missile that is steered by data link only on
+//    a ship with a sensor marked DatalinkGuidance. U.S. Navy 2027's destroyers
+//    fire SM-2 and SM-6 through an Aegis link without that mark, so their
+//    other cells were refused both. A ship whose author gave it such missiles,
+//    in a launcher with sensors, can guide them.
+//
 // Ships as their authors made them are untouched: nothing here acts on a ship
 // whose cells were not changed. Nothing is kept in a save. Every part fails
 // closed with one log line. LauncherShare=0 in [Runtime] leaves it out.
@@ -42,11 +48,14 @@ internal static class LauncherShare
     private static Dictionary<string, HashSet<string>> added = new Dictionary<string, HashSet<string>>();
     private static Dictionary<string, Dictionary<string, int>> list;
     private static readonly Dictionary<string, bool> fireControl = new Dictionary<string, bool>();
+    private static readonly Dictionary<string, bool> uplink = new Dictionary<string, bool>();
     private static FieldInfo cached, sop, fixedLoadout;
     private static bool stopped;
 
     internal static MethodInfo ListTarget() => Api.Method(typeof(UnitMetadataProvider), "BuildLauncherCompatibleAmmo", typeof(Dictionary<string, Dictionary<string, int>>));
     internal static MethodInfo PoolTarget() => Api.Method(typeof(MissionEditorStoresViewModel), "BuildLauncherPools", typeof(void));
+
+    internal static MethodInfo UplinkTarget() => Api.Method(typeof(UnitMetadataProvider), "UnitHasDatalinkGuidanceFcr", typeof(bool), typeof(IniHandler));
 
     // Every member of the game this holds on to; throws when one is gone.
     internal static void Bind(out MethodInfo campaign, out MethodInfo editor, out MethodInfo cells, out MethodInfo magazine, out MethodInfo guide)
@@ -79,6 +88,8 @@ internal static class LauncherShare
         catch (Exception ex) { Stop(ex); return; }
         try { Api.Hooks(PoolTarget(), typeof(LauncherShare), null, null, HarmonyId, null, nameof(OneIsEnough)); }
         catch (Exception ex) { Api.LogFailure("launcher share: a ship's only launcher of its kind stays fixed, as in the game", ex); }
+        try { Api.Postfix(UplinkTarget(), typeof(LauncherShare), nameof(AfterUplink), HarmonyId); }
+        catch (Exception ex) { Api.LogFailure("launcher share: missiles steered by data link are offered only where the game offers them", ex); }
     }
 
     private static FieldInfo Field(Type type, string name, Type expected)
@@ -107,6 +118,7 @@ internal static class LauncherShare
             lock (fireControl)
             {
                 fireControl.Clear();
+                uplink.Clear();
                 added = LauncherShareRules.Widen(__result, CellsOf(weapons), missile => data.TryGetValue(missile, out var simple) ? simple.DisplayedName : null);
                 list = __result;
             }
@@ -146,6 +158,22 @@ internal static class LauncherShare
             m => KindOf(m.StartsWith("DateBased_", StringComparison.Ordinal) ? Utils.ResolveDateBasedAmmo(ini, m) : m), kind);
         lock (fireControl) fireControl[key] = has;
         return has;
+    }
+
+    // The game's answer stands when it is yes.
+    internal static void AfterUplink(UnitMetadataProvider __instance, IniHandler __0, ref bool __result)
+    {
+        if (stopped || __result || __0 == null) return;
+        try
+        {
+            string key = __0.getFilePath() ?? "";
+            lock (fireControl) if (key.Length > 0 && uplink.TryGetValue(key, out bool known)) { __result = known; return; }
+            bool has = LauncherShareRules.HasFireControl(__0.getNamesOfAllSections(), (s, k) => __0.readValue(s, k, "", performLogging: false),
+                m => __instance.IsDatalinkMidcourseAmmo(m.StartsWith("DateBased_", StringComparison.Ordinal) ? Utils.ResolveDateBasedAmmo(__0, m) : m) ? "link" : null, "link");
+            lock (fireControl) uplink[key] = has;
+            __result = has;
+        }
+        catch (Exception ex) { Stop(ex); }
     }
 
     private static string KindOf(string missile) =>

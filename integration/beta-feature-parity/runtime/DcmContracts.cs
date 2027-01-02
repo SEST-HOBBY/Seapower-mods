@@ -123,7 +123,11 @@ internal static class DcmContracts
         ["the world moving on during a battle"] = new string[] { },
         ["missiles in flight after a battle"] = new string[] { },
         ["campaign missiles in battles"] = new string[] { },
+        ["medals in the GCO career"] = new string[] { },
+        ["GCO newspapers and memos"] = new string[] { },
         ["missiles dropped in pallets"] = new string[] { },
+        ["stealth aircraft in strikes"] = new string[] { },
+        ["wording of strike reports"] = new string[] { },
         ["weapons left aboard aircraft in battles"] = new string[] { },
         ["the GCO tutorial"] = new string[] { },
         ["world weather map"] = new string[] {
@@ -345,7 +349,31 @@ internal static class DcmContracts
             new Row("1.0.6"),
             new Row("1.0.7"),
         },
+        ["medals in the GCO career"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["GCO newspapers and memos"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
         ["missiles dropped in pallets"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["stealth aircraft in strikes"] = new Row[] {
+            new Row("1.0.4"),
+            new Row("1.0.5"),
+            new Row("1.0.6"),
+            new Row("1.0.7"),
+        },
+        ["wording of strike reports"] = new Row[] {
             new Row("1.0.4"),
             new Row("1.0.5"),
             new Row("1.0.6"),

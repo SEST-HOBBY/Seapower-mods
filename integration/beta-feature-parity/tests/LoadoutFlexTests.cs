@@ -53,7 +53,7 @@ static class LoadoutFlexTests
         {
             Shares(); SavedRules(); AirRules(); AirFiles(a[3]);
             rt = Assembly.LoadFrom(Path.GetFullPath(a[1])); dcm = Assembly.LoadFrom(Path.GetFullPath(a[2]));
-            Battle(); Editors();
+            Battle(); Deck(); Editors();
             Console.WriteLine("LoadoutFlexTests: " + checks + " checks passed");
             return 0;
         }
@@ -281,6 +281,36 @@ static class LoadoutFlexTests
         foreach (var t in new[] { "OwnAirLoads", "SavedLoadouts" }) Check(R(t) != null, t);
         Check(typeof(Utils).GetField("_loadoutCache", All)?.GetValue(null) is IDictionary, "the game's list of loadouts can be made anew");
         Check(typeof(VehicleTypeOnBoard).GetField("_loadouts", All) != null && typeof(SimpleObjectParameters).GetField("_loadouts", All)?.FieldType == typeof(Dictionary<string, Loadout>), "a deck's and an aircraft's loadouts");
+    }
+
+    // A loadout saved at a flight deck: the one on the screen is the one the deck finds when it launches.
+    static void Deck()
+    {
+        Type own = R("OwnAirLoads");
+        Loadout Made(string key) => new Loadout(key);
+        var list = new System.Collections.ObjectModel.ObservableCollection<Loadout> { Made("CAP"), Made("My_x"), Made("Strike") };
+        var again = Made("My_x");
+        Check(Call(own, "Into", list, "My_x", again) == again && list.Count == 3 && list[1] == again, "a changed loadout takes its old place, so waiting launches keep theirs");
+        var more = Made("My_y");
+        Check(Call(own, "Into", list, "My_y", more) == more && list[3] == more && Call(own, "Into", list, "My_z", null) == null && list.Count == 4, "a new one goes to the end");
+        foreach (var model in new[] { typeof(FlightDeckViewModel), typeof(FlightDeckEditorViewModel) })
+            Check(model.GetProperty("SelectedAircraftType", All)?.PropertyType == typeof(VehicleTypeOnBoard) && model.GetMethod("GetAvailableLoadouts", All, null, Type.EmptyTypes, null) != null, model.Name + " fills its list again");
+        var args = new object[] { new object(), "x", Activator.CreateInstance(R("OwnAirLoadsRules").GetNestedType("Load", All), true), null };
+        Check(!(bool)own.GetMethod("ShowOnDeck", All).Invoke(null, args) && args[3] == null, "another window is none of its business");
+        var text = typeof(LanguageResourceHandler).GetMethod("getText", All, null, new[] { typeof(string), typeof(string), typeof(bool), typeof(bool) }, null);
+        Check(text?.ReturnType == typeof(string), "the game's words for a deck's task");
+        var ask = new object[] { "LoadoutNames", "Strike", null };
+        Check((bool)own.GetMethod("BeforeText", All).Invoke(null, ask) && ask[2] == null, "the author's loadouts keep the game's name");
+        // A missile steered by data link (SM-2 and SM-6 of U.S. Navy 2027's Burke: 3606774881, usn_ddg_arleigh_flt1_051_2027).
+        Type share = R("LauncherShare");
+        Check(((MethodInfo)Call(share, "UplinkTarget")).ReturnType == typeof(bool), "the game's question about the uplink");
+        bool Steers(string sensors, string round)
+        {
+            var ship = new Dictionary<string, string> { ["WeaponSystem4/AssociatedSensors"] = sensors, ["WeaponSystem4/AssociatedMagazine"] = "WeaponMagazineVLS_1", ["WeaponMagazineVLS_1/NumberOfAmmunitionTypes"] = "1", ["WeaponMagazineVLS_1/Ammunition1"] = round };
+            return LauncherShareRules.HasFireControl(new[] { "WeaponSystem4", "WeaponMagazineVLS_1" }, (at, key) => ship.TryGetValue(at + "/" + key, out string v) ? v : "", m => m == "sm2" ? "link" : null, "link");
+        }
+        Check(Steers("SensorSystem14", "sm2"), "a ship built with such missiles can steer them from its other cells");
+        Check(!Steers("SensorSystem15", "tlam") && !Steers("", "sm2"), "one without them, or without a sensor for them, cannot");
     }
 
     // ---- 4

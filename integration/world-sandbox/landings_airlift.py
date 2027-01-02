@@ -143,10 +143,10 @@ NO_TROOPS = {
 }
 
 C17, C130, IL76 = "usaf_c-17a", "usmc_kc-130t", "wp_il-76md"
-CARGOLUX = "civ_b747_8f_cargolux"
+CARGOLUX, KALITTA = "civ_b747_8f_cargolux", "civ_b777_300ersf_kalitta"
 # The nation's transports, first the military type. Not in the collection, so not
 # here: the C-5M, Japan's C-2 (only its jammer, the EC-2), the KC-390, the An-124
-# NATO charters, the 777F, and a C-17 in any paint but the US Air Force's.
+# NATO charters, and a C-17 in any paint but the US Air Force's.
 FLEETS = {
     # The eight air forces with C-17s (Boeing, "C-17 Globemaster III"): US, UK,
     # Australia, Canada, India, Qatar, the Emirates, Kuwait. Kuwait has two and
@@ -155,7 +155,7 @@ FLEETS = {
     # Poland and Sweden. Own-built by own_aircraft.py: the collection's two C-17As
     # are missile carriers, and DCM takes a whole transport type into the airlift.
     # Atlas Air flies for the US Civil Reserve Air Fleet.
-    "US": (C17, "civ_b747_8f_atlas_air"),
+    "US": (C17, "civ_b747_8f_atlas_air", KALITTA),
     "UK": (C17, "uk_a400m_airdroop-para"),
     **{n: (C17, C130) for n in ("Australia", "Canada", "India", "Qatar", "UAE")},
     **{n: (C130, C17) for n in ("Kuwait", "Netherlands", "Norway", "Poland", "Sweden")},
@@ -199,6 +199,7 @@ LOADS = {
     "plaaf_y-20a": (50, "66"),
     IL76: (36, "48"), "ir_il-76md": (36, "48"), "civ_il-76td": (36, "50, taken as the MD"),
     "civ_b747_8f_atlas_air": (100, "132.6"), CARGOLUX: (100, "132.6"),
+    KALITTA: (76, "101.6"),
     "civ_b747_8i_lufthansa": (38, "76.1"), "civ_b747_8i_korean_air": (38, "76.1"),
     "civ_b747_400_air_china": (35, "about 70"), "civ_b747_400_china_airlines": (35, "about 70"),
     "civ_b777_300er_ana": (35, "about 70"), "civ_b777_300er_singapore": (35, "about 70"),

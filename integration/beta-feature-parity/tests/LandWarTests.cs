@@ -164,6 +164,9 @@ static class LandWarTests
             Same(((string[])Rule("Embark", "US", lon))[0], first);
         Check(Rule("Embark", "UK", 22.0) == null, "only the US ships from a table");
 
+        foreach (var (nation, front, may) in new[] { ("South_Korea", "baltic", false), ("South_Korea", "front01", true), ("Japan", "front01", false), ("Poland", "karelia", true), ("Poland", "taiwan", false), ("US", "baltic", true), ("Russia", "hokkaido", true), ("South_Korea", "some_new_front", true) })
+            Check((bool)Rule("Serves", nation, front) == may, nation + " on " + front);
+
         object air = New(R("LandWarRules").GetNestedType("Front", All));
         Set(air, "AirOrder", true); Set(air, "Aircraft", 9); Set(air, "AirUntil", Rule("AirEnd", open, open.AddDays(3)));
         string Told() => ((IEnumerable<string>)Rule("Fleet", air)).Single(l => l.Contains("ir support"));
@@ -268,6 +271,12 @@ static class LandWarTests
             Same(Port(Raised(side)), "usp_kitsap_bremerton_psns");
         }
         else Check((string)Get(d, "CellId") != null, "a Russian division starts at home");
+        // An army with a front of its own is not shipped round the world (Jinhae to Gdynia, 2 Jan 2027).
+        string local = side == "blue" ? "South_Korea" : "North_Korea";
+        Want(local, "infantry", front);
+        d = Raised(side);
+        Check((string)Get(d, "Nation") != local || Port(d) == null, local + " does not sail to the Baltic");
+        Check(Get(Wish, "Unsent") != null, "the page says why");
 
         // The enemy, a front without fighting, no wish and a Career: DCM's own turn.
         Want(nation, "armour", front);

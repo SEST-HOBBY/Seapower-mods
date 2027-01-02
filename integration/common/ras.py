@@ -570,7 +570,7 @@ _ESSM = ["usn_rim-162a", "usn_rim_162a", "usn_rim-7m"]
 CLONES = {
     "usn_taoe_supply": {
         "donor": ("vanilla", "usn_aoe_sacramento"),
-        "class_name": "Supply-class T-AOE (stand-in)",
+        "class_name": "Supply-class T-AOE",
         "hull_code": "T-AOE", "bloc": BLUE,
         "short": "Supply",
         "nation": "US", "flag": "flag_us",
@@ -604,7 +604,7 @@ CLONES = {
     },
     "usn_take_lewis_clark": {
         "donor": ("vanilla", "usn_ae_kilauea"),
-        "class_name": "Lewis and Clark-class T-AKE (stand-in)",
+        "class_name": "Lewis and Clark-class T-AKE",
         "hull_code": "T-AKE", "bloc": BLUE,
         "short": "Lewis and Clark",
         "nation": "US", "flag": "flag_us",
@@ -635,7 +635,7 @@ CLONES = {
     },
     "usn_tao_kaiser": {
         "donor": ("3630495619", "ae_ao_teide"),
-        "class_name": "Henry J. Kaiser-class T-AO (stand-in)",
+        "class_name": "Henry J. Kaiser-class T-AO",
         "hull_code": "T-AO", "bloc": BLUE,
         "short": "Kaiser",
         "nation": "US", "flag": "flag_us",
@@ -665,7 +665,7 @@ CLONES = {
     },
     "jmsdf_aoe_mashuu": {
         "donor": ("vanilla", "usn_aoe_sacramento"),
-        "class_name": "Mashuu-class AOE (stand-in)",
+        "class_name": "Mashuu-class AOE",
         "hull_code": "AOE", "bloc": BLUE,
         "short": "Mashuu",
         "nation": "Japan", "flag": "flag_civ_japan",
@@ -694,7 +694,7 @@ CLONES = {
     },
     "rn_aor_tide": {
         "donor": ("vanilla", "usn_aoe_sacramento"),
-        "class_name": "Tide-class AOR (stand-in)",
+        "class_name": "Tide-class AOR",
         "hull_code": "AOR", "bloc": BLUE,
         "short": "Tide",
         "nation": "UK", "flag": "flag_rn",
@@ -732,7 +732,7 @@ CLONES = {
     },
     "plan_aor_type901": {
         "donor": ("vanilla", "usn_aoe_sacramento"),
-        "class_name": "Type 901 Fuyu-class AOE (stand-in)",
+        "class_name": "Type 901 Fuyu-class AOE",
         "hull_code": "AOE", "bloc": RED,
         "short": "Fuyu",
         "nation": "China", "flag": "flag_plan",
@@ -803,7 +803,7 @@ CLONES = {
     # replenishment hulls that need an escort.
     "plan_aor_type903a": {
         "donor": ("vanilla", "wp_vt_boris_chilikin"),
-        "class_name": "Type 903A Fuchi-class AOR (stand-in)",
+        "class_name": "Type 903A Fuchi-class AOR",
         "hull_code": "AOR", "bloc": RED,
         "short": "Fuchi",
         "nation": "China", "flag": "flag_plan",
@@ -837,7 +837,7 @@ CLONES = {
     },
     "rfn_aor_pashin": {
         "donor": ("vanilla", "wp_vt_kazbek"),
-        "class_name": "Project 23130 Akademik Pashin (stand-in)",
+        "class_name": "Project 23130 Akademik Pashin",
         "hull_code": "VT", "bloc": RED,
         "short": "Pashin",
         # Russia, not Soviet (11 Nov 2026, the owner's "russia is russia

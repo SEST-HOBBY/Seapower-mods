@@ -222,7 +222,10 @@ HOME_BASES = [
 
     # --- red nations added ---------------------------------------------------------
     naval("Iran", "home_irn_bandar_abbas", "Bandar Abbas Naval Base", 27.14, 56.21, [
-        ("ir_ffg_alvand_95", 2), ("ir_ptg_combattante_II", 2), ("ir_ptg_peykaap_3", 4),
+        # No Alvand-class frigate: Alvand and Sabalan were sunk in March 2026 and Alborz was
+        # destroyed in dry dock (en.wikipedia.org/wiki/Alvand-class_frigate: "All the
+        # remaining vessels were sunk during the 2026 Iran war"; looked up 2 Jan 2027).
+        ("ir_ptg_combattante_II", 2), ("ir_ptg_peykaap_3", 4), ("irgcn_ptg_ashura", 4),
         ("wp_ss_kilo", 3)]),   # Iran's three Tareq-class Kilos; Soviet-colour stand-ins
     air("Iran", "home_irn_isfahan", "Isfahan (8th Tactical Air Base)", 32.751, 51.861, 260, [
         ("iriaf_f-14a", 8)]),
@@ -287,7 +290,7 @@ HOME_BASES = [
     naval("Iran", "home_irn_bushehr_naval", "Bushehr Naval Base", 28.98, 50.82, [
         ("ir_ptg_combattante_II", 2), ("ir_ptg_peykaap_2", 4)], yard=False, depot=False),
     naval("Iran", "home_irn_jask", "Jask Naval Base", 25.64, 57.77, [
-        ("ir_ffg_alvand", 1), ("ir_ptg_peykaap_3", 4)], yard=False, depot=False),
+        ("ir_ptg_peykaap_2", 2), ("ir_ptg_peykaap_3", 4)], yard=False, depot=False),
     # North Korea's navy is Romeo submarines and Osa-type boats; the collection
     # has them only in Chinese colours, so these hulls are stand-ins.
     naval("North_Korea", "home_prk_nampo", "Nampo (West Sea Fleet)", 38.72, 125.38, [

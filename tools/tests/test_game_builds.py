@@ -143,6 +143,8 @@ class GameBuilds(unittest.TestCase):
         for f in sorted((ROOT / "integration/beta-feature-parity/runtime").glob("*.cs")):
             code = "\n".join(line.split("//")[0] for line in f.read_text(encoding="utf-8").splitlines())
             asked |= set(re.findall(r'DcmAttach\.Refusal\(a, "([^"]+)"\)', code))
+            if "DcmAttach.Refusal(a, Feature)" in code:
+                asked |= set(re.findall(r'const string Feature = "([^"]+)"', code))
             if f.name not in ("DcmFit.cs", "DcmImages.cs"):
                 self.assertNotIn("DcmImages.Refusal(", code, f.name)
         self.assertEqual(asked, set(features))

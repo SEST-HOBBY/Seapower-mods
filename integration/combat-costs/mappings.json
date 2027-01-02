@@ -3303,6 +3303,30 @@
       ]
     },
     {
+      "target": "civ_b777_300ersf_kalitta",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 2 Jan 2027)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
       "target": "civ_b777_300er_cathay",
       "category": "Aircraft",
       "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)",

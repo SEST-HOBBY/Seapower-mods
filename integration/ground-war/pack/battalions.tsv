@@ -1,68 +1,100 @@
 mno-ground-battalions/1
 Algeria	garrison	Algerian Army battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72b-1989:Tank,1*wp_spaa_sa-19:AntiAir	wp_spa_2s3:Artillery
+Algeria	garrison 2	Algerian mechanised battalion	2*wp_apc_BTR60PB:Carrier,1*wp_mbt_t-72b-1989:Tank,1*wp_spaa_zsu-23-4m4:AntiAir	wp_spa_2s3:Artillery
 Australia	garrison	Australian Army battalion	2*usa_apc_m113:Carrier,1*usa_mbt_m1a1hc:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
 Belarus	garrison	Belarusian Army battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72b-1989:Tank,1*wp_sa-13_launcher:AntiAir	wp_spa_2s3:Artillery
-Belgium	garrison	Belgian Army battalion	2*fr_apc_griffon:Carrier,1*fr_afv_jaguar:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
+Belarus	garrison 2	Belarusian battalion with Tor	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72b-1989:Tank,1*wp_9k332:AntiAir	wp_spa_2s3:Artillery
+Belgium	garrison	Belgian Army battalion	2*fr_apc_griffon:Carrier,1*fr_afv_jaguar:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
+Belgium	garrison 2	Belgian light battalion	2*fr_apc_serval:Carrier,1*fr_afv_jaguar:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
 Brazil	garrison	Brazilian Army battalion	2*usa_apc_m113:Carrier,1*adf_mbt_leopard1:Tank,1*brd_spaa_gepard1a2:AntiAir	usa_spa_m109a2:Artillery
 Brazil	landing	Brazilian Marine battalion	2*usa_apc_aav7:Carrier,1*rn_lt_scorpion:LightTank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
 Canada	garrison	Canadian Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 Chile	garrison	Chilean Army battalion	2*brd_ifv_marder_1a3:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 China	garrison	PLA Army battalion	2*pla_ifv_zbd-04a:AntiTank,1*pla_mbt_ztz-99a:Tank,1*pla_spaa_pgz-09:AntiAir	pla_spa_plz-83:Artillery
+China	garrison 2	PLA combined arms battalion	2*pla_ifv_zbd-04a:AntiTank,1*pla_mbt_ztz-96:Tank,1*pla_hq-17a:AntiAir	pla_spa_plz-83:Artillery
+China	garrison 3	PLA coastal defence battalion	1*pla_ifv_zbd-04a:AntiTank,1*pla_mbt_ztz-99a:Tank,1*pla_td_hj-10_zbd-04a:AntiTank,1*pla_spaa_pgz-04a:AntiAir	pla_spa_plz-83:Artillery
 China	landing	PLA Navy Marine battalion	2*pla_ifv_zbd-04a:AntiTank,1*pla_td_ztl-11:LightTank,1*pla_spaa_pgz-09:AntiAir	pla_spa_plz-83:Artillery
-Denmark	garrison	Danish Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Denmark	garrison	Danish Army battalion	2*swe_strf9040c:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	fr_spc_caesar:Artillery
 Egypt	garrison	Egyptian Army battalion	2*usa_apc_m113:Carrier,1*usa_mbt_m1a1hc:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
-Estonia	garrison	Estonian Army battalion	3*usa_ifv_bradley:AntiTank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
+Egypt	garrison 2	Egyptian mechanised battalion	2*usa_apc_m113:Carrier,1*usa_mbt_m60:Tank,1*wp_9k331:AntiAir	kr_k9:Artillery
+Estonia	garrison	Estonian Army battalion	3*swe_strf9040c:AntiTank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
+Estonia	garrison 2	Estonian reserve battalion	3*swe_strf9040c:AntiTank,1*usa_spaa_hmmwv_avenger:AntiAir	fr_spc_caesar:Artillery
 Finland	garrison	Finnish Army battalion	2*wp_ifv_bmp-2:AntiTank,1*brd_mbt_leo2a4:Tank,1*swe_spaa_ito_90m:AntiAir	kr_k9:Artillery
-France	garrison	French Army battalion	2*fr_ifv_vbci:AntiTank,1*fr_mbt_leclerc:Tank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
-France	landing	French Marine Troops battalion	2*fr_apc_griffon:Carrier,1*fr_afv_jaguar:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
-Germany	garrison	German Army battalion	2*brd_ifv_marder_1a3:AntiTank,1*brd_mbt_leo2a4:Tank,1*brd_spaa_gepard1a2:AntiAir	usa_spa_m109a2:Artillery
-Greece	garrison	Hellenic Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Finland	garrison 2	Finnish armoured battalion	2*swe_strf9040c:AntiTank,1*brd_mbt_leo2a4:Tank,1*fin_ito2005:AntiAir	kr_k9:Artillery
+France	garrison	French Army battalion	2*fr_ifv_vbci:AntiTank,1*fr_mbt_leclerc:Tank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
+France	garrison 2	French light armoured battalion	2*fr_apc_vab_ultima:Carrier,1*fr_arv_amx10:LightTank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
+France	garrison 3	French light infantry battalion	2*fr_apc_serval:Carrier,1*fr_vbl_milan:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
+France	landing	French Marine Troops battalion	2*fr_apc_griffon:Carrier,1*fr_afv_jaguar:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
+Germany	garrison	German Army battalion	2*brd_ifv_marder_1a3:AntiTank,1*brd_mbt_leo2a4:Tank,1*brd_spaa_gepard1a2:AntiAir	de_pzh2000:Artillery
+Greece	garrison	Hellenic Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	de_pzh2000:Artillery
+Greece	garrison 2	Hellenic Army island battalion	2*usa_apc_m113:Carrier,1*adf_mbt_leopard1:Tank,1*wp_9k331:AntiAir	usa_spa_m109a2:Artillery
 India	garrison	Indian Army battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72m1:Tank,1*wp_spaa_sa-19:AntiAir	kr_k9:Artillery
-Indonesia	garrison	Indonesian Army battalion	2*brd_ifv_marder_1a3:AntiTank,1*brd_mbt_leo2a4:Tank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
+India	garrison 2	Indian armoured battalion	1*wp_ifv_bmp-2:AntiTank,2*wp_mbt_t-72m1:Tank,1*wp_spaa_zsu-23-4m4:AntiAir	kr_k9:Artillery
+Indonesia	garrison	Indonesian Army battalion	2*brd_ifv_marder_1a3:AntiTank,1*brd_mbt_leo2a4:Tank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
+Indonesia	garrison 2	Indonesian light battalion	2*fr_apc_vab_recon:Carrier,1*rn_lt_scorpion:LightTank,1*ei_aaa_sidam_mistral:AntiAir	fr_spc_caesar:Artillery
 Indonesia	landing	Indonesian Marine battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_lt_pt-76:LightTank,1*wp_aaa_ural_zu-23:AntiAir	wp_mlrs_bm-21:Artillery
 Iran	garrison	Iranian battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72m1:Tank,1*wp_spaa_zsu-23-4:AntiAir	wp_mlrs_bm-21:Artillery
-Israel	garrison	Israeli Army battalion	2*usa_apc_m113:Carrier,1*usa_mbt_abrams:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
-Italy	garrison	Italian Army battalion	2*usa_ifv_bradley:AntiTank,1*usa_mbt_abrams:Tank,1*it_spaa_sidam_25:AntiAir	usa_spa_m109a2:Artillery
-Italy	landing	San Marco battalion	3*usa_apc_aav7:Carrier,1*it_spaa_sidam_25:AntiAir	usa_spa_m109a2:Artillery
-Japan	garrison	JGSDF battalion	2*jsdf_apc_type73:Carrier,1*jsdf_mbt_type74:Tank,1*brd_spaa_gepard1a2:AntiAir	usa_spa_m109a2:Artillery
-Japan	landing	JGSDF amphibious battalion	3*usa_apc_aav7:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Iran	garrison 2	Iranian armoured battalion	2*wp_ifv_bmp-2:AntiTank,1*rn_mbt_chieftain:Tank,1*wp_9k331:AntiAir	wp_d-20:Artillery
+Israel	garrison	Israeli Army battalion	2*usa_apc_m113:Carrier,1*usa_mbt_abrams:Tank,1*idf_aaa_machbet:AntiAir	usa_spa_m109a2:Artillery
+Italy	garrison	Italian Army battalion	2*usa_ifv_bradley:AntiTank,1*usa_mbt_abrams:Tank,1*it_spaa_sidam_25:AntiAir	de_pzh2000:Artillery
+Italy	landing	San Marco battalion	3*usa_apc_aav7:Carrier,1*it_spaa_sidam_25:AntiAir	de_pzh2000:Artillery
+Japan	garrison	JGSDF battalion	2*jp_type96_705:Carrier,1*jp_type10_705:Tank,1*brd_spaa_gepard1a2:AntiAir	jp_type99_705:Artillery
+Japan	garrison 2	JGSDF rapid deployment battalion	1*jp_type25rec_705:AntiTank,1*jp_type96_705:Carrier,1*jp_type16_705:LightTank,1*usa_spaa_hmmwv_avenger:AntiAir	jp_type99_705:Artillery
+Japan	garrison 3	JGSDF armoured battalion	1*jp_type87_705:AntiTank,1*jsdf_apc_type73:Carrier,1*jp_type90_705:Tank,1*brd_spaa_gepard1a2:AntiAir	jp_type99_705:Artillery
+Japan	landing	JGSDF amphibious battalion	3*usa_apc_aav7:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	usa_m1064a3_705:Artillery
 Kenya	garrison	Kenya Army battalion	2*usa_apc_m113:Carrier,1*rn_mbt_mk13:Tank,1*usa_aaa_vulcan:AntiAir	usa_spa_m109a2:Artillery
 Kuwait	garrison	Kuwait Army battalion	2*uk_ifv_fv510:AntiTank,1*usa_mbt_abrams:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 Latvia	garrison	Latvian Army battalion	3*usa_apc_m113:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
-Lithuania	garrison	Lithuanian Army battalion	3*usa_apc_m113:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Lithuania	garrison	Lithuanian Army battalion	3*usa_apc_m113:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	de_pzh2000:Artillery
 Morocco	garrison	Royal Moroccan Army battalion	2*usa_apc_m113:Carrier,1*usa_mbt_m1a1hc:Tank,1*usa_aaa_vulcan:AntiAir	usa_spa_m109a2:Artillery
-Netherlands	garrison	Netherlands Army battalion	2*usa_ifv_bradley:AntiTank,1*brd_mbt_leo2a4:Tank,1*brd_spaa_gepard1a2:AntiAir	usa_spa_m109a2:Artillery
-Netherlands	landing	Netherlands Marine battalion	3*usa_apc_m113:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Morocco	garrison 2	Royal Moroccan desert battalion	2*fr_apc_vab_recon:Carrier,1*fr_arv_amx10:LightTank,1*usa_aaa_vulcan:AntiAir	fr_spc_caesar:Artillery
+Netherlands	garrison	Netherlands Army battalion	2*swe_strf9040c:AntiTank,1*brd_mbt_leo2a4:Tank,1*brd_spaa_gepard1a2:AntiAir	de_pzh2000:Artillery
+Netherlands	landing	Netherlands Marine battalion	3*usa_apc_m113:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	de_pzh2000:Artillery
 NewZealand	garrison	New Zealand Army battalion	3*usa_apc_m113:Carrier,1*usa_car_hmmwv_tow:AntiTank	usa_spa_m109a2:Artillery
 Nigeria	garrison	Nigerian Army battalion	2*wp_apc_BTR70:Carrier,1*pla_mbt_ztz-96:Tank,1*wp_spaa_zsu-23-4:AntiAir	wp_mlrs_bm-21:Artillery
 North_Korea	garrison	KPA battalion	2*pla_apc_type63:Carrier,1*wp_mbt_t-55:Tank,1*wp_aaa_ural_zu-23:AntiAir	wp_mlrs_bm-21:Artillery
+North_Korea	garrison 2	KPA motorised battalion	2*wp_apc_BTR60PB:Carrier,1*wp_mbt_t-55:Tank,1*wp_aaa_ural_zu-23:AntiAir	wp_d-20:Artillery
 North_Korea	landing	KPA amphibious battalion	2*wp_lt_pt-85:LightTank,1*pla_apc_type63:Carrier,1*wp_aaa_ural_zu-23:AntiAir	wp_mlrs_bm-21:Artillery
-Norway	garrison	Norwegian Army battalion	2*usa_ifv_bradley:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
+Norway	garrison	Norwegian Army battalion	2*swe_strf9040c:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
 Pakistan	garrison	Pakistan Army battalion	2*usa_apc_m113:Carrier,1*pla_mbt_ztz-96:Tank,1*pla_aaa_type65:AntiAir	usa_spa_m109a2:Artillery
 Philippines	garrison	Philippine Army battalion	2*usa_apc_m113:Carrier,1*rn_lt_scorpion:LightTank,1*usa_aaa_vulcan:AntiAir	usa_spa_m109a2:Artillery
 Philippines	landing	Philippine Marine battalion	3*usa_apc_aav7:Carrier,1*usa_car_hmmwv_tow:AntiTank	usa_spa_m109a2:Artillery
 Poland	garrison	Polish Army battalion	2*wp_ifv_bmp-1:AntiTank,1*ko_mbt_k2:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
-Qatar	garrison	Qatari Army battalion	2*usa_ifv_bradley:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Poland	garrison 2	Polish Army reserve battalion	2*wp_ifv_bmp-1:AntiTank,1*usa_mbt_abrams:Tank,1*wp_spaa_zsu-23-4:AntiAir	wp_mlrs_bm-21:Artillery
+Qatar	garrison	Qatari Army battalion	2*usa_ifv_bradley:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	de_pzh2000:Artillery
+Qatar	garrison 2	Qatari light armoured battalion	2*fr_apc_vab_recon:Carrier,1*fr_arv_amx10:LightTank,1*usa_spaa_hmmwv_avenger:AntiAir	de_pzh2000:Artillery
 RoC	garrison	ROC Army battalion	2*roc_ifv_cm34:AntiTank,1*roc_mbt_m1a2t:Tank,1*roc_car_tc1l:AntiAir	roc_spa_m109:Artillery
+RoC	garrison 2	ROC Army armoured battalion	2*roc_apc_cm32:Carrier,1*roc_mbt_cm11:Tank,1*roc_sam_mim72:AntiAir	roc_spa_m110a2:Artillery
+RoC	garrison 3	ROC Army outer islands battalion	1*roc_apc_m113:Carrier,1*roc_mbt_m60a3:Tank,1*roc_apc_cm25:AntiTank,1*roc_car_tc1l_dyna:AntiAir	roc_mlrs_kf6:Artillery
 RoC	landing	ROC Marine battalion	2*roc_apc_aav7:Carrier,1*roc_mbt_m60a3:Tank,1*roc_car_hmmwv_tow:AntiTank	roc_spa_m109:Artillery
-Russia	garrison	Russian motor rifle battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72b-1989:Tank,1*ru_spaa_mt-lb_sosna:AntiAir	wp_spa_2s3:Artillery
+Russia	garrison	Russian motor rifle battalion	2*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72b-1989:Tank,1*ru_spaa_mt-lb_sosna:AntiAir	wp_2s19:Artillery
+Russia	garrison 2	Russian motor rifle battalion with Tor	2*wp_apc_BTR70:Carrier,1*wp_mbt_t-72b-1989:Tank,1*wp_9k332:AntiAir	wp_2s43:Artillery
+Russia	garrison 3	Russian coastal troops battalion	1*wp_ifv_bmp-2:AntiTank,1*wp_mbt_t-72b-1989:Tank,1*wp_td_9p149:AntiTank,1*wp_spaa_sa-19a:AntiAir	wp_spa_2s3:Artillery
 Russia	landing	Russian naval infantry battalion	2*wp_apc_BTR70:Carrier,1*wp_mbt_t-72b-1989:Tank,1*ru_spaa_mt-lb_sosna:AntiAir	wp_spa_2s3:Artillery
 Saudi	garrison	Royal Saudi Land Forces battalion	2*usa_ifv_bradley:AntiTank,1*usa_mbt_abrams:Tank,1*usa_aaa_vulcan:AntiAir	usa_spa_m109a2:Artillery
+Saudi	garrison 2	Saudi National Guard battalion	2*fr_apc_vab_ultima:Carrier,1*usa_mbt_abrams:Tank,1*usa_aaa_vulcan:AntiAir	fr_spc_caesar:Artillery
 Singapore	garrison	Singapore Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 South_Africa	garrison	South African Army battalion	2*fr_ifv_vbci:AntiTank,1*rn_mbt_mk13:Tank,1*nato_aaa_gdf:AntiAir	usa_spa_m109a2:Artillery
 South_Korea	garrison	ROK Army battalion	2*skr_k21_705:AntiTank,1*skr_k2_705:Tank,1*skr_chunma_705:AntiAir	kr_k9:Artillery
+South_Korea	garrison 2	ROK Army reserve battalion	2*skr_k200_705:Carrier,1*skr_k1_705:Tank,1*usa_aaa_vulcan:AntiAir	skr_k136_705:Artillery
 South_Korea	landing	ROK Marine battalion	2*usa_apc_aav7:Carrier,1*skr_k1_705:Tank,1*usa_aaa_vulcan:AntiAir	kr_k9:Artillery
 Spain	garrison	Spanish Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
 Spain	landing	Spanish Marine battalion	2*usa_apc_aav7:Carrier,1*usa_car_hmmwv_tow:AntiTank,1*ei_aaa_sidam_mistral:AntiAir	usa_spa_m109a2:Artillery
-Sweden	garrison	Swedish Army battalion	2*usa_ifv_bradley:AntiTank,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+Sweden	garrison	Swedish Army battalion	2*swe_strf9040c:AntiTank,1*brd_mbt_leo2a4:Tank,1*swe_lvkv90c:AntiAir	fr_spc_caesar:Artillery
+Sweden	garrison 2	Swedish mechanised battalion	2*swe_strf9040b:AntiTank,1*brd_mbt_leo2a4:Tank,1*swe_lvrb98:AntiAir	fr_spc_caesar:Artillery
 Thailand	garrison	Royal Thai Army battalion	2*usa_apc_m113:Carrier,1*usa_mbt_m60:Tank,1*usa_aaa_vulcan:AntiAir	usa_spa_m109a2:Artillery
+Thailand	garrison 2	Royal Thai Army light armoured battalion	2*usa_apc_m113:Carrier,1*rn_lt_scorpion:LightTank,1*usa_aaa_vulcan:AntiAir	fr_spc_caesar:Artillery
 Thailand	landing	Royal Thai Marine battalion	2*usa_apc_aav7:Carrier,1*usa_car_hmmwv_tow:AntiTank,1*usa_aaa_vulcan:AntiAir	usa_spa_m109a2:Artillery
 Turkey	garrison	Turkish Army battalion	2*usa_apc_m113:Carrier,1*brd_mbt_leo2a4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
+Turkey	garrison 2	Turkish Army mechanised battalion	2*usa_apc_m113:Carrier,1*usa_mbt_m60:Tank,1*brd_spaa_gepard1a2:AntiAir	kr_k9:Artillery
 Turkey	landing	Turkish amphibious battalion	2*usa_apc_aav7:Carrier,1*usa_mbt_m60:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	kr_k9:Artillery
 UAE	garrison	UAE Land Forces battalion	2*wp_ifv_bmp-2:AntiTank,1*fr_mbt_leclerc:Tank,1*wp_spaa_sa-19:AntiAir	usa_spa_m109a2:Artillery
-UK	garrison	British Army battalion	2*uk_ifv_fv510:AntiTank,1*uk_mbt_fv4030_4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+UK	garrison	British Army battalion	2*uk_ifv_fv510:AntiTank,1*uk_mbt_fv4030_4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	fr_spc_caesar:Artillery
+UK	garrison 2	British Army reserve battalion	1*uk_ifv_fv510:AntiTank,1*uk_ifv_fv510ua:AntiTank,1*uk_mbt_fv4030_4:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 UK	landing	Royal Marines commando	3*usa_apc_m113:Carrier,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 US	garrison	US Army battalion	2*usa_ifv_bradley:AntiTank,1*usa_mbt_abrams:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
+US	garrison 2	US Army heavy battalion	1*usa_ifv_bradley:AntiTank,2*usa_mbt_abrams:Tank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_m1064a3_705:Artillery
 US	landing	US Marine battalion	2*usa_apc_aav7:Carrier,1*usa_car_hmmwv_tow:AntiTank,1*usa_spaa_hmmwv_avenger:AntiAir	usa_spa_m109a2:Artillery
 Vietnam	garrison	Vietnamese Army battalion	2*wp_ifv_bmp-1:AntiTank,1*wp_mbt_t-55:Tank,1*wp_spaa_zsu-23-4:AntiAir	wp_mlrs_bm-21:Artillery
+Vietnam	garrison 2	Vietnamese motorised battalion	2*wp_apc_BTR60PB:Carrier,1*wp_mbt_t-55:Tank,1*wp_spaa_zsu-23-4:AntiAir	wp_d-20:Artillery
 Vietnam	landing	Vietnamese naval infantry battalion	2*wp_apc_BTR60PB:Carrier,1*wp_lt_pt-76:LightTank,1*wp_spaa_zsu-23-4:AntiAir	wp_mlrs_bm-21:Artillery

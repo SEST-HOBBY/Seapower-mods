@@ -40,10 +40,10 @@ internal static class SavedLoadouts
 <DockPanel><TextBlock Text='Saved loadouts' FontSize='12' Width='96' VerticalAlignment='Center'/>
 <Button x:Name='Delete' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Delete'/>
 <Button x:Name='Load' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Load' ToolTip='Put the chosen loadout aboard'/>
-<ComboBox x:Name='Sets' Height='22' FontSize='12'/></DockPanel>
+<ComboBox x:Name='Sets' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
 <DockPanel Margin='0,3,0,0'><TextBlock Text='Save this as' FontSize='12' Width='96' VerticalAlignment='Center'/>
 <Button x:Name='Save' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Save' ToolTip='Keep what is aboard now, for this ship and ships with the same launchers, in every mode'/>
-<TextBox x:Name='Name' Height='22' MaxLength='40' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
+<TextBox x:Name='Name' Height='28' Padding='6,2' MaxLength='40' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
 <TextBlock x:Name='Status' Margin='0,3,0,0' FontSize='11' TextWrapping='Wrap' Opacity='0.85' Visibility='Collapsed'/></StackPanel>";
 
     internal static void Start()
@@ -234,6 +234,7 @@ internal static class SavedLoadouts
         {
             this.groups = groups;
             sets = ToolUi.Find<ComboBox>(Root, "Sets"); name = ToolUi.Find<TextBox>(Root, "Name"); status = ToolUi.Find<TextBlock>(Root, "Status"); delete = ToolUi.Find<Button>(Root, "Delete");
+            ToolUi.Typing(name);
             Click(ToolUi.Find<Button>(Root, "Load"), Load);
             Click(ToolUi.Find<Button>(Root, "Save"), Save);
             Click(delete, Delete);
