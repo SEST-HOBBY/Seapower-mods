@@ -1385,6 +1385,30 @@
    "what": "oil terminal",
    "lat": 10.3508,
    "lon": 107.07
+  },
+  {
+   "name": "Brega oil terminal and refinery",
+   "article": "Brega",
+   "nation": "~LBY Libya",
+   "what": "oil terminal and refinery",
+   "lat": 30.435,
+   "lon": 19.6669
+  },
+  {
+   "name": "Ras Lanuf oil terminal and refinery",
+   "article": "Ras Lanuf",
+   "nation": "~LBY Libya",
+   "what": "oil terminal and refinery",
+   "lat": 30.5867,
+   "lon": 18.4119
+  },
+  {
+   "name": "Zuwetina oil terminal",
+   "article": "Zuwetina",
+   "nation": "~LBY Libya",
+   "what": "oil terminal",
+   "lat": 30.9522,
+   "lon": 20.1203
   }
  ]
 }

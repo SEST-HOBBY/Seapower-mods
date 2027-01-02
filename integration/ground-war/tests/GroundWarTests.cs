@@ -58,7 +58,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); gates = Gate.Read(File.ReadAllText(Path.Combine(pack, "gates.tsv"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -297,6 +297,27 @@ internal static class GroundWarTests
         var look = t.Look(berlin, near, "blue", GroundWar.Road, 1, 0, 0, Start); Check(look.No == null && v.War.Entered.Count == 0, "and by road over the border: " + berlin.Name + " to " + near.Name + ": " + look.No); Console.WriteLine("  " + berlin.Name + " to " + near.Name + ", " + look.Km.ToString("0") + " km");
         // Left to themselves the commanders go into no such country.
         var c = Sim(out var x, "calm", 3, 3); c.Step(Start); for (int d = 1; d <= 20; d++) c.Step(Start.AddDays(d)); Check(x.War.Made > 3 && x.Went.Count == 0, "the commanders leave neutral countries alone: " + x.War.Made + " missions"); Console.WriteLine("  " + x.War.Made + " missions in 20 days, " + x.Said.Count(l => l.Contains("down ")) + " from the air");
+    }
+
+    // Libya is in nobody's camp, but Russia has bases there: from Tobruk, once it is taken, the road goes on.
+    private static void Hosted()
+    {
+        var s = Sim(out var w); var at = Start; s.Step(at); Place tobruk = P(s, "Tobruk Forward"), khadim = P(s, "Al-Khadim"), runway = P(s, "Tobruk International"), tripoli = P(s, "Mitiga"), benina = P(s, "Benina"), marsa = w.All.Where(b => b.Nation == "Egypt" && s.Spot(b) != null).OrderBy(b => b.Km(tobruk)).First();
+        Check(s.Holder(runway) == "red" && s.Holder(benina) == "red" && s.Holder(tripoli) == null && s.Neutral(tripoli) && !s.Neutral(runway), "the places round the bases are the enemy's, Tripoli nobody's");
+        Check(s.Holder(places.First(p => p.Nation == "~OMN")) == null && s.Holder(places.First(p => p.Nation == "~SOM")) == null && s.Host("~DJI", 11.5, 43.1) == null, "where both sides have a base, or none is near, a country keeps out of it");
+        var back = s.Look(khadim, marsa, "red", GroundWar.Road, 1, 0, 0, at); Check(back.No == null && back.Km > 500, "the enemy has that road too: " + back.No);
+        w.Owner[tobruk.Id] = "blue"; at = at.AddHours(7); s.Step(at);
+        var o = s.Look(tobruk, khadim, "blue", GroundWar.Road, 1, 0, 0, at); Console.WriteLine("  Tobruk to Al-Khadim: " + o.Km.ToString("0") + " km by road, " + o.OffRoad.ToString("0") + " beside it, " + o.Whole.ToString("0") + " hours, chance " + o.Odds.ToString("0.00"));
+        Check(o.No == null && o.Km > 300 && o.Km < 650 && o.Whole < 72, "from Tobruk to Al-Khadim by road: " + o.No + " " + o.Km);
+        Check(s.Look(tobruk, runway, "blue", GroundWar.Road, 1, 0, 0, at) is GroundSim.Outlook near && near.No == null && near.Km < 60, "its own runway lies outside the town");
+        Check(s.Look(tobruk, tripoli, "blue", GroundWar.Road, 1, 0, 0, at).No == null, "and even Tripoli can be reached, for a price");
+        Check(s.Order(tobruk, runway, "blue", GroundWar.Road, 1, 0, 0, true, at) == null, "off they go"); for (int h = 0; h < 48 && w.War.At(runway.Id) == null && w.War.Missions.Count > 0; h++) s.Step(at = at.AddHours(1));
+        Check(w.Went.Count == 0 && w.War.Entered.Count == 0, "nobody went into a neutral country"); Console.WriteLine("  " + string.Join("\n  ", w.Said.Where(x => x.Contains("blue")).Take(6)));
+        // From a place that was taken its battalion can go on, and a guard stays there.
+        w.War.Places.RemoveAll(h => h.Place == runway.Id); w.Owner[runway.Id] = "blue"; w.War.Places.Add(new GroundWar.Held { Place = runway.Id, Side = "blue", Troops = 1, Supply = 1, At = at });
+        Check(s.Ready(runway, at) == 1 && s.Order(runway, khadim, "blue", GroundWar.Road, 1, 0, 0, true, at) == null, "on from the runway"); for (int h = 0; h < 6; h++) s.Step(at = at.AddHours(1));
+        Check(s.Holder(runway) == "blue" && w.War.At(runway.Id)?.Troops >= 0.3 && s.Ready(runway, at) == 0, "a guard stays at the runway");
+        var crete = P(s, "Souda Bay airfield"); Check(s.Look(crete, runway, "blue", GroundWar.Lift, 1, 0, 0, at).No == null, "and battalions fly in from Crete: " + s.Look(crete, runway, "blue", GroundWar.Lift, 1, 0, 0, at).No);
     }
 
     private static void Battalions()

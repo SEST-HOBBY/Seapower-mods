@@ -227,3 +227,6 @@ Concón|Chile|refinery
 Mejillones|Chile|gas terminal
 San Vicente, Chile|Chile|refinery
 Cabo Negro|Chile|oil terminal
+Brega|Libya|oil terminal and refinery
+Ras Lanuf|Libya|oil terminal and refinery
+Zuwetina|Libya|oil terminal

@@ -27,6 +27,10 @@ namespace Sest.RuntimeFixes;
 // 4. The computer's landings take the class of all it could buy that wastes
 //    least room; they are kept to classes GCO's navies have in service
 //    (integration/world-sandbox/landings_airlift.py has the troops of each).
+// 5. A Career's commander of a single task force is not shown landing ships at
+//    all: DCM keeps them for a task group and up. In GCO he can ask for them,
+//    so that a port across the water can be taken from any start. Their place
+//    on the ladder is the campaign's (landings_airlift.py, STAGES).
 //
 // Only in GCO. Any fault leaves DCM's own rule.
 internal static class WorldLift
@@ -117,7 +121,11 @@ internal static class WorldLift
         Api.Hooks(fold, typeof(WorldLift), nameof(BeforeFoldOld), null, HarmonyId);
         Api.Postfix(fieldOf, typeof(WorldLift), nameof(AfterFieldOfDepot), HarmonyId);
         Api.Hooks(liftClass, typeof(WorldLift), nameof(BeforeLiftClass), null, HarmonyId);
-        Api.Log("GCO airlift installed: every depot with an airfield of its side in reach keeps transports; computer landings use classes in service");
+        var admiralty = a.GetType("DynamicCampaignMod.Core.Sim.Admiralty", true);
+        var groundType = a.GetType("DynamicCampaignMod.Core.Data.GroundDefinition", true);
+        asker = F(admiralty, "_state", campaign); ground = F(plan, "ground", groundType); lift = F(groundType, "lift", typeof(Dictionary<string, int>));
+        Api.Postfix(Api.Method(admiralty, "Barred", typeof(bool), typeof(string)), typeof(WorldLift), nameof(AfterBarred), HarmonyId);
+        Api.Log("GCO airlift installed: every depot with an airfield of its side in reach keeps transports; computer landings use classes in service; a captain can ask for landing ships");
     }
 
     // ---- Airfields --------------------------------------------------------
@@ -276,6 +284,22 @@ internal static class WorldLift
                     list.Remove(s);
                 }
             }
+        }
+        catch (Exception ex) { Stop(ex); }
+    }
+
+    // ---- Landing ships for a captain --------------------------------------
+
+    private static FieldInfo asker, ground, lift;
+
+    internal static void AfterBarred(object __instance, string __0, ref bool __result)
+    {
+        if (!__result || stopped || __0 == null) return;
+        try
+        {
+            object campaign = asker.GetValue(__instance), plan = campaign == null ? null : definition.GetValue(campaign);
+            if (plan == null || !GcoCampaigns.Is(definitionId.GetValue(plan) as string)) return;
+            if (lift.GetValue(ground.GetValue(plan)) is Dictionary<string, int> troops && troops.TryGetValue(__0, out int battalions) && battalions > 0) __result = false;
         }
         catch (Exception ex) { Stop(ex); }
     }

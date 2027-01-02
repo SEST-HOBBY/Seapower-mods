@@ -160,6 +160,7 @@ internal sealed class GroundWar
     // How much warhead weight breaks it, as Dynamic Campaign Mod counts it (an Admiralty strike on a railway junction
     // needs 200); under Holds of that it still carries.
     private static readonly double[] Weights = { 0, 120, 240, 480 };
+    internal const double Guard = 0.3; // stays behind at a place that was taken, when its troops go on
     internal const double Holds = 0.5; internal const int MostTargets = 6;
     internal static double BreakWeight(int wide) => Weights[Math.Max(1, Math.Min(3, wide))];
     internal static double RepairFor(int wide, double share) => RepairDays[Math.Max(1, Math.Min(3, wide))] * Math.Max(0.4, Math.Min(1.5, share));

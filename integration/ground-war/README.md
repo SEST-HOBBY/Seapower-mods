@@ -23,8 +23,9 @@ screen.
 
 ## How it goes
 
-- **Places.** 4,480 airfields, ports, refineries and depots of the nations in the war, and a few of countries in
-  nobody's camp. A place becomes a base of DCM's campaign only when a mission takes it or the player puts it on the map.
+- **Places.** 4,493 airfields, ports, refineries and depots of the nations in the war, and a few of countries in
+  nobody's camp. Where one side alone has bases in such a country (Russia in Libya), its roads are open within 300 km of
+  those bases, what stands there is held from them, and the other side may go in at no cost. A place becomes a base of DCM's campaign only when a mission takes it or the player puts it on the map.
 - **Orders.** F11, **Ground**: from, how, where to, how many, with what. A rank decides how many battalions in one mission
   and how many missions at once. In a Career the player commands his own base's troops, otherwise all of them.
 - **On the way.** Along the road or rail network by class, country, mountains and whose ground it is, with the halts
@@ -43,7 +44,7 @@ screen.
 - **Waters.** 63 straits, canals and harbour mouths: whoever holds their shore hears submarines there. Nobody's
   transports go through a canal on whose bank the enemy stands.
 - **Commanders.** Both sides send troops by the same rules, in every part of the world in turn, as often as the page
-  says. They never go into a country that is in nobody's camp; only the player can.
+  says. They never go into a country that is in nobody's camp unless the enemy has bases there; only the player can.
 - **The land war's pace.** Crossings take time to load and unload, each army has a stock in days that attacks use up, and
   dug-in ground holds longer.
 
@@ -55,7 +56,7 @@ Measured against a source:
 |---|---|---|
 | Road distances | Of 15 long roads on six continents 14 come out within 5 % of their published length, Chile's Ruta 5 11 % longer; the test allows 15 % | Each road's own encyclopedia article |
 | Positions of airfields | Of 541 that Natural Earth lists too, 536 lie within 4 km of its position. The other five are not errors: Natural Earth has the city's former or second airport under that code (Yantai, Hefei, Qingdao, Medan, Murmansk) | Natural Earth's airports, an independent list |
-| Positions of ports | 50 of the 646 drawn at random; 37 have a town to compare with. 36 lie within 15 km of its centre, and Guangzhou's lies 69 km out, at Nansha, where its container port is | The towns' English Wikipedia articles |
+| Positions of ports | 50 of the 647 drawn at random; 37 have a town to compare with. 36 lie within 15 km of its centre, and Guangzhou's lies 69 km out, at Nansha, where its container port is | The towns' English Wikipedia articles |
 | A push in a breakthrough | 32 km a day on the map, for three days | US and British breakthroughs of 1943 to 1945 average 4 to 11 km a day where a line was penetrated (Dupuy Institute); 1st (UK) Armoured Division made 290 km in 66 hours in 1991 (National Army Museum) |
 | A push against a line | about 8 km a day | 5.8 km a day on average in Eastern Europe in 1943 (Dupuy Institute). The 15 to 300 m a day of Ukraine (CSIS, January 2026) would stop a campaign of weeks; the page calls it "stalled" |
 | Loading and unloading a division | 5 and 4.5 days, a third of that on the map, where ships sail at three times their speed | RAND MR-1606: two to four days before loading starts, and days for both ends |

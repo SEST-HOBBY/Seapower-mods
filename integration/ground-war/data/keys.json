@@ -70,7 +70,8 @@
  ],
  "neutral": {
   "airfields": ["MPHO", "MPEJ", "OYSQ", "OYAA", "OOKB", "OOMA", "OM-0003", "OOSA", "HHSB", "HHMS", "HCMI", "HCMF", "WMKL", "WMKM", "WMKJ", "WBKL", "WBKS", "WPDL", "WPEC", "AGGH", "AYMO", "AYPY", "VCCT", "VCRI",
-   "VRMG", "VRMH", "FSIA", "GVAC", "LMML", "DTTB", "MUBA", "MTCH", "MDPC", "MYIG", "FQPB", "FQNC", "FMNA", "FMCH", "FYWB", "FGBT", "FPST", "EINN", "KH-0001", "VYKP", "PLCH", "PCIS", "NVSS", "NFFN"],
-  "ports": ["Balboa", "Cristobal", "Colon", "Aden", "Salalah", "Berbera", "Assab", "Trincomalee", "Hambantota", "Honiara", "Walvis Bay", "Valletta"]
+   "VRMG", "VRMH", "FSIA", "GVAC", "LMML", "DTTB", "MUBA", "MTCH", "MDPC", "MYIG", "FQPB", "FQNC", "FMNA", "FMCH", "FYWB", "FGBT", "FPST", "EINN", "KH-0001", "VYKP", "PLCH", "PCIS", "NVSS", "NFFN",
+   "HLTQ", "HLLQ", "HLLB", "HLMB", "HLGD", "HLKF", "HLMS", "HLLM", "HLLS"],
+  "ports": ["Balboa", "Cristobal", "Colon", "Aden", "Salalah", "Berbera", "Assab", "Trincomalee", "Hambantota", "Honiara", "Walvis Bay", "Valletta", "Tripoli, Libya"]
  }
 }

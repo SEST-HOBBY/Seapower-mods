@@ -121,8 +121,8 @@ def ports(ne: Path, countries: Countries, bases: Spread, taken: Spread):
         p, (lon, lat) = f["properties"], f["geometry"]["coordinates"][:2]
         rows.append((p["scalerank"], plain(p["name"]), lat, lon, p["ne_id"]))
     for rank, name, lat, lon, number in sorted(rows):
-        code, _, nation = countries.rows[countries.nearest((lon, lat))]
-        if name in NEUTRAL["ports"] and not nation:
+        code, land, nation = countries.rows[countries.nearest((lon, lat))]
+        if (name in NEUTRAL["ports"] or f"{name}, {land}" in NEUTRAL["ports"]) and not nation:
             nation = outside(countries, lat, lon)
         if not nation or not name or bases.near(lat, lon, NEAR_BASE_KM) or taken.near(lat, lon, PORT_APART_KM):
             continue

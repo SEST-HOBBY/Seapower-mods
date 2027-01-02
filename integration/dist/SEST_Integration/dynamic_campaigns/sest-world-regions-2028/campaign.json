@@ -14315,7 +14315,7 @@
       "unit": "usn_lst_newport",
       "side": "blue",
       "nation": "US",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "usn_ssbn_franklin",
@@ -14633,25 +14633,25 @@
       "unit": "usn_lka_charleston",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "usn_lpd_austin",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "usn_lsd_whidbey_island",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "usn_mv_ocean_trader",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "usn_ssbn_columbia",
@@ -14723,55 +14723,55 @@
       "unit": "usn_lha_tarawa",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tarawa_2014",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tarawa_refit",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tarawa_y2k",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tripoli",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lhd_wasp",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lhd_wasp_early",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lpd_san_antonio",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "usn_lpd_san_antonio_lpd17",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "usn_bb_iowa",
@@ -14910,7 +14910,7 @@
       "unit": "usn_esb_puller",
       "side": "blue",
       "nation": "US",
-      "tier": 7,
+      "tier": 2,
       "days": 20
     },
     {
@@ -16443,7 +16443,7 @@
       "unit": "ran_lsh_tobruk",
       "side": "blue",
       "nation": "Australia",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "ran_cv_centaur_84",
@@ -16461,7 +16461,7 @@
       "unit": "ran_lsd_choules",
       "side": "blue",
       "nation": "Australia",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ran_majestic",
@@ -16491,25 +16491,25 @@
       "unit": "ran_lhd-cv_canberra",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_lhd-cv_canberra_late",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_lhd_canberra",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_lhd_canberra_late",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_oa_supply",
@@ -17228,7 +17228,7 @@
       "unit": "jmsdf_lst_osumi",
       "side": "blue",
       "nation": "Japan",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "jmsdf_cvm_kaga",
@@ -17656,7 +17656,7 @@
       "unit": "fr_lhd_mistral",
       "side": "blue",
       "nation": "France",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "fr_scx",
@@ -18421,19 +18421,19 @@
       "unit": "ita_lhd_trieste",
       "side": "blue",
       "nation": "Italy",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "ita_lhd_trieste_saam16",
       "side": "blue",
       "nation": "Italy",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "ita_lhd_trieste_saam32",
       "side": "blue",
       "nation": "Italy",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "am_a129",
@@ -18907,7 +18907,7 @@
       "unit": "rn_lsl_roundtable",
       "side": "blue",
       "nation": "UK",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "rn_ssn_astute",
@@ -18955,7 +18955,7 @@
       "unit": "rfa_bay",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rn_cv_invincible_refit",
@@ -18985,37 +18985,37 @@
       "unit": "rn_lpd_fearless",
       "side": "blue",
       "nation": "UK",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "rn_lph_ocean",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_09",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_asw",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_asw_00",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_asw_13",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_ssbn_dreadnought",
@@ -19069,13 +19069,13 @@
       "unit": "rn_lhd",
       "side": "blue",
       "nation": "UK",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "rn_mrss",
       "side": "blue",
       "nation": "UK",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "rn_cv_qe_custom",
@@ -19753,13 +19753,13 @@
       "unit": "ae_lsd_galicia",
       "side": "blue",
       "nation": "Spain",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "ae_lst_hernan_cortes",
       "side": "blue",
       "nation": "Spain",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "es_ffg_baleares",
@@ -19789,19 +19789,19 @@
       "unit": "ae_lpa_castilla",
       "side": "blue",
       "nation": "Spain",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ae_lpd_galicia",
       "side": "blue",
       "nation": "Spain",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ae_lhd_juan_carlos",
       "side": "blue",
       "nation": "Spain",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "fr_as_332B",
@@ -20479,25 +20479,25 @@
       "unit": "rnn_lpd_johan",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rnn_lpd_johan_old",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rnn_lpd_rotterdam",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "rnn_lpd_rotterdam_old",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "nl_nh90",
@@ -20674,7 +20674,7 @@
       "unit": "hn_lst_jason",
       "side": "blue",
       "nation": "Greece",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "gre_m2k-5_bg",
@@ -21529,13 +21529,13 @@
       "unit": "ko_lph-6111",
       "side": "blue",
       "nation": "South_Korea",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ko_lph-6112",
       "side": "blue",
       "nation": "South_Korea",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rok_f15k",
@@ -21737,7 +21737,7 @@
       "unit": "phl_lpd_tarlac",
       "side": "blue",
       "nation": "Philippines",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "ph_f-8h",
@@ -21879,7 +21879,7 @@
       "unit": "tha_lst_sichang",
       "side": "blue",
       "nation": "Thailand",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "tha_cvl_chakri_naruebet",
@@ -22105,7 +22105,7 @@
       "unit": "roc_lst_chungho_class",
       "side": "blue",
       "nation": "RoC",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "roc_pfg_chengkung_I_class",
@@ -22153,13 +22153,13 @@
       "unit": "roc_lpd_hsuhai_class",
       "side": "blue",
       "nation": "RoC",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "roc_lpd_yushan",
       "side": "blue",
       "nation": "RoC",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "roc_737800_3701",
@@ -22573,7 +22573,7 @@
       "unit": "bra_lst_newport",
       "side": "blue",
       "nation": "Brazil",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "bra_type22b12",
@@ -22585,7 +22585,7 @@
       "unit": "bra_lph_Atlantico",
       "side": "blue",
       "nation": "Brazil",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "bra_cv_Sao_Paulo",
@@ -23286,7 +23286,7 @@
       "unit": "plan_lst_yukan",
       "side": "red",
       "nation": "China",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "plan_ss_type_039a",
@@ -23520,7 +23520,7 @@
       "unit": "plan_lpd_type_071",
       "side": "red",
       "nation": "China",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "plan_ssbn_jin",
@@ -24720,13 +24720,13 @@
       "unit": "wp_bdk_alligator",
       "side": "red",
       "nation": "Russia",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "wp_bdk_ropucha",
       "side": "red",
       "nation": "Russia",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "wp_bpk_kanin",
@@ -24948,19 +24948,19 @@
       "unit": "wp_bdk_ivan_rogov",
       "side": "red",
       "nation": "Russia",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "wp_bdk_ivan_rogov90s",
       "side": "red",
       "nation": "Russia",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "wp_bdk_ivan_rogov_90",
       "side": "red",
       "nation": "Russia",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "wp_kr_sverdlov",
@@ -25098,7 +25098,7 @@
       "unit": "rfn_lha_11780",
       "side": "red",
       "nation": "Russia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "wp_rkr_admiral_nakhimov",
