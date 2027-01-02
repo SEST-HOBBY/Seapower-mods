@@ -948,6 +948,18 @@ missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and g
 it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
 missiles and the decoys are in `tests/PalletStrikesTests.cs`.
 
+`runtime/StealthStrikes.cs` (rule in `StealthRules.cs`) counts an aircraft's radar
+size in strikes DCM settles on the campaign map. `BaseStrikes.PkFactorsAtAircraft`
+counts the SAM, the height, jammers and chaff only, so B-2s fell like any jet. A
+postfix multiplies the chance a shot by the fourth root of `AircraftSpec.RcsM2` in
+m2, from 1 m2 down and never under a tenth; infrared SAMs are left alone. Losses,
+expected losses and the AI's choices go through that method, for both sides. It
+stands aside when DCM's own answer already changes with the radar size.
+`StealthStrikes=0` leaves it out. `runtime/StrikeWording.cs` changes "before they
+launched" in DCM's strike reports to "before they could fire their missiles"
+(transpiler on `ShootersEngaged` and `StrikePaper.Key`, texts only);
+`StrikeWording=0` leaves it out (`tests/StealthStrikesTests.cs`).
+
 `runtime/MissileNetwork.cs` (rules and weapon list in `MissileNetworkRules.cs`) tells
 modern missiles in flight where their target is while their side holds it live. The
 game shares every contact across a side already; its missiles do not read that
