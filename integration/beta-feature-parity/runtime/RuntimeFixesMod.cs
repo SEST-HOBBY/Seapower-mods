@@ -365,6 +365,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			SpaceWar.Never = Policy.TextOption(lines, "SpaceWeapons", "1") == "0";
 			SpaceWar.NoBurst = Policy.TextOption(lines, "SpaceNuclearBurst", "1") == "0";
 			if (Policy.TextOption(lines, "WorldSpace", "1") == "1") WorldSpace.Start(assembly);
+			// Default on: SpaceView=0 in [Runtime] leaves the satellites on GCO's
+			// map as Dynamic Campaign Mod draws them, flat tracks on the ground
+			// (SpaceView.cs, SpaceViewRules.cs).
+			if (Policy.TextOption(lines, "SpaceView", "1") == "1") SpaceView.Start(assembly);
 			// Default on: WorldCalm=0 in [Runtime] takes the row "Pace" off GCO's
 			// first page and the choices off F11, Situation: every contact stops
 			// the clock, as in Dynamic Campaign Mod (WorldCalm.cs, CalmRules.cs).

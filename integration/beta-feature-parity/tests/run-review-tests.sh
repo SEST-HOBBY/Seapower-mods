@@ -123,6 +123,7 @@ t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
 t LandMissilesTests "$here/LandMissilesTests.cs"
 t WorldSpaceTests "$here/WorldSpaceTests.cs"
+t SpaceViewTests -main:SpaceViewTests "$here/SpaceViewTests.cs" "${runtimesrc[@]}"
 t WorldCalmTests "$here/WorldCalmTests.cs"
 t BuilderNuclearTests "$here/BuilderNuclearTests.cs"
 # A stand-in for the Construction Extension, which may not be passed on. It is
@@ -301,6 +302,7 @@ run land-missiles mono "$out/LandMissilesTests.exe" "$flat" "$out/SEST.RuntimeFi
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-space mono "$out/WorldSpaceTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" ${MNO_CONSTRUCTION:+"$MNO_CONSTRUCTION"}
+run space-view mono "$out/SpaceViewTests.exe" "$flat" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-calm mono "$out/WorldCalmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run builder-nuclear mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \

@@ -25,7 +25,7 @@ namespace Sest.RuntimeFixes;
 internal static class MapCursorRules
 {
     // The sections of MNO's box, top to bottom.
-    internal const int Ice = 0, Weather = 1, Storm = 2, Slots = 3;
+    internal const int Ice = 0, Weather = 1, Storm = 2, Space = 3, Slots = 4;
 
     // Pixels. Beside, BesideLeft, Above and Below are Topographic Map's own
     // distances from the cursor, so the two boxes line up; Clear is the gap

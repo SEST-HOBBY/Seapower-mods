@@ -1251,6 +1251,58 @@ GCO, instead:
   `SpaceNuclearBurst`. Tested in DCM's own simulation (`tests/WorldSpaceTests.cs`,
   with the real Construction Extension under `MNO_CONSTRUCTION`), not in the game.
 
+## Satellites round the globe (`runtime/SpaceViewRules.cs`, `runtime/SpaceView.cs`, `runtime/WorldSpaceView.cs`)
+
+The owner (1 Jan 2027): the flat satellite lines on GCO's map should be "a true 3D
+orbital shell around the globe", driven by "the exact same clock and pass state" that
+finds ships.
+
+- **Whose lines they were.** `UI.Map.SatelliteLayer` of DCM draws the flat tracks;
+  `WorldSpace.cs` only says which passes. In a campaign with MNO's satellites
+  `SpaceView.cs` now draws in that layer's place. DCM's switch "Satellite passes" (the
+  map's Intel layers, off at first) turns it on and off; `SpaceView` turns it on once,
+  the first time, and then leaves it to the player.
+- **No model of a globe.** The campaign map is the Earth in an orthographic
+  projection, so a point at any height has an exact place on the screen
+  (`SpaceCamera.Project`) and is hidden when the Earth is in front of it. The view
+  cannot be tilted: straight above its middle, height does not show.
+- **Shells**, in Earth radii, in the real order but not to scale: cameras 1.05, radar
+  1.08, signals 1.115, Russia's long warning orbits 1.15 to 1.32, far satellites 1.40.
+- **Drawn:** a mark for each satellite, 72 degrees of fading tail, 48 of dashes ahead,
+  and the ground it sees now, as wide as the swath that finds ships. Groups that look
+  at the player's forces within 90 minutes are strong, the others faint. A camera over
+  night or heavy cloud has a broken edge. An enemy signals group brightens over a force
+  of ours that radiates. An amber ring means pictures are on their way; when they
+  arrive, the way to a working ground station shows for three seconds.
+- **The coming passes** (the owner, 1 Jan 2027: "passes should be shown on the map"): the
+  strips the next three enemy looks and our next one will see, with the time over the
+  chosen group. The next of each side is filled, the later ones are outlines. They are
+  the looks of the panel, so of `day.Passes`.
+- **Ships** ("the ship should show for some satellites"): blue brackets round a group
+  whose last report is a satellite's (contact source, place, time and count as they
+  stand), with the ships for a camera or radar and only "radiates" for a listener. Red
+  brackets round a group the player commands that an enemy pass saw, written where the pass is flown
+  (`WorldSpace.Flown`). Six hours each. A campaign
+  has fifty of them, so the ten nearest to the chosen group have words.
+- **Launches:** all a warning satellite shows. An amber mark where a ballistic missile of
+  the campaign was launched, for 45 minutes: told by its speed (`SpaceLaunch.Knots`), so
+  no cruise missile, nuclear or not. The enemy's only while warning satellites of ours
+  work; ground radars alone do not show it.
+- **When hiding changes nothing:** unless the campaign has "The enemy has to find our
+  ships", or is blinded, it knows where they are. The panel says so.
+- **Not drawn as finding ships:** the far satellites. The rules have a number for them
+  and no place, and the words under the cursor say so.
+- **The bar** at the lower left: off, threats only or all; cameras, radar, signals;
+  ours, enemy; the next looks at the chosen group; up to twelve hours ahead. Clouds,
+  and who radiates, are not shown for later times. Choices are in
+  `SEST/satellite-view.txt`.
+- **Cost.** A few dozen paths for everything, drawn anew only when the map or the clock
+  moved, less often when a drawing is slow. About 2 ms to work out in the tests; not
+  measured in the game.
+- Off: `SpaceView=0`; a fault brings DCM's tracks back. Tests: `tests/SpaceViewTests.cs`
+  (against the game's own projection) and `tests/WorldSpaceTests.cs`;
+  `tests/SpaceViewPreview.cs` makes a picture without the game.
+
 ## A calmer GCO (`runtime/CalmRules.cs`, `runtime/WorldCalm.cs`, `runtime/WorldSituation.cs`, `runtime/SituationPage.cs`, `runtime/WorldBattleSize.cs`)
 
 The owner's wish of 1 January 2027: keep the overview, the planning and dropping into
