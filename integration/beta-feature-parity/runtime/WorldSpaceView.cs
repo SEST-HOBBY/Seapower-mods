@@ -15,14 +15,15 @@ internal sealed class SpaceSight
     internal readonly List<SpaceFar> Far = new List<SpaceFar>();
     internal string Force = "your forces";                       // the force the looks are worked out for
     internal List<SpaceOver> Enemy = new List<SpaceOver>(), Own = new List<SpaceOver>();
-    internal List<SpaceOver> Coming = new List<SpaceOver>();     // both sides' looks at it, for the map: a day of them, as the map looks ahead
+    internal double[] Place;                                     // where that force is now
+    internal SpaceTarget Target;                                 // what ours look at: the enemy chosen on the map, or that force
     internal SpaceRoute Route;                                   // where that force will be, null without one
     internal bool Knows;                                         // the enemy plans on the truth in this campaign, not on what it found
     internal double Delay;                                       // minutes until a picture is with the player
 
     internal readonly List<SpaceShip> Ships = new List<SpaceShip>();
     internal readonly List<SpaceLaunch> Launches = new List<SpaceLaunch>();
-    internal SpaceScene Scene(IEnumerable<SpaceOver> passes, Func<SpaceOrbit, bool> ours) => new SpaceScene { Passes = passes, Ours = ours, Ships = Ships, Launches = Launches };
+    internal SpaceScene Scene => new SpaceScene { Now = Now, Enemy = Enemy, Own = Own, Ships = Ships, Launches = Launches, Force = Place };
 
     internal SpaceOver Next(SpaceCraft c, DateTime from) => (c.Ours ? Own : Enemy).FirstOrDefault(l => ReferenceEquals(l.Orbit, c.Orbit) && l.At >= from.AddMinutes(-1));
 }
@@ -31,7 +32,7 @@ internal static partial class WorldSpace
 {
     private static readonly Dictionary<string, DateTime> waiting = new Dictionary<string, DateTime>();
     private static object sightOf;
-    private static FieldInfo routeOf, legPoint, legStops, leavingUntil;
+    private static FieldInfo routeOf, legPoint, legStops, leavingUntil, contactIdentified;
     private static MethodInfo mapKnots, leavingPort;
     private static FieldInfo contactCount, contactSource, salvosOf, launchedAt, launchedFrom, salvoKnots;
 
@@ -43,7 +44,7 @@ internal static partial class WorldSpace
         routeOf = WorldScore.F(mover, "Route", typeof(List<>).MakeGenericType(leg)); legPoint = WorldScore.F(leg, "Point", Api.Type(a, Core + "Geo.GeoPoint")); legStops = WorldScore.F(leg, "Stop", typeof(bool));
         leavingUntil = WorldScore.F(force, "LeavingPortUntil", typeof(DateTime)); leavingPort = WorldScore.M(force, "LeavingPort", typeof(bool), typeof(DateTime));
         mapKnots = WorldScore.M(Api.Type(a, Core + "Sim.Movement"), "MapKnots", typeof(double), mover);
-        contactCount = WorldScore.F(contact, "Count", typeof(int)); contactSource = WorldScore.F(contact, "Source", typeof(string));
+        contactIdentified = WorldScore.F(contact, "Identified", typeof(bool)); contactCount = WorldScore.F(contact, "Count", typeof(int)); contactSource = WorldScore.F(contact, "Source", typeof(string));
         salvosOf = WorldScore.F(Api.Type(a, Core + "State.CampaignState"), "Salvos", typeof(List<>).MakeGenericType(salvo));
         salvoKnots = WorldScore.F(salvo, "SpeedKnots", typeof(double));
         launchedAt = WorldScore.F(salvo, "LaunchedAt", typeof(DateTime)); launchedFrom = WorldScore.F(salvo, "LaunchedFrom", Api.Type(a, Core + "Geo.GeoPoint"));
@@ -81,7 +82,7 @@ internal static partial class WorldSpace
             if (watched.TryGetValue((int)moverId.GetValue(t), out var w) && w.Seen <= s.Now && (s.Now - w.Seen).TotalHours <= SpaceShip.Hours)
             {
                 // Where it was seen, as the enemy has it: the ships have sailed on since.
-                s.Ships.Add(new SpaceShip { Ours = true, Lat = w.Lat, Lon = w.Lon, By = w.By, Seen = w.Seen, Nm = spot == null ? 0 : WorldScore.Miles(spot[0], spot[1], w.Lat, w.Lon) });
+                s.Ships.Add(new SpaceShip { Ours = true, Name = moverName.GetValue(t) as string, Lat = w.Lat, Lon = w.Lon, By = w.By, Seen = w.Seen, Nm = spot == null ? 0 : WorldScore.Miles(spot[0], spot[1], w.Lat, w.Lon) });
             }
     }
 
@@ -127,10 +128,54 @@ internal static partial class WorldSpace
     internal static DateTime SimNow(object sim) => Now(simState.GetValue(sim));
     internal static bool Shows(object sim) => Running && sim != null && War(simState.GetValue(sim)) != null;
 
+    // The enemy the player chose on the map, as his own side knows him: a group
+    // at the place of its last report, never where it really is, or a base. Null
+    // for anything a satellite does not look for: aircraft and submarines.
+    private static SpaceTarget TargetOf(object state, string player, object chosen, string city)
+    {
+        if (chosen != null)
+        {
+            if (!moverSide.DeclaringType.IsInstanceOfType(chosen) || (string)moverSide.GetValue(chosen) == player) return null;
+            var known = (System.Collections.IDictionary)intelContacts.GetValue(intelOf.Invoke(state, new object[] { player })); int id = (int)moverId.GetValue(chosen);
+            if (!known.Contains(id)) return null;
+            object c = known[id];
+            if (contactKind.GetValue(c).ToString() != "Surface") return null;
+            var q = Point(contactPosition.GetValue(c));
+            string name = contactIdentified != null && (bool)contactIdentified.GetValue(c) ? contactName.GetValue(c) as string : null;
+            return new SpaceTarget { Name = string.IsNullOrEmpty(name) ? "the contact you chose" : name, Place = "c:" + id, Lat = q[0], Lon = q[1] };
+        }
+        if (city == null) return null;
+        object b = WorldNuclear.Bases(state).FirstOrDefault(x => WorldNuclear.Name(x) == city && WorldNuclear.Owner(state, x) is string side && side != player);
+        if (b == null) return null;
+        var p = Point(WorldNuclear.Position(state, b));
+        return new SpaceTarget { Name = city, Place = (string)baseId.GetValue(b), Field = Equals(baseKind.GetValue(b), airBase), Lat = p[0], Lon = p[1] };
+    }
+
+    // The button that turns a satellite to it: the same order, and the same looks
+    // a day, as on F11, Space.
+    private static void Order(object state, SpaceWar w, string player, SpaceTarget t)
+    {
+        DateTime at = Now(state); int rank = Rank(state), left = SpaceWar.AsksADay(rank) - w.AskedToday(at);
+        t.Reach = Within(t.Lat, t.Lon, SpaceWar.ReachNm(rank));
+        var due = w.Asks.Where(a => a.Name != null && a.Place == t.Place).OrderBy(a => a.At).FirstOrDefault();
+        t.May = due == null && left > 0;
+        t.Order = due != null ? "A satellite is turned to it: pictures at " + SpaceViewRules.Clock(due.At, at)
+            : left <= 0 ? "No more looks for you today"
+            : "Turn a satellite to it: " + w.AskHours(player, Nations(state, player), at).ToString("0") + " h, " + left + " left today";
+    }
+
+    internal static string TurnTo(object sim, SpaceTarget t)
+    {
+        object state = simState.GetValue(sim);
+        return !(War(state) is SpaceWar w) || w.Asks.Any(a => a.Name != null && a.Place == t.Place) ? null
+            : AskFor(state, new SpaceWar.Ask { Place = t.Place, Name = t.Place.StartsWith("c:", StringComparison.Ordinal) ? "the last known place of " + (t.Name == "the contact you chose" ? "a contact" : t.Name) : t.Name, Lat = t.Lat, Lon = t.Lon });
+    }
+
     // at: the time the map shows, later than the campaign's own with the time
-    // preview. chosen: the group of ships chosen on the map, or null.
+    // preview. chosen: the group of ships chosen on the map, or null;
+    // city: the name of the base chosen there, or null.
     // sent: the groups whose pictures came in since the last call, or null.
-    internal static SpaceSight Sight(object sim, object chosen, DateTime at, ICollection<SpaceCraft> sent)
+    internal static SpaceSight Sight(object sim, object chosen, DateTime at, ICollection<SpaceCraft> sent, string city = null)
     {
         object state = simState.GetValue(sim);
         if (!(War(state) is SpaceWar w) || !(bool)fog.GetValue(definitionField.GetValue(state))) return null;
@@ -149,12 +194,18 @@ internal static partial class WorldSpace
         object force = chosen != null && moverSide.DeclaringType.IsInstanceOfType(chosen) && (string)moverSide.GetValue(chosen) == player ? chosen
             : his.FirstOrDefault(t => (bool)commands.Invoke(null, new[] { state, t })) ?? his.FirstOrDefault();
         double[] spot = force != null ? Point(moverPosition.GetValue(force)) : day.Near.FirstOrDefault();
-        DateTime last = s.Now.AddHours(2 * SpaceViewRules.AheadHours + 1);
+        DateTime last = s.Now.AddHours(SpaceViewRules.AheadHours + 1), end = s.Now.AddHours(SpaceViewRules.AheadHours);
+        s.Place = spot;
         s.Route = force != null ? RouteOf(force, s.Now, last) : spot != null ? new SpaceRoute(spot[0], spot[1], s.Now) : null;
         // The player's own groups on their way; his bases when he has none.
         var ways = his.Where(t => ReferenceEquals(t, force) || (bool)commands.Invoke(null, new[] { state, t })).Select(t => RouteOf(t, s.Now, at.AddMinutes(SpaceViewRules.SoonMinutes))).ToList();
         if (ways.Count == 0) ways = day.Near.Select(n => new SpaceRoute(n[0], n[1], s.Now)).ToList();
         if (force != null && !string.IsNullOrEmpty(moverName.GetValue(force) as string)) s.Force = (string)moverName.GetValue(force);
+        s.Target = TargetOf(state, player, chosen, city);
+        if (s.Target != null) Order(state, w, player, s.Target);
+        else if (spot != null) s.Target = new SpaceTarget { Name = s.Force, Lat = spot[0], Lon = spot[1] };
+        // An enemy has his last known place, ours are followed along their route.
+        var aim = s.Target?.Place != null ? new SpaceRoute(s.Target.Lat, s.Target.Lon, s.Now) : s.Route;
         s.Knows = !PlansOnContacts(state, w, enemy);
         s.Delay = w.Delay(Rank(state), player, Nations(state, player), s.Now);
 
@@ -163,18 +214,18 @@ internal static partial class WorldSpace
             foreach (var g in w.Groups(Nations(state, side))) satellites[side + ":" + g.Service + ":" + g.Index] = g.Satellites;
         DateTime soon = at.AddMinutes(SpaceViewRules.SoonMinutes);
         var near = new HashSet<SpaceOrbit>();
-        var comes = new List<SpacePass>();
+        List<SpacePass> theirLooks = new List<SpacePass>(), ourLooks = new List<SpacePass>();
         foreach (var p in day.Passes)
         {
             bool Over(SpaceRoute way) { var n = way.At(p.End); return p.Covers(n[0], n[1]); }
-            if (s.Route != null && p.End >= s.Now && p.Start <= s.Now.AddHours(2 * SpaceViewRules.AheadHours) && Over(s.Route)) comes.Add(p);
+            bool mine = p.Orbit.Side == player;
+            if (s.Route != null && p.End >= s.Now && p.Start <= end && Over(mine ? aim : s.Route)) (mine ? ourLooks : theirLooks).Add(p);
             if (p.End >= at && p.Start <= soon && !near.Contains(p.Orbit) && ways.Any(Over)) near.Add(p.Orbit);
         }
         if (s.Route != null)
         {
-            s.Coming = SpaceViewRules.Over(comes, s.Route, s.Now, s.Now.AddHours(2 * SpaceViewRules.AheadHours));
-            s.Enemy = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side != player), s.Route, s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
-            s.Own = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side == player), s.Route, s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
+            s.Enemy = SpaceViewRules.Over(theirLooks, s.Route, s.Now, end);
+            s.Own = SpaceViewRules.Over(ourLooks, aim, s.Now, end);
         }
 
         foreach (var o in day.Orbits)

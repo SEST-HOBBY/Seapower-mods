@@ -1310,44 +1310,51 @@ finds ships.
   cannot be tilted: straight above its middle, height does not show.
 - **Shells**, in Earth radii, in the real order but not to scale: cameras 1.05, radar
   1.08, signals 1.115, Russia's long warning orbits 1.15 to 1.32, far satellites 1.40.
-- **Drawn:** a mark for each satellite, 72 degrees of fading tail, 48 of dashes ahead,
-  and the ground it sees now, as wide as the swath that finds ships. Groups that look
-  at the player's forces within 90 minutes are strong, the others faint. A camera over
-  night or heavy cloud has a broken edge. An enemy signals group brightens over a force
-  of ours that radiates. An amber ring means pictures are on their way; when they
-  arrive, the way to a working ground station shows for three seconds.
-- **The coming passes** (the owner, 1 Jan 2027: "passes should be shown on the map"): the
-  strips the next three enemy looks and our next one will see, with the time over the
-  chosen group. The next of each side is filled, the later ones are outlines. They are
-  the looks of the panel, so of `day.Passes`. They are worked out for where the group is
-  when each pass ends, along its planned route at its present speed on the map (DCM moves
-  ships at three times their own speed), with stops and the wait in port (`SpaceRoute`).
-  A small ring shows that place when it is 20 nm or more away. New orders, or a stop that
-  takes longer than an hour, change the list.
-- **Ships** ("the ship should show for some satellites"): blue brackets round a group
-  whose last report is a satellite's (contact source, place, time and count as they
-  stand), with the ships for a camera or radar and only "radiates" for a listener. Red
-  brackets round a group the player commands that an enemy pass saw, written where the pass is flown
-  (`WorldSpace.Flown`). Both stay at the place of the look and fade; neither follows the
-  ships. Six hours each, and the red ones are not in the save. A campaign
-  has fifty of them, so the ten nearest to the chosen group have words.
-- **Launches:** all a warning satellite shows. An amber mark where a ballistic missile of
-  the campaign was launched, for 45 minutes: told by how high its file lets it climb
-  (`MaxLoftAlt`) and its speed (`SpaceLaunch.Ballistic`), so no cruise missile, nuclear or
-  not, and no Zircon, Kh-22 or HARM, which are as fast. The enemy's only while warning satellites of ours
-  work; ground radars alone do not show it.
+- **One question at a time** (the owner, 2 Jan 2027: "some modernization / revamp", and
+  his choice of the full one). Three views in place of eleven switches: *Threats to me*,
+  *My coverage* and *All*. In the first two the map has one look (`SpaceViewRules.Focus`):
+  the next from the time the map shows, or the one clicked on the timeline. *All* has every
+  orbit and a strip only for a clicked look.
+- **The timeline** (`SpaceViewRules.Timeline`): twelve hours, a row each for radar, camera
+  and signals, a mark for each look of `day.Passes` at the chosen group. Shaded: the longest
+  time without a radar or camera over it, whatever rows the player took off. Dragging along it
+  moves the time the map shows; the campaign's clock stays. Clouds, and who radiates, are
+  not shown for later times.
+- **The looks** are worked out for where the group is when each pass ends, along its
+  planned route at its present speed on the map (DCM moves ships at three times their own
+  speed), with stops and the wait in port (`SpaceRoute`). A ring "You are here at" shows that
+  place when it is 20 nm or more away.
+- **The strip** is as wide as the swath that finds ships. Its soft ends are ten shapes one
+  over the other, each in a layer of its own: one shape does not get darker where it overlaps.
+- **The satellites:** a symbol for a group, turned the way it flies: a long antenna across
+  for radar, a tube with two wings for a camera, a cross for signals; hollow over night or
+  heavy cloud. "Hears your radars" stands at an enemy listener over a force of ours that
+  radiates. An amber ring means pictures are on their way; when they arrive, the way to a
+  working ground station shows for three seconds.
+- **Ships:** a ring that empties in six hours, with what was seen, by which satellites and how
+  long ago. Blue round a group whose last report is a satellite's (contact source, place, time
+  and count as they stand), only "radar heard" for a listener. Red where an enemy pass saw a
+  group the player commands, written where the pass is flown (`WorldSpace.Flown`). Both stay at the
+  place of the look; the red ones are not in the save. The ten nearest have words.
+- **An enemy chosen on the map** (`WorldSpace.TargetOf`): our looks are then at him, at the
+  place of his last report and by the name the player knows, never where he really is. A card
+  beside him has the next three with the time the pictures arrive, says when he is too far off for
+  the player's rank, and has a button that turns a satellite to him: `WorldSpace.AskFor`, the
+  order and the daily number of F11, Space. Ships and bases; not aircraft or submarines.
+- **Launches:** all a warning satellite shows, and the only time those satellites are drawn.
+  An amber mark where a ballistic missile of the campaign was launched, for 45 minutes: told
+  by how high its file lets it climb (`MaxLoftAlt`) and its speed (`SpaceLaunch.Ballistic`), so
+  no cruise missile, nuclear or not, and no Zircon, Kh-22 or HARM, which are as fast. The
+  enemy's only while warning satellites of ours work; ground radars alone do not show it. The
+  rules have a number for these satellites and no place: where they stand is a picture.
 - **When hiding changes nothing:** unless the campaign has "The enemy has to find our
   ships", or is blinded, it knows where they are. The panel says so, or that a look gives
   him the place, and where the switch is (F11, Space).
-- **Not drawn as finding ships:** the far satellites. The rules have a number for them
-  and no place, and the words under the cursor say so.
-- **The bar** at the lower left: off, threats only or all; cameras, radar, signals;
-  ours, enemy; the next looks at the chosen group; up to twelve hours ahead. Clouds,
-  and who radiates, are not shown for later times. Choices are in
-  `SEST/satellite-view.txt`.
-- **Cost.** A few dozen paths for everything, drawn anew only when the map or the clock
-  moved, less often when a drawing is slow. About 2 ms to work out in the tests; not
-  measured in the game.
+- **Choices** are in `SEST/satellite-view.txt`. Of the first view's file only "off" and that
+  DCM's switch was turned on once are taken over.
+- **Cost.** About thirty paths for everything, drawn anew only when the map or the clock
+  moved, less often when a drawing is slow. Under 1 ms to work out in the preview (the
+  first view: 2 ms); not measured in the game.
 - Off: `SpaceView=0`; a fault brings DCM's tracks back. Tests: `tests/SpaceViewTests.cs`
   (against the game's own projection) and `tests/WorldSpaceTests.cs`;
   `tests/SpaceViewPreview.cs` makes a picture without the game.
