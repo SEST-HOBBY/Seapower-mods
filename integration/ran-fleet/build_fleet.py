@@ -455,7 +455,7 @@ FLEET = {
     },
     "ran_lsd_choules": {
         "donor": (SPA_MODERN, "ae_lpd_galicia"),
-        "class_name": "HMAS Choules LSD (stand-in)",
+        "class_name": "HMAS Choules LSD",
         "type_line": "LSD,Amphibious",
         "short": "Choules",
         "desc": ("Royal Australian Navy dock landing ship. Stand-in hull: the Galicia-class "
@@ -466,7 +466,7 @@ FLEET = {
     },
     "ran_aor_supply": {
         "donor": (SPA_COLDWAR, "ae_ao_teide"),
-        "class_name": "Supply-class AOR (stand-in)",
+        "class_name": "Supply-class AOR",
         "type_line": "AOR,Replenishment",
         "short": "Supply",
         "desc": ("Royal Australian Navy fleet replenishment ship. Stand-in hull: the Teide-"
@@ -496,7 +496,7 @@ FLEET = {
     },
     "ran_opv_arafura": {
         "donor": (SPA_MODERN, "ae_opv_meteoro"),
-        "class_name": "Arafura-class OPV (stand-in)",
+        "class_name": "Arafura-class OPV",
         "type_line": "OPV,Patrol",
         "short": "Arafura",
         "desc": ("Royal Australian Navy offshore patrol vessel. Stand-in hull: the "

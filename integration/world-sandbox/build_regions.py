@@ -123,6 +123,9 @@ def world(original, cfg, resolves=None):
     # be bought and were nowhere in the world.
     import new_arrivals
     new = new_arrivals.apply(new, resolves)
+    # The other trade routes, more airways, and civil ships that can appear.
+    import sea_traffic
+    new = sea_traffic.apply(new, resolves)
     # Named ships spelled the way the game's own hull list spells them, so each
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match
@@ -144,7 +147,25 @@ def world(original, cfg, resolves=None):
     # Missile batteries a player can buy for a base.
     import coastal_batteries
     coastal_batteries.apply(new)
-    return new
+    return without_working_notes(new)
+
+
+# Notes the register's own rows carry in a name ("unnamed in R01" is a source
+# of the register). A player reads these names, so the notes come off here, in
+# the shipped campaign only; the register and its conversion keep them. A
+# patrol names its force, so every string is changed alike.
+WORKING_NOTES = ((" - report naming", ""), (" (unnamed in R01)", ""))
+
+
+def without_working_notes(value):
+    if isinstance(value, dict):
+        return {key: without_working_notes(v) for key, v in value.items()}
+    if isinstance(value, list):
+        return [without_working_notes(v) for v in value]
+    if isinstance(value, str):
+        for note, instead in WORKING_NOTES:
+            value = value.replace(note, instead)
+    return value
 
 
 def main():

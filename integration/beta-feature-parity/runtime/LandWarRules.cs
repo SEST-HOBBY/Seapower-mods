@@ -106,6 +106,23 @@ internal static class LandWarRules
         return lon > -100 && lon < 70 ? new[] { norfolk, kitsap } : new[] { kitsap, norfolk };
     }
 
+    // ---- Armies that stay at home --------------------------------------------
+    //
+    // DCM raises a side's divisions in turn from all its nations and sends each
+    // where the line is weakest, so a South Korean infantry division sailed alone
+    // from Jinhae to Gdynia. An army with a front of its own is raised for that
+    // front only; the US, UK, France, Germany, Australia and Russia go anywhere.
+    private static readonly string[] Europe = { "high_north", "karelia", "baltic" };
+    private static readonly Dictionary<string, string[]> OwnFronts = new Dictionary<string, string[]>(StringComparer.Ordinal)
+    {
+        ["South_Korea"] = new[] { "front01" }, ["North_Korea"] = new[] { "front01" }, ["RoC"] = new[] { "taiwan" }, ["Japan"] = new[] { "hokkaido", "nansei" },
+        ["China"] = new[] { "taiwan", "nansei" }, ["Norway"] = Europe, ["Sweden"] = Europe, ["Finland"] = Europe, ["Denmark"] = Europe, ["Estonia"] = Europe,
+        ["Latvia"] = Europe, ["Lithuania"] = Europe, ["Poland"] = Europe, ["Belarus"] = Europe,
+    };
+
+    internal static bool Serves(string nation, string front) => nation == null || front == null || !OwnFronts.TryGetValue(nation, out var own) || own.Contains(front)
+        || !OwnFronts.Values.Any(f => f.Contains(front)); // a front of a later campaign: no opinion
+
     // ---- The page ----------------------------------------------------------
 
     internal sealed class Port { internal string Name; internal double Brings; internal string From; }

@@ -17,7 +17,7 @@ play test in `docs/releases/1.2.9/README.md`.
 | File | What it holds |
 | --- | --- |
 | `theatres.json` | The land war: 15 countries, 7 fronts, 20 armies, the corps and 158 formations with their garrison towns, reserves, supply and pace. Format `mno-land-theatre/2`. |
-| `forces.json` | For 35 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
+| `forces.json` | For 37 nations, the land units that stand for their garrison, air defence and troops, with how close each is to what the nation fields and where that was checked. Format `mno-land-forces/1`. |
 | `land_warfare.py` | The checks, the compiler to DCM's campaign keys and to the country list of the land grid, the census and the source look-up. |
 | `headless/LandWarRun.cs` | Runs the land war in DCM's own simulation, without the game. |
 
@@ -180,6 +180,26 @@ K-SAM Chunma, KM-SAM and K239 of the South Korean Land Unit Pack, and Singapore
 is listed. The files of 1.2.3 are kept in `docs/releases/1.2.3/forces.json`.
 Batteries a player can buy for a base (Typhon, YJ-12, Bastion-P and
 others) are in `world-sandbox/coastal_batteries.py`.
+
+Since 2 January 2027 (after 1.2.26) the lists use the units that had joined the
+collection and stood idle: K9, PzH 2000, CAESAR, Type 99, 2S19 and Smerch guns
+and rockets, CV90s, Type 10 and Type 96, SAMP/T NG, IRIS-T SLM, Type 03, Tien
+Kung III, HQ-22 and Buk-M3. France and the United Kingdom are listed now. Of 211
+entries 171 are in service, 21 the closest type and 19 stand-ins. Twenty-six
+nations sell batteries of their own. How Dynamic Campaign Mod reads the lists, as
+the ground war's author found in its code (1.0.7): garrisons are filled from the
+front of the list, up to four; air defence takes the first two at a naval or
+air base and the first at a port; troops the first two at a naval base and the
+first elsewhere. So the order matters and a long list does not help. Garrisons
+and air defence are fixed when a campaign starts: a running one keeps its own.
+
+[UNUSED-UNITS.md](UNUSED-UNITS.md) lists the land units that are still used
+nowhere, and why. Measure it again with `tools/audit_unit_use.py`.
+
+The missions of the Task Force campaigns were left alone. The ones about a target on
+land have their land units already; in the others more would be scenery that
+costs frames. Generated forces are at sea and in the air by their rules
+(`generated-forces/force-rules.json`).
 
 Every unit comes from the game or from a mod in the published standard list
 (`docs/releases/1.2.2/update/LOAD-ORDER.txt`), and every air-defence launcher

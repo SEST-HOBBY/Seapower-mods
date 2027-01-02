@@ -10,7 +10,7 @@
 # for crewed squadrons only (DCM's worn-out trigger); aircraft that have fired coming
 # into a battle with what they have left; launchers that share missiles, saved ship loadouts and own aircraft loadouts; runways put out in a battle
 # on the report's front page and on the campaign map; the BASES list of the campaign's bottom bar; missiles dropped in pallets
-# in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; a campaign strike flying through a battle fought on its way; the GCO features that meet at a battle's end and in a save, all on at once; command of friendly forces
+# in DCM's strikes, stealth aircraft in them and the words of their reports, medals in MNO's campaigns, GCO's newspapers, missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; a campaign strike flying through a battle fought on its way; the GCO features that meet at a battle's end and in a save, all on at once; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
 # prices and the points for ships at the start of a Career; GCO's fixed fleet
 # (the fleet ledger, no warships built, the enemy's groups from his reserve); allied
@@ -171,6 +171,9 @@ t BaseDamageTests "$here/BaseDamageTests.cs"
 t BaseListTests "$here/BaseListTests.cs"
 t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
+t StealthStrikesTests "$here/StealthStrikesTests.cs"
+t MedalTests "$here/MedalTests.cs"
+t WorldPressTests "$here/WorldPressTests.cs"
 t FlightStoresTests "$here/FlightStoresTests.cs" "$beta/runtime/FlightStoresRules.cs"
 t LoadoutFlexTests "$here/LoadoutFlexTests.cs" "$beta/runtime/LauncherShareRules.cs" "$beta/runtime/SavedLoadoutsRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
@@ -217,6 +220,7 @@ t StrikePlanTests "$here/StrikePlanTests.cs" "$beta/runtime/StrikePlanner.cs" "$
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/SalvoSelectRules.cs"
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
+t GcoMenuTests "$here/GcoMenuTests.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t GallerySheetTests "$here/GallerySheetTests.cs" "$beta/runtime/GallerySheetRules.cs" "$beta/runtime/OwnAirLoadsRules.cs" "$beta/runtime/SavedLoadoutsRules.cs"
 t CitationFrontTests "$here/CitationFrontTests.cs"
@@ -371,6 +375,12 @@ run bases-list mono "$out/BaseListTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$gco/dynamic_campaigns/sest-world-regions-2028/sest-tutorial.json"
 run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
+run stealth-strikes mono "$out/StealthStrikesTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run medals mono "$out/MedalTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run gco-newspapers mono "$out/WorldPressTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run flight-stores mono "$out/FlightStoresTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source" "$flat/Seapower-Scripts.dll" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run loadout-flex mono "$out/LoadoutFlexTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$root/mods-source"
@@ -422,6 +432,8 @@ run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dl
 run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run gallery-sheet mono "$out/GallerySheetTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/mods-source"
+run gco-menu mono "$out/GcoMenuTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "$dcm" \
+    "$root/integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run citation-front mono "$out/CitationFrontTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm"
 run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/gco_commanders" "$root/integration/dist/SEST_Integration/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}

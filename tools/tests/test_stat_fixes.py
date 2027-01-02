@@ -58,7 +58,7 @@ def left_out():
     """{(target, key)} the committed REVIEW.md lists under "Left out by the build"."""
     text = build_pack.REVIEW.read_text(encoding="utf-8")
     part = text.split("## Left out by the build", 1)[1] if "## Left out by the build" in text else ""
-    return {(m.group(1), m.group(2)) for m in re.finditer(r"^\| (\S+\.ini) \| ([\w./-]+) \|", part, re.M)}
+    return {(m.group(1), m.group(2)) for m in re.finditer(r"^\| (\S+\.ini) \| ([\w./+-]+) \|", part, re.M)}
 
 
 class StatFixes(unittest.TestCase):
@@ -99,7 +99,7 @@ class StatFixes(unittest.TestCase):
         self.assertEqual(twice, [], "one value per key: curate.py must drop the proposal a reviewed value replaces")
         skipped = left_out()
         missing = [f"{r['target']} {r['key']}" for r in rows
-                   if (r["target"], r["key"]) not in applied and (r["target"], r["key"]) not in skipped]
+                   if (r["target"], r["key"].lstrip("+")) not in applied and (r["target"], r["key"]) not in skipped]
         self.assertEqual(missing, [], "fixes.tsv rows neither in a stub nor in REVIEW.md")
 
     def test_every_value_cites_its_source(self):

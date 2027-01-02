@@ -153,6 +153,21 @@
       ]
     },
     {
+      "target": "mq28_gbu-53",
+      "source": "dts_gbu-53",
+      "basis": "GBU-53/B StormBreaker: the same bomb as dts_gbu-53; it was priced as an anti-ship missile"
+    },
+    {
+      "target": "mq28_gbu-54",
+      "source": "usn_gbu-38_10",
+      "basis": "GBU-54 Laser JDAM-ER: a GBU-38 500-lb JDAM plus a laser sensor and a wing kit, neither priced separately, so this is a floor; it was priced as an anti-ship missile"
+    },
+    {
+      "target": "dts_gbu-75",
+      "source": "usn_gbu-75_jdam_lr",
+      "basis": "GBU-75 JDAM LR: the same weapon as usn_gbu-75_jdam_lr; no unit price is published, so this is a floor; it was priced as an anti-ship missile"
+    },
+    {
       "target": "usaf_gbu-54",
       "source": "usn_gbu-38_10",
       "basis": "GBU-54 Laser JDAM: a GBU-38 500-lb JDAM plus a laser sensor kit, same JDAM family as catalog usn_gbu-38_10 (JDAM complete round); the laser sensor is not priced separately"
@@ -3279,6 +3294,30 @@
       "sources": [
         {
           "title": "Wikipedia, Boeing 777 (read 19 Dec 2026)",
+          "url": "https://en.wikipedia.org/wiki/Boeing_777"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "target": "civ_b777_300ersf_kalitta",
+      "category": "Aircraft",
+      "basis": "Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added",
+      "estimate": {
+        "historical": "375500000",
+        "historical_year": "2019",
+        "historical_method": "published price",
+        "current": "493504166",
+        "current_year": "2019",
+        "current_method": "CPI conversion",
+        "note": "Historical: 375,500,000 USD (2019). Current: x 334.4 / 254.4 (policy CPI anchors, 2019) = 493.5M, rounded"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, Boeing 777 (read 2 Jan 2027)",
           "url": "https://en.wikipedia.org/wiki/Boeing_777"
         },
         {

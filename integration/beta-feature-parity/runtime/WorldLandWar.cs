@@ -23,7 +23,8 @@ namespace Sest.RuntimeFixes;
 //    chooses. Expanded Ground Forces buys divisions besides and leaves these
 //    alone; a mod that takes them over itself is left to do so.
 // 3. American divisions embark in the United States. DCM takes a nation's
-//    first main base by name, which for the US is Bahrain.
+//    first main base by name, which for the US is Bahrain. An army with a front
+//    of its own is raised for that front only (LandWarRules.Serves).
 // 4. What the Land war page of F11 shows. It only reads, and only what the
 //    player may know: DCM's own Fronts report, with its fog of war.
 //
@@ -171,16 +172,19 @@ internal static class WorldLandWar
 
     // ---- Ports of embarkation -----------------------------------------------
 
-    internal static void BeforeProduced(object __instance, object __3)
+    // False: this nation's army does not serve on that front; DCM asks the next nation.
+    internal static bool BeforeProduced(object __instance, string __1, object __3, ref bool __result)
     {
         aim = double.NaN;
         try
         {
-            if (!Gco(state.GetValue(__instance))) return;
+            if (!Gco(state.GetValue(__instance))) return true;
+            if (!LandWarRules.Serves(__1, (string)keyId.GetValue(theatreKey.GetValue(__3)))) return __result = false;
             var line = (List<int>)theatreCells.GetValue(__3);
             if (line.Count > 0) aim = (double)lon.GetValue(centre.GetValue(((IList)cells.GetValue(map.GetValue(fronts.GetValue(__instance))))[line[line.Count / 2]]));
         }
         catch (Exception ex) { Stop(ex); }
+        return true;
     }
 
     // A finalizer, so that a fault in DCM's own code cannot leave the front behind.

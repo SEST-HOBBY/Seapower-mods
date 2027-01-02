@@ -902,11 +902,16 @@ with its time and from the base's stock. `FlightStores=0` leaves it out
 launchers that are one launcher under several names take each other's missiles. It widens
 the one list every stores editor asks, keeps guided missiles to ships with the fire control,
 pools a ship's only launcher of a kind, and in the battle lends a swapped cell the sensors
-of a launcher that carries that kind as built. `runtime/SavedLoadouts.cs` adds the line of
+of a launcher that carries that kind as built. A ship whose author gave it missiles steered by
+data link counts as able to steer them, also when its sensors lack the game's `DatalinkGuidance`
+mark (U.S. Navy 2027's Aegis link). `runtime/SavedLoadouts.cs` adds the line of
 saved ship loadouts to the game's stores editor (mission editor, Task Force campaigns) and
 DCM's; `runtime/OwnAirLoads.cs` and `OwnAirLoadsView.cs` make a player's own aircraft
 loadout one more loadout in the game's memory of the aircraft's file, so that everything
-that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the screen.
+that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the screen, and
+looks again when a window gets its ship only after it was made. At a flight deck the saved
+loadout on the screen must be the very object in the aircraft's own list: the game looks it up
+by reference after it has taken the aircraft from its squadron.
 `LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
 (`tests/LoadoutFlexTests.cs`).
 
@@ -948,6 +953,18 @@ puts them back. `BattleSalvos=0` leaves it out (`tests/BattleSalvosTests.cs`). `
 missile whose file says `Power=0` (the MALD decoys): DCM took 0 for unread and gave
 it the usual 25 in battles it settles. `DecoyRounds=0` leaves it out. The boxes, the
 missiles and the decoys are in `tests/PalletStrikesTests.cs`.
+
+`runtime/StealthStrikes.cs` (rule in `StealthRules.cs`) counts an aircraft's radar
+size in strikes DCM settles on the campaign map. `BaseStrikes.PkFactorsAtAircraft`
+counts the SAM, the height, jammers and chaff only, so B-2s fell like any jet. A
+postfix multiplies the chance a shot by the fourth root of `AircraftSpec.RcsM2` in
+m2, from 1 m2 down and never under a tenth; infrared SAMs are left alone. Losses,
+expected losses and the AI's choices go through that method, for both sides. It
+stands aside when DCM's own answer already changes with the radar size.
+`StealthStrikes=0` leaves it out. `runtime/StrikeWording.cs` changes "before they
+launched" in DCM's strike reports to "before they could fire their missiles"
+(transpiler on `ShootersEngaged` and `StrikePaper.Key`, texts only);
+`StrikeWording=0` leaves it out (`tests/StealthStrikesTests.cs`).
 
 `runtime/MissileNetwork.cs` (rules and weapon list in `MissileNetworkRules.cs`) tells
 modern missiles in flight where their target is while their side holds it live. The

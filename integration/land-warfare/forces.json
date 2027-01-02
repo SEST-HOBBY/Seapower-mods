@@ -5,12 +5,12 @@
   "South_Korea": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "K55 (M109A2 built under licence)",
+     "unit": "kr_spa_k9",
+     "stands_for": "K9A1",
      "basis": "in service",
      "page": "List of equipment of the Republic of Korea Army",
-     "find": "K55",
-     "checked": "2026-12-22"
+     "find": "K9/A1 Thunder",
+     "checked": "2027-01-02"
     },
     {
      "unit": "skr_k239_mlrs",
@@ -85,9 +85,12 @@
   "Norway": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "K9 Thunder (replaced the M109A3GN)",
-     "basis": "stand-in"
+     "unit": "kr_spa_k9",
+     "stands_for": "K9 VIDAR",
+     "basis": "in service",
+     "page": "K9 Thunder",
+     "find": "VIDAR",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -118,26 +121,32 @@
      "checked": "2026-12-22"
     },
     {
-     "unit": "usa_ifv_bradley",
+     "unit": "swe_strf9040c",
      "stands_for": "CV9030N",
-     "basis": "stand-in"
-    },
-    {
-     "unit": "usa_apc_m113",
-     "stands_for": "M113",
-     "basis": "in service",
+     "basis": "closest type",
      "page": "List of equipment of the Norwegian Army",
-     "find": "M113",
-     "checked": "2026-12-22"
+     "find": "Combat Vehicle 90",
+     "checked": "2027-01-02"
     }
    ]
   },
   "Germany": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "Panzerhaubitze 2000",
-     "basis": "stand-in"
+     "unit": "de_spa_pzh2000",
+     "stands_for": "PzH 2000",
+     "basis": "in service",
+     "page": "List of modern equipment of the German Army",
+     "find": "PzH 2000",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "fr_mlrs_m270",
+     "stands_for": "MARS II (M270A1)",
+     "basis": "in service",
+     "page": "List of modern equipment of the German Army",
+     "find": "M270A1 MLRS",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -148,6 +157,14 @@
      "page": "MIM-104 Patriot",
      "find": "Germany",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "swe_iristslm_sam",
+     "stands_for": "IRIS-T SLM",
+     "basis": "in service",
+     "page": "IRIS-T",
+     "find": "first IRIS-T SLM fire unit in German",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
@@ -177,9 +194,12 @@
   "Australia": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
+     "unit": "kr_spa_k9",
      "stands_for": "AS9 Huntsman",
-     "basis": "stand-in"
+     "basis": "in service",
+     "page": "K9 Thunder",
+     "find": "AS9",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -221,6 +241,14 @@
   },
   "Poland": {
    "garrisons": [
+    {
+     "unit": "kr_spa_k9",
+     "stands_for": "K9PL and the Krab",
+     "basis": "in service",
+     "page": "List of equipment of the Polish Land Forces",
+     "find": "Krab",
+     "checked": "2027-01-02"
+    },
     {
      "unit": "wp_mlrs_bm-21",
      "stands_for": "BM-21 Grad",
@@ -270,6 +298,14 @@
   "Turkey": {
    "garrisons": [
     {
+     "unit": "kr_spa_k9",
+     "stands_for": "T-155 Fırtına",
+     "basis": "closest type",
+     "page": "List of equipment of the Turkish Land Forces",
+     "find": "T-155",
+     "checked": "2027-01-02"
+    },
+    {
      "unit": "usa_spa_m110a1",
      "stands_for": "M110A2",
      "basis": "in service",
@@ -318,12 +354,28 @@
   "Greece": {
    "garrisons": [
     {
+     "unit": "de_spa_pzh2000",
+     "stands_for": "PzH 2000",
+     "basis": "in service",
+     "page": "List of equipment of the Hellenic Army",
+     "find": "PzH 2000GR",
+     "checked": "2027-01-02"
+    },
+    {
      "unit": "usa_spa_m109a2",
      "stands_for": "M109",
      "basis": "in service",
      "page": "List of equipment of the Hellenic Army",
      "find": "M109",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "fr_mlrs_m270",
+     "stands_for": "M270 rocket launcher",
+     "basis": "in service",
+     "page": "List of equipment of the Hellenic Army",
+     "find": "M270",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -334,6 +386,14 @@
      "page": "MIM-104 Patriot",
      "find": "Greece",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_sam_site_sa_20a",
+     "stands_for": "S-300PMU1",
+     "basis": "in service",
+     "page": "S-300 missile system",
+     "find": "Greece first fired an S-300",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
@@ -398,8 +458,8 @@
   "Sweden": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "Archer",
+     "unit": "fr_spa_caesar",
+     "stands_for": "Archer (a wheeled 155 mm gun, as here)",
      "basis": "stand-in"
     }
    ],
@@ -411,6 +471,14 @@
      "page": "List of equipment of the Swedish Army",
      "find": "Patriot",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "swe_iristslm_sam",
+     "stands_for": "IRIS-T SLM",
+     "basis": "in service",
+     "page": "IRIS-T SL",
+     "find": "7 SLM fire units",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
@@ -423,25 +491,39 @@
      "checked": "2026-12-22"
     },
     {
-     "unit": "usa_ifv_bradley",
-     "stands_for": "Stridsfordon 90",
-     "basis": "stand-in"
+     "unit": "swe_strf9040c",
+     "stands_for": "Strf 9040C",
+     "basis": "in service",
+     "page": "Combat Vehicle 90",
+     "find": "9040C",
+     "checked": "2027-01-02"
     }
    ]
   },
   "Denmark": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "CAESAR / ATMOS",
+     "unit": "fr_spa_caesar",
+     "stands_for": "ATMOS (a wheeled 155 mm gun, as here)",
      "basis": "stand-in"
     }
    ],
    "airDefence": [
     {
-     "unit": "usa_sam_site_pac-3_small",
-     "stands_for": "ground-based air defence on order",
-     "basis": "stand-in"
+     "unit": "fr_sam_site_samp-t_ng_small",
+     "stands_for": "SAMP/T NG",
+     "basis": "in service",
+     "page": "SAMP/T",
+     "find": "Denmark",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "swe_iristslm_sam",
+     "stands_for": "IRIS-T SLM",
+     "basis": "in service",
+     "page": "IRIS-T SL",
+     "find": "> 2 SLM fire units",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
@@ -454,12 +536,12 @@
      "checked": "2026-12-22"
     },
     {
-     "unit": "usa_apc_m113",
-     "stands_for": "M113",
-     "basis": "in service",
-     "page": "Royal Danish Army",
-     "find": "M113",
-     "checked": "2026-12-22"
+     "unit": "swe_strf9040c",
+     "stands_for": "CV9035DK",
+     "basis": "closest type",
+     "page": "List of equipment of the Royal Danish Army",
+     "find": "CV9035DK",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -500,9 +582,12 @@
   "Netherlands": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "Panzerhaubitze 2000",
-     "basis": "stand-in"
+     "unit": "de_spa_pzh2000",
+     "stands_for": "PzH 2000NL",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Netherlands Army",
+     "find": "PzH 2000",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -525,18 +610,24 @@
      "checked": "2026-12-22"
     },
     {
-     "unit": "usa_ifv_bradley",
+     "unit": "swe_strf9040c",
      "stands_for": "CV9035NL",
-     "basis": "stand-in"
+     "basis": "closest type",
+     "page": "List of equipment of the Royal Netherlands Army",
+     "find": "CV9035NL",
+     "checked": "2027-01-02"
     }
    ]
   },
   "Belgium": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spa_caesar",
      "stands_for": "CAESAR",
-     "basis": "stand-in"
+     "basis": "in service",
+     "page": "List of equipment of the Belgian Land Component",
+     "find": "CAESAR NG",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -554,11 +645,35 @@
      "page": "VBMR Griffon",
      "find": "Belgi",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "fr_apc_serval",
+     "stands_for": "Serval",
+     "basis": "in service",
+     "page": "List of equipment of the Belgian Land Component",
+     "find": "Serval",
+     "checked": "2027-01-02"
     }
    ]
   },
   "Italy": {
    "garrisons": [
+    {
+     "unit": "de_spa_pzh2000",
+     "stands_for": "PzH 2000",
+     "basis": "in service",
+     "page": "List of equipment of the Italian Army",
+     "find": "PzH 2000",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "fr_mlrs_m270",
+     "stands_for": "M270 rocket launcher",
+     "basis": "in service",
+     "page": "List of equipment of the Italian Army",
+     "find": "M270",
+     "checked": "2027-01-02"
+    },
     {
      "unit": "it_spaa_sidam_25",
      "stands_for": "SIDAM 25",
@@ -566,6 +681,14 @@
     }
    ],
    "airDefence": [
+    {
+     "unit": "fr_sam_site_samp-t_ng_small",
+     "stands_for": "SAMP/T NG",
+     "basis": "in service",
+     "page": "SAMP/T",
+     "find": "Italy",
+     "checked": "2027-01-02"
+    },
     {
      "unit": "fr_sam_site_samp-t_small",
      "stands_for": "SAMP/T",
@@ -596,9 +719,20 @@
   "Japan": {
    "garrisons": [
     {
-     "unit": "jsdf_mbt_type74",
-     "stands_for": "Type 74 (withdrawn 2024; stands for the Type 90 and Type 10)",
-     "basis": "closest type"
+     "unit": "jp_spa_type99",
+     "stands_for": "Type 99 155 mm howitzer",
+     "basis": "in service",
+     "page": "List of equipment of the Japan Ground Self-Defense Force",
+     "find": "Type 99 155 mm Self-propelled Howitzer",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "jsdf_sam_type81",
+     "stands_for": "Type 81 Tan-SAM",
+     "basis": "in service",
+     "page": "Type 81 (missile)",
+     "find": "Japan",
+     "checked": "2026-12-22"
     }
    ],
    "airDefence": [
@@ -611,42 +745,69 @@
      "checked": "2026-12-22"
     },
     {
-     "unit": "jsdf_sam_type81",
-     "stands_for": "Type 81 Tan-SAM",
+     "unit": "jp_sam_site_jp_chusam_705",
+     "stands_for": "Type 03 Chu-SAM",
      "basis": "in service",
-     "page": "Type 81 (missile)",
-     "find": "Japan",
-     "checked": "2026-12-22"
+     "page": "List of equipment of the Japan Ground Self-Defense Force",
+     "find": "Type 03 medium-range surface-to-air missile",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
     {
-     "unit": "jsdf_mbt_type74",
-     "stands_for": "Type 74 (withdrawn 2024; stands for the Type 90 and Type 10)",
-     "basis": "closest type"
+     "unit": "jp_type10_705",
+     "stands_for": "Type 10",
+     "basis": "in service",
+     "page": "List of equipment of the Japan Ground Self-Defense Force",
+     "find": "[[Type 10]]",
+     "checked": "2027-01-02"
     },
     {
-     "unit": "jsdf_apc_type73",
-     "stands_for": "Type 73",
+     "unit": "jp_type96_705",
+     "stands_for": "Type 96 armoured personnel carrier",
      "basis": "in service",
-     "page": "Type 73 armored personnel carrier",
-     "find": "Japan",
-     "checked": "2026-12-22"
+     "page": "List of equipment of the Japan Ground Self-Defense Force",
+     "find": "Type 96 armored personnel carrier",
+     "checked": "2027-01-02"
     }
    ]
   },
   "RoC": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "M109A2",
+     "unit": "roc_spa_m109",
+     "stands_for": "M109A2 and A5",
      "basis": "in service",
      "page": "List of equipment of the Republic of China Army",
-     "find": "M109",
-     "checked": "2026-12-22"
+     "find": "M109A2/A5",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "roc_mlrs_lt2000",
+     "stands_for": "Thunderbolt-2000",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of China Army",
+     "find": "Thunderbolt-2000",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "roc_spa_m110a2",
+     "stands_for": "M110A2",
+     "basis": "in service",
+     "page": "List of equipment of the Republic of China Army",
+     "find": "M110A2",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
+    {
+     "unit": "roc_sam_site_tk3",
+     "stands_for": "Tien Kung III",
+     "basis": "in service",
+     "page": "Sky Bow",
+     "find": "Kung",
+     "checked": "2027-01-02"
+    },
     {
      "unit": "usa_sam_site_pac-3_small",
      "stands_for": "Patriot PAC-3",
@@ -658,28 +819,20 @@
    ],
    "troops": [
     {
-     "unit": "usa_mbt_m60",
-     "stands_for": "M60A3 TTS",
+     "unit": "roc_mbt_m1a2t",
+     "stands_for": "M1A2T",
      "basis": "in service",
-     "page": "List of equipment of the Republic of China Army",
-     "find": "M60A3",
-     "checked": "2026-12-22"
-    },
-    {
-     "unit": "usa_mbt_abrams",
-     "stands_for": "M1A2T Abrams",
-     "basis": "closest type",
      "page": "List of equipment of the Republic of China Army",
      "find": "M1A2T",
-     "checked": "2026-12-22"
+     "checked": "2027-01-02"
     },
     {
-     "unit": "usa_apc_m113",
-     "stands_for": "M113",
+     "unit": "roc_apc_cm32",
+     "stands_for": "CM-32",
      "basis": "in service",
-     "page": "List of equipment of the Republic of China Army",
-     "find": "M113",
-     "checked": "2026-12-22"
+     "page": "CM-32",
+     "find": "CM-32",
+     "checked": "2027-01-02"
     }
    ]
   },
@@ -692,6 +845,14 @@
      "page": "List of equipment of the Royal Thai Army",
      "find": "M109",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "fr_spa_caesar",
+     "stands_for": "CAESAR",
+     "basis": "in service",
+     "page": "List of equipment of the Royal Thai Army",
+     "find": "CAESAR self-propelled howitzer",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -808,6 +969,14 @@
      "page": "M109 howitzer",
      "find": "Saudi Arabia",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "fr_spa_caesar",
+     "stands_for": "CAESAR",
+     "basis": "in service",
+     "page": "Saudi Arabian National Guard",
+     "find": "CAESAR self-propelled howitzer",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -853,6 +1022,14 @@
      "unit": "usa_spa_m109a2",
      "stands_for": "PLZ-45",
      "basis": "stand-in"
+    },
+    {
+     "unit": "wp_bm-30_mlrs",
+     "stands_for": "BM-30 Smerch",
+     "basis": "in service",
+     "page": "Kuwait Army",
+     "find": "BM-30 Smerch",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -890,6 +1067,14 @@
      "page": "M109 howitzer",
      "find": "United Arab Emirates",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_bm-30_mlrs",
+     "stands_for": "BM-30 Smerch",
+     "basis": "in service",
+     "page": "BM-30 Smerch",
+     "find": "{{UAE}}",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -921,9 +1106,12 @@
   "Qatar": {
    "garrisons": [
     {
-     "unit": "usa_spa_m109a2",
-     "stands_for": "Panzerhaubitze 2000",
-     "basis": "stand-in"
+     "unit": "de_spa_pzh2000",
+     "stands_for": "PzH 2000",
+     "basis": "in service",
+     "page": "Qatari Emiri Land Force",
+     "find": "PzH 2000",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -1003,12 +1191,28 @@
   "India": {
    "garrisons": [
     {
+     "unit": "kr_spa_k9",
+     "stands_for": "K9 Vajra-T",
+     "basis": "in service",
+     "page": "List of equipment of the Indian Army",
+     "find": "K9 Vajra-T",
+     "checked": "2027-01-02"
+    },
+    {
      "unit": "wp_mlrs_bm-21",
      "stands_for": "BM-21 Grad",
      "basis": "in service",
      "page": "List of equipment of the Indian Army",
      "find": "BM-21",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_bm-30_mlrs",
+     "stands_for": "BM-30 Smerch",
+     "basis": "in service",
+     "page": "List of equipment of the Indian Army",
+     "find": "BM-30 Smerch",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -1057,6 +1261,22 @@
      "page": "List of equipment of the Egyptian Army",
      "find": "M109",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "kr_spa_k9",
+     "stands_for": "K9A1EGY",
+     "basis": "in service",
+     "page": "K9 Thunder",
+     "find": "K9A1EGY",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "fr_mlrs_m270",
+     "stands_for": "M270 rocket launcher",
+     "basis": "in service",
+     "page": "List of equipment of the Egyptian Army",
+     "find": "M270",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -1158,6 +1378,14 @@
      "unit": "pla_spa_plz-83",
      "stands_for": "Type 83 (stands for the PLZ-05)",
      "basis": "closest type"
+    },
+    {
+     "unit": "pla_phl-03_mlrs",
+     "stands_for": "PHL-03",
+     "basis": "in service",
+     "page": "List of equipment of the People's Liberation Army Ground Force",
+     "find": "PHL-03",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -1168,6 +1396,14 @@
      "page": "HQ-9",
      "find": "HQ-9B",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "pla_sam_site_hq-22a",
+     "stands_for": "HQ-22",
+     "basis": "in service",
+     "page": "People's Liberation Army Air Force",
+     "find": "HQ-22",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
@@ -1200,6 +1436,22 @@
   "Russia": {
    "garrisons": [
     {
+     "unit": "wp_spa_2s19",
+     "stands_for": "2S19 Msta-S",
+     "basis": "in service",
+     "page": "List of equipment of the Russian Ground Forces",
+     "find": "2S19 Msta",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "wp_bm-30_mlrs",
+     "stands_for": "BM-30 Smerch",
+     "basis": "in service",
+     "page": "List of equipment of the Russian Ground Forces",
+     "find": "BM-30 Smerch",
+     "checked": "2027-01-02"
+    },
+    {
      "unit": "wp_spa_2s3",
      "stands_for": "2S3 Akatsiya",
      "basis": "in service",
@@ -1216,6 +1468,14 @@
      "page": "S-400 missile system",
      "find": "Russia",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "wp_sam_site_sa-27",
+     "stands_for": "Buk-M3",
+     "basis": "in service",
+     "page": "Buk missile system",
+     "find": "Buk-M3",
+     "checked": "2027-01-02"
     }
    ],
    "troops": [
@@ -1406,6 +1666,14 @@
      "page": "List of equipment of the Pakistan Army",
      "find": "M109",
      "checked": "2026-12-22"
+    },
+    {
+     "unit": "usa_spa_m110a1",
+     "stands_for": "M110A2",
+     "basis": "in service",
+     "page": "List of equipment of the Pakistan Army",
+     "find": "M110A2",
+     "checked": "2027-01-02"
     }
    ],
    "airDefence": [
@@ -1452,6 +1720,14 @@
   },
   "Indonesia": {
    "garrisons": [
+    {
+     "unit": "fr_spa_caesar",
+     "stands_for": "CAESAR",
+     "basis": "in service",
+     "page": "List of equipment of the Indonesian Army",
+     "find": "Nexter CAESAR",
+     "checked": "2027-01-02"
+    },
     {
      "unit": "usa_spa_m109a2",
      "stands_for": "M109A4BE",
@@ -1540,6 +1816,104 @@
      "page": "List of equipment of the Singapore Army",
      "find": "M113",
      "checked": "2026-12-26"
+    }
+   ]
+  },
+  "France": {
+   "garrisons": [
+    {
+     "unit": "fr_spa_caesar",
+     "stands_for": "CAESAR",
+     "basis": "in service",
+     "page": "List of equipment of the French Army",
+     "find": "CAESAR self-propelled howitzer",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "fr_mlrs_m270",
+     "stands_for": "LRU (M270)",
+     "basis": "in service",
+     "page": "List of equipment of the French Army",
+     "find": "M270",
+     "checked": "2027-01-02"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "fr_sam_site_samp-t_ng_small",
+     "stands_for": "SAMP/T NG",
+     "basis": "in service",
+     "page": "SAMP/T",
+     "find": "France",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "fr_sam_site_samp-t_small",
+     "stands_for": "SAMP/T",
+     "basis": "in service",
+     "page": "SAMP/T",
+     "find": "France",
+     "checked": "2027-01-02"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "fr_mbt_leclerc",
+     "stands_for": "Leclerc XLR",
+     "basis": "in service",
+     "page": "List of equipment of the French Army",
+     "find": "Leclerc",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "fr_ifv_vbci",
+     "stands_for": "VBCI",
+     "basis": "in service",
+     "page": "List of equipment of the French Army",
+     "find": "VBCI",
+     "checked": "2027-01-02"
+    }
+   ]
+  },
+  "UK": {
+   "garrisons": [
+    {
+     "unit": "fr_spa_caesar",
+     "stands_for": "Archer (a wheeled 155 mm gun, as here)",
+     "basis": "stand-in"
+    },
+    {
+     "unit": "fr_mlrs_m270",
+     "stands_for": "M270 rocket launcher",
+     "basis": "in service",
+     "page": "List of equipment of the British Army",
+     "find": "M270",
+     "checked": "2027-01-02"
+    }
+   ],
+   "airDefence": [
+    {
+     "unit": "raf_rapier_launcher",
+     "stands_for": "Sky Sabre (Land Ceptor)",
+     "basis": "stand-in"
+    }
+   ],
+   "troops": [
+    {
+     "unit": "uk_mbt_fv4030_4",
+     "stands_for": "Challenger (stands for the Challenger 2 and 3)",
+     "basis": "closest type",
+     "page": "List of equipment of the British Army",
+     "find": "Challenger 2",
+     "checked": "2027-01-02"
+    },
+    {
+     "unit": "uk_ifv_fv510",
+     "stands_for": "Warrior",
+     "basis": "in service",
+     "page": "List of equipment of the British Army",
+     "find": "Warrior tracked armoured vehicle",
+     "checked": "2027-01-02"
     }
    ]
   }

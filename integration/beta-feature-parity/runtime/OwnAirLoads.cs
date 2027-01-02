@@ -50,6 +50,7 @@ internal static class OwnAirLoads
             Api.Postfix(Api.Method(typeof(Loadout), "get_DisplayName", typeof(string)), typeof(OwnAirLoads), nameof(AfterDisplayName), HarmonyId);
             var converter = Api.Type(game, "SeapowerUI.LoadoutNameConverter").GetMethod("Convert", Api.All);
             if (converter != null) Api.Postfix(converter, typeof(OwnAirLoads), nameof(AfterConvert), HarmonyId);
+            Api.Hooks(Api.Method(typeof(LanguageResourceHandler), "getText", typeof(string), typeof(string), typeof(string), typeof(bool), typeof(bool)), typeof(OwnAirLoads), nameof(BeforeText), null, HarmonyId);
             // Aircraft read before this plugin started.
             if (byUnit.Count > 0 && ini.GetField("_cacheWithoutExtension", Api.All)?.GetValue(null) is IDictionary cached)
                 foreach (object handler in cached.Values.Cast<object>().ToList()) Opened(handler, true, getPath.Invoke(handler, null) as string);
@@ -98,6 +99,14 @@ internal static class OwnAirLoads
     internal static void AfterDisplayName(Loadout __instance, ref string __result) { if (NameOf(__instance?.Name) is string name) __result = name; }
     internal static void AfterConvert(object __0, ref object __result) { if (NameOf(__0 as string) is string name) __result = name; }
 
+    // The line of a flight deck's task asks the language file for a loadout's name.
+    internal static bool BeforeText(string __0, string __1, ref string __result)
+    {
+        if (__0 != "LoadoutNames" || !(NameOf(__1) is string name)) return true;
+        __result = name;
+        return false;
+    }
+
     // ---- for the window
 
     internal static IniHandler Ini(string unit) => Utils.openIniFile("/aircraft", "/" + unit + ".ini", logErrors: false);
@@ -137,12 +146,37 @@ internal static class OwnAirLoads
     // Into a list on the screen: in its old place, or at the end; out when deleted.
     internal static Loadout Show(IList list, string unit, OwnAirLoadsRules.Load load)
     {
-        int at = -1;
-        for (int i = 0; i < list.Count; i++) if ((list[i] as Loadout)?.Name == load.Key) at = i;
-        if (load.Deleted) { if (at >= 0) list.RemoveAt(at); return null; }
-        var made = Fresh(unit, load.Key);
+        if (!load.Deleted) return Into(list, load.Key, Fresh(unit, load.Key));
+        for (int i = list.Count - 1; i >= 0; i--) if ((list[i] as Loadout)?.Name == load.Key) list.RemoveAt(i);
+        return null;
+    }
+
+    // A flight deck, in battle or in the mission editor. What is launched is found
+    // in the aircraft's own list by the very object that was picked, after the
+    // aircraft was taken from its squadron: so the list on the screen is filled
+    // again from that list, by the window itself, and never by a second copy.
+    // Aircraft waiting to launch know their loadout by its place in the list:
+    // nothing is taken out, a deleted one stays there out of reach by its year.
+    // False: not such a window.
+    internal static bool ShowOnDeck(object model, string unit, OwnAirLoadsRules.Load load, out Loadout made)
+    {
+        made = null;
+        var type = model?.GetType().GetProperty("SelectedAircraftType", Api.All)?.GetValue(model, null) as VehicleTypeOnBoard;
+        var fill = model?.GetType().GetMethod("GetAvailableLoadouts", Api.All, null, Type.EmptyTypes, null);
+        if (type?._loadouts == null || fill == null || !string.Equals(type._fileName, unit, StringComparison.OrdinalIgnoreCase)) return false;
+        made = Into(type._loadouts, load.Key, Fresh(unit, load.Key));
+        // How many the deck's stores are good for; 0 until it is asked.
+        if (model is FlightDeckViewModel deck) deck.FlightDeck?.UpdateLoadoutsAvailability();
+        fill.Invoke(model, null);
+        if (load.Deleted) made = null;
+        return true;
+    }
+
+    internal static Loadout Into(IList list, string key, Loadout made)
+    {
         if (made == null) return null;
-        if (at >= 0) list[at] = made; else list.Add(made);
+        for (int i = 0; i < list.Count; i++) if ((list[i] as Loadout)?.Name == key) { list[i] = made; return made; }
+        list.Add(made);
         return made;
     }
 
