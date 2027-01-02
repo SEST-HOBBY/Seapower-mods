@@ -183,7 +183,7 @@ class UpdateTests(unittest.TestCase):
                      "SpaceView", "WorldZones", "WorldSkip", "WorldWeek", "LauncherShare", "SavedLoadouts", "OwnAircraftLoadouts",
                      "GroundWar", "GroundPace", "GroundVehicles", "GroundMissions", "GroundBattles", "GroundGates", "GroundMap",
                      "GcoMenuButton", "StealthStrikes", "StrikeWording", "MedalsEarned", "WorldPress",
-                     "LoadoutsMenuButton", "WorldRulesFixed", "WarpSteps", "ContactClasses", "WorldPlanning", "EncyclopediaLoadouts"):
+                     "LoadoutsMenuButton", "WorldRulesFixed", "WarpSteps", "ContactClasses", "WorldPlanning", "EncyclopediaLoadouts", "EncyclopediaMenuLabel"):
             self.assertIn(f"\n{name}=1", switches)
         # Nobody's campaign changes its pace or its enemy by itself.
         for name in ("WorldCalmChosen", "WorldSpaceEnemyLooks"):

@@ -1,5 +1,7 @@
 MNO 1.2.28 | WHAT CHANGED (Runtime 1.39.0, MNO Ground War 1.1.0)
-LOADOUTS on the main menu, above ENCYCLOPEDIA: your own aircraft loadouts and saved loadouts of
+LOADOUT EDITOR on the main menu is the game's Encyclopedia: on an aircraft's page, "Build a
+loadout" hangs the weapons on the model (EncyclopediaMenuLabel=0 brings its old name back).
+LOADOUTS on the main menu, above it: your own aircraft loadouts and saved loadouts of
 ships and submarines, made and changed without a mission. They are the same ones you use in the
 mission editor, in Task Force campaigns and in Global Command Operations (LoadoutsMenuButton=0
 takes the button out).

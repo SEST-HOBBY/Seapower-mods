@@ -10,6 +10,7 @@ Never publish this folder, the update files or the development tree as a whole W
 
 | What | Source |
 |---|---|
+| The main menu's ENCYCLOPEDIA reads LOADOUT EDITOR (owner, 2 January 2027; `EncyclopediaMenuLabel`) | this branch |
 | LOADOUTS on the main menu: own aircraft loadouts, saved loadouts of ships and submarines (`LoadoutsMenuButton`) | branch of PR 219, after it |
 | A unit of the MNO Gallery on one printed page, with the player's own loadouts | PR 221 |
 | Loadouts picked on the aircraft itself in the Encyclopedia (`EncyclopediaLoadouts`, on since it worked in the game on 2 January 2027) | PR 222 |

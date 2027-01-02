@@ -54,6 +54,11 @@ static class EncyclopediaLoadsTests
         using (var other = otherGame == null ? null : ModuleDefinition.ReadModule(otherGame, read))
         {
             IEnumerable<TypeDefinition> Inside(TypeDefinition t) => new[] { t }.Concat(t.NestedTypes.SelectMany(Inside));
+            // The menu's words change after every part that finds the entry by its binding.
+            var calls = Inside(mod.MainModule.GetType("Sest.RuntimeFixes.RuntimeFixesMod")).SelectMany(t => t.Methods).Where(m => m.HasBody)
+                .Select(m => m.Body.Instructions.Select(i => i.Operand).OfType<MethodReference>().Select(c => c.DeclaringType.Name + "." + c.Name).ToList()).Single(c => c.Contains("EncyclopediaLoads.Label"));
+            foreach (string first in new[] { "EncyclopediaLoads.Start", "GalleryLink.Start", "GcoMenu.Start", "LoadoutsPage.Start" })
+                Check(calls.IndexOf(first) >= 0 && calls.IndexOf(first) < calls.IndexOf("EncyclopediaLoads.Label"), first + " before the menu's new words");
             var bodies = new[] { "EncyclopediaLoads", "EncyclopediaLoadsDriver" }.SelectMany(n => Inside(mod.MainModule.GetType("Sest.RuntimeFixes." + n))).SelectMany(t => t.Methods).Where(m => m.HasBody);
             int seen = 0;
             foreach (var member in bodies.SelectMany(m => m.Body.Instructions).Select(i => i.Operand).OfType<MemberReference>().Where(m => m.DeclaringType != null))
