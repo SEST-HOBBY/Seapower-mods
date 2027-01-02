@@ -910,6 +910,12 @@ that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the scr
 `LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
 (`tests/LoadoutFlexTests.cs`).
 
+**Own loadouts in the gallery** (`GallerySheet.cs`, `GallerySheetRules.cs`). Each time the gallery is
+opened from the game, the own aircraft loadouts and saved ship loadouts are written beside its page as
+`Gallery/my-loadouts.js`, which the page lists in "Your loadouts" and prints on a unit's one-page sheet.
+The file is the player's and is never part of a release: build an upload from the repository, not from an
+installed copy of the item. Tested by `tests/GallerySheetTests.cs`; not run in the game yet.
+
 `runtime/PalletStrikes.cs` (rule in `PalletStrikesRules.cs`) makes DCM count the
 missiles in a pallet box. An aircraft's loadout names the box, and DCM read its
 file: 85 kn under the parachute and warhead power 1, so a C-17A strike crossed the

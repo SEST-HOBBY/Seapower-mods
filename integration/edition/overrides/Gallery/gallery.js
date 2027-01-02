@@ -578,7 +578,7 @@ const input = () => ({
   cat: $('#category').value,
   subcat: $('#subcat').value,
   mod: $('#mod').value,
-  status: (view === 'mods' || view === 'systems' || view === 'envelopes' || view === 'weapons_sensors') ? '' : $('#status').value
+  status: (view === 'mods' || view === 'systems' || view === 'envelopes' || view === 'weapons_sensors' || view === 'loadouts') ? '' : $('#status').value
 });
 
 function entryFilter(e, f) {
@@ -886,60 +886,8 @@ function jumpToUnitId(uid) {
   }
 }
 
-// ============================================================================
-// COMPENDIUM (DOUBLE-PAGE SPREAD) RENDERER
-// ============================================================================
-function renderBookView(list, f) {
-  const catCounts = {};
-  for (const a of D.assets) catCounts[a.category] = (catCounts[a.category] || 0) + 1;
-  const chOrder = Object.keys(CHAPTER_META).filter(c => catCounts[c]);
-
-  const chapterBar = `<div class="chapter-bar">
-    <button class="chapter-pill ${!f.cat ? 'active' : ''}" data-ch="">All Chapters <small>(${D.assets.length})</small></button>
-    ${chOrder.map(c => {
-      const m = CHAPTER_META[c];
-      return `<button class="chapter-pill ${f.cat === c ? 'active' : ''}" data-ch="${esc(c)}"><span class="swatch" style="background:${m.color}"></span>${esc(m.short)} <small>(${catCounts[c]})</small></button>`;
-    }).join('')}
-  </div>`;
-
-  // Role / Subtype pill bar — only shown once a specific chapter is selected (keeps All Chapters clean & unambiguous)
-  let subcatBar = '';
-  if (f.cat) {
-    const subPool = D.assets.filter(a => a.category === f.cat);
-    const subCounts = {};
-    for (const a of subPool) {
-      const sc = assetMeta[a.asset_id].subcat;
-      subCounts[sc] = (subCounts[sc] || 0) + 1;
-    }
-    const subKeys = Object.keys(subCounts).sort((x, y) => subCounts[y] - subCounts[x] || x.localeCompare(y));
-    if (subKeys.length > 1) {
-      subcatBar = `<div class="subcat-bar">
-        <button class="subcat-pill ${!f.subcat ? 'active' : ''}" data-sub="">All ${esc(CHAPTER_META[f.cat]?.short || f.cat)} <small>(${subPool.length})</small></button>
-        ${subKeys.map(sc => `<button class="subcat-pill ${f.subcat === sc ? 'active' : ''}" data-sub="${esc(sc)}">${esc(sc)} <small>(${subCounts[sc]})</small></button>`).join('')}
-      </div>`;
-    }
-  }
-
-  if (!list.length) {
-    $('#content').innerHTML = chapterBar + subcatBar + '<div class="empty">No plates match these filters. Clear the search box or pick another chapter/role.</div>';
-    bindChapterAndSubPills();
-    return;
-  }
-
-  spreadIndex = Math.max(0, Math.min(spreadIndex, list.length - 1));
-  const a = list[spreadIndex];
-  const meta = assetMeta[a.asset_id];
-  const ch = CHAPTER_META[a.category] || {short: a.category, color: '#163f35', code: 'REF'};
-  const enc = encByAsset[a.asset_id] || [];
-  const tableRows = meta.units;
-  const factions = inferFactions(tableRows);
-  const audits = AUDIT_BY_ASSET[a.asset_id] || [];
-  const liveSpec = meta.spec;
-  const exactInEnc = enc.some(u => u.match === 'exact');
-  const primaryUnit = enc[0] || null; // Only the profile index guarantees a local PNG.
-
-  // Build Technical Specs Grid
-  let specCardsHtml = '';
+// The figures of a unit: [name, value, second line, bar in % or null], six at most.
+function specCards(a, liveSpec, tableRows, audits, enc, subcat) {
   if (liveSpec) {
     const cards = [];
     if (liveSpec.max_range_nmi != null) {
@@ -979,13 +927,7 @@ function renderBookView(list, f) {
     if (liveSpec.reloadable_at_sea) {
       cards.push(['At-Sea Resupply', 'Reloadable launcher', 'ReloadableWithoutMagazine', null]);
     }
-    specCardsHtml = cards.slice(0, 6).map(([k, v, sub, pct]) => `
-      <div class="spec-box">
-        <small>${esc(k)}</small>
-        <strong>${esc(v)}</strong>
-        <span>${esc(sub)}</span>
-        ${pct != null ? `<div class="spec-bar"><i style="width:${pct}%"></i></div>` : ''}
-      </div>`).join('');
+    return cards.slice(0, 6);
   } else if (audits.length && audits[0].weapon) {
     const w = audits[0].weapon;
     const cards = [
@@ -996,26 +938,322 @@ function renderBookView(list, f) {
       ['MNO Units', `${tableRows.length} linked`, `${enc.length} encyclopedia`, null],
       ['Photo Grade', `${a.quality_review?.quality_grade || '—'} / ${a.quality_review?.subject_visibility_grade || '—'}`, a.license, null]
     ];
-    specCardsHtml = cards.map(([k, v, sub, pct]) => `
+    return cards;
+  } else {
+    const liveCount = tableRows.filter(u => u.isLive).length;
+    const modSet = new Set(tableRows.map(u => u.mod).filter(Boolean));
+    const cards = [
+      ['In-Game Units', `${tableRows.length}`, liveCount ? `${liveCount} live in load order` : 'Archive reference', null],
+      ['Unit Role', subcat, a.category, null],
+      ['Contributing Mods', `${modSet.size}`, [...modSet].slice(0, 1).join('') || 'MNO / Base', null],
+      ['Photo Quality', `Grade ${a.quality_review?.quality_grade || '—'}`, `Visibility ${a.quality_review?.subject_visibility_grade || '—'} · ${a.quality_review?.priority || 'P4'}`, null],
+      ['Resolution', `${a.width} × ${a.height}`, a.format || 'JPEG', null],
+      ['Licence', a.license, a.photo_date ? String(a.photo_date).slice(0, 10) : 'Verified archive', null]
+    ];
+    return cards;
+  }
+}
+
+// ============================================================================
+// LOADOUTS: THE AUTHOR'S (specs.js) AND THE PLAYER'S OWN (my-loadouts.js)
+// The game writes my-loadouts.js beside this page each time it opens the
+// gallery. Without that file there are only the authors' loadouts.
+// ============================================================================
+let MINE = [];
+const picked = {};          // asset id -> key of the loadout chosen for its sheet
+
+function readMine() {
+  const raw = window.MNO_MY_LOADOUTS && Array.isArray(window.MNO_MY_LOADOUTS.loadouts) ? window.MNO_MY_LOADOUTS.loadouts : [];
+  MINE = raw.filter(l => l && l.unit && l.name && Array.isArray(l.stores)).map((l, i) => ({
+    key: 'mine' + i, mine: true, unit: String(l.unit).toLowerCase(), name: String(l.name), 
+    stores: l.stores.filter(x => Array.isArray(x) && x[1] > 0).map(([wid, count, name]) => ({wid: String(wid).toLowerCase(), count, name}))
+  }));
+}
+
+function fetchMine(done) {
+  const tag = document.createElement('script');
+  tag.src = 'my-loadouts.js?' + Date.now();
+  const end = () => { tag.remove(); readMine(); if (done) done(); };
+  tag.onload = end;
+  tag.onerror = end;
+  document.head.appendChild(tag);
+}
+
+function stockLoadouts(spec) {
+  return ((spec && spec.fits) || []).map((fit, i) => ({
+    key: 'stock' + i, mine: false, unit: spec._uid, name: spec.loadouts[i],
+    stores: Object.entries(fit || {}).map(([wid, count]) => ({wid, count}))
+  })).filter(l => l.stores.length);
+}
+
+const mineFor = units => {
+  const ids = new Set(units.map(u => String(u.unit_id).toLowerCase()));
+  return MINE.filter(l => ids.has(l.unit));
+};
+const unitName = uid => cleanDisplayString(S?.units?.[uid]?.name || encByUnit[uid]?.label || uid).split('\n')[0];
+
+// Its stores as table rows: like rounds on different racks count together,
+// the longest reach first, tanks and pods last.
+function storeRows(loadout) {
+  const rows = new Map();
+  for (const {wid, count, name} of loadout.stores) {
+    const rec = S?.units?.[wid];
+    const title = splitDisplayTitle(wid, rec?.name || name).title;
+    const rng = rec?.max_range_nmi ?? -1;
+    const key = normKey(title) + '|' + rng;
+    const row = rows.get(key);
+    if (row) row.count += count;
+    else rows.set(key, {wid, title, count, rng, spd: speedOf(rec), seeker: rec?.seeker || '—'});
+  }
+  return [...rows.values()].sort((a, b) => b.rng - a.rng || a.title.localeCompare(b.title));
+}
+const speedOf = rec => rec?.mach_limit != null ? `M${rec.mach_limit}` : (rec?.max_speed_kn != null ? `${rec.max_speed_kn} kn` : '—');
+const storeLine = loadout => storeRows(loadout).map(r => `${r.count}× ${r.title}`).join(', ');
+
+// The loadouts a unit's page offers, and the one chosen: the player's newest
+// own one until another is picked.
+function loadoutChoice(assetId, units, spec) {
+  const own = mineFor(units), stock = stockLoadouts(spec);
+  const key = picked[assetId] ?? (own.length ? own[own.length - 1].key : '');
+  return {own, stock, chosen: [...own, ...stock].find(l => l.key === key) || null};
+}
+
+function loadoutPickerHtml({own, stock, chosen}) {
+  if (!own.length && !stock.length) return '';
+  const option = l => `<option value="${l.key}"${chosen === l ? ' selected' : ''}>${esc(l.name)}</option>`;
+  return `
+    <div class="loadout-pick">
+      <label for="sheetLoadout">Loadout on the PDF</label>
+      <select id="sheetLoadout">
+        <option value="">All loadouts, in short</option>
+        ${own.length ? `<optgroup label="Your loadouts">${own.map(option).join('')}</optgroup>` : ''}
+        ${stock.length ? `<optgroup label="Loadouts of the unit">${stock.map(option).join('')}</optgroup>` : ''}
+      </select>
+    </div>
+    ${chosen ? `<p class="loadout-line">${chosen.mine ? '<span class="src-badge live">Yours</span> ' : ''}${esc(storeLine(chosen) || 'Nothing aboard')}</p>` : ''}`;
+}
+
+// ============================================================================
+// THE PRINTED SHEET: ONE UNIT ON ONE PAGE
+// Made when it is printed, in paper sizes, and measured: smaller type first,
+// then shorter lists (with a line that says how many are left out), until it
+// fits. 257 x 186 mm is inside the margins of both A4 and US Letter.
+// ============================================================================
+const SHEET_TYPE = [9, 8.5, 8, 7.5];                       // points
+const SHEET_ROWS = [                                       // longest lists first
+  {weapons: 24, sensors: 14, loadouts: 14, units: 8},
+  {weapons: 18, sensors: 10, loadouts: 12, units: 5},
+  {weapons: 14, sensors: 8, loadouts: 8, units: 3},
+  {weapons: 10, sensors: 6, loadouts: 5, units: 2},
+  {weapons: 7, sensors: 4, loadouts: 3, units: 1}
+];
+const FOLDER_CATEGORY = {aircraft: 'Aircraft & helicopters', vessels: 'Ships', submarines: 'Submarines', land_units: 'Land units', ammunition: 'Weapons & ammunition'};
+
+// What goes on the sheet. asset may be null: a unit without a photograph.
+function sheetModel(asset, loadout) {
+  const own = loadout && loadout.mine && S?.units?.[loadout.unit];
+  const meta = asset ? assetMeta[asset.asset_id] : null;
+  const spec = own ? {...own, _uid: loadout.unit} : (meta?.spec || null);
+  const category = asset?.category || FOLDER_CATEGORY[spec?.folder] || '';
+  const units = meta ? meta.units : [{unit_id: loadout.unit, label: unitName(loadout.unit), mod: spec?.provider === 'MNO' ? 'Modern Naval Operations' : (modTitles.get(spec?.provider) || ''), isLive: true}];
+  const audits = asset ? (AUDIT_BY_ASSET[asset.asset_id] || []) : [];
+  const enc = asset ? (encByAsset[asset.asset_id] || []) : [];
+  return {
+    asset, loadout, spec, units,
+    title: asset?.label || unitName(loadout.unit),
+    subcat: meta?.subcat || category,
+    color: CHAPTER_META[category]?.color || '#163f35',
+    cards: asset || spec ? specCards(asset || {category}, spec, units, audits, enc, meta?.subcat || category) : [],
+    loadouts: loadoutChoice(asset?.asset_id, units, spec)
+  };
+}
+
+function sheetHtml(m, rows) {
+  const {asset, loadout, spec} = m;
+  const more = (all, n, what) => all.length > n ? `<p class="s-more">and ${all.length - n} more ${what}</p>` : '';
+  const weaponTable = (list, counted) => `<table><thead><tr>${counted ? '<th class="num">No.</th>' : ''}<th>Weapon or store</th><th class="num">Range</th><th class="num">Speed</th><th>Guidance</th></tr></thead><tbody>
+    ${list.map(w => `<tr>${counted ? `<td class="num"><b>${w.count}</b></td>` : ''}<td><b>${esc(w.title)}</b></td><td class="num">${w.rng >= 0 ? esc(w.rng) + ' nmi' : '—'}</td><td class="num">${esc(w.spd)}</td><td>${esc(w.seeker)}</td></tr>`).join('')}</tbody></table>`;
+
+  const aboard = loadout ? storeRows(loadout) : [];
+  // A ship's guns and torpedoes are not in a saved loadout, which is its missile cells.
+  const held = new Set(aboard.map(w => normKey(w.title)));
+  const weapons = loadout && spec?.folder === 'aircraft' ? [] : dedupeWeaponList(spec?.weapons || []).filter(w => !held.has(normKey(w.title)));
+  const others = [...m.loadouts.own, ...m.loadouts.stock].filter(l => l.key !== loadout?.key);
+  const sensors = (spec?.sensors || []).map(sid => ({sid, rec: S?.sensors?.[sid]})).sort((x, y) => (y.rec?.max_range_nmi ?? -1) - (x.rec?.max_range_nmi ?? -1));
+  const carriers = spec?.carried_by || [];
+  const shownUnits = loadout?.mine ? [...m.units].sort((x, y) => (String(y.unit_id).toLowerCase() === loadout.unit) - (String(x.unit_id).toLowerCase() === loadout.unit)) : m.units;
+  const maker = String(asset?.creator || 'see source');
+  const credit = maker.length > 160 ? maker.slice(0, 150) + '… (in full in PHOTO_CREDITS.txt)' : maker;
+  // As wide as its column (108 mm), and no taller than the picture then is.
+  const photoHeight = asset ? Math.min(100, Math.round(108 * (asset.height || 2) / (asset.width || 3))) : 0;
+
+  return `
+    <div class="s-head">
+      <div><h1>${esc(m.title)}</h1><p>${[...inferFactions(m.units), m.subcat].filter(Boolean).map(esc).join(' · ')}</p></div>
+      <div class="s-brand"><b>MNO Encyclopedia</b><br>Modern Naval Operations for Sea Power</div>
+    </div>
+    <div class="s-cols">
+      <div class="s-col">
+        ${asset ? `<div class="s-photo" style="min-height:${Math.min(45, photoHeight)}mm;max-height:${photoHeight}mm"><img src="${esc(asset.file)}" alt=""></div>
+        <p class="s-credit">Photo: ${esc(credit)} · ${esc(asset.license)}</p>` : ''}
+        ${ROLE_UTILITY[m.subcat] ? `<p class="s-role">${esc(ROLE_UTILITY[m.subcat])}</p>` : ''}
+        ${sensors.length ? `<h2>Sensors</h2><table><thead><tr><th>Sensor</th><th>Type</th><th class="num">Range</th></tr></thead><tbody>
+          ${sensors.slice(0, rows.sensors).map(({sid, rec}) => `<tr><td><b>${esc(splitDisplayTitle(sid, rec?.name).title)}</b></td><td>${esc(rec?.sensor_type || '—')}</td><td class="num">${rec?.max_range_nmi != null ? esc(rec.max_range_nmi) + ' nmi' : '—'}</td></tr>`).join('')}
+        </tbody></table>${more(sensors, rows.sensors, 'sensors')}` : ''}
+      </div>
+      <div class="s-col">
+        <div class="s-cards">${m.cards.map(([k, v, sub]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b>${sub !== v ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
+        ${loadout ? `
+          <div class="s-loadout">
+            <h2>${loadout.mine ? 'My loadout' : 'Loadout'}: ${esc(loadout.name)}</h2>
+            ${loadout.mine ? `<p>For ${esc(unitName(loadout.unit))}</p>` : ''}
+            ${aboard.length ? weaponTable(aboard.slice(0, rows.weapons), true) + more(aboard, rows.weapons, 'weapons and stores') : '<p>Nothing aboard.</p>'}
+          </div>` : ''}
+        ${weapons.length ? `<h2>${loadout ? 'Other weapons it can carry' : 'Weapons it can carry'}</h2>${weaponTable(weapons.slice(0, rows.weapons), false)}${more(weapons, rows.weapons, 'weapons and stores')}` : ''}
+        ${others.length ? `<h2>${loadout ? 'Other loadouts' : 'Loadouts'}</h2><ul class="s-list">
+          ${others.slice(0, rows.loadouts).map(l => `<li><b>${esc(l.name)}</b>${l.mine ? ' (mine)' : ''}: ${esc(storeLine(l))}</li>`).join('')}</ul>${more(others, rows.loadouts, 'loadouts')}`
+          : (!loadout && spec?.loadouts?.length > 1 ? `<h2>Loadouts</h2><p>${spec.loadouts.map(esc).join(' · ')}</p>` : '')}
+        ${carriers.length ? `<h2>Carried by</h2><p>${[...new Set(carriers.map(unitName))].slice(0, rows.weapons * 2).map(esc).join(' · ')}</p>` : ''}
+        ${m.units.length ? `<h2>In the game</h2><ul class="s-list">
+          ${shownUnits.slice(0, rows.units).map(u => `<li><b>${esc(cleanDisplayString(u.label).split('\n')[0])}</b> <code>${esc(u.unit_id)}</code>${u.mod ? ' · ' + esc(modTitles.get(u.mod) || (/^\d+$/.test(u.mod) ? 'Workshop ' + u.mod : u.mod)) : ''}</li>`).join('')}</ul>${more(m.units, rows.units, 'units')}` : ''}
+      </div>
+    </div>
+    <p class="s-foot">${spec ? 'Figures as the game reads them from the unit files of this MNO version.' : 'Reference record.'} ${asset ? 'Source of the photo: ' + esc(asset.source_page) : ''}</p>`;
+}
+
+function buildSheet(model) {
+  const sheet = $('#sheet');
+  sheet.style.setProperty('--ch-color', model.color);
+  document.body.classList.add('sheet-on');
+  const fits = () => sheet.scrollHeight <= sheet.clientHeight + 1 && [...sheet.querySelectorAll('.s-col')].every(c => c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1);
+  for (const rows of SHEET_ROWS) {
+    sheet.innerHTML = sheetHtml(model, rows);
+    for (const pt of SHEET_TYPE) {
+      sheet.style.fontSize = pt + 'pt';
+      if (fits()) return true;
+    }
+  }
+  return false;
+}
+
+function clearSheet() {
+  document.body.classList.remove('sheet-on');
+  $('#sheet').innerHTML = '';
+  if (pageTitle) { document.title = pageTitle; pageTitle = ''; }
+}
+
+let pageTitle = '';         // the page's own title while the sheet's names the PDF
+let current = null;         // () => the model of the unit on show in the Compendium
+
+async function printSheet(model) {
+  buildSheet(model);
+  await Promise.all([...document.querySelectorAll('#sheet img')].map(i => i.decode().catch(() => {})));
+  if (!pageTitle) pageTitle = document.title;
+  document.title = ['MNO', model.title, model.loadout?.name].filter(Boolean).join(' - ');
+  window.print();
+}
+
+// Ctrl+P on a unit's page gives the same sheet as the button.
+window.addEventListener('beforeprint', () => {
+  if (!document.body.classList.contains('sheet-on') && view === 'book' && current) buildSheet(current());
+});
+window.addEventListener('afterprint', clearSheet);
+
+// ============================================================================
+// YOUR LOADOUTS
+// ============================================================================
+function renderMineView(f) {
+  const list = MINE.filter(l => !f.q || [l.name, l.unit, unitName(l.unit), storeLine(l)].join(' ').toLowerCase().includes(f.q));
+  $('#count').textContent = `${list.length} of your loadouts`;
+  $('#content').innerHTML = !MINE.length ? `<div class="empty"><strong>No loadouts of your own here yet.</strong><br>
+      Aircraft: press "Own…" beside the loadout list of a flight deck or of the mission editor. Ships: use "Save this as" in the stores editor.<br>
+      Then open the gallery from the game (Ctrl+F1 or its MNO Gallery button), and they are listed here.</div>`
+    : !list.length ? '<div class="empty">None of your loadouts match the search.</div>'
+    : '<div class="grid">' + list.map(l => {
+      const a = byId[unitToAsset[l.unit]];
+      return `<article class="card">
+        ${a ? `<button class="photo" data-mine-open="${l.key}" aria-label="Open ${esc(unitName(l.unit))}"><img loading="lazy" src="${esc(a.file)}" alt="${esc(a.label)}"></button>` : '<div class="missing">No photo of this unit yet</div>'}
+        <div class="body">
+          <span class="tag">${esc(a ? assetMeta[a.asset_id].subcat : 'Your loadout')}</span>
+          <h2>${esc(l.name)}</h2>
+          <div class="id">${esc(unitName(l.unit))}</div>
+          <p>${esc(storeLine(l) || 'Nothing aboard')}</p>
+          <div class="card-actions">
+            <button class="open" data-mine-print="${l.key}">Print / PDF</button>
+            ${a ? `<button class="open secondary" data-mine-open="${l.key}">Open Spread</button>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }).join('') + '</div>';
+  const of = key => MINE.find(l => l.key === key);
+  document.querySelectorAll('[data-mine-print]').forEach(b => b.onclick = () => { const l = of(b.dataset.minePrint); printSheet(sheetModel(byId[unitToAsset[l.unit]] || null, l)); });
+  document.querySelectorAll('[data-mine-open]').forEach(b => b.onclick = () => {
+    const l = of(b.dataset.mineOpen), aid = unitToAsset[l.unit];
+    picked[aid] = l.key;
+    jumpToBookAsset(aid);
+  });
+}
+
+// ============================================================================
+// COMPENDIUM (DOUBLE-PAGE SPREAD) RENDERER
+// ============================================================================
+function renderBookView(list, f) {
+  const catCounts = {};
+  for (const a of D.assets) catCounts[a.category] = (catCounts[a.category] || 0) + 1;
+  const chOrder = Object.keys(CHAPTER_META).filter(c => catCounts[c]);
+
+  const chapterBar = `<div class="chapter-bar">
+    <button class="chapter-pill ${!f.cat ? 'active' : ''}" data-ch="">All Chapters <small>(${D.assets.length})</small></button>
+    ${chOrder.map(c => {
+      const m = CHAPTER_META[c];
+      return `<button class="chapter-pill ${f.cat === c ? 'active' : ''}" data-ch="${esc(c)}"><span class="swatch" style="background:${m.color}"></span>${esc(m.short)} <small>(${catCounts[c]})</small></button>`;
+    }).join('')}
+  </div>`;
+
+  // Role / Subtype pill bar — only shown once a specific chapter is selected (keeps All Chapters clean & unambiguous)
+  let subcatBar = '';
+  if (f.cat) {
+    const subPool = D.assets.filter(a => a.category === f.cat);
+    const subCounts = {};
+    for (const a of subPool) {
+      const sc = assetMeta[a.asset_id].subcat;
+      subCounts[sc] = (subCounts[sc] || 0) + 1;
+    }
+    const subKeys = Object.keys(subCounts).sort((x, y) => subCounts[y] - subCounts[x] || x.localeCompare(y));
+    if (subKeys.length > 1) {
+      subcatBar = `<div class="subcat-bar">
+        <button class="subcat-pill ${!f.subcat ? 'active' : ''}" data-sub="">All ${esc(CHAPTER_META[f.cat]?.short || f.cat)} <small>(${subPool.length})</small></button>
+        ${subKeys.map(sc => `<button class="subcat-pill ${f.subcat === sc ? 'active' : ''}" data-sub="${esc(sc)}">${esc(sc)} <small>(${subCounts[sc]})</small></button>`).join('')}
+      </div>`;
+    }
+  }
+
+  if (!list.length) {
+    current = null;
+    $('#content').innerHTML = chapterBar + subcatBar + '<div class="empty">No plates match these filters. Clear the search box or pick another chapter/role.</div>';
+    bindChapterAndSubPills();
+    return;
+  }
+
+  spreadIndex = Math.max(0, Math.min(spreadIndex, list.length - 1));
+  const a = list[spreadIndex];
+  const meta = assetMeta[a.asset_id];
+  const ch = CHAPTER_META[a.category] || {short: a.category, color: '#163f35', code: 'REF'};
+  const enc = encByAsset[a.asset_id] || [];
+  const tableRows = meta.units;
+  const factions = inferFactions(tableRows);
+  const audits = AUDIT_BY_ASSET[a.asset_id] || [];
+  const liveSpec = meta.spec;
+  const exactInEnc = enc.some(u => u.match === 'exact');
+  const primaryUnit = enc[0] || null; // Only the profile index guarantees a local PNG.
+
+  const specCardsHtml = specCards(a, liveSpec, tableRows, audits, enc, meta.subcat).map(([k, v, sub, pct]) => `
       <div class="spec-box">
         <small>${esc(k)}</small>
         <strong>${esc(v)}</strong>
         <span>${esc(sub)}</span>
         ${pct != null ? `<div class="spec-bar"><i style="width:${pct}%"></i></div>` : ''}
       </div>`).join('');
-  } else {
-    const liveCount = tableRows.filter(u => u.isLive).length;
-    const modSet = new Set(tableRows.map(u => u.mod).filter(Boolean));
-    const cards = [
-      ['In-Game Units', `${tableRows.length}`, liveCount ? `${liveCount} live in load order` : 'Archive reference', null],
-      ['Unit Role', meta.subcat, a.category, null],
-      ['Contributing Mods', `${modSet.size}`, [...modSet].slice(0, 1).join('') || 'MNO / Base', null],
-      ['Photo Quality', `Grade ${a.quality_review?.quality_grade || '—'}`, `Visibility ${a.quality_review?.subject_visibility_grade || '—'} · ${a.quality_review?.priority || 'P4'}`, null],
-      ['Resolution', `${a.width} × ${a.height}`, a.format || 'JPEG', null],
-      ['Licence', a.license, a.photo_date ? String(a.photo_date).slice(0, 10) : 'Verified archive', null]
-    ];
-    specCardsHtml = cards.map(([k, v, sub]) => `<div class="spec-box"><small>${esc(k)}</small><strong>${esc(v)}</strong><span>${esc(sub)}</span></div>`).join('');
-  }
 
   const auditHtml = audits.length ? audits.map(au => `
     <div class="audit-banner">
@@ -1039,6 +1277,9 @@ function renderBookView(list, f) {
         return `<button class="chip sensor${isLongest ? ' primary-range' : ''}" data-open-sensor="${esc(sid)}">${isLongest ? '<strong>' + esc(tag) + '</strong>' : esc(tag)}</button>`;
       }).join('')}</div>`;
   }
+
+  const choice = loadoutChoice(a.asset_id, tableRows, liveSpec);
+  current = () => sheetModel(a, loadoutChoice(a.asset_id, tableRows, liveSpec).chosen);
 
   let employmentHtml = '';
   if (liveSpec && (liveSpec.weapons?.length || liveSpec.loadouts?.length)) {
@@ -1137,6 +1378,7 @@ function renderBookView(list, f) {
         ${renderTacticalBriefCard(a, liveSpec, audits, meta.subcat)}
         ${sensorsHtml}
         ${employmentHtml}
+        ${loadoutPickerHtml(choice)}
 
         <div class="section-label">
           <span>In-Game Units, Variants &amp; Campaign Entries</span>
@@ -1174,6 +1416,8 @@ function renderBookView(list, f) {
   document.querySelectorAll('[data-spread]').forEach(b => b.onclick = () => { spreadIndex = Number(b.dataset.spread); render(); });
   document.querySelectorAll('[data-open-sensor]').forEach(b => b.onclick = () => openSensorModal(b.dataset.openSensor));
   document.querySelectorAll('[data-open-weapon]').forEach(b => b.onclick = () => openWeaponModal(b.dataset.openWeapon));
+  const pick = $('#sheetLoadout');
+  if (pick) pick.onchange = () => { picked[a.asset_id] = pick.value; render(); $('#sheetLoadout')?.focus(); };
   const loBtn = $('#openLoadoutsBtn');
   if (loBtn && liveSpec) loBtn.onclick = () => openLoadoutsModal(a.label, liveSpec.loadouts || [], liveSpec.weapons || []);
   document.querySelectorAll('[data-jump-unit]').forEach(b => b.onclick = () => jumpToUnitId(b.dataset.jumpUnit));
@@ -1619,6 +1863,10 @@ function render() {
     renderWeaponsSensorsView(f);
     return;
   }
+  if (view === 'loadouts') {
+    renderMineView(f);
+    return;
+  }
 
   let list = [];
   if (view === 'book' || view === 'photos') list = D.assets.filter(a => photoFilter(a, f));
@@ -1726,7 +1974,7 @@ function setView(v) {
   view = v;
   page = 0;
   document.querySelectorAll('nav.mainnav button').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-  $('#status').disabled = v === 'mods' || v === 'systems' || v === 'envelopes' || v === 'weapons_sensors';
+  $('#status').disabled = v === 'mods' || v === 'systems' || v === 'envelopes' || v === 'weapons_sensors' || v === 'loadouts';
   render();
 }
 
@@ -1756,7 +2004,10 @@ $('#reset').onclick = () => {
   page = 0; spreadIndex = 0;
   render();
 };
-$('#printSpread').onclick = () => window.print();
+$('#printSpread').onclick = () => { if (current) printSheet(current()); };
+// The game writes the file again when it brings this page to the front.
+const sameMine = () => JSON.stringify(MINE);
+window.addEventListener('focus', () => { const was = sameMine(); fetchMine(() => { if (sameMine() !== was && ['book', 'loadouts'].includes(view) && !$('#detail').open && !document.body.classList.contains('sheet-on')) render(); }); });
 $('#copyLink').onclick = () => {
   const list = D.assets.filter(a => photoFilter(a, input()));
   const cur = list[spreadIndex];
@@ -1802,6 +2053,7 @@ document.addEventListener('keydown', e => {
 
 try {
   if (!handleHashRoute()) render();
+  fetchMine(() => { if (MINE.length && ['book', 'loadouts'].includes(view) && !document.body.classList.contains('sheet-on')) render(); });
 } catch (err) {
   console.error(err);
   const c = document.querySelector('#content');
