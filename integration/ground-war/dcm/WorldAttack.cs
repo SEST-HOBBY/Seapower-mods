@@ -89,6 +89,7 @@ internal static class WorldAttack
         Api.Hooks(onGround, typeof(WorldAttack), nameof(OnGround), null, HarmonyId); Api.Hooks(fought, typeof(WorldAttack), nameof(Fought), null, HarmonyId);
         Api.Hooks(callOff, typeof(WorldAttack), nameof(CalledOff), null, HarmonyId); Api.Hooks(garrisonAlone, typeof(WorldAttack), nameof(Alone), null, HarmonyId);
         Api.Hooks(settle, typeof(WorldAttack), nameof(Settled), null, HarmonyId); Api.Hooks(his, typeof(WorldAttack), null, nameof(AfterHis), HarmonyId); Api.Hooks(fast, typeof(WorldAttack), nameof(Hurried), null, HarmonyId);
+        WorldAttackGround.Install(a, place);
         Api.Hooks(build, typeof(WorldAttack), null, nameof(AfterBriefed), HarmonyId); Api.Hooks(chosen, typeof(WorldAttack), nameof(Planned), null, HarmonyId); Api.Hooks(made, typeof(WorldAttack), null, nameof(AfterShown), HarmonyId);
         on = true;
         Api.Log("GCO ground missions: the player can fight the battle for a place himself (F11, Ground)");
@@ -110,6 +111,7 @@ internal static class WorldAttack
         var m = t.War.Missions.FirstOrDefault(x => Number(x) == number); at = m == null ? null : t.Sim.At(m.To);
         return at == null ? null : m;
     }
+    internal static bool IsOurs(object state, object contact) => Running && MissionOf(state, contact, out _, out _) != null;
     private static object StateOf(object battles) => battlesState.GetValue(battles);
 
     // The troops stand before the place: does the player fight it? True: a contact waits for him.

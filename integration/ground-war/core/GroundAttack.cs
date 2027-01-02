@@ -33,6 +33,12 @@ internal static class GroundAttack
     // So many of a battalion's vehicles are there when it has lost a part of its strength.
     internal static int Standing(int vehicles, double strength) => Math.Max(1, Math.Min(vehicles, (int)Math.Round(vehicles * strength, MidpointRounding.AwayFromZero)));
 
+    // The height DCM is told when it looks for room for vehicles: it takes land from 2 to 250 metres above the sea, so at an
+    // airfield in the hills (Al Abraq, 660 m) it finds none. There the heights count from the place, and what stands 125
+    // metres above it or more is still a mountain.
+    private const double Highland = 125;
+    internal static double Level(double height, double place) => place <= Highland || height < 2 ? height : Math.Max(2, height - place + Highland);
+
     // How far from the place they start, in kilometres.
     internal static double StartKm(string way, int zone) => way == GroundWar.Drop && zone == 0 ? 3 : 6;
 

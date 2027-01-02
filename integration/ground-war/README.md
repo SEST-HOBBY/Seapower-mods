@@ -39,7 +39,8 @@ screen.
   columns make. Lines held by an army are closed. Parachute troops take light vehicles only and lose aircraft to fighters
   and air defences near by.
 - **The battle.** With `GroundBattles` and the setting on the page, the clock stops when troops stand before a place and
-  the player fights it in the game, as DCM's battle ashore. Left to the commander, the same rules settle it. Losses carry
+  the player fights it in the game, as DCM's battle ashore. A fast-forward stops for it whatever DCM's own stops are, and
+  at a place in the hills heights count from the place, since DCM puts no vehicle above 250 m (`dcm/WorldAttackGround.cs`). Left to the commander, the same rules settle it. Losses carry
   into the campaign either way, and a garrison that beat off an attack is the weaker for ten days.
 - **News.** Enemy troops seen on the move, a place lost and a road that closes ahead of the player's troops pause the
   clock (DCM's setting for alerts) and stop a fast-forward, "Forward a day" and "Forward a week" included. That our troops have arrived, won or

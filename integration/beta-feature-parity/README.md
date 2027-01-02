@@ -902,11 +902,16 @@ with its time and from the base's stock. `FlightStores=0` leaves it out
 launchers that are one launcher under several names take each other's missiles. It widens
 the one list every stores editor asks, keeps guided missiles to ships with the fire control,
 pools a ship's only launcher of a kind, and in the battle lends a swapped cell the sensors
-of a launcher that carries that kind as built. `runtime/SavedLoadouts.cs` adds the line of
+of a launcher that carries that kind as built. A ship whose author gave it missiles steered by
+data link counts as able to steer them, also when its sensors lack the game's `DatalinkGuidance`
+mark (U.S. Navy 2027's Aegis link). `runtime/SavedLoadouts.cs` adds the line of
 saved ship loadouts to the game's stores editor (mission editor, Task Force campaigns) and
 DCM's; `runtime/OwnAirLoads.cs` and `OwnAirLoadsView.cs` make a player's own aircraft
 loadout one more loadout in the game's memory of the aircraft's file, so that everything
-that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the screen.
+that reads loadouts has it. `runtime/LoadoutLists.cs` finds the lists on the screen, and
+looks again when a window gets its ship only after it was made. At a flight deck the saved
+loadout on the screen must be the very object in the aircraft's own list: the game looks it up
+by reference after it has taken the aircraft from its squadron.
 `LauncherShare=0`, `SavedLoadouts=0` and `OwnAircraftLoadouts=0` leave them out
 (`tests/LoadoutFlexTests.cs`).
 

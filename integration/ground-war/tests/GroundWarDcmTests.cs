@@ -153,6 +153,30 @@ static class GroundWarDcmTests
         return null;
     }
 
+    // ---- Room for a garrison ------------------------------------------------------
+
+    static Func<K, double> Hill<K>(Func<object, double> h) => p => h(p);
+    // An airfield at so many metres: level ground to the north of it, a mountain to the south.
+    static (int Garrison, int Landing, double South) Room(double at, int garrison, int landing)
+    {
+        Type point = T("Core.Geo.GeoPoint"); object here = Activator.CreateInstance(point, 32.0, 22.0);
+        Func<object, double> h = p => at + ((double)Get(p, "Lat") < 31.995 ? 600 : 0);
+        var height = typeof(GroundWarDcmTests).GetMethod("Hill", All).MakeGenericMethod(point).Invoke(null, new object[] { h });
+        object placed = On(T("Core.Sim.PortAssault"), null, "Place", height, here, here, garrison, landing, false);
+        var spots = Each(placed, "Garrison");
+        return (spots.Count, Each(placed, "Landing").Count, spots.Count == 0 ? 90 : spots.Min(p => (double)Get(p, "Lat")));
+    }
+    static void Hills()
+    {
+        foreach (double at in new[] { 20.0, 240, 660, 2300 })
+        {
+            var r = Room(at, 6, 0);
+            Check(r.Garrison == 6 && r.South >= 31.99, "a garrison at " + at + " m: " + r);
+        }
+        var sea = Room(660, 6, 4);
+        Check(sea.Garrison == 0 && sea.Landing == 0, "a landing from the sea keeps DCM's rule: " + sea);
+    }
+
     // ---- The page ----------------------------------------------------------------
 
     static List<KeyValuePair<string, Action<int>>> Page() => ((IEnumerable)On(G("GroundPage"), null, "Rows", sim, side)).Cast<object>()
@@ -164,9 +188,11 @@ static class GroundWarDcmTests
 
     static object run;
     static void Saved(string name, bool a, bool b, bool c) { }
+    static bool quiet; // the player has DCM's own "important battle" stop off
     static string Go<K>(K target, DateTime? until, int operation)
     {
-        var a = new object[] { sim, Call(New(T("Game.Session.ModOptions")), "FastForwardStops"), target, until, operation, null };
+        object options = New(T("Game.Session.ModOptions")); if (quiet) Set(options, "StopOnImportantBattle", false);
+        var a = new object[] { sim, Call(options, "FastForwardStops"), target, until, operation, null };
         run = T("Core.Sim.FastForward").GetMethod("Start", All).Invoke(null, a);
         return (string)a[5];
     }
@@ -431,13 +457,15 @@ static class GroundWarDcmTests
         Reload();
         Check(Each(definition, "bases").Count == count && Holder(Call(Sim, "At", Get(goal, "Id"))) == side, "the base and its holder are there after loading");
 
+        Hills();
+
         // "Forward a day" and "Forward a week" stop for a battle for a place, for a question about a mission and for enemy troops on the move.
         bool Ours(string x) => Get(state, "PendingEngagement") is object e && Get(e, "Landing") is object l && (int)Get(l, "TaskForceId") <= -500000;
         foreach (bool week in new[] { false, true })
         {
             ((IList)Get(War, "Missions")).Clear();
             goal = Before(side == "blue" ? "Zhangzhou" : "Ching Chuan", onto, foe, "drop", 2); // they want it back
-            var stop = Forward(Ours, week);
+            quiet = true; var stop = Forward(Ours, week); quiet = false; // he asked for it on the page: that is enough
             Check(stop.As == "ImportantBattle", "a battle for a place stops it: " + stop); Console.WriteLine("  " + stop);
             Check((bool)On(T("Core.Sim.CommandBattles"), null, "PlayersBattle", state, Get(state, "PendingEngagement")), "and is the player's");
             Set(state, "PendingEngagement", null); ((IList)Get(War, "Missions")).Clear();

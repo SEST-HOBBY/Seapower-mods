@@ -264,9 +264,10 @@ internal static class OwnAirLoadsView
         {
             if (campaign) return OwnAirLoads.ShowInCampaign(list.DataContext, unit, load);
             if (!(list is ComboBox box)) return false;
-            if (list.DataContext is FlightDeckViewModel deck && deck.SelectedAircraftType?._loadouts != null) OwnAirLoads.Show(deck.SelectedAircraftType._loadouts, unit, load);
+            bool deck = OwnAirLoads.ShowOnDeck(list.DataContext, unit, load, out var made);
             if (!(list.ItemsSource is IList source)) return false;
-            var made = OwnAirLoads.Show(source, unit, load);
+            if (!deck) made = OwnAirLoads.Show(source, unit, load);
+            else if (made != null && !source.Contains(made)) made = null;   // the deck does not offer it now
             if (made != null) box.SelectedItem = made;
             else if (box.SelectedItem == null && source.Count > 0) box.SelectedItem = source[0];
             return made != null || load.Deleted;
