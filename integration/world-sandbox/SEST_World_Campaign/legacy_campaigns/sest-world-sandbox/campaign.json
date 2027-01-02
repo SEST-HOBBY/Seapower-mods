@@ -8154,6 +8154,7 @@
     "usaf_b-52o": 285,
     "usaf_c-130": 46,
     "usaf_c-141b": 44,
+    "usaf_c-17a": 46,
     "usaf_c-17a_rd": 50,
     "usaf_e-3a": 436,
     "usaf_e-3c": 484,
@@ -11187,6 +11188,13 @@
     },
     {
       "unit": "usaf_c-141b",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usaf_c-17a",
       "side": "blue",
       "nation": "US",
       "tier": 0,

@@ -106,15 +106,15 @@ internal static class GroundPage
                 // By road from the nearest base that one goes from, otherwise by parachute from the nearest with a runway.
                 var can = bases.Where(b => sim.Ready(b, at) >= 1).OrderBy(b => b.Km(wanted)).ToList();
                 var first = can.Take(4).Where(b => b.Km(wanted) < Reach(GroundWar.Road)).FirstOrDefault(b => sim.Look(b, wanted, side, GroundWar.Road, 1, 0, 0, at).No == null); var flying = can.FirstOrDefault(GroundSim.Transports);
-                if (first != null) way = GroundWar.Road; else if (flying != null && flying.Km(wanted) < GroundWar.AirReachKm) { first = flying; way = GroundWar.Drop; }
+                if (first != null) way = GroundWar.Road; else if (flying != null && flying.Km(wanted) < sim.Flyers(flying, side).Km) { first = flying; way = GroundWar.Drop; }
                 if (first != null) { from = first.Id; to = wanted.Id; sort = "any"; }
                 else said = can.Count == 0 ? "No base in the reach of your command has troops ready." : "No base in the reach of your command can send troops to " + wanted.Name + ".";
                 chosen = wanted; wanted = null;
             }
             bool air = way == GroundWar.Drop || way == GroundWar.Lift;
             // Nobody in reach by road from here: the page opens on the air drop.
-            if (from == null && way == GroundWar.Road && !bases.Any(b => t.EnemyKm(b, side) < Reach(way)) && bases.Any(b => GroundSim.Transports(b) && t.EnemyKm(b, side) < Reach(GroundWar.Drop))) { way = GroundWar.Drop; air = true; }
-            var near = bases.Where(b => t.EnemyKm(b, side) < Reach(way) && (!air || GroundSim.Transports(b))).ToList(); // where there is somebody to go to
+            if (from == null && way == GroundWar.Road && !bases.Any(b => t.EnemyKm(b, side) < Reach(way)) && bases.Any(b => GroundSim.Transports(b) && t.EnemyKm(b, side) < sim.Flyers(b, side).Km)) { way = GroundWar.Drop; air = true; }
+            var near = bases.Where(b => t.EnemyKm(b, side) < Reach(way, sim, b, side) && (!air || GroundSim.Transports(b))).ToList(); // where there is somebody to go to
             if (near.Count > 0) bases = near;
             if (!bases.Any(b => b.Id == from))
             {
@@ -127,7 +127,7 @@ internal static class GroundPage
             Pick("Looking for", SortWords[Array.IndexOf(Sorts, sort)], step => { sort = Step(Sorts, sort, step); to = null; });
             var goals = Goals(t, start, side, at);
             if (chosen != null && chosen.Id == to && !goals.Any(g => g.Place == chosen)) goals = goals.Prepend((chosen, start.Km(chosen), start.Km(chosen).ToString("#,0") + " km")).ToList();
-            if (goals.Count == 0) detail(CostLineKind.Time, way == GroundWar.Lift ? "No other runway of ours lies in the reach of the transports." : way == GroundWar.Road ? "No road goes from there to such a place of the enemy's within two days. Another base, or another way?" : "No such place of the enemy's lies within " + Reach(way).ToString("#,0") + " km of there.");
+            if (goals.Count == 0) detail(CostLineKind.Time, way == GroundWar.Lift ? "No other runway of ours lies in the reach of the transports." : way == GroundWar.Road ? "No road goes from there to such a place of the enemy's within two days. Another base, or another way?" : "No such place of the enemy's lies within " + Reach(way, sim, start, side).ToString("#,0") + " km of there.");
             if (goals.Count == 0 && way != GroundWar.Lift && sort == "any")
             {
                 var front = t.Bases.Where(b => sim.Holder(b) == side && b.Id != start.Id && t.EnemyKm(b, side) < Reach(GroundWar.Road) && sim.Spot(b) != null).OrderBy(b => b.Km(start)).FirstOrDefault();
@@ -255,8 +255,8 @@ internal static class GroundPage
 
     private static string Ready(GroundSim sim, Place b, DateTime at) { int n = (int)Math.Floor(sim.Ready(b, at)); return n == 0 ? "nobody" : GroundWar.Count(n); }
     private static string Cap(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
-    private static double Reach(string way) => // kilometres
-         way == GroundWar.Drop || way == GroundWar.Lift ? GroundWar.AirReachKm : way == GroundWar.Rail ? 1500 : 700;
+    private static double Reach(string way, GroundSim sim = null, Place from = null, string side = null) => // kilometres
+         way == GroundWar.Drop || way == GroundWar.Lift ? sim == null ? GroundWar.AirReachKm : sim.Flyers(from, side).Km : way == GroundWar.Rail ? 1500 : 700;
 
     // The nearest places that fit: by road in hours, otherwise as the crow flies. Troops flown in go where the runway is ours.
     private static string listed; private static List<(Place Place, double Far, string Words)> goalsNow;
@@ -275,7 +275,7 @@ internal static class GroundPage
         }
         listed = key;
         if (way == GroundWar.Road) return goalsNow = t.Sim.Within(start, side, arms, RoadHours, at, Fits).Take(MostPlaces).Select(g => (g.Place, g.Hours, Hours(g.Hours) + " by road")).ToList();
-        double reach = Reach(way), lat = reach / 110;
+        double reach = Reach(way, t.Sim, start, side), lat = reach / 110;
         return goalsNow = WorldGround.Places.Concat(t.Bases).Where(p => p.Id != start.Id && Math.Abs(p.Lat - start.Lat) < lat).Select(p => (p, km: start.Km(p))).Where(x => x.km < reach).OrderBy(x => x.km).Where(x => Fits(x.p)).Take(MostPlaces).Select(x => (x.p, x.km, x.km.ToString("#,0") + " km")).ToList();
     }
     private const double RoadHours = 48;
@@ -294,7 +294,7 @@ internal static class GroundPage
         string there = MissileSite.At(at.AddHours(o.Whole));
         if (way == GroundWar.Road) yield return "The way | " + o.Km.ToString("#,0") + " km by road | " + Hours(o.Muster) + " to get ready, " + Hours(o.Hours) + " on the way | there " + there;
         else if (way == GroundWar.Rail) yield return "The way | " + o.RailKm.ToString("#,0") + " km by rail to " + o.Via.Name + ", " + o.Km.ToString("#,0") + " km by road | there " + there;
-        else yield return "The way | " + o.Km.ToString("#,0") + " km by air" + (o.OffRoad > 0 ? ", " + o.OffRoad.ToString("0") + " km on foot" : "") + " | " + Hours(o.Muster) + " to get ready | there " + there;
+        else yield return "The way | " + o.Km.ToString("#,0") + " km by air in " + t.Sim.Flyers(start, side).Name + (o.OffRoad > 0 ? ", " + o.OffRoad.ToString("0") + " km on foot" : "") + " | " + Hours(o.Muster) + " to get ready | there " + there;
         if (o.Down.Count > 0) yield return "Bridges down on the way | " + string.Join("; ", o.Down.Take(3)) + (o.Down.Count > 3 ? " and " + (o.Down.Count - 3) + " more" : "");
         if (way == GroundWar.Drop || way == GroundWar.Lift) yield return "Danger in the air | " + GroundWar.RiskWord(o.Risk);
         if (t.Sim.Holder(goal) != side)

@@ -8794,6 +8794,10 @@
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
       },
+      "usaf_c-17a": {
+        "AircraftCosts": "202300000",
+        "CurrentYearCost": "412746309"
+      },
       "usaf_c-17a_rd": {
         "AircraftCosts": "202300000",
         "CurrentYearCost": "412746309"
@@ -24082,6 +24086,36 @@
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "usaf_c-17a",
+      "source": null,
+      "origin": "estimate",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)",
+      "fields": {
+        "AircraftCosts": "202300000",
+        "CurrentYearCost": "412746309"
+      },
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -108452,12 +108486,12 @@
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1136,
-      "historical_known": 1136,
-      "current_known": 1136,
-      "sest_eligible": 87,
-      "sest_historical_known": 87,
-      "sest_current_known": 87,
+      "eligible": 1137,
+      "historical_known": 1137,
+      "current_known": 1137,
+      "sest_eligible": 88,
+      "sest_historical_known": 88,
+      "sest_current_known": 88,
       "unknown": []
     },
     "land": {
@@ -249675,6 +249709,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "usaf_c-17a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/usaf_c-17a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "202300000",
+        "current": "412746309",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)",
+          "current": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); original reference-year basis retained",
+        "historical_reference_year": "1998",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "usaf_c-17a_rd",
         "owner": "3849836588",
         "path": "mods-source/3849836588/aircraft/usaf_c-17a_rd.ini",
@@ -283142,7 +283200,7 @@
       "aircraft": 290,
       "land": 1377
     },
-    "known_fields_preserved": 8575,
+    "known_fields_preserved": 8577,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
@@ -283234,7 +283292,7 @@
       "SEPTAR": 2,
       "SSGN": 13,
       "T-AKR": 1,
-      "Aircraft": 1134,
+      "Aircraft": 1135,
       "Installation": 43,
       "AAA": 22,
       "Radar": 79,

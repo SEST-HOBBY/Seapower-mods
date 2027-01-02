@@ -28,6 +28,7 @@ screen.
   those bases, what stands there is held from them, and the other side may go in at no cost. A place becomes a base of DCM's campaign only when a mission takes it or the player puts it on the map.
 - **Orders.** F11, **Ground**: from, how, where to, how many, with what. A rank decides how many battalions in one mission
   and how many missions at once. In a Career the player commands his own base's troops, otherwise all of them.
+- **By air.** A mission flies in the transports of its base's nation, which the order names: C-17As reach 4,500 km, Y-20s 4,500, Il-76s 4,000, A400Ms 3,500 and C-130s 3,000. They are the types the campaign's airlift flies (`landings_airlift.py`).
 - **On the way.** Along the road or rail network by class, country, mountains and whose ground it is, with the halts
   columns make. Lines held by an army are closed. Parachute troops take light vehicles only and lose aircraft to fighters
   and air defences near by.

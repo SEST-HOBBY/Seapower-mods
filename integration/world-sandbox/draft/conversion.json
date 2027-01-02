@@ -8855,7 +8855,7 @@
   "catalogue_by_side_nation": {
    "blue US": {
     "ships": 270,
-    "aircraft": 187
+    "aircraft": 188
    },
    "blue Australia": {
     "ships": 48,
@@ -9880,6 +9880,7 @@
   "usaf_b-52o": "Role HeavyBomber, catalogue price USD 120.0M (x1.66)",
   "usaf_c-130": "Role Transport, catalogue price USD 75.5M (x1.99)",
   "usaf_c-141b": "Role Transport, catalogue price USD 70.0M (x1.92)",
+  "usaf_c-17a": "Role Transport, catalogue price USD 412.7M (x2.00)",
   "usaf_c-17a_rd": "Role Attack, catalogue price USD 412.7M (x2.00)",
   "usaf_e-3a": "Role AEW, catalogue price USD 300.0M (x1.80)",
   "usaf_e-3c": "Role AEW, catalogue price USD 550.9M (x2.00)",
@@ -11091,8 +11092,8 @@
    "Air": 116
   },
   "patrols": 51,
-  "catalogue": 2035,
-  "values": 2047,
+  "catalogue": 2036,
+  "values": 2048,
   "lanes_kept": 11,
   "lanes_authored": 11,
   "skipped_nodes": 34

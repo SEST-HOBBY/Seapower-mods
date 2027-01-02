@@ -209,6 +209,17 @@ internal sealed class GroundWar
     // ---- By air --------------------------------------------------------------------------------------------
 
     internal const double AirKmh = 700, AirReachKm = 3500;
+    // Who flies a mission from a nation's own base, and how far out: about four fifths of the range the type has with a
+    // battalion's vehicles aboard (Wikipedia, 2 January 2027: C-17A 5,700 km with 58 t, A400M 4,500 km with 30 t, Il-76MD-90A
+    // 5,000 km, C-130H 3,800 km; the Y-20 taken as the C-17A). They are the military ones of the same nations' airlift
+    // (world-sandbox/landings_airlift.py, FLEETS; the nation's longest-legged). From a place taken from somebody else
+    // whoever is at hand flies.
+    private static readonly Dictionary<string, (string, int)> Transports = Flying(
+        ("C-17As", 4500, "US UK Australia Canada India Qatar UAE Kuwait Netherlands Norway Poland Sweden"), ("Y-20s", 4500, "China"),
+        ("A400Ms", 3500, "France Germany Spain Turkey Belgium Indonesia"), ("Il-76s", 4000, "Russia Iran North_Korea Pakistan Algeria Vietnam"));
+    private static Dictionary<string, (string, int)> Flying(params (string Name, int Km, string Of)[] types) =>
+        types.SelectMany(t => t.Of.Split(' ').Select(n => (n, t))).ToDictionary(x => x.n, x => (x.t.Name, x.t.Km), StringComparer.Ordinal);
+    internal static (string Name, int Km) Transport(string nation) => nation == null ? ("transports", (int)AirReachKm) : Transports.TryGetValue(nation, out var t) ? t : ("C-130s", 3000);
     internal static readonly int[] DropKm = { 2, 15, 40 };
     internal static readonly string[] DropWords = { "on the place itself", "close by, about 15 km out", "in open country, about 40 km out" };
     // What a transport flight loses, by how near the enemy's fighters and air defences are: nearest to the place it is worst.
