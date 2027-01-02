@@ -11276,6 +11276,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "land_units/fr_mlrs_m270": {
+   "unit": "fr_mlrs_m270",
+   "supplier": "3736147136",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/fr_nh90": {
    "unit": "fr_nh90",
    "supplier": "3567228449",
@@ -11380,6 +11389,15 @@
   "aircraft/fr_sa-321ga": {
    "unit": "fr_sa-321GA",
    "supplier": "3567228449",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/fr_sam_site_samp-t_ng_small": {
+   "unit": "fr_sam_site_samp-t_ng_small",
+   "supplier": "3437105712",
    "mno_copy": false,
    "uses": 1,
    "examples": [
@@ -12544,6 +12562,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "land_units/it_spaa_sidam_25": {
+   "unit": "it_spaa_sidam_25",
+   "supplier": "3508275114",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "vessels/ita_asr_olterra": {
    "unit": "ita_asr_olterra",
    "supplier": "3867192260",
@@ -13234,6 +13261,15 @@
    "uses": 1,
    "examples": [
     "missions/Southern Watch - Dispatches/Southern Watch D5 - Range Week.ini"
+   ]
+  },
+  "land_units/jp_sam_site_jp_chusam_705": {
+   "unit": "jp_sam_site_jp_chusam_705",
+   "supplier": "3470643173",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "vessels/js_ffg_mogami": {
@@ -14169,18 +14205,72 @@
     "campaigns/sest-southern-watch/missions/Southern Watch 11 - Fujian's Shadow.ini"
    ]
   },
+  "land_units/pla_ld-3000": {
+   "unit": "pla_ld-3000",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_sam_site_hq-11_small": {
+   "unit": "pla_sam_site_hq-11_small",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "land_units/pla_sam_site_hq-16ae": {
    "unit": "pla_sam_site_hq-16ae",
    "supplier": "3812140001",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "campaigns/sest-makran-line/missions/Makran Line 02 - Gwadar Roads.ini",
-    "missions/Makran Line/Makran Line 02 - Gwadar Roads.ini"
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "land_units/pla_sam_site_hq-16b": {
    "unit": "pla_sam_site_hq-16b",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_sam_site_hq-19": {
+   "unit": "pla_sam_site_hq-19",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_sam_site_hq-22a": {
+   "unit": "pla_sam_site_hq-22a",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_sam_site_hq-6_small": {
+   "unit": "pla_sam_site_hq-6_small",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_sam_site_hq-7b_small": {
+   "unit": "pla_sam_site_hq-7b_small",
    "supplier": "3733719765",
    "mno_copy": false,
    "uses": 1,
@@ -14197,8 +14287,26 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "land_units/pla_sam_site_hq-9be": {
+   "unit": "pla_sam_site_hq-9be",
+   "supplier": "3812140001",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "land_units/pla_spa_plz-83": {
    "unit": "pla_spa_plz-83",
+   "supplier": "3733719765",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/pla_spaa_pgz-95": {
+   "unit": "pla_spaa_pgz-95",
    "supplier": "3733719765",
    "mno_copy": false,
    "uses": 1,
@@ -17636,6 +17744,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "land_units/roc_aaa_bofors": {
+   "unit": "roc_aaa_bofors",
+   "supplier": "3836580322",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/roc_ah-1w": {
    "unit": "roc_ah-1w",
    "supplier": "3836580322",
@@ -17954,6 +18071,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "land_units/roc_mlrs_lt2000": {
+   "unit": "roc_mlrs_lt2000",
+   "supplier": "3836580322",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/roc_p3c": {
    "unit": "roc_p3c",
    "supplier": "3836580322",
@@ -18080,6 +18206,15 @@
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
+  "land_units/roc_radar_coastal_lowlevel": {
+   "unit": "roc_radar_coastal_lowlevel",
+   "supplier": "3836580322",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "land_units/roc_sam_mim72_late": {
    "unit": "roc_sam_mim72_late",
    "supplier": "3836580322",
@@ -18109,6 +18244,15 @@
   },
   "land_units/roc_spa_m109": {
    "unit": "roc_spa_m109",
+   "supplier": "3836580322",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/roc_spa_m110a2": {
+   "unit": "roc_spa_m110a2",
    "supplier": "3836580322",
    "mno_copy": false,
    "uses": 1,
@@ -18360,6 +18504,15 @@
    "uses": 1,
    "examples": [
     "missions/Southern Watch - Dispatches/Southern Watch D5 - Range Week.ini"
+   ]
+  },
+  "land_units/skr_chunma_705": {
+   "unit": "skr_chunma_705",
+   "supplier": "3862390939",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "land_units/skr_sam_site_kmsam_705": {
@@ -18721,6 +18874,15 @@
     "vessels_overwrite/swe_norrkoping_r_Reload_SEST.ini"
    ]
   },
+  "land_units/swe_rbs70_ng_bolide2": {
+   "unit": "swe_rbs70_ng_bolide2",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/swe_s100b": {
    "unit": "swe_s100b",
    "supplier": "3836992660",
@@ -18747,6 +18909,15 @@
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json",
     "vessels_overwrite/swe_stockholm_Reload_SEST.ini"
+   ]
+  },
+  "land_units/swe_tridon_mk2": {
+   "unit": "swe_tridon_mk2",
+   "supplier": "3836992660",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "vessels/tcg_istanbul": {
@@ -23105,6 +23276,24 @@
     "missions/Southern Watch/Southern Watch O7 - Second Ring.ini"
    ]
   },
+  "land_units/wp_9k331": {
+   "unit": "wp_9k331",
+   "supplier": "3508275114",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/wp_9k332": {
+   "unit": "wp_9k332",
+   "supplier": "3508275114",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "land_units/wp_airbase_modern": {
    "unit": "wp_airbase_modern",
    "supplier": "3629269283",
@@ -23418,6 +23607,15 @@
     "missions/Southern Watch/Southern Watch 08 - The Open Door.ini"
    ]
   },
+  "land_units/wp_sam_site_sa-17": {
+   "unit": "wp_sam_site_sa-17",
+   "supplier": "3437105712",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "land_units/wp_sam_site_sa-21": {
    "unit": "wp_sam_site_sa-21",
    "supplier": "3392434750",
@@ -23425,6 +23623,33 @@
    "uses": 3,
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch 08 - The Open Door.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/wp_sam_site_sa-27": {
+   "unit": "wp_sam_site_sa-27",
+   "supplier": "3437105712",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/wp_sam_site_sa_20a": {
+   "unit": "wp_sam_site_sa_20a",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/wp_sam_site_sa_20b": {
+   "unit": "wp_sam_site_sa_20b",
+   "supplier": "3413868677",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
@@ -23460,6 +23685,24 @@
    "unit": "wp_skr_admiral_gorshkov_m_rsa",
    "supplier": "3413868677",
    "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/wp_spaa_sa-19": {
+   "unit": "wp_spaa_sa-19",
+   "supplier": "3508275114",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "land_units/wp_spaa_zsu-23-4": {
+   "unit": "wp_spaa_zsu-23-4",
+   "supplier": "3508275114",
+   "mno_copy": false,
    "uses": 1,
    "examples": [
     "dynamic_campaigns/sest-world-regions-2028/campaign.json"
@@ -23735,8 +23978,8 @@
  },
  "stats": {
   "required_items": 253,
-  "units_named": 4122,
-  "units_from_required_items": 2349,
+  "units_named": 4170,
+  "units_from_required_items": 2376,
   "names_that_are_not_units": 212,
   "suppliers": 222
  },

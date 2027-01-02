@@ -286,7 +286,8 @@ def apply(world, resolves=None):
 
 def take_out(world):
     """The world without this layer, for the tests that compare it with an earlier one."""
-    world = copy.deepcopy(world)
+    import sea_traffic      # the layer on top of this one
+    world = sea_traffic.take_out(world)
     new = {f["name"] for f in NEW_FORCES + AFTER_LAND}
     world["forces"] = [f for f in world["forces"] if f["name"] not in new]
     world["patrols"] = [p for p in world["patrols"] if p["force"] not in new]

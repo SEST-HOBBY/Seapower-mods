@@ -90,10 +90,12 @@ STAND_INS = {
 # convoys tables). Land units: what the army fields where the collection has
 # it, else the closest type.
 NATION_UNITS = {
-    "Algeria": {"garrisons": ["wp_spa_2s3"], "airDefence": ["wp_sam_site_sa_20b"],
+    "Algeria": {"garrisons": ["wp_spa_2s3", "wp_bm-30_mlrs"], "airDefence": ["wp_sam_site_sa_20b", "wp_sam_site_sa-17"],
                 "troops": ["wp_mbt_t-72a", "wp_ifv_bmp-2"],
                 "escorts": "plan_type_056a", "airlifts": "wp_il-76md"},
-    "Morocco": {"garrisons": ["usa_spa_m109a2"], "airDefence": ["usa_aaa_vulcan"],
+    "Morocco": {"garrisons": ["usa_spa_m109a2", "fr_spa_caesar"],
+                # Its FD-2000B batteries are the HQ-9 sold abroad.
+                "airDefence": ["pla_sam_site_hq-9be", "usa_aaa_vulcan"],
                 "troops": ["usa_mbt_m1a1hc", "usa_mbt_m60", "usa_apc_m113"],
                 "escorts": "ae_ffg_descubierta", "airlifts": "usaf_c-130"},
     "South_Africa": {"garrisons": ["usa_spa_m109a2"], "airDefence": ["nato_aaa_gdf"],

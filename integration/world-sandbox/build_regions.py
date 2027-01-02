@@ -123,6 +123,9 @@ def world(original, cfg, resolves=None):
     # be bought and were nowhere in the world.
     import new_arrivals
     new = new_arrivals.apply(new, resolves)
+    # The other trade routes, more airways, and civil ships that can appear.
+    import sea_traffic
+    new = sea_traffic.apply(new, resolves)
     # Named ships spelled the way the game's own hull list spells them, so each
     # gets its hull number; the names with no hull are declared stand-ins.
     import hull_name_match
