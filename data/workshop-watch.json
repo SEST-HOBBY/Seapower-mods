@@ -11920,10 +11920,10 @@
    "unit": "hdms_absalon",
    "supplier": "3642656500",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 6,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/hdms_absalon_CrossDeck_SEST.ini"
+    "campaigns/sest-northern-watch/player_task_force_roster.ini",
+    "campaigns/sest-southern-reach/player_task_force_roster.ini"
    ]
   },
   "vessels/hdms_iver_huitfeldt": {
@@ -15256,10 +15256,10 @@
    "unit": "plan_type_052b_2019",
    "supplier": "3775128499",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 4,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/plan_type_052b_2019_Reload_SEST.ini"
+    "campaigns/sest-red-line/player_task_force_roster.ini",
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "vessels/plan_type_052c": {
@@ -16636,10 +16636,10 @@
    "unit": "rn_cv_queen_elizabeth",
    "supplier": "3687145109",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 4,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/rn_cv_queen_elizabeth_Reload_SEST.ini"
+    "campaigns/sest-southern-reach/player_task_force_roster.ini",
+    "campaigns/sest-southern-watch/player_task_force_roster.ini"
    ]
   },
   "vessels/rn_cv_queen_elizabeth_catobar": {
@@ -16826,10 +16826,10 @@
    "unit": "rn_ffg_type26_asw",
    "supplier": "3865462532",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 6,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/rn_ffg_type26_asw_CrossDeck_SEST.ini"
+    "campaigns/sest-northern-watch/player_task_force_roster.ini",
+    "campaigns/sest-southern-reach/player_task_force_roster.ini"
    ]
   },
   "vessels/rn_ffg_type31": {
@@ -18294,6 +18294,24 @@
    "examples": [
     "campaigns/sest-southern-watch/missions/Southern Watch O10 - Ballistic Shield.ini",
     "campaigns/sest-southern-watch/missions/Southern Watch O7 - Second Ring.ini"
+   ]
+  },
+  "vessels/san_drakensberg": {
+   "unit": "san_drakensberg",
+   "supplier": "3865843567",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
+  "vessels/san_ipv_warrior": {
+   "unit": "san_ipv_warrior",
+   "supplier": "3865829224",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
    ]
   },
   "vessels/san_ss_heroine": {
@@ -21661,10 +21679,10 @@
    "unit": "usn_lpd_san_antonio",
    "supplier": "3864671243",
    "mno_copy": false,
-   "uses": 3,
+   "uses": 5,
    "examples": [
-    "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-    "vessels_overwrite/usn_lpd_san_antonio_CrossDeck_SEST.ini"
+    "campaigns/sest-southern-reach/player_task_force_roster.ini",
+    "campaigns/sest-southern-watch/player_task_force_roster.ini"
    ]
   },
   "vessels/usn_lpd_san_antonio_lpd17": {
@@ -23717,10 +23735,10 @@
  },
  "stats": {
   "required_items": 253,
-  "units_named": 4120,
-  "units_from_required_items": 2347,
+  "units_named": 4122,
+  "units_from_required_items": 2349,
   "names_that_are_not_units": 212,
-  "suppliers": 220
+  "suppliers": 222
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",

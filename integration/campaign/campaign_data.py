@@ -447,15 +447,9 @@ EXCUSES = {
     "french-navy-what-if": (
         "external", "a fictional French Navy (Blue Shark, SCX-26, CNLM cruiser, FDI XL and Jumbo, SeaQuest); "
         "no authored mission names it"),
-    "future-royal-navy-pack": (
-        "external", "a modern and future Royal Navy in 20 ships: Type 26, Type 31, Type 32 and Type 83, "
-        "Dreadnought, carriers, minehunters and what-if designs; no authored mission names it"),
     "royal-fleet-auxiliary-pack": (
         "external", "royal Fleet Auxiliary ships: the Fleet Solid Support ships, Tide-class tankers and "
         "Bay-class landing ships; no authored mission names it"),
-    "san-antonio-class-lpd": (
-        "external", "the US Navy's San Antonio-class amphibious transport docks, with their helicopters; "
-        "no authored mission names it"),
     "mv-ocean-trader": (
         "external", "m/V Ocean Trader, the converted cargo ship US special operations forces use as a "
         "floating base; no authored mission names it"),

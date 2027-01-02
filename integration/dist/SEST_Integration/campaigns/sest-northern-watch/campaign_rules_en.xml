@@ -46,7 +46,7 @@
             <TextBlock FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,5">
               <Run Text="- Commanders receive a "/><Run Text="{Binding SameNationDiscountPercentText}"/><Run Text="% point discount when purchasing units from their own nation."/>
             </TextBlock>
-            <TextBlock Text="- The discount follows the commander's nation. It covers the 7 classes registered to the United Kingdom for a British commander, the one class registered to Norway for a Norwegian commander, the one class registered to Denmark for a Danish commander and the 2 classes registered to the Netherlands for a Dutch commander. Every other class costs its listed price." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,5"/>
+            <TextBlock Text="- The discount follows the commander's nation. It covers the 8 classes registered to the United Kingdom for a British commander, the 2 classes registered to Norway for a Norwegian commander, the 2 classes registered to Denmark for a Danish commander and the 2 classes registered to the Netherlands for a Dutch commander. Every other class costs its listed price." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,5"/>
             <TextBlock Text="- In the game's Unrestricted mode the Service Record also offers a Faction discount nation, All nations by default, and that setting decides the discount instead." FontSize="15" Foreground="#D8DDE8" TextWrapping="Wrap" Margin="0,0,0,14"/>
             <Border Height="1" Background="{StaticResource Brush.Glyph.Normal}" Opacity="0.45" Margin="0,0,0,14"/>
 

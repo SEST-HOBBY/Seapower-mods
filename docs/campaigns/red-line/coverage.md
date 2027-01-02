@@ -86,10 +86,10 @@ From the force allocation before RL01 Trailing Contact, every force allocation o
 
 | window before | units | whole roster |
 |---|---|---|
-| RL01 Trailing Contact | 12 | yes |
-| RL02 Routes They Can See | 12 | yes |
-| RL03 The Other Picture | 12 | yes |
-| RL06 The Quiet Side | 12 | yes |
+| RL01 Trailing Contact | 13 | yes |
+| RL02 Routes They Can See | 13 | yes |
+| RL03 The Other Picture | 13 | yes |
+| RL06 The Quiet Side | 13 | yes |
 
 ## Not reached, and required by a mod that is
 

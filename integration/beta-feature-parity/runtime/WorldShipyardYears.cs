@@ -588,6 +588,8 @@ internal static class WorldShipyardYears
         { "rsn_independence", (2017, 0) },
         { "ru_cv_kuznetsov", (1991, 2025) },
         { "ru_cv_varyag", (1991, 2025) },
+        { "san_drakensberg", (1987, 0) },
+        { "san_ipv_warrior", (1945, 0) },
         { "san_ss_heroine", (1945, 0) },
         { "san_valour", (1945, 0) },
         { "swe_fsg_visby_v5", (2012, 0) },

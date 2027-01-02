@@ -10,6 +10,7 @@ import importlib.util
 import json
 import sys
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -64,9 +65,23 @@ class SouthernAccess(unittest.TestCase):
         import hull_name_match
         import shipping_canals
         import turkish_straits
-        built = json.loads(raw)
+        import new_arrivals
+        # The ships, aircraft and civil traffic of January 2027 (new_arrivals.py), which
+        # has its own test, are left out of the comparison.
+        built = new_arrivals.take_out(json.loads(raw))
+        later = {f["name"] for f in new_arrivals.NEW_FORCES}
+        patch = mock.patch.object(force_nations, "VISITORS", force_nations.VISITORS - later)
+        patch.start()
+        self.addCleanup(patch.stop)
         published = force_nations.apply(hull_name_match.apply(shipping_canals.apply(turkish_straits.apply(
             africa_antarctica.apply(json.loads(self.rebuild.payload(GCO))))))[0])
+        # Shandong has her own hull since January 2027 (fleet_detail.py).
+        for force in published["forces"]:
+            force["units"] = ["plan_cv17_shandong named PLAN CV-17 Shandong (2024)"
+                              if unit.startswith("plan_cv16_liaoning named PLANS Shandong") else unit
+                              for unit in force["units"]]
+        published["standIns"] = [name for name in published["standIns"]
+                                 if name != "plan_cv16_liaoning named PLANS Shandong CV17"]
         # 1.2.7 writes Kadena's longitude with five decimals: the game's Mono reads
         # 127.769444 as another number than .NET does, which made the baked land map
         # look out of date in the game (land-bake/README.md).
@@ -238,7 +253,7 @@ class SouthernAccess(unittest.TestCase):
     def test_the_career_start_is_the_published_3500(self):
         world = json.loads((BUILT / GCO).read_bytes())
         self.assertEqual(world["careerStarts"]["budget"], 3500)
-        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (279, 399, 68))
+        self.assertEqual((len(world["bases"]), len(world["forces"]), len(world["patrols"])), (279, 450, 70))
         self.assertGreaterEqual(len(world["catalogue"]), 1732)
 
 if __name__ == "__main__":

@@ -13,12 +13,13 @@ This campaign reaches 274 of the enabled mods and packs; 1 more are required by 
 | `unit` | places the unit; this mod wins its file | 140 |
 | `variant` | supplies the hull variant a placed or sold unit uses | 2 |
 | `squadron` | supplies the squadron a placed or sold airframe flies from | 8 |
+| `roster` | the requisition roster prices it, so the player can buy it | 3 |
 | `store` | supplies a round a placed or sold unit's loadout hangs | 10 |
-| `asset` | supplies a model folder a placed or sold unit's file draws from | 6 |
+| `asset` | supplies a model folder a placed or sold unit's file draws from | 5 |
 | `deck` | widens a placed or sold deck's AircraftSupported to an airframe the campaign flies from it | 1 |
 | `library` | ships no file a mission can name — systems, effects, UI or a bare dependency marker — and applies install-wide | 32 |
 | `shadowed` | every file it ships is outranked by something above it; nothing it contains can load | 5 |
-| `external` | in the collection for a third-party campaign or scenario, or as content none of these campaigns places; required all the same (SETUP checks every mod in the order) | 69 |
+| `external` | in the collection for a third-party campaign or scenario, or as content none of these campaigns places; required all the same (SETUP checks every mod in the order) | 67 |
 | `campaign` | this pack - the campaign being measured | 1 |
 
 Sea and land positions in 23 of the 35 missions are snapped to points already used by a loading mission (the furthest any anchor had to move is 47.0 NM); the other 12 use them as authored, checked against the coastline extract.
@@ -113,7 +114,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `french-army-vehicles` | French Army Vehicles | `unit` | fr_apc_vab_top | The Relief Ship |
 | `french-helicopter-package` | French Helicopter Package | `unit` | rnn_ffg_karel_mlu deck / nl_nh90 | Western Passage |
 | `french-navy-what-if` | French Navy, what if ? | `external` | a fictional French Navy (Blue Shark, SCX-26, CNLM cruiser, FDI XL and Jumbo, SeaQuest); no authored mission names it | - |
-| `future-royal-navy-pack` | Future Royal Navy Warships Complete Pack | `external` | a modern and future Royal Navy in 20 ships: Type 26, Type 31, Type 32 and Type 83, Dreadnought, carriers, minehunters and what-if designs; no authored mission names it | - |
+| `future-royal-navy-pack` | Future Royal Navy Warships Complete Pack | `roster` | rn_ffg_type26_asw at 400 points | requisition roster |
 | `ground-upgrade-ifv` | Ground Upgrade: IFV | `external` | IFV pack (Marder, BMP-1, BMP-2, Warrior) that the world campaign's land forces field; its stale 25 mm and TOW-1 game rounds are restored by SEST Collection Fixes | - |
 | `ground-upgrade-mbt` | Ground Upgrade: MBT | `external` | MBT pack (Leopard 2A4, M1A1HC, T-72, Challenger 2) that the world campaign's land forces field; the three game tank rounds it ships stale are restored by SEST Collection Fixes | - |
 | `ground-upgrade-spaa` | Ground Upgrade: SPAA | `unit` | ru_spaa_mt-lb_sosna | Rig Seventeen |
@@ -191,7 +192,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `plan-shandong` | PLAN Type 001A Aircraft Carrier Shandong | `external` | the PLAN carrier Shandong and its deck helicopters; the authored missions' PLAN carriers are Liaoning and Fujian fits | - |
 | `plan-submarines` | PLAN Submarines | `unit` | plan_ss_type_039 | The Quiet Passenger |
 | `project-2498-zyetseth` | Project 2498 Zyetseth Class Assault Vessel | `unit` | civ_fv_okean_surprise | The Second Convoy |
-| `queen-elizabeth-catobar` | Queen Elizabeth-class Aircraft Carrier (CATOBAR Update) | `asset` | ran_ddg_hobart / ships/materials/shared | Steel Highway |
+| `queen-elizabeth-catobar` | Queen Elizabeth-class Aircraft Carrier (CATOBAR Update) | `roster` | rn_cv_queen_elizabeth at 580 points | requisition roster |
 | `rats-keel` | R.A.T.S. Keel | `library` | R.A.T.S. Keel, a mod loader: code only. SEST holds it by design, as a takeover loader beside SEST's own; there is nothing to place | - |
 | `rats-radio-english-female` | R.A.T.S. Radio - English Female Pack | `library` | 13 voices for R.A.T.S. Radio Net; sound clips only, nothing a mission can name | - |
 | `rats-radio-english-male` | R.A.T.S. Radio - English Male Pack | `library` | 30 voices for R.A.T.S. Radio Net; sound clips only, nothing a mission can name | - |
@@ -223,7 +224,7 @@ Sea and land positions in 23 of the 35 missions are snapped to points already us
 | `saaf-gripen-c` | Saab JAS 39C Gripen - 2 Squadron SAAF | `external` | the JAS 39C Gripen of 2 Squadron, South African Air Force, all 17 airframes; no authored mission names it | - |
 | `saaf-oryx-and-puma` | SAAF Oryx and Puma | `external` | the Atlas Oryx and SA 330 Puma transport helicopters of the South African Air Force; no authored mission names them | - |
 | `sam-pack` | SAM Pack | `unit` | fr_vl-mica_tel | Rig Seventeen |
-| `san-antonio-class-lpd` | San Antonio Class LPD | `external` | the US Navy's San Antonio-class amphibious transport docks, with their helicopters; no authored mission names it | - |
+| `san-antonio-class-lpd` | San Antonio Class LPD | `roster` | usn_lpd_san_antonio at 300 points | requisition roster |
 | `saronic-corsair-asv` | Saronic Corsair ASV | `unit` | usn_asv_saronic_corsair_scout | Paper Trail |
 | `scud-b` | SCUD-B | `unit` | wp_scud_9k72 | Range Week |
 | `sea-lynx` | Sea Lynx | `unit` | fr_sea_lynx | The Relief Ship |
@@ -306,7 +307,7 @@ What this campaign sells beside its own roster from a window its story names (`m
 
 | from the window before | ships | aircraft |
 |---|---|---|
-| 05 Weapons Free | 56 | 22 |
+| 05 Weapons Free | 60 | 22 |
 
 From the force allocation before 05 Weapons Free, every force allocation offers the whole roster - the campaign's own units with the reserve - as the Open Allocation version did from the first (`mission_depth.open_offer`); the ones before it offer what the story releases. Units each force allocation offers:
 
@@ -315,10 +316,10 @@ From the force allocation before 05 Weapons Free, every force allocation offers 
 | 01 White Water | 3 | no |
 | 02 Steel Highway | 5 | no |
 | 03 Rig Seventeen | 5 | no |
-| 05 Weapons Free | 88 | yes |
-| 09 Southern Lifeline | 88 | yes |
-| 11 Fujian's Shadow | 88 | yes |
-| 12 The First Ship Through | 88 | yes |
+| 05 Weapons Free | 92 | yes |
+| 09 Southern Lifeline | 92 | yes |
+| 11 Fujian's Shadow | 92 | yes |
+| 12 The First Ship Through | 92 | yes |
 
 Not sold (19):
 

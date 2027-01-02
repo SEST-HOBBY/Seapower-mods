@@ -97,6 +97,10 @@ ROSTER = [
     dict(unit="plan_em_sovremenny", picks=["Variant1", "Variant2"], points=320,
          note="the northern screen's; the story sold it in the north only until "
               "21 Oct 2026, and one owned sails south"),
+    # Modern PLAN Systems' Type 052B (2 Jan 2027): an air defence destroyer of
+    # medium range, with no long-range missile to break the restraint.
+    dict(unit="plan_type_052b_2019", picks=["Variant1", "Variant2"], points=300,
+         note="Guangzhou and Wuhan, the South Sea Fleet's older destroyers, refitted"),
     dict(unit="plan_type_056a", picks=["Variant1", "Variant2", "Variant3"], points=120,
          note="the protection group's corvette; the story sold it in the south only "
               "until 21 Oct 2026"),
@@ -147,7 +151,7 @@ NORTH_HULLS = ["plan_type_054a_p5", "plan_type_054b_p1", "plan_ddg_luda_typ_051d
                "plan_em_sovremenny", "plan_z-9c"]
 NORTH_AIR = ["plan_y-9fq"]
 CARRIER_AIR = ["plan_j-15", "plan_j-15d", "plaaf_kj-500"]
-SOUTH_HULLS = ["plan_type_054a_p5", "plan_type_054b_p1", "plan_type_056a", "plan_z-9c"]
+SOUTH_HULLS = ["plan_type_052b_2019", "plan_type_054a_p5", "plan_type_054b_p1", "plan_type_056a", "plan_z-9c"]
 
 # The commander. CommanderNations and the name pool are the game's own
 # (language_en/ui.ini [Names_China]). The default name is invented, put

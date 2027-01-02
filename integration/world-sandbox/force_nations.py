@@ -34,6 +34,8 @@ import nation_stubs  # noqa: E402
 VISITORS = {
     "Standing NATO Maritime Group 1",
     "Astute-class submarine, Barents Sea",
+    "Combined Task Force 152",
+    "UAE Navy Gulf patrol",
 }
 
 

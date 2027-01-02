@@ -88,7 +88,8 @@ BASES = [
 # The forces that hold them; key order as GCO's other forces.
 FORCES = [
     {"name": "Severodvinsk (Sevmash) boats on trials", "side": "red", "base": "rus_nsr_severodvinsk",
-     "type": "Surface", "units": ["wp_ssgn_yasen_m", "wp_ssbn_borei_a"]},
+     "type": "Surface", "units": ["wp_ssgn_yasen_m", "wp_ssbn_borei_a",
+                                  "wp_ssgn_belgorod named K-329 Belgorod"]},
     {"name": "Rogachevo MiG-31BM", "side": "red", "base": "rus_nsr_rogachevo", "type": "Air",
      "units": ["wp_mig-31bm x4"]},
     {"name": "Nagurskoye MiG-31BM", "side": "red", "base": "rus_nsr_nagurskoye", "type": "Air",

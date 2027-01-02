@@ -8,7 +8,7 @@ listed in subscribes you to all of them in one press. If that
 works you do not need the list below at all, and it is here to
 check against rather than to work through by hand.
 
-160 mods. Each supplies a file a mission names directly - by
+162 mods. Each supplies a file a mission names directly - by
 Type=, SquadronReference=, VariantReference=, a loadout's store,
 or a model folder a placed unit's own file draws from.
 
@@ -86,6 +86,7 @@ Workshop id   supplies                         mod
 3758943352    a unit a mission places          French Air Force
 3736147136    a unit a mission places          French Army Vehicles
 3567228449    a unit a mission places          French Helicopter Package
+3865462532    a unit the player can buy        Future Royal Navy Warships Complete Pack
 3503670861    a squadron a flight comes from   General Atomics MQ-9 Reaper
 3461044389    a hull variant in use            Gerald R. Ford-class CVN Aircraft Carrier (Updated Dependencies)
 3508275114    a unit a mission places          Ground Upgrade: SPAA
@@ -134,7 +135,7 @@ Workshop id   supplies                         mod
 3774859959    a unit a mission places          PLAN Type 001 Aircraft Carrier Liaoning
 3774572038    a unit a mission places          PLAN Type 071 Amphibious Transport Dock
 3399699218    a unit a mission places          Project 2498 Zyetseth Class Assault Vessel
-3687145109    a model a unit draws             Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
+3687145109    a unit the player can buy        Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 3843495110    a weapon a loadout hangs         RAN / Echidna SRT-01
 3843501029    a unit a mission places          RAN Ghost Shark XL-AUV
 3808882954    a unit a mission places          RC-135V/W Rivet Joint
@@ -151,6 +152,7 @@ Workshop id   supplies                         mod
 3392434750    a unit a mission places          SA-21/S-400 SAM
 3673250557    a unit a mission places          SAAB AEW&C PACK
 3437105712    a unit a mission places          SAM Pack
+3864671243    a unit the player can buy        San Antonio Class LPD
 3766210676    a unit a mission places          Saronic Corsair ASV
 3461519690    a unit a mission places          SCUD-B
 3455931957    a unit a mission places          Sea Lynx
@@ -190,7 +192,7 @@ in what data/mod-catalog.json records of it. Skipping one breaks
 the mod that asked for it.
 
 3835527459    required by another mod          R.A.T.S. Keel
-                                                 asked for by: ADM-160-N MALD-N, Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Boeing MQ-28A & MQ-28N Ghost Bat, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
+                                                 asked for by: ADM-160-N MALD-N, Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Boeing MQ-28A & MQ-28N Ghost Bat, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, RAN / Echidna SRT-01, RAN Ghost Shark XL-AUV, San Antonio Class LPD, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
 3491248180    required by another mod          The Royal Navy
                                                  asked for by: Royal Australian Defence Forces
 
@@ -232,7 +234,7 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (68):
+In the collection for other campaigns and scenarios (66):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
@@ -255,7 +257,6 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3434693420    other campaigns                  F-15J Peace Eagle
 3591820675    other campaigns                  F-8 Crusader
 3822142534    other campaigns                  French Navy, what if ?
-3865462532    other campaigns                  Future Royal Navy Warships Complete Pack
 3505388387    other campaigns                  General Dynamics F-16D Block 40 Barak II
 3412480633    other campaigns                  Ground Upgrade: IFV
 3410473695    other campaigns                  Ground Upgrade: MBT
@@ -291,7 +292,6 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3865829224    other campaigns                  SA Navy Warrior-class MMIPV
 3838821266    other campaigns                  Saab JAS 39C Gripen - 2 Squadron SAAF
 3865836907    other campaigns                  SAAF Oryx and Puma
-3864671243    other campaigns                  San Antonio Class LPD
 3628247436    other campaigns                  Sea Venom - Aquilon
 3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)

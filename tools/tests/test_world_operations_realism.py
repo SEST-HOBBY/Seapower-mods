@@ -38,13 +38,14 @@ class WorldOperationsRealism(unittest.TestCase):
         # MNO 1.2.2 took fifteen base helicopter forces out (southern_access.py).
         # Africa and Antarctica add theirs (africa_antarctica.FORCES).
         import sys; sys.path.insert(0,str(HERE)); import fleet_detail; import arctic_theatre; import southern_access
-        import africa_antarctica
+        import africa_antarctica; import new_arrivals
         self.assertEqual(len(self.world['forces']),293+len(fleet_detail.NEW_FORCES)+len(arctic_theatre.FORCES)
                          +len(africa_antarctica.FORCES)-len(southern_access.data()['forces_removed'])
                          +8    # Greece, Turkey and Singapore, 26 December 2026
                          +2    # the Greek Erieyes and Super Pumas, 28 December 2026
+                         +len(new_arrivals.NEW_FORCES)+len(new_arrivals.AFTER_LAND)    # January 2027
                          +7)   # Taiwan: Zuoying's fleet and boats, three air bases, 31 December 2026
-        detail={s['name'] for s in fleet_detail.NEW_FORCES}
+        detail={s['name'] for s in fleet_detail.NEW_FORCES+new_arrivals.NEW_FORCES}
         for site in self.spec['sites']:
             b=self.bases[site['base']['id']];source=self.bases[b['supplyFrom']]
             self.assertTrue(source['depot']);self.assertEqual(source['side'],b['side'])

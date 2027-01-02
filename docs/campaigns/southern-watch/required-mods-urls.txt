@@ -1,6 +1,6 @@
 Southern Watch - Workshop mods this campaign reaches, and the mods they need (reference only)
 
-148 items, in canonical load order. NOT the Workshop item's
+150 items, in canonical load order. NOT the Workshop item's
 Required Items list. All five campaigns ship in Modern Naval
 Operations (3812461539), whose Required Items - like the
 collection 'Modern Naval Operations | Required Mods' (3812390790) -
@@ -15,7 +15,7 @@ data/mod-catalog.json 'requires'), each marked 'required by'.
 
 https://steamcommunity.com/sharedfiles/filedetails/?id=3789188689    # PLA & PLAN & PLAAF AEP
 https://steamcommunity.com/sharedfiles/filedetails/?id=3606134711    # Custom Loadout Editor
-https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
+https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459    # R.A.T.S. Keel - required by Anduril FQ-44 Fury US Navy Carrier Wingmen, Anduril Maritime Drones, B-2 Spirit, B-21 Raider, Chinese UAV Collection — Fictional, EC-2 Stand Off Jammer, MV-75 Cheyenne II, PLA & PLAN & PLAAF AEP, San Antonio Class LPD, Saronic Corsair ASV, Type 003 Fujian / Type 004 CVN Aircraft Carriers, V-22 Osprey / SV-22 2024 ASW prototype
 https://steamcommunity.com/sharedfiles/filedetails/?id=3437105712    # SAM Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3733719765    # PLA Land Unit Pack
 https://steamcommunity.com/sharedfiles/filedetails/?id=3760871384    # Dingtools Weapon Pack
@@ -160,5 +160,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3605013271    # RE-power:
 https://steamcommunity.com/sharedfiles/filedetails/?id=3836566168    # Chinese UAV Collection — Fictional
 https://steamcommunity.com/sharedfiles/filedetails/?id=3841089493    # Mil Mi-26 Halo
 https://steamcommunity.com/sharedfiles/filedetails/?id=3849836588    # FAMM and MACE Loadouts
+https://steamcommunity.com/sharedfiles/filedetails/?id=3865462532    # Future Royal Navy Warships Complete Pack
+https://steamcommunity.com/sharedfiles/filedetails/?id=3864671243    # San Antonio Class LPD
 https://steamcommunity.com/sharedfiles/filedetails/?id=3687145109    # Queen Elizabeth-class Aircraft Carrier (CATOBAR Update)
 
