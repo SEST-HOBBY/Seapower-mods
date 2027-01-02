@@ -1,14 +1,23 @@
-MODERN NAVAL OPERATIONS 1.2.25 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.2.26 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 six Task Force campaigns, their missions, briefings and service records,
-the Gallery catalogue, and the SEST plugins in plugins\. Code is MIT; the
-original campaigns and art are CC BY-NC-ND 4.0 (copyright SocRefleX27 /
+the Gallery catalogue, and the SEST plugins in plugins\. The code is
+copyright SocRefleX27 / SEST-DEV, all rights reserved: play it and read
+its source, but ask before you copy, change, share or reuse any of it.
+Full terms: LICENSE.md at https://github.com/SEST-HOBBY/Seapower-mods.
+Earlier releases published under MIT stay under MIT.
+The original campaigns and art are CC BY-NC-ND 4.0 (copyright SocRefleX27 /
 SEST-DEV). The photographs (Gallery, loading screens, menu film) keep
 their own licences, listed in Gallery\PHOTO_CREDITS.txt,
-LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt. The 308 painted
+LOADING-SCREEN-CREDITS.txt and plugins\MENU_CREDITS.txt. The 35 painted
 commander portraits in gco_commanders\ were generated with Google Gemini by
-SocRefleX27 / SEST-DEV and show no real person.
+SocRefleX27 / SEST-DEV and show no real person; seven were redrawn with
+OpenAI image generation. The 176 portraits of real officers there are
+redrawn from photographs with OpenAI image generation. Exception: the 20
+made from share-alike photographs are not CC BY-NC-ND and not all rights
+reserved. They are shared under CC BY-SA 4.0. Which ones, and every
+photographer, licence and source: gco_commanders\GCO-COMMANDERS-READ-ME.txt.
 
 Edited copies of other authors' unit, weapon and base files (more than
 600 files, most under vessels\, ammunition\, aircraft\ and land_units\). They
@@ -39,7 +48,7 @@ wp_96l6 under land_units\, and ammunition\wp_77n6.ini. They build on the
 game's own units and models; nothing is taken from the Workshop items
 of the same names.
 
-Game versions: 1.2.25 runs on Sea Power's Default Public Version
+Game versions: 1.2.26 runs on Sea Power's Default Public Version
 (0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
 The two land add-ons of the world campaign, DCM: Expanded Ground Forces
 (3847479552) and DCM Construction Extension (3849094699), are Required

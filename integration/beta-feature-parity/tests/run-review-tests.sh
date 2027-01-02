@@ -8,7 +8,7 @@
 # mission editor's globe; its cursor height box, Dynamic Campaign Mod's weather
 # readout and MNO's own cursor notes kept off each other); the pilot rest memo
 # for crewed squadrons only (DCM's worn-out trigger); aircraft that have fired coming
-# into a battle with what they have left; runways put out in a battle
+# into a battle with what they have left; launchers that share missiles, saved ship loadouts and own aircraft loadouts; runways put out in a battle
 # on the report's front page and on the campaign map; the BASES list of the campaign's bottom bar; missiles dropped in pallets
 # in DCM's strikes, and missiles in flight moving on by a battle's time, decoys without a warhead, the campaign clock running on by a battle's time; a campaign strike flying through a battle fought on its way; the GCO features that meet at a battle's end and in a save, all on at once; command of friendly forces
 # in GCO battles; the sorting and the years of GCO's unit lists; GCO's ship
@@ -16,7 +16,8 @@
 # (the fleet ledger, no warships built, the enemy's groups from his reserve); allied
 # bases earned by jobs for the host nation in a Career (every such start); GCO's land war
 # from both sides (reinforcement days, the player's next division, its port, the
-# Land war page); GCO's tutorial, every lesson played through; and MNO's
+# Land war page); MNO Ground War from both sides (its rules, an order, a battle for
+# a place and a bridge through a saved game); GCO's tutorial, every lesson played through; and MNO's
 # METOC, Tacview additions, patch census, the F11 cost board, mission end choice, airfields' own
 # aircraft in campaign mission planning, landings and airlift in GCO, UNREP handoff,
 # ini save fix, terrain lookup, the straits' and canals' terrain, ship routes and turns in battles, missile range answers for like shots, repeated work of the J-15, J-16, carrier, Z-20 and AC-130 mods, unfired weapons left alone, the clock of slow battles, missiles in flight told by their side's picture, the MQ-25 Stingray mod's
@@ -134,6 +135,18 @@ MONO_PATH="$deps:$fork" mono "$out/Publicise.exe" "$dcm" "$out/generated/Dynamic
 mkdir -p "$out/builder"
 csc "${switches[@]}" -unsafe -target:library "-out:$out/builder/DCMBuildings.dll" "${refargs[@]}" "-r:$out/generated/DynamicCampaignMod.public.dll" "$here/BuilderStandIn.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+t WorldAirliftersTests "$here/WorldAirliftersTests.cs"
+t GroundRequestsTests "$here/GroundRequestsTests.cs"
+# MNO Ground War, the plugin beside the Runtime, with its data as it ships.
+ground="$root/integration/ground-war"
+printf 'namespace Mno.Ground { internal static class BuildPins { internal const string RuntimeSha256 = "%s"; } }\n' \
+    "$(sha256sum "$out/SEST.RuntimeFixes.dll" | cut -d' ' -f1)" > "$out/generated/Mno.Ground.Pins.cs"
+mapfile -t groundcore < <(ls "$ground"/core/*.cs | LC_ALL=C sort)
+mapfile -t grounddcm < <(ls "$ground"/dcm/*.cs | LC_ALL=C sort)
+csc "${switches[@]}" -target:library "-out:$out/MNO.GroundWar.dll" "${refargs[@]}" "-r:$out/SEST.RuntimeFixes.dll" "${groundcore[@]}" "${grounddcm[@]}" "$out/generated/Mno.Ground.Pins.cs"
+rm -rf "$out/ground"; cp -r "$ground/pack" "$out/ground"
+t GroundWarTests "$ground/tests/GroundWarTests.cs" "${groundcore[@]}"
+t GroundWarDcmTests "$ground/tests/GroundWarDcmTests.cs"
 t WorldTutorialTests "$here/WorldTutorialTests.cs"
 t LandWarTests "$here/LandWarTests.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
@@ -159,6 +172,7 @@ t BaseListTests "$here/BaseListTests.cs"
 t BaseAlertTests "$here/BaseAlertTests.cs" "$beta/runtime/BaseAlertRules.cs"
 t PalletStrikesTests "$here/PalletStrikesTests.cs"
 t FlightStoresTests "$here/FlightStoresTests.cs" "$beta/runtime/FlightStoresRules.cs"
+t LoadoutFlexTests "$here/LoadoutFlexTests.cs" "$beta/runtime/LauncherShareRules.cs" "$beta/runtime/SavedLoadoutsRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
 t BattleSalvosTests "$here/BattleSalvosTests.cs" "$beta/runtime/BattleSalvoRules.cs"
 t GcoTogetherTests "$here/GcoTogetherTests.cs"
@@ -314,8 +328,21 @@ if [ -n "${MNO_CONSTRUCTION:-}" ]; then run builder-nuclear-real mono "$out/Buil
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$MNO_CONSTRUCTION"; fi
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run ground-requests mono "$out/GroundRequestsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run world-airlifters mono "$out/WorldAirliftersTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run world-tutorial mono "$out/WorldTutorialTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+run ground-war-rules mono "$out/GroundWarTests.exe" "$ground" "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
+for side in blue red; do
+    run "ground-war-$side" mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+        "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" "$side"
+    run "ground-war-divisions-$side" mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+        "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" "$side" divisions
+done
+run ground-war-captain mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" blue captain
 for side in blue red; do
     run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
         "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$side"
@@ -345,6 +372,7 @@ run pallet-strikes mono "$out/PalletStrikesTests.exe" "$flat" "$out/SEST.Runtime
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source" "$root/integration/dist/SEST_Integration"
 run flight-stores mono "$out/FlightStoresTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source" "$flat/Seapower-Scripts.dll" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run loadout-flex mono "$out/LoadoutFlexTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$root/mods-source"
 run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run battle-salvos mono "$out/BattleSalvosTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \

@@ -498,7 +498,7 @@ static class PreparerTests
             string keelMods = Path.GetFullPath(args[5]);
             string plugins = Path.Combine(scratch, "mods", "3812461539", "plugins");
             Directory.CreateDirectory(plugins);
-            var sest = new[] { "SEST.RuntimeFixes.dll", "SEST.ContactsFix.dll", "SEST.IdentifyDataPaths.dll" }.Select(n => {
+            var sest = new[] { "SEST.RuntimeFixes.dll", "SEST.ContactsFix.dll", "SEST.IdentifyDataPaths.dll", "MNO.GroundWar.dll" }.Select(n => {
                 string to = Path.Combine(plugins, n); File.Copy(Path.Combine(keelMods, n), to); return to; }).ToArray();
             var sestGate = Activator.CreateInstance(type);
             begin.Invoke(sestGate, new object[] { Pass(Path.Combine(scratch, "cache-keel-mods"), nativeSha, sest, loadedNames) });

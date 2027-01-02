@@ -217,7 +217,8 @@ one part and what knows Sea Power's files in another. A different host reads
 the same two files through its own compiler.
 
 Reuse outside MNO: the two formats and the portable part of the tool are
-SEST-DEV's own work under this repository's MIT licence. The unit ids, the
+SEST-DEV's own work, all rights reserved (section 1 of this repository's
+`LICENSE.md`), so reuse needs SEST-DEV's written permission. The unit ids, the
 unit files they point to and the published campaign files belong to the game
 and to the Workshop authors and are not reusable outside MNO. Wikipedia text
 is not copied here, only article names.

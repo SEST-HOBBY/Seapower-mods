@@ -1,0 +1,1414 @@
+{
+ "format": "mno-fuel-places/1",
+ "note": "Oil and gas terminals, refineries and depots at or near the sea. Positions read off each English Wikipedia article on 1 January 2027; the choice and the words are MNO's own.",
+ "places": [
+  {
+   "name": "Arzew gas export terminal and refinery",
+   "article": "Arzew",
+   "nation": "Algeria",
+   "what": "gas export terminal and refinery",
+   "lat": 35.85,
+   "lon": -0.3167
+  },
+  {
+   "name": "Skikda gas export terminal and refinery",
+   "article": "Skikda",
+   "nation": "Algeria",
+   "what": "gas export terminal and refinery",
+   "lat": 36.8667,
+   "lon": 6.9
+  },
+  {
+   "name": "Barrow Island gas export terminal",
+   "article": "Barrow Island (Western Australia)",
+   "nation": "Australia",
+   "what": "gas export terminal",
+   "lat": -20.8,
+   "lon": 115.38
+  },
+  {
+   "name": "Curtis Island gas export terminal",
+   "article": "Curtis Island, Queensland",
+   "nation": "Australia",
+   "what": "gas export terminal",
+   "lat": -23.6169,
+   "lon": 151.153
+  },
+  {
+   "name": "Dampier gas export terminal",
+   "article": "Dampier, Western Australia",
+   "nation": "Australia",
+   "what": "gas export terminal",
+   "lat": -20.66,
+   "lon": 116.71
+  },
+  {
+   "name": "Geelong Oil Refinery",
+   "article": "Geelong Oil Refinery",
+   "nation": "Australia",
+   "what": "refinery",
+   "lat": -38.0778,
+   "lon": 144.3822
+  },
+  {
+   "name": "Lytton Oil Refinery",
+   "article": "Lytton Oil Refinery",
+   "nation": "Australia",
+   "what": "refinery",
+   "lat": -27.4154,
+   "lon": 153.1575
+  },
+  {
+   "name": "Onslow gas export terminal",
+   "article": "Onslow, Western Australia",
+   "nation": "Australia",
+   "what": "gas export terminal",
+   "lat": -21.64,
+   "lon": 115.11
+  },
+  {
+   "name": "Port of Antwerp refinery",
+   "article": "Port of Antwerp",
+   "nation": "Belgium",
+   "what": "refinery",
+   "lat": 51.27,
+   "lon": 4.3367
+  },
+  {
+   "name": "Guamare oil terminal",
+   "article": "Guamaré",
+   "nation": "Brazil",
+   "what": "oil terminal",
+   "lat": -5.1,
+   "lon": -36.3167
+  },
+  {
+   "name": "Ipojuca refinery",
+   "article": "Ipojuca",
+   "nation": "Brazil",
+   "what": "refinery",
+   "lat": -8.4,
+   "lon": -35.0639
+  },
+  {
+   "name": "Macae oil and gas terminal",
+   "article": "Macaé",
+   "nation": "Brazil",
+   "what": "oil and gas terminal",
+   "lat": -22.3708,
+   "lon": -41.7869
+  },
+  {
+   "name": "Sao Sebastiao oil terminal",
+   "article": "São Sebastião, São Paulo",
+   "nation": "Brazil",
+   "what": "oil terminal",
+   "lat": -23.8078,
+   "lon": -45.4027
+  },
+  {
+   "name": "Come By Chance Refinery",
+   "article": "Come By Chance Refinery",
+   "nation": "Canada",
+   "what": "refinery",
+   "lat": 47.7992,
+   "lon": -53.9958
+  },
+  {
+   "name": "Irving Oil Refinery",
+   "article": "Irving Oil Refinery",
+   "nation": "Canada",
+   "what": "refinery",
+   "lat": 45.2789,
+   "lon": -66.0125
+  },
+  {
+   "name": "Kitimat gas export terminal",
+   "article": "Kitimat",
+   "nation": "Canada",
+   "what": "gas export terminal",
+   "lat": 54.0533,
+   "lon": -128.6522
+  },
+  {
+   "name": "Levis refinery",
+   "article": "Lévis",
+   "nation": "Canada",
+   "what": "refinery",
+   "lat": 46.7581,
+   "lon": -71.2403
+  },
+  {
+   "name": "Point Tupper oil terminal",
+   "article": "Point Tupper",
+   "nation": "Canada",
+   "what": "oil terminal",
+   "lat": 45.6044,
+   "lon": -61.3675
+  },
+  {
+   "name": "Concon refinery",
+   "article": "Concón",
+   "nation": "Chile",
+   "what": "refinery",
+   "lat": -32.9167,
+   "lon": -71.5167
+  },
+  {
+   "name": "Mejillones gas terminal",
+   "article": "Mejillones",
+   "nation": "Chile",
+   "what": "gas terminal",
+   "lat": -23.1,
+   "lon": -70.45
+  },
+  {
+   "name": "Quintero oil and gas terminal",
+   "article": "Quintero",
+   "nation": "Chile",
+   "what": "oil and gas terminal",
+   "lat": -32.7833,
+   "lon": -71.5333
+  },
+  {
+   "name": "San Vicente refinery",
+   "article": "San Vicente de Tagua Tagua",
+   "nation": "Chile",
+   "what": "refinery",
+   "lat": -34.4394,
+   "lon": -71.0761
+  },
+  {
+   "name": "Dalian refinery and oil storage",
+   "article": "Dalian",
+   "nation": "China",
+   "what": "refinery and oil storage",
+   "lat": 38.9,
+   "lon": 121.6
+  },
+  {
+   "name": "Huangdao District oil storage",
+   "article": "Huangdao, Qingdao",
+   "nation": "China",
+   "what": "oil storage",
+   "lat": 35.8727,
+   "lon": 120.0462
+  },
+  {
+   "name": "Huizhou refinery",
+   "article": "Huizhou",
+   "nation": "China",
+   "what": "refinery",
+   "lat": 23.112,
+   "lon": 114.416
+  },
+  {
+   "name": "Lianyungang refinery",
+   "article": "Lianyungang",
+   "nation": "China",
+   "what": "refinery",
+   "lat": 34.5966,
+   "lon": 119.2214
+  },
+  {
+   "name": "Maoming refinery",
+   "article": "Maoming",
+   "nation": "China",
+   "what": "refinery",
+   "lat": 21.6627,
+   "lon": 110.9255
+  },
+  {
+   "name": "Ningbo refinery and oil storage",
+   "article": "Ningbo",
+   "nation": "China",
+   "what": "refinery and oil storage",
+   "lat": 29.8603,
+   "lon": 121.6245
+  },
+  {
+   "name": "Qinhuangdao oil and coal port",
+   "article": "Qinhuangdao",
+   "nation": "China",
+   "what": "oil and coal port",
+   "lat": 39.8882,
+   "lon": 119.5202
+  },
+  {
+   "name": "Qinzhou refinery",
+   "article": "Qinzhou",
+   "nation": "China",
+   "what": "refinery",
+   "lat": 21.981,
+   "lon": 108.654
+  },
+  {
+   "name": "Quanzhou refinery",
+   "article": "Quanzhou",
+   "nation": "China",
+   "what": "refinery",
+   "lat": 24.8744,
+   "lon": 118.6757
+  },
+  {
+   "name": "Yangpu Economic Development Zone refinery and oil storage",
+   "article": "Yangpu Economic Development Zone",
+   "nation": "China",
+   "what": "refinery and oil storage",
+   "lat": 19.736,
+   "lon": 109.2087
+  },
+  {
+   "name": "Zhanjiang refinery",
+   "article": "Zhanjiang",
+   "nation": "China",
+   "what": "refinery",
+   "lat": 21.2701,
+   "lon": 110.3575
+  },
+  {
+   "name": "Zhoushan oil storage",
+   "article": "Zhoushan",
+   "nation": "China",
+   "what": "oil storage",
+   "lat": 29.9856,
+   "lon": 122.2074
+  },
+  {
+   "name": "Fredericia refinery and oil terminal",
+   "article": "Fredericia",
+   "nation": "Denmark",
+   "what": "refinery and oil terminal",
+   "lat": 55.5667,
+   "lon": 9.75
+  },
+  {
+   "name": "Kalundborg refinery",
+   "article": "Kalundborg",
+   "nation": "Denmark",
+   "what": "refinery",
+   "lat": 55.6814,
+   "lon": 11.085
+  },
+  {
+   "name": "Ain Sokhna oil pipeline terminal",
+   "article": "Ain Sokhna",
+   "nation": "Egypt",
+   "what": "oil pipeline terminal",
+   "lat": 29.6,
+   "lon": 32.3167
+  },
+  {
+   "name": "Damietta gas export terminal",
+   "article": "Damietta",
+   "nation": "Egypt",
+   "what": "gas export terminal",
+   "lat": 31.4167,
+   "lon": 31.8214
+  },
+  {
+   "name": "Idku gas export terminal",
+   "article": "Edku",
+   "nation": "Egypt",
+   "what": "gas export terminal",
+   "lat": 31.3,
+   "lon": 30.3
+  },
+  {
+   "name": "Fos-sur-Mer refinery and gas terminal",
+   "article": "Fos-sur-Mer",
+   "nation": "France",
+   "what": "refinery and gas terminal",
+   "lat": 43.4403,
+   "lon": 4.9486
+  },
+  {
+   "name": "Gonfreville-l'Orcher refinery",
+   "article": "Gonfreville-l'Orcher",
+   "nation": "France",
+   "what": "refinery",
+   "lat": 49.5058,
+   "lon": 0.2342
+  },
+  {
+   "name": "Montoir-de-Bretagne gas terminal",
+   "article": "Montoir-de-Bretagne",
+   "nation": "France",
+   "what": "gas terminal",
+   "lat": 47.3292,
+   "lon": -2.1478
+  },
+  {
+   "name": "Brunsbuttel gas terminal",
+   "article": "Brunsbüttel",
+   "nation": "Germany",
+   "what": "gas terminal",
+   "lat": 53.8964,
+   "lon": 9.1386
+  },
+  {
+   "name": "Rostock oil terminal",
+   "article": "Rostock",
+   "nation": "Germany",
+   "what": "oil terminal",
+   "lat": 54.0833,
+   "lon": 12.1333
+  },
+  {
+   "name": "Wilhelmshaven oil and gas terminal",
+   "article": "Wilhelmshaven",
+   "nation": "Germany",
+   "what": "oil and gas terminal",
+   "lat": 53.5286,
+   "lon": 8.1056
+  },
+  {
+   "name": "Agioi Theodoroi refinery",
+   "article": "Agioi Theodoroi",
+   "nation": "Greece",
+   "what": "refinery",
+   "lat": 37.9167,
+   "lon": 23.0833
+  },
+  {
+   "name": "Aspropyrgos refinery",
+   "article": "Aspropyrgos",
+   "nation": "Greece",
+   "what": "refinery",
+   "lat": 38.0667,
+   "lon": 23.5833
+  },
+  {
+   "name": "Revithoussa LNG Terminal",
+   "article": "Revithoussa LNG terminal",
+   "nation": "Greece",
+   "what": "gas terminal",
+   "lat": 37.9612,
+   "lon": 23.4011
+  },
+  {
+   "name": "Dahej gas terminal",
+   "article": "Dahej Port",
+   "nation": "India",
+   "what": "gas terminal",
+   "lat": 21.7,
+   "lon": 72.5333
+  },
+  {
+   "name": "Haldia refinery",
+   "article": "Haldia",
+   "nation": "India",
+   "what": "refinery",
+   "lat": 22.0667,
+   "lon": 88.0698
+  },
+  {
+   "name": "Jamnagar Refinery",
+   "article": "Jamnagar refinery",
+   "nation": "India",
+   "what": "refinery",
+   "lat": 22.3481,
+   "lon": 69.8689
+  },
+  {
+   "name": "Manali refinery",
+   "article": "Manali, Chennai",
+   "nation": "India",
+   "what": "refinery",
+   "lat": 13.1636,
+   "lon": 80.2586
+  },
+  {
+   "name": "Paradip refinery",
+   "article": "Paradeep",
+   "nation": "India",
+   "what": "refinery",
+   "lat": 20.316,
+   "lon": 86.61
+  },
+  {
+   "name": "Vadinar refinery",
+   "article": "Vadinar",
+   "nation": "India",
+   "what": "refinery",
+   "lat": 22.4,
+   "lon": 69.72
+  },
+  {
+   "name": "Balikpapan refinery",
+   "article": "Balikpapan",
+   "nation": "Indonesia",
+   "what": "refinery",
+   "lat": -1.2768,
+   "lon": 116.8277
+  },
+  {
+   "name": "Bontang gas export terminal",
+   "article": "Bontang",
+   "nation": "Indonesia",
+   "what": "gas export terminal",
+   "lat": 0.1333,
+   "lon": 117.5
+  },
+  {
+   "name": "Cilacap refinery",
+   "article": "Cilacap Regency",
+   "nation": "Indonesia",
+   "what": "refinery",
+   "lat": -7.7333,
+   "lon": 109
+  },
+  {
+   "name": "Dumai refinery and oil terminal",
+   "article": "Dumai",
+   "nation": "Indonesia",
+   "what": "refinery and oil terminal",
+   "lat": 1.6667,
+   "lon": 101.45
+  },
+  {
+   "name": "Tangguh gas field gas export terminal",
+   "article": "Tangguh gas field",
+   "nation": "Indonesia",
+   "what": "gas export terminal",
+   "lat": -2.4372,
+   "lon": 133.1361
+  },
+  {
+   "name": "Abadan Refinery",
+   "article": "Abadan Refinery",
+   "nation": "Iran",
+   "what": "refinery",
+   "lat": 30.346,
+   "lon": 48.2748
+  },
+  {
+   "name": "Asaluyeh gas processing",
+   "article": "Asaluyeh",
+   "nation": "Iran",
+   "what": "gas processing",
+   "lat": 27.4744,
+   "lon": 52.6114
+  },
+  {
+   "name": "Bandar Abbas Oil Refinery",
+   "article": "Bandar Abbas Oil Refinery",
+   "nation": "Iran",
+   "what": "refinery",
+   "lat": 27.1742,
+   "lon": 56.0783
+  },
+  {
+   "name": "Bandar-e Jask oil export terminal",
+   "article": "Jask",
+   "nation": "Iran",
+   "what": "oil export terminal",
+   "lat": 25.6531,
+   "lon": 57.7817
+  },
+  {
+   "name": "Kharg Island oil export terminal",
+   "article": "Kharg Island",
+   "nation": "Iran",
+   "what": "oil export terminal",
+   "lat": 29.245,
+   "lon": 50.31
+  },
+  {
+   "name": "Lavan Island oil terminal",
+   "article": "Lavan Island",
+   "nation": "Iran",
+   "what": "oil terminal",
+   "lat": 26.8097,
+   "lon": 53.2689
+  },
+  {
+   "name": "Neka oil terminal",
+   "article": "Neka",
+   "nation": "Iran",
+   "what": "oil terminal",
+   "lat": 36.65,
+   "lon": 53.2972
+  },
+  {
+   "name": "Sirri Island oil terminal",
+   "article": "Sirri Island",
+   "nation": "Iran",
+   "what": "oil terminal",
+   "lat": 25.9094,
+   "lon": 54.5394
+  },
+  {
+   "name": "Ashkelon oil pipeline terminal",
+   "article": "Ashkelon",
+   "nation": "Israel",
+   "what": "oil pipeline terminal",
+   "lat": 31.6667,
+   "lon": 34.5667
+  },
+  {
+   "name": "Eilat oil pipeline terminal",
+   "article": "Eilat",
+   "nation": "Israel",
+   "what": "oil pipeline terminal",
+   "lat": 29.5569,
+   "lon": 34.9517
+  },
+  {
+   "name": "Haifa refinery",
+   "article": "Haifa",
+   "nation": "Israel",
+   "what": "refinery",
+   "lat": 32.8192,
+   "lon": 34.9992
+  },
+  {
+   "name": "Augusta refinery and oil terminal",
+   "article": "Augusta, Sicily",
+   "nation": "Italy",
+   "what": "refinery and oil terminal",
+   "lat": 37.25,
+   "lon": 15.2167
+  },
+  {
+   "name": "Milazzo refinery",
+   "article": "Milazzo",
+   "nation": "Italy",
+   "what": "refinery",
+   "lat": 38.2208,
+   "lon": 15.2414
+  },
+  {
+   "name": "Taranto refinery",
+   "article": "Taranto",
+   "nation": "Italy",
+   "what": "refinery",
+   "lat": 40.4711,
+   "lon": 17.2431
+  },
+  {
+   "name": "Trieste oil pipeline terminal",
+   "article": "Trieste",
+   "nation": "Italy",
+   "what": "oil pipeline terminal",
+   "lat": 45.6503,
+   "lon": 13.7703
+  },
+  {
+   "name": "Chiba refinery",
+   "article": "Chiba (city)",
+   "nation": "Japan",
+   "what": "refinery",
+   "lat": 35.6073,
+   "lon": 140.1064
+  },
+  {
+   "name": "Kashima refinery",
+   "article": "Kashima, Ibaraki",
+   "nation": "Japan",
+   "what": "refinery",
+   "lat": 35.9656,
+   "lon": 140.6448
+  },
+  {
+   "name": "Kurashiki refinery",
+   "article": "Kurashiki",
+   "nation": "Japan",
+   "what": "refinery",
+   "lat": 34.585,
+   "lon": 133.7722
+  },
+  {
+   "name": "Shibushi oil storage",
+   "article": "Shibushi, Kagoshima",
+   "nation": "Japan",
+   "what": "oil storage",
+   "lat": 31.4772,
+   "lon": 131.1
+  },
+  {
+   "name": "Sodegaura gas terminal",
+   "article": "Sodegaura",
+   "nation": "Japan",
+   "what": "gas terminal",
+   "lat": 35.43,
+   "lon": 139.9544
+  },
+  {
+   "name": "Tomakomai refinery and oil storage",
+   "article": "Tomakomai",
+   "nation": "Japan",
+   "what": "refinery and oil storage",
+   "lat": 42.6333,
+   "lon": 141.6
+  },
+  {
+   "name": "Yokkaichi refinery",
+   "article": "Yokkaichi",
+   "nation": "Japan",
+   "what": "refinery",
+   "lat": 34.965,
+   "lon": 136.6244
+  },
+  {
+   "name": "Lamu port",
+   "article": "Lamu",
+   "nation": "Kenya",
+   "what": "port",
+   "lat": -2.2694,
+   "lon": 40.9022
+  },
+  {
+   "name": "Mohammedia oil terminal",
+   "article": "Mohammedia",
+   "nation": "Morocco",
+   "what": "oil terminal",
+   "lat": 33.7061,
+   "lon": -7.3864
+  },
+  {
+   "name": "Europoort oil terminal",
+   "article": "Europoort",
+   "nation": "Netherlands",
+   "what": "oil terminal",
+   "lat": 51.9433,
+   "lon": 4.1425
+  },
+  {
+   "name": "Maasvlakte oil and gas terminal",
+   "article": "Maasvlakte",
+   "nation": "Netherlands",
+   "what": "oil and gas terminal",
+   "lat": 51.9525,
+   "lon": 4.0464
+  },
+  {
+   "name": "Marsden Point Oil Refinery",
+   "article": "Marsden Point Oil Refinery",
+   "nation": "NewZealand",
+   "what": "oil terminal",
+   "lat": -35.841,
+   "lon": 174.4947
+  },
+  {
+   "name": "Bonny Island gas and oil export terminal",
+   "article": "Bonny Island",
+   "nation": "Nigeria",
+   "what": "gas and oil export terminal",
+   "lat": 4.4492,
+   "lon": 7.24
+  },
+  {
+   "name": "Dangote Refinery",
+   "article": "Dangote refinery",
+   "nation": "Nigeria",
+   "what": "refinery",
+   "lat": 6.4528,
+   "lon": 4.0011
+  },
+  {
+   "name": "Ponghwa Chemical Factory refinery",
+   "article": "Ponghwa Chemical Factory",
+   "nation": "North_Korea",
+   "what": "refinery",
+   "lat": 40.0667,
+   "lon": 124.55
+  },
+  {
+   "name": "Rason refinery",
+   "article": "Rason",
+   "nation": "North_Korea",
+   "what": "refinery",
+   "lat": 42.3444,
+   "lon": 130.3844
+  },
+  {
+   "name": "Sonbong refinery",
+   "article": "Sonbong-guyok",
+   "nation": "North_Korea",
+   "what": "refinery",
+   "lat": 42.35,
+   "lon": 130.4
+  },
+  {
+   "name": "Karsto gas processing",
+   "article": "Kårstø",
+   "nation": "Norway",
+   "what": "gas processing",
+   "lat": 59.2774,
+   "lon": 5.5247
+  },
+  {
+   "name": "Melkoya gas export terminal",
+   "article": "Melkøya",
+   "nation": "Norway",
+   "what": "gas export terminal",
+   "lat": 70.69,
+   "lon": 23.599
+  },
+  {
+   "name": "Mongstad refinery and oil terminal",
+   "article": "Mongstad",
+   "nation": "Norway",
+   "what": "refinery and oil terminal",
+   "lat": 60.8113,
+   "lon": 5.033
+  },
+  {
+   "name": "Naantali oil terminal",
+   "article": "Naantali",
+   "nation": "Norway",
+   "what": "oil terminal",
+   "lat": 60.4667,
+   "lon": 22.0333
+  },
+  {
+   "name": "Sture Terminal",
+   "article": "Sture Terminal",
+   "nation": "Norway",
+   "what": "oil terminal",
+   "lat": 60.6214,
+   "lon": 4.8378
+  },
+  {
+   "name": "Hub refinery",
+   "article": "Hub, Pakistan",
+   "nation": "Pakistan",
+   "what": "refinery",
+   "lat": 25.0676,
+   "lon": 66.917
+  },
+  {
+   "name": "Port Qasim gas terminal",
+   "article": "Port Qasim",
+   "nation": "Pakistan",
+   "what": "gas terminal",
+   "lat": 24.7667,
+   "lon": 67.3333
+  },
+  {
+   "name": "Batangas City refinery and gas terminal",
+   "article": "Batangas City",
+   "nation": "Philippines",
+   "what": "refinery and gas terminal",
+   "lat": 13.75,
+   "lon": 121.05
+  },
+  {
+   "name": "Limay refinery",
+   "article": "Limay",
+   "nation": "Philippines",
+   "what": "refinery",
+   "lat": 14.5619,
+   "lon": 120.5983
+  },
+  {
+   "name": "Butinge oil terminal",
+   "article": "Būtingė oil terminal",
+   "nation": "Poland",
+   "what": "oil terminal",
+   "lat": 56.0597,
+   "lon": 21.1075
+  },
+  {
+   "name": "Gdansk Refinery",
+   "article": "Gdańsk Refinery",
+   "nation": "Poland",
+   "what": "refinery",
+   "lat": 54.347,
+   "lon": 18.736
+  },
+  {
+   "name": "Klaipeda LNG FSRU",
+   "article": "Klaipėda LNG terminal",
+   "nation": "Poland",
+   "what": "gas terminal",
+   "lat": 55.6645,
+   "lon": 21.1376
+  },
+  {
+   "name": "Muuga Harbour oil terminal",
+   "article": "Muuga Harbour",
+   "nation": "Poland",
+   "what": "oil terminal",
+   "lat": 59.4917,
+   "lon": 24.9583
+  },
+  {
+   "name": "Swinoujscie LNG terminal",
+   "article": "Świnoujście LNG terminal",
+   "nation": "Poland",
+   "what": "gas terminal",
+   "lat": 53.9092,
+   "lon": 14.2947
+  },
+  {
+   "name": "Ventspils oil terminal",
+   "article": "Ventspils",
+   "nation": "Poland",
+   "what": "oil terminal",
+   "lat": 57.3906,
+   "lon": 21.5733
+  },
+  {
+   "name": "Mesaieed oil terminal and refinery",
+   "article": "Mesaieed",
+   "nation": "Qatar",
+   "what": "oil terminal and refinery",
+   "lat": 24.98,
+   "lon": 51.55
+  },
+  {
+   "name": "Ras Laffan Industrial City gas export terminal",
+   "article": "Ras Laffan Industrial City",
+   "nation": "Qatar",
+   "what": "gas export terminal",
+   "lat": 25.8575,
+   "lon": 51.5389
+  },
+  {
+   "name": "Dalin Refinery",
+   "article": "Dalin Refinery",
+   "nation": "RoC",
+   "what": "refinery",
+   "lat": 22.5294,
+   "lon": 120.3474
+  },
+  {
+   "name": "Mailiao refinery",
+   "article": "Mailiao",
+   "nation": "RoC",
+   "what": "refinery",
+   "lat": 23.75,
+   "lon": 120.25
+  },
+  {
+   "name": "Taoyuan Refinery",
+   "article": "Taoyuan Refinery",
+   "nation": "RoC",
+   "what": "refinery",
+   "lat": 25.0333,
+   "lon": 121.3064
+  },
+  {
+   "name": "De-Kastri oil terminal",
+   "article": "De-Kastri",
+   "nation": "Russia",
+   "what": "oil terminal",
+   "lat": 51.4792,
+   "lon": 140.7711
+  },
+  {
+   "name": "Komsomolsk-on-Amur refinery",
+   "article": "Komsomolsk-on-Amur",
+   "nation": "Russia",
+   "what": "refinery",
+   "lat": 50.5667,
+   "lon": 137
+  },
+  {
+   "name": "Prigorodnoye gas and oil export terminal",
+   "article": "Prigorodnoye (seaport)",
+   "nation": "Russia",
+   "what": "gas and oil export terminal",
+   "lat": 46.6275,
+   "lon": 142.9028
+  },
+  {
+   "name": "Primorsk oil export terminal",
+   "article": "Primorsk, Leningrad Oblast",
+   "nation": "Russia",
+   "what": "oil export terminal",
+   "lat": 60.3667,
+   "lon": 28.6167
+  },
+  {
+   "name": "Sabetta gas export terminal",
+   "article": "Sabetta",
+   "nation": "Russia",
+   "what": "gas export terminal",
+   "lat": 71.2733,
+   "lon": 72.0725
+  },
+  {
+   "name": "Taman oil terminal",
+   "article": "Taman, Russia",
+   "nation": "Russia",
+   "what": "oil terminal",
+   "lat": 45.22,
+   "lon": 36.72
+  },
+  {
+   "name": "Tuapse refinery and oil terminal",
+   "article": "Tuapse",
+   "nation": "Russia",
+   "what": "refinery and oil terminal",
+   "lat": 44.1044,
+   "lon": 39.0772
+  },
+  {
+   "name": "Ust-Luga oil export terminal",
+   "article": "Ust-Luga",
+   "nation": "Russia",
+   "what": "oil export terminal",
+   "lat": 59.6603,
+   "lon": 28.2769
+  },
+  {
+   "name": "Abqaiq oil processing",
+   "article": "Abqaiq",
+   "nation": "Saudi",
+   "what": "oil processing",
+   "lat": 25.935,
+   "lon": 49.6661
+  },
+  {
+   "name": "Jubail refinery and petrochemical port",
+   "article": "Jubail",
+   "nation": "Saudi",
+   "what": "refinery and petrochemical port",
+   "lat": 27,
+   "lon": 49.6544
+  },
+  {
+   "name": "Ras Tanura oil terminal and refinery",
+   "article": "Ras Tanura",
+   "nation": "Saudi",
+   "what": "oil terminal and refinery",
+   "lat": 26.7064,
+   "lon": 50.0528
+  },
+  {
+   "name": "Yanbu oil terminal and refinery",
+   "article": "Yanbu",
+   "nation": "Saudi",
+   "what": "oil terminal and refinery",
+   "lat": 24.0894,
+   "lon": 38.0619
+  },
+  {
+   "name": "Jurong Island refinery",
+   "article": "Jurong Island",
+   "nation": "Singapore",
+   "what": "refinery",
+   "lat": 1.2701,
+   "lon": 103.6959
+  },
+  {
+   "name": "Pulau Bukom refinery",
+   "article": "Pulau Bukom",
+   "nation": "Singapore",
+   "what": "refinery",
+   "lat": 1.2339,
+   "lon": 103.7656
+  },
+  {
+   "name": "Mossel Bay refinery",
+   "article": "Mossel Bay",
+   "nation": "South_Africa",
+   "what": "refinery",
+   "lat": -34.1833,
+   "lon": 22.1333
+  },
+  {
+   "name": "Saldanha Bay oil storage",
+   "article": "Saldanha Bay",
+   "nation": "South_Africa",
+   "what": "oil storage",
+   "lat": -33.0347,
+   "lon": 18.0097
+  },
+  {
+   "name": "Geoje oil storage",
+   "article": "Geoje",
+   "nation": "South_Korea",
+   "what": "oil storage",
+   "lat": 34.85,
+   "lon": 128.5833
+  },
+  {
+   "name": "Seosan refinery",
+   "article": "Seosan",
+   "nation": "South_Korea",
+   "what": "refinery",
+   "lat": 36.7817,
+   "lon": 126.4522
+  },
+  {
+   "name": "Ulsan refinery",
+   "article": "Ulsan",
+   "nation": "South_Korea",
+   "what": "refinery",
+   "lat": 35.55,
+   "lon": 129.3167
+  },
+  {
+   "name": "Yeosu refinery",
+   "article": "Yeosu",
+   "nation": "South_Korea",
+   "what": "refinery",
+   "lat": 34.7333,
+   "lon": 127.7333
+  },
+  {
+   "name": "A Coruna refinery",
+   "article": "A Coruña",
+   "nation": "Spain",
+   "what": "refinery",
+   "lat": 43.3711,
+   "lon": -8.3961
+  },
+  {
+   "name": "Algeciras refinery",
+   "article": "Algeciras",
+   "nation": "Spain",
+   "what": "refinery",
+   "lat": 36.1275,
+   "lon": -5.4539
+  },
+  {
+   "name": "Bilbao refinery",
+   "article": "Bilbao",
+   "nation": "Spain",
+   "what": "refinery",
+   "lat": 43.2569,
+   "lon": -2.9236
+  },
+  {
+   "name": "Cartagena refinery and gas terminal",
+   "article": "Cartagena, Spain",
+   "nation": "Spain",
+   "what": "refinery and gas terminal",
+   "lat": 37.6019,
+   "lon": -0.9842
+  },
+  {
+   "name": "Castellon de la Plana refinery",
+   "article": "Castellón de la Plana",
+   "nation": "Spain",
+   "what": "refinery",
+   "lat": 39.9831,
+   "lon": -0.0331
+  },
+  {
+   "name": "Huelva refinery and gas terminal",
+   "article": "Huelva",
+   "nation": "Spain",
+   "what": "refinery and gas terminal",
+   "lat": 37.25,
+   "lon": -6.95
+  },
+  {
+   "name": "Brofjorden refinery",
+   "article": "Brofjorden",
+   "nation": "Sweden",
+   "what": "refinery",
+   "lat": 58.3597,
+   "lon": 11.4239
+  },
+  {
+   "name": "Nynashamn refinery and gas terminal",
+   "article": "Nynäshamn",
+   "nation": "Sweden",
+   "what": "refinery and gas terminal",
+   "lat": 58.9,
+   "lon": 17.95
+  },
+  {
+   "name": "Preemraff Lysekil refinery",
+   "article": "Preemraff Lysekil",
+   "nation": "Sweden",
+   "what": "refinery",
+   "lat": 58.3481,
+   "lon": 11.4167
+  },
+  {
+   "name": "Map Ta Phut refinery",
+   "article": "Map Ta Phut",
+   "nation": "Thailand",
+   "what": "refinery",
+   "lat": 12.7258,
+   "lon": 101.1722
+  },
+  {
+   "name": "Si Racha refinery",
+   "article": "Si Racha",
+   "nation": "Thailand",
+   "what": "refinery",
+   "lat": 13.174,
+   "lon": 100.93
+  },
+  {
+   "name": "Aliaga refinery and gas terminal",
+   "article": "Aliağa",
+   "nation": "Turkey",
+   "what": "refinery and gas terminal",
+   "lat": 38.8008,
+   "lon": 26.9728
+  },
+  {
+   "name": "Ceyhan oil pipeline terminal",
+   "article": "Ceyhan",
+   "nation": "Turkey",
+   "what": "oil pipeline terminal",
+   "lat": 37.0289,
+   "lon": 35.8125
+  },
+  {
+   "name": "Izmit refinery",
+   "article": "İzmit",
+   "nation": "Turkey",
+   "what": "refinery",
+   "lat": 40.76,
+   "lon": 29.92
+  },
+  {
+   "name": "Marmara Ereglisi gas terminal",
+   "article": "Marmara Ereğlisi",
+   "nation": "Turkey",
+   "what": "gas terminal",
+   "lat": 40.9697,
+   "lon": 27.9553
+  },
+  {
+   "name": "Das Island oil and gas terminal",
+   "article": "Das Island",
+   "nation": "UAE",
+   "what": "oil and gas terminal",
+   "lat": 25.1514,
+   "lon": 52.8736
+  },
+  {
+   "name": "Jebel Ali refinery and port",
+   "article": "Jebel Ali",
+   "nation": "UAE",
+   "what": "refinery and port",
+   "lat": 25.0113,
+   "lon": 55.0612
+  },
+  {
+   "name": "Ruwais Refinery",
+   "article": "Ruwais refinery",
+   "nation": "UAE",
+   "what": "refinery",
+   "lat": 24.1063,
+   "lon": 52.7278
+  },
+  {
+   "name": "Ruwais refinery",
+   "article": "Al Dhannah",
+   "nation": "UAE",
+   "what": "refinery",
+   "lat": 24.1033,
+   "lon": 52.5836
+  },
+  {
+   "name": "Zirku Island oil terminal",
+   "article": "Zirku Island",
+   "nation": "UAE",
+   "what": "oil terminal",
+   "lat": 24.8783,
+   "lon": 53.075
+  },
+  {
+   "name": "Fawley Refinery",
+   "article": "Fawley Refinery",
+   "nation": "UK",
+   "what": "refinery",
+   "lat": 50.833,
+   "lon": -1.365
+  },
+  {
+   "name": "Grangemouth Refinery",
+   "article": "Grangemouth Refinery",
+   "nation": "UK",
+   "what": "oil terminal",
+   "lat": 56.018,
+   "lon": -3.698
+  },
+  {
+   "name": "Isle of Grain gas terminal",
+   "article": "Isle of Grain",
+   "nation": "UK",
+   "what": "gas terminal",
+   "lat": 51.4554,
+   "lon": 0.7156
+  },
+  {
+   "name": "Lindsey Oil Refinery",
+   "article": "Lindsey Oil Refinery",
+   "nation": "UK",
+   "what": "refinery",
+   "lat": 53.6406,
+   "lon": -0.2578
+  },
+  {
+   "name": "Milford Haven oil and gas terminal",
+   "article": "Milford Haven",
+   "nation": "UK",
+   "what": "oil and gas terminal",
+   "lat": 51.7142,
+   "lon": -5.0427
+  },
+  {
+   "name": "Stanlow Refinery",
+   "article": "Stanlow Oil Refinery",
+   "nation": "UK",
+   "what": "refinery",
+   "lat": 53.2728,
+   "lon": -2.84
+  },
+  {
+   "name": "Sullom Voe Terminal",
+   "article": "Sullom Voe Terminal",
+   "nation": "UK",
+   "what": "oil terminal",
+   "lat": 60.4667,
+   "lon": -1.275
+  },
+  {
+   "name": "Anacortes refinery",
+   "article": "Anacortes, Washington",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 48.5019,
+   "lon": -122.6236
+  },
+  {
+   "name": "Baytown Refinery",
+   "article": "Baytown Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 29.739,
+   "lon": -95.0106
+  },
+  {
+   "name": "Bayway Refinery",
+   "article": "Bayway Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 40.6372,
+   "lon": -74.2144
+  },
+  {
+   "name": "Cherry Point Refinery",
+   "article": "Cherry Point Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 48.885,
+   "lon": -122.738
+  },
+  {
+   "name": "Corpus Christi refinery and oil terminal",
+   "article": "Corpus Christi, Texas",
+   "nation": "US",
+   "what": "refinery and oil terminal",
+   "lat": 27.7428,
+   "lon": -97.4019
+  },
+  {
+   "name": "Delaware City Refinery",
+   "article": "Delaware City Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 39.5809,
+   "lon": -75.6309
+  },
+  {
+   "name": "Galveston Bay Refinery",
+   "article": "Galveston Bay Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 29.3775,
+   "lon": -94.9328
+  },
+  {
+   "name": "Garyville refinery",
+   "article": "Garyville, Louisiana",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 30.0572,
+   "lon": -90.6186
+  },
+  {
+   "name": "Kapolei refinery",
+   "article": "Kapolei, Hawaii",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 21.3347,
+   "lon": -158.0808
+  },
+  {
+   "name": "Nikiski refinery",
+   "article": "Nikiski, Alaska",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 60.7078,
+   "lon": -151.2628
+  },
+  {
+   "name": "Port Arthur Refinery",
+   "article": "Port Arthur Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 29.885,
+   "lon": -93.9625
+  },
+  {
+   "name": "Richmond Refinery",
+   "article": "Chevron Richmond Refinery",
+   "nation": "US",
+   "what": "refinery",
+   "lat": 37.9422,
+   "lon": -122.3953
+  },
+  {
+   "name": "Valdez oil pipeline terminal",
+   "article": "Valdez, Alaska",
+   "nation": "US",
+   "what": "oil pipeline terminal",
+   "lat": 61.1308,
+   "lon": -146.3483
+  },
+  {
+   "name": "Dung Quat Refinery",
+   "article": "Dung Quất Refinery",
+   "nation": "Vietnam",
+   "what": "refinery",
+   "lat": 15.3525,
+   "lon": 108.8297
+  },
+  {
+   "name": "Vung Tau oil terminal",
+   "article": "Vũng Tàu",
+   "nation": "Vietnam",
+   "what": "oil terminal",
+   "lat": 10.3508,
+   "lon": 107.07
+  },
+  {
+   "name": "Brega oil terminal and refinery",
+   "article": "Brega",
+   "nation": "~LBY Libya",
+   "what": "oil terminal and refinery",
+   "lat": 30.435,
+   "lon": 19.6669
+  },
+  {
+   "name": "Ras Lanuf oil terminal and refinery",
+   "article": "Ras Lanuf",
+   "nation": "~LBY Libya",
+   "what": "oil terminal and refinery",
+   "lat": 30.5867,
+   "lon": 18.4119
+  },
+  {
+   "name": "Zuwetina oil terminal",
+   "article": "Zuwetina",
+   "nation": "~LBY Libya",
+   "what": "oil terminal",
+   "lat": 30.9522,
+   "lon": 20.1203
+  }
+ ]
+}

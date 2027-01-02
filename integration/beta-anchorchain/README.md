@@ -19,6 +19,8 @@ No Harmony methods, game files, missile behavior, campaign data or Runtime 1.5.0
 - Upstream: https://github.com/SeaPower-Modders/AnchorChain
 - File: `AnchorChain/Main.cs`, sourced 31 October 2026 from upstream `main`.
 - Upstream version: 1.1.0, MIT; retain `LICENSE.md` with derivative distribution.
+- SEST-DEV's own files and changes here are under section 1 of the repository's `LICENSE.md` (all
+  rights reserved) from January 2027; copies published before that stay under MIT.
 - Build uses installed BepInEx, AnchorChain.Preloader, Unity, Noesis, Harmony and Sea Power reference assemblies from the **user's** game installation. None is committed to SEST.
 
 ## State / gate

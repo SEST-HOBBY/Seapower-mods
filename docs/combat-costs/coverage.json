@@ -446,6 +446,11 @@
         "CurrentYearCost": "45000",
         "Category": "Bomb"
       },
+      "usaf_lgm-30g": {
+        "WeaponCosts": "7000000",
+        "CurrentYearCost": "31773000",
+        "Category": "ICBM"
+      },
       "usn_agm-84n": {
         "WeaponCosts": "1470000",
         "CurrentYearCost": "2190000",
@@ -470,6 +475,11 @@
         "WeaponCosts": "28000",
         "CurrentYearCost": "45000",
         "Category": "Bomb"
+      },
+      "usn_mk54_sealance": {
+        "WeaponCosts": "840000",
+        "CurrentYearCost": "1500000",
+        "Category": "Torpedo"
       },
       "usn_mk_50_air": {
         "WeaponCosts": "1100000",
@@ -521,6 +531,16 @@
         "CurrentYearCost": "8700000",
         "Category": "ASM"
       },
+      "usn_uum-125c": {
+        "WeaponCosts": "445000",
+        "CurrentYearCost": "1030000",
+        "Category": "ASW"
+      },
+      "usn_uum-44b": {
+        "WeaponCosts": "80000",
+        "CurrentYearCost": "650000",
+        "Category": "ASW"
+      },
       "wp_9m114_shturm-s": {
         "WeaponCosts": "10000",
         "CurrentYearCost": "40000",
@@ -555,6 +575,11 @@
         "WeaponCosts": "650000",
         "CurrentYearCost": "1000000",
         "Category": "AAM"
+      },
+      "wp_rt-23": {
+        "WeaponCosts": "24400000",
+        "CurrentYearCost": "62500000",
+        "Category": "ICBM"
       },
       "yf23_agm88a_internal": {
         "WeaponCosts": "245000",
@@ -5834,6 +5859,16 @@
         "CurrentYearCost": "4600000",
         "Category": "Fishing"
       },
+      "fr_agi_dupuy_de_lome": {
+        "VesselCosts": "109000000",
+        "CurrentYearCost": "206200000",
+        "Category": "AGI"
+      },
+      "fr_agi_dupuy_de_lome_traffic": {
+        "VesselCosts": "109000000",
+        "CurrentYearCost": "206200000",
+        "Category": "AGI"
+      },
       "fr_cg_republique": {
         "VesselCosts": "743000000",
         "CurrentYearCost": "3020000000",
@@ -6178,6 +6213,16 @@
         "VesselCosts": "46000000",
         "CurrentYearCost": "65956607",
         "Category": "LPD"
+      },
+      "pl_agi_rozycki": {
+        "VesselCosts": "316000000",
+        "CurrentYearCost": "361000000",
+        "Category": "AGI"
+      },
+      "pl_agi_rozycki_traffic": {
+        "VesselCosts": "316000000",
+        "CurrentYearCost": "361000000",
+        "Category": "AGI"
       },
       "plan_cv17_shandong": {
         "VesselCosts": "2957000000",
@@ -6900,6 +6945,16 @@
         "Category": "DDG"
       },
       "usn_esb_puller": {
+        "VesselCosts": "57000000",
+        "CurrentYearCost": "610000000",
+        "Category": "Other"
+      },
+      "usn_esb_williams": {
+        "VesselCosts": "57000000",
+        "CurrentYearCost": "610000000",
+        "Category": "Other"
+      },
+      "usn_esb_williams_traffic": {
         "VesselCosts": "57000000",
         "CurrentYearCost": "610000000",
         "Category": "Other"
@@ -8793,6 +8848,10 @@
       "usaf_b-52h_419_flts": {
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
+      },
+      "usaf_c-17a": {
+        "AircraftCosts": "202300000",
+        "CurrentYearCost": "412746309"
       },
       "usaf_c-17a_rd": {
         "AircraftCosts": "202300000",
@@ -12220,6 +12279,11 @@
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
       },
+      "usaf_icbm_silo": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
       "warehouses_1": {
         "LandCosts": "200000000",
         "CurrentYearCost": "200000000",
@@ -12456,6 +12520,11 @@
         "Category": "Vehicle"
       },
       "wp_geran1_site": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "wp_icbm_silo": {
         "LandCosts": "20000000",
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
@@ -24082,6 +24151,36 @@
         "AircraftCosts": "6700000",
         "CurrentYearCost": "120000000"
       }
+    },
+    {
+      "kind": "aircraft",
+      "target": "usaf_c-17a",
+      "source": null,
+      "origin": "estimate",
+      "basis": "C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)",
+      "fields": {
+        "AircraftCosts": "202300000",
+        "CurrentYearCost": "412746309"
+      },
+      "estimate": {
+        "historical": "202300000",
+        "historical_year": "1998",
+        "historical_method": "published price",
+        "current": "412746309",
+        "current_year": "1998",
+        "current_method": "CPI conversion",
+        "note": "Historical: 202,300,000 USD (1998). Current: x 334.4 / 163.9 (policy CPI anchors, 1998) = 412.7M, rounded"
+      },
+      "sources": [
+        {
+          "title": "U.S. Air Force fact sheet, C-17 Globemaster III (unit cost in fiscal 1998 constant dollars)",
+          "url": "https://www.af.mil/About-Us/Fact-Sheets/Display/Article/1529726/c-17-globemaster-iii/"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
     },
     {
       "kind": "aircraft",
@@ -48736,6 +48835,48 @@
     },
     {
       "kind": "land",
+      "target": "usaf_icbm_silo",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "warehouses_1",
       "origin": "completion",
       "source": null,
@@ -50746,6 +50887,48 @@
     {
       "kind": "land",
       "target": "wp_geran1_site",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "wp_icbm_silo",
       "origin": "completion",
       "source": null,
       "basis": "one missile launch platform/site, excluding separately costed missiles",
@@ -59880,6 +60063,68 @@
     },
     {
       "kind": "vessel",
+      "target": "fr_agi_dupuy_de_lome",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included",
+      "fields": {
+        "VesselCosts": "109000000",
+        "CurrentYearCost": "206200000",
+        "Category": "AGI"
+      },
+      "estimate": {
+        "historical": "109000000",
+        "historical_year": "2001",
+        "historical_method": "published price",
+        "current": "206200000",
+        "current_year": "2001",
+        "current_method": "CPI conversion",
+        "note": "EUR 122M at about 0.90 dollars to the euro (2001 average, SEST's own conversion) = 109.3M, rounded; current: x 334.4 / 176.8 (policy CPI anchors, interpolated for 2001) = 206.2M"
+      },
+      "sources": [
+        {
+          "title": "Equipment database entry, Dupuy de L\u00f4me (DGA contract EUR 122M) - search excerpt",
+          "url": "https://armsnet.duckdns.org/equipment/47745f24-11e8-4a36-96fd-08decdca92d5"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "fr_agi_dupuy_de_lome_traffic",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included",
+      "fields": {
+        "VesselCosts": "109000000",
+        "CurrentYearCost": "206200000",
+        "Category": "AGI"
+      },
+      "estimate": {
+        "historical": "109000000",
+        "historical_year": "2001",
+        "historical_method": "published price",
+        "current": "206200000",
+        "current_year": "2001",
+        "current_method": "CPI conversion",
+        "note": "EUR 122M at about 0.90 dollars to the euro (2001 average, SEST's own conversion) = 109.3M, rounded; current: x 334.4 / 176.8 (policy CPI anchors, interpolated for 2001) = 206.2M"
+      },
+      "sources": [
+        {
+          "title": "Equipment database entry, Dupuy de L\u00f4me (DGA contract EUR 122M) - search excerpt",
+          "url": "https://armsnet.duckdns.org/equipment/47745f24-11e8-4a36-96fd-08decdca92d5"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
       "target": "fr_cg_republique",
       "source": "wp_rkr_kirov",
       "origin": "mapping",
@@ -62307,6 +62552,68 @@
         {
           "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "pl_agi_rozycki",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each",
+      "fields": {
+        "VesselCosts": "316000000",
+        "CurrentYearCost": "361000000",
+        "Category": "AGI"
+      },
+      "estimate": {
+        "historical": "316000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "361000000",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "EUR 310M at about 1.02 dollars to the euro (November 2022, SEST's own conversion) = 316.2M, rounded; current: x 334.4 / 292.7 (policy CPI anchors) = 361.0M"
+      },
+      "sources": [
+        {
+          "title": "Janes, First new Polish SIGINT ship enters the water (EUR 620M for two) - search excerpt",
+          "url": "https://www.janes.com/osint-insights/defence-news/sea/first-new-polish-sigint-ship-enters-the-water"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "vessel",
+      "target": "pl_agi_rozycki_traffic",
+      "source": null,
+      "origin": "estimate",
+      "basis": "Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each",
+      "fields": {
+        "VesselCosts": "316000000",
+        "CurrentYearCost": "361000000",
+        "Category": "AGI"
+      },
+      "estimate": {
+        "historical": "316000000",
+        "historical_year": "2022",
+        "historical_method": "published price",
+        "current": "361000000",
+        "current_year": "2022",
+        "current_method": "CPI conversion",
+        "note": "EUR 310M at about 1.02 dollars to the euro (November 2022, SEST's own conversion) = 316.2M, rounded; current: x 334.4 / 292.7 (policy CPI anchors) = 361.0M"
+      },
+      "sources": [
+        {
+          "title": "Janes, First new Polish SIGINT ship enters the water (EUR 620M for two) - search excerpt",
+          "url": "https://www.janes.com/osint-insights/defence-news/sea/first-new-polish-sigint-ship-enters-the-water"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
         }
       ]
     },
@@ -67849,6 +68156,30 @@
       "source": "ae_lpd_galicia",
       "origin": "mapping",
       "basis": "Lewis B. Puller-class expeditionary sea base: a tanker hull fitted as a naval base ship; priced as the Galicia-class LPD; comparator, not a published price",
+      "fields": {
+        "VesselCosts": "57000000",
+        "CurrentYearCost": "610000000",
+        "Category": "Other"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "usn_esb_williams",
+      "source": "ae_lpd_galicia",
+      "origin": "mapping",
+      "basis": "Lewis B. Puller-class expeditionary sea base: the same figure as usn_esb_puller; comparator, not a published price",
+      "fields": {
+        "VesselCosts": "57000000",
+        "CurrentYearCost": "610000000",
+        "Category": "Other"
+      }
+    },
+    {
+      "kind": "vessel",
+      "target": "usn_esb_williams_traffic",
+      "source": "ae_lpd_galicia",
+      "origin": "mapping",
+      "basis": "Lewis B. Puller-class expeditionary sea base: the same figure as usn_esb_puller; comparator, not a published price",
       "fields": {
         "VesselCosts": "57000000",
         "CurrentYearCost": "610000000",
@@ -99654,6 +99985,37 @@
     },
     {
       "kind": "weapon",
+      "target": "usaf_lgm-30g",
+      "source": null,
+      "origin": "estimate",
+      "basis": "LGM-30G Minuteman III: USD 7M each in 1978",
+      "fields": {
+        "WeaponCosts": "7000000",
+        "CurrentYearCost": "31773000",
+        "Category": "ICBM"
+      },
+      "estimate": {
+        "historical": "7000000",
+        "historical_year": "1978",
+        "historical_method": "published price",
+        "current": "31773000",
+        "current_year": "1978",
+        "current_method": "CPI conversion",
+        "note": "current: x 334.4 / 73.68 (policy CPI anchors, interpolated for 1978) = 31.8M; no Minuteman has been built since 1978"
+      },
+      "sources": [
+        {
+          "title": "Wikipedia, LGM-30 Minuteman (unit cost USD 7M, 1978, citing FAS)",
+          "url": "https://en.wikipedia.org/wiki/LGM-30_Minuteman"
+        },
+        {
+          "title": "SEST combat-cost policy CPI anchors",
+          "url": "file:integration/combat-costs/coverage-policy.json (cpi_anchors, cpi_current_estimate 334.4)"
+        }
+      ]
+    },
+    {
+      "kind": "weapon",
       "target": "usaf_litening",
       "origin": "completion",
       "source": null,
@@ -103466,6 +103828,18 @@
     },
     {
       "kind": "weapon",
+      "target": "usn_mk54_sealance",
+      "source": "usn_mk54_asroc",
+      "origin": "mapping",
+      "basis": "Mk 54 torpedo of the Sea Lance: the catalog's Mk 54 for ASROC",
+      "fields": {
+        "WeaponCosts": "840000",
+        "CurrentYearCost": "1500000",
+        "Category": "Torpedo"
+      }
+    },
+    {
+      "kind": "weapon",
       "target": "usn_mk9_dc",
       "origin": "completion",
       "source": null,
@@ -104781,6 +105155,30 @@
         "WeaponCosts": "6720000",
         "CurrentYearCost": "8700000",
         "Category": "ASM"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_uum-125c",
+      "source": "usn_rum-139c",
+      "origin": "mapping",
+      "basis": "UUM-125C Sea Lance, never produced: catalog RUM-139C VL-ASROC pair, the round it shares its body with, as comparator",
+      "fields": {
+        "WeaponCosts": "445000",
+        "CurrentYearCost": "1030000",
+        "Category": "ASW"
+      }
+    },
+    {
+      "kind": "weapon",
+      "target": "usn_uum-44b",
+      "source": "usn_rur-5",
+      "origin": "mapping",
+      "basis": "UUM-44B SUBROC with a Mk 46: catalog RUR-5 ASROC pair as comparator",
+      "fields": {
+        "WeaponCosts": "80000",
+        "CurrentYearCost": "650000",
+        "Category": "ASW"
       }
     },
     {
@@ -106420,6 +106818,18 @@
           "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
+    },
+    {
+      "kind": "weapon",
+      "target": "wp_rt-23",
+      "source": "usn_trident",
+      "origin": "mapping",
+      "basis": "RT-23 Molodets, a three-stage solid-fuel ICBM with ten warheads: catalog Trident II pair as comparator; not a published price",
+      "fields": {
+        "WeaponCosts": "24400000",
+        "CurrentYearCost": "62500000",
+        "Category": "ICBM"
+      }
     },
     {
       "kind": "weapon",
@@ -108434,36 +108844,36 @@
   ],
   "coverage": {
     "weapon": {
-      "eligible": 2865,
-      "historical_known": 2865,
-      "current_known": 2865,
+      "eligible": 2870,
+      "historical_known": 2870,
+      "current_known": 2870,
       "sest_eligible": 199,
       "sest_historical_known": 199,
       "sest_current_known": 199,
       "unknown": []
     },
     "vessel": {
-      "eligible": 1472,
-      "historical_known": 1472,
-      "current_known": 1472,
+      "eligible": 1478,
+      "historical_known": 1478,
+      "current_known": 1478,
       "sest_eligible": 53,
       "sest_historical_known": 53,
       "sest_current_known": 53,
       "unknown": []
     },
     "aircraft": {
-      "eligible": 1136,
-      "historical_known": 1136,
-      "current_known": 1136,
-      "sest_eligible": 87,
-      "sest_historical_known": 87,
-      "sest_current_known": 87,
+      "eligible": 1137,
+      "historical_known": 1137,
+      "current_known": 1137,
+      "sest_eligible": 88,
+      "sest_historical_known": 88,
+      "sest_current_known": 88,
       "unknown": []
     },
     "land": {
-      "eligible": 702,
-      "historical_known": 702,
-      "current_known": 702,
+      "eligible": 704,
+      "historical_known": 704,
+      "current_known": 704,
       "sest_eligible": 38,
       "sest_historical_known": 38,
       "sest_current_known": 38,
@@ -162953,6 +163363,30 @@
       },
       {
         "kind": "weapon",
+        "id": "usaf_lgm-30g",
+        "owner": "3556629790",
+        "path": "mods-source/3556629790/ammunition/usaf_lgm-30g.ini",
+        "category": "ICBM",
+        "type": "Missile",
+        "historical": "7000000",
+        "current": "31773000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: LGM-30G Minuteman III: USD 7M each in 1978",
+          "current": "SEST checked research: LGM-30G Minuteman III: USD 7M each in 1978"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: LGM-30G Minuteman III: USD 7M each in 1978; original reference-year basis retained",
+        "historical_reference_year": "1978",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "usaf_litening",
         "owner": "3459682829",
         "path": "mods-source/3459682829/ammunition/usaf_litening.ini",
@@ -172647,6 +173081,30 @@
       },
       {
         "kind": "weapon",
+        "id": "usn_mk54_sealance",
+        "owner": "3851194199",
+        "path": "mods-source/3851194199/ammunition/usn_mk54_sealance.ini",
+        "category": "Torpedo",
+        "type": "Torpedo",
+        "historical": "840000",
+        "current": "1500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_mk54_asroc",
+          "current": "reviewed catalog mapping: usn_mk54_asroc"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_mk54_asroc; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
         "id": "usn_mk54_ship",
         "owner": "3629144864",
         "path": "mods-source/3629144864/ammunition/usn_mk54_ship.ini",
@@ -178265,6 +178723,54 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_uum-125c",
+        "owner": "3851194199",
+        "path": "mods-source/3851194199/ammunition/usn_uum-125c.ini",
+        "category": "ASW",
+        "type": "ASROC",
+        "historical": "445000",
+        "current": "1030000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_rum-139c",
+          "current": "reviewed catalog mapping: usn_rum-139c"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_rum-139c; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "usn_uum-44b",
+        "owner": "3851194199",
+        "path": "mods-source/3851194199/ammunition/usn_uum-44b.ini",
+        "category": "ASW",
+        "type": "ASROC",
+        "historical": "80000",
+        "current": "650000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_rur-5",
+          "current": "reviewed catalog mapping: usn_rur-5"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_rur-5; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -184807,6 +185313,30 @@
         "completion": null,
         "disposition": "counted",
         "historical_basis": "tracker author catalog; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "weapon",
+        "id": "wp_rt-23",
+        "owner": "3556629790",
+        "path": "mods-source/3556629790/ammunition/wp_rt-23.ini",
+        "category": "ICBM",
+        "type": "Missile",
+        "historical": "24400000",
+        "current": "62500000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: usn_trident",
+          "current": "reviewed catalog mapping: usn_trident"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: usn_trident; original reference-year basis retained",
         "historical_reference_year": null,
         "current_low": null,
         "current_high": null
@@ -197681,6 +198211,54 @@
       },
       {
         "kind": "vessel",
+        "id": "fr_agi_dupuy_de_lome",
+        "owner": "3865606948",
+        "path": "mods-source/3865606948/vessels/fr_agi_dupuy_de_lome.ini",
+        "category": "AGI",
+        "type": "Vessel",
+        "historical": "109000000",
+        "current": "206200000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included",
+          "current": "SEST checked research: Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included; original reference-year basis retained",
+        "historical_reference_year": "2001",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "fr_agi_dupuy_de_lome_traffic",
+        "owner": "3865606948",
+        "path": "mods-source/3865606948/vessels/fr_agi_dupuy_de_lome_traffic.ini",
+        "category": "AGI",
+        "type": "Vessel",
+        "historical": "109000000",
+        "current": "206200000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included",
+          "current": "SEST checked research: Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Dupuy de L\u00f4me, ordered from CNN and Thales in December 2001 for EUR 122M (MINREM contract); later upgrades are not included; original reference-year basis retained",
+        "historical_reference_year": "2001",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
         "id": "fr_cg_republique",
         "owner": "3822142534",
         "path": "mods-source/3822142534/vessels/fr_cg_republique.ini",
@@ -205532,6 +206110,54 @@
         "historical_reference_year": 2026,
         "current_low": "25000000",
         "current_high": "100000000"
+      },
+      {
+        "kind": "vessel",
+        "id": "pl_agi_rozycki",
+        "owner": "3865606948",
+        "path": "mods-source/3865606948/vessels/pl_agi_rozycki.ini",
+        "category": "AGI",
+        "type": "Vessel",
+        "historical": "316000000",
+        "current": "361000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each",
+          "current": "SEST checked research: Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each; original reference-year basis retained",
+        "historical_reference_year": "2022",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "pl_agi_rozycki_traffic",
+        "owner": "3865606948",
+        "path": "mods-source/3865606948/vessels/pl_agi_rozycki_traffic.ini",
+        "category": "AGI",
+        "type": "Vessel",
+        "historical": "316000000",
+        "current": "361000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each",
+          "current": "SEST checked research: Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: Delfin programme: two ships ordered from Saab in November 2022 for EUR 620M, half of it for each; original reference-year basis retained",
+        "historical_reference_year": "2022",
+        "current_low": null,
+        "current_high": null
       },
       {
         "kind": "vessel",
@@ -221494,6 +222120,54 @@
         "id": "usn_esb_puller",
         "owner": "3866050661",
         "path": "mods-source/3866050661/vessels/usn_esb_puller.ini",
+        "category": "Other",
+        "type": "Vessel",
+        "historical": "57000000",
+        "current": "610000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ae_lpd_galicia",
+          "current": "reviewed catalog mapping: ae_lpd_galicia"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ae_lpd_galicia; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "usn_esb_williams",
+        "owner": "3865606948",
+        "path": "mods-source/3865606948/vessels/usn_esb_williams.ini",
+        "category": "Other",
+        "type": "Vessel",
+        "historical": "57000000",
+        "current": "610000000",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "reviewed catalog mapping: ae_lpd_galicia",
+          "current": "reviewed catalog mapping: ae_lpd_galicia"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "reviewed catalog mapping: ae_lpd_galicia; original reference-year basis retained",
+        "historical_reference_year": null,
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "vessel",
+        "id": "usn_esb_williams_traffic",
+        "owner": "3865606948",
+        "path": "mods-source/3865606948/vessels/usn_esb_williams_traffic.ini",
         "category": "Other",
         "type": "Vessel",
         "historical": "57000000",
@@ -249675,6 +250349,30 @@
       },
       {
         "kind": "aircraft",
+        "id": "usaf_c-17a",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/aircraft/usaf_c-17a.ini",
+        "category": "Aircraft",
+        "type": "Aircraft",
+        "historical": "202300000",
+        "current": "412746309",
+        "field_methods": {
+          "historical": "existing usable value preserved",
+          "current": "existing usable value preserved"
+        },
+        "field_sources": {
+          "historical": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)",
+          "current": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)"
+        },
+        "completion": null,
+        "disposition": "counted",
+        "historical_basis": "SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); original reference-year basis retained",
+        "historical_reference_year": "1998",
+        "current_low": null,
+        "current_high": null
+      },
+      {
+        "kind": "aircraft",
         "id": "usaf_c-17a_rd",
         "owner": "3849836588",
         "path": "mods-source/3849836588/aircraft/usaf_c-17a_rd.ini",
@@ -277413,6 +278111,44 @@
       },
       {
         "kind": "land",
+        "id": "usaf_icbm_silo",
+        "owner": "3556629790",
+        "path": "mods-source/3556629790/land_units/usaf_icbm_silo.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
         "id": "warehouses_1",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/warehouses_1.ini",
@@ -279226,6 +279962,44 @@
         "id": "wp_geran1_site",
         "owner": "3732654992",
         "path": "mods-source/3732654992/land_units/wp_geran1_site.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
+        "id": "wp_icbm_silo",
+        "owner": "3556629790",
+        "path": "mods-source/3556629790/land_units/wp_icbm_silo.ini",
         "category": "Missile site",
         "type": "MissileSite",
         "historical": "20000000",
@@ -283140,9 +283914,9 @@
       "weapon": 1790,
       "vessel": 318,
       "aircraft": 290,
-      "land": 1377
+      "land": 1381
     },
-    "known_fields_preserved": 8575,
+    "known_fields_preserved": 8599,
     "category_counts": {
       "Ballistic": 28,
       "Decoy": 79,
@@ -283154,16 +283928,16 @@
       "SAM": 378,
       "ATGM": 54,
       "Ignore": 32,
-      "Other": 83,
+      "Other": 85,
       "Land Attack": 93,
       "Fuel tank": 96,
       "Bomb": 139,
       "ARM": 51,
-      "ASW": 75,
-      "Torpedo": 254,
+      "ASW": 77,
+      "Torpedo": 255,
       "Sonobuoy": 19,
       "Sonobuoys": 59,
-      "ICBM": 8,
+      "ICBM": 10,
       "SS": 62,
       "Fishing": 73,
       "AO": 21,
@@ -283193,7 +283967,7 @@
       "CV": 35,
       "LPH": 8,
       "PTG": 34,
-      "AGI": 6,
+      "AGI": 10,
       "FAC": 52,
       "CGN": 16,
       "CVN": 18,
@@ -283234,7 +284008,7 @@
       "SEPTAR": 2,
       "SSGN": 13,
       "T-AKR": 1,
-      "Aircraft": 1134,
+      "Aircraft": 1135,
       "Installation": 43,
       "AAA": 22,
       "Radar": 79,
@@ -283242,7 +284016,7 @@
       "Vehicle": 156,
       "SAM platform": 136,
       "Airbase": 79,
-      "Missile site": 73,
+      "Missile site": 75,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,

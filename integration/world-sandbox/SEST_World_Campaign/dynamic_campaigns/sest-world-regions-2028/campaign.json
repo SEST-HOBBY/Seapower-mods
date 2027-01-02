@@ -4842,7 +4842,9 @@
         "usn_ddg_burke_f2a_099_late named DDG-101 Gridley",
         "usn_lhd_wasp",
         "usn_tao_kaiser named T-AO 187 USNS Henry J. Kaiser",
-        "usn_take_lewis_clark named T-AKE 1 USNS Lewis and Clark"
+        "usn_take_lewis_clark named T-AKE 1 USNS Lewis and Clark",
+        "usn_ddg-1000_cps named DDG-1000 Zumwalt",
+        "usn_asv_saronic_corsair x4"
       ],
       "cargo": "full"
     },
@@ -5184,7 +5186,8 @@
       "base": "chn_hainan_yulin_naval_base",
       "type": "Surface",
       "units": [
-        "plan_aor_type903a named 889 CNS Taihu"
+        "plan_aor_type903a named 889 CNS Taihu",
+        "plan_type_052c x2 named Lanzhou (170); Haikou (171)"
       ],
       "cargo": "full"
     },
@@ -5256,9 +5259,11 @@
       "base": "chn_zhejiang_ningbo_naval_base",
       "type": "Surface",
       "units": [
-        "plan_ddg_type956e_early named Hangzhou DDG-136",
+        "plan_956e_2019 x2 named Hangzhou (136); Fuzhou (137)",
         "plan_type_052d_p1 named Kunming (172)",
-        "plan_aor_type903a named 890 CNS Chaohu"
+        "plan_aor_type903a named 890 CNS Chaohu",
+        "plan_type_052c x4 named Changchun (150); Zhengzhou (151); Jinan (152); Xi'an (153)",
+        "plan_956em_2026 x2 named Taizhou (138); Ningbo (139)"
       ],
       "cargo": "full"
     },
@@ -5691,7 +5696,8 @@
         "js_ffg_mogami x3",
         "jmsdf_aoe_mashuu",
         "jmsdf_cg_asev",
-        "jmsdf_ddg_kongo_bmd named Kirishima DDG-174"
+        "jmsdf_ddg_kongo_bmd named Kirishima DDG-174",
+        "jmsdf_lst_osumi x2 named \u014csumi LST-4001; Shimokita LST-4002"
       ]
     },
     {
@@ -5713,7 +5719,8 @@
         "rn_ddg_type45_26 x3",
         "rn_ff_type23 x2",
         "rn_aor_tide",
-        "rn_opv_river_batch2 x2"
+        "rn_opv_river_batch2 x2",
+        "rn_ffg_type26_asw named (F88) HMS Glasgow"
       ]
     },
     {
@@ -5754,7 +5761,8 @@
       "type": "Surface",
       "units": [
         "fr_ffg_aquitaine_asw x2",
-        "fr_ffg_lafayette_modernized x2"
+        "fr_ffg_lafayette_modernized x2",
+        "fr_fdi_amiral_ronarc'h x2 named Amiral Ronarc'h D660; Amiral Louzeau D661"
       ]
     },
     {
@@ -5793,7 +5801,7 @@
       "base": "home_ita_gioia_del_colle",
       "type": "Air",
       "units": [
-        "eu_ef2000_fgr4_late x12"
+        "ita_ef2000_fgr4_late x12"
       ]
     },
     {
@@ -5806,7 +5814,8 @@
         "ae_lpd_galicia",
         "ae_ffg_alvaro_bazan x3",
         "ae_ffg_cristobal_colon",
-        "ae_opv_meteoro x2"
+        "ae_opv_meteoro x2",
+        "ae_ffg_bonifaz named F111 Bonifaz"
       ]
     },
     {
@@ -5858,7 +5867,9 @@
         "rnn_ddg_zeven x2",
         "rnn_ffg_karel_eol x2",
         "rnn_ffg_hol x2",
-        "rnn_mcm_city"
+        "rnn_mcm_city",
+        "rnn_lpd_johan named Johan de Witt L-801",
+        "rnn_ao_den_helder named Den Helder A834"
       ]
     },
     {
@@ -5984,7 +5995,8 @@
       "base": "home_dnk_frederikshavn",
       "type": "Surface",
       "units": [
-        "hdms_iver_huitfeldt x3"
+        "hdms_iver_huitfeldt x3",
+        "hdms_absalon x2 named F341 Absalon; F342 Esbern Snare"
       ]
     },
     {
@@ -6008,7 +6020,9 @@
         "ko_ddh-975_kvls x2",
         "ko_ffg-818 x3",
         "ko_ffg-828 x2",
-        "ko_ffg-811 x2"
+        "ko_ffg-811 x2",
+        "ko_ddh-971 x2 named Gwanggaeto the Great DDH-971; Eulji Mundeok DDH-972",
+        "ko_pkg-711 x4"
       ]
     },
     {
@@ -6062,7 +6076,8 @@
         "tha_cvl_chakri_naruebet",
         "tha_ffg_naresuan x2",
         "tha_ff_053HT x2",
-        "tha_pt_hua_hin x2"
+        "tha_pt_hua_hin x2",
+        "tha_fs_khamronsin x2 named HTMS Kamronsin 531; HTMS Thayanchon 532"
       ]
     },
     {
@@ -6108,7 +6123,7 @@
       "base": "home_nzl_ohakea",
       "type": "Air",
       "units": [
-        "usn_p8 x4"
+        "rnzaf_p8 x4"
       ]
     },
     {
@@ -6347,7 +6362,9 @@
       "units": [
         "ir_ffg_alvand_95 x2",
         "ir_ptg_combattante_II x2",
-        "ir_ptg_peykaap_3 x4"
+        "ir_ptg_peykaap_3 x4",
+        "irgcn_ptg_zolfaghar x4",
+        "irgcn_ptt_peykaap x4"
       ]
     },
     {
@@ -6401,7 +6418,9 @@
         "plan_type_054a_p5 x2",
         "plan_type_056a x3",
         "plan_lpd_type_071 x2",
-        "plan_type_054b_p1"
+        "plan_type_054b_p1",
+        "plan_type_052b_2019 x2 named Guangzhou (168); Wuhan (169)",
+        "plan_type_051b_2017 named Shenzhen (167)"
       ]
     },
     {
@@ -6411,7 +6430,8 @@
       "type": "Surface",
       "units": [
         "plan_type_055_2026",
-        "plan_type_052d_p4"
+        "plan_type_052d_p4",
+        "plan_type_051c x2 named Shenyang (115); Shijiazhuang (116)"
       ]
     },
     {
@@ -6601,7 +6621,9 @@
       "type": "Surface",
       "units": [
         "ir_ptg_combattante_II x2",
-        "ir_ptg_peykaap_2 x4"
+        "ir_ptg_peykaap_2 x4",
+        "irgcn_ptg_bavar_late x4",
+        "irgcn_ptg_zolfaghar x2"
       ]
     },
     {
@@ -6620,7 +6642,8 @@
       "base": "home_prk_nampo",
       "type": "Surface",
       "units": [
-        "plan_ptg_type_021 x4"
+        "plan_ptg_type_021 x4",
+        "kpn_ddg_choe_hyon named (51) Choe Hyon"
       ],
       "nation": "North_Korea"
     },
@@ -7022,7 +7045,8 @@
       "base": "home_rus_baltiysk",
       "type": "Surface",
       "units": [
-        "wp_ss_improved_kilo"
+        "wp_ss_improved_kilo",
+        "wp_ss_lada x2 named B-586 Kronshtadt; B-587 Velikiye Luki"
       ]
     },
     {
@@ -7231,7 +7255,8 @@
         "usn_ssn_virginia_block4 x2",
         "usn_ssn_virginia_block3 x2",
         "usn_ssn_los_angeles_flt3_2026",
-        "usn_ssn_virginia_block4 x2"
+        "usn_ssn_virginia_block4 x2",
+        "usn_ssn_virginia_block5 named SSN 802 Oklahoma"
       ]
     },
     {
@@ -7928,7 +7953,9 @@
       ],
       "units": [
         "usn_lhd_wasp named LHD-8 Makin Island",
-        "usn_ddg_burke_f2a_113"
+        "usn_ddg_burke_f2a_113",
+        "usn_lpd_san_antonio named USS Somerset",
+        "usn_lsd_whidbey_island named USS Comstock LSD-45"
       ]
     },
     {
@@ -8190,7 +8217,7 @@
         112.6
       ],
       "units": [
-        "plan_cv16_liaoning named PLANS Shandong CV17",
+        "plan_cv17_shandong named PLAN CV-17 Shandong (2024)",
         "plan_type_055_2026 x2 named Dalian (105); Yan'an (106)",
         "plan_type_052d_p4 x2",
         "plan_type_054b_p1 named Qinzhou (555)",
@@ -8473,7 +8500,8 @@
       "type": "Surface",
       "units": [
         "wp_ssgn_yasen_m",
-        "wp_ssbn_borei_a"
+        "wp_ssbn_borei_a",
+        "wp_ssgn_belgorod named K-329 Belgorod"
       ]
     },
     {
@@ -8692,7 +8720,7 @@
       "base": "afr_dza_oum_el_bouaghi",
       "type": "Air",
       "units": [
-        "wp_su-30sm x12"
+        "alg_su-30mka x12"
       ]
     },
     {
@@ -8749,7 +8777,8 @@
       "base": "afr_zaf_simons_town",
       "type": "Surface",
       "units": [
-        "san_valour x2 named SAS Amatola F145; SAS Spioenkop F147"
+        "san_valour x2 named SAS Amatola F145; SAS Spioenkop F147",
+        "san_drakensberg named SAS Drakensberg A301"
       ],
       "nation": "South_Africa"
     },
@@ -8783,7 +8812,8 @@
       "base": "afr_zaf_durban",
       "type": "Surface",
       "units": [
-        "san_valour named SAS Isandlwana F146"
+        "san_valour named SAS Isandlwana F146",
+        "san_ipv_warrior x2 named SAS King Sekhukhune I P1571; SAS King Shaka Zulu P1572"
       ],
       "nation": "South_Africa"
     },
@@ -8969,6 +8999,490 @@
       "type": "Surface",
       "units": [
         "rfn_cvt_20380_3-6"
+      ]
+    },
+    {
+      "name": "HMS Prince of Wales carrier strike group",
+      "side": "blue",
+      "base": "home_uk_portsmouth",
+      "type": "Surface",
+      "at": [
+        48.6,
+        -9.5
+      ],
+      "units": [
+        "rn_cv_queen_elizabeth named R09 Prince of Wales",
+        "rn_ddg_type45_26 named (D34) HMS Diamond",
+        "rn_ff_type23 named (F83) HMS St Albans",
+        "rn_aor_tide named A136 RFA Tidespring"
+      ],
+      "cargo": "full"
+    },
+    {
+      "name": "ITS Cavour carrier group",
+      "side": "blue",
+      "base": "home_ita_taranto",
+      "type": "Surface",
+      "at": [
+        38.2,
+        18.6
+      ],
+      "units": [
+        "ita_cvh_cavour",
+        "ita_ddg_orizzonte_18 named (D 554) Caio Duilio",
+        "ita_ffg_fremm_asw named (F 594) Alpino"
+      ]
+    },
+    {
+      "name": "ITS Trieste amphibious ship",
+      "side": "blue",
+      "base": "home_ita_taranto",
+      "type": "Surface",
+      "units": [
+        "ita_lhd_trieste named (L 9890) Trieste"
+      ]
+    },
+    {
+      "name": "Den Helder Submarine Service",
+      "side": "blue",
+      "base": "home_nld_den_helder",
+      "type": "Surface",
+      "units": [
+        "nl_ss_walrus_iup x2 named S808 Dolfijn; S810 Bruinvis"
+      ]
+    },
+    {
+      "name": "HMAS Choules",
+      "side": "blue",
+      "base": "south_garden_island",
+      "type": "Surface",
+      "units": [
+        "ran_lsd_choules named L100 HMAS Choules"
+      ]
+    },
+    {
+      "name": "Visakhapatnam (Eastern Naval Command) frigates",
+      "side": "blue",
+      "base": "home_ind_vizag",
+      "type": "Surface",
+      "units": [
+        "ins_ffg_shivalik x3 named (F47) Shivalik; (F48) Satpura; (F49) Sahyadri"
+      ]
+    },
+    {
+      "name": "Valparaiso frigate",
+      "side": "blue",
+      "base": "access_valparaiso",
+      "type": "Surface",
+      "units": [
+        "ch_ffg_type22b2_barak named (FF-19) Almirante Williams"
+      ]
+    },
+    {
+      "name": "Combined Task Force 152",
+      "side": "blue",
+      "base": "me_bahrain_nsa_bahrain",
+      "type": "Surface",
+      "at": [
+        26.4,
+        51.9
+      ],
+      "units": [
+        "qen_ffl_al_zubarah x2 named Al Zubarah F101; Damsah F102"
+      ]
+    },
+    {
+      "name": "UAE Navy Gulf patrol",
+      "side": "blue",
+      "base": "me_bahrain_nsa_bahrain",
+      "type": "Surface",
+      "at": [
+        25.0,
+        53.9
+      ],
+      "units": [
+        "uaen_ffl_bani_yas named Bani Yas P110",
+        "uaen_fsg_baynunah x2 named Baynunah P171; Al Hesen P172",
+        "uaen_fsg_falaj3 named Altaf P163"
+      ]
+    },
+    {
+      "name": "NAS North Island MQ-25A Stingray",
+      "side": "blue",
+      "base": "usp_coronado_nas_north_island",
+      "type": "Air",
+      "units": [
+        "usn_mq-25a x4"
+      ]
+    },
+    {
+      "name": "Andersen Air Force Base B-21 Raider detachment",
+      "side": "blue",
+      "base": "wpac_guam_andersen_afb",
+      "type": "Air",
+      "units": [
+        "usaf_b-21_raider x2"
+      ]
+    },
+    {
+      "name": "Marine Rotational Force Darwin MV-22B",
+      "side": "blue",
+      "base": "ops_aus_darwin",
+      "type": "Air",
+      "units": [
+        "mv22b_osprey x6"
+      ]
+    },
+    {
+      "name": "RAF Marham F-35B Lightning",
+      "side": "blue",
+      "base": "ops_uk_marham",
+      "type": "Air",
+      "units": [
+        "raf_f-35b x6"
+      ]
+    },
+    {
+      "name": "Landivisiau Rafale M",
+      "side": "blue",
+      "base": "ops_fra_landivisiau",
+      "type": "Air",
+      "units": [
+        "fr_rafale_m_l x8"
+      ]
+    },
+    {
+      "name": "Amendola F-35A",
+      "side": "blue",
+      "base": "ops_ita_amendola",
+      "type": "Air",
+      "units": [
+        "ita_f-35a x4"
+      ]
+    },
+    {
+      "name": "Evenes Air Station F-35A",
+      "side": "blue",
+      "base": "hn_evenes_air_station",
+      "type": "Air",
+      "units": [
+        "nor_f-35a x4"
+      ]
+    },
+    {
+      "name": "Karup Air Base F-35A",
+      "side": "blue",
+      "base": "home_dnk_karup",
+      "type": "Air",
+      "units": [
+        "dnk_f-35a x4"
+      ]
+    },
+    {
+      "name": "Eindhoven Air Base F-35A",
+      "side": "blue",
+      "base": "home_nld_eindhoven",
+      "type": "Air",
+      "units": [
+        "nld_f-35a x4"
+      ]
+    },
+    {
+      "name": "Lask Air Base F-35A Husarz",
+      "side": "blue",
+      "base": "home_pol_lask",
+      "type": "Air",
+      "units": [
+        "pol_f-35a x4"
+      ]
+    },
+    {
+      "name": "Torrejon Air Base EF-18M",
+      "side": "blue",
+      "base": "home_esp_torrejon",
+      "type": "Air",
+      "units": [
+        "spa_f-18m x6"
+      ]
+    },
+    {
+      "name": "F 17 Ronneby JAS 39E Gripen",
+      "side": "blue",
+      "base": "home_swe_ronneby",
+      "type": "Air",
+      "units": [
+        "mr_gripen_jas39e x4"
+      ]
+    },
+    {
+      "name": "Ramat David Air Base F-16I Sufa",
+      "side": "blue",
+      "base": "home_isr_ramat_david",
+      "type": "Air",
+      "units": [
+        "idaf_f-16i_sufa x6"
+      ]
+    },
+    {
+      "name": "Misawa Air Base F-35A (JASDF)",
+      "side": "blue",
+      "base": "ops_usa_misawa",
+      "type": "Air",
+      "units": [
+        "jasdf_f-35a x6"
+      ]
+    },
+    {
+      "name": "Naha F-15JSI (JASDF)",
+      "side": "blue",
+      "base": "jpn_okinawa_naha",
+      "type": "Air",
+      "units": [
+        "jasdf_f-15jsi x4"
+      ]
+    },
+    {
+      "name": "Iwakuni Air Base F-2A (JASDF)",
+      "side": "blue",
+      "base": "ops_jpn_iwakuni",
+      "type": "Air",
+      "units": [
+        "jp_f-2a_late x6"
+      ]
+    },
+    {
+      "name": "Atsugi EC-2 stand-off jammer (JASDF)",
+      "side": "blue",
+      "base": "jpn_atsugi_naf",
+      "type": "Air",
+      "units": [
+        "jasdf_ec-2"
+      ]
+    },
+    {
+      "name": "Pohang KF-21 Boramae (ROKAF)",
+      "side": "blue",
+      "base": "home_kor_pohang",
+      "type": "Air",
+      "units": [
+        "rok_kf21 x6"
+      ]
+    },
+    {
+      "name": "Pohang F-15K Slam Eagle (ROKAF)",
+      "side": "blue",
+      "base": "home_kor_pohang",
+      "type": "Air",
+      "units": [
+        "rok_f15k x6"
+      ]
+    },
+    {
+      "name": "Pohang P-3C Orion (ROK Navy)",
+      "side": "blue",
+      "base": "home_kor_pohang",
+      "type": "Air",
+      "units": [
+        "rok_p-3c x2"
+      ]
+    },
+    {
+      "name": "INS Utkrosh Su-30MKI detachment",
+      "side": "blue",
+      "base": "ops_ind_utkrosh",
+      "type": "Air",
+      "units": [
+        "ind_su-30mki x4"
+      ]
+    },
+    {
+      "name": "Kang Kon (East Sea Fleet)",
+      "side": "red",
+      "base": "home_prk_sinpo",
+      "type": "Surface",
+      "units": [
+        "kpn_ddg_choe_hyon named (52) Kang Kon"
+      ]
+    },
+    {
+      "name": "Lingshui Airbase J-15D",
+      "side": "red",
+      "base": "chn_hainan_lingshui_airbase",
+      "type": "Air",
+      "units": [
+        "plan_j-15d x4"
+      ]
+    },
+    {
+      "name": "Lingshui Airbase Y-9JZ",
+      "side": "red",
+      "base": "chn_hainan_lingshui_airbase",
+      "type": "Air",
+      "units": [
+        "plaaf_y-9jz x2"
+      ]
+    },
+    {
+      "name": "Zhangzhou Air Base Y-9LG",
+      "side": "red",
+      "base": "ops_chn_zhangzhou",
+      "type": "Air",
+      "units": [
+        "plaaf_y-9lg x2"
+      ]
+    },
+    {
+      "name": "Ledong WZ-10",
+      "side": "red",
+      "base": "ops_chn_ledong",
+      "type": "Air",
+      "units": [
+        "plaaf_wz-10 x3"
+      ]
+    },
+    {
+      "name": "Anshan WZ-7",
+      "side": "red",
+      "base": "ops_chn_anshan",
+      "type": "Air",
+      "units": [
+        "plaaf_wz-7_r7 x3"
+      ]
+    },
+    {
+      "name": "Wuhu Air Base J-16",
+      "side": "red",
+      "base": "home_chn_wuhu",
+      "type": "Air",
+      "units": [
+        "plaaf_j-16 x12"
+      ]
+    },
+    {
+      "name": "Cangxian Air Base J-20A",
+      "side": "red",
+      "base": "ops_chn_cangxian",
+      "type": "Air",
+      "units": [
+        "plaaf_j-20a x12"
+      ]
+    },
+    {
+      "name": "Anshan Air Base J-20A",
+      "side": "red",
+      "base": "ops_chn_anshan",
+      "type": "Air",
+      "units": [
+        "plaaf_j-20a x12"
+      ]
+    },
+    {
+      "name": "Longtian Air Base J-20A",
+      "side": "red",
+      "base": "home_chn_longtian",
+      "type": "Air",
+      "units": [
+        "plaaf_j-20a x12"
+      ]
+    },
+    {
+      "name": "Suixi Air Base J-16",
+      "side": "red",
+      "base": "ops_chn_suixi",
+      "type": "Air",
+      "units": [
+        "plaaf_j-16 x12"
+      ]
+    },
+    {
+      "name": "Dingxin J-16 test and training group",
+      "side": "red",
+      "base": "ops_chn_dingxin",
+      "type": "Air",
+      "units": [
+        "plaaf_j-16 x8"
+      ]
+    },
+    {
+      "name": "Knevichi Airfield Su-35S",
+      "side": "red",
+      "base": "ops_rus_knevichi",
+      "type": "Air",
+      "units": [
+        "wp_su-35s x12"
+      ]
+    },
+    {
+      "name": "Kamenny Ruchey Su-57",
+      "side": "red",
+      "base": "ops_rus_mongokhto",
+      "type": "Air",
+      "units": [
+        "wp_su-57 x8"
+      ]
+    },
+    {
+      "name": "Chkalovsk MiG-31K",
+      "side": "red",
+      "base": "home_rus_chkalovsk",
+      "type": "Air",
+      "units": [
+        "wp_mig-31k x4"
+      ]
+    },
+    {
+      "name": "Pskov Mi-28N",
+      "side": "red",
+      "base": "reg_rus_pskov",
+      "type": "Air",
+      "units": [
+        "sov_mi28n x6"
+      ]
+    },
+    {
+      "name": "Shaykovka A-50U",
+      "side": "red",
+      "base": "ops_rus_shaykovka",
+      "type": "Air",
+      "units": [
+        "wp_a-50u"
+      ]
+    },
+    {
+      "name": "Oum El Bouaghi Air Base Su-35",
+      "side": "red",
+      "base": "afr_dza_oum_el_bouaghi",
+      "type": "Air",
+      "units": [
+        "alg_su-35 x6"
+      ]
+    },
+    {
+      "name": "Da Nang Su-30MK2",
+      "side": "red",
+      "base": "ops_vnm_da_nang",
+      "type": "Air",
+      "units": [
+        "vn_su-30mk2 x8"
+      ]
+    },
+    {
+      "name": "Hasanuddin Su-30MK2",
+      "side": "red",
+      "base": "ops_idn_hasanuddin",
+      "type": "Air",
+      "units": [
+        "idn_su-30mk2 x8"
+      ]
+    },
+    {
+      "name": "Su'ao Naval Base harbour",
+      "side": "blue",
+      "base": "home_twn_suao",
+      "type": "Surface",
+      "units": [
+        "roc_ddg_keelung_class x2 named DDG-1801 Kee Lung; DDG-1802 Su Ao",
+        "roc_ptg_kuanghua6_preview x4 named FACG-61; FACG-62; FACG-63; FACG-64"
       ]
     }
   ],
@@ -10413,6 +10927,40 @@
           18.186
         ]
       ]
+    },
+    {
+      "force": "Combined Task Force 152",
+      "points": [
+        [
+          26.4,
+          51.9
+        ],
+        [
+          27.2,
+          51.5
+        ],
+        [
+          26.9,
+          52.6
+        ]
+      ]
+    },
+    {
+      "force": "UAE Navy Gulf patrol",
+      "points": [
+        [
+          25.0,
+          53.9
+        ],
+        [
+          25.5,
+          54.6
+        ],
+        [
+          25.2,
+          53.2
+        ]
+      ]
     }
   ],
   "ranks": {
@@ -10786,6 +11334,7 @@
     "usn_cvn_united_states_early": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_united_states_late": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_esb_puller": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_esb_williams": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_aem_nathan_hale": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_ulysses_s_grant": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "ran_msc_ton": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
@@ -12087,6 +12636,7 @@
     "usaf_b-52o": 285,
     "usaf_c-130": 46,
     "usaf_c-141b": 44,
+    "usaf_c-17a": 46,
     "usaf_c-17a_rd": 50,
     "usaf_e-3a": 436,
     "usaf_e-3g": 436,
@@ -13084,6 +13634,7 @@
     "usn_ddg_oldendorf": 215,
     "usn_ddg_richard_morris": 248,
     "usn_esb_puller": 1106,
+    "usn_esb_williams": 1106,
     "usn_ff_garcia": 120,
     "usn_ff_knox": 137,
     "usn_ff_knox_72": 137,
@@ -13282,7 +13833,20 @@
     "alg_su-57e": 185,
     "san_valour": 125,
     "san_ss_heroine": 67,
-    "saaf_gripen_c": 110
+    "saaf_gripen_c": 110,
+    "san_ipv_warrior": 84,
+    "san_drakensberg": 111,
+    "civ_a330_200_turkish": 46,
+    "civ_a340_600_mahan_air": 46,
+    "civ_b747_400_air_china": 46,
+    "civ_b747_400_china_airlines": 46,
+    "civ_b747_8f_atlas_air": 46,
+    "civ_b747_8f_cargolux": 46,
+    "civ_b747_8i_korean_air": 46,
+    "civ_b747_8i_lufthansa": 46,
+    "civ_b777_300er_ana": 46,
+    "civ_b777_300er_singapore": 46,
+    "civ_il-76td": 46
   },
   "catalogue": [
     {
@@ -14315,7 +14879,7 @@
       "unit": "usn_lst_newport",
       "side": "blue",
       "nation": "US",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "usn_ssbn_franklin",
@@ -14633,25 +15197,25 @@
       "unit": "usn_lka_charleston",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "usn_lpd_austin",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "usn_lsd_whidbey_island",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "usn_mv_ocean_trader",
       "side": "blue",
       "nation": "US",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "usn_ssbn_columbia",
@@ -14723,55 +15287,55 @@
       "unit": "usn_lha_tarawa",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tarawa_2014",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tarawa_refit",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tarawa_y2k",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lha_tripoli",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lhd_wasp",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lhd_wasp_early",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "usn_lpd_san_antonio",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "usn_lpd_san_antonio_lpd17",
       "side": "blue",
       "nation": "US",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "usn_bb_iowa",
@@ -14910,7 +15474,14 @@
       "unit": "usn_esb_puller",
       "side": "blue",
       "nation": "US",
-      "tier": 7,
+      "tier": 2,
+      "days": 20
+    },
+    {
+      "unit": "usn_esb_williams",
+      "side": "blue",
+      "nation": "US",
+      "tier": 2,
       "days": 20
     },
     {
@@ -15125,6 +15696,13 @@
     },
     {
       "unit": "usaf_c-141b",
+      "side": "blue",
+      "nation": "US",
+      "tier": 0,
+      "aircraft": true
+    },
+    {
+      "unit": "usaf_c-17a",
       "side": "blue",
       "nation": "US",
       "tier": 0,
@@ -16443,7 +17021,7 @@
       "unit": "ran_lsh_tobruk",
       "side": "blue",
       "nation": "Australia",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "ran_cv_centaur_84",
@@ -16461,7 +17039,7 @@
       "unit": "ran_lsd_choules",
       "side": "blue",
       "nation": "Australia",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ran_majestic",
@@ -16491,25 +17069,25 @@
       "unit": "ran_lhd-cv_canberra",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_lhd-cv_canberra_late",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_lhd_canberra",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_lhd_canberra_late",
       "side": "blue",
       "nation": "Australia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "ran_oa_supply",
@@ -17228,7 +17806,7 @@
       "unit": "jmsdf_lst_osumi",
       "side": "blue",
       "nation": "Japan",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "jmsdf_cvm_kaga",
@@ -17656,7 +18234,7 @@
       "unit": "fr_lhd_mistral",
       "side": "blue",
       "nation": "France",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "fr_scx",
@@ -18421,19 +18999,19 @@
       "unit": "ita_lhd_trieste",
       "side": "blue",
       "nation": "Italy",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "ita_lhd_trieste_saam16",
       "side": "blue",
       "nation": "Italy",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "ita_lhd_trieste_saam32",
       "side": "blue",
       "nation": "Italy",
-      "tier": 5
+      "tier": 2
     },
     {
       "unit": "am_a129",
@@ -18907,7 +19485,7 @@
       "unit": "rn_lsl_roundtable",
       "side": "blue",
       "nation": "UK",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "rn_ssn_astute",
@@ -18955,7 +19533,7 @@
       "unit": "rfa_bay",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rn_cv_invincible_refit",
@@ -18985,37 +19563,37 @@
       "unit": "rn_lpd_fearless",
       "side": "blue",
       "nation": "UK",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "rn_lph_ocean",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_09",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_asw",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_asw_00",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_lph_ocean_asw_13",
       "side": "blue",
       "nation": "UK",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "rn_ssbn_dreadnought",
@@ -19069,13 +19647,13 @@
       "unit": "rn_lhd",
       "side": "blue",
       "nation": "UK",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "rn_mrss",
       "side": "blue",
       "nation": "UK",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "rn_cv_qe_custom",
@@ -19753,13 +20331,13 @@
       "unit": "ae_lsd_galicia",
       "side": "blue",
       "nation": "Spain",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "ae_lst_hernan_cortes",
       "side": "blue",
       "nation": "Spain",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "es_ffg_baleares",
@@ -19789,19 +20367,19 @@
       "unit": "ae_lpa_castilla",
       "side": "blue",
       "nation": "Spain",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ae_lpd_galicia",
       "side": "blue",
       "nation": "Spain",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ae_lhd_juan_carlos",
       "side": "blue",
       "nation": "Spain",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "fr_as_332B",
@@ -20479,25 +21057,25 @@
       "unit": "rnn_lpd_johan",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rnn_lpd_johan_old",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rnn_lpd_rotterdam",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "rnn_lpd_rotterdam_old",
       "side": "blue",
       "nation": "Netherlands",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "nl_nh90",
@@ -20674,7 +21252,7 @@
       "unit": "hn_lst_jason",
       "side": "blue",
       "nation": "Greece",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "gre_m2k-5_bg",
@@ -21529,13 +22107,13 @@
       "unit": "ko_lph-6111",
       "side": "blue",
       "nation": "South_Korea",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "ko_lph-6112",
       "side": "blue",
       "nation": "South_Korea",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "rok_f15k",
@@ -21737,7 +22315,7 @@
       "unit": "phl_lpd_tarlac",
       "side": "blue",
       "nation": "Philippines",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "ph_f-8h",
@@ -21879,7 +22457,7 @@
       "unit": "tha_lst_sichang",
       "side": "blue",
       "nation": "Thailand",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "tha_cvl_chakri_naruebet",
@@ -22105,7 +22683,7 @@
       "unit": "roc_lst_chungho_class",
       "side": "blue",
       "nation": "RoC",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "roc_pfg_chengkung_I_class",
@@ -22153,13 +22731,13 @@
       "unit": "roc_lpd_hsuhai_class",
       "side": "blue",
       "nation": "RoC",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "roc_lpd_yushan",
       "side": "blue",
       "nation": "RoC",
-      "tier": 4
+      "tier": 0
     },
     {
       "unit": "roc_737800_3701",
@@ -22573,7 +23151,7 @@
       "unit": "bra_lst_newport",
       "side": "blue",
       "nation": "Brazil",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "bra_type22b12",
@@ -22585,7 +23163,7 @@
       "unit": "bra_lph_Atlantico",
       "side": "blue",
       "nation": "Brazil",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "bra_cv_Sao_Paulo",
@@ -23286,7 +23864,7 @@
       "unit": "plan_lst_yukan",
       "side": "red",
       "nation": "China",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "plan_ss_type_039a",
@@ -23520,7 +24098,7 @@
       "unit": "plan_lpd_type_071",
       "side": "red",
       "nation": "China",
-      "tier": 4
+      "tier": 1
     },
     {
       "unit": "plan_ssbn_jin",
@@ -24720,13 +25298,13 @@
       "unit": "wp_bdk_alligator",
       "side": "red",
       "nation": "Russia",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "wp_bdk_ropucha",
       "side": "red",
       "nation": "Russia",
-      "tier": 2
+      "tier": 0
     },
     {
       "unit": "wp_bpk_kanin",
@@ -24948,19 +25526,19 @@
       "unit": "wp_bdk_ivan_rogov",
       "side": "red",
       "nation": "Russia",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "wp_bdk_ivan_rogov90s",
       "side": "red",
       "nation": "Russia",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "wp_bdk_ivan_rogov_90",
       "side": "red",
       "nation": "Russia",
-      "tier": 3
+      "tier": 0
     },
     {
       "unit": "wp_kr_sverdlov",
@@ -25098,7 +25676,7 @@
       "unit": "rfn_lha_11780",
       "side": "red",
       "nation": "Russia",
-      "tier": 5
+      "tier": 1
     },
     {
       "unit": "wp_rkr_admiral_nakhimov",
@@ -26475,6 +27053,18 @@
       "nation": "South_Africa",
       "tier": 0,
       "aircraft": true
+    },
+    {
+      "unit": "san_ipv_warrior",
+      "side": "red",
+      "nation": "South_Africa",
+      "tier": 1
+    },
+    {
+      "unit": "san_drakensberg",
+      "side": "red",
+      "nation": "South_Africa",
+      "tier": 1
     }
   ],
   "ground": {
@@ -27038,6 +27628,7 @@
       "usn_lpd_san_antonio_lpd17": 2,
       "usn_lsd_whidbey_island": 2,
       "usn_esb_puller": 1,
+      "usn_esb_williams": 1,
       "usn_mv_ocean_trader": 1,
       "rfa_bay": 2,
       "rn_mrss": 2,
@@ -27519,17 +28110,17 @@
       "South_Africa": "san_valour"
     },
     "airlifts": {
-      "Australia": "usmc_kc-130t",
+      "Australia": "usaf_c-17a",
       "Belgium": "bel_a400m_airdroop-para",
       "Brazil": "usmc_kc-130t",
-      "Canada": "usmc_kc-130t",
+      "Canada": "usaf_c-17a",
       "Chile": "usmc_kc-130t",
       "Denmark": "usmc_kc-130t",
       "Egypt": "usmc_kc-130t",
       "France": "fr_a400m_airdroop-para",
       "Germany": "ger_a400m_airdroop-para",
       "Greece": "haf_c-130h",
-      "India": "usmc_kc-130t",
+      "India": "usaf_c-17a",
       "Israel": "usmc_kc-130t",
       "Italy": "usmc_kc-130t",
       "Japan": "usmc_kc-130t",
@@ -27539,7 +28130,7 @@
       "Norway": "usmc_kc-130t",
       "Philippines": "usmc_kc-130t",
       "Poland": "usmc_kc-130t",
-      "Qatar": "usmc_kc-130t",
+      "Qatar": "usaf_c-17a",
       "RoC": "usmc_kc-130t",
       "Saudi": "usmc_kc-130t",
       "Singapore": "usmc_kc-130t",
@@ -27548,9 +28139,9 @@
       "Sweden": "usmc_kc-130t",
       "Thailand": "usmc_kc-130t",
       "Turkey": "tur_a400m_airdroop-para",
-      "UAE": "usmc_kc-130t",
-      "UK": "uk_a400m_airdroop-para",
-      "US": "usmc_kc-130t",
+      "UAE": "usaf_c-17a",
+      "UK": "usaf_c-17a",
+      "US": "usaf_c-17a",
       "China": "plaaf_y-20a",
       "Indonesia": "ind_a400m_airdroop-para",
       "Iran": "ir_il-76md",
@@ -28578,6 +29169,10 @@
       }
     ],
     "merchants": [
+      "cct_bulker_183",
+      "cct_reefer_145",
+      "cct_reefer_167",
+      "cct_reefer_185",
       "civ_aster_vehicle_220_blue",
       "civ_box_feeder135_medium",
       "civ_box_feeder160",
@@ -28586,6 +29181,9 @@
       "civ_box_panamax294_light",
       "civ_box_postpanamax335",
       "civ_box_ulcv400",
+      "civ_cmx_bahia",
+      "civ_cmx_nord",
+      "civ_cmx_notredame",
       "civ_ms_amra",
       "civ_ms_bulk",
       "civ_ms_c8",
@@ -28609,7 +29207,8 @@
       "China": [
         "civ_fv_sampan",
         "civ_fv_fishingboat_c",
-        "civ_fv_sterntrawler_a"
+        "civ_fv_sterntrawler_a",
+        "civ_cn_jigger_64"
       ],
       "Russia": [
         "civ_fv_okean",
@@ -28617,7 +29216,31 @@
       ],
       "Japan": [
         "civ_fv_fishingboat_a",
+        "civ_fv_sterntrawler_b",
+        "civ_jp_jigger_64"
+      ],
+      "South_Korea": [
+        "civ_kr_jigger_64",
         "civ_fv_sterntrawler_b"
+      ],
+      "Indonesia": [
+        "civ_id_fishing_1",
+        "civ_id_fishing_3",
+        "civ_id_fallnet_61"
+      ],
+      "Philippines": [
+        "civ_ph_fishing_1",
+        "civ_ph_fishing_3"
+      ],
+      "Thailand": [
+        "civ_th_fishing_1",
+        "civ_th_fishing_3",
+        "civ_th_fallnet_61"
+      ],
+      "Vietnam": [
+        "civ_vn_fishing_1",
+        "civ_vn_fishing_3",
+        "civ_vn_fallnet_61"
       ],
       "default": [
         "civ_fv_fishingboat_a",
@@ -28628,17 +29251,40 @@
     "marineLife": [
       "bio_humpback_whale",
       "bio_fin_whale",
-      "bio_blue_whale"
+      "bio_blue_whale",
+      "bio_sperm_whale",
+      "bio_orca",
+      "bio_common_minke_whale",
+      "bio_sei_whale",
+      "bio_bottlenose_dolphin_pod",
+      "bio_common_dolphin_pod"
     ],
     "airliners": [
       "civ_a320/Squadron3",
       "civ_a320/Squadron4",
       "civ_a320/Squadron6",
+      "civ_a320_lufthansa/Squadron1",
       "civ_a330/Squadron1",
       "civ_a330/Squadron2",
       "civ_a330/Squadron3",
       "civ_a330/Squadron5",
+      "civ_a330_200_eva_air/Squadron1",
+      "civ_a330_200_hawaiian/Squadron1",
+      "civ_a330_200_turkish/Squadron1",
+      "civ_a340_600_south_african/Squadron1",
       "civ_a380/Squadron2",
+      "civ_a380_800_british_airways/Squadron1",
+      "civ_a380_800_emirates/Squadron1",
+      "civ_a380_800_qantas/Squadron1",
+      "civ_b737_800_southwest/Squadron1",
+      "civ_b737_800_united/Squadron1",
+      "civ_b777_300er_american/Squadron1",
+      "civ_b777_300er_ana/Squadron1",
+      "civ_b777_300er_cathay/Squadron1",
+      "civ_b777_300er_emirates/Squadron1",
+      "civ_b777_300er_jal/Squadron1",
+      "civ_b777_300er_qatar/Squadron1",
+      "civ_b777_300er_singapore/Squadron1",
       "civ_dc-10/Squadron2"
     ],
     "airways": [
@@ -28663,7 +29309,10 @@
         "airliners": [
           "civ_a330/Squadron1",
           "civ_a380/Squadron2",
-          "civ_a320/Squadron3"
+          "civ_a320/Squadron3",
+          "civ_a380_800_emirates/Squadron1",
+          "civ_b777_300er_singapore/Squadron1",
+          "civ_b777_300er_qatar/Squadron1"
         ]
       },
       {
@@ -28690,7 +29339,9 @@
         ],
         "airliners": [
           "civ_a320/Squadron4",
-          "civ_a330/Squadron5"
+          "civ_a330/Squadron5",
+          "civ_a330_200_turkish/Squadron1",
+          "civ_a320_lufthansa/Squadron1"
         ]
       },
       {
@@ -28713,7 +29364,9 @@
         ],
         "airliners": [
           "civ_a320/Squadron6",
-          "civ_a330/Squadron2"
+          "civ_a330/Squadron2",
+          "civ_b777_300er_ana/Squadron1",
+          "civ_b737_800_united/Squadron1"
         ]
       },
       {
@@ -28732,7 +29385,114 @@
         ],
         "airliners": [
           "civ_a330/Squadron3",
-          "civ_dc-10/Squadron2"
+          "civ_dc-10/Squadron2",
+          "civ_a330_200_hawaiian/Squadron1",
+          "civ_b737_800_southwest/Squadron1"
+        ]
+      },
+      {
+        "name": "London to New York",
+        "weight": 3,
+        "suspended": false,
+        "points": [
+          [
+            51.47,
+            -0.45
+          ],
+          [
+            52.7,
+            -8.9
+          ],
+          [
+            50.0,
+            -50.0
+          ],
+          [
+            40.64,
+            -73.78
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_american/Squadron1",
+          "civ_a380_800_british_airways/Squadron1"
+        ]
+      },
+      {
+        "name": "Singapore to Sydney",
+        "weight": 2,
+        "suspended": false,
+        "points": [
+          [
+            1.36,
+            103.99
+          ],
+          [
+            -12.4,
+            130.9
+          ],
+          [
+            -33.95,
+            151.18
+          ]
+        ],
+        "airliners": [
+          "civ_a380_800_qantas/Squadron1",
+          "civ_b777_300er_singapore/Squadron1"
+        ]
+      },
+      {
+        "name": "Tokyo to Taipei and Hong Kong",
+        "weight": 2.5,
+        "suspended": false,
+        "points": [
+          [
+            35.77,
+            140.39
+          ],
+          [
+            31.5,
+            131.0
+          ],
+          [
+            25.08,
+            121.23
+          ],
+          [
+            22.31,
+            113.92
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_cathay/Squadron1",
+          "civ_b777_300er_jal/Squadron1",
+          "civ_a330_200_eva_air/Squadron1"
+        ]
+      },
+      {
+        "name": "Gulf to Johannesburg",
+        "weight": 1,
+        "suspended": false,
+        "points": [
+          [
+            25.25,
+            55.36
+          ],
+          [
+            12.0,
+            51.5
+          ],
+          [
+            -4.0,
+            40.5
+          ],
+          [
+            -26.13,
+            28.24
+          ]
+        ],
+        "airliners": [
+          "civ_b777_300er_emirates/Squadron1",
+          "civ_a340_600_south_african/Squadron1"
         ]
       }
     ]
@@ -35628,7 +36388,6 @@
     "ran_ghost_shark_torpedo2_esm named Ghost Shark GS-03",
     "ran_ghost_shark_torpedo2_esm named Ghost Shark GS-04",
     "jmsdf_cvm_kaga named DDH-184 Kaga",
-    "plan_cv16_liaoning named PLANS Shandong CV17",
     "plan_type_056a named El Moutassadi (940)",
     "wp_mrk_nanuchka named Rais Hamidou (801)",
     "wp_mrk_nanuchka named Salah Rais (802)",

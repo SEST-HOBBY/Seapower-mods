@@ -105,9 +105,9 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 | Item | Number |
 |---|---|
 | Bases | 279 |
-| Force groups | 399 |
-| Patrol routes | 68 |
-| Recruitment (shipyard) entries | 2040 |
+| Force groups | 450 |
+| Patrol routes | 70 |
+| Recruitment (shipyard) entries | 2044 |
 | Command stages | 8 |
 | Fleets | 18: 10 Blue (US 2nd to 7th Fleets, Royal Navy, Indian Navy, JMSDF, Australian Fleet) and 8 Red (Northern, Baltic, Black Sea and Pacific Fleets, Iranian Navy, three PLA Navy theatre fleets); each side's fleets share out all 40 sea regions |
 | Career starts | 71: 55 at sea (task force or submarine), 8 at naval bases and 8 at air bases, for 22 navies across every theatre |
@@ -335,7 +335,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Campaign totals require the stable beta.** Mission costs and campaign totals are separate.
 
-**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with these tabs (GCO also has **Land war**, **Nuclear**, **Space** and **Situation**):
+**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with these tabs (GCO also has **Land war**, **Ground**, **Nuclear**, **Space** and **Situation**):
 
 | Tab | What it shows |
 |---|---|
@@ -357,6 +357,12 @@ A **Combat Costs** button also sits directly beneath *Economy* in the left sideb
 **A calmer war (GCO).** Press **Pace** on GCO's first page until it says *Calm*, then start a new game. The clock now stops for ships against ships, carriers, landings and large air battles. Your commanders settle the rest. They may lose aircraft without asking, but never knowingly a ship, and every fight they settle stands in the battle reports and in one summary a day. For six hours after a contact you were asked about, only the most important ones come to you. The enemy plans his large attacks further apart, HQ gives one order at a time, and the war begins around your own sea before it reaches the others. A Career that starts with a task force begins one rank up, with a task group of two or three forces; submarine, air base and naval base starts stay as they are.
 
 F11, **Situation** shows up to three fights that may come next, from what your side knows. The right arrow on **This fight is** takes one, the left arrow leaves it to its commander. **Satellite look** has a satellite look again at the place where the enemy was last seen, out of the looks a day your rank allows on the **Space** tab; below it stands how well each side's satellites see the sea. In Calm, what satellites find is part of the daily summary. **Pace** and **Battles** change the rules in a running campaign. *Compact* battles hold about 15 ships and aircraft a side and have an aim: bring the convoy through, win the surface action, break the raid, break the barrier. Those in contact always take part, however many they are.
+
+**Ground missions (GCO).** F11, **Ground** sends troops from your bases to take a place: an airfield, a port, a refinery or a base of the enemy's, near by or across the world. Choose where they come **From**, **How** they go, what you are **Looking for**, where **To** and **How many**; the page tells how long it takes, who holds the place, your chances, what it gives and whether supplies can get there. **Order** sends them. By road they need hours to days. Parachute troops and transports cross the sea, with light vehicles only, and lose aircraft where enemy fighters and air defences are near. At the place, the clock stops and you lead the attack; **Battles for a place are fought by** changes who is asked. What you take becomes a base of yours with its own runway or quay, and lives on what reaches it: a place that is cut off grows weak and falls. Your rank decides how many troops you can send. In a Career you command those of your own base.
+
+**Your divisions (GCO).** F11, **Ground** lists the divisions you have ordered and where each of them is. Pick one under **Division**, a port under **Send it to**, and **Send it there** turns it round, also when its ships are at sea. At a port of another front it fights in the land war. At any other port of ours, such as Souda Bay, it goes ashore as up to six battalions, ready for missions from that port and the airfield beside it, and they may all go as one force. What is lost of them is not made good.
+
+**Roads and bridges (GCO).** The campaign map shows the world's roads, more of them the closer you look, your troops on the way, and bridges that are down. Click a place to see it on the **Ground** page. **Bridges to strike** names the bridges the enemy's supplies and columns need, and **Make it a target** puts one in the strike menus of your ships and aircraft. A broken bridge never stops a column: it drives round, or waits for a ferry. But it costs hours every time until it is mended, in three to eleven days, and the enemy does the same to yours. **Straits and canals** shows who hears submarines there and whose transports may pass. **How the ground war is played** sets how often the enemy and your other commanders send troops, and how many roads the map draws. Switches: `GroundWar`, `GroundPace`, `GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundGates`, `GroundMap`.
 
 In a mission, F11 opens the mission's cost windows.
 
@@ -765,11 +771,13 @@ If the problem is with a particular unit or mod, please credit its original auth
 
 | Part | Licence |
 |---|---|
-| Original code and tooling (scripts, SETUP, C# plugins, runtime bridges, technical docs) | MIT License (see `LICENSE-MIT`) |
+| Original code, data and tooling (scripts, SETUP, C# plugins, runtime bridges, technical docs) | Copyright (c) 2026-2027 SocRefleX27 / SEST-DEV, all rights reserved (see `LICENSE.md`, section 1). Versions published under MIT stay under MIT |
 | Original missions, campaigns, briefings and original UI artwork | Copyright (c) 2026 SocRefleX27 / SEST-DEV, Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0) |
 | Files from other projects (for example the Anchor Chain fork) | Their own notices |
 | Modified copies of other authors' Workshop files | Remain their authors' property, under their terms. Neither licence above applies |
 | Photographs | Their own licences (public domain, CC0, CC BY, CC BY-SA, OGL). Credits must stay with the photos |
+
+**What all rights reserved means for you:** you may play MNO, read its source and build it to check the Workshop files. Copying, changing, sharing or reusing MNO's own code needs SEST-DEV's written permission. Videos and streams of MNO, monetised ones included, are fine.
 
 **What CC BY-NC-ND 4.0 means for you:** you may share the original missions and campaigns unchanged, with credit, for non-commercial purposes. You may not publish modified versions. Fixes and suggestions are welcome as issues or pull requests to the repository. For any other use, ask SEST-DEV.
 

@@ -30,7 +30,8 @@ static class KeelModTests
     const string Workshop132 = "5e5724b511d747fbaaf4002de6ce2a60562d86b80ba84ce52fe469daa8ce5e31";
     const string Keel110 = "e272811050698640a8936834363da91769dbc83e017637e3629c21bca6bea764";
     const string CompatGuid = "io.github.sest-hobby.mno-compat";
-    static readonly string[] Mods = { "SEST.RuntimeFixes", "SEST.ContactsFix", "SEST.IdentifyDataPaths" };
+    const string Runtime = "SEST.RuntimeFixes", Ground = "MNO.GroundWar"; // the ground war reads the Runtime's own classes, the shim's too
+    static readonly string[] Mods = { Runtime, "SEST.ContactsFix", "SEST.IdentifyDataPaths", Ground };
     static int checks, failures;
 
     static void Check(bool ok, string what)
@@ -179,11 +180,12 @@ static class KeelModTests
         string forkRuntime = Sha(Path.Combine(forkMods, "SEST.RuntimeFixes.dll")), keelRuntime = Sha(Path.Combine(keel, "SEST.RuntimeFixes.dll"));
         foreach (string mod in Mods) {
             string path = Path.Combine(keel, mod + ".dll"), forkPath = Path.Combine(forkMods, mod + ".dll"), r16Path = Path.Combine(r16, mod + ".dll");
-            Check(File.Exists(path) && File.Exists(forkPath) && File.Exists(r16Path), mod + ": Keel, fork-flavour and R16 images are present");
+            bool beside = mod == Ground; // newer than R16: no image of it to hold against
+            Check(File.Exists(path) && File.Exists(forkPath) && (beside || File.Exists(r16Path)), mod + ": Keel, fork-flavour and R16 images are present");
             Check(keelReceipt.Contains("\"" + mod + ".dll\": \"" + Sha(path) + "\""), mod + " matches its Keel build receipt");
-            using var m = Read(path, managed, core, mno, anchors[0].Folder);
-            using var fork = Read(forkPath, managed, core, Path.GetDirectoryName(forkDll));
-            using var shipped = ModuleDefinition.ReadModule(r16Path);
+            using var m = Read(path, managed, core, mno, anchors[0].Folder, keel);
+            using var fork = Read(forkPath, managed, core, Path.GetDirectoryName(forkDll), forkMods);
+            using var shipped = beside ? null : ModuleDefinition.ReadModule(r16Path);
 
             // 1. Name and version as the fork flavour of the same sources.
             Check(m.Assembly.Name.Name == mod && m.Assembly.Name.Version == fork.Assembly.Name.Version,
@@ -193,8 +195,8 @@ static class KeelModTests
             // Anchor Chain for the fork's 1.1.0.
             var refNames = m.AssemblyReferences.Select(r => r.Name).ToList();
             var forkNames = fork.AssemblyReferences.Select(r => r.Name).ToList();
-            Check(new HashSet<string>(refNames).SetEquals(forkNames.Append("MNO.Compat")), mod + " references the fork flavour's assemblies plus MNO.Compat: " + String.Join(", ", refNames));
-            Check(refNames.All(n => gameNames.Contains(n) || n == "AnchorChain" || n == "MNO.Compat"), mod + " references only the game, BepInEx core, AnchorChain and MNO.Compat");
+            Check(new HashSet<string>(refNames).SetEquals(beside ? forkNames : forkNames.Append("MNO.Compat")), mod + " references the fork flavour's assemblies plus MNO.Compat: " + String.Join(", ", refNames));
+            Check(refNames.All(n => gameNames.Contains(n) || n == "AnchorChain" || n == "MNO.Compat" || beside && n == Runtime), mod + " references only the game, BepInEx core, AnchorChain and MNO.Compat");
             Check(!refNames.Contains("AnchorChain.Preloader") && !refNames.Contains("MNO.Preparer") && !refNames.Contains("SeaPowerKeel"),
                 mod + " references neither AnchorChain.Preloader, MNO.Preparer nor Keel");
             var acRef = m.AssemblyReferences.Where(r => r.Name == "AnchorChain").ToList();
@@ -202,8 +204,8 @@ static class KeelModTests
                 mod + " references AnchorChain " + acVersion + " (the captured Workshop one) once, without a public key: " + String.Join(", ", acRef.Select(r => r.FullName)));
 
             // 3. No fork-only type, by reference, by member, or by name in a string.
-            var typeRefs = m.GetTypeReferences().ToList();
-            var memberRefs = m.GetMemberReferences().ToList();
+            var typeRefs = m.GetTypeReferences().Where(t => !(beside && Scope(t) == Runtime)).ToList();
+            var memberRefs = m.GetMemberReferences().Where(r => !(beside && Scope(r) == Runtime)).ToList();
             Check(!typeRefs.Any(t => forkOnly.Contains(t.FullName)), mod + " has no type reference to a fork-only type: " +
                 String.Join(", ", typeRefs.Where(t => forkOnly.Contains(t.FullName)).Select(t => t.FullName)));
             Check(!memberRefs.Any(r => forkOnly.Contains(r.DeclaringType.FullName) && !(r.DeclaringType.Resolve()?.Module == m)),
@@ -218,7 +220,7 @@ static class KeelModTests
 
             // 4. Every type and member resolves, against each Anchor Chain a Keel game can bind.
             foreach (var (label, folder) in anchors) {
-                using var image = Read(path, managed, core, mno, folder);
+                using var image = Read(path, managed, core, mno, folder, keel);
                 var bad = new List<string>();
                 foreach (var t in image.GetTypeReferences()) {
                     TypeDefinition d = null;
@@ -240,19 +242,20 @@ static class KeelModTests
             }
 
             // 5. The R16 image, as a control: it does name the fork, and does not resolve without it.
-            Check(shipped.GetMemberReferences().Any(r => r.DeclaringType.FullName == "AnchorChain.BetaAssemblyPolicy" && Scope(r) == "AnchorChain"),
+            if (!beside) Check(shipped.GetMemberReferences().Any(r => r.DeclaringType.FullName == "AnchorChain.BetaAssemblyPolicy" && Scope(r) == "AnchorChain"),
                 mod + " (R16) calls [AnchorChain]BetaAssemblyPolicy, which the test detects");
-            using (var control = Read(r16Path, managed, core, mno, anchors[0].Folder))
+            if (!beside) using (var control = Read(r16Path, managed, core, mno, anchors[0].Folder))
                 Check(control.GetMemberReferences().Any(r => { try { return r.Resolve() == null; } catch (Exception) { return true; } }),
                     mod + " (R16) does not resolve against " + anchors[0].Label + ", so the resolve check can fail");
 
             // 6. The shim: internal, one method, and it hands the call to MNO.Compat.
             var shim = m.Types.SingleOrDefault(t => t.FullName == "AnchorChain.BetaAssemblyPolicy");
-            Check(shim != null && shim.IsNotPublic && shim.IsAbstract && shim.IsSealed, mod + " carries the internal static shim AnchorChain.BetaAssemblyPolicy");
+            if (beside) Check(shim == null, mod + " carries no shim of its own");
+            else Check(shim != null && shim.IsNotPublic && shim.IsAbstract && shim.IsSealed, mod + " carries the internal static shim AnchorChain.BetaAssemblyPolicy");
             var located = shim?.Methods.Where(x => x.Name != ".cctor").ToList() ?? new List<MethodDefinition>();
-            Check(located.Count == 1 && located[0].Name == "OriginalLocation" && located[0].IsAssembly && located[0].IsStatic, mod + " shim has only OriginalLocation, internal static");
+            if (!beside) Check(located.Count == 1 && located[0].Name == "OriginalLocation" && located[0].IsAssembly && located[0].IsStatic, mod + " shim has only OriginalLocation, internal static");
             var calls = located.Count == 1 ? located[0].Body.Instructions.Where(i => i.Operand is MethodReference).Select(i => (MethodReference)i.Operand).ToList() : new List<MethodReference>();
-            Check(calls.Count == 1 && calls[0].FullName == "System.String MNO.Compat.Paths::OriginalLocation(System.Reflection.Assembly)" && Scope(calls[0]) == "MNO.Compat",
+            if (!beside) Check(calls.Count == 1 && calls[0].FullName == "System.String MNO.Compat.Paths::OriginalLocation(System.Reflection.Assembly)" && Scope(calls[0]) == "MNO.Compat",
                 mod + " shim calls [MNO.Compat]MNO.Compat.Paths::OriginalLocation and nothing else");
             int shimCalls = m.GetTypes().Where(t => t != shim).SelectMany(t => t.Methods).Where(x => x.HasBody).SelectMany(x => x.Body.Instructions)
                 .Count(i => i.Operand is MethodReference r && r.DeclaringType.FullName == "AnchorChain.BetaAssemblyPolicy" && r.Name == "OriginalLocation");
@@ -267,8 +270,8 @@ static class KeelModTests
             Check(new HashSet<string>(keelTypes.Keys).SetEquals(forkTypes.Keys), mod + " defines the fork flavour's types plus the shim (" + keelTypes.Count + " / " + forkTypes.Count + ")");
             // R16 (25 Nov 2026) is the control image only: the sources have since
             // moved on two game builds, so its type list is reported, not required.
-            var r16Types = new HashSet<string>(shipped.GetTypes().Select(t => t.FullName));
-            Console.WriteLine(mod + ": fork flavour " + forkTypes.Count + " types, R16 " + r16Types.Count + " (" + forkTypes.Keys.Count(t => !r16Types.Contains(t)) + " new, " + r16Types.Count(t => !forkTypes.ContainsKey(t)) + " gone)");
+            var r16Types = new HashSet<string>(shipped == null ? Array.Empty<string>() : shipped.GetTypes().Select(t => t.FullName));
+            if (!beside) Console.WriteLine(mod + ": fork flavour " + forkTypes.Count + " types, R16 " + r16Types.Count + " (" + forkTypes.Keys.Count(t => !r16Types.Contains(t)) + " new, " + r16Types.Count(t => !forkTypes.ContainsKey(t)) + " gone)");
             int compared = 0; var differ = new List<string>();
             foreach (var pair in forkTypes) {
                 if (!keelTypes.TryGetValue(pair.Key, out var mine)) continue;

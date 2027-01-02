@@ -58,7 +58,7 @@ STAND_INS = {
         "wp_ss_kilo": ("in service", "Project 877EKM Kilo"),
         "plan_type_056a": ("same class", "El Moutassadi (Type 056 corvette, delivered 2023)"),
         "wp_mrk_nanuchka": ("in service", "Rais Hamidou class (Nanuchka II)"),
-        "wp_su-30sm": ("closest type", "Su-30MKA"),
+        "alg_su-30mka": ("in service", "Su-30MKA"),
         "wp_mi-24vp": ("closest type", "Mi-24 Mk III Superhind"),
     },
     "Morocco": {
@@ -71,6 +71,8 @@ STAND_INS = {
     "South_Africa": {
         "san_valour": ("in service", "Valour class (MEKO A-200SAN)"),
         "san_ss_heroine": ("in service", "Heroine class (Type 209/1400mod)"),
+        "san_ipv_warrior": ("in service", "Warrior class (inshore patrol vessels)"),
+        "san_drakensberg": ("in service", "SAS Drakensberg (supply ship)"),
         "saaf_gripen_c": ("in service", "JAS 39C Gripen, 2 Squadron"),
         "usaf_c-130": ("in service", "C-130BZ Hercules"),
     },
@@ -236,6 +238,8 @@ OWN_UNITS = {
     "san_valour": ("ran_ffh_anzac", "South_Africa"),
     "san_ss_heroine": ("ch_ss_thomson_mlu", "South_Africa"),
     "saaf_gripen_c": ("mr_gripen_jas39c", "South_Africa"),
+    "san_ipv_warrior": ("rn_opv_river_batch2", "South_Africa"),
+    "san_drakensberg": ("rfn_aor_pashin", "South_Africa"),
 }
 
 
@@ -260,7 +264,7 @@ FORCES = [
             "wp_ss_kilo x2 named Rais Hadj Mubarek (012); El Hadj Slimane (013)"]),
     _force("Algerian Kilo, Alboran Sea", "afr_dza_mers_el_kebir", "Surface",
            ["wp_ss_improved_kilo named Akram Pacha (022)"], at=[36.3, -1.6]),
-    _force("Oum El Bouaghi Air Base Su-30MKA", "afr_dza_oum_el_bouaghi", "Air", ["wp_su-30sm x12"]),
+    _force("Oum El Bouaghi Air Base Su-30MKA", "afr_dza_oum_el_bouaghi", "Air", ["alg_su-30mka x12"]),
     _force("Tamanrasset Air Base Mi-24 Superhind", "afr_dza_tamanrasset", "Air", ["wp_mi-24vp x4"]),
     # Morocco
     _force("Ksar Sghir Naval Base harbour", "afr_mar_ksar_sghir", "Surface",
@@ -272,13 +276,15 @@ FORCES = [
     _force("Meknes Air Base F-5E Tiger II", "afr_mar_meknes", "Air", ["usaf_f-5e x8"]),
     # South Africa
     _force("Naval Base Simon's Town harbour", "afr_zaf_simons_town", "Surface",
-           ["san_valour x2 named SAS Amatola F145; SAS Spioenkop F147"]),
+           ["san_valour x2 named SAS Amatola F145; SAS Spioenkop F147",
+            "san_drakensberg named SAS Drakensberg A301"]),
     _force("Naval Base Simon's Town submarines", "afr_zaf_simons_town", "Surface",
            ["san_ss_heroine named SAS Manthatisi S101"]),
     _force("South African Cape patrol", "afr_zaf_simons_town", "Surface",
            ["san_valour named SAS Mendi F148"], at=[-35.3, 18.9]),
     _force("Naval Base Durban harbour", "afr_zaf_durban", "Surface",
-           ["san_valour named SAS Isandlwana F146"]),
+           ["san_valour named SAS Isandlwana F146",
+            "san_ipv_warrior x2 named SAS King Sekhukhune I P1571; SAS King Shaka Zulu P1572"]),
     _force("Air Force Base Makhado Gripen C", "afr_zaf_makhado", "Air", ["saaf_gripen_c x10"]),
     _force("Air Force Base Waterkloof C-130BZ", "afr_zaf_waterkloof", "Air", ["usaf_c-130 x2"]),
     # Nigeria

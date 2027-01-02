@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.25: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
+MODERN NAVAL OPERATIONS 1.2.26: see DISTRIBUTION-SCOPE.txt for what this item contains. The contributor list below records provenance, not permission. The retired Greene F-35A model and textures named below are NOT in 1.0: the RAAF F-35A now comes from the Modern RAN RAAF F-35A item.
 
 CREDITS
 
@@ -40,14 +40,20 @@ gco_briefing/GCO-BRIEFING-CREDITS.txt. The charts beside them
 (gco_briefing/charts.bin) are drawn by SEST from Natural Earth
 map data (naturalearthdata.com, public domain).
 
-The 147 painted commander portraits in gco_commanders were
-generated with Google Gemini by SocRefleX27 / SEST-DEV. The
-officers are invented and show no real person.
+The 35 painted commander portraits in gco_commanders were
+generated with Google Gemini by SocRefleX27 / SEST-DEV, seven of
+them redrawn with OpenAI image generation. The officers are
+invented and show no real person.
 
-The 122 photographs in gco_commanders show real officers, used
-only as likenesses of invented commanders. Each is listed with its
+The 176 portraits of real officers in gco_commanders are redrawn
+from photographs with OpenAI image generation and used only as
+likenesses of invented commanders. Each is listed with its
 photographer, licence and source in gco_commanders/GCO-COMMANDERS-
-READ-ME.txt.
+READ-ME.txt. The 20 made from share-alike photographs are shared
+under CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0/), as
+their lines there say. The appearance of U.S. Department of War
+(DoW) visual information does not imply or constitute DoW
+endorsement.
 
 Commander portraits from Pacific 2027 - Dynamic Campaign by
 TofuFallingFromSky (workshop 3820272150), with its author's

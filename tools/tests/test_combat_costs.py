@@ -194,7 +194,9 @@ class CompatibilityBuild(unittest.TestCase):
         # coast guard relatives) and Kuang Hua VI.
         # 31 Dec 2026: + the 65 ship files of Aster Merchant Shipping (27 hulls with their load and
         # traffic copies).
-        self.assertEqual(count, 322)
+        # 2 Jan 2027: + Dupuy de Lome and Jerzy Rozycki with their traffic copies, and the
+        # Minuteman III of ICBM Silo Fields, and MNO's own C-17A transport entry (the C-17A figure again).
+        self.assertEqual(count, 328)
 
     def test_what_the_author_now_prices_left_the_mappings(self):
         record = load(MAPPINGS.parent / "superseded-by-author.json")

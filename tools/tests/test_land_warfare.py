@@ -86,10 +86,13 @@ class LandWarfareTests(unittest.TestCase):
             near = [p for p in front['ports']['blue'] if land.front_at(self.data, bases[p]['lat'], bases[p]['lon']) == key]
             with self.subTest(front=key):
                 self.assertTrue(near or key == 'karelia')
+        # Taiwan's 168th Patrol Squadron at Su'ao came later (new_arrivals.AFTER_LAND).
+        later = {"Su'ao Naval Base harbour"}
         for port, harbour in land.harbours(self.data).items():
             with self.subTest(port=port):
                 self.assertTrue(bases[bases[port]['supplyFrom']]['depot'])
-                self.assertFalse([f for f in self.campaign['forces'] if port in json.dumps(f)], 'no ships of its own')
+                self.assertFalse([f for f in self.campaign['forces'] if port in json.dumps(f)
+                                  and f['name'] not in later], 'no ships of its own')
 
     def test_a_harbour_in_the_wrong_place_is_refused(self):
         def problems(change):

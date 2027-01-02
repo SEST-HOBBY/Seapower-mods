@@ -263,6 +263,13 @@ EXCUSES = {
     "rats-sensor-views": (
         "library", "R.A.T.S. Sensor Views: sensor board, radar scope and sonar display "
         "windows, code only; it works in every mission and no mission may depend on it"),
+    "rats-radio-net": (
+        "library", "R.A.T.S. Radio Net: units speak the game's reports in voices of their own, "
+        "code only; it works in every mission and no mission may depend on it"),
+    "rats-radio-english-male": (
+        "library", "30 voices for R.A.T.S. Radio Net; sound clips only, nothing a mission can name"),
+    "rats-radio-english-female": (
+        "library", "13 voices for R.A.T.S. Radio Net; sound clips only, nothing a mission can name"),
     "sensor-view": (
         "library", "Sensor View: a 3D sensor and seeker view, code only; it works in "
         "every mission and no mission may depend on it"),
@@ -350,6 +357,12 @@ EXCUSES = {
         "own proving-ground mission; the authored missions field real fits only"),
     # Required Items from MNO 1.2 on the owner's decisions (19 Dec 2026): TRAM,
     # the kept unit mods and the two airliner packs; no authored mission places them yet.
+    "icbm-silos": (
+        "external", "Minuteman III and RT-23 silo fields for the mission editor; their rounds are "
+        "nuclear and no SEST campaign puts nuclear rounds in its magazines"),
+    "usn-sub-standoff-asw": (
+        "external", "Sea Lance and SUBROC in the torpedo rooms of the Virginia and Los Angeles "
+        "classes; missions name the boats, which their own mods supply"),
     "rs28-sarmat-silo": (
         "external", "a Russian ICBM silo for the mission editor, with its own proving-ground "
         "mission; its round is nuclear and no SEST campaign puts nuclear rounds in its magazines"),
@@ -405,6 +418,9 @@ EXCUSES = {
         "external", "Chinese car carriers, ferries, coasters and sand dredgers; the world "
         "campaign sails the car carriers and ferries as merchant traffic and in China's "
         "convoys, and no authored mission names one"),
+    "aster-sea-base-spy-ships": (
+        "external", "the intelligence ships Dupuy de Lome and Jerzy Rozycki and the sea base "
+        "Hershel Woody Williams; no authored mission names one"),
     "aster-merchant-shipping": (
         "external", "modern container ships, tankers, gas carriers, bunker and offshore "
         "vessels; the world campaign sails them in convoys and as merchant traffic, and no "
@@ -431,15 +447,9 @@ EXCUSES = {
     "french-navy-what-if": (
         "external", "a fictional French Navy (Blue Shark, SCX-26, CNLM cruiser, FDI XL and Jumbo, SeaQuest); "
         "no authored mission names it"),
-    "future-royal-navy-pack": (
-        "external", "a modern and future Royal Navy in 20 ships: Type 26, Type 31, Type 32 and Type 83, "
-        "Dreadnought, carriers, minehunters and what-if designs; no authored mission names it"),
     "royal-fleet-auxiliary-pack": (
         "external", "royal Fleet Auxiliary ships: the Fleet Solid Support ships, Tide-class tankers and "
         "Bay-class landing ships; no authored mission names it"),
-    "san-antonio-class-lpd": (
-        "external", "the US Navy's San Antonio-class amphibious transport docks, with their helicopters; "
-        "no authored mission names it"),
     "mv-ocean-trader": (
         "external", "m/V Ocean Trader, the converted cargo ship US special operations forces use as a "
         "floating base; no authored mission names it"),

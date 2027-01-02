@@ -48,7 +48,8 @@ internal static class SituationPage
         for (int i = 0; i < board.Count; i++)
         {
             var c = board[i];
-            Section((i + 1) + ". " + c.Group.ToUpperInvariant() + (string.IsNullOrEmpty(c.Place) ? "" : ", " + c.Place.ToUpperInvariant()));
+            // Names as they are written: a heading all in capitals is set in lower case by the page (PageBoardRules.Sentence).
+            Section((i + 1) + ". " + c.Group + (string.IsNullOrEmpty(c.Place) ? "" : ", " + c.Place));
             Item("Ours: " + c.Ours + " | " + c.Who);
             Item("Against: " + c.Theirs + " | " + c.Nm.ToString("0") + " nm away, " + c.Seen);
             Item("It could come " + BattleShape.When(c.Hours) + " | a " + BattleShape.Size(c.Units) + " battle");
@@ -105,7 +106,7 @@ internal static class SituationPage
         if (all.Count == 0 && all.Zones.Count == 0) return;
         foreach (var z in all.Zones.ToList())
         {
-            section("ACTION ZONE " + z.Name.ToUpperInvariant() + ", " + (z.Where ?? "").ToUpperInvariant());
+            section("Action zone " + z.Name + ", " + z.Where);
             item(ActionZones.Story(z) + " | " + z.Nm.ToString("0") + " nm from our nearest forces when it was reported");
             item("His strength: " + ActionZones.Estimate(z));
             if (w != null && !z.Known)

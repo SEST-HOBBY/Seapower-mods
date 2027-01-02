@@ -63,6 +63,8 @@ ALLIED = [
        'USA - Zumwalt-class (CPS)'),
     _e('usn_lhd_wasp', ['Variant1', 'Variant2', 'Variant3', 'Variant4', 'Variant5', 'Variant7', 'Variant8'], 550,
        'USA - Wasp-class (Late)'),
+    _e('usn_lpd_san_antonio', ['Variant1', 'Variant3', 'Variant5', 'Variant8', 'Variant9'], 300,
+       'USA - San Antonio-class LPD'),
     _e('usn_ddg_arleigh_flt3_2027', ['Variant1', 'Variant2', 'Variant3'], 520,
        'USA - Arleigh Burke Flt.3'),
     _e('usn_ddg_arleigh_flt2A_119_2027', ['Variant1', 'Variant2', 'Variant3', 'Variant4', 'Variant5', 'Variant6', 'Variant7'], 480,
@@ -113,6 +115,11 @@ ALLIED = [
     # --- United Kingdom ----------------------------------------------
     _e('rn_ddg_type45_26', ['Variant3', 'Variant5'], 460,
        'United Kingdom - Type 45 class'),
+    _e('rn_cv_queen_elizabeth', ['Variant1', 'Variant2'], 580,
+       'United Kingdom - Queen Elizabeth-class'),
+    # HMS Glasgow only: her operating capability is set for October 2028.
+    _e('rn_ffg_type26_asw', ['Variant1'], 400,
+       'United Kingdom - Type 26 class'),
     _e('rn_ff_type23', ['Variant3', 'Variant8', 'Variant9', 'Variant10', 'Variant11', 'Variant12'], 260,
        'United Kingdom - Type 23 class (LIFEX)'),
     _e('rn_aor_tide', ['Variant1', 'Variant2', 'Variant3', 'Variant4'], 160,
@@ -210,6 +217,8 @@ ALLIED = [
     _e('knm_cor_skjold', ['Variant1', 'Variant2', 'Variant3', 'Variant4', 'Variant5', 'Variant6'], 130,
        'Norway - Skjold Class'),
     # --- Denmark -----------------------------------------------------
+    _e('hdms_absalon', ['Variant3', 'Variant4'], 260,
+       'Denmark - Absalon class'),
     _e('hdms_iver_huitfeldt', ['Variant2', 'Variant3'], 400,
        'Denmark - Iver Huitfeldt-class'),
     # --- Poland ------------------------------------------------------

@@ -363,6 +363,7 @@ static class WorldSpaceTests
         purse["blue"] = 10; Press("Launch", 1); Check(lines.Any(l => l.StartsWith("It costs 150 points")), "and not without");
         Run(5);
         Check(Told().Count(m => m.StartsWith("The look you asked for") || m.StartsWith("The look at")) == messages + 1, "the look brings an answer");
+        Draw(state); Check(!lines.Any(l => l.StartsWith("A satellite is being turned to ") || l.StartsWith("It costs 150 points")), "and the page no longer says that pictures are on their way");
         foreach (string m in Told().Where(m => m.StartsWith("The look"))) Console.WriteLine("  > " + m);
 
         // A look at an airfield by night: there is a radar, but only a camera has anything to say of an airfield.

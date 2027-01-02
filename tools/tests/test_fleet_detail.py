@@ -68,7 +68,7 @@ class FleetDetail(unittest.TestCase):
                 self.assertIsNotNone(f)
                 self.assertEqual(f["base"], spec["base"])
                 self.assertEqual(f["type"], spec["type"])
-                self.assertEqual(f["units"], spec["units"])
+                self.assertEqual(f["units"][:len(spec["units"])], spec["units"])
                 self.assertEqual(f["side"], self.bases[spec["base"]]["side"])
                 kind = self.bases[spec["base"]]["kind"]
                 self.assertIn(kind, ("AirBase",) if spec["type"] == "Air" else ("NavalBase", "Port"))
@@ -79,7 +79,9 @@ class FleetDetail(unittest.TestCase):
         for name, specs in fleet_detail.ADD_TO.items():
             with self.subTest(force=name):
                 units = self.forces[name]["units"]
-                self.assertEqual(units[-len(specs):], specs)
+                # new_arrivals.py adds its own after these.
+                first = units.index(specs[0])
+                self.assertEqual(units[first:first + len(specs)], specs)
 
     def test_named_ships_fit(self):
         names = []
@@ -149,9 +151,9 @@ class FleetDetail(unittest.TestCase):
                 self.assertIn("=usn_adm-160n", text)
 
     def test_red_gains_at_least_as_much(self):
-        new = {f["name"] for f in fleet_detail.NEW_FORCES}
-        gained = strength(self.world, new)
-        for name, specs in fleet_detail.ADD_TO.items():
+        gained = {"blue": 0, "red": 0}
+        own = {f["name"]: f["units"] for f in fleet_detail.NEW_FORCES}
+        for name, specs in [*own.items(), *fleet_detail.ADD_TO.items()]:
             side = self.forces[name]["side"]
             for spec in specs:
                 m = SPEC.match(spec)

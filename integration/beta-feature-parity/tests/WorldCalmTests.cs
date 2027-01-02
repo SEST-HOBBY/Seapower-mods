@@ -363,6 +363,7 @@ static class WorldCalmTests
         foreach (string l in lines.Concat(shown.Select(x => x.Key + " < " + x.Value + " >"))) Console.WriteLine("  | " + l);
         Check(lines.Any(l => System.Text.RegularExpressions.Regex.IsMatch(l, "^Against: 4 ships \\| 1[0-9][0-9] nm away, last seen 2 hours ago")) && !lines.Any(l => l.Contains("8 ships")), "the board shows what is known, and no more");
         string signed = (string)Call(R("SituationPage"), "Signature", state);
+        string fight = lines.First(l => l.StartsWith("1. ")); Check(fight.Skip(3).Any(char.IsLower) && fight.Skip(3).Any(char.IsUpper), "the fight's names as they are written: " + fight);
         arrows["This fight is"](1); Draw(sim, state); Check(shown["This fight is"] == "yours" && (string)Call(R("SituationPage"), "Signature", state) != signed, "taken with one press");
         // With the satellites: a look at him from here, out of the same looks as on the Space page.
         object space = Call(R("WorldSpace"), "War", state);

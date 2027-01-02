@@ -14,4 +14,3 @@
 3759042728  # Mare Nostrum '28: other author's campaign, optional beside MNO since the update after 1.2.3
 3779799226  # Operation STEADFAST LANTERN: other author's campaign, optional beside MNO since the update after 1.2.3
 3731931836  # Prithvi II/III TBM: optional since the update after 1.2.3
-3556629790  # ICBM Silo Fields: optional since the update after 1.2.3

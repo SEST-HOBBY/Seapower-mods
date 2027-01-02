@@ -72,7 +72,7 @@ class ArcticInGco(unittest.TestCase):
             with self.subTest(force=f["name"]):
                 self.assertEqual(self.bases[f["base"]]["side"], f["side"])
                 for unit in f["units"]:
-                    self.assertIn(unit.split(" x")[0], self.world["values"], "not a priced GCO unit")
+                    self.assertIn(unit.split()[0], self.world["values"], "not a priced GCO unit")
 
     def test_everything_lies_in_a_gco_sea_region_inside_the_world(self):
         b = self.world["bounds"]
