@@ -11,7 +11,8 @@ namespace Sest.RuntimeFixes;
 // battle. Here MedalRules.cs decides which medal the deed is worth and how long
 // until the same one may come again. What DCM would have given in points for
 // promotion still reaches the service record, as a line of its own, so a career
-// moves on at DCM's pace.
+// moves on at DCM's pace. DCM knows a merchant ship by civ_ms_ and civ_fv_ only, so
+// a tanker counts as a capital ship; while a battle is judged every civ_ ship is one.
 // MNO's own campaigns only. A fault leaves DCM's awards, with one log line.
 internal static class Medals
 {
@@ -20,9 +21,9 @@ internal static class Medals
     private const string Retained = "Dynamic Campaign Mod gives its medals as it does on its own";
     internal const string EventKind = "mno_medal", SeaEvent = "mno_sea";
     private static Type eventType, awardType;
-    private static MethodInfo afterBattle, judge, judgeStrike, give, book, bookAward, capitalsFor, unitAwardFor;
+    private static MethodInfo afterBattle, judge, judgeStrike, give, book, bookAward, capitalsFor, unitAwardFor, merchant;
     private static FieldInfo deedId, deedWhat, definition, definitionId, service, now, reports, reportId, reportSettled, engagement, engagementId, awards, events,
-        awardId, awardAt, awardPoints, awardNavy, eventAt, eventKind, eventText, eventPoints, definitionPoints,
+        shipIni, awardId, awardAt, awardPoints, awardNavy, eventAt, eventKind, eventText, eventPoints, definitionPoints,
         won, capitals, warships, enemyLost, ours, theirs;
     private static object battleOf; // the campaign whose battle is being judged
     private static bool settled, installed, stopped;
@@ -70,6 +71,10 @@ internal static class Medals
         capitalsFor = One("CapitalsFor", 1, whole); Takes(capitalsFor, whole);
         unitAwardFor = One("UnitAwardFor", 1, text); Takes(unitAwardFor, text);
         bookAward = Api.Method(awardBook, "Award", award, text);
+        Type ship = D("Data.ShipSpec");
+        merchant = ship.GetProperty("Merchant", Api.All)?.GetGetMethod(true) ?? throw new MissingMethodException("captured ShipSpec.Merchant");
+        if (merchant.ReturnType != yes) throw new MissingMethodException("captured ShipSpec.Merchant's answer");
+        shipIni = F(ship, "IniName", text);
         deedId = F(deed, "AwardId", text); deedWhat = F(deed, "What", text);
         won = F(facts, "Won", yes); capitals = F(facts, "CapitalsSunk", whole); warships = F(facts, "WarshipsSunk", whole); enemyLost = F(facts, "EnemyLost", whole);
         ours = F(facts, "OurStrength", real); theirs = F(facts, "TheirStrength", real);
@@ -89,6 +94,7 @@ internal static class Medals
     {
         if (afterBattle == null || installed || stopped) return;
         Api.Hooks(afterBattle, typeof(Medals), nameof(BeforeBattle), null, HarmonyId, nameof(BattleDone));
+        Api.Postfix(merchant, typeof(Medals), nameof(AfterMerchant), HarmonyId);
         Api.Postfix(judge, typeof(Medals), nameof(AfterJudge), HarmonyId);
         Api.Postfix(judgeStrike, typeof(Medals), nameof(AfterJudgeStrike), HarmonyId);
         Api.Hooks(give, typeof(Medals), nameof(BeforeGive), null, HarmonyId);
@@ -128,6 +134,11 @@ internal static class Medals
 
     // A finalizer: it also runs when DCM's own code throws.
     internal static void BattleDone() => battleOf = null;
+
+    internal static void AfterMerchant(object __instance, ref bool __result)
+    {
+        if (!__result && battleOf != null && !stopped) __result = shipIni.GetValue(__instance) is string ini && ini.StartsWith("civ_", StringComparison.Ordinal);
+    }
 
     internal static void AfterJudge(object __0, int __1, object __result) => Weigh(__0, __1, __result, false);
     internal static void AfterJudgeStrike(object __0, int __1, object __result) => Weigh(__0, __1, __result, true);

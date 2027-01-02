@@ -89,6 +89,14 @@ static class MedalTests
         Same(Judged(true, true, 1, one), "achievement", "a destroyer sunk by a strike");
         Same(Judged(false, false, 6, ("Won", true), ("WarshipsSunk", 6), ("EnemyLost", 6), ("OurStrength", 100.0), ("TheirStrength", 90.0)), "achievement", "six warships for the whole theatre");
 
+        // A tanker sunk is no capital ship while a battle is judged.
+        bool Merchant(string ini) { object ship = New(T("Data.ShipSpec")); Set(ship, "IniName", ini); return (bool)Get(ship, "Merchant"); }
+        Check(!Merchant("civ_tanker_vlcc336") && Merchant("civ_ms_freighter_a"), "DCM's own merchants outside a battle");
+        Static(R("Medals"), "BeforeBattle", state, plan);
+        Check(Merchant("civ_tanker_vlcc336") && Merchant("civ_ms_freighter_a") && !Merchant("plan_cv_liaoning"), "merchants while a battle is judged");
+        Static(R("Medals"), "BattleDone");
+        Check(!Merchant("civ_tanker_vlcc336"), "and DCM's own again after it");
+
         // The same medal again.
         int medals = List("Awards").Count; line = Points;
         Give("bronze_star", "three enemy warships sunk"); Give("bronze_star", "three enemy warships sunk");
