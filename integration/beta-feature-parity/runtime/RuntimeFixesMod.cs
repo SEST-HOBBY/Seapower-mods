@@ -853,7 +853,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// its own and never throws.
 			if (Policy.TextOption(lines, "LauncherShare", "1") == "1") LauncherShare.Start(assembly);
 			if (Policy.TextOption(lines, "SavedLoadouts", "1") == "1") SavedLoadouts.Start();
-			if (Policy.TextOption(lines, "OwnAircraftLoadouts", "1") == "1") OwnAirLoads.Start(assembly);
+			if (Policy.TextOption(lines, "OwnAircraftLoadouts", "1") == "1")
+			{
+				OwnAirLoads.Start(assembly);
+				// OwnLoadoutsForCommanders=0: GCO's commanders leave them alone (OwnAirLoadsStaff.cs).
+				if (Policy.TextOption(lines, "OwnLoadoutsForCommanders", "1") == "1") OwnAirLoadsStaff.Start(assembly);
+			}
 			// Off until it has been seen in the game (owner, 2 Jan 2027: "mix and
 			// match a loadout" in the Encyclopedia): "Build a loadout" on the main
 			// menu's Encyclopedia, on the aircraft itself (EncyclopediaLoads.cs).
