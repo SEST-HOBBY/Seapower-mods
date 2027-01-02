@@ -249,6 +249,7 @@ internal static class WorldPace
 
     internal static void AfterFight() => fighting = false;
 
+    internal static string FrontName(object fronts, int cell) => cell >= 0 && Of(fronts) is Here h && h.KeyOf[cell] is int k && k >= 0 ? (string)keyName.GetValue(h.Keys[k]) : null;
     private static int Front(Here h, string cell) => cellBy.Invoke(map.GetValue(h.Fronts), new object[] { cell }) is object c ? h.KeyOf[(int)cellIndex.GetValue(c)] : -1;
 
     private static double Slow(object battle, string cell)

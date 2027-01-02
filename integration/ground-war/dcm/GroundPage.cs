@@ -27,6 +27,7 @@ internal static class GroundPage
     // From the map: the page with that place as the goal, from the nearest base that has troops and a way there.
     private static Place wanted, chosen;
     private static string water;
+    private static string division, port; // the division that is looked at, and where it would go
     private static int bridge = -1, asBridge = -1; // the bridge that is looked at, and one clicked on the map
     internal static void Open(int key) { bridge = asBridge = key; said = null; WorldOperations.Open("Ground"); }
     internal static void Open(Gate at) { water = at.Id; said = null; WorldOperations.Open("Ground"); }
@@ -36,14 +37,14 @@ internal static class GroundPage
     private static void Here(object state)
     {
         if (ReferenceEquals(of, state)) return;
-        of = state; from = to = said = asked = water = null; if (bridge != asBridge) bridge = asBridge = -1; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
+        of = state; from = to = said = asked = water = division = port = null; if (bridge != asBridge) bridge = asBridge = -1; way = GroundWar.Road; sort = "any"; men = 1; arms = 0; zone = 1;
     }
 
     private static string Signature(object state)
     {
         if (!WorldGround.Running || state == null || !(Dcm.Record(state)?.War is GroundWar w)) return "";
         Here(state); DateTime at = Dcm.Time(state);
-        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, bridge, water, w.Entered.Count, w.Targets.Count, said);
+        return string.Join("|", at.Date.AddHours(at.Hour).Ticks, w.Made, w.Missions.Count, w.Missions.Sum(m => (int)m.Phase), w.Places.Count, w.Down.Count, w.Founded.Count, w.Enemy, w.Allies, w.Map, from, to, way, sort, men, arms, zone, bridge, water, w.Entered.Count, w.Targets.Count, w.Ashore.Sum(l => l.Battalions), w.Divisions.Count, division, port, said);
     }
 
     private static void Page(CampaignCosts.CostView v, object sim, object state, string side, Action changed)
@@ -95,6 +96,8 @@ internal static class GroundPage
                 Do("Call them back", "right arrow: they turn round and go home", () => { t.Change(() => sim.Recall(m, at)); return Head(sim, m) + ": called back."; });
         }
 
+        Divisions(t, rank, Section, Item, Pick, Do, detail);
+
         Section("SEND TROOPS");
         int most = GroundWar.BattalionsFor(rank), mine = ours.Count(m => m.Own);
         if (bases.Count == 0) detail(CostLineKind.Time, "No base of ours is in the reach of your command.");
@@ -111,6 +114,7 @@ internal static class GroundPage
                 else said = can.Count == 0 ? "No base in the reach of your command has troops ready." : "No base in the reach of your command can send troops to " + wanted.Name + ".";
                 chosen = wanted; wanted = null;
             }
+            if (from == null) Home(t, side, at, bases);
             bool air = way == GroundWar.Drop || way == GroundWar.Lift;
             // Nobody in reach by road from here: the page opens on the air drop.
             if (from == null && way == GroundWar.Road && !bases.Any(b => t.EnemyKm(b, side) < Reach(way)) && bases.Any(b => GroundSim.Transports(b) && t.EnemyKm(b, side) < sim.Flyers(b, side).Km)) { way = GroundWar.Drop; air = true; }
@@ -138,8 +142,8 @@ internal static class GroundPage
                 if (!goals.Any(g => g.Place.Id == to)) to = goals[0].Place.Id;
                 var (goal, _, far) = goals.First(g => g.Place.Id == to);
                 Pick("To", goal.Name + ", " + goal.What + ", " + far + (sim.Holder(goal) == side ? ", ours" : sim.Neutral(goal) ? ", " + GroundSim.Country(goal) + ", not in the war" : ""), step => to = Step(goals.Select(g => g.Place.Id).ToList(), to, step));
-                men = Math.Max(1, Math.Min(most, men));
-                Pick("How many", GroundWar.Count(men) + (most == 1 ? ", the most at your rank" : " of at most " + most), step => men = (men - 1 + step + most) % most + 1);
+                most = sim.Most(start, rank); men = Math.Max(1, Math.Min(most, men));
+                Pick("How many", GroundWar.Count(men) + (most == 1 ? ", the most at your rank" : " of at most " + most + (most > GroundWar.BattalionsFor(rank) ? ", a division's" : "")), step => men = (men - 1 + step + most) % most + 1);
                 if (way == GroundWar.Road || way == GroundWar.Rail) Pick("With", GroundWar.ArmsWords[arms], step => arms = 1 - arms); else if (arms != 0) arms = 0;
                 if (way == GroundWar.Drop) Pick("Drop them", GroundWar.DropWords[zone], step => zone = (zone + step + 3) % 3);
                 var o = Ask(sim, start, goal, side, at);
@@ -221,6 +225,42 @@ internal static class GroundPage
         if (war.Ended.Count > 0) { Section("WHAT HAS HAPPENED"); foreach (string line in war.Ended) Item(line); }
     }
 
+    // The page opens where a division has landed, or else on his own base or the airfield beside it: by road, or dropped
+    // from the air where no road goes to the enemy.
+    private static void Home(WorldGround.Theatre t, string side, DateTime at, List<Place> bases)
+    {
+        var his = bases.Where(t.His).ToList(); if (his.Count > 3) his.Clear(); else if (his.Count == 0) his = bases.Take(1).ToList(); // a theatre commander's are all of them; a captain's is the one his ships are at
+        var home = bases.Where(b => t.Sim.Ready(b, at) >= 1 && (t.Sim.OfDivisions(b) >= 1 || his.Any(h => h.Km(b) <= GroundWar.PortKm))).OrderByDescending(b => t.Sim.OfDivisions(b) >= 1).ThenBy(b => bases.IndexOf(b)).Take(8).ToList();
+        foreach (string w in new[] { GroundWar.Road, GroundWar.Drop })
+            foreach (var b in home.Where(b => w == GroundWar.Road || GroundSim.Transports(b)))
+            {
+                way = w; if (Goals(t, b, side, at).Count > 0) { from = b.Id; to = null; return; }
+            }
+        way = GroundWar.Road;
+    }
+
+    // The divisions he has ordered, and where each of them goes.
+    private static void Divisions(WorldGround.Theatre t, int rank, Action<string> section, Action<string> item, Action<string, string, Action<int>> pick, Action<string, string, Func<string>> order, Action<CostLineKind, string> detail)
+    {
+        var all = WorldDivisions.Of(t); var ashore = t.War.Ashore.Where(l => l.Side == t.Player && l.Battalions >= 0.5).ToList(); if (all.Count == 0 && ashore.Count == 0) return;
+        section("YOUR DIVISIONS");
+        foreach (var d in all.Take(MostDivisions)) item(Cap(d.Name) + " | " + d.Where);
+        foreach (var l in ashore) item("Landed at " + (t.Sim.At(l.Place)?.Name ?? "one of our ports") + " | " + GroundWar.Count(l.Battalions) + " ready for missions | pick it under From" + (WorldDivisions.Airfield(t, l.Place) is Place field && field.Id != l.Place ? ", or " + field.Name : ""));
+        var free = all.Where(d => !d.Fixed).ToList(); if (free.Count == 0) return;
+        var now = free.FirstOrDefault(d => d.Key == division) ?? free[0]; division = now.Key;
+        pick("Division", Cap(now.Name) + (free.Count > 1 ? ", " + (free.IndexOf(now) + 1) + " of " + free.Count : ""), step => { division = Step(free.Select(d => d.Key).ToList(), division, step); port = null; });
+        var goals = WorldDivisions.Goals(t, SpaceWar.ReachNm(rank)).Where(g => g.Id != now.Goal).ToList();
+        if (goals.Count == 0) { detail(CostLineKind.Time, "We hold no other port it could go to."); return; }
+        if (!goals.Any(g => g.Id == port)) port = goals[0].Id;
+        var goal = goals.First(g => g.Id == port);
+        pick("Send it to", goal.Name, step => port = Step(goals.Select(g => g.Id).ToList(), port, step));
+        string means = WorldDivisions.Means(t, now, goal.Id, goal.Front);
+        if (means == null) { detail(CostLineKind.Time, "No way by sea goes there from where it is."); return; }
+        item(means);
+        order("Send it there", "right arrow to give the order", () => { string no = null; t.Change(() => no = WorldDivisions.Send(t, now, goal.Id)); port = null; return no ?? "The " + now.Name + " goes to " + goal.Name + "."; });
+    }
+    private const int MostDivisions = 12;
+
     // The straits and canals near the bases in his reach: who listens there, and where to go to have it.
     private static void Waters(WorldGround.Theatre t, string side, DateTime at, List<Place> bases, Action<string> section, Action<string> item, Action<string, string, Action<int>> pick, Action<string, string, Func<string>> order, Action<CostLineKind, string> detail)
     {
@@ -253,7 +293,7 @@ internal static class GroundPage
         return crossings;
     }
 
-    private static string Ready(GroundSim sim, Place b, DateTime at) { int n = (int)Math.Floor(sim.Ready(b, at)); return n == 0 ? "nobody" : GroundWar.Count(n); }
+    private static string Ready(GroundSim sim, Place b, DateTime at) { int n = (int)Math.Floor(sim.Ready(b, at)); int of = (int)Math.Floor(sim.OfDivisions(b) + 1e-6); return n == 0 ? "nobody" : GroundWar.Count(n) + (of > 0 ? ", " + of + " of a division," : ""); }
     private static string Cap(string s) => char.ToUpperInvariant(s[0]) + s.Substring(1);
     private static double Reach(string way, GroundSim sim = null, Place from = null, string side = null) => // kilometres
          way == GroundWar.Drop || way == GroundWar.Lift ? sim == null ? GroundWar.AirReachKm : sim.Flyers(from, side).Km : way == GroundWar.Rail ? 1500 : 700;

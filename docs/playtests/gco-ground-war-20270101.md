@@ -24,10 +24,13 @@ screen. Any GCO campaign will do, an old save too. Calm is the pace it was made 
 | 17 | Your running campaign, **Supply**, airlift | Sigonella and the other US depots list C-17As and 747-8Fs of Atlas Air, each other nation its own (Japan C-130s and ANA 777s, Greece its C-130H). Order an airlift: the aircraft that take most go first |
 | 18 | F11, **Ground**, **How** "dropped from the air" from a US and from a Greek base | "km by air in C-17As" and "in C-130s", with 4,500 and 3,000 km of reach |
 | 19 | A division that sails after the update | Fast sealift ships and vehicle carriers in its convoy, and no tanker |
+| 20 | F11, **Ground**, **Your divisions**: pick one you have ordered, **Send it to** Souda Bay, **Send it there** | The list says where each is and how long it still takes. Its convoy on the map turns to Souda Bay, and a day or so after it arrives a message says "ready for missions from there" |
+| 21 | F11, **Ground**, **Send troops**, after that | It opens on your own base. Souda Bay and its airfield have the division's six battalions, and **How many** goes up to six |
+| 22 | **Shipyard**, **Requests**: ask for a division | The answer names the division and its front, and never offers a cargo ship or another nation's division in its place. The list shows the division's own flag |
 
 To judge by playing: whether the clock stops too often or too rarely, whether places are too easy or too hard to take,
 whether a place taken is worth the trouble, and whether roads help the map or crowd it.
 
 If something goes wrong: `GroundWar=0` under `[Runtime]` in `plugins/sest_runtime.ini` turns all of it off, or one of
-`GroundPace`, `GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundGates`, `GroundMap`. Every line in the log that
+`GroundPace`, `GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundDivisions`, `GroundGates`, `GroundMap`. Every line in the log that
 has to do with it says "ground", "land war pace" or "battles ashore".

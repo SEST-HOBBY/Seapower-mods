@@ -187,6 +187,7 @@ internal static partial class WorldGround
             return theirs == 0 ? 0 : Math.Max(1, Math.Min(6, 1 + theirs - ours / 2)); // ours keep some of them busy, never all
         }
         public bool Handles(GroundWar.Mission m, Place at) => WorldAttack.Raise(this, m, at);
+        internal HashSet<string> Known;                               // the divisions there were an hour ago (WorldDivisions.cs)
         internal readonly HashSet<int> Raised = new HashSet<int>();   // the missions whose battle was put to the player
         // DCM's record of a place, as a base of whoever holds it now.
         internal object Real(Place p, GroundWar.Mission m)
@@ -266,6 +267,7 @@ internal static partial class WorldGround
             Front();
             Roads(at);
             Sim.Step(at);
+            WorldDivisions.Hour(this);
             if (WantGates) { Listen(at); Silence(at); }
         }
 
@@ -307,6 +309,8 @@ internal static partial class WorldGround
         }
     }
     internal const int FuelPoints = 3;
+    // News that stops a fast-forward as a landing of ours does.
+    internal static void Ours(object message) => stopsAs.Invoke(message, new[] { newsAs[GroundNews.Ours].As, false });
 
     private static readonly ConditionalWeakTable<object, Theatre> theatres = new ConditionalWeakTable<object, Theatre>();
 

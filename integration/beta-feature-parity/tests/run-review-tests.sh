@@ -335,7 +335,11 @@ run ground-war-rules mono "$out/GroundWarTests.exe" "$ground" "$gco/dynamic_camp
 for side in blue red; do
     run "ground-war-$side" mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
         "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" "$side"
+    run "ground-war-divisions-$side" mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+        "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" "$side" divisions
 done
+run ground-war-captain mono "$out/GroundWarDcmTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
+    "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$out/MNO.GroundWar.dll" blue captain
 for side in blue red; do
     run "land-war-$side" mono "$out/LandWarTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
         "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$side"

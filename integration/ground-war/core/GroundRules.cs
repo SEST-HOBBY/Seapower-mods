@@ -48,6 +48,7 @@ internal sealed class GroundWar
         internal int Link = -1, Passed = -1; internal double Along; // where they are on the network, and the broken bridge they have been got over
         internal string Why = "";                              // what they stand for
         internal bool Seen, Own;                               // the other side has seen them; the player gave the order
+        internal double Of;                                    // how many of them belong to a division that was sent here (Landed)
     }
 
     internal sealed class Held
@@ -56,7 +57,23 @@ internal sealed class GroundWar
         internal double Supply = 1, Troops = 1, Share = 1;     // Share: what reaches it now, of what it needs
         internal DateTime Since, At;
         internal bool Told;                                    // that it runs short
+        internal double Of;                                    // how many of Troops belong to a division
     }
+
+    // A division the player asked for, and where he wants it. Order: while it musters, the order it comes of. To: null
+    // or empty while it goes where it was meant to go.
+    internal sealed class Bound
+    {
+        internal int Order; internal string Division = "", Name = "", Nation = "", To = ""; internal DateTime Since;
+        internal bool There; // it has landed where he sent it, at the front of the land war
+    }
+    // What is left of divisions that have landed at a base of ours outside the land war: battalions to be sent from there.
+    internal sealed class Landed { internal string Place, Side; internal double Battalions; }
+    internal readonly List<Bound> Divisions = new List<Bound>();
+    internal readonly List<Landed> Ashore = new List<Landed>();
+    internal int Asked; // the newest order for a division that has been noted
+    internal const int OfDivision = 6, OfBrigade = 3; // battalions of a division at full strength that can go out on missions
+    internal const double PortKm = 20;                // they use the airfields and ports so near to the one they landed at
 
     internal sealed class Hit { internal DateTime At, Until; internal string By; internal bool Rail; }
 
@@ -88,7 +105,7 @@ internal sealed class GroundWar
         if (!Away.TryGetValue(place, out var gone)) return pool;
         return Math.Max(0, pool - Math.Max(0, gone.Key - Math.Max(0, (now - gone.Value).TotalDays) / RefillDays));
     }
-    internal void Take(string place, int pool, int battalions, DateTime now) => Away[place] = new KeyValuePair<double, DateTime>(pool - Ready(place, pool, now) + battalions, now);
+    internal void Take(string place, int pool, double battalions, DateTime now) => Away[place] = new KeyValuePair<double, DateTime>(pool - Ready(place, pool, now) + battalions, now);
     internal void GiveBack(string place, int pool, double battalions, DateTime now) { double gone = pool - Ready(place, pool, now) - battalions; if (gone <= 0.01) Away.Remove(place); else Away[place] = new KeyValuePair<double, DateTime>(gone, now); }
 
     // A garrison that beat off an attack has its losses made good from the country within so many days.
@@ -239,13 +256,15 @@ internal sealed class GroundWar
         ["format"] = Format, ["set"] = Numbers(Enemy, Allies, Map, Ask), ["tally"] = Numbers(Made, Won, Lost, Opened, Fallen), ["next"] = new List<object> { T(NextEnemy), T(NextAllies), T(Ticked) }, ["ended"] = Ended.Cast<object>().ToList(), ["founded"] = Founded.OrderBy(x => x, StringComparer.Ordinal).Cast<object>().ToList(),
         ["missions"] = Missions.Select(m => (object)new Dictionary<string, object>
         {
-            ["n"] = Numbers(m.Id, m.Battalions, m.Arms, m.Zone, m.Turned, (int)m.Phase, m.Link, m.Passed, m.Seen ? 1 : 0, m.Own ? 1 : 0), ["at"] = Numbers(m.Strength, m.Lat, m.Lon, m.KmDone, m.KmLeft, m.HoursLeft, m.Driven, m.Wait, m.Along, m.Supply),
+            ["n"] = Numbers(m.Id, m.Battalions, m.Arms, m.Zone, m.Turned, (int)m.Phase, m.Link, m.Passed, m.Seen ? 1 : 0, m.Own ? 1 : 0), ["at"] = Numbers(m.Strength, m.Lat, m.Lon, m.KmDone, m.KmLeft, m.HoursLeft, m.Driven, m.Wait, m.Along, m.Supply, m.Of),
             ["words"] = new List<object> { m.Side, m.Nation ?? "", m.From, m.To, m.Way, m.Why, m.Via }, ["when"] = new List<object> { T(m.Begun), T(m.Leaves), T(m.At) }
         }).ToList(),
-        ["places"] = Places.Select(h => (object)new Dictionary<string, object> { ["words"] = new List<object> { h.Place, h.Side, h.From, h.How }, ["n"] = Numbers(h.Supply, h.Troops, h.Share, h.Told ? 1 : 0), ["when"] = new List<object> { T(h.Since), T(h.At) } }).ToList(),
+        ["places"] = Places.Select(h => (object)new Dictionary<string, object> { ["words"] = new List<object> { h.Place, h.Side, h.From, h.How }, ["n"] = Numbers(h.Supply, h.Troops, h.Share, h.Told ? 1 : 0, h.Of), ["when"] = new List<object> { T(h.Since), T(h.At) } }).ToList(),
         ["down"] = Down.Select(d => (object)new Dictionary<string, object> { ["n"] = Numbers(d.Key, d.Value.Rail ? 1 : 0), ["words"] = new List<object> { d.Value.By ?? "", T(d.Value.At), T(d.Value.Until) } }).ToList(),
         ["targets"] = Targets.Select(t => (object)new Dictionary<string, object> { ["n"] = Numbers(t.Key), ["words"] = new List<object> { t.Value } }).ToList(), ["edition"] = Edition,
         ["entered"] = Entered.ToDictionary(e => e.Key, e => (object)e.Value), ["sent"] = Sent.ToDictionary(a => a.Key, a => (object)T(a.Value)), ["worn"] = Worn.ToDictionary(w => w.Key, w => (object)new List<object> { Math.Round(w.Value.Key, 4), T(w.Value.Value) }), ["lent"] = Lent.OrderBy(l => l.Key, StringComparer.Ordinal).Select(l => (object)(l.Key + "=" + l.Value)).ToList(),
+        ["bound"] = Divisions.Select(b => (object)new Dictionary<string, object> { ["n"] = Numbers(b.Order, b.There ? 1 : 0), ["words"] = new List<object> { b.Division, b.Name, b.Nation, b.To, T(b.Since) } }).ToList(),
+        ["asked"] = Numbers(Asked), ["ashore"] = Ashore.Select(l => (object)new Dictionary<string, object> { ["n"] = Numbers(l.Battalions), ["words"] = new List<object> { l.Place, l.Side } }).ToList(),
         ["away"] = Away.ToDictionary(a => a.Key, a => (object)new List<object> { Math.Round(a.Value.Key, 3), T(a.Value.Value) })
     };
 
@@ -261,13 +280,13 @@ internal sealed class GroundWar
             g.Missions.Add(new Mission
             {
                 Id = (int)n[0], Battalions = (int)n[1], Arms = (int)n[2], Zone = (int)n[3], Turned = (int)n[4], Phase = (Phase)(int)n[5], Link = (int)n[6], Passed = (int)n[7], Seen = n[8] == 1, Own = n[9] == 1,
-                Strength = a[0], Lat = a[1], Lon = a[2], KmDone = a[3], KmLeft = a[4], HoursLeft = a[5], Driven = a[6], Wait = a[7], Along = a[8], Supply = a[9], Side = w[0], Nation = w[1], From = w[2], To = w[3], Way = w[4], Why = w[5], Via = w[6], Begun = t[0], Leaves = t[1], At = t[2]
+                Strength = a[0], Lat = a[1], Lon = a[2], KmDone = a[3], KmLeft = a[4], HoursLeft = a[5], Driven = a[6], Wait = a[7], Along = a[8], Supply = a[9], Of = a.Length > 10 ? a[10] : 0, Side = w[0], Nation = w[1], From = w[2], To = w[3], Way = w[4], Why = w[5], Via = w[6], Begun = t[0], Leaves = t[1], At = t[2]
             });
         }
         foreach (Dictionary<string, object> k in (List<object>)kept["places"])
         {
             double[] n = Numbers(k, "n"); string[] w = Words(k, "words"); var t = ((List<object>)k["when"]).Select(T).ToArray();
-            g.Places.Add(new Held { Place = w[0], Side = w[1], From = w[2], How = w[3], Supply = n[0], Troops = n[1], Share = n[2], Told = n[3] == 1, Since = t[0], At = t[1] });
+            g.Places.Add(new Held { Place = w[0], Side = w[1], From = w[2], How = w[3], Supply = n[0], Troops = n[1], Share = n[2], Told = n[3] == 1, Of = n.Length > 4 ? n[4] : 0, Since = t[0], At = t[1] });
         }
         foreach (Dictionary<string, object> k in (List<object>)kept["down"]) { double[] n = Numbers(k, "n"); string[] w = Words(k, "words"); g.Down[(int)n[0]] = new Hit { Rail = n[1] == 1, By = w[0], At = T((object)w[1]), Until = T((object)w[2]) }; }
         if (kept.TryGetValue("targets", out object targets)) foreach (Dictionary<string, object> k in (List<object>)targets) g.Targets.Add(new KeyValuePair<int, string>((int)Numbers(k, "n")[0], Words(k, "words")[0]));
@@ -275,6 +294,9 @@ internal sealed class GroundWar
         if (kept.TryGetValue("entered", out object entered)) foreach (var e in (Dictionary<string, object>)entered) g.Entered[e.Key] = (string)e.Value;
         if (kept.TryGetValue("sent", out object sent)) foreach (var p in (Dictionary<string, object>)sent) g.Sent[p.Key] = T(p.Value);
         if (kept.TryGetValue("worn", out object worn)) foreach (var p in (Dictionary<string, object>)worn) { var v = (List<object>)p.Value; g.Worn[p.Key] = new KeyValuePair<double, DateTime>(Convert.ToDouble(v[0], CultureInfo.InvariantCulture), T(v[1])); }
+        if (kept.TryGetValue("bound", out object bound)) foreach (Dictionary<string, object> k in (List<object>)bound) { double[] n = Numbers(k, "n"); string[] w = Words(k, "words"); g.Divisions.Add(new Bound { Order = (int)n[0], There = n[1] == 1, Division = w[0], Name = w[1], Nation = w[2], To = w[3], Since = T((object)w[4]) }); }
+        if (kept.ContainsKey("asked")) g.Asked = (int)Numbers(kept, "asked")[0];
+        if (kept.TryGetValue("ashore", out object ashore)) foreach (Dictionary<string, object> k in (List<object>)ashore) { string[] w = Words(k, "words"); g.Ashore.Add(new Landed { Place = w[0], Side = w[1], Battalions = Numbers(k, "n")[0] }); }
         if (kept.ContainsKey("lent")) foreach (string l in Words(kept, "lent")) g.Lent[l.Split('=')[0]] = l.Split('=')[1];
         foreach (var p in (Dictionary<string, object>)kept["away"]) { var v = (List<object>)p.Value; g.Away[p.Key] = new KeyValuePair<double, DateTime>(Convert.ToDouble(v[0], CultureInfo.InvariantCulture), T(v[1])); }
         return g;

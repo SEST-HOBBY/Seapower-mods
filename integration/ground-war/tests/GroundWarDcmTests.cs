@@ -15,7 +15,11 @@ using System.Runtime.Remoting.Proxies;
 // map is made up (deep water, and land around the places fought for) and
 // the unit list a stand-in. The rules
 // themselves are tested without the game in GroundWarTests.cs.
-// Usage: GroundWarDcmTests <flat refs> <SEST.RuntimeFixes.dll> <DynamicCampaignMod.dll> <campaign.json> <MNO.GroundWar.dll> [side]
+// With "divisions" behind the side: only where the player sends the divisions
+// he has ordered (WorldDivisions.cs), from the order to the battalions ashore.
+// With "captain" (Blue): a Career at Souda Bay, where the page opens and which
+// divisions are the captain's.
+// Usage: GroundWarDcmTests <flat refs> <SEST.RuntimeFixes.dll> <DynamicCampaignMod.dll> <campaign.json> <MNO.GroundWar.dll> [side [divisions | captain]]
 static class GroundWarDcmTests
 {
     const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic;
@@ -96,11 +100,17 @@ static class GroundWarDcmTests
         sim = T("Core.Sim.CampaignSim").GetConstructors(All).First(c => c.GetParameters().Length == 3).Invoke(new[] { state, nav, units });
         T("Game.Session.CampaignSession").GetProperty("Sim", All).SetValue(null, sim, null);
     }
-    static void Begin()
+    static void Begin(string career = null)
     {
         object options = New(T("Core.State.StartOptions"));
         Set(options, "PlayerSideId", side); Set(options, "GroupSeed", 7); Set(options, "NewRules", true);
-        Set(options, "Mode", Enum.Parse(T("Core.State.CampaignMode"), "TheatreCommander"));
+        Set(options, "Mode", Enum.Parse(T("Core.State.CampaignMode"), career == null ? "TheatreCommander" : "Career"));
+        if (career != null)
+        {
+            object start = Each(Get(definition, "careerStarts"), "starts").Single(x => (string)Get(x, "id") == career); string nation = ((List<string>)Get(start, "nations"))[0];
+            Set(options, "CareerStartId", career); Set(options, "CareerNation", nation);
+            Set(options, "CareerPick", T("Core.Sim.CareerStarts").GetMethod("DefaultPick", All).Invoke(null, new[] { definition, units, start, nation, null }));
+        }
         Open(On(T("Core.Sim.StateFactory"), null, "Create", definition, units, options));
         Check(On(T("Core.Sim.GameStart"), null, "Apply", sim, options) == null, "the campaign starts");
         Call(sim, "Open");
@@ -129,11 +139,13 @@ static class GroundWarDcmTests
     // On until the hour, or until a battle for a place waits for the player.
     static object Advance(double hours)
     {
+        int still = 0;
         for (var end = Now.AddHours(hours); Now < end;)
         {
-            Call(sim, "Advance", Now.AddMinutes(30));
+            var was = Now; Call(sim, "Advance", Now.AddMinutes(30));
             if (Get(state, "PendingMerge") != null) Set(state, "PendingMerge", null);
             object e = Get(state, "PendingEngagement");
+            Check(e != null || Now > was || ++still < 5, "the clock stands still: " + string.Join(", ", state.GetType().GetFields(All).Where(f => f.Name.StartsWith("Pending") && f.GetValue(state) != null).Select(f => f.Name)));
             if (e == null) continue;
             if (Get(e, "Landing") is object landing && (int)Get(landing, "TaskForceId") <= -500000) return e;
             Set(state, "PendingEngagement", null);
@@ -193,6 +205,132 @@ static class GroundWarDcmTests
     }
     static object MissionOf(object contact) => Missions.Single(m => -500000 - (int)Get(m, "Id") == (int)Get(Get(contact, "Landing"), "TaskForceId"));
 
+    // ---- Divisions -----------------------------------------------------------------
+
+    static object Fronts => Get(state, "Fronts");
+    static List<object> Bounds => Each(War, "Divisions");
+    static object Voyage(string id) => Each(Fronts, "Voyages").LastOrDefault(v => (string)Get(Get(v, "Division"), "Id") == id);
+    static string Owner(string id) => (string)Call(state, "OwnerOf", id);
+    static List<(string Id, string Name, bool Front)> Goals() => (List<(string, string, bool)>)On(G("WorldDivisions"), null, "Goals", Theatre, 99999.0);
+    static object Made(string id, string nation)
+    {
+        object d = New(T("Core.State.DivisionState")), like = Each(Fronts, "Divisions").First(x => (string)Get(x, "SideId") == side && !(bool)Get(x, "Territorial"));
+        foreach (string f in new[] { "Type", "Organisation", "SideId" }) Set(d, f, Get(like, f));
+        Set(d, "Id", id); Set(d, "Name", id + " Division"); Set(d, "Nation", nation); Set(d, "Strength", 100.0);
+        return d;
+    }
+    static object Sail(object division, string from, string to, double hours)
+    {
+        object v = New(T("Core.State.DivisionVoyage"));
+        Set(v, "Division", division); Set(v, "FromBaseId", from); Set(v, "ToBaseId", to); Set(v, "SailAfter", Now.AddHours(hours));
+        ((IList)Get(Fronts, "Voyages")).Add(v);
+        return v;
+    }
+    static void Choose(string label, string what)
+    {
+        for (int i = 0; i < 200; i++) { var row = Page().First(r => r.Key.StartsWith(" > " + label)); if (row.Key.Contains(what)) return; row.Value(1); }
+        Check(false, label + " never shows " + what);
+    }
+    static void Timed(string what) { var t = System.Diagnostics.Stopwatch.StartNew(); Page(); long one = t.ElapsedMilliseconds; Page(); Console.WriteLine("  the page " + what + ": " + one + " ms, again " + (t.ElapsedMilliseconds - one) + " ms"); }
+    static string Lines() => string.Join("\n", Page().Select(r => r.Key).SkipWhile(r => !r.Contains("YOUR DIVISIONS")).TakeWhile(r => !r.Contains("SEND TROOPS")));
+    static object Group(object v) => Each(state, "TaskForces").FirstOrDefault(f => (int)Get(f, "Id") == (int)Get(v, "GroupId"));
+    // The convoy as if it had all but got there.
+    static void Near(object v) { object b = Call(state, "Base", Get(v, "ToBaseId")), at = Call(state, "Position", b); Set(Group(v), "Position", Activator.CreateInstance(at.GetType(), (double)Get(at, "Lat") - 0.05, (double)Get(at, "Lon") - 0.05)); }
+
+    // An hour here is a second or two: what loads or unloads is done with it now. Until it has sailed, or is ashore.
+    static void Soon(object v)
+    {
+        string id = (string)Get(Get(v, "Division"), "Id"); int group = (int)Get(v, "GroupId");
+        for (int i = 0; i < 12 && Voyage(id) is object now && (int)Get(now, "GroupId") == group; i++) { if ((DateTime)Get(now, "SailAfter") > Now) Set(now, "SailAfter", Now); Advance(1); }
+    }
+
+    static void Divisions()
+    {
+        Check(!Page().Any(r => r.Key.Contains("YOUR DIVISIONS")), "no division, no list:\n" + Lines());
+        Timed("without divisions");
+        var goals = Goals(); var fronts = goals.Where(g => g.Front).ToList();
+        Check(fronts.Count > 1 && goals.Count(g => !g.Front) > 3 && goals.All(g => Owner(g.Id) == side), goals.Count + " ports to choose from");
+        Check(fronts.All(g => g.Name.Contains(", ")), "a port of the land war says which front: " + string.Join("; ", fronts.Select(g => g.Name)));
+        Console.WriteLine("  " + string.Join("; ", goals.Select(g => g.Name)));
+        string front = fronts[0].Id, souda = side == "blue" ? "med_souda_bay_nsa" : goals.First(g => !g.Front && On(G("WorldDivisions"), null, "Airfield", Theatre, g.Id) != null).Id, soudaName = goals.First(g => g.Id == souda).Name, home = goals.Last(g => !g.Front && g.Id != souda).Id;
+        object nation = Get(Call(state, "Base", home), "nation");
+
+        // It musters: the wish is kept, also in a saved game, and followed when it is there.
+        object order = New(T("Core.State.BuildOrder"));
+        foreach (var (f, x) in new (string, object)[] { ("Id", 900001), ("SideId", side), ("UnitIni", "Test armored division \u2192 Baltic (Somewhere)"), ("Nation", nation), ("Started", Now), ("Days", 5.0), ("BaseId", home), ("YardId", home), ("Requested", true) }) Set(order, f, x);
+        ((IList)Get(state, "BuildOrders")).Add(order);
+        Advance(1);
+        Check(Bounds.Count == 1 && (int)Get(Bounds[0], "Order") == 900001, Bounds.Count + " divisions noted"); Has("musters, ready in 5 days, then to the Baltic front (Somewhere)");
+        Timed("with a division");
+        Choose("Send it to", soudaName); Has("It stays there as six battalions"); Press("Send it there");
+        Check((string)Get(Bounds[0], "To") == souda, "the page keeps where it should go"); Has("then to " + soudaName);
+        Reload(); Check(Bounds.Count == 1 && (string)Get(Bounds[0], "To") == souda, "and so does a saved game");
+        ((IList)Get(state, "BuildOrders")).Clear();
+        object v = Sail(Made("MNO-1", (string)nation), home, front, 20);
+        Advance(1); v = Voyage("MNO-1");
+        Check((string)Get(Bounds.Single(), "Division") == "MNO-1", "the new division is the one that was ordered");
+        Check((string)Get(v, "ToBaseId") == souda && (int)Get(v, "GroupId") == 0, "it waits for its ships to where it was sent: " + Get(v, "ToBaseId")); Has("loads at ");
+
+        // While it loads, and at sea: somewhere else, and back again.
+        Choose("Send it to", fronts[1].Name); Press("Send it there"); Check((string)Get(v, "ToBaseId") == fronts[1].Id, "another port while it loads");
+        Choose("Send it to", soudaName); Has("nm by sea"); Has("ready for missions from there, by air from "); Press("Send it there"); Check((string)Get(v, "ToBaseId") == souda, "and back");
+        Soon(v);
+        Check(Group(v) != null && Lines().Contains("at sea for " + soudaName), "it sails: " + Lines()); Console.WriteLine(Lines());
+        Choose("Send it to", fronts[1].Name); Press("Send it there");
+        Check((string)Get(v, "ToBaseId") == fronts[1].Id && (string)Get(Get(Group(v), "Convoy"), "ToBaseId") == fronts[1].Id, "the ships turn to another port");
+        Advance(1); Check((string)Get(v, "ToBaseId") == fronts[1].Id, "and keep to it");
+        Choose("Send it to", soudaName); Press("Send it there"); Advance(1);
+        Check((string)Get(Get(Group(v), "Convoy"), "ToBaseId") == souda && Get(Get(Group(v), "Convoy"), "Phase").ToString() == "Outbound", "and back at sea");
+
+        // Ashore outside the land war: battalions for missions from there.
+        Near(v); Reload(); v = Voyage("MNO-1"); Soon(v);
+        Check(Voyage("MNO-1") == null && Bounds.Count == 0, "it is ashore");
+        object landed = Each(War, "Ashore").Single(); double n = (double)Get(landed, "Battalions");
+        Check((string)Get(landed, "Place") == souda && n > 4 && n <= 6, n + " battalions at " + Get(landed, "Place"));
+        var told = ((IList)Get(state, "Messages")).Cast<object>().Concat(Each(state, "Feed")).Select(m => (string)Get(m, "Text")).ToList();
+        Check(told.Any(x => x.Contains("MNO-1 Division is ashore at")) && !told.Any(x => x.Contains("struck off")), "the player hears of it: " + string.Join("; ", told.Where(x => x.Contains("MNO-1"))));
+        Reload(); Check(Each(War, "Ashore").Count == 1, "they are there after loading"); Has("Landed at " + soudaName);
+        object port = Call(Sim, "At", souda);
+        Check((double)Call(Sim, "OfDivisions", port) >= 4 && (int)Call(Sim, "Most", port, 0) >= 4, "they go as one force, whatever his rank");
+        G("GroundPage").GetField("from", All).SetValue(null, null); var shown = Page().Select(r => r.Key).SkipWhile(r => !r.Contains("SEND TROOPS")).Take(12).ToList(); Console.WriteLine(string.Join("\n", shown));
+        Check(shown.Any(r => r.Contains("From: ") && r.Contains(" of a division, ready")), "the page opens where the division is");
+
+        // Ashore in the land war: to the nearest port there and by sea to where he wants it. To a front: it stays a division.
+        object cell = Get(Get(Get(sim, "Fronts"), "Map"), "Cells"); string quay = (string)Get(((IList)cell)[(int)Call(Get(sim, "Fronts"), "PortCellOf", front)], "Id");
+        object second = Made("MNO-2", (string)nation); Set(second, "CellId", quay); ((IList)Get(Fronts, "Divisions")).Add(second);
+        object bound = New(G("GroundWar+Bound")); foreach (var (f, x) in new[] { ("Division", "MNO-2"), ("Name", "MNO-2"), ("Nation", (string)nation) }) Set(bound, f, x);
+        ((IList)Get(War, "Divisions")).Add(bound);
+        Has("ashore, in the land war"); Choose("Send it to", fronts[1].Name); Press("Send it there");
+        v = Voyage("MNO-2"); Check(v != null && (string)Get(v, "ToBaseId") == fronts[1].Id && !Each(Fronts, "Divisions").Contains(second), "it goes aboard: " + Lines());
+        Soon(v); Near(v); Soon(v);
+        Check(Each(Fronts, "Divisions").Any(d => (string)Get(d, "Id") == "MNO-2"), "it lands at the other front and stays a division");
+        Advance(1); Check((bool)Get(Bounds.Single(), "There") && (string)Get(Bounds.Single(), "To") == "", "and is where he wanted it"); Has("ashore where you sent it");
+
+        // A port that is lost: the front it was meant for.
+        object third = Made("MNO-3", (string)nation); v = Sail(third, home, front, 100); Has("MNO-3 Division | loads at "); // a theatre commander has those nobody asked him about
+        bound = New(G("GroundWar+Bound")); foreach (var (f, x) in new[] { ("Division", "MNO-3"), ("Name", "MNO-3"), ("Nation", (string)nation), ("To", souda) }) Set(bound, f, x);
+        ((IList)Get(War, "Divisions")).Add(bound); Call(state, "SetOwner", souda, foe); Advance(1);
+        Check((string)Get(Bounds.Last(), "To") == "" && (string)Get(v, "ToBaseId") == front, "a lost port is no goal any more"); Check(Each(War, "Ashore").Count == 0, "and who was there is lost with it");
+        foreach (string x in new[] { "WorldPace", "WorldGround", "WorldDivisions" }) Check((bool)G(x).GetProperty("Running", All).GetValue(null, null), x + " still runs");
+    }
+
+    // The divisions a captain asked for before the update are found by his requests' records; the others are not his.
+    static void Captain()
+    {
+        var page = Page().Select(r => r.Key).ToList(); int at = page.FindIndex(r => r.Contains("SEND TROOPS")); Console.WriteLine(string.Join("\n", page.Skip(at).Take(12)));
+        Check(page.Any(r => r.Contains("From: Naval Support Activity Souda Bay")) && page.Any(r => r.Contains("dropped from the air")) && page.Any(r => r.StartsWith(" > Order")), "the page opens on his own base, with somewhere to go");
+        string front = Goals().First(g => g.Front).Id, home = Goals().First(g => !g.Front && g.Id != "med_souda_bay_nsa").Id;
+        object old = New(T("Core.State.RequestRecord"));
+        foreach (var (f, x) in new (string, object)[] { ("OrderId", 5), ("At", Now.AddDays(-6)), ("Name", "Finnish armored division \u2192 Baltic (Vilnius 2)"), ("Nation", "Finland") }) Set(old, f, x);
+        ((IList)Get(Get(state, "CareerProgress"), "Requests")).Add(old);
+        Sail(Made("MNO-1", "Finland"), home, front, 50); Sail(Made("MNO-2", "Sweden"), home, front, 50);
+        On(G("WorldDivisions"), null, "Hour", Theatre); // the hour itself takes a minute with the stand-in unit list
+        Check((string)Get(Bounds.Single(), "Division") == "MNO-1", "the division he asked for is his, the other is not"); Check(!Lines().Contains("MNO-2"), Lines());
+        Check(Goals()[0].Id == "med_souda_bay_nsa", "his own base comes first: " + Goals()[0].Name);
+        Choose("Send it to", "Souda Bay"); Press("Send it there"); Console.WriteLine(Lines());
+        Check((string)Get(Voyage("MNO-1"), "ToBaseId") == "med_souda_bay_nsa" && (string)Get(Voyage("MNO-2"), "ToBaseId") == front, "and goes where he sends it");
+    }
+
     static void Main(string[] args)
     {
         string refs = Path.GetFullPath(args[0]);
@@ -211,14 +349,15 @@ static class GroundWarDcmTests
         nav = T("Core.Geo.NavGrid").GetConstructors(All).First(c => c.GetParameters().Length == 2).Invoke(new[] { map, bounds });
         units = new Units().GetTransparentProxy();
         foreach (string n in new[] { "WorldScore", "WorldLandWar", "WorldSkip", "WorldWeek" }) On(R(n), null, "Install", dcm);
-        foreach (string n in new[] { "WorldPace", "WorldGround", "WorldBattalions", "WorldAttack" }) On(G(n), null, "Install", dcm);
+        foreach (string n in new[] { "WorldPace", "WorldGround", "WorldBattalions", "WorldAttack", "WorldDivisions" }) On(G(n), null, "Install", dcm);
         G("WorldBattalions").GetField("Missing", All).SetValue(null, new Func<string[], List<string>>(u => new List<string>())); // the unit list is a stand-in
 
-        Begin();
+        Begin(args.Length > 6 && args[6] == "captain" ? "gco_us_navbase_souda" : null);
         int bases = Each(definition, "bases").Count;
         Advance(1);
         Check(Each(Sim, "Places").Count > 4000, Each(Sim, "Places").Count + " places to take");
         Set(War, "Enemy", 0); Set(War, "Allies", 0); // only the orders given here
+        if (args.Length > 6) { if (args[6] == "captain") Captain(); else Divisions(); Console.WriteLine("GroundWarDcmTests " + side + " " + args[6] + ": " + checks + " checks passed"); return; }
 
         // The page, and an order from it that is called back.
         foreach (string head in new[] { "SEND TROOPS", "STRAITS", "BRIDGES", "Battles for a place are fought by" }) Has(head);
@@ -319,7 +458,7 @@ static class GroundWarDcmTests
         Press("Make it a target");
         Check(Each(War, "Targets").Count == 1, Each(War, "Targets").Count + " bridges are targets");
         Advance(1);
-        foreach (string n in new[] { "WorldPace", "WorldGround", "WorldBattalions", "WorldAttack" }) Check((bool)G(n).GetProperty("Running", All).GetValue(null, null), n + " still runs");
+        foreach (string n in new[] { "WorldPace", "WorldGround", "WorldBattalions", "WorldAttack", "WorldDivisions" }) Check((bool)G(n).GetProperty("Running", All).GetValue(null, null), n + " still runs");
         Console.WriteLine("GroundWarDcmTests " + side + ": " + checks + " checks passed");
     }
 }

@@ -19,6 +19,7 @@ namespace Mno.Ground;
 //   GroundMap=0          no roads on the campaign's globe
 //   GroundGates=0        straits, canals and satellite stations give their holder nothing
 //   GroundBattles=0      the commanders settle every battle for a place
+//   GroundDivisions=0    a division goes where it was bought for, and nowhere else
 [ACPlugin("io.github.sest-hobby.ground-war", "MNO Ground War", Plugin.Version, null, new[] { "io.github.sest-hobby.runtime-fixes" })]
 public sealed class Plugin : IAnchorChainMod
 {
@@ -45,6 +46,7 @@ public sealed class Plugin : IAnchorChainMod
             WorldGround.WantGates = Wanted("GroundGates");
             WorldGround.Start(game);
             if (Wanted("GroundBattles")) WorldAttack.Start(game);
+            if (Wanted("GroundDivisions")) WorldDivisions.Start(game);
             GroundPage.Add();
             if (Wanted("GroundMap")) Map(game);
         }
