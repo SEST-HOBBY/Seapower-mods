@@ -66,10 +66,10 @@ SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.28/build-receipt.
 
 | File | SHA-256 |
 |---|---|
-| `plugins/SEST.RuntimeFixes.dll` | `442b722de9883d5c6df70a994d4b6e4a0dccb68c6ce1fe703c9b1c2cdceaea09` |
-| `plugins/SEST.ContactsFix.dll` | `8a6c6ee6ecc1c7915ac3386f640139dec0806e343242f1e2de61157a723f2138` |
-| `plugins/SEST.IdentifyDataPaths.dll` | `48b0bff804a98dc0f17646f09b728c2502fff97fa9cd9fdac0dad12bf6731494` |
-| `plugins/MNO.GroundWar.dll` | `cc476f35b250f22cc1e17ee01a9c91dc63d08f2fd40c8a2b759ec969d9b4de32` |
+| `plugins/SEST.RuntimeFixes.dll` | `00677c74b2c6842859b65e8ebffe2c67d754980afa29584d605190d0643d1ae4` |
+| `plugins/SEST.ContactsFix.dll` | `08b802f5825a5d1dce07210ed4bf98c778272854fbffd678264b45807d7f03a5` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `4f438bd84f98bcca452f26d488a8c3bc82ac9cd22f55655dd237befe8c55fc69` |
+| `plugins/MNO.GroundWar.dll` | `5e5f7773d5bc6560d2b5ca5746e2c0d44f5f1cf61530eb15a2eed7546d9aa1c7` |
 
 ### MNO 1.2.27 (published 2 January 2027)
 
