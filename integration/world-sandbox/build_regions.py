@@ -150,6 +150,24 @@ def world(original, cfg, resolves=None):
     return new
 
 
+# Notes the register's own rows carry in a name ("unnamed in R01" is a source
+# of the register). A player reads these names, so the notes come off here, in
+# the shipped campaign only; the register and its conversion keep them. A
+# patrol names its force, so every string is changed alike.
+WORKING_NOTES = ((" - report naming", ""), (" (unnamed in R01)", ""))
+
+
+def without_working_notes(value):
+    if isinstance(value, dict):
+        return {key: without_working_notes(v) for key, v in value.items()}
+    if isinstance(value, list):
+        return [without_working_notes(v) for v in value]
+    if isinstance(value, str):
+        for note, instead in WORKING_NOTES:
+            value = value.replace(note, instead)
+    return value
+
+
 def main():
     cfg = json.loads(SPEC.read_text(encoding="utf-8"))
     from modern_world import operations_manifest
@@ -159,6 +177,7 @@ def main():
     import world_cable_taps
     new = world(json.loads(ORIGINAL.read_text(encoding="utf-8")), cfg,
                 resolves=lambda uid: bp.unit_file(uid)[1] is not None)
+    new = without_working_notes(new)
     # Shipyard service years for the SEST runtime (WorldShipyard.cs). DCM's
     # catalogue has no date field, so campaign.json is not changed by them.
     import service_years
