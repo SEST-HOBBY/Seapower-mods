@@ -460,6 +460,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// missiles inside (PalletStrikes.cs). Any DCM campaign; binds DCM on
 			// its own, never throws into it.
 			if (Policy.TextOption(lines, "PalletStrikes", "1") == "1") PalletStrikes.Start(assembly);
+			// Default on: StealthStrikes=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// SAM sites hitting a stealth aircraft as easily as any other in strikes
+			// on the campaign map (StealthStrikes.cs), StrikeWording=0 its reports
+			// saying "before they launched" (StrikeWording.cs). Any DCM campaign;
+			// each binds DCM on its own, never throws into it.
+			if (Policy.TextOption(lines, "StealthStrikes", "1") == "1") StealthStrikes.Start(assembly);
+			if (Policy.TextOption(lines, "StrikeWording", "1") == "1") StrikeWording.Start(assembly);
 			// Default on: FlightStores=0 in [Runtime] leaves Dynamic Campaign Mod
 			// giving an aircraft its whole loadout again in every battle, though
 			// its flight has fired on the campaign map or in a battle before. On,
