@@ -880,6 +880,21 @@
    "title": "Nimitz Expanded"
   },
   {
+   "id": "3864604906",
+   "supplies": "library",
+   "title": "R.A.T.S. Radio - English Female Pack"
+  },
+  {
+   "id": "3864626995",
+   "supplies": "library",
+   "title": "R.A.T.S. Radio - English Male Pack"
+  },
+  {
+   "id": "3826433579",
+   "supplies": "library",
+   "title": "R.A.T.S. Radio Net"
+  },
+  {
    "id": "3843688859",
    "supplies": "library",
    "title": "R.A.T.S. Rigging"
@@ -1038,6 +1053,11 @@
    "id": "3856830765",
    "supplies": "other campaigns",
    "title": "Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)"
+  },
+  {
+   "id": "3556629790",
+   "supplies": "other campaigns",
+   "title": "ICBM silos"
   },
   {
    "id": "3866850054",
@@ -1210,6 +1230,11 @@
    "title": "Swedish Armed Forces - Combined pack"
   },
   {
+   "id": "3865606948",
+   "supplies": "other campaigns",
+   "title": "Tell me Spies, tell me sweet little spies"
+  },
+  {
    "id": "3866888270",
    "supplies": "other campaigns",
    "title": "Trawlers, Jiggers, Fishing Vessels"
@@ -1233,6 +1258,11 @@
    "id": "3865502006",
    "supplies": "other campaigns",
    "title": "US Navy - Whidbey Island-class LSD"
+  },
+  {
+   "id": "3851194199",
+   "supplies": "other campaigns",
+   "title": "USN Submarine Standoff ASW: UUM-125 Sea Lance & UUM-44 SUBROC"
   },
   {
    "id": "3862627016",
@@ -8393,6 +8423,15 @@
     "aircraft/usaf_f-16cm-bl52d.ini"
    ]
   },
+  "ammunition/usaf_lgm-30g": {
+   "unit": "usaf_lgm-30g",
+   "supplier": "3556629790",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usaf_lgm-30g_SEST_nuclear.ini"
+   ]
+  },
   "ammunition/usaf_litening": {
    "unit": "usaf_litening",
    "supplier": "3459682829",
@@ -9849,6 +9888,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/wp_rsm-56_mw_SEST_nuclear.ini"
+   ]
+  },
+  "ammunition/wp_rt-23": {
+   "unit": "wp_rt-23",
+   "supplier": "3556629790",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/wp_rt-23_SEST_nuclear.ini"
    ]
   },
   "ammunition/wp_sa-n-9": {
@@ -21360,6 +21408,15 @@
     "vessels_overwrite/usn_esb_puller_CrossDeck_SEST.ini"
    ]
   },
+  "vessels/usn_esb_williams": {
+   "unit": "usn_esb_williams",
+   "supplier": "3865606948",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "dynamic_campaigns/sest-world-regions-2028/campaign.json"
+   ]
+  },
   "aircraft/usn_f-14b": {
    "unit": "usn_f-14b",
    "supplier": "3737267013",
@@ -23659,11 +23716,11 @@
   }
  },
  "stats": {
-  "required_items": 247,
+  "required_items": 253,
   "units_named": 4119,
-  "units_from_required_items": 2344,
-  "names_that_are_not_units": 215,
-  "suppliers": 218
+  "units_from_required_items": 2347,
+  "names_that_are_not_units": 212,
+  "suppliers": 220
  },
  "titles": {
   "3438479626": "1143.5 Kuznetsov",
@@ -23840,6 +23897,9 @@
   "3813157776": "Dynamic Campaign Mod",
   "3790594162": "Identify Expanded",
   "3432592449": "Nimitz Expanded",
+  "3864604906": "R.A.T.S. Radio - English Female Pack",
+  "3864626995": "R.A.T.S. Radio - English Male Pack",
+  "3826433579": "R.A.T.S. Radio Net",
   "3843688859": "R.A.T.S. Rigging",
   "3833019654": "R.A.T.S. Sensor Views",
   "3796706214": "Real photos of airplanes and helicopters",
@@ -23872,6 +23932,7 @@
   "3866847655": "Gulf Navies",
   "3867192260": "Hospital and Rescue Ships: Macaone and Olterra",
   "3856830765": "Hypersonic Waverider Suite (RGM-111E / UGM-111E / RIM-111E-A)",
+  "3556629790": "ICBM silos",
   "3866850054": "IRGC Navy",
   "3867190309": "Italian Aircraft Carrier Cavour (C 550)",
   "3867328938": "Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F",
@@ -23906,11 +23967,13 @@
   "3862390939": "South Korean Land Unit Pack",
   "3841609974": "Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)",
   "3836992660": "Swedish Armed Forces - Combined pack",
+  "3865606948": "Tell me Spies, tell me sweet little spies",
   "3866888270": "Trawlers, Jiggers, Fishing Vessels",
   "3865216392": "Turkish Navy Mod",
   "3672072359": "Ultimate Missile Workshop",
   "3854695894": "US Army Long Range Fires",
   "3865502006": "US Navy - Whidbey Island-class LSD",
+  "3851194199": "USN Submarine Standoff ASW: UUM-125 Sea Lance & UUM-44 SUBROC",
   "3862627016": "Whales & Dolphins of the World",
   "3862178424": "六代机补全计划 (F-47)"
  }

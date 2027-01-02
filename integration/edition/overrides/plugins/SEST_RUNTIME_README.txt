@@ -1,3 +1,37 @@
+MNO 1.2.26 | WHAT CHANGED (Runtime 1.37.0, MNO Ground War 1.0.0)
+Global Command Operations, ground missions: F11, Ground. Send battalions by road, rail or air
+from a base of yours to a real place, in any part of the world, or drop them in open country.
+Lead the battle for it or leave it to the commander. Places with a runway serve as bases
+afterwards. Bridges can be struck: troops on that road wait or go round. The enemy does the
+same, as often as you set on the page. Roads are drawn on the campaign map. Each GroundWar,
+GroundMissions, GroundBattles, GroundMap... line in sest_runtime.ini turns a part off.
+Global Command Operations, satellites: they fly as orbits round the globe instead of flat
+lines, with the times they pass over your group and the ships they found. The switch
+"Satellite passes" on the map shows or hides them (SpaceView=0 brings back the flat lines).
+China has 24 radar and 24 camera satellites instead of 12 (SpaceChinaLooks=12 takes it back).
+F11, Situation, action zones: places near you where something is at stake, each with real enemy
+ships on their way. Take one and choose how to go in, leave it to others or let it go. You set
+how many, how strong and how fast they grow on the page. On in new Calm campaigns, off in
+others until you ask for them (WorldZones=0 takes them away).
+FAST-FORWARD has two new buttons: Forward a day, and Forward a week with standing orders for
+your staff. Both stop when something needs you (WorldSkip=0, WorldWeek=0).
+Loadouts you can swap and save. Ships: vertical launchers that are one launcher under several
+names take each other's missiles, where the ship has the fire control (LauncherShare=0 turns
+this off). Above the launchers in the mission editor, in Task Force campaigns and in Global
+Command Operations stands a line to save a ship's loadout under a name and to load it again,
+for sister classes too (SavedLoadouts=0). Aircraft: the button "Own..." beside the list of
+loadouts on a flight deck, in the mission editor and in Global Command Operations makes a
+loadout of your own from what that aircraft already hangs at each place (OwnAircraftLoadouts=0).
+Deleted ones stay known to your saves.
+Commanders: sixteen more navies have photographs of real officers, 39 in all.
+Six mods join: R.A.T.S. Radio Net with its male and female voices, the French and Polish
+intelligence ships with the sea base Hershel Woody Williams, ICBM silo fields, and Sea Lance
+and SUBROC for American submarines. MOD-LIST.txt names them. Load "MNO recommended order"
+again after this update: it has 255 entries.
+Fixed: F11, Space no longer says that pictures are on their way after they came in, and
+F11, Situation writes the names of groups and places with capitals.
+MNO's code is no longer under the MIT licence: all rights reserved, see DISTRIBUTION-SCOPE.txt.
+
 MNO 1.2.25 | WHAT CHANGED (Runtime 1.36.0)
 Global Command Operations, a calmer war: press Pace on the first page until it says Calm, then
 start a new game. The clock stops for ships against ships, carriers, landings and large air
@@ -28,14 +62,6 @@ Missiles still in their pallet or box stay on the campaign map until they are le
 Aircraft that have fired come into your next battle with the weapons they have left, yours and
 the enemy's, instead of a whole new loadout. They rearm after landing, from the base's stock
 (FlightStores=0 turns this off).
-Loadouts you can swap and save. Ships: vertical launchers that are one launcher under several
-names take each other's missiles, where the ship has the fire control (LauncherShare=0 turns
-this off). Above the launchers in the mission editor, in Task Force campaigns and in Global
-Command Operations stands a line to save a ship's loadout under a name and to load it again,
-for sister classes too (SavedLoadouts=0). Aircraft: the button "Own..." beside the list of
-loadouts on a flight deck, in the mission editor and in Global Command Operations makes a
-loadout of your own from what that aircraft already hangs at each place (OwnAircraftLoadouts=0).
-Deleted ones stay known to your saves.
 Global Command Operations, base access: a Career that begins at an air base, at a naval
 base or in a submarine has its allies' bases closed. Host nations near you ask for help
 first; each job done opens a base to you or puts it under your command. A damaged group or
