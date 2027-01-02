@@ -2,7 +2,7 @@
  "format": "mno-weather-grid/1",
  "kind": "synthetic",
  "source": "MNO test data: a squall line crossing the Southern Watch 01 map from the east",
- "licence": "MIT (SEST-DEV)",
+ "licence": "SEST-DEV, all rights reserved",
  "name": "Arafura exercise squall",
  "lat0": -12.0,
  "lon0": 129.0,

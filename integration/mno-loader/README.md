@@ -254,7 +254,7 @@ The R16 images serve as a control: they must fail the resolve check. KeelModTest
 
 ## Licence
 
-MNO Loader is under the MIT licence, Copyright (c) 2026 SocRefleX27 / SEST-DEV; see `LICENSE.md`. The files that the build links from `integration/beta-anchorchain/source` (the policy, adapter and bridge files listed above) keep their own MIT notice, Copyright (c) 2025 SeaPower-Modders, in `integration/beta-anchorchain/LICENSE.md`. Both DLLs contain code under both notices, so `build.sh` copies both into the mod folder, as `LICENSE.md` and `LICENSE-beta-anchorchain.md`, and lists them in `build-receipt.json`.
+MNO Loader is Copyright (c) 2026-2027 SocRefleX27 / SEST-DEV, all rights reserved; see `LICENSE.md`. Version 1.2.8 and earlier were published under MIT. The Anchor Chain code that the build links from `integration/beta-anchorchain/source` keeps its own MIT notice, Copyright (c) 2025 SeaPower-Modders, in `integration/beta-anchorchain/LICENSE.md`. Both DLLs contain code under both notices, so `build.sh` copies both into the mod folder, as `LICENSE.md` and `LICENSE-beta-anchorchain.md`, and lists them in `build-receipt.json`.
 
 ## PC test pack
 

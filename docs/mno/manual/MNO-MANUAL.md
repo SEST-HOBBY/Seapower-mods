@@ -765,11 +765,13 @@ If the problem is with a particular unit or mod, please credit its original auth
 
 | Part | Licence |
 |---|---|
-| Original code and tooling (scripts, SETUP, C# plugins, runtime bridges, technical docs) | MIT License (see `LICENSE-MIT`) |
+| Original code, data and tooling (scripts, SETUP, C# plugins, runtime bridges, technical docs) | Copyright (c) 2026-2027 SocRefleX27 / SEST-DEV, all rights reserved (see `LICENSE.md`, section 1). Versions published under MIT stay under MIT |
 | Original missions, campaigns, briefings and original UI artwork | Copyright (c) 2026 SocRefleX27 / SEST-DEV, Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 (CC BY-NC-ND 4.0) |
 | Files from other projects (for example the Anchor Chain fork) | Their own notices |
 | Modified copies of other authors' Workshop files | Remain their authors' property, under their terms. Neither licence above applies |
 | Photographs | Their own licences (public domain, CC0, CC BY, CC BY-SA, OGL). Credits must stay with the photos |
+
+**What all rights reserved means for you:** you may play MNO, read its source and build it to check the Workshop files. Copying, changing, sharing or reusing MNO's own code needs SEST-DEV's written permission. Videos and streams of MNO, monetised ones included, are fine.
 
 **What CC BY-NC-ND 4.0 means for you:** you may share the original missions and campaigns unchanged, with credit, for non-commercial purposes. You may not publish modified versions. Fixes and suggestions are welcome as issues or pull requests to the repository. For any other use, ask SEST-DEV.
 

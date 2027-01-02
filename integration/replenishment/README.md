@@ -78,7 +78,7 @@ vanilla, and the game's ini reader and load path.
 modern supply ships with nothing for it to pump. The pack therefore ships its own fitting for
 each, `vessels_overwrite/<unit>_UNREP_SEST.ini`: an `#!extend` file in [CT] UNREP's format
 (`[UNREP]` cargo fuel, aviation fuel, water, food and spares in kilograms, starting full;
-`[UNREPAmmoPools]` in the game's AmmoPoints). These are MNO's own figures (MIT), written from
+`[UNREPAmmoPools]` in the game's AmmoPoints). These are MNO's own figures, written from
 scratch by `integration/common/unrep_fittings.py`; no file, value or comment of [CT] UNREP's
 is used, only its section and key names, which is what [CT] UNREP reads (AGM-114, 19 Dec
 2026: [CT] UNREP reads additional ini data added to a ship). AGM-114 is free to fold them

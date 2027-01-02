@@ -329,6 +329,8 @@ the one on Steam.
 
 ## Licence
 
-MNO's own code is MIT, © SocRefleX27 / SEST-DEV. The Anchor Chain policy and adapter files MNO
-Loader builds on keep their own MIT notice (`integration/beta-anchorchain/LICENSE.md`, shipped with
-MNO Loader as `LICENSE-beta-anchorchain.md`).
+MNO's own code is © SocRefleX27 / SEST-DEV, all rights reserved. Versions
+published with an MIT notice (for example MNO 1.2.24 and MNO Loader 1.2.8) stay under MIT. Anyone may
+build the code privately to check the Workshop files against it. Terms: [`LICENSE.md`](LICENSE.md),
+section 1. The Anchor Chain code MNO Loader builds on keeps its own MIT notice
+(`integration/beta-anchorchain/LICENSE.md`, shipped with MNO Loader as `LICENSE-beta-anchorchain.md`).
