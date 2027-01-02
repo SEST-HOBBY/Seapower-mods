@@ -84,6 +84,7 @@ internal static class MapPreferences
         {
             links=true;
             try { StoresLinks.Install(); } catch(Exception ex) { Api.LogFailure("Stores links unavailable",ex); }
+            try { LoadoutLists.Install(); } catch(Exception ex) { Api.LogFailure("saved and own loadouts have no place on the screen",ex); }
             try { MenuFit.Install(); } catch(Exception ex) { Api.LogFailure("menu fit unavailable",ex); }
         }
         if (groupAttached && topoAttached) return;
