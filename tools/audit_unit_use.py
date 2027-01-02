@@ -7,10 +7,11 @@ UNIT a mod brings, because one frigate placed out of a pack of twenty counts as
 
 For each unit of each mod in data/load-order.tokens.txt:
 
-  gco placed    in a force, convoy, traffic lane, garrison or other GCO list
+  gco placed    in a force, convoy, traffic lane, garrison or other GCO list, in
+                the batteries a player can build at a base, or in a battalion
   gco embarked  in the air group of a ship GCO places
   gco sold      in the catalogue a side can buy from
-  tf placed     a placed unit of a Task Force campaign mission
+  tf placed     a placed unit of a Task Force campaign or Scenarios mission
   tf embarked   in the air group of a ship placed there
   tf sold       in a Task Force campaign's roster
 
@@ -31,6 +32,7 @@ DIST = ROOT / "integration" / "dist" / "SEST_Integration"
 GCO = (ROOT / "integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns"
        / "sest-world-regions-2028" / "campaign.json")
 TF = ROOT / "integration" / "campaign" / "SEST_Campaign"
+BATTALIONS = ROOT / "integration" / "ground-war" / "data" / "battalions.json"
 KINDS = {"aircraft": "aircraft", "vessels": "vessel", "land_units": "land",
          "biologic": "biologic"}
 SIDE_FILE = re.compile(r"_(variants|squadrons|names)$|^shared_settings$", re.I)
@@ -156,16 +158,22 @@ def gco_use(world):
                 first = re.split(r"[ /]", s)[0].lower()
                 if first in world.owner:
                     placed.add(first)
+    # What a base's battalions are made of when a place is fought over (MNO.GroundWar).
+    for kinds in json.loads(BATTALIONS.read_text(encoding="utf-8"))["nations"].values():
+        for battalion in kinds.values():
+            placed |= {e["unit"].lower() for e in battalion["vehicles"] + [battalion["support"]]} & set(world.owner)
     return placed, {r["unit"].lower() for r in data["catalogue"]}
 
 
 def tf_use(world):
     placed, sold = set(), set()
-    for f in (TF / "campaigns").rglob("*.ini"):
+    # The missions of the Scenarios menu too: the dispatches are played only there.
+    scenarios = [f for f in (DIST / "missions").rglob("*.ini") if not f.parent.name.endswith("_briefing")]
+    for f in [*(TF / "campaigns").rglob("*.ini"), *scenarios]:
         text = read(f)
         if f.name == "player_task_force_roster.ini":
             sold |= {m.lower() for m in re.findall(r"^([^;#\[=\s]+)\s*=", text, re.M)}
-        elif f.parent.name == "missions" or f.name == "enemy_theater_roster.ini":
+        elif f.parent.name == "missions" or f in scenarios or f.name == "enemy_theater_roster.ini":
             placed |= {w.lower() for w in re.findall(r"^\s*Type\s*=\s*(\S+)", text, re.M)}
             for line in re.findall(r"^\s*(?:CustomAirGroup\w*|AirGroup\w*|Aircraft\w*)\s*=\s*(.+)", text, re.M):
                 placed |= {w.lower() for w in WORD.findall(line)}

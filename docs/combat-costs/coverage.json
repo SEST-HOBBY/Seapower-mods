@@ -9959,6 +9959,11 @@
         "CurrentYearCost": "50000000",
         "Category": "Bridge"
       },
+      "de_spa_pzh2000": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
       "dronesquad705_1": {
         "LandCosts": "250000",
         "CurrentYearCost": "250000",
@@ -10104,6 +10109,11 @@
         "CurrentYearCost": "5000000",
         "Category": "SAM platform"
       },
+      "fr_spa_caesar": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
       "fr_spc_caesar": {
         "LandCosts": "1000000",
         "CurrentYearCost": "1000000",
@@ -10163,6 +10173,11 @@
         "LandCosts": "8000000",
         "CurrentYearCost": "8000000",
         "Category": "Armour"
+      },
+      "irn_noor_ssm": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
       },
       "is_airbase_akureyri": {
         "LandCosts": "250000000",
@@ -10254,7 +10269,17 @@
         "CurrentYearCost": "12000000",
         "Category": "SAM platform"
       },
+      "jp_spa_type99": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
       "jp_type10_705": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "jp_type12_ssm": {
         "LandCosts": "1000000",
         "CurrentYearCost": "1000000",
         "Category": "Vehicle"
@@ -10313,6 +10338,11 @@
         "LandCosts": "1000000",
         "CurrentYearCost": "1000000",
         "Category": "Vehicle"
+      },
+      "kr_spa_k9": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
       },
       "liberty": {
         "LandCosts": "5000000",
@@ -10700,6 +10730,11 @@
         "Category": "Vehicle"
       },
       "pla_phl-03": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "pla_phl-03_mlrs": {
         "LandCosts": "1000000",
         "CurrentYearCost": "1000000",
         "Category": "Vehicle"
@@ -11599,6 +11634,11 @@
         "CurrentYearCost": "12000000",
         "Category": "SAM platform"
       },
+      "swe_iristslm_sam": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
+        "Category": "SAM platform"
+      },
       "swe_karin": {
         "LandCosts": "20000000",
         "CurrentYearCost": "20000000",
@@ -11690,6 +11730,11 @@
         "Category": "Missile site"
       },
       "swe_rb17_eldenhet": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "swe_rbs15_ssm": {
         "LandCosts": "20000000",
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
@@ -12015,6 +12060,11 @@
         "Category": "Missile site"
       },
       "usa_harpoon_launcher_rgm84d": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "usa_harpoon_ssm": {
         "LandCosts": "20000000",
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
@@ -12454,6 +12504,11 @@
         "CurrentYearCost": "20000000",
         "Category": "Missile site"
       },
+      "wp_bal_ssm": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
       "wp_baz_tel": {
         "LandCosts": "5000000",
         "CurrentYearCost": "5000000",
@@ -12468,6 +12523,11 @@
         "LandCosts": "25000000",
         "CurrentYearCost": "25000000",
         "Category": "Radar"
+      },
+      "wp_bm-30_mlrs": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
       },
       "wp_bm-30_smerch": {
         "LandCosts": "1000000",
@@ -12943,6 +13003,11 @@
         "LandCosts": "25000000",
         "CurrentYearCost": "25000000",
         "Category": "Radar"
+      },
+      "wp_spa_2s19": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
       },
       "wp_spa_2s3": {
         "LandCosts": "1000000",
@@ -29010,6 +29075,48 @@
     },
     {
       "kind": "land",
+      "target": "de_spa_pzh2000",
+      "origin": "completion",
+      "source": null,
+      "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
+      "completion": {
+        "model": "tank",
+        "historical": "8000000",
+        "current": "8000000",
+        "category": "Armour",
+        "source": null,
+        "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000000",
+        "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "dronesquad705_1",
       "origin": "completion",
       "source": null,
@@ -30302,6 +30409,48 @@
     },
     {
       "kind": "land",
+      "target": "fr_spa_caesar",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "fr_spc_caesar",
       "origin": "completion",
       "source": null,
@@ -30817,6 +30966,48 @@
         "confidence": "rough model",
         "current_low": "4000000",
         "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "irn_noor_ssm",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -31593,7 +31784,91 @@
     },
     {
       "kind": "land",
+      "target": "jp_spa_type99",
+      "origin": "completion",
+      "source": null,
+      "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
+      "completion": {
+        "model": "tank",
+        "historical": "8000000",
+        "current": "8000000",
+        "category": "Armour",
+        "source": null,
+        "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000000",
+        "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "jp_type10_705",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "jp_type12_ssm",
       "origin": "completion",
       "source": null,
       "basis": "generic mobile military platform hardware proxy, excluding ammunition",
@@ -32139,6 +32414,48 @@
         {
           "title": "Minneapolis Fed, Consumer Price Index 1913- - search excerpt",
           "url": "https://www.minneapolisfed.org/about-us/monetary-policy/inflation-calculator/consumer-price-index-1913-"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "kr_spa_k9",
+      "origin": "completion",
+      "source": null,
+      "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
+      "completion": {
+        "model": "tank",
+        "historical": "8000000",
+        "current": "8000000",
+        "category": "Armour",
+        "source": null,
+        "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000000",
+        "current_high": "16000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
         }
       ]
     },
@@ -35456,6 +35773,48 @@
     {
       "kind": "land",
       "target": "pla_phl-03",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "pla_phl-03_mlrs",
       "origin": "completion",
       "source": null,
       "basis": "generic mobile military platform hardware proxy, excluding ammunition",
@@ -43015,6 +43374,48 @@
     },
     {
       "kind": "land",
+      "target": "swe_iristslm_sam",
+      "origin": "completion",
+      "source": null,
+      "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+      "fields": {
+        "LandCosts": "12000000",
+        "CurrentYearCost": "12000000",
+        "Category": "SAM platform"
+      },
+      "completion": {
+        "model": "land_sam",
+        "historical": "12000000",
+        "current": "12000000",
+        "category": "SAM platform",
+        "source": null,
+        "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "6000000",
+        "current_high": "24000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "swe_karin",
       "origin": "completion",
       "source": null,
@@ -43772,6 +44173,48 @@
     {
       "kind": "land",
       "target": "swe_rb17_eldenhet",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "swe_rbs15_ssm",
       "origin": "completion",
       "source": null,
       "basis": "one missile launch platform/site, excluding separately costed missiles",
@@ -46610,6 +47053,48 @@
     {
       "kind": "land",
       "target": "usa_harpoon_launcher_RGM84D",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "usa_harpoon_ssm",
       "origin": "completion",
       "source": null,
       "basis": "one missile launch platform/site, excluding separately costed missiles",
@@ -50340,6 +50825,48 @@
     },
     {
       "kind": "land",
+      "target": "wp_bal_ssm",
+      "origin": "completion",
+      "source": null,
+      "basis": "one missile launch platform/site, excluding separately costed missiles",
+      "fields": {
+        "LandCosts": "20000000",
+        "CurrentYearCost": "20000000",
+        "Category": "Missile site"
+      },
+      "completion": {
+        "model": "missile_site",
+        "historical": "20000000",
+        "current": "20000000",
+        "category": "Missile site",
+        "source": null,
+        "basis": "one missile launch platform/site, excluding separately costed missiles",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "10000000",
+        "current_high": "40000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
       "target": "wp_baz_tel",
       "origin": "completion",
       "source": null,
@@ -50446,6 +50973,48 @@
         "confidence": "rough model",
         "current_low": "12500000",
         "current_high": "50000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "wp_bm-30_mlrs",
+      "origin": "completion",
+      "source": null,
+      "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "1000000",
+        "CurrentYearCost": "1000000",
+        "Category": "Vehicle"
+      },
+      "completion": {
+        "model": "land_mobile",
+        "historical": "1000000",
+        "current": "1000000",
+        "category": "Vehicle",
+        "source": null,
+        "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "500000",
+        "current_high": "2000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -54436,6 +55005,48 @@
         "confidence": "rough model",
         "current_low": "12500000",
         "current_high": "50000000",
+        "disposition": "counted"
+      },
+      "field_methods": {
+        "historical": "rough model",
+        "current": "rough model"
+      },
+      "prior_origin": null,
+      "sources": [
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        },
+        {
+          "title": "SEST owner-authorized replacement-cost model, 24 October 2026",
+          "url": "https://github.com/SEST-HOBBY/Seapower-mods/blob/fix/complete-combat-costs-20261024/integration/combat-costs/coverage-policy.json"
+        }
+      ]
+    },
+    {
+      "kind": "land",
+      "target": "wp_spa_2s19",
+      "origin": "completion",
+      "source": null,
+      "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+      "fields": {
+        "LandCosts": "8000000",
+        "CurrentYearCost": "8000000",
+        "Category": "Armour"
+      },
+      "completion": {
+        "model": "tank",
+        "historical": "8000000",
+        "current": "8000000",
+        "category": "Armour",
+        "source": null,
+        "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+        "source_id": "policy",
+        "historical_year": 2026,
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "confidence": "rough model",
+        "current_low": "4000000",
+        "current_high": "16000000",
         "disposition": "counted"
       },
       "field_methods": {
@@ -108871,12 +109482,12 @@
       "unknown": []
     },
     "land": {
-      "eligible": 704,
-      "historical_known": 704,
-      "current_known": 704,
-      "sest_eligible": 38,
-      "sest_historical_known": 38,
-      "sest_current_known": 38,
+      "eligible": 717,
+      "historical_known": 717,
+      "current_known": 717,
+      "sest_eligible": 51,
+      "sest_historical_known": 51,
+      "sest_current_known": 51,
       "unknown": []
     }
   },
@@ -260235,6 +260846,44 @@
       },
       {
         "kind": "land",
+        "id": "de_spa_pzh2000",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/de_spa_pzh2000.ini",
+        "category": "Armour",
+        "type": "MobileUnit",
+        "historical": "8000000",
+        "current": "8000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "current": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "tank",
+          "historical": "8000000",
+          "current": "8000000",
+          "category": "Armour",
+          "source": null,
+          "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000000",
+          "current_high": "16000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000000",
+        "current_high": "16000000"
+      },
+      {
+        "kind": "land",
         "id": "dronesquad705_1",
         "owner": "3601891050",
         "path": "mods-source/3601891050/land_units/dronesquad705_1.ini",
@@ -261385,6 +262034,44 @@
       },
       {
         "kind": "land",
+        "id": "fr_spa_caesar",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/fr_spa_caesar.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
         "id": "fr_spc_caesar",
         "owner": "3736147136",
         "path": "mods-source/3736147136/land_units/fr_spc_caesar.ini",
@@ -261862,6 +262549,44 @@
         "historical_reference_year": 2026,
         "current_low": "4000000",
         "current_high": "16000000"
+      },
+      {
+        "kind": "land",
+        "id": "irn_noor_ssm",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/irn_noor_ssm.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
       },
       {
         "kind": "land",
@@ -262549,9 +263274,85 @@
       },
       {
         "kind": "land",
+        "id": "jp_spa_type99",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/jp_spa_type99.ini",
+        "category": "Armour",
+        "type": "MobileUnit",
+        "historical": "8000000",
+        "current": "8000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "current": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "tank",
+          "historical": "8000000",
+          "current": "8000000",
+          "category": "Armour",
+          "source": null,
+          "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000000",
+          "current_high": "16000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000000",
+        "current_high": "16000000"
+      },
+      {
+        "kind": "land",
         "id": "jp_type10_705",
         "owner": "3470643173",
         "path": "mods-source/3470643173/land_units/jp_type10_705.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "jp_type12_ssm",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/jp_type12_ssm.ini",
         "category": "Vehicle",
         "type": "MobileUnit",
         "historical": "1000000",
@@ -263026,6 +263827,44 @@
         "historical_reference_year": "1999",
         "current_low": null,
         "current_high": null
+      },
+      {
+        "kind": "land",
+        "id": "kr_spa_k9",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/kr_spa_k9.ini",
+        "category": "Armour",
+        "type": "MobileUnit",
+        "historical": "8000000",
+        "current": "8000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "current": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "tank",
+          "historical": "8000000",
+          "current": "8000000",
+          "category": "Armour",
+          "source": null,
+          "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000000",
+          "current_high": "16000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000000",
+        "current_high": "16000000"
       },
       {
         "kind": "land",
@@ -266020,6 +266859,44 @@
         "id": "pla_phl-03",
         "owner": "3733719765",
         "path": "mods-source/3733719765/land_units/pla_phl-03.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
+      },
+      {
+        "kind": "land",
+        "id": "pla_phl-03_mlrs",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/pla_phl-03_mlrs.ini",
         "category": "Vehicle",
         "type": "MobileUnit",
         "historical": "1000000",
@@ -272857,6 +273734,44 @@
       },
       {
         "kind": "land",
+        "id": "swe_iristslm_sam",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/swe_iristslm_sam.ini",
+        "category": "SAM platform",
+        "type": "SAM",
+        "historical": "12000000",
+        "current": "12000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "current": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded"
+        },
+        "completion": {
+          "model": "land_sam",
+          "historical": "12000000",
+          "current": "12000000",
+          "category": "SAM platform",
+          "source": null,
+          "basis": "one self-contained SAM launcher/TELAR, not a full multi-vehicle battery; ammunition excluded",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "6000000",
+          "current_high": "24000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "6000000",
+        "current_high": "24000000"
+      },
+      {
+        "kind": "land",
         "id": "swe_karin",
         "owner": "3836992660",
         "path": "mods-source/3836992660/land_units/swe_karin.ini",
@@ -273544,6 +274459,44 @@
         "id": "swe_rb17_eldenhet",
         "owner": "3836992660",
         "path": "mods-source/3836992660/land_units/swe_rb17_eldenhet.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
+        "id": "swe_rbs15_ssm",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/swe_rbs15_ssm.ini",
         "category": "Missile site",
         "type": "MissileSite",
         "historical": "20000000",
@@ -276100,6 +277053,44 @@
         "id": "usa_harpoon_launcher_RGM84D",
         "owner": "3413868677",
         "path": "mods-source/3413868677/land_units/usa_harpoon_launcher_RGM84D.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
+        "id": "usa_harpoon_ssm",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/usa_harpoon_ssm.ini",
         "category": "Missile site",
         "type": "MissileSite",
         "historical": "20000000",
@@ -279465,6 +280456,44 @@
       },
       {
         "kind": "land",
+        "id": "wp_bal_ssm",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/wp_bal_ssm.ini",
+        "category": "Missile site",
+        "type": "MissileSite",
+        "historical": "20000000",
+        "current": "20000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "one missile launch platform/site, excluding separately costed missiles",
+          "current": "one missile launch platform/site, excluding separately costed missiles"
+        },
+        "completion": {
+          "model": "missile_site",
+          "historical": "20000000",
+          "current": "20000000",
+          "category": "Missile site",
+          "source": null,
+          "basis": "one missile launch platform/site, excluding separately costed missiles",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "10000000",
+          "current_high": "40000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "10000000",
+        "current_high": "40000000"
+      },
+      {
+        "kind": "land",
         "id": "wp_baz_tel",
         "owner": "3732654992",
         "path": "mods-source/3732654992/land_units/wp_baz_tel.ini",
@@ -279576,6 +280605,44 @@
         "historical_reference_year": 2026,
         "current_low": "12500000",
         "current_high": "50000000"
+      },
+      {
+        "kind": "land",
+        "id": "wp_bm-30_mlrs",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/wp_bm-30_mlrs.ini",
+        "category": "Vehicle",
+        "type": "MobileUnit",
+        "historical": "1000000",
+        "current": "1000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "generic mobile military platform hardware proxy, excluding ammunition",
+          "current": "generic mobile military platform hardware proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "land_mobile",
+          "historical": "1000000",
+          "current": "1000000",
+          "category": "Vehicle",
+          "source": null,
+          "basis": "generic mobile military platform hardware proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "500000",
+          "current_high": "2000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "500000",
+        "current_high": "2000000"
       },
       {
         "kind": "land",
@@ -283189,6 +284256,44 @@
       },
       {
         "kind": "land",
+        "id": "wp_spa_2s19",
+        "owner": "SEST_World_Campaign",
+        "path": "integration/world-sandbox/SEST_World_Campaign/land_units/wp_spa_2s19.ini",
+        "category": "Armour",
+        "type": "MobileUnit",
+        "historical": "8000000",
+        "current": "8000000",
+        "field_methods": {
+          "historical": "rough model",
+          "current": "rough model"
+        },
+        "field_sources": {
+          "historical": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "current": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition"
+        },
+        "completion": {
+          "model": "tank",
+          "historical": "8000000",
+          "current": "8000000",
+          "category": "Armour",
+          "source": null,
+          "basis": "tank/self-propelled artillery fitted replacement proxy, excluding ammunition",
+          "source_id": "policy",
+          "historical_year": 2026,
+          "historical_basis": "2026 replacement proxy; IOC unknown",
+          "confidence": "rough model",
+          "current_low": "4000000",
+          "current_high": "16000000",
+          "disposition": "counted"
+        },
+        "disposition": "counted",
+        "historical_basis": "2026 replacement proxy; IOC unknown",
+        "historical_reference_year": 2026,
+        "current_low": "4000000",
+        "current_high": "16000000"
+      },
+      {
+        "kind": "land",
         "id": "wp_spa_2s3",
         "owner": "vanilla",
         "path": "mods-source/_vanilla/original/land_units/wp_spa_2s3.ini",
@@ -283914,7 +285019,7 @@
       "weapon": 1790,
       "vessel": 318,
       "aircraft": 290,
-      "land": 1381
+      "land": 1407
     },
     "known_fields_preserved": 8599,
     "category_counts": {
@@ -284012,11 +285117,11 @@
       "Installation": 43,
       "AAA": 22,
       "Radar": 79,
-      "Armour": 48,
-      "Vehicle": 156,
-      "SAM platform": 136,
+      "Armour": 52,
+      "Vehicle": 160,
+      "SAM platform": 137,
       "Airbase": 79,
-      "Missile site": 75,
+      "Missile site": 79,
       "Oil rig": 4,
       "Bridge": 3,
       "Artillery": 2,

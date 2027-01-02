@@ -155,7 +155,7 @@ internal static class WorldAttack
     // Battalion by battalion: its strength and the vehicles it has left.
     private static List<(double Strength, List<string> Units)> Column(GroundWar.Mission m)
     {
-        var list = new List<(double, List<string>)>(); Battalion b = WorldBattalions.Army(m.Nation, m.Side); if (b == null) return list;
+        var list = new List<(double, List<string>)>(); Battalion b = WorldBattalions.Army(m.Nation, m.Side, m.From); if (b == null) return list;
         double each = Math.Min(1, m.Strength / m.Battalions); int room = GroundAttack.MostVehicles;
         for (int i = 0; i < m.Battalions && room > 0; i++)
         {
@@ -221,7 +221,7 @@ internal static class WorldAttack
             var m = MissionOf(state, Dcm.Pending.GetValue(state), out _, out var at); if (at != p) m = null;
             var held = t.War.At(p.Id); if (p.Base && held == null && m == null) return;
             double stand = Plain(() => t.Sim.Stand(p)); var units = __result;
-            if (held != null && t.Sim.At(held.From) is Place home && WorldBattalions.Army(home.Nation, held.Side) is Battalion b) units = GroundAttack.Vehicles(b, GroundWar.Road, 0, 0);
+            if (held != null && t.Sim.At(held.From) is Place home && WorldBattalions.Army(home.Nation, held.Side, held.From) is Battalion b) units = GroundAttack.Vehicles(b, GroundWar.Road, 0, 0);
             __result = Enumerable.Range(0, GroundAttack.Garrison(stand * (m?.Seen == true ? 1.25 : 1))).Select(i => units[i % units.Count]).ToList();
             if (p.Base) foreach (var lost in t.Gone(__0)) __result.AddRange(Enumerable.Repeat(lost.Key, Math.Min(lost.Value, units.Count(u => u == lost.Key)))); // DCM takes them off again
         }
