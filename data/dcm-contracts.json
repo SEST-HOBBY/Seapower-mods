@@ -156,6 +156,10 @@
     "Core.Sim.LandBattle::ProductionDays"
    ]
   },
+  "the GCO planning rounds": {
+   "does": "answers Cast.Decide at once with no group in a campaign without group patterns, as the method itself ends there; it compares that method with the one it was read from and stands down when it is another",
+   "unchanged": []
+  },
   "the GCO start pages": {
    "does": "moves the theatre picture of the start window and adds words beside two lists; view only, nothing chosen or saved, and it switches itself off on a fault",
    "unchanged": []

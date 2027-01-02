@@ -1493,6 +1493,23 @@ when a week is cut short: the next one sends it back to its task.
 
 - Off: `WorldWeek=0`; it needs `WorldSkip` and `WorldScore`. Tested in DCM's own simulation, not in the game.
 
+## Time compression (`runtime/WarpSteps.cs`, `runtime/ContactClasses.cs`, `runtime/WorldPlanning.cs`)
+
+Owner, 2 January 2027: "Smooth the gameplay through high time warp". Three switches in
+`sest_runtime.ini`, each 1 by default and 0 for the way it was.
+
+| Switch | Where | What it does |
+|---|---|---|
+| `WarpSteps` | Battles, 4x to 10x | The game makes ten steps a frame at 10x however slow the frame is. Under 30 frames a second it now makes five of double length (three at 5x), one more at a time once there is room. No step is longer than the game's own at 20x. Above 10x nothing changes. |
+| `ContactClasses` | Battles, every speed | Once a second the game compares each new detection with all unit classes (about 4,000 here). The answer is worked out once for each signature and is the same. |
+| `WorldPlanning` | GCO's fast-forward | Each half hour of campaign time the computer's side looks for group patterns (`groupTemplates`), which GCO does not have, by counting its whole fleet about two hundred times. That search is left out in a campaign without patterns. It stands down when Dynamic Campaign Mod's `Cast.Decide` is another one than was read. |
+
+- `WarpTests` compares the classes with the game's own rule; `WorldCalmTests ... Planning` runs the same
+  war with and without the search and compares the saved games letter by letter.
+- Not seen in the game. Play test: `docs/playtests/time-warp-20270102.md`.
+- Not MNO's, and left alone: sensors, the computer's tactics and flight in the game; Dynamic Campaign
+  Mod's 50 ms of simulation a frame while it fast-forwards, and the rest of its planning round.
+
 ## Ground missions of GCO (`integration/ground-war`)
 
 A plugin of its own, `MNO.GroundWar.dll`, with its own README. It uses this
