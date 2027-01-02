@@ -271,7 +271,7 @@ static class WorldSpaceTests
 
         // What the map shows (WorldSpaceView.cs), before the clock has moved and after.
         var ws0 = R("WorldSpace"); var sent = (IList)New(typeof(List<>).MakeGenericType(R("SpaceCraft")));
-        object Sight(double hours = 0, object chosen = null) { sent.Clear(); object seen = ws0.GetMethod("Sight", All).Invoke(null, new[] { sim, chosen, Now().AddHours(hours), sent }); Runs(); return seen; }
+        object Sight(double hours = 0, object chosen = null, string city = null) { sent.Clear(); object seen = ws0.GetMethod("Sight", All).Invoke(null, new[] { sim, chosen, Now().AddHours(hours), sent, city }); Runs(); return seen; }
         var opened = Now();
         Check(ws0.GetField("day", All).GetValue(null) == null || !ReferenceEquals(Get(ws0.GetField("day", All).GetValue(null), "State"), state), "no passes yet");
         object sight = Sight();
@@ -338,6 +338,25 @@ static class WorldSpaceTests
             salvos.Remove(salvo);
             Check(((ICollection)Get(hot, "Launches")).Count == (hot1 ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile: " + round);
         }
+        // The enemy chosen on the map: at the place of his last report, whatever he has done since, and the order of F11, Space on a button.
+        object met = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "red" && Contacts("blue").Contains(Get(f, "Id")) && Get(Contacts("blue")[Get(f, "Id")], "Kind").ToString() == "Surface"), lastReport = Contacts("blue")[Get(met, "Id")];
+        object truth = Get(met, "Position"); Set(met, "Position", Call(truth.GetType(), "Offset", truth, 45.0, 300.0));
+        object aim = Get(Sight(0, met), "Target"); Set(met, "Position", truth);
+        Check((string)Get(aim, "Place") == "c:" + Get(met, "Id") && (double)Get(aim, "Lat") == (double)Get(Get(lastReport, "Position"), "Lat") && (double)Get(aim, "Lon") == (double)Get(Get(lastReport, "Position"), "Lon"), "where he was reported, not where he is");
+        Check((string)Get(aim, "Name") == ((bool)Get(lastReport, "Identified") ? (string)Get(lastReport, "Name") : "the contact you chose"), "and by no name we do not know: " + Get(aim, "Name"));
+        foreach (object over in Each(Get(Sight(0, met), "Own"))) Check(eyes.Any(p => ReferenceEquals(Get(p, "Orbit"), Get(over, "Orbit")) && (bool)Call(p, "Covers", (double)Get(aim, "Lat"), (double)Get(aim, "Lon"), 0.0)), "our looks are passes over him");
+        object stranger = Each(Get(state, "TaskForces")).FirstOrDefault(f => (string)Get(f, "SideId") == "red" && !Contacts("blue").Contains(Get(f, "Id")));
+        if (stranger != null) Check(Get(Get(Sight(0, stranger), "Target"), "Place") == null, "nothing of a group we have no report of");
+        Check(Get(Get(Sight(), "Target"), "Place") == null && (string)Get(Get(Sight(), "Target"), "Name") == (string)Get(own1, "Name"), "without one, our looks at his own force");
+        object port = Each(Get(definition, "bases")).First(b => (string)Call(state, "OwnerOf", (string)Get(b, "id")) == "red"), home = Each(Get(definition, "bases")).First(b => (string)Call(state, "OwnerOf", (string)Get(b, "id")) == "blue");
+        Check((string)Get(Get(Sight(0, null, (string)Get(port, "name")), "Target"), "Place") == (string)Get(port, "id") && Get(Get(Sight(0, null, (string)Get(home, "name")), "Target"), "Place") == null, "an enemy's base, and none of ours");
+        var asks = (IList)Get(w, "Asks"); int asked = asks.Count; var turn = ws0.GetMethod("TurnTo", All);
+        Check((bool)Get(aim, "May") && ((string)Get(aim, "Order")).StartsWith("Turn a satellite to it: "), "the button: " + Get(aim, "Order"));
+        string answer = (string)turn.Invoke(null, new[] { sim, aim }); object turned = Get(Sight(0, met), "Target");
+        Check(asks.Count == asked + 1 && answer.StartsWith("A satellite is being turned to the last known place of ") && !(bool)Get(turned, "May") && ((string)Get(turned, "Order")).StartsWith("A satellite is turned to it: pictures at "), "a satellite is turned to him: " + answer + " | " + Get(turned, "Order"));
+        Check(turn.Invoke(null, new[] { sim, aim }) == null && asks.Count == asked + 1, "once, however often it is pressed");
+        asks.RemoveAt(asked);
+
         // A group sent on its way: the map's forecast is where the campaign then brings it, and the enemy's looks are those it told.
         object sail = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && Get(f, "Convoy") == null);
         object from = Get(sail, "Position"); var legs = (IList)Get(sail, "Route"); legs.Clear();
