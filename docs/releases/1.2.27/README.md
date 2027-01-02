@@ -15,6 +15,7 @@ Never publish this folder, the update files or the development tree as a whole W
 | Land units of every nation, sea traffic in busy waters | PR 216 |
 | A 777 freighter in GCO's airlift | PR 215 |
 | GCO CAMPAIGN on the main menu | PR 219 |
+| Speeds of the Powered JDAM, GBU-53 and GBU-54; warheads of 22 weapons | PR 220 |
 | Medals that have to be earned (`MedalsEarned`), newspapers for both sides and names that fit 2028 (`WorldPress`) | this branch |
 | Armies with a front of their own are not shipped to another one; taking a place counts as a victory | this branch |
 | F11, Ground picks a country first; the window of "Own..." is readable; names without working notes | this branch |
@@ -22,6 +23,7 @@ Never publish this folder, the update files or the development tree as a whole W
 
 ## Left out
 
+- PR 221, the encyclopedia's one-page PDF, came after the plugins were tested.
 - No warning yet when a carrier has none of the weapons of an own loadout.
 - The dark gap over Arctic Canada on the campaign globe.
 - Russian Submarines' renamed round `wp_ss-n-27a_sub_mw`: MNO's correction for it still does nothing.

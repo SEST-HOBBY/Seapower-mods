@@ -4,6 +4,8 @@ saving could lose the aircraft. Ground battles at places in the hills have their
 a place is a VICTORY and no longer a DRAW. Battles you want to lead yourself always stop Forward a
 day and Forward a week. The line for saved ship loadouts shows in the mission editor. Arleigh
 Burkes of U.S. Navy 2027 take SM-2 and SM-6 in the Tomahawk cells.
+Bombs: the Ghost Bat's Powered JDAM, the GBU-53 and the GBU-54 keep to their top speed, and
+22 weapons have warheads of the right size.
 GCO CAMPAIGN on the main menu, under CAMPAIGNS, opens Global Command Operations directly:
 Continue, New game or Load (GcoMenuButton=0 takes it out).
 Global Command Operations, sea traffic: merchant ships and boats in seas that had none, among

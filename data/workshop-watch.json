@@ -5769,6 +5769,24 @@
     "aircraft_overwrite/am_tornado_ids_95_SEST_review.ini"
    ]
   },
+  "ammunition/b-2_gbu_31": {
+   "unit": "b-2_gbu_31",
+   "supplier": "3480965706",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/b-2_gbu_31_SEST_stat.ini"
+   ]
+  },
+  "ammunition/b-2_gbu_32": {
+   "unit": "b-2_gbu_32",
+   "supplier": "3480965706",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/b-2_gbu_32_SEST_stat.ini"
+   ]
+  },
   "ammunition/b-2_gbu_38": {
    "unit": "b-2_gbu_38",
    "supplier": "3606774881",
@@ -6070,6 +6088,15 @@
     "aircraft/usaf_f-15ex_SEII.ini"
    ]
   },
+  "ammunition/dts_gbu-75": {
+   "unit": "dts_gbu-75",
+   "supplier": "3760871384",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/dts_gbu-75_SEST_stat.ini"
+   ]
+  },
   "ammunition/dvd_kh-59mk2": {
    "unit": "dvd_kh-59mk2",
    "supplier": "3780118683",
@@ -6252,6 +6279,15 @@
     "aircraft/usaf_f-16cm-bl52d.ini"
    ]
   },
+  "ammunition/f16_gbu-53": {
+   "unit": "f16_gbu-53",
+   "supplier": "3758320372",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/f16_gbu-53_SEST_stat.ini"
+   ]
+  },
   "ammunition/f16_gbu-53_quad": {
    "unit": "f16_gbu-53_quad",
    "supplier": "3758320372",
@@ -6287,6 +6323,24 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/land_attack_missiles_UNREPPool_SEST.ini"
+   ]
+  },
+  "ammunition/fr__mdcn_sub": {
+   "unit": "fr__mdcn_sub",
+   "supplier": "3567256221",
+   "mno_copy": true,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/fr__mdcn_sub_SEST_stat.ini"
+   ]
+  },
+  "ammunition/fr__sm40": {
+   "unit": "fr__sm40",
+   "supplier": "3567256221",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/fr__sm40_SEST_stat.ini"
    ]
   },
   "ammunition/fr_am-39_b2": {
@@ -6845,6 +6899,42 @@
     "ammunition_overwrite/mq28_aim-9x_SEST_stat.ini"
    ]
   },
+  "ammunition/mq28_gbu-12d": {
+   "unit": "mq28_gbu-12d",
+   "supplier": "3855033344",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/mq28_gbu-12d_SEST_stat.ini"
+   ]
+  },
+  "ammunition/mq28_gbu-32": {
+   "unit": "mq28_gbu-32",
+   "supplier": "3855033344",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/mq28_gbu-32_SEST_stat.ini"
+   ]
+  },
+  "ammunition/mq28_gbu-53": {
+   "unit": "mq28_gbu-53",
+   "supplier": "3855033344",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/mq28_gbu-53_SEST_stat.ini"
+   ]
+  },
+  "ammunition/mq28_gbu-54": {
+   "unit": "mq28_gbu-54",
+   "supplier": "3855033344",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/mq28_gbu-54_SEST_stat.ini"
+   ]
+  },
   "ammunition/ods_emad": {
    "unit": "ods_emad",
    "supplier": "3493115616",
@@ -7096,6 +7186,33 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/pla_yj-83_mw_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_250-ⅲ": {
+   "unit": "plaaf_250-Ⅲ",
+   "supplier": "3486502935",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_250-Ⅲ_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_500-ⅱ": {
+   "unit": "plaaf_500-Ⅱ",
+   "supplier": "3812111085",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_500-Ⅱ_SEST_stat.ini"
+   ]
+  },
+  "ammunition/plaaf_500-ⅲ": {
+   "unit": "plaaf_500-Ⅲ",
+   "supplier": "3486502935",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/plaaf_500-Ⅲ_SEST_stat.ini"
    ]
   },
   "ammunition/plaaf_akf-98": {
@@ -7747,6 +7864,15 @@
     "ammunition_overwrite/rfn_9m331m_SEST_stat.ini"
    ]
   },
+  "ammunition/rn_gp_1000": {
+   "unit": "rn_gp_1000",
+   "supplier": "3628203171",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/rn_gp_1000_SEST_stat.ini"
+   ]
+  },
   "ammunition/rn_sea_skua": {
    "unit": "rn_sea_skua",
    "supplier": "3820759806",
@@ -8002,6 +8128,15 @@
    "uses": 1,
    "examples": [
     "ammunition_overwrite/swe_torped_47_SEST_stat.ini"
+   ]
+  },
+  "ammunition/tuaf_f16_gbu-54": {
+   "unit": "tuaf_f16_gbu-54",
+   "supplier": "3865216392",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/tuaf_f16_gbu-54_SEST_stat.ini"
    ]
   },
   "ammunition/uae_black_shaheen": {
@@ -8408,7 +8543,7 @@
    "unit": "usaf_gbu-54",
    "supplier": "3758320372",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/ger_tornado_ids.ini",
     "aircraft/rok_kf21_blk2.ini"
@@ -9010,6 +9145,15 @@
     "aircraft/rok_kf21_blk2.ini"
    ]
   },
+  "ammunition/usn_gbu-27_117": {
+   "unit": "usn_gbu-27_117",
+   "supplier": "3448845252",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usn_gbu-27_117_SEST_stat.ini"
+   ]
+  },
   "ammunition/usn_gbu-31": {
    "unit": "usn_gbu-31",
    "supplier": "3430135740",
@@ -9023,10 +9167,19 @@
    "unit": "usn_gbu-31_10",
    "supplier": "3459682829",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usa_a-10c.ini",
     "aircraft/usaf_a-10c_plus.ini"
+   ]
+  },
+  "ammunition/usn_gbu-31_117": {
+   "unit": "usn_gbu-31_117",
+   "supplier": "3448845252",
+   "mno_copy": false,
+   "uses": 1,
+   "examples": [
+    "ammunition_overwrite/usn_gbu-31_117_SEST_stat.ini"
    ]
   },
   "ammunition/usn_gbu-31_qcsk": {
@@ -9082,7 +9235,7 @@
    "unit": "usn_gbu-38_10",
    "supplier": "3459682829",
    "mno_copy": false,
-   "uses": 2,
+   "uses": 3,
    "examples": [
     "aircraft/usa_a-10c.ini",
     "aircraft/usaf_a-10c_plus.ini"
@@ -9150,7 +9303,7 @@
    "unit": "usn_gbu-75_jdam_lr",
    "supplier": "3606774881",
    "mno_copy": false,
-   "uses": 4,
+   "uses": 5,
    "examples": [
     "aircraft/usn_fa-18e.ini",
     "aircraft/usn_fa-18e_blk3.ini"
@@ -23978,8 +24131,8 @@
  },
  "stats": {
   "required_items": 253,
-  "units_named": 4170,
-  "units_from_required_items": 2376,
+  "units_named": 4188,
+  "units_from_required_items": 2393,
   "names_that_are_not_units": 212,
   "suppliers": 222
  },
