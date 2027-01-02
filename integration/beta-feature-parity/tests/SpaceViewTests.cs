@@ -158,6 +158,18 @@ static class SpaceViewTests
             Check(p.Areas.Count == 1 && p.Areas[0].Rings.Count == 1 && Inside(p.Areas[0].Rings[0], 800, 450, 60.0 / Nm * 900), l.Orbit.Id + " " + l.At + ": the strip on the map lies over the force it comes over");
             Check(p.Labels.Count == 1 && p.Labels[0].Text.StartsWith(SpaceViewRules.Clock(l.At, start)) && p.Labels[0].Ink == (Ours(l.Orbit) ? SpaceInk.Ours : SpaceInk.Theirs), "with its time and side");
         }
+        // A force on its way: three times its ships' speed, straight from point to point, an hour at a stop, and it stays at the last.
+        var legs = new[] { (la, lo + 6.0, false), (la + 5, lo + 6.0, true), (la + 5, lo, false) };
+        var way = SpaceRoute.Of(la, lo, start, start.AddHours(2), 60, legs, start.AddHours(100));
+        double one = WorldScore.Miles(la, lo, la, lo + 6) / 60, two = one + 2 + WorldScore.Miles(la, lo + 6, la + 5, lo + 6) / 60;
+        bool There(double h, double a, double b) { var q = way.At(start.AddHours(h)); return Math.Abs(q[0] - a) < 1e-6 && Math.Abs(q[1] - b) < 1e-6; }
+        Check(There(-1, la, lo) && There(1.9, la, lo) && There(2 + one / 2, la, lo + 3) && There(2 + one, la, lo + 6) && There(two, la + 5, lo + 6) && There(two + 0.9, la + 5, lo + 6) && There(90, la + 5, lo) && !There(two + 1.5, la + 5, lo + 6), "where a force will be along its route");
+        Check(way.Moves && !SpaceRoute.Of(la, lo, start, start, 0, legs, start.AddHours(9)).Moves && !SpaceRoute.Of(la, lo, start, start, 60, legs.Take(0), start.AddHours(9)).Moves, "no speed or no route: it stays");
+        var sailing = SpaceViewRules.Over(passes, way, start, start.AddHours(12));
+        Check(sailing.Count > 0 && !sailing.Select(l => l.Orbit.Id + l.At).SequenceEqual(looks.Select(l => l.Orbit.Id + l.At)), "its looks are others than where it is now: " + sailing.Count + " and " + looks.Count);
+        foreach (var l in sailing) Check(passes.Any(p => ReferenceEquals(p.Orbit, l.Orbit) && p.Start <= l.At && p.End >= l.At && way.At(p.End)[0] == l.Lat && way.At(p.End)[1] == l.Lon && p.Covers(l.Lat, l.Lon)), "each is a pass over the place where it is then");
+        Check(looks.All(l => !l.Sailed) && sailing.All(l => l.Sailed == (WorldScore.Miles(la, lo, l.Lat, l.Lon) >= SpaceViewRules.SailedNm)) && sailing.Any(l => l.Sailed), "its place is marked when it has gone on");
+        Check(SpaceViewRules.Panel("TF 70", sailing, sailing, start, false, true)[0] == "Enemy looks at TF 70, along its route", "and the list says so");
         var many = Draw(all, looks, start);
         Check(many.Areas.Sum(a => a.Rings.Count) == 2 && many.Labels.Count(l => l.Ink == SpaceInk.Theirs) <= SpaceViewRules.EnemyPasses && many.Labels.Count(l => l.Ink == SpaceInk.Ours) == SpaceViewRules.OwnPasses, "the next ones only");
         for (int i = 0; i < many.Labels.Count; i++) for (int j = 0; j < i; j++) { SpaceLabel a = many.Labels[i], b = many.Labels[j]; Check(Math.Abs(a.Y - b.Y) >= SpaceLabel.Height || a.X >= b.X + b.Width || b.X >= a.X + a.Width, "words do not lie on words"); }

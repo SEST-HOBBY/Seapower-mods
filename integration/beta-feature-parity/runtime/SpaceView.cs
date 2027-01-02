@@ -351,7 +351,7 @@ internal static class SpaceView
         ToolUi.Show(list, sight != null && choice.Looks && choice.Mode != SpaceViewMode.Off);
         ToolUi.Set(time, SpaceViewRules.Ahead(choice.Hours, at));
         if (sight == null) return;
-        var words = SpaceViewRules.Panel(sight.Force, sight.Enemy, sight.Own, sight.Now, sight.Knows);
+        var words = SpaceViewRules.Panel(sight.Force, sight.Enemy, sight.Own, sight.Now, sight.Knows, sight.Route?.Moves == true);
         ToolUi.Set(head, words[0]); ToolUi.Set(body, string.Join("\n", words.Skip(1)));
     }
 
@@ -389,8 +389,8 @@ internal static class SpaceView
         Mode(SpaceViewMode.Off, "Off", "No satellites on the map.");
         Mode(SpaceViewMode.Threats, "Threats only", "Only the enemy's satellites that look at your forces within " + SpaceViewRules.SoonMinutes.ToString("0") + " minutes.");
         Mode(SpaceViewMode.All, "All satellites", "Both sides' satellites. Those that do not come over your forces soon are faint.");
-        shows.Children.Add(ToolUi.Toggle("Next looks", "The list of the next looks at the group you chose on the map.", choice.Looks, v => { choice.Looks = v; Chosen(); }));
-        shows.Children.Add(ToolUi.Toggle("Passes", "The strips on the map that the next satellites will see, with the time they come over the group you chose.", choice.Passes, v => { choice.Passes = v; Chosen(); }));
+        shows.Children.Add(ToolUi.Toggle("Next looks", "The list of the next looks at the group you chose on the map, along its planned route.", choice.Looks, v => { choice.Looks = v; Chosen(); }));
+        shows.Children.Add(ToolUi.Toggle("Passes", "The strips on the map that the next satellites will see, with the time they come over the group you chose, where its route takes it by then: a small ring shows the place.", choice.Passes, v => { choice.Passes = v; Chosen(); }));
         shows.Children.Add(ToolUi.Toggle("Ships", "Brackets round the ships our satellites found, and round the places where the enemy's satellites saw those you command. They stay where the look was and fade for six hours. The nearest have words.", choice.Ships, v => { choice.Ships = v; Chosen(); }));
         void Kind(string text, string tip, bool now, Action<bool> set) => kinds.Children.Add(ToolUi.Toggle(text, tip, now, v => { set(v); Chosen(); }));
         Kind("Cameras", "Camera satellites (diamonds), the lowest. They need daylight and a clear sky.", choice.Camera, v => choice.Camera = v);

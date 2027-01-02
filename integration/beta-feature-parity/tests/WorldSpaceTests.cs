@@ -303,7 +303,7 @@ static class WorldSpaceTests
         Check((string)Get(sight, "Force") == (string)Get(own1, "Name") && (string)Get(Sight(0, own2), "Force") == (string)Get(own2, "Name") && (string)Get(Sight(0, Hostile()), "Force") == (string)Get(own1, "Name"), "the force chosen on the map, and never an enemy's");
         var eyes = Each(Get(ws0.GetField("day", All).GetValue(null), "Passes")).ToList();
         foreach (object over in Each(Get(sight, "Enemy")).Concat(Each(Get(sight, "Own"))))
-            Check(eyes.Any(p => ReferenceEquals(Get(p, "Orbit"), Get(over, "Orbit")) && (DateTime)Get(p, "Start") <= (DateTime)Get(over, "At") && (DateTime)Get(p, "End") >= (DateTime)Get(over, "At") && (bool)Call(p, "Covers", (double)Get(Get(own1, "Position"), "Lat"), (double)Get(Get(own1, "Position"), "Lon"), 0.0)), "each look is a pass of the campaign's");
+            Check(eyes.Any(p => ReferenceEquals(Get(p, "Orbit"), Get(over, "Orbit")) && (DateTime)Get(p, "Start") <= (DateTime)Get(over, "At") && (DateTime)Get(p, "End") >= (DateTime)Get(over, "At") && (bool)Call(p, "Covers", (double)Get(over, "Lat"), (double)Get(over, "Lon"), 0.0)), "each look is a pass of the campaign's");
         Console.WriteLine("  the map: " + ((ICollection)Get(sight, "Crafts")).Count + " groups, " + ((ICollection)Get(sight, "Enemy")).Count + " enemy looks at " + Get(sight, "Force") + " in 12 hours, read in " + each.ToString("0.0") + " ms; hears: " + Each(Get(sight, "Crafts")).Count(c => (bool)Get(c, "Hears")));
         Check(Each(Get(sight, "Crafts")).All(c => !(bool)Get(c, "Ours") || !(bool)Get(c, "Hears")), "what our own listeners hear comes with the picture, not before");
         // The ships on the map: those a satellite reported last, and ours under the enemy's passes.
@@ -335,15 +335,29 @@ static class WorldSpaceTests
             salvos.Remove(salvo);
             Check(((ICollection)Get(hot, "Launches")).Count == (hot1 ? 1 : 0), "warning satellites see a ballistic missile go, and no cruise missile: " + round);
         }
+        // A group sent on its way: the map's forecast is where the campaign then brings it, and the enemy's looks are those it told.
+        object sail = Each(Get(state, "TaskForces")).First(f => (string)Get(f, "SideId") == "blue" && (bool)Call(T("Core.Sim.Career"), "Commands", state, f) && (bool)Get(f, "AtSea") && Get(f, "Convoy") == null);
+        object from = Get(sail, "Position"); var legs = (IList)Get(sail, "Route"); legs.Clear();
+        foreach (var (bearing, nm) in new[] { (120.0, 150.0), (60.0, 900.0) }) { object leg = New(T("Core.State.RoutePoint")); from = Call(from.GetType(), "Offset", from, bearing, nm); Set(leg, "Point", from); legs.Add(leg); }
+        Set(sail, "SpeedKnots", 22.0); var begun = Now(); sight = Sight(0, sail);
+        object plan = Get(sight, "Route"); var foretold = Each(Get(sight, "Enemy")).ToList(); double off = 0, sailedNm = 0; int told = 0, missed = 0; var setOut = Get(sail, "Position"); DateTime lastSeen = default;
+        Check((bool)Get(plan, "Moves"), "a group with a route has one on the map");
         int pending = 0, arrived = 0, loose = 0;
         for (int i = 0; i < 36; i++)
         {
             Run(1.0 / 6); sight = Sight();
+            var there = (double[])Call(plan, "At", Now()); object now = Get(sail, "Position");
+            off = Math.Max(off, (double)Call(now.GetType(), "DistanceNm", now, Activator.CreateInstance(now.GetType(), there[0], there[1]))); sailedNm = (double)Call(now.GetType(), "DistanceNm", now, setOut);
+            var saw = ((IDictionary)ws0.GetField("watched", All).GetValue(null))[Get(sail, "Id")];
+            if (saw != null && (DateTime)Get(saw, "Seen") > begun && (DateTime)Get(saw, "Seen") != lastSeen) { lastSeen = (DateTime)Get(saw, "Seen"); told++; if (!foretold.Any(l => Equals(Get(Get(l, "Orbit"), "Service"), Get(saw, "By")) && Math.Abs(((DateTime)Get(l, "At") - lastSeen).TotalMinutes) <= 26)) missed++; }
             var due = Each(Get(w, "Looks")).Where(l => (string)Get(l, "Side") == "blue" && (DateTime)Get(l, "At") > Now()).ToList();
             var rings = Each(Get(sight, "Crafts")).Where(c => Get(c, "Waiting") != null).ToList();
             pending += rings.Count; arrived += sent.Count; if (due.Count > 0 && rings.Count == 0) loose++;
             Check(rings.All(c => (bool)Get(c, "Ours") && due.Any(l => (DateTime)Get(l, "At") == (DateTime)Get(c, "Waiting"))), "a ring only for pictures that are on their way");
         }
+        Console.WriteLine("  the route: " + sailedNm.ToString("0") + " nm in six hours, at most " + off.ToString("0.0") + " nm from the forecast; seen " + told + " times, " + missed + " not foretold");
+        Check(sailedNm > 250 && off < 5, "the forecast is where the group then is: " + sailedNm.ToString("0") + ", " + off.ToString("0.0"));
+        Check(told > 0 && missed == 0, "and the enemy's looks at it were on the list: " + told + ", " + missed);
         Console.WriteLine("  six hours: pictures waiting " + pending + " times, sent " + arrived + " times");
         Check(pending > 0 && arrived > 0 && loose == 0, "pictures wait at the satellites that took them, and are sent");
 

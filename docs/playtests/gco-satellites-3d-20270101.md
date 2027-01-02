@@ -16,6 +16,7 @@ Campaign Mod 1.0.7's own campaign; never seen on a screen. Any GCO campaign work
 | 9 | Theatre Commander, clock running | Now and then an amber ring at a blue group, then for three seconds an amber line to the ground |
 | 10 | Zoom in on a strait | The shapes on the ground fade out, ships and labels stay readable |
 | 11 | Look round your selected group | Strips across it with times, such as **04:12Z camera**: red the enemy's next three, blue our next. They match the list in the bar |
+| 11a | Give that group a long route, and look again | The list says **along its route**, strips and times change, and a small ring on the route shows where the group is at each look. Let the clock run to one of them: the group is at the ring |
 | 12 | Let the clock run some hours | Blue brackets and words (**6 ships, camera 03:01Z**) round enemy groups our satellites found; red ones at the places where the enemy saw those you command. Both stay where the look was, fade, and are gone after six hours. Words at the ten nearest |
 | 13 | **Passes** and **Ships** in the bar off | The strips go; the brackets go |
 | 14 | Turn **Satellite passes** off, restart the game | It stays off |
