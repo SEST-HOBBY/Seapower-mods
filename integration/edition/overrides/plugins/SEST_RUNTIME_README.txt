@@ -1,3 +1,31 @@
+MNO 1.2.27 | WHAT CHANGED (Runtime 1.38.0, MNO Ground War 1.1.0)
+Repaired: an aircraft loadout made with "Own..." can be launched at once; the first launch after
+saving could lose the aircraft. Ground battles at places in the hills have their defenders. Taking
+a place is a VICTORY and no longer a DRAW. Battles you want to lead yourself always stop Forward a
+day and Forward a week. The line for saved ship loadouts shows in the mission editor. Arleigh
+Burkes of U.S. Navy 2027 take SM-2 and SM-6 in the Tomahawk cells.
+GCO CAMPAIGN on the main menu, under CAMPAIGNS, opens Global Command Operations directly:
+Continue, New game or Load (GcoMenuButton=0 takes it out).
+Global Command Operations, sea traffic: merchant ships and boats in seas that had none, among
+them the English Channel, the North Sea, the Baltic, the Black Sea, the Yellow Sea and the waters
+off India and Panama, and more airways.
+Global Command Operations, land forces: up to three kinds of battalion for each of 49 nations,
+garrisons and air defence of 37 nations in a new campaign, missile batteries for sale in 26.
+A nation with a front of its own, such as South Korea, keeps its new divisions there.
+Global Command Operations, stealth: in strikes on the map a radar-guided missile's chance falls
+with the aircraft's radar size, to a sixth for a B-2 or an F-35, for both sides (StealthStrikes=0).
+Reports say "before they could fire their missiles" (StrikeWording=0 keeps the old words).
+Global Command Operations, medals have to be earned: the Navy Cross takes two capital ships or a
+win against three to one; a battle the campaign settles for you earns a commendation at most; the
+same medal comes again after two weeks to two months. What the old rules would have promoted you
+for still counts (MedalsEarned=0 brings them back).
+Global Command Operations, newspapers: "The Allied Watch" for Blue and "Fleet and Shore" for Red,
+each in its own voice. The memo about who gets the credit comes twice a war at most, and names
+fit 2028 (WorldPress=0 brings the old ones back).
+F11, Ground: pick a country first, then the base. A base that changes because of the way the
+troops go says so. The window of "Own..." has readable lists and a name for every place.
+Global Command Operations, airlift: American depots fly a 777 freighter as well.
+
 MNO 1.2.26 | WHAT CHANGED (Runtime 1.37.0, MNO Ground War 1.0.0)
 Global Command Operations, ground missions: F11, Ground. Send battalions by road, rail or air
 from a base of yours to a real place, in any part of the world, or drop them in open country.

@@ -1,4 +1,4 @@
-MODERN NAVAL OPERATIONS 1.2.26 - WHAT THIS ITEM CONTAINS
+MODERN NAVAL OPERATIONS 1.2.27 - WHAT THIS ITEM CONTAINS
 
 SEST-DEV's own work: the Global Command Operations world campaign, the
 six Task Force campaigns, their missions, briefings and service records,
@@ -48,7 +48,7 @@ wp_96l6 under land_units\, and ammunition\wp_77n6.ini. They build on the
 game's own units and models; nothing is taken from the Workshop items
 of the same names.
 
-Game versions: 1.2.26 runs on Sea Power's Default Public Version
+Game versions: 1.2.27 runs on Sea Power's Default Public Version
 (0.9.3-261116) and on the stable Public Beta (0.9.3-261216b).
 The two land add-ons of the world campaign, DCM: Expanded Ground Forces
 (3847479552) and DCM Construction Extension (3849094699), are Required
