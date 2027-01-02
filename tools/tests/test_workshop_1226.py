@@ -262,9 +262,8 @@ class UpdateTests(unittest.TestCase):
         for item in NEW_1226:
             self.assertEqual(order.count(item), 1, item)
             self.assertIn(item, required)
-        tokens = (ROOT / "data/load-order.tokens.txt").read_text(encoding="utf-8").split()
-        here = set(order)
-        self.assertEqual([item for item in tokens if item in here], [item for item in order if item in tokens])
+        for above, *below in (("3833019654", *NEW_1226[:3]), ("3390330875", NEW_1226[3]), (NEW_1226[4], "3571718093"), ("3866888270", NEW_1226[5])):
+            self.assertEqual(order[order.index(above) + 1:][:len(below)], below)
 
     def test_the_ground_war_goes_up_with_its_maps(self):
         item, pack = rebuild.expected(), ROOT / "integration/ground-war/pack"

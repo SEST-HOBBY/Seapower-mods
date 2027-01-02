@@ -70,11 +70,16 @@ class AircraftValues(unittest.TestCase):
         sold_then = {e["unit"] for e in self.published["catalogue"] if e.get("aircraft")}
         # Nor does an id older versions sold and that is an alias now: it has the newer unit's.
         from legacy_units import SOLD_BEFORE
+        from landings_airlift import LIFT
         self.assertLessEqual(changed, self.aircraft | sold_then | set(SOLD_BEFORE))
         published = {(e["unit"], e["side"]): e for e in self.published["catalogue"]}
         for entry in self.world["catalogue"]:
             if (entry["unit"], entry["side"]) in published:
-                self.assertEqual(entry, published[(entry["unit"], entry["side"])])
+                then = published[(entry["unit"], entry["side"])]
+                if entry["unit"] in LIFT:  # Landing ships open earlier since 1.2.26, never later.
+                    self.assertLessEqual(entry["tier"], then["tier"])
+                    entry = {**entry, "tier": then["tier"]}
+                self.assertEqual(entry, then)
 
     def test_tankers_and_drones_are_valued_as_what_they_are(self):
         v = self.values
