@@ -405,6 +405,7 @@ internal static class WorldScore
             var at = (DateTime)now.GetValue(state);
             lock (w)
             {
+                if (WorldRules.Turn(state, w.Score, at) is string rules) Say(state, rules);
                 // Reports every six hours, opinions and credits once a day.
                 if (at >= w.Score.Watch) { w.Score.Watch = at.AddHours(6); if (w.Ports.Count > 0) Watch(w, state); }
                 if (at.Date > w.Score.Day)
@@ -504,6 +505,7 @@ internal static class WorldScore
         }
     }
 
+    internal static DateTime Now(object state) => (DateTime)now.GetValue(state);
     internal static void Say(object state, string words) => Tell(state, words, notice);
     private static void Tell(object state, string words, object level) =>
         tell.Invoke(state, new[] { playerSide.GetValue(state), words, otherKind, level, null, 0 });

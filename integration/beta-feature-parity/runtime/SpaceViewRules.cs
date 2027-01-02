@@ -17,30 +17,49 @@ namespace Sest.RuntimeFixes;
 // and inside its edge. Straight above the middle of the view, height cannot be
 // seen; towards the edge of the globe it can.
 //
+// Drawn for one question at a time (owner, 2 January 2027, the revamp): who sees
+// me, what do I see, or everything. Of the coming looks one is on the map, the
+// next or the one picked on the timeline; the timeline has them all.
+//
 // Real heights would put a radar satellite at 1.08 Earth radii and one that
 // stays over one place at 6.6. The heights here keep the order and the
 // distances apart, not the scale.
-internal enum SpaceViewMode { Off = 0, Threats = 1, All = 2 }
-internal enum SpaceInk { Ours = 0, Theirs = 1, Waiting = 2 }
+internal enum SpaceViewMode { Off = 0, Threats = 1, All = 2, Ours = 3 }
+internal enum SpaceInk { Ours = 0, Theirs = 1, Waiting = 2, Plain = 3 }
 
 internal sealed class SpaceViewChoice
 {
     internal const double HoursMost = 12;
-    internal SpaceViewMode Mode = SpaceViewMode.All;
-    internal bool Radar = true, Camera = true, Signals = true, Ours = true, Theirs = true, Looks = true, Passes = true, Ships = true; // Looks: the list of the next looks; Passes: the same on the map
+    internal SpaceViewMode Mode = SpaceViewMode.Threats;
+    internal bool Radar = true, Camera = true, Signals = true, Strip = true, Ships = true, Timeline = true;
     internal bool Begun; // the map's own switch "Satellite passes" was turned on once; from then on it is the player's
-    internal double Hours; // how far ahead the map looks. Not kept.
+    // Not kept: how far ahead the map looks, and the look picked on the timeline.
+    internal double Hours;
+    internal string PickOrbit;
+    internal DateTime PickAt;
 
     internal bool Shows(SpaceService s) => s == SpaceService.Radar ? Radar : s == SpaceService.Camera ? Camera : s != SpaceService.Signals || Signals;
-    internal void Take(SpaceViewChoice c) { Mode = c.Mode; Radar = c.Radar; Camera = c.Camera; Signals = c.Signals; Ours = c.Ours; Theirs = c.Theirs; Looks = c.Looks; Passes = c.Passes; Ships = c.Ships; Begun = c.Begun; }
-    internal string Encode() => string.Join(" ", (int)Mode, Radar ? 1 : 0, Camera ? 1 : 0, Signals ? 1 : 0, Ours ? 1 : 0, Theirs ? 1 : 0, Looks ? 1 : 0, Passes ? 1 : 0, Ships ? 1 : 0, Begun ? 1 : 0);
+    internal void Show(SpaceService s, bool on) { if (s == SpaceService.Radar) Radar = on; else if (s == SpaceService.Camera) Camera = on; else Signals = on; }
+    internal void Pick(SpaceOver l) { PickOrbit = l?.Orbit.Id; PickAt = l?.At ?? default; }
+    // The same look a second later: its time moves a little when the ships change course.
+    internal bool Picked(SpaceOver l) => PickOrbit != null && l.Orbit.Id == PickOrbit && Math.Abs((l.At - PickAt).TotalMinutes) < 20;
+    internal void Take(SpaceViewChoice c) { Mode = c.Mode; Radar = c.Radar; Camera = c.Camera; Signals = c.Signals; Strip = c.Strip; Ships = c.Ships; Timeline = c.Timeline; Begun = c.Begun; }
+    internal string Encode() => string.Join(" ", "r2", (int)Mode, Radar ? 1 : 0, Camera ? 1 : 0, Signals ? 1 : 0, Strip ? 1 : 0, Ships ? 1 : 0, Timeline ? 1 : 0, Begun ? 1 : 0);
     internal static SpaceViewChoice Parse(string text)
     {
         var c = new SpaceViewChoice();
         var p = (text ?? "").Split(new[] { ' ', '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
-        if (p.Length != 10 || p.Any(x => x.Length != 1 || x[0] < '0' || x[0] > '2')) return c;
-        c.Mode = (SpaceViewMode)(p[0][0] - '0');
-        c.Radar = p[1] == "1"; c.Camera = p[2] == "1"; c.Signals = p[3] == "1"; c.Ours = p[4] == "1"; c.Theirs = p[5] == "1"; c.Looks = p[6] == "1"; c.Passes = p[7] == "1"; c.Ships = p[8] == "1"; c.Begun = p[9] == "1";
+        bool now = p.Length == 9 && p[0] == "r2";
+        if (!now && p.Length != 10 || p.Skip(now ? 1 : 0).Any(x => x.Length != 1 || x[0] < '0' || x[0] > '3')) return c;
+        if (now)
+        {
+            c.Mode = (SpaceViewMode)(p[1][0] - '0');
+            c.Radar = p[2] == "1"; c.Camera = p[3] == "1"; c.Signals = p[4] == "1"; c.Strip = p[5] == "1"; c.Ships = p[6] == "1"; c.Timeline = p[7] == "1"; c.Begun = p[8] == "1";
+            return c;
+        }
+        // As MNO 1.2.26 and 1.2.27 kept them, with eleven switches: off stays off, and the map's switch is not turned on a second time.
+        if (p[0] == "0") c.Mode = SpaceViewMode.Off;
+        c.Begun = p[9] == "1";
         return c;
     }
 }
@@ -123,6 +142,7 @@ internal sealed class SpaceShip
 {
     internal const double Hours = 6;
     internal bool Ours;             // ours, seen by the enemy's; else the enemy's, found by ours
+    internal string Name;           // of a group of ours
     internal double Lat, Lon;
     internal int Ships;             // 0: not known
     internal SpaceService By;
@@ -150,18 +170,38 @@ internal sealed class SpaceLaunch
     internal DateTime At;
 }
 
+// What the player's own satellites are to look at: the enemy's ships or base he
+// chose on the map, at the place he knows, or else his own force.
+internal sealed class SpaceTarget
+{
+    internal string Name, Place;    // Place: of WorldSpace.AskFor, null for his own force
+    internal double Lat, Lon;
+    internal bool Field;            // an airfield: a radar satellite tells nothing of it
+    internal bool Reach = true;     // pictures from there come to a commander of his rank
+    internal string Order;          // what stands on the button that turns a satellite to it
+    internal bool May;              // and if it can be pressed
+}
+
 // What the map shows besides the satellites themselves.
 internal sealed class SpaceScene
 {
-    internal IEnumerable<SpaceOver> Passes = new SpaceOver[0]; // the coming looks at the chosen force, both sides'
-    internal Func<SpaceOrbit, bool> Ours = o => false;
+    internal DateTime Now;                                     // the campaign's; the map may show a later time
+    internal IList<SpaceOver> Enemy = new SpaceOver[0], Own = new SpaceOver[0]; // the enemy's looks at the player's force, and ours at the target
     internal IEnumerable<SpaceShip> Ships = new SpaceShip[0];
     internal IEnumerable<SpaceLaunch> Launches = new SpaceLaunch[0];
+    internal double[] Force;                                   // where it is: no words over it
 }
 
-internal sealed class SpaceLabel { internal SpaceInk Ink; internal double X, Y; internal string Text; internal double Width => Text.Length * 6.2 + 8; internal const double Height = 16; }
+// Words on the map: a chip with a coloured edge, or two lines under a mark.
+internal sealed class SpaceLabel
+{
+    internal SpaceInk Ink; internal double X, Y; internal string Head, Rest = ""; internal bool Stack;
+    internal double Width => Stack ? Math.Max(Head.Length * 6.2, Rest.Length * 5.6) + 10 : Head.Length * 6.1 + Rest.Length * 5.7 + (Rest.Length > 0 ? 23 : 17);
+    internal double Height => Stack ? 28 : 20;
+    internal string Text => Rest.Length == 0 ? Head : Head + " " + Rest;
+}
 internal sealed class SpaceStroke { internal SpaceInk Ink; internal int Alpha; internal float Width; internal readonly List<double[]> Lines = new List<double[]>(); }
-internal sealed class SpaceArea { internal SpaceInk Ink; internal int Alpha; internal readonly List<double[]> Rings = new List<double[]>(); }
+internal sealed class SpaceArea { internal SpaceInk Ink; internal int Alpha, Layer; internal readonly List<double[]> Rings = new List<double[]>(); }
 internal sealed class SpaceMark { internal SpaceCraft Craft; internal SpaceFar Far; internal double X, Y; }
 
 internal sealed class SpacePicture
@@ -174,11 +214,10 @@ internal sealed class SpacePicture
     // Words never lie on other words or on a marked group: the later ones stay away.
     internal readonly List<double[]> Kept = new List<double[]>(); // the middles of the marked groups
     internal const double Bracket = 15;
-    internal bool Label(SpaceInk ink, double x, double y, string text)
+    internal bool Label(SpaceLabel l)
     {
-        var l = new SpaceLabel { Ink = ink, X = x, Y = y, Text = text };
-        if (Labels.Any(k => k.X < l.X + l.Width + 2 && l.X < k.X + k.Width + 2 && Math.Abs(k.Y - l.Y) < SpaceLabel.Height + 2) ||
-            Kept.Any(k => l.X < k[0] + Bracket && k[0] - Bracket < l.X + l.Width && l.Y < k[1] + Bracket && k[1] - Bracket < l.Y + SpaceLabel.Height)) return false;
+        if (Labels.Any(k => k.X < l.X + l.Width + 2 && l.X < k.X + k.Width + 2 && k.Y < l.Y + l.Height + 2 && l.Y < k.Y + k.Height + 2) ||
+            Kept.Any(k => l.X < k[0] + Bracket && k[0] - Bracket < l.X + l.Width && l.Y < k[1] + Bracket && k[1] - Bracket < l.Y + l.Height)) return false;
         Labels.Add(l);
         return true;
     }
@@ -194,12 +233,13 @@ internal sealed class SpacePicture
         if (s == null) Strokes.Add(s = new SpaceStroke { Ink = ink, Alpha = a, Width = width });
         s.Lines.Add(points.ToArray());
     }
-    internal void Area(SpaceInk ink, double alpha, List<double> ring)
+    // Areas of one layer are one shape, without a darker part where two overlap. Each layer above 0 lies over the last, and is fainter than a step.
+    internal void Area(SpaceInk ink, double alpha, List<double> ring, int layer = 0)
     {
-        int a = Rounded(alpha);
+        int a = layer == 0 ? Rounded(alpha) : Math.Max(1, (int)Math.Round(alpha * 255));
         if (a == 0 || ring.Count < 6) return;
-        var s = Areas.FirstOrDefault(k => k.Ink == ink && k.Alpha == a);
-        if (s == null) Areas.Add(s = new SpaceArea { Ink = ink, Alpha = a });
+        var s = Areas.FirstOrDefault(k => k.Ink == ink && k.Alpha == a && k.Layer == layer);
+        if (s == null) Areas.Add(s = new SpaceArea { Ink = ink, Alpha = a, Layer = layer });
         s.Rings.Add(ring.ToArray());
     }
 }
@@ -254,12 +294,28 @@ internal sealed class SpaceRoute
     }
 }
 
+// The coming twelve hours as a line: shares of its length, from now on.
+internal sealed class SpaceTick { internal SpaceOver Look; internal int Row; internal double Share; internal bool Ours, Focus; }
+internal sealed class SpaceLine
+{
+    internal DateTime Now;
+    internal string Title = "", Note = "", Gap; // Gap: null without one
+    internal double GapFrom, GapTo;
+    internal readonly List<SpaceTick> Ticks = new List<SpaceTick>();
+    internal double Share(DateTime t) => (t - Now).TotalHours / SpaceViewRules.AheadHours;
+    internal string Hour(int hours) => hours == 0 ? "now" : SpaceViewRules.Clock(Now.AddHours(hours), Now).Substring(0, 5);
+    // The mark under the mouse, in pixels along a line so long; the nearest in that row.
+    internal SpaceTick Hit(double x, int row, double length, double within = 8) =>
+        Ticks.Where(t => t.Row == row && Math.Abs(t.Share * length - x) <= within).OrderBy(t => Math.Abs(t.Share * length - x)).FirstOrDefault();
+    // Where the mouse puts the map's time; at the very left it is now.
+    internal static double Hours(double x, double length) { double h = Math.Round(x / length * SpaceViewRules.AheadHours * 20) / 20; return h < 0.1 ? 0 : Math.Min(SpaceViewRules.AheadHours, h); }
+}
+
 internal static class SpaceViewRules
 {
     internal const double CameraHeight = 1.05, RadarHeight = 1.08, SignalsHeight = 1.115, LoopLow = 1.15, LoopHigh = 1.32, FarHeight = 1.40;
-    internal const double TailDeg = 72, AheadDeg = 48, StepDeg = 2;
+    internal const double TailDeg = 72, StepDeg = 2;
     internal const double SoonMinutes = 90;     // "near": a look at the player's forces within this time
-    internal const double Faint = 0.42;         // of a group that concerns nobody now
     private const int TailSteps = 6;
     private const double Nm = 3440.065;
 
@@ -271,253 +327,226 @@ internal static class SpaceViewRules
         return SpaceVector.At(lat, lon, height);
     }
 
-    // The next group is drawn so that the map's own symbols can be read through it.
-    internal static SpacePicture Draw(SpaceCamera camera, DateTime at, IEnumerable<SpaceCraft> crafts, IEnumerable<SpaceFar> far, SpaceViewChoice choice, SpaceScene scene = null)
+    internal static SpacePicture Draw(SpaceCamera camera, DateTime at, IEnumerable<SpaceCraft> crafts, IEnumerable<SpaceFar> far, SpaceViewChoice choice, SpaceScene scene)
     {
         var p = new SpacePicture();
         if (choice.Mode == SpaceViewMode.Off) return p;
-        // A cone over the whole screen says nothing: cones go as the map is zoomed in.
-        double wide = Math.Min(camera.Width, camera.Height) / Math.Max(1e-9, camera.Scale) * Nm, cones = Math.Max(0, Math.Min(1, (wide - 500) / 900));
-        if (scene != null)
+        if (scene.Force != null && camera.Project(SpaceVector.At(scene.Force[0], scene.Force[1]), out double fx, out double fy)) p.Kept.Add(new[] { fx, fy });
+        var focus = Focus(scene, at, choice);
+        if (focus != null && choice.Strip) Look(p, camera, scene, focus, scene.Enemy.Contains(focus));
+        if (choice.Ships)
         {
-            if (choice.Ships && choice.Hours <= 0) {
-                // A campaign has fifty of them: each has its brackets, the nearest their words.
-                int told = 0;
-                foreach (var s in scene.Ships.OrderBy(s => s.Nm).ThenByDescending(s => s.Seen)) if (Ship(p, camera, at, s, choice, told < ShipWords)) told++;
-            }
-            if (choice.Passes) Passes(p, camera, at, scene, choice);
+            // A campaign has fifty of them: each has its ring, the nearest their words.
+            int told = 0;
+            foreach (var s in scene.Ships.OrderBy(s => s.Nm).ThenByDescending(s => s.Seen)) if (Ship(p, camera, scene.Now, s, choice, told < ShipWords)) told++;
         }
         foreach (var c in crafts)
         {
-            if (!choice.Shows(c.Orbit.Service) || !(c.Ours ? choice.Ours : choice.Theirs)) continue;
-            if (choice.Mode == SpaceViewMode.Threats && (c.Ours || !c.Near)) continue;
-            Craft(p, camera, at, c, cones);
+            bool chosen = focus != null && ReferenceEquals(c.Orbit, focus.Orbit);
+            if (!choice.Shows(c.Orbit.Service) || !chosen && !Wanted(c, choice.Mode, scene, at)) continue;
+            Craft(p, camera, at, c, choice.Mode == SpaceViewMode.All, chosen ? focus : null, focus != null && choice.Mode == SpaceViewMode.All);
         }
-        if (choice.Mode == SpaceViewMode.All && choice.Hours <= 0)
-            foreach (var f in far) if (f.Ours ? choice.Ours : choice.Theirs) Far(p, camera, at, f);
-        if (scene != null && choice.Hours <= 0) Launches(p, camera, at, scene.Launches, choice);
+        // The warning satellites have nothing to say until something is launched.
+        var hot = at > scene.Now.AddMinutes(1) ? new List<SpaceLaunch>() : scene.Launches.Where(l => (at - l.At).TotalMinutes is double m && m >= 0 && m <= SpaceLaunch.Minutes && !(l.Ours && choice.Mode == SpaceViewMode.Threats)).ToList();
+        if (hot.Count > 0)
+        {
+            foreach (var f in far) if (f.Ours) Far(p, camera, at, f);
+            Launches(p, camera, at, hot);
+        }
         return p;
     }
 
-    // ---- The coming passes, on the ground ----------------------------------------------
+    private static bool Wanted(SpaceCraft c, SpaceViewMode mode, SpaceScene scene, DateTime at) =>
+        mode == SpaceViewMode.All || (mode == SpaceViewMode.Threats ? !c.Ours && (c.Near || c.Hears)
+            : c.Ours && (c.Waiting != null || c.Beam != null || scene.Own.Any(l => ReferenceEquals(l.Orbit, c.Orbit) && l.At >= at.AddMinutes(-2) && l.At <= at.AddMinutes(SoonMinutes))));
 
-    internal const int EnemyPasses = 3, OwnPasses = 1;
-    private const double PassDeg = 11;
+    // ---- The look on the map ----------------------------------------------------------
 
-    // The strips of the next looks at the chosen force, as wide as they see, with
-    // the time. The next is strong and filled, the later ones are fainter outlines.
-    private static void Passes(SpacePicture p, SpaceCamera camera, DateTime at, SpaceScene scene, SpaceViewChoice choice)
+    // The looks the timeline has for this view, in the order of time.
+    internal static List<SpaceOver> Looks(SpaceScene s, SpaceViewChoice c) =>
+        (c.Mode == SpaceViewMode.Threats ? s.Enemy : c.Mode == SpaceViewMode.Ours ? s.Own : c.Mode == SpaceViewMode.All ? s.Enemy.Concat(s.Own) : new SpaceOver[0])
+            .Where(l => c.Shows(l.Orbit.Service) && l.At >= s.Now.AddMinutes(-2)).OrderBy(l => l.At).ToList();
+
+    // The one picked on the timeline; without one the next from the time the map shows. With everything on the map, only a picked one.
+    internal static SpaceOver Focus(SpaceScene s, DateTime at, SpaceViewChoice c)
     {
-        int[] drawn = { 0, 0 };
-        foreach (var l in scene.Passes.OrderBy(l => l.At))
-        {
-            var o = l.Orbit; bool ours = scene.Ours(o);
-            if (l.At < at.AddMinutes(-2) || !choice.Shows(o.Service) || !(ours ? choice.Ours : choice.Theirs) || ours && choice.Mode == SpaceViewMode.Threats) continue;
-            int nth = drawn[ours ? 1 : 0]++;
-            if (nth >= (ours ? OwnPasses : EnemyPasses)) continue;
-            var ink = ours ? SpaceInk.Ours : SpaceInk.Theirs;
-            double strength = nth == 0 ? 1 : nth == 1 ? 0.7 : 0.5, half = o.SwathNm / 2 / Nm, secondsPerDeg = o.Minutes * 60 / 360;
-            SpaceVector Ground(double d, double side)
-            {
-                DateTime t = l.At.AddSeconds(d * secondsPerDeg);
-                var up = Place(o, t, 1); var next = Place(o, t.AddSeconds(20), 1);
-                var along = (next + up * -next.Dot(up)).Unit();
-                return (up + up.Cross(along) * Math.Tan(side)).Unit();
-            }
-            var ring = new List<double>(); bool whole = true;
-            void Edge(double d, double side) { whole &= camera.Project(Ground(d, side), out double x, out double y); ring.Add(x); ring.Add(y); }
-            for (double d = -PassDeg; d <= PassDeg; d += StepDeg) Edge(d, half);
-            for (double d = PassDeg; d >= -PassDeg; d -= StepDeg) Edge(d, -half);
-            if (whole && nth == 0) p.Area(ink, 0.09, ring); // one over the other, they would hide the map
-            foreach (double side in new[] { -half, half }) Arc(p, camera, ink, 0.6 * strength, 1f, d => Ground(d, side), -PassDeg, PassDeg);
-            // An arrow head: the way it flies.
-            if (camera.Project(Ground(PassDeg, 0), out double ax, out double ay) & camera.Project(Ground(PassDeg - 1.2, 0.014), out double bx, out double by) & camera.Project(Ground(PassDeg - 1.2, -0.014), out double cx, out double cy))
-                p.Line(ink, 0.9 * strength, 1.6f, new List<double> { bx, by, ax, ay, cx, cy });
-            // Where the force will be by then, when it is on its way.
-            if (l.Sailed && camera.Project(SpaceVector.At(l.Lat, l.Lon), out double fx, out double fy)) p.Line(ink, 0.9 * strength, 1.6f, Round(fx, fy, 5));
-            // The time stands where there is room for it, off the force itself.
-            string text = Clock(l.At, at) + " " + Name(o.Service).Replace(" satellites", "");
-            foreach (double d in new[] { -PassDeg * 0.75, PassDeg * 0.75, -PassDeg * 0.45, PassDeg * 0.45 })
-                if (camera.Project(Ground(d, 0), out double x, out double y) && x > 0 && y > 0 && x < camera.Width && y < camera.Height && p.Label(ink, x - text.Length * 3.1, y - 8, text)) break;
-        }
+        var looks = Looks(s, c);
+        var picked = looks.Where(c.Picked).OrderBy(l => Math.Abs((l.At - c.PickAt).TotalMinutes)).FirstOrDefault();
+        return picked ?? (c.Mode == SpaceViewMode.All ? null : looks.FirstOrDefault(l => l.At >= at.AddMinutes(-2)));
     }
+
+    private const double EdgeDeg = 11, SoftDeg = 18;
+    private const int SoftLayers = 10;
+
+    // Its strip, as wide as it sees, with soft ends: it does not begin or end there.
+    private static void Look(SpacePicture p, SpaceCamera camera, SpaceScene scene, SpaceOver l, bool enemy)
+    {
+        var o = l.Orbit; var ink = enemy ? SpaceInk.Theirs : SpaceInk.Ours;
+        double half = o.SwathNm / 2 / Nm, secondsPerDeg = o.Minutes * 60 / 360;
+        SpaceVector Ground(double d, double side)
+        {
+            DateTime t = l.At.AddSeconds(d * secondsPerDeg);
+            var up = Place(o, t, 1); var next = Place(o, t.AddSeconds(20), 1);
+            var along = (next + up * -next.Dot(up)).Unit();
+            return (up + up.Cross(along) * Math.Tan(side)).Unit();
+        }
+        // As far as both its edges are on this side of the globe.
+        bool There(double d) => camera.Project(Ground(d, half), out _, out _) & camera.Project(Ground(d, -half), out _, out _);
+        if (There(0))
+        {
+            double first = 0, last = 0;
+            while (first > -SoftDeg && There(first - 1)) first--;
+            while (last < SoftDeg && There(last + 1)) last++;
+            for (int i = 0; i < SoftLayers; i++)
+            {
+                double reach = SoftDeg - i * (SoftDeg - EdgeDeg + 3) / SoftLayers, from = Math.Max(first, -reach), to = Math.Min(last, reach);
+                if (to - from < 1) continue;
+                var ring = new List<double>();
+                void Edge(double d, double side) { camera.Project(Ground(d, side), out double x, out double y); ring.Add(x); ring.Add(y); }
+                int steps = (int)Math.Ceiling((to - from) / StepDeg);
+                for (int k = 0; k <= steps; k++) Edge(from + (to - from) * k / steps, half);
+                for (int k = steps; k >= 0; k--) Edge(from + (to - from) * k / steps, -half);
+                p.Area(ink, 0.019, ring, i + 1);
+            }
+        }
+        foreach (double side in new[] { -half, half }) Arc(p, camera, ink, 0.6, 1.2f, d => Ground(d, side), -EdgeDeg, EdgeDeg);
+        // An arrow head: the way it flies.
+        if (camera.Project(Ground(EdgeDeg, 0), out double ax, out double ay) & camera.Project(Ground(EdgeDeg - 1, 0.012), out double bx, out double by) & camera.Project(Ground(EdgeDeg - 1, -0.012), out double cx, out double cy))
+            p.Line(ink, 0.7, 1.6f, new List<double> { bx, by, ax, ay, cx, cy });
+        // What it is and when, where there is room for it in the strip, off the force itself.
+        var chip = new SpaceLabel { Ink = ink, Head = (enemy ? "Enemy " : "Our ") + Short(o.Service), Rest = Clock(l.At, scene.Now) + ", " + In(l.At - scene.Now) };
+        foreach (double d in new[] { -9.0, 9, -6, 6, -12, 12, -3.5, 3.5 })
+        {
+            if (!camera.Project(Ground(d, 0), out double x, out double y)) continue;
+            chip.X = x - chip.Width / 2; chip.Y = y - 10;
+            if (chip.X > 4 && chip.Y > 4 && chip.X + chip.Width < camera.Width - 4 && chip.Y + chip.Height < camera.Height - 4 && p.Label(chip)) break;
+        }
+        // Where the force will be by then, when it is on its way.
+        if (!enemy || !l.Sailed || !camera.Project(SpaceVector.At(l.Lat, l.Lon), out double fx, out double fy)) return;
+        p.Area(ink, 0.19, Round(fx, fy, 8)); p.Line(ink, 0.95, 1.8f, Round(fx, fy, 8));
+        var you = new SpaceLabel { Ink = SpaceInk.Plain, Head = "You are here at " + Clock(l.At, scene.Now) };
+        foreach (var (dx, dy) in new[] { (16.0, 8.0), (-16 - you.Width, 8), (16, -28), (-16 - you.Width, -28), (18, 22) }) { you.X = fx + dx; you.Y = fy + dy; if (p.Label(you)) break; }
+    }
+
+    private static string Short(SpaceService s) => s == SpaceService.Radar ? "radar" : s == SpaceService.Camera ? "camera" : "signals";
+    private static string In(TimeSpan t) => t.TotalMinutes < 1 ? "now" : "in " + Age(t);
+    internal static string Age(TimeSpan t) { double m = Math.Max(0, Math.Floor(t.TotalMinutes + 0.01)); return m < 60 ? m.ToString("0") + " min" : Math.Floor(m / 60).ToString("0") + " h " + (m % 60).ToString("00"); }
 
     // ---- Ships -----------------------------------------------------------------------
 
-    // Brackets round the place, and by which satellites and when.
+    // A ring round the place that empties as the report gets older, and under it
+    // what was seen, by which satellites and how long ago.
     internal const int ShipWords = 10;
-    private static bool Ship(SpacePicture p, SpaceCamera camera, DateTime at, SpaceShip s, SpaceViewChoice choice, bool words)
+    private static bool Ship(SpacePicture p, SpaceCamera camera, DateTime now, SpaceShip s, SpaceViewChoice choice, bool words)
     {
-        double hours = (at - s.Seen).TotalHours;
-        if (hours < -0.02 || hours > SpaceShip.Hours || !choice.Shows(s.By) || !(s.Ours ? choice.Theirs : choice.Ours) || !s.Ours && choice.Mode == SpaceViewMode.Threats) return false;
+        double hours = (now - s.Seen).TotalHours;
+        if (hours < -0.02 || hours > SpaceShip.Hours || !choice.Shows(s.By) || choice.Mode == (s.Ours ? SpaceViewMode.Ours : SpaceViewMode.Threats)) return false;
         if (!camera.Project(SpaceVector.At(s.Lat, s.Lon), out double x, out double y) || x < 0 || y < 0 || x > camera.Width || y > camera.Height) return false;
         var ink = s.Ours ? SpaceInk.Theirs : SpaceInk.Ours; // whose satellites
-        double alpha = 1 - 0.6 * Math.Max(0, hours) / SpaceShip.Hours;
-        const double R = SpacePicture.Bracket, L = 5;
+        double left = 1 - Math.Max(0, hours) / SpaceShip.Hours;
+        const double R = SpacePicture.Bracket;
         p.Kept.Add(new[] { x, y });
-        foreach (int i in new[] { -1, 1 }) foreach (int j in new[] { -1, 1 })
-            p.Line(ink, alpha, 1.8f, new List<double> { x + i * (R - L), y + j * R, x + i * R, y + j * R, x + i * R, y + j * (R - L) });
+        p.Line(ink, 0.2, 1.2f, Round(x, y, R));
+        p.Line(ink, 0.45 + 0.5 * left, 2.2f, Round(x, y, R, left));
         if (!words) return false;
-        string text = Words(s, at);
-        return p.Label(ink, x - text.Length * 3.1 - 4, y + R + 3, text); // under it: names stand beside the map's symbols
+        var l = new SpaceLabel { Ink = ink, Stack = true, Y = y + R + 3 }; // under it: names stand beside the map's symbols
+        Words(s, now, out l.Head, out l.Rest);
+        l.X = x - l.Width / 2;
+        return p.Label(l);
     }
 
-    internal static string Words(SpaceShip s, DateTime now)
+    internal static void Words(SpaceShip s, DateTime now, out string head, out string rest)
     {
-        string by = Name(s.By).Replace(" satellites", ""), when = Clock(s.Seen, now);
-        if (s.Ours) return (s.By == SpaceService.Signals ? "heard by enemy " : "seen by enemy ") + by + " " + when;
         // Listeners hear a radar. What carries it they do not see.
-        if (s.By == SpaceService.Signals) return "radiates, signals " + when;
-        return (s.Ships <= 0 ? "ships" : s.Ships == 1 ? "1 ship" : s.Ships + " ships") + ", " + by + " " + when;
+        head = s.Ours ? (s.Name ?? "You") + (s.By == SpaceService.Signals ? " heard here" : " seen here")
+            : s.By == SpaceService.Signals ? "radar heard" : s.Ships <= 0 ? "ships" : s.Ships == 1 ? "1 ship" : s.Ships + " ships";
+        rest = (s.By == SpaceService.Signals && !s.Ours ? "" : Short(s.By) + ", ") + Age(now - s.Seen);
     }
 
     // ---- Launches ----------------------------------------------------------------------
 
     // All a warning satellite shows: the place of a launch, and the satellite that saw it.
-    private static void Launches(SpacePicture p, SpaceCamera camera, DateTime at, IEnumerable<SpaceLaunch> launches, SpaceViewChoice choice)
+    private static void Launches(SpacePicture p, SpaceCamera camera, DateTime at, IEnumerable<SpaceLaunch> launches)
     {
         foreach (var l in launches.OrderByDescending(l => l.At))
         {
-            double minutes = (at - l.At).TotalMinutes;
-            if (minutes < 0 || minutes > SpaceLaunch.Minutes || l.Ours && choice.Mode == SpaceViewMode.Threats || !camera.Project(SpaceVector.At(l.Lat, l.Lon), out double x, out double y)) continue;
+            if (!camera.Project(SpaceVector.At(l.Lat, l.Lon), out double x, out double y)) continue;
             p.Line(SpaceInk.Waiting, 1, 2f, Round(x, y, 7));
             p.Line(SpaceInk.Waiting, 0.6, 1.3f, Round(x, y, 14));
-            p.Label(SpaceInk.Waiting, x + 18, y - 8, (l.Ours ? "our launch " : "missile launch ") + Clock(l.At, at));
+            p.Label(new SpaceLabel { Ink = SpaceInk.Waiting, X = x + 18, Y = y - 10, Head = l.Ours ? "Our launch" : "Missile launch", Rest = Clock(l.At, at) });
             var eye = p.Marks.Where(m => m.Far != null && m.Far.Ours).OrderBy(m => (m.X - x) * (m.X - x) + (m.Y - y) * (m.Y - y)).FirstOrDefault();
             if (eye != null) p.Line(SpaceInk.Waiting, 0.6, 1.3f, new List<double> { eye.X, eye.Y, x, y });
         }
     }
 
-    private static void Craft(SpacePicture p, SpaceCamera camera, DateTime at, SpaceCraft c, double cones)
+    // ---- The satellites ----------------------------------------------------------------
+
+    // One symbol for a group, with the way it came. look: the look on the map is its own.
+    private static void Craft(SpacePicture p, SpaceCamera camera, DateTime at, SpaceCraft c, bool all, SpaceOver look, bool behind)
     {
         var o = c.Orbit;
-        double height = Height(o.Service), strength = c.Near ? 1 : Faint, secondsPerDeg = o.Minutes * 60 / 360;
+        double height = Height(o.Service), strength = look != null ? 1 : behind ? 0.45 : 0.85, secondsPerDeg = o.Minutes * 60 / 360, tail = all ? TailDeg : look != null ? 42 : 26;
         var ink = c.Ours ? SpaceInk.Ours : SpaceInk.Theirs;
-        float width = c.Near ? 2f : 1.3f;
-
-        // Where it has been: fading.
+        float width = look != null ? 2.4f : 1.7f;
         for (int part = 0; part < TailSteps; part++)
         {
-            double from = -TailDeg * part / TailSteps, to = -TailDeg * (part + 1) / TailSteps;
+            double from = -tail * part / TailSteps, to = -tail * (part + 1) / TailSteps;
             Arc(p, camera, ink, strength * 0.9 * Math.Pow(1 - (part + 0.35) / TailSteps, 1.3), width, d => Place(o, at.AddSeconds(d * secondsPerDeg), height), from, to);
         }
-        // Where it goes: dashes, cut here and not by the map, which is slow at it.
-        for (double d = StepDeg; d < AheadDeg; d += 2 * StepDeg)
-            Arc(p, camera, ink, strength * 0.62 * (1 - d / (AheadDeg * 1.5)), width, x => Place(o, at.AddSeconds(x * secondsPerDeg), height), d, d + StepDeg);
+        // The way it still has to go to the look, half a round of it at most.
+        if (look != null && look.At > at) Arc(p, camera, ink, 0.34, 1.4f, d => Place(o, at.AddSeconds(d * secondsPerDeg), height), 0, Math.Min(180, (look.At - at).TotalSeconds / secondsPerDeg + EdgeDeg));
 
         var here = Place(o, at, height);
-        var ahead = Place(o, at.AddSeconds(20), height);
-        SpaceVector up = here.Unit(), along = (ahead + here * (-ahead.Dot(up) / here.Dot(up))).Unit(), across = up.Cross(along);
-        bool seen = camera.Project(here, out double hx, out double hy);
-        if (seen && cones > 0) Cone(p, camera, c, up, along, across, here, ink, strength * cones);
-        // One mark for each satellite of the group, side by side as their looks are.
-        double half = o.SwathNm / 2 / Nm, unit = c.Near ? 5 : 3.6;
-        int n = Math.Max(1, Math.Min(6, c.Satellites));
-        for (int i = 0; i < n; i++)
-        {
-            var q = (up + across * Math.Tan(half * (2.0 * (i + 0.5) / n - 1))).Unit() * height;
-            if (!camera.Project(q, out double x, out double y)) continue;
-            Mark(p, o.Service, ink, 0.25 + 0.7 * strength, x, y, n > 3 ? unit * 0.8 : unit);
-        }
-        if (!seen) return;
-        p.Marks.Add(new SpaceMark { Craft = c, X = hx, Y = hy });
+        if (!camera.Project(here, out double x, out double y)) return;
+        camera.Project(Place(o, at.AddSeconds(20), height), out double nx, out double ny);
+        Symbol(p, o.Service, ink, 0.95 * Math.Max(0.6, strength), x, y, nx - x, ny - y, look != null ? 1.05 : 0.8, c.Blind != null);
+        p.Marks.Add(new SpaceMark { Craft = c, X = x, Y = y });
+        // It hears a group of ours that radiates: this moment, not a forecast.
+        if (c.Hears) p.Label(new SpaceLabel { Ink = ink, Head = "Hears your radars", X = x + 18, Y = y - 10 });
         // Pictures taken and not with the player yet.
-        if (c.Waiting is DateTime until && until > at) p.Line(SpaceInk.Waiting, 0.9, 1.6f, Round(hx, hy, 11));
+        if (c.Waiting is DateTime until && until > at) p.Line(SpaceInk.Waiting, 0.9, 1.6f, Round(x, y, 19));
         if (c.Beam != null)
             for (int i = 1; i < c.Beam.Count; i++)
                 if (camera.Project(c.Beam[i - 1], out double x0, out double y0) & camera.Project(c.Beam[i], out double x1, out double y1))
                     p.Line(SpaceInk.Waiting, 0.9, 2f, new List<double> { x0, y0, x1, y1 });
     }
 
-    // What it looks at, as wide as the campaign has it (SpaceOrbit.SwathNm), and
-    // the rays down to it. Radar looks to both sides and not straight down,
-    // cameras straight down, listeners all round.
-    private static void Cone(SpacePicture p, SpaceCamera camera, SpaceCraft c, SpaceVector up, SpaceVector along, SpaceVector across, SpaceVector here, SpaceInk ink, double strength)
+    // Seen from above, flying along (ux, uy): a radar satellite with its long
+    // antenna across, a camera satellite as a tube with two wings, a listener as a
+    // cross of antennas. Hollow while it sees nothing where it is.
+    internal static void Symbol(SpacePicture p, SpaceService s, SpaceInk ink, double alpha, double x, double y, double ux, double uy, double size, bool hollow = false)
     {
-        double half = c.Orbit.SwathNm / 2 / Nm;
-        SpaceVector Ground(double a, double b) => (up + along * Math.Tan(a) + across * Math.Tan(b)).Unit();
-        var rings = new List<List<SpaceVector>>();
-        if (c.Orbit.Service == SpaceService.Signals)
+        double n = Math.Sqrt(ux * ux + uy * uy);
+        if (n < 1e-6) { ux = 1; uy = 0; } else { ux /= n; uy /= n; }
+        List<double> At(params double[] q)
         {
-            var ring = new List<SpaceVector>();
-            for (int i = 0; i < 40; i++) ring.Add((up * Math.Cos(half) + (along * Math.Cos(i * Math.PI / 20) + across * Math.Sin(i * Math.PI / 20)) * Math.Sin(half)).Unit());
-            rings.Add(ring);
+            var r = new List<double>();
+            for (int i = 0; i < q.Length; i += 2) { double a = q[i] * size, b = q[i + 1] * size; r.Add(x + a * ux - b * uy); r.Add(y + a * uy + b * ux); }
+            return r;
         }
+        void Box(double x0, double y0, double x1, double y1, double fill)
+        {
+            if (fill > 0) p.Area(ink, fill * alpha, At(x0, y0, x1, y0, x1, y1, x0, y1));
+            p.Line(ink, alpha, 1.3f, At(x0, y0, x1, y0, x1, y1, x0, y1, x0, y0));
+        }
+        double body = hollow ? 0 : 1, wing = hollow ? 0 : 0.35;
+        if (s == SpaceService.Radar) { Box(-3.5, -16, 3.5, -4, wing); Box(-3.5, 4, 3.5, 16, wing); Box(-5, -4, 5, 4, body); }
+        else if (s == SpaceService.Camera) { Box(-3.5, -16, 3.5, -7, wing); Box(-3.5, 7, 3.5, 16, wing); p.Line(ink, alpha, 1.3f, At(0, -7, 0, -4)); p.Line(ink, alpha, 1.3f, At(0, 4, 0, 7)); Box(-8, -4, 7, 4, body); Box(7, -2.5, 11, 2.5, 0); }
         else
         {
-            double deep = c.Orbit.Service == SpaceService.Camera ? Math.Min(half, 110 / Nm) : 45 / Nm;
-            var sides = c.Orbit.Service == SpaceService.Camera ? new[] { new[] { -half, half } } : new[] { new[] { -half, -half * 0.14 }, new[] { half * 0.14, half } };
-            foreach (var s in sides)
-            {
-                var ring = new List<SpaceVector>();
-                for (int i = 0; i <= 6; i++) ring.Add(Ground(deep, s[0] + (s[1] - s[0]) * i / 6));
-                for (int i = 6; i >= 0; i--) ring.Add(Ground(-deep, s[0] + (s[1] - s[0]) * i / 6));
-                rings.Add(ring);
-            }
-        }
-        bool sees = c.Blind == null;
-        double fill = (c.Hears ? 0.30 : c.Near ? 0.19 : 0.14) * strength, edge = (c.Hears ? 1 : 0.75) * strength;
-        camera.Project(here, out double hx, out double hy);
-        foreach (var ring in rings)
-        {
-            var flat = new List<double>();
-            bool whole = true;
-            foreach (var g in ring) { whole &= camera.Project(g, out double x, out double y); flat.Add(x); flat.Add(y); }
-            if (!whole) continue; // over the edge of the globe
-            if (sees) p.Area(ink, fill, flat);
-            var corners = Hull(flat, hx, hy, out bool inside);
-            if (sees && !inside) p.Area(ink, fill * 0.7, corners);
-            // The edge of what it sees; broken where it sees nothing now.
-            int count = ring.Count;
-            for (int i = 0; i < count; i++)
-            {
-                if (!sees && i % 2 == 1) continue;
-                int j = (i + 1) % count;
-                p.Line(ink, sees ? edge : edge * 0.6, 1f, new List<double> { flat[2 * i], flat[2 * i + 1], flat[2 * j], flat[2 * j + 1] });
-            }
-            if (c.Orbit.Service == SpaceService.Signals) continue;
-            foreach (int i in new[] { 0, 6, 7, 13 }) p.Line(ink, edge * 0.45, 1f, new List<double> { hx, hy, flat[2 * i], flat[2 * i + 1] });
+            foreach (int side in new[] { -1, 1 }) p.Line(ink, alpha, 1.4f, At(-12, -12 * side, 12, 12 * side));
+            var disc = Round(x, y, 5 * size);
+            if (!hollow) p.Area(ink, alpha, disc);
+            p.Line(ink, alpha, 1.3f, disc);
         }
     }
 
-    // The outline of a cone on the screen: of its foot and its top together.
-    internal static List<double> Hull(List<double> foot, double topX, double topY, out bool inside)
+    // From the top, clockwise; share: as much of it as is left.
+    private static List<double> Round(double x, double y, double r, double share = 1)
     {
-        var all = new List<double[]>();
-        for (int i = 0; i + 1 < foot.Count; i += 2) all.Add(new[] { foot[i], foot[i + 1] });
-        var top = new[] { topX, topY };
-        all.Add(top);
-        all = all.OrderBy(q => q[0]).ThenBy(q => q[1]).ToList();
-        List<double[]> Half(IEnumerable<double[]> points)
-        {
-            var h = new List<double[]>();
-            foreach (var q in points)
-            {
-                while (h.Count > 1 && (h[h.Count - 1][0] - h[h.Count - 2][0]) * (q[1] - h[h.Count - 2][1]) - (h[h.Count - 1][1] - h[h.Count - 2][1]) * (q[0] - h[h.Count - 2][0]) <= 0) h.RemoveAt(h.Count - 1);
-                h.Add(q);
-            }
-            h.RemoveAt(h.Count - 1);
-            return h;
-        }
-        var hull = Half(all).Concat(Half(Enumerable.Reverse(all))).ToList();
-        inside = !hull.Contains(top);
-        return hull.SelectMany(q => q).ToList();
-    }
-
-    private static List<double> Round(double x, double y, double r)
-    {
-        var ring = new List<double>();
-        for (int i = 0; i <= 12; i++) { ring.Add(x + r * Math.Cos(i * Math.PI / 6)); ring.Add(y + r * Math.Sin(i * Math.PI / 6)); }
+        var ring = new List<double>(); int n = Math.Max(2, (int)Math.Ceiling((r > 10 ? 24 : 12) * share));
+        for (int i = 0; i <= n; i++) { double a = 2 * Math.PI * share * i / n; ring.Add(x + r * Math.Sin(a)); ring.Add(y - r * Math.Cos(a)); }
         return ring;
-    }
-
-    // Camera a diamond, radar a square, signals a disc, far out a triangle.
-    private static void Mark(SpacePicture p, SpaceService s, SpaceInk ink, double alpha, double x, double y, double r)
-    {
-        var at = s == SpaceService.Camera ? new List<double> { x, y - r * 1.25, x + r * 1.25, y, x, y + r * 1.25, x - r * 1.25, y }
-            : s == SpaceService.Radar ? new List<double> { x - r, y - r, x + r, y - r, x + r, y + r, x - r, y + r }
-            : s == SpaceService.Signals ? Round(x, y, r) : new List<double> { x, y - r * 1.3, x + r * 1.2, y + r * 0.9, x - r * 1.2, y + r * 0.9 };
-        p.Area(ink, alpha, at);
     }
 
     // A line through space, cut where it goes behind the Earth and where it is off the screen.
@@ -586,9 +615,8 @@ internal static class SpaceViewRules
             var q = f.Loop ? Loop(k, n, at) : SpaceVector.At(0, longitudes[k], FarHeight);
             if (f.Loop) for (int part = 0; part < 3; part++) Arc(p, camera, ink, 0.34 * (1 - part / 3.0), 1f, d => Loop(k, n, at.AddMinutes(d)), -50 * part, -50 * (part + 1));
             if (!camera.Project(q, out double x, out double y)) continue;
-            Mark(p, SpaceService.Warning, ink, 0.3 + 0.5 * f.Level, x, y, 4);
+            p.Area(ink, 0.3 + 0.5 * f.Level, new List<double> { x, y - 5.2, x + 4.8, y + 3.6, x - 4.8, y + 3.6 });
             p.Marks.Add(new SpaceMark { Far = f, X = x, Y = y });
-            if (!f.Loop && camera.Project(q.Unit(), out double gx, out double gy)) p.Line(ink, 0.2, 1f, new List<double> { x, y, gx, gy });
         }
     }
 
@@ -631,7 +659,6 @@ internal static class SpaceViewRules
         (f.Ours ? "Our" : "Enemy") + " missile warning satellites\n" + (names.TryGetValue(f.Nation, out string name) ? name : f.Nation) + ", " + f.Satellites + ", service " + SpaceWar.Words(f.Level) + "\nthey see the heat of missile launches, not ships\nfar out: no missile reaches them; their place here is only a picture";
 
     internal static string Clock(DateTime at, DateTime now) => at.ToString("HH:mm", CultureInfo.InvariantCulture) + "Z" + (at.Date > now.Date ? " +" + (at.Date - now.Date).TotalDays.ToString("0") + "d" : "");
-    internal static string Ahead(double hours, DateTime at) => (hours <= 0 ? "Now" : "+" + hours.ToString("0.##", CultureInfo.InvariantCulture) + " h") + "  " + at.ToString("HH:mm", CultureInfo.InvariantCulture) + "Z";
     private static string When(DateTime at, DateTime now)
     {
         double minutes = (at - now).TotalMinutes;
@@ -687,25 +714,55 @@ internal static class SpaceViewRules
         }
     }
 
-    // The lines of the panel for one force.
-    internal static List<string> Panel(string name, List<SpaceOver> enemy, List<SpaceOver> ours, DateTime now, bool knows = false, bool sails = false)
+    // ---- The timeline ------------------------------------------------------------------
+
+    internal static readonly SpaceService[] Rows = { SpaceService.Radar, SpaceService.Camera, SpaceService.Signals };
+
+    // force: the player's, whose the enemy's looks are; target: what ours look at.
+    internal static SpaceLine Timeline(SpaceScene s, DateTime at, SpaceViewChoice c, string force, bool sails, bool knows, SpaceTarget target, double delayMinutes)
     {
-        DateTime to = now.AddHours(AheadHours);
-        var lines = new List<string> { "Enemy looks at " + name + (sails ? ", along its route" : "") };
-        foreach (var l in enemy.Take(4)) lines.Add(Clock(l.At, now) + "  " + Name(l.Orbit.Service).Replace(" satellites", "") + (l.Orbit.Service == SpaceService.Signals ? " (if it radiates)" : ""));
-        if (enemy.Count == 0) lines.Add("none in the next " + AheadHours.ToString("0") + " hours");
-        else if (enemy.Count > 4) lines.Add("and " + (enemy.Count - 4) + " more in " + AheadHours.ToString("0") + " hours");
-        Gap(enemy.Where(l => l.Orbit.Service != SpaceService.Signals), now, to, out var a, out var b);
-        lines.Add("Longest gap, silent: " + Span(a, b, now));
-        Gap(enemy, now, to, out a, out b);
-        lines.Add("Longest gap, radiating: " + Span(a, b, now));
-        lines.Add(ours.Count == 0 ? "No satellite of ours over it in that time" : "Ours next: " + Clock(ours[0].At, now) + "  " + Name(ours[0].Orbit.Service).Replace(" satellites", ""));
-        // What a look does to the player, and where to change it.
-        lines.Add(knows ? "For information: he knows where your ships are anyway" : "A look gives him your place, and he plans on it");
-        lines.Add("To change: F11, Space, \"The enemy\"");
+        var line = new SpaceLine { Now = s.Now }; var focus = Focus(s, at, c);
+        foreach (var l in Looks(s, c)) line.Ticks.Add(new SpaceTick { Look = l, Ours = !s.Enemy.Contains(l), Row = Array.IndexOf(Rows, l.Orbit.Service), Share = line.Share(l.At), Focus = ReferenceEquals(l, focus) });
+        line.Ticks.RemoveAll(t => t.Row < 0 || t.Share < 0 || t.Share > 1);
+        DateTime to = s.Now.AddHours(AheadHours), a, b;
+        string Longest(IEnumerable<SpaceOver> looks) { Gap(looks, s.Now, to, out a, out b); return Age(b - a) + (b == to ? " or more" : ""); }
+        // Radars and cameras, also those the player took off the map: he must not take himself for unseen.
+        if (c.Mode == SpaceViewMode.Threats || c.Mode == SpaceViewMode.Ours)
+        {
+            bool ours = c.Mode == SpaceViewMode.Ours;
+            line.Gap = (ours ? "no picture for " : "unseen if silent for ") + Longest((ours ? s.Own : s.Enemy).Where(l => l.Orbit.Service != SpaceService.Signals));
+            line.GapFrom = line.Share(a); line.GapTo = line.Share(b);
+        }
+        string along = sails ? ", along its route" : "";
+        if (c.Mode == SpaceViewMode.Threats)
+        {
+            line.Title = "Enemy looks at " + force + along;
+            line.Note = knows ? "He knows where your ships are anyway. Chosen at the start: F11, Campaign."
+                : "A look gives him your place, and he plans on it. If you radiate, the longest time unseen is " + Longest(s.Enemy) + ", from " + Clock(a, s.Now) + ".";
+        }
+        else if (c.Mode == SpaceViewMode.Ours)
+        {
+            line.Title = "Our looks at " + (target?.Name ?? force);
+            line.Note = target != null && !target.Reach ? "Too far off for your rank: from there you get only the pictures you ask for."
+                : "Pictures reach you about " + delayMinutes.ToString("0") + " min after a look. " + (target?.Place == null ? "Choose an enemy on the map to see the looks at him." : "Signals only if he radiates.");
+        }
+        else
+        {
+            line.Title = "Looks at " + force + along + (target?.Place != null ? ", ours at " + target.Name : "");
+            line.Note = "Click a mark to see its strip on the map.";
+        }
+        return line;
+    }
+
+    // The card beside an enemy the player chose: the next looks at him.
+    internal static List<string[]> Card(SpaceScene s, SpaceTarget target, double delayMinutes)
+    {
+        var lines = new List<string[]>();
+        foreach (var l in s.Own.Where(l => l.At >= s.Now.AddMinutes(-2)).Take(3))
+            lines.Add(new[] { Clock(l.At, s.Now) + "  " + Short(l.Orbit.Service), !target.Reach ? "not for you" : target.Field && l.Orbit.Service == SpaceService.Radar ? "ships near it, not the airfield" : (l.Orbit.Service == SpaceService.Signals ? "if he radiates, by " : "picture by ") + Clock(l.At.AddMinutes(delayMinutes), s.Now) });
+        if (lines.Count == 0) lines.Add(new[] { "None", "in the next " + AheadHours.ToString("0") + " hours" });
         return lines;
     }
-    private static string Span(DateTime a, DateTime b, DateTime now) => Clock(a, now) + " to " + Clock(b, now);
 
     // ---- The way of a picture to the ground ---------------------------------------------
 

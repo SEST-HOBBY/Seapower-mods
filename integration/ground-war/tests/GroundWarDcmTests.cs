@@ -179,8 +179,14 @@ static class GroundWarDcmTests
 
     // ---- The page ----------------------------------------------------------------
 
-    static List<KeyValuePair<string, Action<int>>> Page() => ((IEnumerable)On(G("GroundPage"), null, "Rows", sim, side)).Cast<object>()
-        .Select(r => new KeyValuePair<string, Action<int>>((string)Get(r, "Item1"), (Action<int>)Get(r, "Item2"))).ToList();
+    static List<KeyValuePair<string, Action<int>>> Page()
+    {
+        var page = new PageView(rt); var g = G("GroundPage"); page.Said();
+        page.Orders((IEnumerable)PageView.Call(g, "Orders", sim, state, side));
+        page.Add(v => { foreach (object c in (IEnumerable)PageView.Call(g, "UnderWay", sim, state, side, v)) page.Choice(c); });
+        foreach (string part in new[] { "Forces", "Situation", "Rules", "Habits" }) page.Add(v => PageView.Call(g, part, sim, state, side, v));
+        return page.Rows;
+    }
     static void Has(string part) { var page = Page(); Check(page.Any(r => r.Key.Contains(part)), "the page has no line with \"" + part + "\":\n" + string.Join("\n", page.Select(r => r.Key))); }
     static void Press(string label, int step = 1) => Page().First(r => r.Key.StartsWith(" > " + label)).Value(step);
 
@@ -258,7 +264,7 @@ static class GroundWarDcmTests
         Check(false, label + " never shows " + what);
     }
     static void Timed(string what) { var t = System.Diagnostics.Stopwatch.StartNew(); Page(); long one = t.ElapsedMilliseconds; Page(); Console.WriteLine("  the page " + what + ": " + one + " ms, again " + (t.ElapsedMilliseconds - one) + " ms"); }
-    static string Lines() => string.Join("\n", Page().Select(r => r.Key).SkipWhile(r => !r.Contains("YOUR DIVISIONS")).TakeWhile(r => !r.Contains("SEND TROOPS")));
+    static string Lines() => string.Join("\n", Page().Select(r => r.Key).SkipWhile(r => !r.Contains("YOUR DIVISIONS")).TakeWhile(r => !r.Contains("STRAITS AND CANALS")));
     static object Group(object v) => Each(state, "TaskForces").FirstOrDefault(f => (int)Get(f, "Id") == (int)Get(v, "GroupId"));
     // The convoy as if it had all but got there.
     static void Near(object v) { object b = Call(state, "Base", Get(v, "ToBaseId")), at = Call(state, "Position", b); Set(Group(v), "Position", Activator.CreateInstance(at.GetType(), (double)Get(at, "Lat") - 0.05, (double)Get(at, "Lon") - 0.05)); }
@@ -341,28 +347,22 @@ static class GroundWarDcmTests
         foreach (string x in new[] { "WorldPace", "WorldGround", "WorldDivisions" }) Check((bool)G(x).GetProperty("Running", All).GetValue(null, null), x + " still runs");
     }
 
-    // A theatre commander steps a country at a time, every base of it can be reached, and no click moves the rows above "Order".
+    // A theatre commander has every base in one list, and a way that leads nowhere from one of them never changes the base.
     static void ByCountry()
     {
         string Row(string label) => Page().Select(r => r.Key).FirstOrDefault(r => r.StartsWith(" > " + label + ": ", StringComparison.Ordinal));
-        void Press(string label) => Page().First(r => r.Key.StartsWith(" > " + label + ": ", StringComparison.Ordinal)).Value(1);
-        int At(string label) => Page().FindIndex(r => r.Key.StartsWith(" > " + label + ": ", StringComparison.Ordinal));
-        Press("How many"); // clears the last order's answer
-        Check(Row("Country") != null, "a country can be picked first: " + string.Join("\n", Page().Select(r => r.Key).SkipWhile(r => !r.Contains("SEND TROOPS")).Take(8)));
-        Check(Page().Any(r => r.Key.Contains("An order is given with its right arrow")), "the answer's line is there before there is an answer");
-        var seen = new List<string>(); int row = At("Country");
-        do { seen.Add(Row("Country")); string from = Row("From"); Press("Country"); Check(Row("From") != from, "another country is another base: " + Row("Country") + Row("From")); Check(At("Country") == row, "the rows stay where they are"); } while (!seen.Contains(Row("Country")) && seen.Count < 80);
-        Check(seen.Count > 2 && Row("Country") == seen[0], seen.Count + " countries, and round to the first");
-        string land = Row("Country"); var bases = new HashSet<string>(); for (int i = 0; i < 40; i++) { bases.Add(Row("From")); Press("From"); Check(Row("Country") == land, "stepping the bases stays in the country"); }
-        for (int i = 0; i < 4; i++) { string from = Row("From"); Press("How"); string now = Row("From"); Check(now.Split(',')[0] == from.Split(',')[0] || now.Contains("nobody to go to that way from "), "a base changed by the way says so: " + now); }
-        Console.WriteLine(seen.Count + " countries, " + bases.Count + " base rows in " + land);
+        var bases = new HashSet<string>(); for (int i = 0; i < 25; i++) { bases.Add(Row("From")); Press("From"); }
+        Check(bases.Count == 25, "each step is another base: " + bases.Count);
+        for (int i = 0; i < 25 && Row("How many") == null; i++) Press("From");
+        for (int i = 0; i < 4; i++) { string from = Row("From"), how = Row("How"); Press("How"); Check(Row("From") == from, "the way leaves the base alone: " + from + Row("From")); Console.WriteLine("  " + how + " -> " + Row("How") + ", " + Row("To")); }
+        Console.WriteLine("  " + string.Join("\n  ", bases.Take(5)));
     }
 
     // The divisions a captain asked for before the update are found by his requests' records; the others are not his.
     static void Captain()
     {
         var page = Page().Select(r => r.Key).ToList(); int at = page.FindIndex(r => r.Contains("SEND TROOPS")); Console.WriteLine(string.Join("\n", page.Skip(at).Take(12)));
-        Check(page.Any(r => r.Contains("From: Naval Support Activity Souda Bay")) && page.Any(r => r.Contains("dropped from the air")) && page.Any(r => r.StartsWith(" > Order")), "the page opens on his own base, with somewhere to go");
+        Check(page.Any(r => r.Contains("From: Naval Support Activity Souda Bay")) && page.Any(r => r.StartsWith(" > How: Dropped")) && page.Any(r => r.StartsWith(" > Send them")), "the page opens on his own base, with somewhere to go");
         string front = Goals().First(g => g.Front).Id, home = Goals().First(g => !g.Front && g.Id != "med_souda_bay_nsa").Id;
         object old = New(T("Core.State.RequestRecord"));
         foreach (var (f, x) in new (string, object)[] { ("OrderId", 5), ("At", Now.AddDays(-6)), ("Name", "Finnish armored division \u2192 Baltic (Vilnius 2)"), ("Nation", "Finland") }) Set(old, f, x);
@@ -411,10 +411,10 @@ static class GroundWarDcmTests
         if (args.Length > 6) { if (args[6] == "captain") Captain(); else Divisions(); Console.WriteLine("GroundWarDcmTests " + side + " " + args[6] + ": " + checks + " checks passed"); return; }
 
         // The page, and an order from it that is called back.
-        foreach (string head in new[] { "SEND TROOPS", "STRAITS", "BRIDGES", "Battles for a place are fought by" }) Has(head);
+        foreach (string head in new[] { "SEND TROOPS", "STRAITS", "BRIDGES", "The enemy sends troops", "Battles for a place are fought by" }) Has(head);
         int had = Missions.Count;
-        Press("Order"); Check(Missions.Count == had + 1, "the page sends troops");
-        Press("Call them back"); Check(Missions.Count == had || Get(Missions.Last(), "Phase").ToString() == "Back", "the page calls them back");
+        Press("Send them"); Check(Missions.Count == had + 1, "the page sends troops");
+        Page().First(r => r.Key.StartsWith(" > ") && Page().Any(x => x.Key == r.Key) && r.Key.Contains(" to ") && r.Value != null && !r.Key.Contains("Send it to") && !r.Key.Contains("Plan to")).Value(1); Check(Missions.Count == had || Get(Missions.Last(), "Phase").ToString() == "Back", "the page calls them back");
         foreach (object m in Missions) ((IList)Get(War, "Missions")).Remove(m);
 
         // Several battalions for one army: each of its bases keeps one, a harbour and its airfield the same, and a column takes its base's.
@@ -460,6 +460,13 @@ static class GroundWarDcmTests
         Check(on.Count <= 60, on.Count + " vehicles");
         string vehicles = string.Join(" ", on.Where(Fights).Select(u => (string)Get(u, "UnitIni")).Distinct());
         foreach (string old in new[] { "usa_mbt_m60", "usa_apc_m113", "wp_mbt_t-55", "wp_mbt_t-62" }) Check(!vehicles.Contains(old), old + " in " + vehicles);
+        // Both sides look at each other, and the column has a dry way in.
+        (double Lat, double Lon) Spot(object p) => ((double)Get(p, "Lat"), (double)Get(p, "Lon"));
+        double Toward((double Lat, double Lon) a, (double Lat, double Lon) b) { double x = (b.Lon - a.Lon) * Math.Cos(a.Lat * Math.PI / 180); return (Math.Atan2(x, b.Lat - a.Lat) * 180 / Math.PI + 360) % 360; }
+        var column = on.Where(u => Convert.ToInt32(Get(u, "AshoreShipId")) < -500000).ToList(); var facing = on.Where(u => (bool)Get(u, "Ashore") && (bool)Get(u, "Objective") && !column.Contains(u)).ToList();
+        var centre = (column.Average(u => Spot(Get(u, "Position")).Lat), column.Average(u => Spot(Get(u, "Position")).Lon));
+        foreach (object u in facing) { double turned = Math.Abs(((double)Get(u, "HeadingDeg") - Toward(Spot(Get(u, "Position")), centre) + 540) % 360 - 180); Check(turned < 45, "a defender looks " + turned.ToString("0") + " degrees away from the column"); }
+        Check(column.All(u => Get(u, "Waypoint") != null), "a vehicle of the column has nowhere to go"); Console.WriteLine("  " + facing.Count + " defenders face " + column.Count + " attackers, " + column.Count(u => Get(u, "Path") != null) + " of them go round water");
         object brief = On(T("Core.Sim.ContactBriefing"), null, "Build", sim, contact, none);
         string words = string.Join(" ", Each(brief, "Sections").SelectMany(x => (IEnumerable<string>)Get(x, "Item2")));
         Check(words.Contains("Gdansk"), "the briefing names the place: " + words);

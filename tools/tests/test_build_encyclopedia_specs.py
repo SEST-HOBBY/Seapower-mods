@@ -100,6 +100,17 @@ class Units(unittest.TestCase):
         self.assertEqual(rec["mach_limit"], 2.34)
         self.assertEqual(rec["loadouts"], ["Air to Air", "InterceptMALICE"])
 
+    def test_loadout_stores_count_stations(self):
+        _, secs = specs.parse_ini(ini(
+            "[WeaponSystems]\nAvailableLoadouts=Strike,AirToAir\nDateBased_Sparrow=0,aim-7e|1983,aim-7m\n"
+            "[WeaponSystem1]\nStation1=-0.05,0,0\n"
+            "[WeaponSystem1Strike]\nStation1=jdam|rack\nStation2=jdam|rack\nStation3=no_such_round\nReadyUpTime=5\n"
+            "[WeaponSystem2Strike]\nStation1=tank\n"
+            "[WeaponSystem1AirToAir]\nStation1=DateBased_Sparrow\nStation2=aim-9x\n"))
+        known = {"jdam", "tank", "aim-7e", "aim-7m", "aim-9x"}
+        self.assertEqual(specs.loadout_stores(secs, "Strike", known), {"jdam": 2, "tank": 1})
+        self.assertEqual(specs.loadout_stores(secs, "AirToAir", known), {"aim-7m": 1, "aim-9x": 1})
+
     def test_weapon_refs_read_rounds_not_models(self):
         _, secs = specs.parse_ini(ini(
             "[WeaponSystems]\nDateBased_Sparrow=0,usn_aim-7e|1983,usn_aim-7m\n"

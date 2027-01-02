@@ -529,8 +529,8 @@ def loadout_display_names(files):
     return {k: v for k, (_, v) in out.items()}
 
 
-def loadout_names(secs, display):
-    """The loadouts the unit offers (AvailableLoadouts=, else its loadout
+def loadout_list(secs, display):
+    """[(loadout id, name)]: the loadouts the unit offers (AvailableLoadouts=, else its loadout
     sections), by the name the game shows. MNO's own loadouts carry a "SEST"
     build prefix in game; the Gallery is published under MNO's name, so the
     prefix is dropped here rather than tripping publish.leftovers()."""
@@ -541,12 +541,39 @@ def loadout_names(secs, display):
             m = LOADOUT_SECTION.match(sname)
             if m and m.group(1) not in ids:
                 ids.append(m.group(1))
-    names = []
+    found, names = [], set()
     for lid in ids:
         name = re.sub(r"^SEST[\s_]+", "", display.get(lid.lower(), lid), flags=re.I).strip()
         if name and not publish.leftovers(name) and name not in names:
-            names.append(name)
-    return names
+            names.add(name)
+            found.append((lid, name))
+    return found
+
+
+def loadout_stores(secs, lid, ammo_ids):
+    """{round id: how many} on the stations of one loadout: what hangs on every
+    StationN in [WeaponSystemN<Loadout>]. A DateBased_<x> list is read as its
+    last entry, the one a present-day mission gets. Counts are of what the
+    station holds: a rack or pod of several rounds is one."""
+    latest = {}
+    for kv in secs.values():
+        for k, v in kv.items():
+            if k.startswith("datebased_"):
+                rounds = [t for t in tokens(v) if not NUM_RE.fullmatch(t)]
+                if rounds:
+                    latest[k] = rounds[-1]
+    stores = {}
+    for sname, kv in secs.items():
+        m = LOADOUT_SECTION.match(sname)
+        if not m or m.group(1) != lid.lower():
+            continue
+        for k, v in kv.items():
+            found = tokens(v.split("|")[0]) if STATION_KEY.match(k) else []
+            for t in found[:1]:
+                t = latest.get(t, t)
+                if t in ammo_ids:
+                    stores[t] = stores.get(t, 0) + 1
+    return stores
 
 
 def ammo_kind(uid, secs):
@@ -612,9 +639,9 @@ def platform_record(folder, secs, rec, display):
                 rec["displacement_t"] = int(round(d))
     if any(truthy(kv.get("reloadablewithoutmagazine")) for s, kv in secs.items() if WEAPON_SECTION.match(s)):
         rec["reloadable_at_sea"] = True
-    names = loadout_names(secs, display)
-    if names:
-        rec["loadouts"] = names[:12]
+    loadouts = loadout_list(secs, display)[:12]
+    if loadouts:
+        rec["loadouts"] = [name for _, name in loadouts]
 
 
 def safe_name(name, fallback):
@@ -682,6 +709,11 @@ def build_specs(roots=None):
             ammo_record(uid, secs, rec)
         else:
             platform_record(folder, secs, rec, display)
+            if folder == "aircraft" and "loadouts" in rec:
+                # What hangs in each of rec["loadouts"], in the same order.
+                fits = [loadout_stores(secs, lid, ammo_ids) for lid, _ in loadout_list(secs, display)[:12]]
+                if any(fits):
+                    rec["fits"] = fits
             refs = weapon_refs(secs) & ammo_ids
             for r in list(refs):
                 refs |= pod_contents.get(r, set())

@@ -129,22 +129,19 @@ static class LandWarTests
 
     // ---- The page ----------------------------------------------------------------
 
-    static readonly Dictionary<string, Action<int>> arrows = new Dictionary<string, Action<int>>();
+    static PageView view;
+    static Dictionary<string, Action<int>> arrows => view.Steps;
     static List<string> Page()
     {
         var read = new object[] { sim, null };
         object picture = R("WorldLandWar").GetMethod("Read", All, null, new[] { typeof(object), typeof(string).MakeByRefType() }, null).Invoke(null, read);
         Check(picture != null, "the page is read: " + read[1]);
-        var view = New(R("CampaignCosts").GetNestedType("CostView", All));
-        arrows.Clear();
-        var kind = R("CostLineKind");
-        var line = typeof(Action<,>).MakeGenericType(kind, typeof(string));
+        view = new PageView(rt);
+        view.Add(v => PageView.Call(R("LandWarRules"), "Page", picture, v));
         var change = typeof(LandWarTests).GetMethod(nameof(Change), All).MakeGenericMethod(R("LandWish"));
-        R("LandWarRules").GetMethod("Page", All).Invoke(null, new object[] {
-            picture, Delegate.CreateDelegate(line, view, view.GetType().GetMethod("AddSummary", All, null, new[] { kind, typeof(string) }, null)), Delegate.CreateDelegate(line, view, view.GetType().GetMethod("AddDetail", All)),
-            (Action<string, string, Action<int>>)((label, value, step) => { arrows[label] = step; On(view.GetType(), view, "AddChoice", label, value, step); }),
-            Delegate.CreateDelegate(typeof(Action<>).MakeGenericType(typeof(Action<>).MakeGenericType(R("LandWish"))), change) });
-        return ((IEnumerable<string>)Get(view, "Summary")).Concat((IEnumerable<string>)Get(view, "Details")).ToList();
+        object order = PageView.Call(R("LandWarRules"), "Order", picture, Delegate.CreateDelegate(typeof(Action<>).MakeGenericType(typeof(Action<>).MakeGenericType(R("LandWish"))), change));
+        if (order != null) view.Orders(new[] { order });
+        return view.Lines.Concat(view.Rows.Select(r => r.Key)).ToList();
     }
     static void Change<T>(Action<T> change) => change((T)Wish);
     static void Has(List<string> page, string part) => Check(page.Any(l => l.Contains(part)), "the page has no line with \"" + part + "\":\n" + string.Join("\n", page));
@@ -177,17 +174,17 @@ static class LandWarTests
         object wish = New(R("LandWish"));
         var nations = new List<string> { "Japan", "US" };
         Func<string, IList<string>> kinds = n => n == "US" ? new[] { "infantry", "armour" } : new[] { "infantry", "marines" };
-        Call(wish, "StepNation", nations, kinds, -1);
+        Call(wish, "PickNation", "US", kinds);
         Same(Get(wish, "Nation") + "/" + Get(wish, "Type"), "US/infantry");
-        Call(wish, "StepType", kinds("US"), 1);
-        Call(wish, "StepFront", new List<string> { "baltic" }, 1);
+        Call(wish, "PickType", "armour");
+        Call(wish, "PickFront", "baltic");
         Same(Get(wish, "Type") + "/" + Get(wish, "Front"), "armour/baltic");
         object again = On(R("LandWish"), null, "Load", Call(wish, "Save"));
         Same(Get(again, "Nation") + "/" + Get(again, "Type") + "/" + Get(again, "Front"), "US/armour/baltic");
-        Call(wish, "StepNation", nations, kinds, -1);
+        Call(wish, "PickNation", "Japan", kinds);
         Same(Get(wish, "Nation") + "/" + Get(wish, "Type"), "Japan/infantry"); // no armour there
-        Call(wish, "StepNation", nations, kinds, -1);
-        Check(!(bool)Get(wish, "Set"), "one more step is DCM's own turn");
+        Call(wish, "PickNation", null, kinds);
+        Check(!(bool)Get(wish, "Set"), "no wish is DCM's own turn");
         again = On(R("LandWish"), null, "Load", new Dictionary<string, object>());
         Check(!(bool)Get(again, "Set") && Get(again, "Front") == null, "a record without a wish");
     }
@@ -245,16 +242,16 @@ static class LandWarTests
 
         // The page, and the choice made on it.
         var page = Page();
-        foreach (string head in new[] { "divisions on land", "NEXT FREE DIVISION", "One free division every", "Nation: In turn", "REINFORCEMENTS UNDER ORDERS", "DIVISIONS AT SEA", "Baltic | " + (side == "red" ? "the attack is ours" : "the enemy has the attack"), "1 of " + Get(first, "count") + " there, next " }) Has(page, head);
+        foreach (string head in new[] { "divisions on land", "# Choose the next free division", "One free division every", "Nation: In turn", "REINFORCEMENTS AND DIVISIONS AT SEA", "Baltic | " + (side == "red" ? "the attack is ours" : "the enemy has the attack"), "1 of " + Get(first, "count") + " there, next " }) Has(page, head);
         Check(!groups.Where(g => (string)Get(g, "side") == foe).Any(g => page.Any(l => l.Contains((string)Get(g, "name")))), "the enemy's calendar is not told");
         if (side == "blue") Has(page, "Gdynia Naval Base");
         Console.WriteLine(string.Join("\n", page));
 
         string nation = side == "blue" ? "US" : "Russia", front = "baltic";
-        while ((string)Get(Wish, "Nation") != nation) arrows["Nation"](1);
+        while ((string)Get(Wish, "Nation") != nation) { arrows["Nation"](1); Page(); }
         Page();
-        while ((string)Get(Wish, "Type") != "armour") arrows["Kind"](1);
-        while ((string)Get(Wish, "Front") != front) arrows["Front"](1);
+        while ((string)Get(Wish, "Type") != "armour") { arrows["Kind"](1); Page(); }
+        while ((string)Get(Wish, "Front") != front) { arrows["Front"](1); Page(); }
         page = Page();
         Has(page, "Kind: armour (takes 1.5 times as long)"); Has(page, "Front: Baltic");
 

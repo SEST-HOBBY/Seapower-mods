@@ -41,7 +41,7 @@ internal static class LandMissiles
             Bind(a);
             Api.Postfix(view, typeof(LandMissiles), nameof(AfterView), HarmonyId);
             on = true;
-            Api.Log("GCO land-based missiles installed: " + MissileSite.All.Length + " sites, fired from F11, Nuclear");
+            Api.Log("GCO land-based missiles installed: " + MissileSite.All.Length + " sites, fired from F11, Orders");
             MissileSiteStrikes.Install(a);
         }
         catch (Exception ex) { Stop(ex); }
@@ -211,11 +211,31 @@ internal static class LandMissiles
         var o = Order(state);
         return string.Join(",", rules.Released.Keys.OrderBy(k => k, StringComparer.Ordinal)) + "|" + string.Join(",", rules.Fired.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + p.Value)) + "|" +
             string.Join(",", rules.Lost.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + p.Value)) + "|" + string.Join(",", MissileSite.All.Where(s => Shut(state, s) != null).Select(s => s.Id + rules.Shut[s.Id].Ticks)) + "|" + NuclearAuthority.May(state) + "|" + o.Releasing + "|" +
-            o.Site + "|" + o.Country + "|" + o.Base + "|" + o.Missiles + "|" + o.Armed + "|" + o.Said + "|" + string.Concat(WorldNuclear.Owners(state));
+            o.Site + "|" + o.Base + "|" + o.Missiles + "|" + o.Armed + "|" + o.Said + "|" + string.Concat(WorldNuclear.Owners(state));
+    }
+
+    internal const string Key = "nuclear";
+
+    // Its line among the orders, or null where these missiles are switched off.
+    internal static PageOrder Entry(object sim, object state, string of)
+    {
+        if (state == null || !On || !(WorldNuclear.Rules(state) is NuclearRules rules)) return null;
+        if (PageOrders.Open != Key) { var o = Order(state); o.Armed = o.Releasing = false; o.Said = null; } // nothing stays armed behind a closed page
+        bool open = rules.Open(of);
+        return new PageOrder { Key = Key, Title = "Nuclear missiles", Note = (open ? "Ours are released" : "Ours are locked") + (rules.Open(CampaignScore.Other(of)) ? ", the enemy's are released" : ", the enemy's are locked"),
+            Lock = Closed(state) == null ? null : (NuclearAuthority.Words(state) ?? "not in a Career") + (open ? "" : ", when released"),
+            Draw = v =>
+            {
+                v.Notes[0] = "The enemy answers a nuclear strike in kind. The first use costs score, war will and the goodwill of neutral countries.";
+                v.Notes[1] = "Missiles aboard submarines are fired from the submarine's own orders menu.";
+                v.AddCard("Our nuclear missiles", open ? "Released" : "Locked");
+                v.AddCard("The enemy's", rules.Open(CampaignScore.Other(of)) ? "Released" : "Locked", null, 1);
+                if (!Page(sim, state, of, v, out string reason)) v.AddDetail(CostLineKind.Body, reason);
+            } };
     }
 
     // False with the reason where there is no such page.
-    internal static bool Page(object sim, object state, string of, Action<CostLineKind, string> summary, Action<CostLineKind, string> detail, Action<string, string, Action<int>> choose, Action changed, out string reason)
+    internal static bool Page(object sim, object state, string of, CampaignCosts.CostView v, out string reason)
     {
         reason = "Nuclear rules apply in Global Command Operations only.";
         if (state == null || !(WorldNuclear.Rules(state) is NuclearRules rules)) return false;
@@ -244,7 +264,7 @@ internal static class LandMissiles
                         .Where(t => Reaches(spec, t.Nm)).OrderBy(t => WorldSidesRules.Name(t.Country), StringComparer.Ordinal).ThenBy(t => !t.Id.StartsWith(SitePrefix, StringComparison.Ordinal)).ThenBy(t => t.Name, StringComparer.Ordinal).ToList();
                 }
             };
-            Order(state).Page(p, summary, detail, choose, changed, (s, b, n) => Fire(sim, state, of, s, b, n));
+            Order(state).Page(p, v, (s, b, n) => Fire(sim, state, of, s, b, n));
             return true;
         }
         catch (Exception ex) { Stop(ex); return false; }

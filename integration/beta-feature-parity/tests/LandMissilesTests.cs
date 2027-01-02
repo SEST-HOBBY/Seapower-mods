@@ -91,17 +91,16 @@ static class LandMissilesTests
     }
 
     // The page as the player has it: its lines, and what each arrow does.
-    static readonly List<string> lines = new List<string>();
-    static readonly Dictionary<string, Action<int>> arrows = new Dictionary<string, Action<int>>();
-    static readonly Dictionary<string, string> shown = new Dictionary<string, string>();
+    static PageView page;
+    static List<string> lines => page.Lines;
+    static Dictionary<string, Action<int>> arrows => page.Steps;
+    static Dictionary<string, string> shown => page.Values;
     static int redrawn;
-    static void Line<K>(K kind, string text) => lines.Add(text);
     static bool Draw(object sim, object state, string side)
     {
-        lines.Clear(); arrows.Clear(); shown.Clear();
-        var line = Delegate.CreateDelegate(typeof(Action<,>).MakeGenericType(R("CostLineKind"), typeof(string)), typeof(LandMissilesTests).GetMethod(nameof(Line), All).MakeGenericMethod(R("CostLineKind")));
-        return (bool)R("LandMissiles").GetMethod("Page", All).Invoke(null, new object[] { sim, state, side, line, line,
-            (Action<string, string, Action<int>>)((label, value, step) => { shown[label] = value; arrows[label] = step; }), (Action)(() => redrawn++), null });
+        page = page ?? new PageView(rt) { Changed = () => redrawn++ }; page.Clear(); bool there = false;
+        page.Add(v => there = (bool)PageView.Call(R("LandMissiles"), "Page", sim, state, side, v, null));
+        return there;
     }
 
     static void Main(string[] args)
@@ -196,28 +195,25 @@ static class LandMissilesTests
         will["blue"] = 250; will["red"] = 900;
         string signed = Signed();
         Run(1.5);
-        Check((bool)Call(nukes, "Open", "blue") && Told().Any(m => m.Contains("are released") && m.Contains("F11, Nuclear")), "a side losing badly is released, and told where to order");
+        Check((bool)Call(nukes, "Open", "blue") && Told().Any(m => m.Contains("are released") && m.Contains("F11, Orders")), "a side losing badly is released, and told where to order");
         Check(Signed() != signed && Draw(sim, state, "blue"), "the page is drawn again");
         foreach (string l in lines.Concat(shown.Select(p => p.Key + " < " + p.Value + " >"))) Console.WriteLine("  | " + l);
-        Check(string.Join(",", arrows.Keys) == "From,Country,Target,Missiles,Launch", "from, at, how many, launch");
-        Check(shown["From"].StartsWith("Malmstrom silos (10 "), "the first site is offered");
+        Check(string.Join(",", arrows.Keys) == "From,Target,Missiles,Launch", "from, at, how many, launch");
+        Check(shown["From"].StartsWith("Malmstrom silos, 10 "), "the first site is offered");
         void Press(string row, int step) { int n = redrawn; string was = Signed(); arrows[row](step); Check(redrawn == n + 1, row + " draws the page again"); Draw(sim, state, "blue"); }
         Press("From", 1); Check(shown["From"].StartsWith("Minot silos"), "the next site");
-        Press("Country", 1); string country = shown["Country"]; Press("Country", 1);
-        Check(new[] { "China", "Russia" }.Contains(country) && shown["Country"] != country, "two countries to choose from");
-        while (shown["Country"] != "China") Press("Country", 1);
-        Check(shown["Target"].Contains("(missile site)"), "the missile sites come first");
+        Check(shown["Target"].Contains("China, ") || shown["Target"].Contains("Russia, "), "a target with its country: " + shown["Target"]);
         for (int i = 0; i < 200 && !shown["Target"].StartsWith("Qingdao"); i++) Press("Target", 1);
         Check(shown["Target"].StartsWith("Qingdao"), "Qingdao is in reach of Minot");
-        Press("Missiles", -1); Check(shown["Missiles"] == "1", "at least one"); Press("Missiles", 1); Check(shown["Missiles"] == "2", "two");
+        Check(shown["Missiles"] == "1", "one at first"); Press("Missiles", 1); Check(shown["Missiles"] == "2", "two");
         Press("Launch", 1); Check(shown["Launch"].StartsWith("ARMED") && Flying("blue").Count == 0, "one press arms");
         Press("Missiles", 1); Check(shown["Launch"].StartsWith("Safe"), "another choice stands it down"); Press("Missiles", -1);
-        Press("Launch", 1); Press("Launch", -1); Check(shown["Launch"].StartsWith("Safe"), "and so does the left arrow");
+        Press("Launch", 1); Press("Launch", -1); Check(shown["Launch"].StartsWith("Safe"), "and so does standing down");
         double redWill = will["red"];
         Press("Launch", 1); Press("Launch", 1);
         var salvo = Flying("blue").Single();
         Check((int)Get(salvo, "Count") == 2 && (string)Get(salvo, "Weapon") == "mno_lgm-30g" && (string)Get(salvo, "Nation") == "US" && (string)Get(salvo, "BaseId") == "home_chn_qingdao", "the second fires two Minutemen at Qingdao");
-        Check(shown["From"].StartsWith("Minot silos (8 ") && shown["Launch"].StartsWith("Safe") && lines.Any(l => l.StartsWith("2 missiles launched at Qingdao")), "the page says so");
+        Check(shown["From"].StartsWith("Minot silos, 8 ") && shown["Launch"].StartsWith("Safe") && lines.Any(l => l.StartsWith("2 missiles launched at Qingdao")), "the page says so");
         object view = Call(T("Core.Intel.SalvoView"), "Of", state, units, salvo);
         var fields = (List<ValueTuple<string, string>>)Get(view, "Fields");
         foreach (var f in fields) Console.WriteLine("  : " + f.Item1 + " " + f.Item2);

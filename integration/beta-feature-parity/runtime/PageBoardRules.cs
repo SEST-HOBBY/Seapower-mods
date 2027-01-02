@@ -4,8 +4,7 @@ using System.Linq;
 
 namespace Sest.RuntimeFixes;
 
-// The other pages of the GCO map's F11 window (Overview, Forces, Service, Land
-// war, Nuclear) in the look of the cost board (owner, 30 Dec 2026: "update this
+// The pages of the GCO map's F11 window beside its costs in the look of the cost board (owner, 30 Dec 2026: "update this
 // in the GCO menu to the new combat costs like in game"). A page still writes
 // its report as rows; this file turns them into cards, headings that open and
 // close, and rows with their value at the right. PageBoard.cs draws them. No
@@ -24,7 +23,7 @@ internal sealed class PageLine
     internal string Key, Text, Value, Hint;
     internal bool Open;
     internal string[] Colours;
-    internal Action<int> Step;
+    internal PageChoice Choice;
 }
 
 internal static class PageBoardRules
@@ -52,7 +51,7 @@ internal static class PageBoardRules
                 var parts = Parts(row.Text);
                 string key = (heading ? "s:" : "m:") + parts[0];
                 while (!keys.Add(key)) key += "'";
-                bool now = (row.Kind != CostLineKind.Help) != turned.Contains(key);
+                bool now = (row.Kind != CostLineKind.Help && !row.Closed) != turned.Contains(key);
                 if (heading) open = now; else sub = now;
                 lines.Add(new PageLine { Kind = heading || !section ? PageLineKind.Group : PageLineKind.Sub, Key = key, Open = now, Text = heading ? Sentence(parts[0]) : parts[0],
                     Value = row.Value ?? string.Join("  |  ", parts.Skip(1).Select(p => heading ? Sentence(p) : p)), Hint = row.Hint ?? "Click to " + (now ? "close" : "open") + "." });
@@ -64,9 +63,8 @@ internal static class PageBoardRules
             switch (row.Kind)
             {
                 case CostLineKind.Choice:
-                    int at = line.Text.IndexOf(": ", StringComparison.Ordinal);
-                    line.Kind = PageLineKind.Choice; line.Step = row.Step;
-                    if (at > 0) { line.Value = line.Text.Substring(at + 2); line.Text = line.Text.Substring(0, at); }
+                    line.Kind = PageLineKind.Choice; line.Choice = row.Choice;
+                    line.Text = row.Choice.Label; line.Value = row.Choice.Value ?? "";
                     break;
                 case CostLineKind.Mission:
                 case CostLineKind.Ribbon:

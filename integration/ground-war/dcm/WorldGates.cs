@@ -20,6 +20,8 @@ namespace Mno.Ground;
 internal static partial class WorldGround
 {
     internal static bool WantGates = true; // GroundGates in sest_runtime.ini
+    internal static string Commanders = "1"; // GroundCommanders: who sends help to what it took
+    internal static bool Trains = true;      // GroundCommandersRail: the commanders load trains
     internal const double Hears = 1 / 3.0, StationKm = 40;
 
     private static FieldInfo simDetection, detectionNav, groupId;
@@ -39,7 +41,7 @@ internal static partial class WorldGround
     private static void OpenGates(Assembly a)
     {
         WorldPace.Round = Around;
-        Api.Log("GCO straits, canals and satellite stations: " + gates.Value.Count + " waters give their shore's holder something (F11, Ground)");
+        Api.Log("GCO straits, canals and satellite stations: " + gates.Value.Count + " waters give their shore's holder something (F11, Orders)");
     }
 
     // Days a division's transports lose because the enemy stands at a canal on their way; why, in words.

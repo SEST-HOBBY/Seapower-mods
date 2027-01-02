@@ -46,39 +46,19 @@ internal sealed class LandWish
         return wish;
     }
 
-    // One step through a list whose first entry is "no wish" (null).
-    internal static string Next(IList<string> all, string now, int step)
+    internal void PickNation(string nation, Func<string, IList<string>> kinds)
     {
-        int n = all.Count + 1, i = now == null ? 0 : all.IndexOf(now) + 1;
-        i = ((i + step) % n + n) % n;
-        return i == 0 ? null : all[i - 1];
-    }
-
-    // kinds: what a nation can raise, in the order of Kinds.
-    internal void StepNation(IList<string> nations, Func<string, IList<string>> kinds, int step)
-    {
-        Nation = Next(nations, Nation, step);
+        Nation = nation;
         if (Nation == null) Type = null;
         else if (!kinds(Nation).Contains(Type)) Type = kinds(Nation).First();
         Unsent = null;
     }
 
-    internal void StepType(IList<string> kinds, int step)
-    {
-        if (!Set) return;
-        int n = kinds.Count;
-        Type = kinds[((Math.Max(0, kinds.IndexOf(Type)) + step) % n + n) % n];
-        Unsent = null;
-    }
-
-    internal void StepFront(IList<string> fronts, int step)
-    {
-        Front = Next(fronts, Front, step);
-        Unsent = null;
-    }
+    internal void PickType(string type) { if (Set) { Type = type; Unsent = null; } }
+    internal void PickFront(string front) { Front = front; Unsent = null; }
 }
 
-internal static class LandWarRules
+internal static partial class LandWarRules
 {
     // ---- Named reinforcements ---------------------------------------------
     //
@@ -250,46 +230,6 @@ internal static class LandWarRules
 
     private static bool Wished(Picture p) => p.WishClosed == null && p.Wish != null && p.Wish.Set;
     private static string FrontName(Picture p, string id) => p.Names.TryGetValue(id, out string name) ? name : id;
-
-    // The page, line by line. choose: a row with two arrows, its label, its
-    // value and what an arrow does (-1 or 1). change: alters the saved wish.
-    internal static void Page(Picture p, Action<CostLineKind, string> summary, Action<CostLineKind, string> detail,
-        Action<string, string, Action<int>> choose, Action<Action<LandWish>> change)
-    {
-        summary(CostLineKind.PlayerTotal, p.Divisions + " divisions on land, " + p.AtSea.Count + " at sea");
-        foreach (var f in p.Fronts)
-        {
-            detail(CostLineKind.Mission, f.Name + " | " + Attack(f));
-            detail(CostLineKind.Item, Stand(f));
-            detail(CostLineKind.Item, "Ours: " + f.Ours + ". Enemy: " + f.Theirs + ".");
-            detail(CostLineKind.Item, Fed(f));
-            foreach (string line in Fleet(f)) detail(CostLineKind.Amount, line);
-        }
-        if (p.Fronts.Count == 0) detail(CostLineKind.Body, "No fighting on land now.");
-        if (p.Quiet.Count > 0) detail(CostLineKind.Time, "No fighting | " + string.Join(" | ", p.Quiet));
-
-        detail(CostLineKind.Section, "NEXT FREE DIVISION");
-        detail(CostLineKind.Body, NextDivision(p));
-        if (p.WishClosed != null) detail(CostLineKind.Time, p.WishClosed);
-        else if (p.Wish != null)
-        {
-            choose("Nation", p.Wish.Set ? p.Called(p.Wish.Nation) : "In turn", step => change(w => w.StepNation(p.Nations, p.Kinds, step)));
-            if (p.Wish.Set)
-            {
-                choose("Kind", p.Wish.Type + Price(p.Wish.Type), step => change(w => w.StepType(p.Kinds(w.Nation), step)));
-                choose("Front", p.Wish.Front == null ? "Where it is needed most" : FrontName(p, p.Wish.Front), step => change(w => w.StepFront(p.OpenFronts, step)));
-            }
-            if (p.Wish.Unsent != null) detail(CostLineKind.Time, p.Wish.Unsent);
-        }
-
-        detail(CostLineKind.Section, "REINFORCEMENTS UNDER ORDERS");
-        foreach (var g in p.Groups.OrderBy(g => g.Arrived >= g.Count).ThenBy(g => g.Next).ThenBy(g => g.Name, StringComparer.Ordinal)) detail(CostLineKind.Item, Due(g, p.Now));
-        if (p.Groups.Count == 0) detail(CostLineKind.Item, "None.");
-        detail(CostLineKind.Section, "DIVISIONS AT SEA");
-        foreach (var v in p.AtSea) detail(CostLineKind.Item, Sailing(v));
-        if (p.AtSea.Count == 0) detail(CostLineKind.Item, "None.");
-        else detail(CostLineKind.Time, "A division is lost with its ships. Escort them.");
-    }
 
     internal static string Price(string type)
     {

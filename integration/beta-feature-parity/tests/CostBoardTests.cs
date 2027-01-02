@@ -110,15 +110,26 @@ static class CostBoardTests
             R(CostLineKind.Mission, "SAG 5 | attack holds"), R(CostLineKind.Item, "Ours: 3. Enemy: 5."),
             R(CostLineKind.Section, "CAMPAIGN SCORE  |  BLUE 120  |  RED 90"), R(CostLineKind.Item, "Ships sunk  |  +120"), R(CostLineKind.Item, "Enemy supply ships are worth more afloat | and this is a sentence, not a value."),
             R(CostLineKind.Mission, "Escort supply convoy | Offered"), R(CostLineKind.Item, "+125 renown | +60 credits on completion | Failure penalty: 20 renown"), R(CostLineKind.Time, "Offer expires 2 Oct."),
-            new CostReportLine("Front: Where it is needed most", step => stepped += step),
+            new CostReportLine(new PageChoice { Label = "Front", Value = "Where it is needed most", Names = new[] { "a", "b", "Where it is needed most" }, Off = new[] { null, "no way", null }, Now = 2, Set = i => stepped = i + 10 }),
             R(CostLineKind.Help, "HOW IT WORKS"), R(CostLineKind.Body, "Long words."),
             new CostReportLine(CostLineKind.Section, "OUR FLEET"), new CostReportLine(CostLineKind.Item, "USS One  |  Burke") { Value = "$2.2B", Hint = "usn_ddg" } };
         var turned = new HashSet<string>();
         string Told() => string.Join(" / ", PageBoardRules.Lines(rows, turned).Select(l => l.Kind + (l.Kind == PageLineKind.Group || l.Kind == PageLineKind.Sub ? l.Open ? "[]" : "()" : "") + " " + l.Text + (l.Value.Length > 0 ? " = " + l.Value : "")));
         Check(Told() == "Group[] SAG 5 = attack holds / Row Ours: 3. Enemy: 5. / Group[] Campaign score = Blue 120  |  Red 90 / Row Ships sunk = +120 / Row Enemy supply ships are worth more afloat  |  and this is a sentence, not a value." +
             " / Sub[] Escort supply convoy = Offered / Row +125 renown  |  +60 credits on completion  |  Failure penalty: 20 renown / Note Offer expires 2 Oct. / Choice Front = Where it is needed most / Group() How it works / Group[] Our fleet / Row USS One  |  Burke = $2.2B", "a page: " + Told());
-        PageBoardRules.Lines(rows, turned).Single(l => l.Kind == PageLineKind.Choice).Step(-1);
-        Check(stepped == -1, "a choice keeps its arrows");
+        PageBoardRules.Lines(rows, turned).Single(l => l.Kind == PageLineKind.Choice).Choice.Step(-1);
+        Check(stepped == 10, "a step goes past what cannot be had: " + stepped);
+        {
+            var names = Enumerable.Range(0, 12).Select(i => "Base " + i).ToList(); int set = -1, pressed = 0;
+            var list = new PageChoice { Label = "From", Names = names, More = names.Select((n, i) => i % 2 == 0 ? "Greece, nobody" : "Italy, 2 battalions").ToList(), Now = 0, Set = i => set = i };
+            Check(list.List && !new PageChoice { Names = new[] { "1", "2" } }.List && new PageChoice { Names = new[] { "1", "2" }, Long = true }.List, "many are a list, few stand side by side");
+            Check(list.Found("base 1 ital").SequenceEqual(new[] { 1, 11 }) && list.Found("").Count == 12 && list.Found("nowhere").Count == 0, "every word typed is looked for, in the name and beside it");
+            list.Off = names.Select((n, i) => i == 3 ? "no" : null).ToList(); list.Pick(3); Check(set == -1, "what cannot be had is not picked"); list.Pick(4); Check(set == 4, "and the rest is");
+            var two = new PageChoice { Label = "Launch" }.Button("Arm", () => pressed++).Button("Stand down", () => pressed += 10); two.Step(1); two.Step(-1); Check(pressed == 11, "buttons: " + pressed);
+            new PageChoice { Label = "x", Names = names, Now = 0, Set = i => set = 99, Locked = true }.Step(1); Check(set == 4, "what is fixed stays");
+            var folded = PageBoardRules.Lines(new[] { new CostReportLine(CostLineKind.Section, "REPORTS") { Value = "3", Closed = true }, R(CostLineKind.Item, "one") }, new HashSet<string>());
+            Check(folded.Count == 1 && !folded[0].Open && folded[0].Value == "3", "a heading can begin closed");
+        }
         turned.Add("s:HOW IT WORKS"); turned.Add("s:CAMPAIGN SCORE"); turned.Add("m:SAG 5");
         Check(Told() == "Group() SAG 5 = attack holds / Group() Campaign score = Blue 120  |  Red 90 / Group[] How it works / Text Long words. / Group[] Our fleet / Row USS One  |  Burke = $2.2B", "opened and closed: " + Told());
         // Awards: a citation under each, nothing to open.

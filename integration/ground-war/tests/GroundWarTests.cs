@@ -59,7 +59,7 @@ internal static class GroundWarTests
     {
         string pack = Path.Combine(a[0], "pack");
         folder = pack; roads = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "roads.bin"))); rails = GroundRoads.Read(File.ReadAllBytes(Path.Combine(pack, "rail.bin"))); gates = Gate.Read(File.ReadAllText(Path.Combine(pack, "gates.tsv"))); places = Place.Read(File.ReadAllText(Path.Combine(pack, "places.tsv"))); campaign = File.ReadAllText(a[1]);
-        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["rules"] = Rules, ["convoy"] = Convoy, ["landed"] = Landed, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
+        var parts = new Dictionary<string, Action> { ["files"] = Files, ["routes"] = Routes, ["reach"] = Reached, ["attack"] = Attacked, ["spread"] = Spread, ["staff"] = Staffed, ["trains"] = Trained, ["rules"] = Rules, ["convoy"] = Convoy, ["landed"] = Landed, ["army"] = Army, ["supply"] = Supplied, ["drop"] = Dropped, ["record"] = Record, ["month"] = Month, ["pace"] = Paced, ["map"] = Mapped, ["bridges"] = Bridges, ["battalions"] = Battalions, ["waters"] = Waters, ["neutral"] = Neutral, ["hosted"] = Hosted };
         foreach (var p in parts) if (a.Length < 3 || a[2] == p.Key) { var t = System.Diagnostics.Stopwatch.StartNew(); try { p.Value(); } catch (Exception ex) { Check(false, p.Key + ": " + ex); } Console.WriteLine(p.Key + " " + t.ElapsedMilliseconds + " ms"); }
         Console.WriteLine(failed == 0 ? "ground war: all " + passed + " checks passed" : failed + " checks failed");
         return failed == 0 ? 0 : 1;
@@ -95,6 +95,50 @@ internal static class GroundWarTests
         }
     }
 
+    // Commanders who send help to what they took, against how they were: the same six wars of 45 days both ways.
+    // Over 90 days they also hold more at the end (README).
+    private static void Staffed()
+    {
+        string[] names = { "as before", "since then" }, what = { "missions", "blue took", "red took", "beaten off", "help sent", "blue holds", "red holds" }; var sum = new double[2, 7];
+        System.Threading.Tasks.Parallel.For(0, 12, k =>
+        {
+            var s = Sim(out var w, "staff" + k % 6, 2, 2); int how = k / 6; s.Helps = side => how == 1; var seen = new HashSet<int>(); var n = new double[7];
+            for (int h = 0; h <= 1080; h += 6)
+            {
+                s.Step(Start.AddHours(h));
+                foreach (var m in w.War.Missions) if (seen.Add(m.Id)) { n[0]++; if (s.Holder(s.At(m.To)) == m.Side) n[4]++; }
+            }
+            n[1] = w.Said.Count(x => x.Contains(" blue STOP Our troops have taken")); n[2] = w.Said.Count(x => x.Contains(" red STOP Our troops have taken")); n[3] = w.Said.Count(x => x.Contains(" The attack on "));
+            n[5] = w.War.Places.Count(p => p.Side == "blue"); n[6] = w.War.Places.Count(p => p.Side == "red");
+            lock (sum) for (int j = 0; j < 7; j++) sum[how, j] += n[j];
+        });
+        for (int how = 0; how < 2; how++) Console.WriteLine("  " + names[how].PadRight(10) + ": " + string.Join(", ", what.Select((x, j) => x + " " + sum[how, j])));
+        Check(sum[0, 4] == 0 && sum[1, 4] >= 10, "places that were taken get help");
+        Check(Math.Abs(sum[1, 0] / sum[0, 0] - 1) < 0.1, "no more missions than before");
+        Check(sum[1, 3] < sum[0, 3], "fewer attacks are beaten off");
+    }
+
+    // Commanders who may load a train, against those who only know the road: the same four wars of 60 days both ways.
+    private static void Trained()
+    {
+        var sum = new double[2, 6]; string[] what = { "missions", "by rail", "hours from order to arrival", "blue took", "red took", "beaten off" }; var clock = System.Diagnostics.Stopwatch.StartNew(); var some = new List<string>();
+        System.Threading.Tasks.Parallel.For(0, 8, k =>
+        {
+            var s = Sim(out var w, "trains" + k % 4, 3, 3); int how = k / 4; s.Trains = side => how == 1; var seen = new HashSet<int>(); var n = new double[6];
+            for (int h = 0; h <= 1440; h += 6)
+            {
+                s.Step(Start.AddHours(h));
+                foreach (var m in w.War.Missions) if (seen.Add(m.Id)) { n[0]++; n[2] += m.HoursLeft; if (m.Way == GroundWar.Rail) { n[1]++; lock (some) if (some.Count < 6) some.Add(m.Side + ": " + s.At(m.From).Name + " > " + s.At(m.To).Name + ", " + m.HoursLeft.ToString("0") + " h"); } }
+            }
+            n[3] = w.Said.Count(x => x.Contains(" blue STOP Our troops have taken")); n[4] = w.Said.Count(x => x.Contains(" red STOP Our troops have taken")); n[5] = w.Said.Count(x => x.Contains(" The attack on "));
+            lock (sum) for (int j = 0; j < 6; j++) sum[how, j] += n[j];
+        });
+        for (int how = 0; how < 2; how++) { sum[how, 2] = Math.Round(sum[how, 2] / sum[how, 0], 1); Console.WriteLine("  " + (how == 0 ? "roads only" : "with trains") + ": " + string.Join(", ", what.Select((x, j) => x + " " + sum[how, j]))); }
+        foreach (string x in some) Console.WriteLine("  " + x);
+        Check(sum[0, 1] == 0 && sum[1, 1] >= 5, "the commanders send troops by rail");
+        Check(Math.Abs(sum[1, 0] / sum[0, 0] - 1) < 0.1, "and no more missions than before");
+    }
+
     // Nobody plays: where the commanders of both sides send troops in a month.
     private static void Spread()
     {
@@ -119,6 +163,7 @@ internal static class GroundWarTests
             string Role(string unit) => b.Units.First(u => u.Unit == unit).Role;
             Check(column.Count == b.Vehicles.Sum(v => v.Count) + 1 && column.Contains(b.Support.Unit), b.Name + ": the whole battalion and its guns");
             Check(drop.Count == 4 && (drop.All(u => Role(u) != "Tank" && Role(u) != "Artillery") || b.Vehicles.All(v => v.Role == "Tank" || v.Role == "Artillery")), b.Name + ": nothing heavy by parachute");
+            Check(drop.Count(u => Role(u) == "AntiAir") <= 1 || b.Vehicles.All(v => v.Role == "AntiAir" || v.Role == "Tank"), b.Name + ": no more than one vehicle in four against aircraft by parachute");
             if (heavy.Count(u => Role(u) == "Tank") > b.Vehicles.Where(v => v.Role == "Tank").Sum(v => v.Count)) tanks++;
         }
         Check(tanks > 30, "an armoured column has more tanks: " + tanks + " nations");
@@ -134,6 +179,16 @@ internal static class GroundWarTests
         }
         Console.WriteLine("  start points: " + near + " of " + all + " six kilometres out on the road"); Check(all > 40 && near >= all * 0.95, "they start on the road they came by");
         var (la, lo) = GroundAttack.Start(null, 10, 179.99, 10, -179, 6); Check(Math.Abs(GroundAttack.Bearing(10, 179.99, 10, -179) - 90) < 1 && Math.Abs(GroundRoads.Km(la, lo, 10, 179.99) - 6) < 0.1, "across the date line too");
+        // The way in: straight where it is dry, round a bay, to the shore where there is no way. Never through water.
+        {
+            (double, double) start = (0.05, 0), aim = (0.005, 0.002), place = (0, 0); double Km(double a, double b) => Math.Sqrt(a * a + b * b) * 111.2;
+            bool Dry(Func<double, double, double> h, List<(double Lat, double Lon)> way) { var p = start; foreach (var q in way) { for (int i = 0; i <= 200; i++) if (h(p.Item1 + (q.Lat - p.Item1) * i / 200, p.Item2 + (q.Lon - p.Item2) * i / 200) < 1) return false; p = q; } return true; }
+            Func<double, double, double> land = (a, b) => 20, bay = (a, b) => Km(a - 0.025, b) < 0.8 ? -5 : 20, strait = (a, b) => a > 0.02 && a < 0.03 ? -5 : 20;
+            var straight = GroundAttack.Route(land, start, aim, place); Check(straight.Count == 1 && straight[0] == aim, "straight to its own aim");
+            var round = GroundAttack.Route(bay, start, aim, place); Check(round.Count == 2 && round[1] == aim && Dry(bay, round), "round a bay, dry all the way");
+            var shore = GroundAttack.Route(strait, start, aim, place); Check(shore.Count == 1 && shore[0].Lat >= 0.03 && shore[0].Lat < 0.032 && Dry(strait, shore), "no way across: it stops at the shore");
+            var line = GroundAttack.Route(land, (0, 179.99), (0, 180.02), (0, 180.02)); Check(line.Count == 1, "across the date line");
+        }
         // Settled by the commander, or left where it stands by the player: the same.
         int same = 0, guns = 0, hurt = 0, n = 0;
         foreach (string seed in Enumerable.Range(0, 200).Select(i => "a" + i))

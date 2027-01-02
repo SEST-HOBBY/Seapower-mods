@@ -7,7 +7,7 @@ using Sest.RuntimeFixes;
 
 namespace Mno.Ground;
 
-// The divisions the player has ordered, and where he wants them (F11, Ground).
+// The divisions the player has ordered, and where he wants them (F11, Orders).
 //
 // A division that is bought, by Expanded Ground Forces or by anything else that
 // puts it into DCM's land war, goes to the front it was bought for. Here the
@@ -70,7 +70,7 @@ internal static class WorldDivisions
         Bind(a);
         Api.Hooks(disembark, typeof(WorldDivisions), nameof(BeforeDisembark), null, HarmonyId);
         on = true;
-        Api.Log("GCO divisions' destinations installed: an ordered division goes where the player sends it (F11, Ground)");
+        Api.Log("GCO divisions' destinations installed: an ordered division goes where the player sends it (F11, Orders)");
     }
 
     // ---- Which are his --------------------------------------------------------------------------
@@ -321,7 +321,7 @@ internal static class WorldDivisions
                 if (n < 0.3 || p == null || Owner(t, to) != t.Player) continue; // DCM strikes it off, or takes it elsewhere
                 List(voyages, t).Remove(v);
                 t.Change(() => { t.Sim.Land(p, n, Dcm.Time(state)); t.War.Divisions.Remove(b); });
-                object said = Dcm.Tell(state, t.Player, "The " + (string)dName.GetValue(d) + " is ashore at " + p.Name + ": " + GroundWar.Count(n) + ", ready for missions from there (F11, Ground).", "Landing", Dcm.Alert, Port(t, to));
+                object said = Dcm.Tell(state, t.Player, "The " + (string)dName.GetValue(d) + " is ashore at " + p.Name + ": " + GroundWar.Count(n) + ", ready for missions from there (F11, Orders).", "Landing", Dcm.Alert, Port(t, to));
                 WorldGround.Ours(said);
             }
         }

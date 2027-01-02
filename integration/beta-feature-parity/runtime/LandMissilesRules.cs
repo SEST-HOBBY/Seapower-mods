@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 namespace Sest.RuntimeFixes;
 
 // The land-based intercontinental missiles of Global Command Operations: where
-// they stand, how many, and the order page (F11, Nuclear). Pure C#;
+// they stand, how many, and the order page (F11, Orders). Pure C#;
 // LandMissiles.cs feeds it, NuclearRules.cs says when they may be used and
 // keeps how many are gone.
 //
@@ -121,16 +121,10 @@ internal sealed class MissileOrder
         internal bool Struck;                                          // whether missile sites can be struck
     }
 
-    internal string Site, Country, Base, Said;
+    internal string Site, Base, Said;
     internal int Missiles = 1;
     internal bool Armed, Releasing;
 
-    internal static string Step(IList<string> all, string now, int step)
-    {
-        if (all.Count == 0) return null;
-        int at = all.IndexOf(now);
-        return at < 0 ? all[0] : all[((at + step) % all.Count + all.Count) % all.Count];
-    }
 
     private static string N(double nm) => nm.ToString("#,0", CultureInfo.InvariantCulture);
 
@@ -139,86 +133,77 @@ internal sealed class MissileOrder
     internal static string Line(Silo s) => s.Site.Name + " | " + WorldSidesRules.Name(s.Site.Nation) + " | " + s.Missile + " | " +
         (s.Left == 0 ? (s.Lost == 0 ? "all fired" : "none left") : s.Left + " of " + s.Site.Missiles + " left") + (s.Lost > 0 ? ", " + s.Lost + " destroyed" : "") + Out(s) + " | reach " + (s.From >= 500 ? N(s.From) + " to " : "") + N(s.To) + " nm";
 
-    // The page, line by line, as LandWarRules.Page. changed: draw it again.
-    // fire: launches, and answers with what to tell the player.
-    internal void Page(Picture p, Action<CostLineKind, string> summary, Action<CostLineKind, string> detail,
-        Action<string, string, Action<int>> choose, Action changed, Func<MissileSite, string, int, string> fire)
+    // The page of this order. fire: launches, and answers with what to tell the player.
+    internal void Page(Picture p, CampaignCosts.CostView v, Func<MissileSite, string, int, string> fire)
     {
+        void Detail(CostLineKind kind, string text) => v.AddDetail(kind, text);
         int left = p.Ours.Sum(s => s.Left);
-        summary(CostLineKind.PlayerTotal, "Our nuclear missiles are " + (p.Open ? "released" : "locked") + ", the enemy's are " + (p.EnemyOpen ? "released" : "locked"));
-        foreach (string line in p.Rules) detail(CostLineKind.Body, line);
+        foreach (string line in p.Rules) Detail(CostLineKind.Body, line);
+        if (Said != null) Detail(CostLineKind.Amount, Said);
 
         if (p.Release == null || p.Open) Releasing = false;
         else
         {
-            detail(CostLineKind.Section, "ORDER THE FIRST USE");
-            detail(CostLineKind.Item, "Your rank lets you release our nuclear missiles before the enemy uses his. A release cannot be taken back.");
-            choose("Release", Releasing ? "ARMED: right arrow again to release, left to stand down" : "Locked: right arrow to arm", step =>
-            {
-                Said = null;
-                if (step < 0) Releasing = false;
-                else if (!Releasing) Releasing = true;
-                else { Releasing = false; Said = p.Release(); }
-                changed();
-            });
+            v.AddHeading("ORDER THE FIRST USE");
+            Detail(CostLineKind.Item, "Your rank lets you release our nuclear missiles before the enemy uses his. A release cannot be taken back.");
+            Two(v, "Release", Releasing, "Locked", on => Releasing = on, p.Release);
         }
-
-        detail(CostLineKind.Section, "OUR LAND-BASED MISSILES");
-        foreach (var s in p.Ours) detail(CostLineKind.Item, Line(s));
-        if (p.Ours.Count == 0) detail(CostLineKind.Item, "No country on our side has any. Ours are aboard ballistic missile submarines, fired from the submarine's own orders menu.");
 
         if (p.Ours.Count > 0)
         {
-            detail(CostLineKind.Section, "ORDER A STRIKE");
+            v.AddHeading("ORDER A STRIKE");
             string no = p.Closed ?? (!p.Open ? "Locked. " : left == 0 ? "We have no land-based missiles left." : p.Ours.All(s => s.Left == 0 || s.Shut != null) ? "Every site with missiles left is out of action." : null);
             if (p.Closed == null && !p.Open) no += "The order is given here once they are released.";
-            if (no != null) { Armed = false; detail(CostLineKind.Time, no); }
-            else Order(p, detail, choose, changed, fire);
-            if (Said != null) detail(CostLineKind.Amount, Said);
+            if (no != null) { Armed = false; Detail(CostLineKind.Time, no); }
+            else Order(p, v, fire);
         }
 
-        detail(CostLineKind.Section, "THE ENEMY'S LAND-BASED MISSILES");
-        foreach (var s in p.Theirs) detail(CostLineKind.Item, s.Site.Name + " | " + WorldSidesRules.Name(s.Site.Nation) + " | " + s.Missile + (s.Lost > 0 ? " | " + s.Lost + " destroyed by us" + (s.Left == 0 ? ", none left" : "") : "") + Out(s).Replace(", out", " | out"));
-        if (p.Theirs.Count == 0) detail(CostLineKind.Item, "None that we know of.");
-        detail(CostLineKind.Time, (p.Struck
+        v.AddHeading("OUR LAND-BASED MISSILES", left == 0 ? null : left + " left");
+        foreach (var s in p.Ours) Detail(CostLineKind.Item, Line(s));
+        if (p.Ours.Count == 0) Detail(CostLineKind.Item, "No country on our side has any. Ours are aboard ballistic missile submarines, fired from the submarine's own orders menu.");
+
+        v.AddHeading("THE ENEMY'S LAND-BASED MISSILES", null, true);
+        foreach (var s in p.Theirs) Detail(CostLineKind.Item, s.Site.Name + " | " + WorldSidesRules.Name(s.Site.Nation) + " | " + s.Missile + (s.Lost > 0 ? " | " + s.Lost + " destroyed by us" + (s.Left == 0 ? ", none left" : "") : "") + Out(s).Replace(", out", " | out"));
+        if (p.Theirs.Count == 0) Detail(CostLineKind.Item, "None that we know of.");
+        Detail(CostLineKind.Time, (p.Struck
             ? "Destroy them before they are fired: aircraft with a strike loadout, land-attack missiles and our own nuclear missiles can strike a site in their reach, from the same menus as a base. A silo takes about " +
               MissileSite.SiloWeight.ToString("0", CultureInfo.InvariantCulture) + " of warhead weight, a mobile launcher " + MissileSite.LauncherWeight.ToString("0", CultureInfo.InvariantCulture) + ". What is left there cannot be fired for up to " + MissileSite.ShutMost.ToString("0", CultureInfo.InvariantCulture) + " hours after a strike, as a struck runway. Submarines keep theirs. "
             : "Missile sites cannot be struck in this campaign, on either side. ") + "Missiles that are fired or destroyed are not replaced.");
     }
 
-    private void Order(Picture p, Action<CostLineKind, string> detail, Action<string, string, Action<int>> choose, Action changed, Func<MissileSite, string, int, string> fire)
+    // Two presses, so that no single click starts a nuclear war.
+    private void Two(CampaignCosts.CostView v, string what, bool armed, string rest, Action<bool> arm, Func<string> order)
+    {
+        var c = new PageChoice { Label = what, Value = armed ? "ARMED" : rest, Form = true, Note = armed ? "Press again to give the order. It cannot be taken back." : null };
+        c.Button(armed ? what + " now" : "Arm", () =>
+        {
+            Said = null;
+            if (!armed) arm(true);
+            else { arm(false); Said = order(); }
+            v.Changed();
+        }, armed);
+        if (armed) c.Button("Stand down", () => { Said = null; arm(false); v.Changed(); });
+        v.AddChoice(c);
+    }
+
+    private void Order(Picture p, CampaignCosts.CostView v, Func<MissileSite, string, int, string> fire)
     {
         // What was chosen before may be gone by now; then nothing stays armed.
         void Keep(ref string now, IList<string> all) { if (now == null || !all.Contains(now)) { now = all.FirstOrDefault(); Armed = false; } }
-        void Changed(Action change) { change(); Armed = false; Said = null; changed(); }
+        void Pick(string label, IList<string> names, int now, Action<int> set, IList<string> more = null, bool list = true) => v.AddChoice(new PageChoice { Label = label, Value = names[now] + (more == null ? "" : ", " + more[now]), Names = names, More = more, Now = now, Form = true, Long = list, Set = i => { set(i); Armed = false; Said = null; v.Changed(); } });
 
         var ready = p.Ours.Where(s => s.Left > 0 && s.Shut == null).ToList();
-        var sites = ready.Select(s => s.Site.Id).ToList();
-        Keep(ref Site, sites);
-        var from = ready.First(s => s.Site.Id == Site);
-        choose("From", from.Site.Name + " (" + from.Left + " " + from.Missile + ")", step => Changed(() => Site = Step(sites, Site, step)));
+        Keep(ref Site, ready.Select(s => s.Site.Id).ToList());
+        int at = ready.FindIndex(s => s.Site.Id == Site); var from = ready[at];
+        Pick("From", ready.Select(s => s.Site.Name).ToList(), at, i => Site = ready[i].Site.Id, ready.Select(s => s.Left + " " + s.Missile).ToList());
 
         var reach = p.Reach(from.Site);
-        if (reach.Count == 0) { Armed = false; detail(CostLineKind.Time, "No enemy target is in their reach."); return; }
-        var countries = reach.Select(t => t.Country).Distinct().ToList();
-        Keep(ref Country, countries);
-        choose("Country", WorldSidesRules.Name(Country), step => Changed(() => Country = Step(countries, Country, step)));
-        var there = reach.Where(t => t.Country == Country).ToList();
-        var ids = there.Select(t => t.Id).ToList();
-        Keep(ref Base, ids);
-        var at = there.First(t => t.Id == Base);
-        choose("Target", at.Name + ", " + N(at.Nm) + " nm", step => Changed(() => Base = Step(ids, Base, step)));
+        if (reach.Count == 0) { Armed = false; v.AddDetail(CostLineKind.Time, "No enemy target is in their reach."); return; }
+        Keep(ref Base, reach.Select(t => t.Id).ToList());
+        at = reach.FindIndex(t => t.Id == Base);
+        Pick("Target", reach.Select(t => t.Name).ToList(), at, i => Base = reach[i].Id, reach.Select(t => WorldSidesRules.Name(t.Country) + ", " + N(t.Nm) + " nm").ToList());
         if (Missiles > from.Left) { Missiles = from.Left; Armed = false; }
-        choose("Missiles", Missiles.ToString(CultureInfo.InvariantCulture), step => Changed(() => Missiles = Math.Max(1, Math.Min(from.Left, Missiles + step))));
-
-        // Two presses, so that no single click starts a nuclear war.
-        choose("Launch", Armed ? "ARMED: right arrow again to fire, left to stand down" : "Safe: right arrow to arm", step =>
-        {
-            Said = null;
-            if (step < 0) Armed = false;
-            else if (!Armed) Armed = true;
-            else { Armed = false; Said = fire(from.Site, Base, Missiles); }
-            changed();
-        });
+        Pick("Missiles", Enumerable.Range(1, from.Left).Select(n => n.ToString(CultureInfo.InvariantCulture)).ToList(), Missiles - 1, i => Missiles = i + 1, null, false);
+        Two(v, "Launch", Armed, "Safe", on => Armed = on, () => fire(from.Site, Base, Missiles));
     }
 }
