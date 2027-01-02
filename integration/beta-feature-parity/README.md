@@ -118,7 +118,7 @@ who renumbers a hull's systems still needs a rebuild.
   `WorldStartChart` keeps the base names on DCM's start chart from printing
   over each other (DCM frames all of a navy's starts on one chart and labels
   the 8 nearest bases with no overlap check). `WorldRestation` adds *Fly Out*
-  beside Economy: a task force or air base commander takes over a group or
+  under Fleet: a task force or air base commander takes over a group or
   field already in another start zone through DCM's own
   `Promotions.Relieve(..., demote: false)`, with the relief post replaced for
   that one call; the ships left behind keep their commander.
@@ -1435,9 +1435,15 @@ of other mods in use, and "Orders on both sides", which counted what the enemy b
 | Situation (F11 opens here) | What needs the player, his fights and action zones, Admiralty tasks, his orders under way, who can see whom |
 | Forces | Ships, aircraft ashore, troops, and the fronts of the land war |
 | Orders | One line for each order he can give; opened, it has the page to itself. Those above his rank stand under "Not yours yet" with whose they are |
-| Costs | The cost board, unchanged; the map's Combat Costs button opens it |
+| Costs | The cost board, unchanged |
 | Campaign | Progress, score, ribbons, the campaign's rules, how he likes to play |
 
+- **The window is called War Room** and has a row of that name in the map's left bar, over Victory
+  (`WarRoomButton.cs`; it was the small box "Combat Costs" under Economy). It opens and closes the
+  window as F11 does and is lit while the window is open. Fly Out (`WorldRestation.cs`) is a row
+  under Fleet. Both are made by `CampaignBarRow.cs`, which takes the whole look from DCM's own
+  Economy row, so there is no copy of its styles here; on a bar without such rows they are the
+  small boxes they were. F11 in a battle keeps its name, combat costs.
 - **A line with something to choose** is a `PageChoice`: names side by side, a list with a line to
   type in from nine names on, buttons, or a value with a lock. A name that cannot be had now is grey
   and the window's last line says why. A list that is open is not redrawn under the mouse.

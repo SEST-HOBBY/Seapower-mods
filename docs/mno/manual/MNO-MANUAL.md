@@ -16,7 +16,7 @@ Open the installed MNO folder from Mod Manager and double-click `Open MNO Encycl
 4. Campaigns
 5. Features
    - 5.1 Battle preparation and the end of a battle
-   - 5.2 F11 World Operations and combat costs
+   - 5.2 The War Room (F11) and combat costs
    - 5.3 Weather, storms and local battle weather
    - 5.4 Sea ice
    - 5.5 Ice shelves and icebergs (off by default)
@@ -42,7 +42,7 @@ Open the installed MNO folder from Mod Manager and double-click `Open MNO Encycl
 - **A world campaign.** *Global Command Operations (GCO)* is a persistent world campaign. It runs on Bungalow's Dynamic Campaign Mod.
 - **Six authored Task Force campaigns:** Southern Watch, Southern Reach / Tasman Shield, Red Line, Sulu Line, Makran Line and Northern Watch.
 - **Integration fixes** for the [Workshop mods MNO needs](../../MOD-LIST.md), including aircraft loadouts, replenishment and compatibility with Dynamic Campaign Mod.
-- **MNO features** including F11 World Operations, sea ice, local battle weather and debrief ribbons.
+- **MNO features** including the War Room (F11), sea ice, local battle weather and debrief ribbons.
 
 ### What other mods supply
 
@@ -178,10 +178,10 @@ Steam labels the beta 261216. Keel reports 261216b. Check the selected build in 
 - **Shipyard.** Ship cards show each class's service years. Amphibious lift ships appear under both *Ships* and *Amphibious*. You can sort the list by column. Unlocks and limits are Dynamic Campaign Mod's own, and so are costs, with one change: a ship without weapons costs at least a quarter of her standard weapons (Dynamic Campaign Mod leaves most modern hulls at 1 point). A Career that starts with ships gets 4,375 points for them instead of 3,500, so it can buy as many modern ships. Ships you own, orders already placed and points in hand stay as they are. `WorldHullPrices=0` in `sest_runtime.ini` leaves this out.
 - **Supply.** Fuel and ammunition are physical stocks. Depots produce them. Convoys move them. Airlift carries ammunition. Replenishment ships support forces at sea. Raise an exposed base's supply priority and escort its deliveries. A purchase gives you a hull; keeping it supplied is a separate job.
 - **Extra airfields.** 40 additional airfields start at quarter stock. They add no income, production depots or extra aircraft.
-- **Fly Out (Career).** A Career officer who commands a task force or an air base can move to another start zone after the campaign has begun. Press **Fly Out** beside *Economy* on the campaign map and choose a zone: your own navy's zones come first, then the allied navies' zones. You take command of a group of ours already in that zone (the nearest within 600 nm that fits: a surface group for a task force zone, a submarine group for a submarine zone) or of the air base itself. Your present ships stay where they are with their own commander, and nothing sails or is bought. Your rank and promotion points stay with you. Dynamic Campaign Mod files its own "New orders" paper and a *Reassigned* line in the Service Record, and HQ offers the zone's opening order. You can fly out once every 3 campaign days, not while a promotion waits and not in fast forward. From task group command up, your post changes only by promotion. Under `[Runtime]`: `WorldRestation=0` removes the button, `WorldRestationDays` sets the wait (0 = none) and `WorldRestationOrders=0` leaves out the opening order.
-- **Base access (Career).** A Career that begins at an air base, at a naval base or in a submarine has its own nation's bases open and its allies' bases closed. A host nation near you asks for help first: cover the lane near its airfield, watch the approaches to its port, guard its harbour, hunt a submarine. HQ's own opening order follows when that first job is over. Done, an air base or naval base commander gets the host's base under his command with what is based there (three at most; later ones only open to you), and a submarine may rearm, refuel and repair in the port. A day later the next host asks, when you have room for an order. Fail, and the base stays closed and a host asks again a day later. Where no ally is within reach (Severomorsk-3, Darwin), you earn your own nation's other bases instead. Two things are always allowed: a group with a damaged ship or under 30 % fuel may enter any port of your side, and aircraft short of fuel land where they can. From the command of a sector up, every base is open. F11 World Operations lists what is open and who is asking. Naval base starts show as *Task force* on the start page: you begin with ships off the port and command the port too. Task force starts, the Theatre Commander and careers begun before this update are unchanged. `WorldBaseAccess=0` in `sest_runtime.ini` leaves every base open.
+- **Fly Out (Career).** A Career officer who commands a task force or an air base can move to another start zone after the campaign has begun. Press **Fly Out** under *Fleet* in the left bar of the campaign map and choose a zone: your own navy's zones come first, then the allied navies' zones. You take command of a group of ours already in that zone (the nearest within 600 nm that fits: a surface group for a task force zone, a submarine group for a submarine zone) or of the air base itself. Your present ships stay where they are with their own commander, and nothing sails or is bought. Your rank and promotion points stay with you. Dynamic Campaign Mod files its own "New orders" paper and a *Reassigned* line in the Service Record, and HQ offers the zone's opening order. You can fly out once every 3 campaign days, not while a promotion waits and not in fast forward. From task group command up, your post changes only by promotion. Under `[Runtime]`: `WorldRestation=0` removes the button, `WorldRestationDays` sets the wait (0 = none) and `WorldRestationOrders=0` leaves out the opening order.
+- **Base access (Career).** A Career that begins at an air base, at a naval base or in a submarine has its own nation's bases open and its allies' bases closed. A host nation near you asks for help first: cover the lane near its airfield, watch the approaches to its port, guard its harbour, hunt a submarine. HQ's own opening order follows when that first job is over. Done, an air base or naval base commander gets the host's base under his command with what is based there (three at most; later ones only open to you), and a submarine may rearm, refuel and repair in the port. A day later the next host asks, when you have room for an order. Fail, and the base stays closed and a host asks again a day later. Where no ally is within reach (Severomorsk-3, Darwin), you earn your own nation's other bases instead. Two things are always allowed: a group with a damaged ship or under 30 % fuel may enter any port of your side, and aircraft short of fuel land where they can. From the command of a sector up, every base is open. The War Room (F11) lists what is open and who is asking. Naval base starts show as *Task force* on the start page: you begin with ships off the port and command the port too. Task force starts, the Theatre Commander and careers begun before this update are unchanged. `WorldBaseAccess=0` in `sest_runtime.ini` leaves every base open.
 - **Battles.** Play engagements in Sea Power and return to the map with the results. See 5.1 for the paused start and the end-of-battle flow.
-- **F11 World Operations.** See 5.2.
+- **The War Room (F11).** See 5.2.
 - **Sea ice and weather** on the campaign map. See 5.3 and 5.4.
 
 **Who is ashore.** Garrisons, air defence sites and troops use each nation's own equipment (35 of the 44 nations have a list of their own): the type in service where a Workshop unit exists for it, otherwise the closest type, and a stand-in only where neither exists. A new career gets them; a running career keeps the forces it started with.
@@ -294,7 +294,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | Feature | Default | Status |
 |---|---|---|
 | Paused battle preparation | On | Seen on the owner's PC on Build 261204b (15 December) |
-| F11 World Operations (Situation, Forces, Orders, Costs, Campaign) | On | Opened on the owner's PC on Build 261204b (15 December: in a mission and on the GCO globe); a GCO battle's result in it awaits PC confirmation |
+| The War Room (F11: Situation, Forces, Orders, Costs, Campaign) | On | Opened on the owner's PC on Build 261204b (15 December: in a mission and on the GCO globe); a GCO battle's result in it awaits PC confirmation |
 | Satellite picture in the campaign weather panel and on the mission editor's globe | On | Built and tested in automated checks, awaiting PC confirmation |
 | Storms that cross a mission | On | Built and tested in automated checks, awaiting PC confirmation |
 | Placed storms and the battle Weather layer | On | Built and tested in automated checks, awaiting PC confirmation |
@@ -331,11 +331,11 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Options.** `PreparationMap=0` turns off plotting your own units while paused.
 
-### 5.2 F11 World Operations and combat costs
+### 5.2 The War Room (F11) and combat costs
 
 **Campaign totals require the stable beta.** Mission costs and campaign totals are separate.
 
-**What it does.** On the GCO campaign map, **F11** opens *World Operations*, a movable, resizable window with five pages:
+**What it does.** On the GCO campaign map, **F11** opens the *War Room*, a movable, resizable window with five pages:
 
 | Page | What it shows |
 |---|---|
@@ -353,7 +353,7 @@ Keep a copy of your changes, as a Steam update may replace this file.
 
 **Nuclear weapons (GCO).** Both sides start conventional, and all nuclear missiles are locked. A side's missiles are released when it is losing badly (war will down to 30 % of the start and below the enemy's) or when the other side has fired nuclear missiles at it. Yours are then ordered from the menu of a ballistic missile submarine at sea: **Nuclear strike on base**. A hit wrecks the base for about a month, with most aircraft on the ground and most ships in port. It costs you too: 300 points and most of the goodwill of every neutral country for using them first, 50 points for each missile, and the enemy answers in kind about three hours later. An enemy that is losing may fire first. You get an alert for every release, launch at you and impact; F11 shows whose weapons are released. Aircraft never carry nuclear weapons in GCO (`WorldNuclear=0` under `[Runtime]` removes these rules). In missions and the editor nuclear weapons can be used as the scenario allows; their blast now follows the yield of the real warhead and weakens with distance (`NuclearBlast=0` turns the weakening off). Tested in Dynamic Campaign Mod's own simulation, not yet played.
 
-A **Combat Costs** button also sits directly beneath *Economy* in the left sidebar of the campaign map. It opens the page **Costs**.
+**War Room** in the left bar of the campaign map, above *Victory*, opens and closes the same window and is lit while it is open. (Until MNO 1.2.27 it was a small button, Combat Costs, under *Economy*.)
 
 **Satellites (GCO).** F11, **Situation** says under **Who can see whom** what satellites do for both sides, and **Orders** has what your rank allows. Radar, camera and signals satellites find ships; communications bring you their reports and keep some missiles informed in flight; navigation keeps land-attack missiles accurate; warning satellites see nuclear missiles coming. A task force's commander gets what lies within 500 nm of his own forces, and may ask for one look a day at a place; the theatre's commander sees the world. Stop the enemy's in steps: jam them, strike his ground stations (in the strike menus beside the bases), and once you are down to 60 % of your war will and behind, or he did it first, shoot them down with a ship that carries SM-3 or a battery ashore. An enemy whose radar and signals satellites are mostly gone no longer knows where your ships are. **The enemy and our ships**, among the rules on **Campaign**, makes that so from the start. On the map, **Satellite passes** in the Intel layers shows the orbits round the globe: strong lines come over your forces within 90 minutes, dashes show where a group goes, the shape on the ground is what it sees now, and an amber ring means pictures are on their way to you. The bar at the lower left chooses what is shown, lists the next looks at the group you selected, and looks up to 12 hours ahead. `WorldSpace=0` turns all of it off, `SpaceView=0` only the orbits.
 
@@ -376,11 +376,11 @@ In a mission, F11 opens the mission's cost windows.
 - The window only shows information. It does not pay rewards.
 - Opening it, or routine travel, cannot earn renown.
 
-**How to use it.** On the campaign map, press **F11**, or click **Combat Costs** under *Economy*. Press F11 again to close.
+**How to use it.** On the campaign map, press **F11**, or click **War Room** in the left bar. Press either again to close.
 
 **Options.** `CampaignCombatCosts`, `CombatCostInventories` and `CumulativeCombatCosts` (all `1` by default) control the cost reports.
 
-**The compact panel in a mission.** With Combat Cost Tracker 0.8.0 or 0.8.1 running, F11 in a mission opens MNO's costs as a compact panel at the right edge: the totals of both sides and, under each side's heading, its main amounts on one line each. **Details** opens the full MNO window with every category and item; **Compact** goes back. MNO remembers which of the two you used last and where you put each. On the campaign map and in GCO's World Operations the full window opens as before. If the installed tracker is a version MNO has not reviewed, F11 shows the tracker's own panel and Shift+F11 opens MNO's window. Tracker 0.8.1 also prices land units; MNO's totals do not read those prices yet.
+**The compact panel in a mission.** With Combat Cost Tracker 0.8.0 or 0.8.1 running, F11 in a mission opens MNO's costs as a compact panel at the right edge: the totals of both sides and, under each side's heading, its main amounts on one line each. **Details** opens the full MNO window with every category and item; **Compact** goes back. MNO remembers which of the two you used last and where you put each. On the campaign map and in GCO's War Room the full window opens as before. If the installed tracker is a version MNO has not reviewed, F11 shows the tracker's own panel and Shift+F11 opens MNO's window. Tracker 0.8.1 also prices land units; MNO's totals do not read those prices yet.
 
 ### 5.3 Weather, storms and local battle weather
 
@@ -689,7 +689,7 @@ The Live .ini indicator means specifications were compiled from the release data
 
 | Key | What it does | Comes from |
 |---|---|---|
-| **F11** | World Operations on the GCO map; cost windows in a mission | SEST (reviewed builds) |
+| **F11** | The War Room on the GCO map; cost windows in a mission | SEST (reviewed builds) |
 | **Ctrl+F6** | MNO's contacts window | MNO; waits while Contact Log runs |
 | **Ctrl+F8** | MNO's strike planner | MNO; waits while Coordinated Strike Tool runs |
 | **F8** | Coordinated Strike planner | Coordinated Strike Tool (not required since 1.2.14) |

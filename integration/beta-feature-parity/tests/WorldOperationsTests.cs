@@ -757,7 +757,12 @@ static class WorldOperationsTests
                 string bar; using (var reader = new StreamReader(resource.GetResourceStream())) bar = reader.ReadToEnd();
                 var layout = new XmlDocument(); layout.LoadXml(bar);
                 var economyButton = layout.SelectNodes("//*[local-name()='ToggleButton']").Cast<XmlElement>().Single(x => x.GetAttribute("IsChecked").Contains("EconomyOpen"));
-                Check(economyButton.ParentNode.LocalName == "StackPanel" && layout.SelectNodes("//*[local-name()='Style']").Cast<XmlElement>().Any(x => x.GetAttribute("x:Key") == "ToolButton"), "Map cost shortcut anchors to the captured Economy strip and normal button style");
+                Check(economyButton.ParentNode.LocalName == "StackPanel" && layout.SelectNodes("//*[local-name()='Style']").Cast<XmlElement>().Any(x => x.GetAttribute("x:Key") == "ToolButton"), "The rows of the bar anchor to the captured Economy strip, with the normal button style to fall back on");
+                // CampaignBarRow takes a row's look from Economy, and its place from these two.
+                var rows = economyButton.ParentNode.ChildNodes.OfType<XmlElement>().Where(x => x.LocalName == "ToggleButton").ToList();
+                Check(rows.Any(x => x.GetAttribute("IsChecked").Contains("VictoryOpen")) && rows.Any(x => x.GetAttribute("IsChecked").Contains("FleetOpen")), "Victory and Fleet stand in Economy's strip: the places of War Room and Fly Out");
+                Check(economyButton.GetAttribute("Tag") == "Economy" && economyButton.GetAttribute("Style") != "" && economyButton.SelectSingleNode("./*[local-name()='Grid']/*[local-name()='Path'][@Style]") != null &&
+                    economyButton.SelectNodes("./*[local-name()='ToggleButton.ToolTip']/*[local-name()='StackPanel']/*[local-name()='TextBlock'][@Style]").Count == 2, "Economy is a row with a name, an icon and a tooltip of two lines");
             }
             var xp = (IDictionary)Activator.CreateInstance(fakeState.GetType().GetField("Renown", All).FieldType);
             xp.Add("blue", 299); Set(fakeState, "Renown", xp);
@@ -799,8 +804,8 @@ static class WorldOperationsTests
             sessionType.GetField("_definition", All).SetValue(null, def);
             sessionType.GetProperty("Active", All).GetSetMethod(true).Invoke(null, new object[] { true });
             Check((bool)Call(world, "ReadContext") && (bool)world.GetProperty("StrategicActive", All).GetValue(null, null), "Real captured session getters expose the strategic context");
-            Call(world, "OpenCosts");
-            Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 3 && (bool)world.GetField("shown", All).GetValue(null), "Map shortcut opens cumulative combat costs directly");
+            Call(world, "Open", "Costs");
+            Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 3 && (int)world.GetProperty("OpenTab", All).GetValue(null, null) == 3, "A page opens by its name, and the War Room's row knows that the window is open");
             Call(world, "ToggleMapReport"); Check(!(bool)world.GetField("shown", All).GetValue(null), "F11 closes an open world report");
             Call(world, "SelectTab", 1); Call(world, "ToggleMapReport");
             Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 0 && (bool)world.GetField("shown", All).GetValue(null), "F11 opens the Situation, whatever page was open last");
