@@ -1,6 +1,6 @@
 Modern Naval Operations 1.2.27 | repairs | GCO on the main menu, more life at sea and on land, medals you have to earn, a newspaper for each side
 - Fixed, aircraft: a loadout you have just made can be launched at once. Before, the first launch could lose the aircraft. Its name shows in the flight deck's tasks.
-- Fixed, GCO ground battles: defenders stand at places in the hills too, such as Al Abraq. Taking the place is a VICTORY, no longer a DRAW.
+- Fixed, GCO ground battles: defenders stand at places in the hills too, such as Al Abraq. The battle goes on while they stand, and taking the place is a VICTORY, no longer a DRAW.
 - Fixed, GCO: battles for a place that you want to lead yourself always stop Forward a day and Forward a week.
 - Fixed, loadouts: the line to save and load a ship's loadout shows in the mission editor, and Arleigh Burkes of U.S. Navy 2027 take SM-2 and SM-6 in the Tomahawk cells. While you type a loadout's name, the letters no longer act as the game's keys.
 - Fixed, weapons: the Ghost Bat's Powered JDAM, the GBU-53 and the GBU-54 no longer fly faster than they can, and 22 weapons have warheads of the right size.

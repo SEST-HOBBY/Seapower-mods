@@ -6,10 +6,10 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "f79fafb5c78bc1fa5ec856785d3abcbddc7d0357efb1abdc8932f2cb0f947fad",
-    "SEST.ContactsFix.dll": "b823cf9939580a82125f92cf2249a8d228870693bd496b245c65524b89c06c73",
-    "SEST.IdentifyDataPaths.dll": "898530124776c8e6ff9c6d942ec90bf048969235842b01732d7e925643c62ca2",
-    "MNO.GroundWar.dll": "aa22f5441530e51f638fe36d9c3b2839ff4f7ebd7af23c1409cc7c4313160f3b"
+    "SEST.RuntimeFixes.dll": "931e4f62295be826ba33ab6dd82556975bfed8e81f2ac2787cda5a07f1e3b7be",
+    "SEST.ContactsFix.dll": "8f4b529536a289a52ea526258ec14c9b24d0e7433713c85e295ab333a9f48cff",
+    "SEST.IdentifyDataPaths.dll": "3a898744639a41d6da3da5e538096a4ed8805eb2b6a58bbd6b9b78df5cf93fa7",
+    "MNO.GroundWar.dll": "6cba038dbd14629c20ae5cc59a8a77a1efa58b694e88fca276c2ced3bd076e92"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -171,7 +171,7 @@
     "integration/beta-feature-parity/runtime/MapTools.cs": "51400cc0259fc9b9471b5f934db9f0a407fc8b5bd3f8bd1d8d13d0caa20864bf",
     "integration/beta-feature-parity/runtime/MapToolsRules.cs": "f164ba96d293df3c9fcd50f7f861f533b5e59bf3642c5217bb6ab61568f75065",
     "integration/beta-feature-parity/runtime/MedalRules.cs": "991256300560ec9aca5917dd92ac746b29f6dc1752d8ca5f1543c7bfdbb30048",
-    "integration/beta-feature-parity/runtime/Medals.cs": "47c98dcc9878c49ec59f2cc0cac6d123c3eac378d345e49028eafc951392acb8",
+    "integration/beta-feature-parity/runtime/Medals.cs": "fb56a169a1cac8a6eae011f37bdf702548991f7b5ddacccf6a09659704dc9701",
     "integration/beta-feature-parity/runtime/MenuFit.cs": "93213e63fb7bb8b56c998d9ff62285aa35b96ec23195c98c4b1c1dc966eed260",
     "integration/beta-feature-parity/runtime/MenuWheel.cs": "8b2baddfdcefe5d5d5ee9c9dd7284ce39f1691fc972bc7f04ff26eaa5aed023f",
     "integration/beta-feature-parity/runtime/MenuWheelRules.cs": "a68891f017c49122ea859e04cd1da1358c889758b2da44ca355e8377821d01d9",
@@ -416,7 +416,7 @@
     "integration/ground-war/dcm/GroundMap.cs": "369f1addddaf9008381580adb0e7ffc4cf45fa6c7651e10ca437c96bf4d16443",
     "integration/ground-war/dcm/GroundPage.cs": "08c88ad500f8ab9f609e2670bfdc367424432fa13538e2a82fdf79542fad4639",
     "integration/ground-war/dcm/Plugin.cs": "f2dd1c6d7d5ec162e633eda32c6df153e8c9401c536ad14f3b2ad198b679f610",
-    "integration/ground-war/dcm/WorldAttack.cs": "b64d2113521afafa4bb1d3775721b5870b5fbe9bcd1c3e92a52170a3c479e818",
+    "integration/ground-war/dcm/WorldAttack.cs": "e9f64b96c600b27b1fdbd961cbcd60b14162d560846bf6c4e6dcdae2cda2150a",
     "integration/ground-war/dcm/WorldAttackGround.cs": "6318306146c0bbab2dacc9847971f3b28a7d6e90fbf9c4850d2d70456b7f372d",
     "integration/ground-war/dcm/WorldBattalions.cs": "3206686576285ed5f08be0e8e29bf596056feedb6b33e42c1490a72dd6f48186",
     "integration/ground-war/dcm/WorldDivisions.cs": "62e79ef5937d2a1efc312c5202bfbd1f745541932c12dfb5dc70fa52e9e05b84",
