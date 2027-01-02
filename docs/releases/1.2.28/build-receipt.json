@@ -6,10 +6,10 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "315151333f2c682f5b930546643092b519da697f1453ae912b4c5c45570ac5e7",
-    "SEST.ContactsFix.dll": "719eddc638bf48e26b1cfb231c54b9346ea4487d246efa275540360d7b828dc3",
-    "SEST.IdentifyDataPaths.dll": "c74412786f850c6764ca2f425494690fa38e4d3852df6795895d4186527b2dc2",
-    "MNO.GroundWar.dll": "83dd563d8bd3f9c5099f3b6b76d8b9bf83458ffc036d0dc7371aa953e8f29067"
+    "SEST.RuntimeFixes.dll": "32513fa0e48fec92fa17185d0c4f6dfe4ddde358e86cd9d9270a4d126778371e",
+    "SEST.ContactsFix.dll": "602b440198244314937feadd6be27d926a6b0a10dbdcc3feb91031c857c602bf",
+    "SEST.IdentifyDataPaths.dll": "90cbae6294a0847e63472868713dfd84937dd0fc4020188682ab15b3f78bb4ce",
+    "MNO.GroundWar.dll": "8b2ae349f51cf2ae7e1796d38a2f8f684bc480ac80b37ab6f9b3b2893770ee7f"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -127,7 +127,7 @@
     "integration/beta-feature-parity/runtime/EditorPlaceZoomRules.cs": "8b6d77e080ea213fe0030a8d8bed3475ce24a78c5b1a6b68ba9da6683a6b90e0",
     "integration/beta-feature-parity/runtime/EditorSatellite.cs": "98d1c2772ebb6ddb99a1bacffc4a296864398e1af9a17d56364684e5de9a02ba",
     "integration/beta-feature-parity/runtime/EditorWeatherMap.cs": "3e59bd2c97c4200be25808c9467eb672f82bdc13cee6cd9e4b4ad19e56486e28",
-    "integration/beta-feature-parity/runtime/EncyclopediaLoads.cs": "645857a06971ff2b0352bfda3b27f2df4d79c24b59b246286269515873f4171c",
+    "integration/beta-feature-parity/runtime/EncyclopediaLoads.cs": "ff95924b9c7a3f45579c892e16dcde5d8f679234832b72658a2cd929bbc6ecd3",
     "integration/beta-feature-parity/runtime/EncyclopediaLoadsRules.cs": "c7006b10e1c5fff02e8b624ee84c8d2dc99db2bb1364e883565a86383689dad4",
     "integration/beta-feature-parity/runtime/F11CombatCosts.cs": "2bdc46c93e9fbcdaa4a5bbc5110813b6c27b4bda695d09aad3cbf86e4fdf91ff",
     "integration/beta-feature-parity/runtime/FleetLedgerRules.cs": "250f61ce8cb4ce08fea182e5b3e42e4f1d6c0d275b1fa9a045f6863dc566f9e5",

@@ -478,17 +478,22 @@ internal static class EncyclopediaLoads
             FrameworkElement window = view;
             for (DependencyObject p = view; p != null; p = (p as FrameworkElement)?.Parent ?? VisualTreeHelper.GetParent(p)) if (p is SeapowerUI.Window w) window = w;
             bool away = PopOutBridge.Contains(view.DataContext);
-            foreach (var e in away ? new[] { over } : new[] { over, window })
+            // The game moves a window inside its own frame, so the window itself always
+            // answers 0,0. The page in it has the true place; its title bar lies above.
+            Add(over, 0f);
+            if (!away) Add(view, Math.Min(60f, Math.Max(0f, window.ActualHeight - view.ActualHeight)));
+            void Add(FrameworkElement e, float above)
             {
-                if (e == null || e.ActualWidth <= 0f) continue;
+                if (e == null || e.ActualWidth <= 0f) return;
+                const float half = 12f;        // of a number
                 Point a = layer.PointFromScreen(e.PointToScreen(new Point(0f, 0f))), b = layer.PointFromScreen(e.PointToScreen(new Point(e.ActualWidth, e.ActualHeight)));
-                found.Add(new Rect(a, b));
+                found.Add(new Rect(new Point(a.X - half, a.Y - above - half), new Point(b.X + half, b.Y + half)));
             }
-            if (!told && found.Count > 0)
+            if (!told && layer.ActualWidth > 0f && found.Count > 0)
             {
                 told = true;
-                Api.Log("Encyclopedia loadouts: numbers on a screen of " + layer.ActualWidth + " x " + layer.ActualHeight + ", kept off " + string.Join(" and ", found.Select(r => r.X.ToString("0") + "," + r.Y.ToString("0") + " " + r.Width.ToString("0") + " x " + r.Height.ToString("0")))
-                    + (away ? ", the Encyclopedia is on the desktop" : "") + "; " + window.GetType().Name + ", same view " + (view.View == layer.View));
+                Api.Log("Encyclopedia loadouts: numbers on a screen of " + layer.ActualWidth.ToString("0") + " x " + layer.ActualHeight.ToString("0") + ", kept off " + string.Join(" and ", found.Select(r => r.X.ToString("0") + "," + r.Y.ToString("0") + " " + r.Width.ToString("0") + " x " + r.Height.ToString("0")))
+                    + (away ? ", the Encyclopedia is on the desktop" : ""));
             }
             return found;
         }
