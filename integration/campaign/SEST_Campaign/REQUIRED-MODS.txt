@@ -196,7 +196,7 @@ the mod that asked for it.
 
 --------------------------------------------------------------------------
 
-Also enabled while this was built (25), and left in the order
+Also enabled while this was built (28), and left in the order
 because removing one changes which file wins: these ship systems,
 effects or UI rather than anything a mission names, or are outranked
 by something above them. The campaign does not call for them.
@@ -215,6 +215,9 @@ by something above them. The campaign does not call for them.
 3629269283    shadowed                         Modern Russian Airbase (Large)
 3592460366    shadowed                         Modern US Airbase
 3432592449    shadowed                         Nimitz Expanded
+3864604906    library                          R.A.T.S. Radio - English Female Pack
+3864626995    library                          R.A.T.S. Radio - English Male Pack
+3826433579    library                          R.A.T.S. Radio Net
 3843688859    library                          R.A.T.S. Rigging
 3833019654    library                          R.A.T.S. Sensor Views
 3796706214    library                          Real photos of airplanes and helicopters
@@ -229,7 +232,7 @@ by something above them. The campaign does not call for them.
 
 --------------------------------------------------------------------------
 
-In the collection for other campaigns and scenarios (65):
+In the collection for other campaigns and scenarios (68):
 the third-party campaigns the collection carries, the mods they
 place, and content none of the SEST campaigns uses. They are in
 LOAD-ORDER.txt, so SETUP still requires them.
@@ -259,6 +262,7 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3866847655    other campaigns                  Gulf Navies
 3867192260    other campaigns                  Hospital and Rescue Ships: Macaone and Olterra
 3856830765    other campaigns                  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+3556629790    other campaigns                  ICBM silos
 3866850054    other campaigns                  IRGC Navy
 3867190309    other campaigns                  Italian Aircraft Carrier Cavour (C 550)
 3867328938    other campaigns                  Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F
@@ -292,11 +296,13 @@ LOAD-ORDER.txt, so SETUP still requires them.
 3862390939    other campaigns                  South Korean Land Unit Pack
 3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
 3836992660    other campaigns                  Swedish Armed Forces - Combined pack
+3865606948    other campaigns                  Tell me Spies, tell me sweet little spies
 3866888270    other campaigns                  Trawlers, Jiggers, Fishing Vessels
 3865216392    other campaigns                  Turkish Navy Mod
 3672072359    other campaigns                  Ultimate Missile Workshop
 3854695894    other campaigns                  US Army Long Range Fires
 3865502006    other campaigns                  US Navy - Whidbey Island-class LSD
+3851194199    other campaigns                  USN Submarine Standoff ASW: UUM-125 Sea Lance & UUM-44 SUBROC
 3862627016    other campaigns                  Whales & Dolphins of the World
 3862178424    other campaigns                  六代机补全计划 (F-47)
 

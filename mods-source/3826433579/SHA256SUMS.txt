@@ -1,0 +1,2 @@
+088b4b73cb05648a478afda8b2c51cfd7984255298e9ec3de8a420bc5d304279 *SeaPowerRadio.dll
+4cd413a78f2beefe8cad5e67518d661405c17b58176bca114beeb970e0026033 *SeaPowerRigging.dll

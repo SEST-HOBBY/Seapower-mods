@@ -6861,6 +6861,7 @@
     "usn_cvn_united_states_early": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_cvn_united_states_late": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "usn_esb_puller": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
+    "usn_esb_williams": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_aem_nathan_hale": "usa_norfolk_naval_station_norfolk, wpac_yokosuka_naval_base, usp_sandiego_naval_base_san_diego, wpac_guam_naval_base_apra_harbor, me_bahrain_nsa_bahrain",
     "usn_bbg_ulysses_s_grant": "usa_norfolk_naval_station_norfolk, usp_sandiego_naval_base_san_diego, wpac_yokosuka_naval_base",
     "ran_msc_ton": "aus_stirling_hmas_stirling, home_phl_subic, wpac_guam_naval_base_apra_harbor, home_sgp_changi",
@@ -9152,6 +9153,7 @@
     "usn_ddg_oldendorf": 215,
     "usn_ddg_richard_morris": 248,
     "usn_esb_puller": 1106,
+    "usn_esb_williams": 1106,
     "usn_ff_garcia": 120,
     "usn_ff_knox": 137,
     "usn_ff_knox_72": 137,
@@ -10970,6 +10972,13 @@
     },
     {
       "unit": "usn_esb_puller",
+      "side": "blue",
+      "nation": "US",
+      "tier": 4,
+      "days": 20
+    },
+    {
+      "unit": "usn_esb_williams",
       "side": "blue",
       "nation": "US",
       "tier": 4,

@@ -187,7 +187,7 @@ there is nothing more to subscribe to.
   (local)       a squadron a flight comes from   SEST Raptor Squadrons
   (local)       a unit a mission places          SEST Replenishment At Sea
 
-3. INSTALL-WIDE LIBRARIES AND UI (21): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
+3. INSTALL-WIDE LIBRARIES AND UI (24): ship no file a mission names. Keep them installed anyway: SETUP stops if any mod in
 LOAD-ORDER.txt is missing. (R.A.T.S. Keel is in list 1 as well: a mod
 there asks for it. The map, salvo and rescue tools are conveniences.)
 
@@ -202,6 +202,9 @@ there asks for it. The map, salvo and rescue tools are conveniences.)
   3813157776    library                          Dynamic Campaign Mod
   3790594162    library                          Identify Expanded
   3835527459    library                          R.A.T.S. Keel
+  3864604906    library                          R.A.T.S. Radio - English Female Pack
+  3864626995    library                          R.A.T.S. Radio - English Male Pack
+  3826433579    library                          R.A.T.S. Radio Net
   3843688859    library                          R.A.T.S. Rigging
   3833019654    library                          R.A.T.S. Sensor Views
   3796706214    library                          Real photos of airplanes and helicopters
@@ -213,7 +216,7 @@ there asks for it. The map, salvo and rescue tools are conveniences.)
   3838471268    library                          Sensor View - Euromod support
   3838469336    library                          Sensor View - ExtendedGuidance support
 
-3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (66): in the collection for
+3b. THIRD-PARTY CAMPAIGNS AND OTHER COLLECTION CONTENT (69): in the collection for
 campaigns and scenarios this one does not include. Keep them installed anyway: SETUP
 stops if any mod in LOAD-ORDER.txt is missing.
 
@@ -242,6 +245,7 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3866847655    other campaigns                  Gulf Navies
   3867192260    other campaigns                  Hospital and Rescue Ships: Macaone and Olterra
   3856830765    other campaigns                  Hypersonic Waverider Suite: RGM-111E / UGM-111E Mjolnir & RIM-111E-A Thor
+  3556629790    other campaigns                  ICBM silos
   3866850054    other campaigns                  IRGC Navy
   3867190309    other campaigns                  Italian Aircraft Carrier Cavour (C 550)
   3867328938    other campaigns                  Italian helicopters: HH-3F, AW139, NH-500, Mangusta, Fenice, S-64F
@@ -275,12 +279,14 @@ stops if any mod in LOAD-ORDER.txt is missing.
   3862390939    other campaigns                  South Korean Land Unit Pack
   3841609974    other campaigns                  Soviet Naval Aviation - Beriev Be-12 Chayka (Mail)
   3836992660    other campaigns                  Swedish Armed Forces - Combined pack
+  3865606948    other campaigns                  Tell me Spies, tell me sweet little spies
   3491248180    other campaigns                  The Royal Navy
   3866888270    other campaigns                  Trawlers, Jiggers, Fishing Vessels
   3865216392    other campaigns                  Turkish Navy Mod
   3672072359    other campaigns                  Ultimate Missile Workshop
   3854695894    other campaigns                  US Army Long Range Fires
   3865502006    other campaigns                  US Navy - Whidbey Island-class LSD
+  3851194199    other campaigns                  USN Submarine Standoff ASW: UUM-125 Sea Lance & UUM-44 SUBROC
   3862627016    other campaigns                  Whales & Dolphins of the World
   3862178424    other campaigns                  六代机补全计划 (F-47)
 
