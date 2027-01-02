@@ -90,7 +90,7 @@ NEW_FORCES = [
     # --- Blue at sea and in harbour -----------------------------------------
     dict(name="HMS Prince of Wales carrier strike group", base="home_uk_portsmouth",
          type="Surface", at=[48.6, -9.5], cargo="full",
-         units=["rn_cv_queen_elizabeth named (R09) HMS Prince of Wales",
+         units=["rn_cv_queen_elizabeth named R09 Prince of Wales",
                 "rn_ddg_type45_26 named (D34) HMS Diamond",
                 "rn_ff_type23 named (F83) HMS St Albans",
                 "rn_aor_tide named A136 RFA Tidespring"]),

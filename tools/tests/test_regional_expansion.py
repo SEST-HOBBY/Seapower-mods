@@ -106,9 +106,12 @@ class RegionalExpansionTest(unittest.TestCase):
         # The names of its ships are in the game's own spelling since (hull_name_match.py).
         import hull_name_match
         kept = hull_name_match.apply(dict(self.original, forces=kept))[0]["forces"]
+        # The register's working notes left the names a player reads (January 2027).
+        clean = load_builder().without_working_notes
+        kept = clean(kept)
         self.assertEqual([without_detail(f) for f in world["forces"][:len(kept)]], kept,
                          "Combined campaign must retain every original forces entry but those 1.2.2 took out")
-        self.assertEqual(world["patrols"][:len(self.original["patrols"])], self.original["patrols"],
+        self.assertEqual(world["patrols"][:len(self.original["patrols"])], clean(self.original["patrols"]),
                          "Combined campaign must retain every original patrols entry")
         self.assertEqual({b["id"] for b in self.variant["bases"][:len(self.original["bases"])]},
                          {b["id"] for b in self.original["bases"]})

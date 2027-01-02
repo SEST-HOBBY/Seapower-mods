@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2870 | 2870 | 2870 |
 | vessel | 1478 | 1478 | 1478 |
-| aircraft | 1137 | 1137 | 1137 |
+| aircraft | 1138 | 1138 | 1138 |
 | land | 717 | 717 | 717 |
 
-Preserved 8599 pre-existing usable price fields. Filled 3805 missing fields. No acquisition-point field was used as USD.
+Preserved 8607 pre-existing usable price fields. Filled 3799 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -145,7 +145,7 @@ Preserved 8599 pre-existing usable price fields. Filled 3805 missing fields. No 
 | `dts_gbu-39_quad` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
 | `dts_gbu-53` | Bomb | 185000 | 240000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `dts_gbu-53_quad` | Pod | 5000 | 5000 | historical: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores); current: rough model (reusable launch rail, adapter or ejector-rack hardware proxy, excluding stores) | counted |
-| `dts_gbu-75` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
+| `dts_gbu-75` | Bomb | 100000 | 150000 | historical: existing usable value preserved (reviewed catalog mapping: usn_gbu-75_jdam_lr); current: existing usable value preserved (reviewed catalog mapping: usn_gbu-75_jdam_lr) | counted |
 | `dts_lau-68_apkws-ii` | Pod | 16000 | 35000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_hydra_apkws; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_hydra_apkws; donor reference-year series retained; not a class-specific quote) | counted |
 | `dvd_kh-59mk2` | ASM | 2000000 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
 | `dvd_rgb-4a` | Sonobuoy | 1800 | 1800 | historical: rough model (passive sonobuoy allocation-derived family estimate); current: rough model (passive sonobuoy allocation-derived family estimate) | counted |
@@ -705,8 +705,8 @@ Preserved 8599 pre-existing usable price fields. Filled 3805 missing fields. No 
 | `mq28_aim-9x` | AAM | 291791 | 500000 | historical: rough model (short-range IR AAM complete-round proxy); current: rough model (short-range IR AAM complete-round proxy) | counted |
 | `mq28_gbu-12d` | Bomb | 16000 | 38000 | historical: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator usn_gbu-12d; donor reference-year series retained; not a class-specific quote) | counted |
 | `mq28_gbu-32` | ASM | 28000 | 45000 | historical: catalog comparator estimate (design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote); current: catalog comparator estimate (design/family/role catalog comparator b-2_gbu_32; donor reference-year series retained; not a class-specific quote) | counted |
-| `mq28_gbu-53` | ASM | 1750598 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
-| `mq28_gbu-54` | ASM | 1469617 | 2000000 | historical: rough model (anti-ship missile complete-round proxy); current: rough model (anti-ship missile complete-round proxy) | counted |
+| `mq28_gbu-53` | Bomb | 185000 | 240000 | historical: existing usable value preserved (reviewed catalog mapping: dts_gbu-53); current: existing usable value preserved (reviewed catalog mapping: dts_gbu-53) | counted |
+| `mq28_gbu-54` | Bomb | 28000 | 45000 | historical: existing usable value preserved (reviewed catalog mapping: usn_gbu-38_10); current: existing usable value preserved (reviewed catalog mapping: usn_gbu-38_10) | counted |
 | `mr_gripen_27x145` | Gun | 27 | 85 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mr_gripen_bk90` | Bomb | 55000 | 130000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `mr_gripen_brimstone` | ATGM | 150000 | 220000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
@@ -4585,6 +4585,7 @@ Preserved 8599 pre-existing usable price fields. Filled 3805 missing fields. No 
 | `civ_b777_300er_jal` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)) | counted |
 | `civ_b777_300er_qatar` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)) | counted |
 | `civ_b777_300er_singapore` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts)) | counted |
+| `civ_b777_300ersf_kalitta` | Aircraft | 375500000 | 493504166 | historical: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added); current: existing usable value preserved (SEST checked research: Boeing 777-300ER: 2019 list price USD 375.5M (list, before discounts), the airliner it was made from; the conversion (about USD 35M) is not added) | counted |
 | `civ_c340` | Aircraft | 150000 | 500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `civ_dc-10` | Aircraft | 20000000 | 15000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `civ_e100` | Aircraft | 1300000 | 8500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |

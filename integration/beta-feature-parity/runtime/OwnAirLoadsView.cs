@@ -25,7 +25,7 @@ internal static class OwnAirLoadsView
 <DockPanel><Button x:Name='Close' DockPanel.Dock='Right' Height='20' Padding='6,0' FontSize='11' Focusable='False' Content='Close'/><TextBlock x:Name='Title' FontSize='14' FontWeight='Bold' VerticalAlignment='Center' TextTrimming='CharacterEllipsis'/></DockPanel>
 <DockPanel Margin='0,8,0,6'><TextBlock Text='Start from' Width='90' VerticalAlignment='Center'/><ComboBox x:Name='Base' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
 <ScrollViewer x:Name='Scroll' MaxHeight='330' VerticalScrollBarVisibility='Auto' HorizontalScrollBarVisibility='Disabled'><StackPanel x:Name='Rows'/></ScrollViewer>
-<DockPanel Margin='0,8,0,0'><TextBlock Text='Name' Width='90' VerticalAlignment='Center'/><Button x:Name='Delete' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Delete'/><Button x:Name='Save' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Save'/><TextBox x:Name='Name' Height='22' MaxLength='40' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
+<DockPanel Margin='0,8,0,0'><TextBlock Text='Name' Width='90' VerticalAlignment='Center'/><Button x:Name='Delete' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Delete'/><Button x:Name='Save' DockPanel.Dock='Right' Height='22' Margin='4,0,0,0' Padding='8,0' FontSize='11' Focusable='False' Content='Save'/><TextBox x:Name='Name' Height='28' Padding='6,2' MaxLength='40' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
 <TextBlock x:Name='Status' Margin='0,6,0,0' TextWrapping='Wrap' Opacity='0.85'/>
 </StackPanel></Border></Popup></Grid>";
     private const string RowXaml = @"<DockPanel xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' Margin='0,1,6,1'><TextBlock x:Name='Where' Width='180' VerticalAlignment='Center'/><ComboBox x:Name='What' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>";
@@ -90,7 +90,7 @@ internal static class OwnAirLoadsView
             this.list = list; this.campaign = campaign;
             pop = ToolUi.Find<Popup>(Root, "Pop");
             title = ToolUi.Find<TextBlock>(Root, "Title"); status = ToolUi.Find<TextBlock>(Root, "Status");
-            start = ToolUi.Find<ComboBox>(Root, "Base"); rows = ToolUi.Find<StackPanel>(Root, "Rows"); name = ToolUi.Find<TextBox>(Root, "Name");
+            start = ToolUi.Find<ComboBox>(Root, "Base"); rows = ToolUi.Find<StackPanel>(Root, "Rows"); name = ToolUi.Find<TextBox>(Root, "Name"); ToolUi.Typing(name);
             delete = ToolUi.Find<Button>(Root, "Delete");
             var open = ToolUi.Find<Button>(Root, "Open");
             pop.PlacementTarget = open;

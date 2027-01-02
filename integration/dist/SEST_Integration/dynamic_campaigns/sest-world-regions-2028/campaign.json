@@ -5085,7 +5085,7 @@
       "cargo": "full"
     },
     {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming patrol",
+      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) patrol",
       "side": "blue",
       "base": "hoa_djibouti_fr_ba188_heron",
       "type": "Surface",
@@ -5094,7 +5094,7 @@
       ]
     },
     {
-      "name": "Italian defense force base - Djibouti (unnamed in R01) patrol",
+      "name": "Italian defense force base - Djibouti patrol",
       "side": "blue",
       "base": "hoa_djibouti_it_base",
       "type": "Surface",
@@ -5413,7 +5413,7 @@
       ]
     },
     {
-      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming Mirage 2000-5F",
+      "name": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) Mirage 2000-5F",
       "side": "blue",
       "base": "hoa_djibouti_fr_ba188_heron_air",
       "type": "Air",
@@ -5422,7 +5422,7 @@
       ]
     },
     {
-      "name": "Japanese defense force base - Djibouti (unnamed in R01) P-3C",
+      "name": "Japanese defense force base - Djibouti P-3C",
       "side": "blue",
       "base": "hoa_djibouti_jp_base",
       "type": "Air",
@@ -9699,7 +9699,7 @@
       ]
     },
     {
-      "force": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) - report naming patrol",
+      "force": "Base A\u00e9rienne 188 / H\u00e9ron naval base (Djibouti) patrol",
       "points": [
         [
           12.305,
@@ -9720,7 +9720,7 @@
       ]
     },
     {
-      "force": "Italian defense force base - Djibouti (unnamed in R01) patrol",
+      "force": "Italian defense force base - Djibouti patrol",
       "points": [
         [
           12.124,

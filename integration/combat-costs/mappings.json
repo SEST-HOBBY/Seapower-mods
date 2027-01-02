@@ -153,6 +153,21 @@
       ]
     },
     {
+      "target": "mq28_gbu-53",
+      "source": "dts_gbu-53",
+      "basis": "GBU-53/B StormBreaker: the same bomb as dts_gbu-53; it was priced as an anti-ship missile"
+    },
+    {
+      "target": "mq28_gbu-54",
+      "source": "usn_gbu-38_10",
+      "basis": "GBU-54 Laser JDAM-ER: a GBU-38 500-lb JDAM plus a laser sensor and a wing kit, neither priced separately, so this is a floor; it was priced as an anti-ship missile"
+    },
+    {
+      "target": "dts_gbu-75",
+      "source": "usn_gbu-75_jdam_lr",
+      "basis": "GBU-75 JDAM LR: the same weapon as usn_gbu-75_jdam_lr; no unit price is published, so this is a floor; it was priced as an anti-ship missile"
+    },
+    {
       "target": "usaf_gbu-54",
       "source": "usn_gbu-38_10",
       "basis": "GBU-54 Laser JDAM: a GBU-38 500-lb JDAM plus a laser sensor kit, same JDAM family as catalog usn_gbu-38_10 (JDAM complete round); the laser sensor is not priced separately"
