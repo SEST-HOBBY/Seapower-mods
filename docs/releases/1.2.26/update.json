@@ -11,11 +11,11 @@
   },
   {
    "path": "CREDITS.txt",
-   "sha256": "f8500b1048fa082d21135436aa839b71393980220d535f8261f03d9658221fb2"
+   "sha256": "c2690c48b5634121be742bd7ddf5b68c7032023df2890c9b86e27e5030538d01"
   },
   {
    "path": "DISTRIBUTION-SCOPE.txt",
-   "sha256": "46d8ebdfd6540c728dd06cd6b947141fc1b1360bfe93cfb0469169f569e846d8"
+   "sha256": "6737e0292695981eae24d58e48ed84bbb240789e2f7b2cb34de09c79ece6551f"
   },
   {
    "path": "Gallery/specs.js",
@@ -119,11 +119,11 @@
   },
   {
    "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
-   "sha256": "b53b8d9f3e02d77f5babbf1c2c6ca181f044d83fc5cdbacf9a4fdf1306377e64"
+   "sha256": "c14bcaa97a9c4b68848699696d87c0e593bb65b6d06741fe1cdc84276623cfb6"
   },
   {
    "path": "gco_commanders/manifest.json",
-   "sha256": "5968e2224832bec2e1e73805abaa8c3492883be5f1a5e01f8af9b65ab25ea4f0"
+   "sha256": "b97a1caa407a61189e06b0a53b9683ed4f8460f1cfbaa572b05d37c1939d6c3f"
   },
   {
    "path": "gco_commanders/mno_algerian_01.png",
@@ -191,31 +191,31 @@
   },
   {
    "path": "gco_commanders/mno_egyptian_01.jpg",
-   "sha256": "494f0eb2deca1308f9b9230b8e62c40b2484cb33570a55ce417e068e3263729e"
+   "sha256": "db401b13b17b7d2bbbce3cdad3a732aed865b1e505db52eea1dc7efabc16ca60"
   },
   {
    "path": "gco_commanders/mno_egyptian_02.jpg",
-   "sha256": "e7c398fef18bc3eb739773402fe17c0b1630fb0aefa9c49754e3540a6d72ff94"
+   "sha256": "22fa252eb25afe05eb1ef3603aeb67e0a30b65b2728ce263648e993029a05aa2"
   },
   {
    "path": "gco_commanders/mno_egyptian_03.jpg",
-   "sha256": "851d0f06cc2128a40ba45eb991904fc52145dc4bb0dbfb1e663ed860ee2d7459"
+   "sha256": "80d13565611d6385fd00e92845edd825cb3f83c97d434ebec1b6d8a3b3df8902"
   },
   {
    "path": "gco_commanders/mno_egyptian_04.jpg",
-   "sha256": "9418db767f3ccf74c231d7457b4ba0c8bccaa1a9c6bd51f3ecdc6d8087f8ec69"
+   "sha256": "f16b93d4625ec76d1c048cd481012db571d84569dc4202203cef7adff6a96bcf"
   },
   {
    "path": "gco_commanders/mno_egyptian_05.jpg",
-   "sha256": "4db8d43c086a3beda792065d5e3c0dba6fb73f3fecc575885824b25afc6ceb7a"
+   "sha256": "589600fa99a39f1918bdd9e9a862f2de64ddbeb5551eab96a7814231d6bfeb19"
   },
   {
    "path": "gco_commanders/mno_egyptian_06.jpg",
-   "sha256": "57d59dcc9ab608b0d994ab08773054977eabc9d881517d32ca2cdb530830e6cd"
+   "sha256": "e86bc5ccb5b2adc0f38ef8fbb6279233cdb1eb258f183c1d11390c6ff5b51e99"
   },
   {
    "path": "gco_commanders/mno_egyptian_07.jpg",
-   "sha256": "902f8f8fd8289befd2f3b984ec7edb4d6c1b63f0275f11c3c135ffd3b885ae7b"
+   "sha256": "62c1701067162642bbc33ead64bab166f6bddd3227b30c2baa85c3cee688613a"
   },
   {
    "path": "gco_commanders/mno_hellenic_01.png",
@@ -331,59 +331,59 @@
   },
   {
    "path": "gco_commanders/mno_kpan_01.jpg",
-   "sha256": "1ea20159bbf85729b9d723440b603ac67471013c81feab1eba87c4c22e7bd085"
+   "sha256": "8959a24e151322e8bb04e962410f9c38f8b80d9b7b81a562f52ff8d4ed6d2a74"
   },
   {
    "path": "gco_commanders/mno_kpan_02.jpg",
-   "sha256": "e14b9aadd8ba549ca87471e5be6a36e19f7f1c8089d2c517edddd6809179983b"
+   "sha256": "14deb360420e038cf4c40b5b3d4f9be42703208d8d7d18f184da3abd6e158e40"
   },
   {
    "path": "gco_commanders/mno_kpan_03.jpg",
-   "sha256": "3e8d19364921c54e1071db810626d3b7fa6cdedc0bfcb46b0f0131bae0f6a814"
+   "sha256": "8ded075f813055a5eca8de9a5038c318145ef5420a3879e84214a4e8d9613f28"
   },
   {
    "path": "gco_commanders/mno_kpan_04.jpg",
-   "sha256": "7f3e746bc85e1353ea8ab9bfd6d6ce04f83f92bee9c0996977594f3596480183"
+   "sha256": "3f81b41393d61c2c67ad3196b82882c12e4f119b8b5ccfa09f6f808226c50167"
   },
   {
    "path": "gco_commanders/mno_kpan_05.jpg",
-   "sha256": "ed9e4cfdd06c61014275864b789f464f1009fef63b15a518e78b1b2b61421bc1"
+   "sha256": "fa5b5a7bee0dadca018453fd218e986e937a694aaa3e7fcf0f3681cae92bcf6d"
   },
   {
    "path": "gco_commanders/mno_kpan_06.jpg",
-   "sha256": "27afe1bdf28ba71e0670117db59e01822fc119e5364ef87ed7557b793d7a4313"
+   "sha256": "f00b609966a4bf4915d8512f8a5059bb3b1e7c5b077a7639045ff170f4494bb1"
   },
   {
    "path": "gco_commanders/mno_kpan_07.jpg",
-   "sha256": "3d7756f5bff9323dbe3795641ffde718af4f5411219a62c21a0ca9b8f2424ce7"
+   "sha256": "ba3b5ad95f2a45a6eae0248a4873f62d15ea838cbb5f881b77944aa02cef2e9a"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_01.jpg",
-   "sha256": "7bdcae6bacdc6805c904333746b87ca389a9cf31ff96fb65611499014e77d3da"
+   "sha256": "e0808502415c7c7d0185ede00e78345991e5eeb1dee0248978acf8589d70b21d"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_02.jpg",
-   "sha256": "95fc510a97ff665f47fd0962d764f4525f525bfe9a4754b7f4f1b3f7f2f9f864"
+   "sha256": "d8c92dad0d4bdaa26b8da92d68182fae2496a0826083b2db22a8f1be3f0f5a43"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_03.jpg",
-   "sha256": "415a3641aac27fec6db33f4aab42215a577e081b663f657eb5f4b3671951b146"
+   "sha256": "8ae87a723dc1b1b6b21fd304f589fd95e6b347737ee1e8045c201ad77e18aa70"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_04.jpg",
-   "sha256": "88a93f7408219a479647233e345641c0ccb7d5f76539d8a8783872f2f362403b"
+   "sha256": "b8069faae4fefc72e7f6312e6253b8be5972c4b2c9634c1e219a8c7eca366d98"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_05.jpg",
-   "sha256": "9d083a23ab306b6a20f22cfbff7d144a0f30e791238f0baddfa6fce219044579"
+   "sha256": "3476ea5eed95c09a399bf0aff558fb710c98569685b8eeeefd85717b44841f80"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_06.jpg",
-   "sha256": "73238d66975b2d4ca13235d071fc35eb2395ea447b1651400ca520ea9608408b"
+   "sha256": "32a0d6a38215e5657cd41d3aac8319b709f9e15cc4e8af95046b631ad17c2408"
   },
   {
    "path": "gco_commanders/mno_kuwaiti_07.jpg",
-   "sha256": "ab156a974f280ad5bdf3ad59a0f405638ebea8f1671a275cc9fb2a68ea795b94"
+   "sha256": "50b98c89bcc6de400567385ebaae5d445b9e219f09cf0c70abcff18d48edf788"
   },
   {
    "path": "gco_commanders/mno_marina_militare_01.png",
@@ -519,31 +519,31 @@
   },
   {
    "path": "gco_commanders/mno_qatari_01.jpg",
-   "sha256": "b10fb4e7ec446bcdcfc4c14241dccee179c2cd528e600cb5ee9abdf2f1a231c4"
+   "sha256": "4838d66f24be1acf67e0ebac03e747a64e792f2b522828ab8ed2311c24db3345"
   },
   {
    "path": "gco_commanders/mno_qatari_02.jpg",
-   "sha256": "39dc5a055779ce654f56fb50433304f5970e276d8f78be9c7531411006b865a1"
+   "sha256": "08ad59c11ac9e660d7811cccaead72349bc4f6bc00c6e6b653f309ee5427a268"
   },
   {
    "path": "gco_commanders/mno_qatari_03.jpg",
-   "sha256": "3daf7edd4c1df401ca65cc7cd9d24f0d50fcb200603e165bca6fb5db3e8c5769"
+   "sha256": "0dd1406070f2dde8dd3bcfd3176410b2379e347368621243ff451fcaa68c27dd"
   },
   {
    "path": "gco_commanders/mno_qatari_04.jpg",
-   "sha256": "58cf2485a47e87b25e73ec8759261501c79a29bab03bd9bbf665fe0b170a0402"
+   "sha256": "180090caec044f8be44c92e9791d25301554d6138e458a14a3603466c2adf959"
   },
   {
    "path": "gco_commanders/mno_qatari_05.jpg",
-   "sha256": "20ebb480045ff912b13beae861490cfe2c42e68bb72c1dd20c38d041a4cf8680"
+   "sha256": "0c9c4530aa60192681461b9ffcd8495572028e41d6973226b31dc22f8b2fa921"
   },
   {
    "path": "gco_commanders/mno_qatari_06.jpg",
-   "sha256": "ac740170049b79f4902d2fb13ab8d17a9803259e9b5eba0c7c560e921b534159"
+   "sha256": "fda7ea370a88bfefff3403be0b32bdea405556425af37acef03278ef049da98e"
   },
   {
    "path": "gco_commanders/mno_qatari_07.jpg",
-   "sha256": "804e951caf7c5ccdbce091287453e75729c2ad3f7fe2961caa484a0b132104e2"
+   "sha256": "1043fbc22f195f218566cffdb06c79960574dca8f092b30613ccfe32cf93b90e"
   },
   {
    "path": "gco_commanders/mno_ran_01.png",
@@ -827,31 +827,31 @@
   },
   {
    "path": "gco_commanders/mno_uae_01.jpg",
-   "sha256": "df414d2150e8bb7ff6c8343a15506c6f2fa9cd7e2c63c24776bd010d275f969a"
+   "sha256": "7ea7bfdcb6c34122bdadedfe9346c0d9cec1b09f02c285632126ca01c83e632e"
   },
   {
    "path": "gco_commanders/mno_uae_02.jpg",
-   "sha256": "0e178a6cf84bbd1114a067c65801707b0d7ea5a27c066a32220abe0fe99fb2fc"
+   "sha256": "e5d18bb2f9cc3d790d300cb7ed6641ea48b4afa4e08c523c9fefb30ee1212a7a"
   },
   {
    "path": "gco_commanders/mno_uae_03.jpg",
-   "sha256": "35c9a3bdd7727db3de05fd01e5e9b36cb094a72600bffb18c1e4152a4e758331"
+   "sha256": "bce32e0ea722f790653bff09c483ffdf82ff1bb4623a0ca378a79458802dd9e1"
   },
   {
    "path": "gco_commanders/mno_uae_04.jpg",
-   "sha256": "0cbce3752c82538ef07769e0b97af0abc034b908033d5f9abd956030485b85a1"
+   "sha256": "95df76869defd892c4a4a4283b3ae60dba5b7879013a1259bb7e6f31e0ef1479"
   },
   {
    "path": "gco_commanders/mno_uae_05.jpg",
-   "sha256": "af1f4a0b78bff6e1c706f4e1b766c205003f328a0c02c8b2c6652e2ea9920701"
+   "sha256": "caf1837c2f36d17fcc369f679729395258551c7560f8cccfc8749d47ab331bb5"
   },
   {
    "path": "gco_commanders/mno_uae_06.jpg",
-   "sha256": "8003d90dfaa6f7beac6943d6c3046edd88ad415aaf7722f67f275de216385b2d"
+   "sha256": "1dc61925d0623cab30a058428ff12fcc87ba6d3de4b7eecc358807a27fdbb3da"
   },
   {
    "path": "gco_commanders/mno_uae_07.jpg",
-   "sha256": "0ed5d8c8bb092aad2f89ee9c87a172a74c93ce17a2d22ff3df585aac9ddac9ff"
+   "sha256": "ec0357dc3a01028237547baf25a98b0af2b355868487a4d61ec7fdb7595a648c"
   },
   {
    "path": "gco_commanders/mno_usn_01.png",
@@ -1011,7 +1011,7 @@
   },
   {
    "path": "plugins/MNO.GroundWar.dll",
-   "sha256": "284c93b95bdb8697f32a3609034dfc870e6f6bb82c55a21bb2ddada1681e8ae5"
+   "sha256": "659ef800cea5e7e5cad2bd6399738713b052eb8dfee8dc829d3ea5a05583f30e"
   },
   {
    "path": "plugins/README.txt",
@@ -1019,15 +1019,15 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "621d6fe8c4aa0f58bed9d8678e72a9465956fdbde235943b920dd1f60ee83f52"
+   "sha256": "c7b35a4d82cb63f853231f785d97ca4c18e4e1189032d44d3c37ccec73d89ca6"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "06af56fd6cd12bab13fe71f4a86df30ebc762b2e5e3d7c2e08f1a1cb97137bbd"
+   "sha256": "4c3e026e7c765134873b696c9424a45d51b7562117915e1eb4ec21f0488688cb"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "a367f68ef84c479a0061ce31e363833ebb672bb262302518e6ef3aff2afbea32"
+   "sha256": "34ac0a5e30b183c12efdb6cf6682b2710d9c4f4d6aee982327f802ed7a013f81"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",

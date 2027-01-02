@@ -10,7 +10,11 @@ kept outside the repository (project files, portraits/redrawn-20270102):
   made with Google Gemini. The eighth officer is the third once more, sterner,
   and is left out.
 
-    python3 integration/world-sandbox/take_redrawn_portraits.py <folder> <folder with the sheets>
+Later the same day the owner sent a third set: the 35 painted officers once
+more, in new poses (MNO-Fictional-Officers-v4.zip). Its pictures replace those
+of the first two; the sheets stay the source they were made from.
+
+    python3 integration/world-sandbox/take_redrawn_portraits.py <folder> <folder with the sheets> <folder with the third set>
     python3 integration/world-sandbox/build_gco_commanders.py
 
 An entry keeps its source, credit and licence, which are the photograph's, and
@@ -38,7 +42,7 @@ SHEETS = {
 CELL, CROP = (639.5, 800), (628, 785)  # the crop stays clear of the seams
 
 
-def main(folder, sheets):
+def main(folder, sheets, painted):
     path = cutter.SOURCE / "commanders.json"
     text = path.read_text(encoding="utf-8")
     portraits = json.loads(text)["portraits"]
@@ -55,8 +59,11 @@ def main(folder, sheets):
         else:
             shutil.copyfile(Path(folder) / p["file"], cutter.SOURCE / p["file"])
             p["redrawn"] = WITH
+        if p["kind"] == "painting":
+            shutil.copyfile(Path(painted) / p["file"], cutter.SOURCE / p["file"])
+            p["redrawn"] = WITH
     path.write_text(cutter.with_portraits(text, portraits), encoding="utf-8", newline="\n")
-    print(f"{len(portraits)} portraits redrawn, {len(SHEETS) * 7} of them from {len(SHEETS)} sheets")
+    print(f"{len(portraits)} portraits redrawn, {sum(p['kind'] == 'painting' for p in portraits)} of them painted officers")
 
 
 if __name__ == "__main__":

@@ -338,7 +338,8 @@ def readme_text(spec):
                 f"no real person. {PAINTING_LICENCE}, as SEST's other artwork.", 72)
             again = sorted({p["navy"] for p in painted if p.get("redrawn") == "OpenAI image generation"})
             if again:
-                lines += textwrap.wrap(f"Redrawn with OpenAI image generation: {', '.join(again)}.", 72)
+                whole = len(again) == len({p["navy"] for p in painted})
+                lines += textwrap.wrap(f"Redrawn with OpenAI image generation: {'all of them' if whole else ', '.join(again)}.", 72)
             if spec.get("women"):
                 lines += textwrap.wrap("Navies with a woman's portrait have women's names too, and an officer's name "
                                        "and face go together.", 72)

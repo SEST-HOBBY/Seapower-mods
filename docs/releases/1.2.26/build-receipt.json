@@ -6,10 +6,10 @@
   "compiler": "Roslyn 4.11.0-3.25569.22 (3fb752d4) (dotnet SDK 8.0.428; C# 12, deterministic, optimised, no standard library)",
   "dependency_line": "[ACDependency(\"io.github.sest-hobby.mno-compat\", \"1.0.0\", null)]",
   "files": {
-    "SEST.RuntimeFixes.dll": "a367f68ef84c479a0061ce31e363833ebb672bb262302518e6ef3aff2afbea32",
-    "SEST.ContactsFix.dll": "621d6fe8c4aa0f58bed9d8678e72a9465956fdbde235943b920dd1f60ee83f52",
-    "SEST.IdentifyDataPaths.dll": "06af56fd6cd12bab13fe71f4a86df30ebc762b2e5e3d7c2e08f1a1cb97137bbd",
-    "MNO.GroundWar.dll": "284c93b95bdb8697f32a3609034dfc870e6f6bb82c55a21bb2ddada1681e8ae5"
+    "SEST.RuntimeFixes.dll": "34ac0a5e30b183c12efdb6cf6682b2710d9c4f4d6aee982327f802ed7a013f81",
+    "SEST.ContactsFix.dll": "c7b35a4d82cb63f853231f785d97ca4c18e4e1189032d44d3c37ccec73d89ca6",
+    "SEST.IdentifyDataPaths.dll": "4c3e026e7c765134873b696c9424a45d51b7562117915e1eb4ec21f0488688cb",
+    "MNO.GroundWar.dll": "659ef800cea5e7e5cad2bd6399738713b052eb8dfee8dc829d3ea5a05583f30e"
   },
   "mno_compat_sha256": "8e16fef2ed3161ed2f3d453fd62f58727c4130d267673e5a0f6bbaa219b344fd",
   "references": {
@@ -139,8 +139,8 @@
     "integration/beta-feature-parity/runtime/GroundNames.cs": "c935fa7235f7095a907b50dd0787a49ba736512d02a8124fa108fa65fcef0398",
     "integration/beta-feature-parity/runtime/GroundOrderLine.cs": "5d220f8713b71c4ba39cf9e1b2a67583d6523f9e6f3d445cc97ade870ecab587",
     "integration/beta-feature-parity/runtime/GroundOrderLineRules.cs": "a586cea7b5945ad9b7fa88df2dfa1401d6d44b2ce65bacecc0bb95c9697c133f",
-    "integration/beta-feature-parity/runtime/GroundRequestRules.cs": "8b99ed5d2aed23aea254b3b522d48f1404087802fe26490954bf36916f408ea9",
-    "integration/beta-feature-parity/runtime/GroundRequests.cs": "fc244c1e8b0971c7d09d0ada9f8b4d34ca3e7475324cfdb604100d3d623962ac",
+    "integration/beta-feature-parity/runtime/GroundRequestRules.cs": "c6b24f26c6d85b1941bd02162b55e224f254e1f6601418819b0edda4864918be",
+    "integration/beta-feature-parity/runtime/GroundRequests.cs": "8427eb3fce2e0904c4cef50f9e6e1c637977f3333fd444552bf5fe3c8d52e689",
     "integration/beta-feature-parity/runtime/IceFeaturesBattle.cs": "fa8ead32ed74c158e185f54810a14f5f567601e8fc6ae8d161b59a58f0b5e543",
     "integration/beta-feature-parity/runtime/IceFeaturesData.g.cs": "ecce631533595e6a63eac08b24165f472ab1aefcb3353816b4da82ecebfa9355",
     "integration/beta-feature-parity/runtime/IceShelfRules.cs": "762e9a24274db78d984f7fd9b2ffcacf5892b19af288d6a41e07b60335400f8d",
@@ -202,7 +202,7 @@
     "integration/beta-feature-parity/runtime/OwnAirLoads.cs": "35e7c748684662c4c09309770e4bc2085a9979cb24e9d58538d3d1466f3597f8",
     "integration/beta-feature-parity/runtime/OwnAirLoadsRules.cs": "3f2314265938767a0cf3605452ab91209f672249f8554ae6a6c65e7eec15057f",
     "integration/beta-feature-parity/runtime/OwnAirLoadsView.cs": "b5a4234316c2e0efa648a67c9df35aa9a050fadcd83fe01d36fc2ad73ea3d8b6",
-    "integration/beta-feature-parity/runtime/PageBoard.cs": "08cf98dee980fea4a829d29ad49f5f6b1536efe63f01fe602b94a8814cfe5e71",
+    "integration/beta-feature-parity/runtime/PageBoard.cs": "d3d138ad1c7e70b75760a431e8c511a8c1dee63290b870a05498d035cb812269",
     "integration/beta-feature-parity/runtime/PageBoardRules.cs": "fca5987e89ebbcbc7876d4926caea074d7fad390eb41200595ebe7c9fa32dfa8",
     "integration/beta-feature-parity/runtime/PalletRelease.cs": "0531b91ad8bddcf30361b6d58c6bc729aa6765144b8b795f824fc20bd7514dc7",
     "integration/beta-feature-parity/runtime/PalletStrikes.cs": "0663cfb533b231c58d047ac55240d4eb8a4cea00dc02ec0c12482c24bd710f23",
@@ -410,7 +410,7 @@
     "integration/ground-war/dcm/Plugin.cs": "96a29aa12856cdd00cdaa92ed37e029d8ee4f2c5be0864fd680b29e72ed4dc67",
     "integration/ground-war/dcm/WorldAttack.cs": "ce587da3b940877a09b3ea65200ec92f5d2633dc5ae6b6c0cffacf39ff61d88e",
     "integration/ground-war/dcm/WorldBattalions.cs": "285475c4195803336cbc55e687eebd85d94d0dfa3c1ce479972e6fd7fc29981d",
-    "integration/ground-war/dcm/WorldDivisions.cs": "0afcf070ba9986e8e5ec983ec5c2048140bacd3c5f06a995ba6cb52ef38fdeb8",
+    "integration/ground-war/dcm/WorldDivisions.cs": "62e79ef5937d2a1efc312c5202bfbd1f745541932c12dfb5dc70fa52e9e05b84",
     "integration/ground-war/dcm/WorldGates.cs": "dfec000a1647362e7a43be59c98e5c0cc59d487f9db9bbadba91fc29b9860c04",
     "integration/ground-war/dcm/WorldGround.cs": "ba757b9b5b0424f39a24703ccb5b2edce09ab58365bd7cdc702202146db8b899",
     "integration/ground-war/dcm/WorldPace.cs": "8022004499b2ccfc388fc50f0d72913076b41e39a82d7b027cb28d7b84b44b99",

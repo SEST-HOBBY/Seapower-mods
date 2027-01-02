@@ -207,7 +207,7 @@ internal static class WorldDivisions
                 int id = (int)oId.GetValue(o.Order); var b = t.War.Divisions.FirstOrDefault(x => x.Order == id);
                 if (b != null && b.Division.Length > 0) continue;
                 string goal = b != null && b.To.Length > 0 ? b.To : null; var due = (DateTime?)oDue.GetValue(o.Order, null);
-                items.Add(new Item { Bound = b, Order = o.Order, Key = "o" + id, Name = GroundRequestRules.Plain(o.Name), Goal = goal, Where = (due is DateTime d && d > now ? "musters, ready in " + In(d - now) : "musters") + ", then to " + (goal == null ? GroundRequestRules.Front(o.Name) : Called(t, goal)) });
+                items.Add(new Item { Bound = b, Order = o.Order, Key = "o" + id, Name = GroundRequestRules.Plain(o.Name), Goal = goal, Where = (due is DateTime d && d > now ? "musters, ready in " + In(d - now) : "musters") + ", then to " + (goal == null ? GroundRequestRules.Front(o.Name) ?? "where it is needed most" : Called(t, goal)) });
             }
             if (!Career(t)) // all that are at sea are a theatre commander's
                 foreach (object v in Dcm.Each(List(voyages, t)).Where(v => (string)dSide.GetValue(vDivision.GetValue(v)) == t.Player && !t.War.Divisions.Any(b => b.Division == (string)dId.GetValue(vDivision.GetValue(v)))))
