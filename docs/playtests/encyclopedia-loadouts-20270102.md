@@ -1,7 +1,8 @@
 # Loadouts on the model in the Encyclopedia: what to try in the game
 
-Switch: `EncyclopediaLoadouts=1` in `sest_runtime.ini`, with `OwnAircraftLoadouts=1`. It ships as 0 until this list has
-been gone through. Nothing below has been run in the game yet.
+Switch: `EncyclopediaLoadouts=1` in `sest_runtime.ini`, with `OwnAircraftLoadouts=1`. It ships as 1 since a try in the game on 2 January 2027; seen then, on one
+and on two monitors: 1, 2, 4, 6 and a click on a number. Steps 3 in full, 5 and 7 to 10 have not been gone through.
+With the 3D view on a second monitor the numbers stay away and the rows do the work.
 
 Log line at the start: `Encyclopedia loadouts installed`. A line with `Encyclopedia loadouts disabled` has the reason.
 

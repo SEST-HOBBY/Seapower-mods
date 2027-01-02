@@ -12,7 +12,7 @@ Never publish this folder, the update files or the development tree as a whole W
 |---|---|
 | LOADOUTS on the main menu: own aircraft loadouts, saved loadouts of ships and submarines (`LoadoutsMenuButton`) | branch of PR 219, after it |
 | A unit of the MNO Gallery on one printed page, with the player's own loadouts | PR 221 |
-| Loadouts picked on the aircraft itself in the Encyclopedia (`EncyclopediaLoadouts`, **off** until it has worked in the game) | PR 222 |
+| Loadouts picked on the aircraft itself in the Encyclopedia (`EncyclopediaLoadouts`, on since it worked in the game on 2 January 2027) | PR 222 |
 | Smoother time compression from 4x to 10x, contact classes worked out once, GCO planning rounds without a vain search (`WarpSteps`, `ContactClasses`, `WorldPlanning`) | PR 224 |
 | The satellite view with one look at a time, a 12-hour timeline and orders from the map | PR 225 |
 | F11 in five pages, named War Room on the map's left bar, eight rules of a campaign fixed after three days (`WorldRulesFixed`) | PR 226 |

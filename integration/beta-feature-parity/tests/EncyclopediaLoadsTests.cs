@@ -32,7 +32,7 @@ static class EncyclopediaLoadsTests
             Aircraft(args[1], 13, new[] { 1, 2, 5, 7, 1, 1 }, new[] { 2, 2, 9, 12, 8, 1 });
             if (args.Length > 2)
             {
-                Check(File.ReadAllLines(args[4]).Count(l => l.Trim() == "EncyclopediaLoadouts=0") == 1, "off as shipped, until it was seen in the game");
+                Check(File.ReadAllLines(args[4]).Count(l => l.Trim() == "EncyclopediaLoadouts=1") == 1, "on as shipped, since it was seen in the game on 2 January 2027");
                 Members(args[2], args[3], args.Length > 5 ? args[5] : null);
                 Binding(args[2], args[3]);
             }

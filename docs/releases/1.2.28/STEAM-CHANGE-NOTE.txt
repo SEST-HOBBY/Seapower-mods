@@ -1,5 +1,6 @@
 Modern Naval Operations 1.2.28 | LOADOUTS on the main menu, F11 in five pages, new satellite view, smoother time compression
 - LOADOUTS on the main menu, above ENCYCLOPEDIA: make, change and delete your own loadouts for aircraft, ships and submarines without starting a mission. They are the same ones you use in missions and campaigns. LoadoutsMenuButton=0 in plugins\sest_runtime.ini takes the button out.
+- ENCYCLOPEDIA on the main menu: "Build a loadout" on an aircraft's page hangs the weapons on the model itself. EncyclopediaLoadouts=0 takes it out.
 - MNO Gallery (Ctrl+F1): Print / PDF fits a unit on one page, and your own loadouts stand in the gallery and can be printed.
 - GCO, F11: five pages in place of the old ones: Situation, Forces, Orders, Costs and Campaign. Each order opens on a page of its own. On the map's left bar it is called War Room, in place of the small Combat Costs button, and Fly Out has its own row under Fleet.
 - GCO, the rules of a campaign: eight settings that change how hard the war is can be set in the first three days and are fixed after that. A campaign already running gets three days from now. WorldRulesFixed=0 leaves them free.

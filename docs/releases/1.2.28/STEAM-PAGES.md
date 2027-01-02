@@ -17,7 +17,7 @@ No Required Item joined or left (253 mods and MNO Loader), and the collection st
 
     [h2]New in 1.2.28[/h2]
     [list]
-    [*][b]LOADOUTS on the main menu:[/b] make your own aircraft and ship loadouts without a mission.
+    [*][b]LOADOUTS on the main menu:[/b] make your own aircraft and ship loadouts without a mission, or hang an aircraft's weapons on the model in the Encyclopedia.
     [*][b]GCO, F11:[/b] five clear pages, and the war's rules are chosen once, in its first three days.
     [*][b]GCO, satellites:[/b] see on a timeline when the enemy's look at you and when yours look at him.
     [*][b]Smoother time compression[/b] in heavy battles and on the GCO map, and a unit of the MNO Gallery on one printed page.

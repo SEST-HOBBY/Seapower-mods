@@ -183,10 +183,10 @@ class UpdateTests(unittest.TestCase):
                      "SpaceView", "WorldZones", "WorldSkip", "WorldWeek", "LauncherShare", "SavedLoadouts", "OwnAircraftLoadouts",
                      "GroundWar", "GroundPace", "GroundVehicles", "GroundMissions", "GroundBattles", "GroundGates", "GroundMap",
                      "GcoMenuButton", "StealthStrikes", "StrikeWording", "MedalsEarned", "WorldPress",
-                     "LoadoutsMenuButton", "WorldRulesFixed", "WarpSteps", "ContactClasses", "WorldPlanning"):
+                     "LoadoutsMenuButton", "WorldRulesFixed", "WarpSteps", "ContactClasses", "WorldPlanning", "EncyclopediaLoadouts"):
             self.assertIn(f"\n{name}=1", switches)
         # Nobody's campaign changes its pace or its enemy by itself.
-        for name in ("WorldCalmChosen", "WorldSpaceEnemyLooks", "EncyclopediaLoadouts"):
+        for name in ("WorldCalmChosen", "WorldSpaceEnemyLooks"):
             self.assertIn(f"\n{name}=0", switches)
 
     def test_the_decoy_launchers_have_their_lids(self):
