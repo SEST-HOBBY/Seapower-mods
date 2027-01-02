@@ -35,6 +35,9 @@ and SUBROC for American submarines. MOD-LIST.txt names them. Load "MNO recommend
 again after this update: it has 255 entries.
 Fixed: F11, Space no longer says that pictures are on their way after they came in, and
 F11, Situation writes the names of groups and places with capitals.
+Fixed: a division asked for in a Career's Shipyard. The answer names its front instead of your
+port, you get the division you asked for and no other nation's, and you can still ask for a ship
+while one is on its way (GroundForcesWindows=0).
 MNO's code is no longer under the MIT licence: all rights reserved, see DISTRIBUTION-SCOPE.txt.
 
 MNO 1.2.25 | WHAT CHANGED (Runtime 1.36.0)

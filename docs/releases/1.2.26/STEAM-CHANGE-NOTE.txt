@@ -1,6 +1,7 @@
 Modern Naval Operations 1.2.26 | GCO: ground missions, satellites in orbit, action zones, forward a day or a week | loadouts of your own | six new mods
 - GCO, ground missions: F11, Ground. Send battalions by road, rail or air to real places all over the world, or drop them in open country, and fight for the place yourself or leave it to the commander. Bridges can be struck. Roads show on the campaign map. GroundWar=0 in plugins\sest_runtime.ini turns this off.
 - GCO, transport: C-17As, Y-20s, Il-76s, A400Ms, C-130s and civil freighters such as the 747-8F fly the airlift, each with its own load; divisions sail in roll-on ships. A captain may ask for landing ships in the Shipyard, and smaller ones are for sale earlier.
+- Fixed, GCO Career: a division asked for in the Shipyard names its front, comes as asked, and no longer keeps you from asking for a ship.
 - GCO, satellites: they fly as orbits round the globe instead of flat lines, with the times they pass over your group and the ships they found. SpaceView=0 brings the flat lines back.
 - GCO, action zones: F11, Situation shows places near you where something is at stake, with real enemy ships on their way. Take one, leave it to others or let it go; how many and how strong is set on the page. On in new Calm campaigns, off in others until you ask for them.
 - GCO, FAST-FORWARD: two new buttons, Forward a day and Forward a week, the week with standing orders for your staff. They stop when something needs you.
