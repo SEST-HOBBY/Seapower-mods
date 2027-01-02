@@ -411,6 +411,9 @@ Missiles dropped in pallets in GCO (Rapid Dragon and MNO's own boxes) cross the 
 at their own speed instead of 85 knots, and every missile in a box counts (PalletStrikes=0
 turns this off). Missiles in flight on the campaign map fly on by the time your battle took
 (SalvosFlyOn=0 turns this off).
+SAM sites have less chance against stealth aircraft in GCO's strikes on the campaign map, on
+both sides (StealthStrikes=0 turns this off), and a report of aircraft lost at their firing
+point says so: "before they could fire their missiles" (StrikeWording=0 turns this off).
 Aircraft groups on the map: zoomed out, a formation's aircraft share their leader's symbol
 with a count. The entry is under Layers and waits while Group Manager runs
 (AircraftGrouping, AircraftGroupingPixels).

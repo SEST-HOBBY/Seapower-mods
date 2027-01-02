@@ -210,6 +210,14 @@
    "does": "gives a pallet box the facts of the round inside it, turns the boxes a flight releases and those already on their way into their rounds, and leaves a box alone whose speed is not the one in its file",
    "unchanged": []
   },
+  "stealth aircraft in strikes": {
+   "does": "multiplies the chance a radar-guided SAM has against an aircraft in a strike by a share from its radar size, which DCM has read itself, and stands aside where DCM's own chance already changes with that size",
+   "unchanged": []
+  },
+  "wording of strike reports": {
+   "does": "changes the words 'before they launched' in the report of aircraft lost at their firing point, and leaves a text it does not find",
+   "unchanged": []
+  },
   "weapons left aboard aircraft in battles": {
    "does": "adds the game's own count of loaded weapons to the battle file for an aircraft whose flight has fired, by DCM's own count of the flight's rounds, and writes nothing where the file already has one",
    "unchanged": []
