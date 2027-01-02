@@ -25,8 +25,8 @@ internal static class WorldAttack
 
     private static Type engagementType, landingType, unitType;
     private static FieldInfo eId, ePoint, eAt, ePlayer, eEnemy, eRanges, eLanding, eAttacks, eRing, eCentre, eHisAt, eTheirAt, eShipJoin, eAirJoin, eApart, lBase, lGroup, lSide, lAshore, lText, planContact, planUnits, planGoals, planOut,
-        uTag, uSide, uNation, uUnit, uKind, uPosition, uHeading, uWaypoint, uGroup, uGroupId, uAshore, uShip, uBattalion, uStrength, uVariant, uPart, uObjective, battlesState, invasionsState, reports, reportId, reportLanding, reportSides, sideVictory, sidePoints, sideRenown, sideDestroyed, simBattles, simInvasions, deploySim, deployContact, garrisonSpots, sections;
-    private static MethodInfo battlePoints, nextId, rangesAt, shipJoin, heightAround, place, variants, holdPort, strengthAfter, rating, support, noteDefences, garrisonOf, planOf, screenDeployment, part;
+        uTag, uSide, uNation, uUnit, uKind, uPosition, uHeading, uWaypoint, uGroup, uGroupId, uAshore, uShip, uBattalion, uStrength, uVariant, uPart, uObjective, battlesState, invasionsState, reports, reportId, reportLanding, reportSides, sideVictory, sidePoints, sideRenown, sideDestroyed, simBattles, simInvasions, deploySim, deployContact, garrisonSpots, sections, readAlive;
+    private static MethodInfo battlePoints, nextId, rangesAt, shipJoin, heightAround, place, variants, holdPort, strengthAfter, rating, support, noteDefences, garrisonOf, planOf, screenDeployment, part, enemyGone;
     private static object land;
     private static readonly Dictionary<string, FieldInfo> texts = new Dictionary<string, FieldInfo>();
 
@@ -65,6 +65,7 @@ internal static class WorldAttack
         rating = M(T("Data.PortAssaultTables"), "GroundRating", number, text); support = M(invasions, "Support", number, plan, typeof(ICollection<string>), text, yes, typeof(IReadOnlyDictionary<string, Dictionary<string, int>>), typeof(IReadOnlyDictionary<,>).MakeGenericType(text, Dcm.Point));
         strengthAfter = M(assault, "StrengthAfter", number, number, typeof(IEnumerable<ValueTuple<string, bool>>));
         planOf = M(T("Sim.ContactDefaults"), "Plan", plan, Dcm.Sim, engagementType, deployment, yes);
+        Type exit = T("Sim.BattleExit"), readback = exit.GetNestedType("Readback", Api.All) ?? throw new MissingMemberException(exit.FullName, "Readback"); readAlive = F(readback, "Alive"); enemyGone = M(exit, "EnemyGone", yes, plan, readback);
         sections = F(T("Sim.Briefing"), "Sections", typeof(List<ValueTuple<string, List<string>>>));
     }
 
@@ -91,6 +92,7 @@ internal static class WorldAttack
         Api.Hooks(settle, typeof(WorldAttack), nameof(Settled), null, HarmonyId); Api.Hooks(his, typeof(WorldAttack), null, nameof(AfterHis), HarmonyId); Api.Hooks(fast, typeof(WorldAttack), nameof(Hurried), null, HarmonyId);
         var scored = Dcm.T(a, "Sim.Scoring").GetMethods(Api.All).Single(x => x.Name == "Report" && x.ReturnType == reportId.DeclaringType && x.GetParameters().Length > 1 && x.GetParameters()[0].ParameterType == plan && x.GetParameters()[1].ParameterType == typeof(ICollection<string>));
         Api.Hooks(scored, typeof(WorldAttack), null, nameof(AfterScored), HarmonyId);
+        Api.Hooks(enemyGone, typeof(WorldAttack), null, nameof(AfterGone), HarmonyId);
         WorldAttackGround.Install(a, place);
         Api.Hooks(build, typeof(WorldAttack), null, nameof(AfterBriefed), HarmonyId); Api.Hooks(chosen, typeof(WorldAttack), nameof(Planned), null, HarmonyId); Api.Hooks(made, typeof(WorldAttack), null, nameof(AfterShown), HarmonyId);
         on = true;
@@ -267,6 +269,21 @@ internal static class WorldAttack
     {
         var all = Dcm.Each(planUnits.GetValue(plan)).Where(u => uKind.GetValue(u).Equals(land)).ToList();
         return (all.Where(u => (int)uShip.GetValue(u) == Number(m)).ToList(), all.Where(u => !(bool)uPart.GetValue(u) && (string)uSide.GetValue(u) != m.Side && (bool)uObjective.GetValue(u) && (bool)uAshore.GetValue(u)).ToList());
+    }
+
+    // DCM counts a land unit only while it can reach a ship or an aircraft of ours, so a minute into the
+    // battle it said that no enemy remains and offered to end it. Here the vehicles are the battle.
+    private static void AfterGone(object __0, object __1, ref bool __result)
+    {
+        if (!__result || !Running) return;
+        try
+        {
+            object contact = planContact.GetValue(__0), landing = eLanding.GetValue(contact); int group = landing == null ? 0 : (int)lGroup.GetValue(landing);
+            if (group >= Below || !(readAlive.GetValue(__1) is IDictionary alive)) return;
+            string player = (string)ePlayer.GetValue(contact);
+            __result = !Dcm.Each(planUnits.GetValue(__0)).Any(u => uKind.GetValue(u).Equals(land) && (string)uSide.GetValue(u) != player && ((bool)uObjective.GetValue(u) || (int)uShip.GetValue(u) == group) && alive.Contains((string)uTag.GetValue(u)));
+        }
+        catch (Exception ex) { Stop(ex); }
     }
 
     private static bool Fought(object __instance, object __0, object __1, ICollection<string> __2)

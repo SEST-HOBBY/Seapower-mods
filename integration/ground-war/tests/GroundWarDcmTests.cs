@@ -484,6 +484,22 @@ static class GroundWarDcmTests
         plan = On(T("Core.Sim.ContactDefaults"), null, "Plan", sim, contact, none);
         // No value lost on either side is a draw to DCM; who has the place has won.
         var guards = Each(plan, "Units").Where(u => Get(u, "Kind").ToString() == "Land" && (string)Get(u, "SideId") == foe).Select(u => (string)Get(u, "Tag")).ToList();
+        // A minute into the battle DCM asks whether any enemy is left: the vehicles are, until the last is gone.
+        Type exit = T("Core.Sim.BattleExit"), point = T("Core.Geo.GeoPoint");
+        bool Gone(Func<string, bool> lives)
+        {
+            object back = New(exit.GetNestedType("Readback", All));
+            var alive = (IDictionary)Activator.CreateInstance(typeof(Dictionary<,>).MakeGenericType(typeof(string), point));
+            foreach (object u in Each(plan, "Units")) if (lives((string)Get(u, "Tag"))) alive[(string)Get(u, "Tag")] = Get(u, "Position");
+            Set(back, "Alive", alive); Set(back, "Destroyed", new HashSet<string>(guards.Where(t => !lives(t)))); Set(back, "Hours", 0.1);
+            return (bool)exit.GetMethods(All).Single(m => m.Name == "EnemyGone" && m.GetParameters().Length == 2).Invoke(null, new[] { plan, back });
+        }
+        Check(!Gone(t => true), "the defenders stand, and the battle says no enemy is left");
+        // Those who hold the place count; the flak of an airfield nearby does not.
+        var holders = Each(plan, "Units").Where(u => guards.Contains((string)Get(u, "Tag")) && (bool)Get(u, "Objective")).Select(u => (string)Get(u, "Tag")).ToList();
+        Check(holders.Count > 0, "nobody holds the place");
+        foreach (string last in holders) Check(!Gone(t => !guards.Contains(t) || t == last), "one defender stands, and the battle says no enemy is left: " + last);
+        Check(Gone(t => !guards.Contains(t)), "every defender gone, and the battle does not notice");
         object Blank() { object r = New(T("Core.State.BattleReport")); Set(r, "PlayerSideId", side); foreach (string s in new[] { side, foe }) { object x = New(T("Core.State.SideResult")); Set(x, "SideId", s); ((IDictionary)Get(r, "Sides"))[s] = x; } return r; }
         object blank = Blank(); On(G("WorldAttack"), null, "AfterScored", plan, new HashSet<string>(guards), blank);
         Check((string)Get(blank, "Outcome") == "Victory" && (int)Get(Get(blank, "Player"), "Renown") == 5, "every defender gone: " + Get(blank, "Outcome"));
