@@ -18,10 +18,10 @@ internal static class NativeCostTypography
 		return value;
 	}
 
-	private static Button Arrow(string sign, CostReportLine row, int step)
+	private static Button Press(string sign, Action what)
 	{
 		var button = new Button { Content = sign, Padding = new Thickness(8f, 1f, 8f, 1f), Margin = new Thickness(0f, 0f, 3f, 0f) };
-		button.Click += (sender, args) => { row.Step(step); args.Handled = true; };
+		button.Click += (sender, args) => { what(); args.Handled = true; };
 		return button;
 	}
 
@@ -51,8 +51,8 @@ internal static class NativeCostTypography
             if (row.Kind == CostLineKind.Choice)
             {
                 var line = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(8f, 2f, 0f, 2f) };
-                line.Children.Add(Arrow("<", row, -1));
-                line.Children.Add(Arrow(">", row, 1));
+                if (row.Choice.Names != null && !row.Choice.Locked) { line.Children.Add(Press("<", () => row.Choice.Step(-1))); line.Children.Add(Press(">", () => row.Choice.Step(1))); }
+                foreach (var b in row.Choice.Buttons) line.Children.Add(Press(b.Key, b.Value));
                 line.Children.Add(new TextBlock { Text = row.Text, FontSize = 14f, Foreground = Ink("#DCE4EA"), Margin = new Thickness(8f, 0f, 0f, 0f), VerticalAlignment = VerticalAlignment.Center });
                 panel.Children.Add(line);
                 continue;

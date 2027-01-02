@@ -30,6 +30,7 @@ namespace Sest.RuntimeFixes;
 //   Every opening leaves one log line.
 // - With two or more screens the browser's window is moved off the game's
 //   (GalleryWindow.cs). GalleryScreen=0 leaves it where the browser opens it.
+// - The player's own loadouts go with it (GallerySheet.cs).
 //
 // The page is a file in MNO's own folder, so it needs no connection. Each screen
 // is on its own: one the game has changed stays as the game makes it, with one
@@ -209,6 +210,7 @@ internal static class GalleryLink
         // One browser tab for a double click.
         if (Time.unscaledTime - opened < 1f) return true;
         if (!File.Exists(page)) { Api.Log("the gallery's page is gone from MNO's folder"); return false; }
+        GallerySheet.Write(page);
         try
         {
             IntPtr screen = IntPtr.Zero;

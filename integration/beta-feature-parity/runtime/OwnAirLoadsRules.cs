@@ -69,6 +69,12 @@ internal static class OwnAirLoadsRules
             .Where(l => !l.StartsWith(KeyStart, StringComparison.Ordinal) && points.Any(p => data.ContainsKey(p + l))).ToList();
     }
 
+    internal static string FirstArmed(IDictionary<string, Dictionary<string, string>> data)
+    {
+        var all = Loadouts(data);
+        return all.FirstOrDefault(l => l.IndexOf("Empty", StringComparison.OrdinalIgnoreCase) < 0 && l.IndexOf("Ferry", StringComparison.OrdinalIgnoreCase) < 0) ?? all.FirstOrDefault();
+    }
+
     internal static string Hung(IDictionary<string, Dictionary<string, string>> data, string loadout, string place)
     {
         int slash = place.IndexOf('/');

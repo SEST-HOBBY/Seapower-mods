@@ -15,7 +15,7 @@ namespace Mno.Ground;
 // are, where they stand and what becomes of them. Ships and aircraft that are
 // near can join, as in any contact.
 //
-// Left to the commander, by the page (F11, Ground), by the contact screen or by
+// Left to the commander, by the page (F11, Orders), by the contact screen or by
 // the campaign, it is settled by the same rules as every other ground mission.
 internal static class WorldAttack
 {
@@ -25,7 +25,7 @@ internal static class WorldAttack
 
     private static Type engagementType, landingType, unitType;
     private static FieldInfo eId, ePoint, eAt, ePlayer, eEnemy, eRanges, eLanding, eAttacks, eRing, eCentre, eHisAt, eTheirAt, eShipJoin, eAirJoin, eApart, lBase, lGroup, lSide, lAshore, lText, planContact, planUnits, planGoals, planOut,
-        uTag, uSide, uNation, uUnit, uKind, uPosition, uHeading, uWaypoint, uGroup, uGroupId, uAshore, uShip, uBattalion, uStrength, uVariant, uPart, uObjective, battlesState, invasionsState, reports, reportId, reportLanding, reportSides, sideVictory, sidePoints, sideRenown, sideDestroyed, simBattles, simInvasions, deploySim, deployContact, garrisonSpots, sections, readAlive;
+        uTag, uSide, uNation, uUnit, uKind, uPosition, uHeading, uWaypoint, uPath, uGroup, uGroupId, uAshore, uShip, uBattalion, uStrength, uVariant, uPart, uObjective, battlesState, invasionsState, reports, reportId, reportLanding, reportSides, sideVictory, sidePoints, sideRenown, sideDestroyed, simBattles, simInvasions, deploySim, deployContact, garrisonSpots, sections, readAlive;
     private static MethodInfo battlePoints, nextId, rangesAt, shipJoin, heightAround, place, variants, holdPort, strengthAfter, rating, support, noteDefences, garrisonOf, planOf, screenDeployment, part, enemyGone;
     private static object land;
     private static readonly Dictionary<string, FieldInfo> texts = new Dictionary<string, FieldInfo>();
@@ -54,7 +54,7 @@ internal static class WorldAttack
         eShipJoin = F(engagementType, "ShipJoinNm", number); eAirJoin = F(engagementType, "AirJoinNm", number); eApart = F(engagementType, "ApartNm", number);
         lBase = F(landingType, "BaseId", text); lGroup = F(landingType, "TaskForceId", whole); lSide = F(landingType, "AttackerSideId", text); lAshore = F(landingType, "Ashore", yes); lText = F(landingType, "GroundText", text);
         planContact = F(plan, "Engagement", engagementType); planUnits = F(plan, "Units", Dcm.List(unitType)); planGoals = F(plan, "Objectives", Dcm.List(goal)); planOut = F(plan, "LandUnitsLeftOut", typeof(List<string>));
-        uTag = F(unitType, "Tag", text); uSide = F(unitType, "SideId", text); uNation = F(unitType, "Nation", text); uUnit = F(unitType, "UnitIni", text); uKind = F(unitType, "Kind", kind); uPosition = F(unitType, "Position", Dcm.Point); uHeading = F(unitType, "HeadingDeg", number); uWaypoint = F(unitType, "Waypoint", Dcm.Maybe(Dcm.Point));
+        uTag = F(unitType, "Tag", text); uSide = F(unitType, "SideId", text); uNation = F(unitType, "Nation", text); uUnit = F(unitType, "UnitIni", text); uKind = F(unitType, "Kind", kind); uPosition = F(unitType, "Position", Dcm.Point); uHeading = F(unitType, "HeadingDeg", number); uWaypoint = F(unitType, "Waypoint", Dcm.Maybe(Dcm.Point)); uPath = F(unitType, "Path", Dcm.List(Dcm.Point));
         uGroup = F(unitType, "GroupName", text); uGroupId = F(unitType, "GroupId", whole); uAshore = F(unitType, "Ashore", yes); uShip = F(unitType, "AshoreShipId", whole); uBattalion = F(unitType, "AshoreBattalion", whole); uStrength = F(unitType, "AshoreStrength", number); uVariant = F(unitType, "Variant", text); uPart = F(unitType, "Part", yes); uObjective = F(unitType, "Objective", yes);
         land = Enum.Parse(kind, "Land");
         battlesState = F(battles, "_state", Dcm.State); invasionsState = F(invasions, "_state", Dcm.State); reports = F(Dcm.State, "Reports", Dcm.List(report)); reportId = F(report, "EngagementId", whole); reportLanding = F(report, "Landing", text); reportSides = F(report, "Sides"); Type result = T("State.SideResult"); sideVictory = F(result, "Victory", yes); sidePoints = F(result, "Points", whole); sideRenown = F(result, "Renown", whole); sideDestroyed = F(result, "ValueDestroyed", number); battlePoints = M(T("Sim.Scoring"), "BattlePoints", whole, number, yes, yes); simBattles = F(Dcm.Sim, "Battles", battles); simInvasions = F(Dcm.Sim, "Invasions", invasions); noteDefences = M(invasions, "NoteDefences", typeof(void), engagementType); garrisonOf = M(invasions, "AssaultDefenders", typeof(List<string>), Dcm.Base);
@@ -96,7 +96,7 @@ internal static class WorldAttack
         WorldAttackGround.Install(a, place);
         Api.Hooks(build, typeof(WorldAttack), null, nameof(AfterBriefed), HarmonyId); Api.Hooks(chosen, typeof(WorldAttack), nameof(Planned), null, HarmonyId); Api.Hooks(made, typeof(WorldAttack), null, nameof(AfterShown), HarmonyId);
         on = true;
-        Api.Log("GCO ground missions: the player can fight the battle for a place himself (F11, Ground)");
+        Api.Log("GCO ground missions: the player can fight the battle for a place himself (F11, Orders)");
     }
 
     // ---- The contact ---------------------------------------------------------------------------------------
@@ -193,14 +193,19 @@ internal static class WorldAttack
                 if (spots == null || found.Count > spots.Count) { spots = found; middle = p; }
                 if (found.Count >= count) break;
             }
-            var had = units.Cast<object>().ToList(); var ours = new List<object>(); int n = 0; string group = Cap(GroundWar.Count(m.Battalions)) + (t.Sim.At(m.From) is Place home ? " of " + home.Name : "");
+            double High(double la, double lo) => (double)((Delegate)height).DynamicInvoke(Dcm.Spot(la, lo));
+            // DCM turns the garrison to the beach, or to the contact's point, which is the place itself: it stood with its back to the column.
+            var had = units.Cast<object>().ToList(); foreach (object u in had.Where(u => (bool)uAshore.GetValue(u) && (bool)uObjective.GetValue(u))) { var p = Dcm.At(uPosition.GetValue(u)); uHeading.SetValue(u, GroundAttack.Bearing(p.Lat, p.Lon, middle.Lat, middle.Lon)); }
+            var ours = new List<object>(); int n = 0; string group = Cap(GroundWar.Count(m.Battalions)) + (t.Sim.At(m.From) is Place home ? " of " + home.Name : "");
             for (int i = 0; i < column.Count; i++) foreach (string unit in column[i].Units)
             {
                 if (n >= spots.Count) { ((List<string>)planOut.GetValue(__0)).Add(group + ": " + unit); continue; }
                 var (la, lo) = spots[n]; var paint = (List<string>)variants.Invoke(__instance, new object[] { unit, m.Nation, m.Side });
-                object u = Activator.CreateInstance(unitType, true), aim = Dcm.Spot(at.Lat + (la - middle.Lat) * 0.5, t.AsDrawn(at.Lon) + (lo - t.AsDrawn(middle.Lon)) * 0.5);
+                object u = Activator.CreateInstance(unitType, true);
+                var route = GroundAttack.Route(High, (la, lo), (at.Lat + (la - middle.Lat) * 0.5, t.AsDrawn(at.Lon) + (lo - t.AsDrawn(middle.Lon)) * 0.5), (at.Lat, t.AsDrawn(at.Lon))).Select(p => Dcm.Spot(p.Lat, p.Lon)).ToList();
                 uTag.SetValue(u, __2()); uSide.SetValue(u, m.Side); uNation.SetValue(u, m.Nation); uUnit.SetValue(u, unit); uKind.SetValue(u, land); uPosition.SetValue(u, Dcm.Spot(la, lo)); uHeading.SetValue(u, GroundAttack.Bearing(la, lo, at.Lat, at.Lon));
-                uWaypoint.SetValue(u, (double)((Delegate)height).DynamicInvoke(aim) >= 1 ? aim : here); uGroup.SetValue(u, group); uGroupId.SetValue(u, -300000 - m.Id % 90000); uAshore.SetValue(u, true); uShip.SetValue(u, Number(m)); uBattalion.SetValue(u, i); uStrength.SetValue(u, column[i].Strength);
+                uWaypoint.SetValue(u, route.Last()); if (route.Count > 1) { var path = (IList)Activator.CreateInstance(Dcm.List(Dcm.Point)); foreach (object p in route) path.Add(p); uPath.SetValue(u, path); }
+                uGroup.SetValue(u, group); uGroupId.SetValue(u, -300000 - m.Id % 90000); uAshore.SetValue(u, true); uShip.SetValue(u, Number(m)); uBattalion.SetValue(u, i); uStrength.SetValue(u, column[i].Strength);
                 uVariant.SetValue(u, paint.Count > 0 ? paint[n % paint.Count] : null);
                 units.Add(u); ours.Add(u); n++;
             }

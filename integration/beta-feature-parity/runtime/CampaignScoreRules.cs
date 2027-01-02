@@ -76,6 +76,8 @@ internal sealed class CampaignScore
     internal readonly SortedDictionary<string, KeyValuePair<string, DateTime>> Ready = new SortedDictionary<string, KeyValuePair<string, DateTime>>(StringComparer.Ordinal);
     internal DateTime LastJoin;
     internal DateTime Since, Day, Watch;
+    internal DateTime RulesUntil;                // until when the war's rules can be set (WorldRules.cs); default = not begun
+    internal bool RulesTold;                     // the reminder before that
     internal NuclearRules Nuclear = new NuclearRules(); // GCO's nuclear rules, kept with the score they cost
     internal SpaceWar Space = new SpaceWar(); // satellites (SpaceRules.cs), kept with it
     internal CalmPlay Calm = new CalmPlay();  // the calm way to play (CalmRules.cs), kept with it
@@ -319,7 +321,7 @@ internal sealed class CampaignScore
 
     internal Dictionary<string, object> Save() => new Dictionary<string, object>
     {
-        ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
+        ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch), ["rulesUntil"] = Text(RulesUntil), ["rulesTold"] = RulesTold,
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
         ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["space"] = Space.Save(), ["calm"] = Calm.Save(), ["zones"] = Zones.Save(), ["week"] = Week.Save(), ["land"] = Land.Save(),
@@ -343,6 +345,8 @@ internal sealed class CampaignScore
         if (kept.TryGetValue("ready", out object ready))
             foreach (var p in (Dictionary<string, object>)ready)
                 if (p.Value is List<object> call && call.Count == 2) score.Ready[p.Key] = new KeyValuePair<string, DateTime>((string)call[0], Time(call[1]));
+        if (kept.TryGetValue("rulesUntil", out object rules)) score.RulesUntil = Time(rules);
+        score.RulesTold = kept.TryGetValue("rulesTold", out object told) && told is bool yes && yes;
         if (kept.TryGetValue("lastJoin", out object last)) score.LastJoin = Time(last);
         if (kept.TryGetValue("parts", out object others)) foreach (var p in (Dictionary<string, object>)others) score.parts[p.Key] = p.Value;
         return score;

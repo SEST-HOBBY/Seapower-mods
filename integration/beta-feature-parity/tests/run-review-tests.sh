@@ -28,7 +28,7 @@
 # battles, weather for infrared seekers and sonars against the game, MNO's own
 # contacts window, strike planner and map tools, resupply at sea from the
 # right-click menu, the mouse wheel in menus, and the
-# MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle,
+# MNO Gallery from the campaign's Encyclopedia entry and the menus before a battle, the player's own loadouts on its pages,
 # a citation opened from DCM's Service Record over it,
 # the commander's face in the game's Task Force campaigns, and loading screens by the player's nation.
 # A Dynamic Campaign Mod version that is not on the list can be reviewed too:
@@ -72,7 +72,7 @@ for f in "$managed"/*.dll "$core"/*.dll "$plugins/AnchorChain.Preloader.dll"; do
 done
 refargs=()
 for n in mscorlib netstandard System System.Core System.Xml System.Numerics Seapower-Scripts Noesis.NoesisGUI UniRx UnityEngine \
-    UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule; do refargs+=("-r:$managed/$n.dll"); done
+    UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule Unity.Entities Unity.Collections Unity.Mathematics; do refargs+=("-r:$managed/$n.dll"); done
 refargs+=("-r:$core/0Harmony.dll" "-r:$core/BepInEx.dll" "-r:$core/Mono.Cecil.dll" "-r:$plugins/AnchorChain.Preloader.dll")
 switches=(-nostdlib -noconfig -deterministic -optimize+ -langversion:12 -platform:anycpu -nologo -warn:0)
 
@@ -108,7 +108,7 @@ t UiWithoutContactLogTests "$here/UiWithoutContactLogTests.cs"
 t NativeBindingTests "$here/NativeBindingTests.cs"
 t CatalogueRuntimeTests "$here/CatalogueRuntimeTests.cs"
 t CostRowsTests "$here/CostRowsTests.cs"
-t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs" "$beta/runtime/PageBoardRules.cs" "$beta/runtime/CostReportLine.cs" "$beta/runtime/CostLineKind.cs"
+t CostBoardTests "$here/CostBoardTests.cs" "$beta/runtime/CostBoardRules.cs" "$beta/runtime/CostNameRules.cs" "$beta/runtime/CombatAmount.cs" "$beta/runtime/CombatPrice.cs" "$beta/runtime/PageBoardRules.cs" "$beta/runtime/CostReportLine.cs" "$beta/runtime/CostLineKind.cs" "$beta/runtime/PageChoice.cs"
 t MissionAwardsTests "$here/MissionAwardsTests.cs"
 t SaveUnitRenamesTests "$here/SaveUnitRenamesTests.cs" "$beta/runtime/SaveUnitRenameRules.cs"
 t WorldRestationTests "$here/WorldRestationTests.cs"
@@ -122,10 +122,10 @@ t WorldSitesTests "$here/WorldSitesTests.cs"
 t GroundOrderLineTests "$here/GroundOrderLineTests.cs"
 t WorldScoreTests "$here/WorldScoreTests.cs"
 t WorldNuclearTests "$here/WorldNuclearTests.cs"
-t LandMissilesTests "$here/LandMissilesTests.cs"
-t WorldSpaceTests "$here/WorldSpaceTests.cs"
+t LandMissilesTests "$here/LandMissilesTests.cs" "$here/PageView.cs"
+t WorldSpaceTests "$here/WorldSpaceTests.cs" "$here/PageView.cs"
 t SpaceViewTests -main:SpaceViewTests "$here/SpaceViewTests.cs" "${runtimesrc[@]}"
-t WorldCalmTests "$here/WorldCalmTests.cs"
+t WorldCalmTests "$here/WorldCalmTests.cs" "$here/PageView.cs"
 t BuilderNuclearTests "$here/BuilderNuclearTests.cs"
 # A stand-in for the Construction Extension, which may not be passed on. It is
 # written against DCM's internal types: a copy of DCM with everything public,
@@ -135,6 +135,7 @@ MONO_PATH="$deps:$fork" mono "$out/Publicise.exe" "$dcm" "$out/generated/Dynamic
 mkdir -p "$out/builder"
 csc "${switches[@]}" -unsafe -target:library "-out:$out/builder/DCMBuildings.dll" "${refargs[@]}" "-r:$out/generated/DynamicCampaignMod.public.dll" "$here/BuilderStandIn.cs"
 t WorldLiftTests "$here/WorldLiftTests.cs"
+t OwnAirLoadsStaffTests "$here/OwnAirLoadsStaffTests.cs"
 t WorldAirliftersTests "$here/WorldAirliftersTests.cs"
 t GroundRequestsTests "$here/GroundRequestsTests.cs"
 # MNO Ground War, the plugin beside the Runtime, with its data as it ships.
@@ -146,9 +147,9 @@ mapfile -t grounddcm < <(ls "$ground"/dcm/*.cs | LC_ALL=C sort)
 csc "${switches[@]}" -target:library "-out:$out/MNO.GroundWar.dll" "${refargs[@]}" "-r:$out/SEST.RuntimeFixes.dll" "${groundcore[@]}" "${grounddcm[@]}" "$out/generated/Mno.Ground.Pins.cs"
 rm -rf "$out/ground"; cp -r "$ground/pack" "$out/ground"
 t GroundWarTests "$ground/tests/GroundWarTests.cs" "${groundcore[@]}"
-t GroundWarDcmTests "$ground/tests/GroundWarDcmTests.cs"
+t GroundWarDcmTests "$ground/tests/GroundWarDcmTests.cs" "$here/PageView.cs"
 t WorldTutorialTests "$here/WorldTutorialTests.cs"
-t LandWarTests "$here/LandWarTests.cs"
+t LandWarTests "$here/LandWarTests.cs" "$here/PageView.cs"
 t WorldStartPagesTests "$here/WorldStartPagesTests.cs"
 t WorldUnitListsTests "$here/WorldUnitListsTests.cs"
 t WorldHullPricesTests "$here/WorldHullPricesTests.cs"
@@ -175,6 +176,7 @@ t StealthStrikesTests "$here/StealthStrikesTests.cs"
 t MedalTests "$here/MedalTests.cs"
 t WorldPressTests "$here/WorldPressTests.cs"
 t FlightStoresTests "$here/FlightStoresTests.cs" "$beta/runtime/FlightStoresRules.cs"
+t EncyclopediaLoadsTests "$here/EncyclopediaLoadsTests.cs" "$beta/runtime/EncyclopediaLoadsRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t LoadoutFlexTests "$here/LoadoutFlexTests.cs" "$beta/runtime/LauncherShareRules.cs" "$beta/runtime/SavedLoadoutsRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
 t BattleSalvosTests "$here/BattleSalvosTests.cs" "$beta/runtime/BattleSalvoRules.cs"
@@ -191,6 +193,7 @@ t BattleProfileTests "$here/BattleProfileTests.cs"
 t ModRepeatsTests "$here/ModRepeatsTests.cs"
 t IdleWeaponsTests "$here/IdleWeaponsTests.cs"
 t ClockCatchUpTests "$here/ClockCatchUpTests.cs"
+t WarpTests "$here/WarpTests.cs"
 t RangeMemoTests "$here/RangeMemoTests.cs" "$beta/runtime/RangeMemoRules.cs"
 t MissileNetworkTests "$here/MissileNetworkTests.cs" "$beta/runtime/MissileNetworkRules.cs"
 t StraitsTests "$here/StraitsTests.cs"
@@ -221,7 +224,9 @@ t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$bet
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
 t GcoMenuTests "$here/GcoMenuTests.cs"
+t LoadoutsPageTests "$here/LoadoutsPageTests.cs" "$beta/runtime/LoadoutsPageRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
+t GallerySheetTests "$here/GallerySheetTests.cs" "$beta/runtime/GallerySheetRules.cs" "$beta/runtime/OwnAirLoadsRules.cs" "$beta/runtime/SavedLoadoutsRules.cs"
 t CitationFrontTests "$here/CitationFrontTests.cs"
 t TaskForcePortraitTests "$here/TaskForcePortraitTests.cs" "$beta/runtime/TaskForcePortraitRules.cs"
 t NationLoadingTests "$here/NationLoadingTests.cs" "$beta/runtime/NationLoadingRules.cs"
@@ -330,6 +335,7 @@ run builder-nuclear-loaded-later mono "$out/BuilderNuclearTests.exe" "$flat" "$o
 # MNO_CONSTRUCTION: the installed folder of the Construction Extension itself (Workshop 3849094699).
 if [ -n "${MNO_CONSTRUCTION:-}" ]; then run builder-nuclear-real mono "$out/BuilderNuclearTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$MNO_CONSTRUCTION"; fi
+run own-loadouts-for-commanders mono "$out/OwnAirLoadsStaffTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll"
 run world-lift mono "$out/WorldLiftTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
 run ground-requests mono "$out/GroundRequestsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
@@ -382,6 +388,7 @@ run gco-newspapers mono "$out/WorldPressTests.exe" "$flat" "$out/SEST.RuntimeFix
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run flight-stores mono "$out/FlightStoresTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source" "$flat/Seapower-Scripts.dll" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run encyclopedia-loads mono "$out/EncyclopediaLoadsTests.exe" "$root"/integration/dist/SEST_Integration/aircraft/{usn,raaf}_fa-18f.ini "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run loadout-flex mono "$out/LoadoutFlexTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$root/mods-source"
 run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
@@ -403,6 +410,7 @@ run battle-profile mono "$out/BattleProfileTests.exe" "$flat" "$out/SEST.Contact
 run mod-repeats mono "$out/ModRepeatsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" $(ls "$ws"/3774859959/J15Systems.dll "$ws"/3774859959/CV16.dll "$ws"/3840865933/CV17.dll "$ws"/3769142422/J16Systems.dll "$ws"/3774572038/Z20RotorVisualSync.dll "$ws"/3559495372/AirborneSideGuns.dll 2>/dev/null)
 run idle-weapons mono "$out/IdleWeaponsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run clock-catch-up mono "$out/ClockCatchUpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
+run warp mono "$out/WarpTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run range-memo mono "$out/RangeMemoTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
 run missile-network mono "$out/MissileNetworkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3784474738/SATCOM.dll" "$ws/3784474738/ExtendedGuidance.dll"
 run turkish-straits mono "$out/StraitsTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll"
@@ -432,6 +440,8 @@ run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixe
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run gco-menu mono "$out/GcoMenuTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "$dcm" \
     "$root/integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run loadouts-page mono "$out/LoadoutsPageTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "$root/mods-source" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run gallery-sheet mono "$out/GallerySheetTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/mods-source"
 run citation-front mono "$out/CitationFrontTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm"
 run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/gco_commanders" "$root/integration/dist/SEST_Integration/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}

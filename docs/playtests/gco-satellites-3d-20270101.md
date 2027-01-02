@@ -1,5 +1,7 @@
 # GCO satellites round the globe: play test
 
+For MNO 1.2.26 and 1.2.27. The update after them has a new view: [its own test](gco-satellites-revamp.md).
+
 For the update after MNO 1.2.25. Checked in the cloud against the game's own globe projection and Dynamic
 Campaign Mod 1.0.7's own campaign; never seen on a screen. Any GCO campaign works, also a running one.
 

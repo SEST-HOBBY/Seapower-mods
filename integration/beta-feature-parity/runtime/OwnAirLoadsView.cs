@@ -20,7 +20,7 @@ internal static class OwnAirLoadsView
     private const string PanelXaml = @"<Grid xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'>
 <Button x:Name='Open' Height='20' Padding='6,0' FontSize='11' Focusable='False' Content='Own…' ToolTip='Make a loadout of your own for this aircraft: any weapon one of its loadouts hangs at a place, kept for every mission and campaign'/>
 <Popup x:Name='Pop' Placement='Bottom' StaysOpen='True' AllowsTransparency='True'>
-<Border Background='#F0161B20' BorderBrush='#FF4A5560' BorderThickness='1' Padding='10' Width='500'>
+<Border x:Name='Panel' Background='#F0161B20' BorderBrush='#FF4A5560' BorderThickness='1' Padding='10' Width='500'>
 <StackPanel TextElement.Foreground='#FFE4E8EC' TextElement.FontSize='12'>
 <DockPanel><Button x:Name='Close' DockPanel.Dock='Right' Height='20' Padding='6,0' FontSize='11' Focusable='False' Content='Close'/><TextBlock x:Name='Title' FontSize='14' FontWeight='Bold' VerticalAlignment='Center' TextTrimming='CharacterEllipsis'/></DockPanel>
 <DockPanel Margin='0,8,0,6'><TextBlock Text='Start from' Width='90' VerticalAlignment='Center'/><ComboBox x:Name='Base' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
@@ -65,7 +65,7 @@ internal static class OwnAirLoadsView
         home.Children.Insert(home.Children.IndexOf(list), button);
     }
 
-    private sealed class Builder
+    internal sealed class Builder
     {
         internal readonly Grid Root = ToolUi.Parse<Grid>(PanelXaml);
         private readonly ItemsControl list;
@@ -84,6 +84,29 @@ internal static class OwnAirLoadsView
         private List<string> starts;
         private OwnAirLoadsRules.Load draft;
         private bool filling, sure;
+
+        // On the Loadouts page (LoadoutsPage.cs): no list and no button, the panel
+        // stands in the page and takes the aircraft picked there.
+        private readonly Action saved;
+        internal readonly Border Panel;
+        internal Builder(Action saved) : this(null, false)
+        {
+            this.saved = saved;
+            Panel = ToolUi.Find<Border>(Root, "Panel");
+            pop.Child = null;
+            Panel.Width = float.NaN;
+            Panel.Background = null;
+            Panel.BorderThickness = new Thickness(0);
+            Panel.Padding = new Thickness(0);
+            ToolUi.Find<ScrollViewer>(Root, "Scroll").MaxHeight = 640;
+            ToolUi.Show(ToolUi.Find<Button>(Root, "Close"), false);
+        }
+        // Opens on the player's own, or the author's first that carries something.
+        internal void Edit(string aircraft) => Act(() =>
+        {
+            var file = OwnAirLoads.Ini(aircraft);
+            Edit(aircraft, OwnAirLoads.Of(aircraft).FirstOrDefault()?.Key ?? (file == null ? null : OwnAirLoadsRules.FirstArmed(OwnAirLoads.Data(file))));
+        });
 
         internal Builder(ItemsControl list, bool campaign)
         {
@@ -133,7 +156,13 @@ internal static class OwnAirLoadsView
         private void Open()
         {
             pop.IsOpen = true;
-            if (!Current(out unit, out string loadout) || (ini = OwnAirLoads.Ini(unit)) == null)
+            Edit(Current(out string aircraft, out string loadout) ? aircraft : null, loadout);
+        }
+
+        private void Edit(string aircraft, string loadout)
+        {
+            unit = aircraft;
+            if (unit == null || (ini = OwnAirLoads.Ini(unit)) == null)
             {
                 unit = null;
                 ToolUi.Set(title, "Own loadout");
@@ -152,7 +181,8 @@ internal static class OwnAirLoadsView
         private string Shown()
         {
             var sop = Utils.GetSOP("aircraft", unit);
-            return string.IsNullOrEmpty(sop?.ClassName) ? unit : sop.ClassName;
+            string shown = sop == null ? null : LoadoutsPage.NameOf(sop);
+            return string.IsNullOrEmpty(shown) ? unit : shown;
         }
 
         private void Begin(string loadout)
@@ -270,6 +300,7 @@ internal static class OwnAirLoadsView
         // The list on the screen has it at once.
         private bool Show(OwnAirLoadsRules.Load load)
         {
+            if (list == null) { saved(); return true; }
             if (campaign) return OwnAirLoads.ShowInCampaign(list.DataContext, unit, load);
             if (!(list is ComboBox box)) return false;
             bool deck = OwnAirLoads.ShowOnDeck(list.DataContext, unit, load, out var made);

@@ -1,0 +1,8 @@
+Modern Naval Operations 1.2.28 hotfix 1 | A more realistic enemy in GCO, smarter commanders, ENCYCLOPEDIA is back
+- Main menu: LOADOUT EDITOR is called ENCYCLOPEDIA again. "Build a loadout" is still on an aircraft's page there, and LOADOUTS stays where it is.
+- GCO, new campaigns: the enemy has to find your ships before he can act on them. F11, Campaign changes it in the first three days. Running campaigns keep what they have. WorldSpaceEnemyLooks=0 in plugins\sest_runtime.ini brings the old enemy back.
+- GCO, ground war, both sides: commanders send help to places they took when these are threatened (GroundCommanders=0 turns it off), and they send troops by train where that is quicker than the road (GroundCommandersRail=0).
+- GCO, battles for a place: the defenders face the attack, attackers no longer drive into the water on the way in, and a drop from the air brings at most one anti-aircraft vehicle in four.
+- GCO, your own aircraft loadouts: commanders of your side fly them. The enemy never does. Fixed: an own strike loadout was refused for an order against a base. OwnLoadoutsForCommanders=0 turns both off.
+- This hotfix was tested outside the game, not played. Please tell us in Bug reports if something looks wrong.
+- Same mods, same load order, MNO Loader stays 1.2.8. Saved games continue.

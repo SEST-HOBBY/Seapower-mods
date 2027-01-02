@@ -1,3 +1,33 @@
+MNO 1.2.28 | WHAT CHANGED (Runtime 1.39.1, MNO Ground War 1.1.0)
+Hotfix 1. The main menu says ENCYCLOPEDIA again. Global Command Operations: in a new campaign the
+enemy has to find your ships before he can act on them; F11, Campaign changes it in the first
+three days (WorldSpaceEnemyLooks=0: he knows where they are, as before). Running campaigns keep
+what they have. The commanders of both sides send help to places they took (GroundCommanders=0)
+and load trains where that is quicker than the road (GroundCommandersRail=0). In battles for a
+place the defenders face the attack, vehicles keep off the water on the way in, and a drop from
+the air brings fewer anti-aircraft vehicles. Commanders of your side fly your own aircraft
+loadouts, and an own strike loadout can be ordered against a base (OwnLoadoutsForCommanders=0).
+Encyclopedia: on an aircraft's page, "Build a loadout" hangs the weapons on the model
+(EncyclopediaLoadouts=0 takes it out).
+LOADOUTS on the main menu, above ENCYCLOPEDIA: your own aircraft loadouts and saved loadouts of
+ships and submarines, made and changed without a mission. They are the same ones you use in the
+mission editor, in Task Force campaigns and in Global Command Operations (LoadoutsMenuButton=0
+takes the button out).
+MNO Gallery (Ctrl+F1): Print / PDF puts a unit on one page. Your own aircraft loadouts and saved
+ship loadouts stand in the gallery and can be printed too.
+Global Command Operations, F11 in five pages: Situation, Forces, Orders, Costs and Campaign.
+Every order opens on a page of its own. On the campaign map's left bar it is called War Room, in
+place of the small Combat Costs button, and Fly Out has a row of its own under Fleet. Eight settings that change how hard the war is can be set
+in the first three days of a campaign and are fixed after that; a running campaign gets three
+days from now (WorldRulesFixed=0 leaves them free).
+Global Command Operations, satellites: "Threats to me" shows when the enemy's satellites see your
+group on a 12-hour timeline, "My coverage" when yours see an enemy you picked on the map, with
+a button to turn one to him. "All" shows every orbit (SpaceView=0 brings back the flat lines).
+Time compression: in a heavy battle from 4x to 10x the game makes fewer and longer steps, so that
+it runs more evenly (WarpSteps=0), and it works out faster what a new contact can be
+(ContactClasses=0). Fast-forward on the GCO map stops less at each half hour (WorldPlanning=0).
+The Ghost Bat's Powered JDAM is called "GBU-75/B JDAM-LR, Maritime Strike".
+
 MNO 1.2.27 | WHAT CHANGED (Runtime 1.38.0, MNO Ground War 1.1.0)
 Repaired: an aircraft loadout made with "Own..." can be launched at once; the first launch after
 saving could lose the aircraft. Ground battles at places in the hills have their defenders. Taking

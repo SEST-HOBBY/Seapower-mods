@@ -473,8 +473,51 @@ dialog::backdrop{background:rgba(4,9,15,.82)}
   nav.mainnav button{padding:13px 11px;font-size:13px}
   .grid,.sys-grid{grid-template-columns:1fr}
 }
+.loadout-pick{display:flex;gap:10px;align-items:center;margin:2px 0 8px}
+.loadout-pick label{font-size:12.5px;font-weight:600;white-space:nowrap}
+.loadout-pick select{flex:1;min-width:0;background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);border-radius:5px;padding:7px 9px;font-size:13px}
+.loadout-line{margin:0 0 12px;font-size:12.5px;line-height:1.5}
+
+/* The printed sheet: one unit on one page. Paper colours whatever the theme;
+   gallery.js sets the type size that fits. */
+#sheet{display:none}
+.sheet-on #sheet{
+  display:flex;flex-direction:column;box-sizing:border-box;position:absolute;left:-400mm;top:0;width:257mm;height:186mm;overflow:hidden;
+  background:#fff;color:#14211d;font:9pt/1.32 var(--sans);print-color-adjust:exact;-webkit-print-color-adjust:exact
+}
+#sheet *{box-sizing:border-box}
+#sheet h1{font-size:2em;line-height:1.1;margin:0;font-weight:700;letter-spacing:-.01em;text-shadow:none;color:inherit}
+#sheet h2{font-size:1.05em;margin:.9em 0 .25em;color:var(--ch-color);font-weight:700}
+#sheet p{margin:.15em 0;overflow-wrap:anywhere}
+#sheet .s-head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-bottom:.8mm solid var(--ch-color);padding-bottom:1.6mm;margin-bottom:2.6mm}
+#sheet .s-brand{text-align:right;font-size:.85em;color:#4b5b54;white-space:nowrap}
+#sheet .s-cols{flex:1;min-height:0;display:grid;grid-template-columns:43fr 57fr;gap:6mm}
+#sheet .s-col{min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#sheet .s-col>*{flex:none}
+#sheet .s-photo{flex:1 1 45mm;position:relative}
+#sheet .s-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left top}
+#sheet .s-credit,#sheet .s-foot,#sheet .s-more{font-size:.8em;color:#4b5b54}
+#sheet .s-role{margin-top:.8em}
+#sheet .s-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6mm 4mm}
+#sheet .s-cards div{border-top:.25mm solid #9aaba3;padding-top:.8mm}
+#sheet .s-cards small,#sheet .s-cards span{display:block;font-size:.82em;color:#4b5b54}
+#sheet .s-cards b{display:block;font-size:1.2em;line-height:1.2}
+#sheet .s-col>h2:first-child,#sheet .s-loadout h2{margin-top:0}
+#sheet .s-loadout{margin-top:.9em;padding:2mm 2.5mm;background:#eef3f0;border-radius:1mm}
+#sheet table{width:100%;border-collapse:collapse}
+#sheet th{text-align:left;font-size:.82em;font-weight:600;color:#4b5b54;padding:.1em .5em .15em 0;border-bottom:.25mm solid #9aaba3}
+#sheet td{padding:.14em .5em .14em 0;border-bottom:.15mm solid #d5dfd7;vertical-align:top;overflow-wrap:anywhere}
+#sheet .num{text-align:right;white-space:nowrap;padding-right:1.1em;font-variant-numeric:tabular-nums}
+#sheet .s-list{margin:0;padding:0;list-style:none}
+#sheet .s-list li{padding:.12em 0;border-bottom:.15mm solid #d5dfd7;overflow-wrap:anywhere}
+#sheet code{font:.9em var(--mono)}
+#sheet .s-foot{margin-top:1.5mm}
+
 @media print{
   @page{size:landscape;margin:10mm}
+  html:has(.sheet-on),.sheet-on{background:#fff!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+  .sheet-on>*:not(#sheet){display:none!important}
+  .sheet-on #sheet{position:static;margin:0 auto;break-inside:avoid;break-after:avoid}
   header,nav.mainnav,.toolbar,.meta,.note,.chapter-bar,.subcat-bar,.spread-controls,.filmstrip,footer,.plate-zoom-hint{display:none!important}
   body{background:#fff}
   main{padding:0;max-width:none}
@@ -514,6 +557,7 @@ dialog::backdrop{background:rgba(4,9,15,.82)}
   <button data-view="envelopes">Weapon Ranges</button>
   <button data-view="photos">Photos</button>
   <button data-view="encyclopedia">Encyclopedia</button>
+  <button data-view="loadouts">Your loadouts</button>
   <button data-view="units">Unit index</button>
   <button data-view="mods">Collection</button>
   <button data-view="systems">Systems</button>
@@ -544,7 +588,7 @@ dialog::backdrop{background:rgba(4,9,15,.82)}
     <span id="count" aria-live="polite"></span>
     <div class="meta-actions">
       <button class="btn" id="copyLink" title="Copy deep link">Copy Link</button>
-      <button class="btn" id="printSpread" title="Print or Save as PDF">Print / PDF</button>
+      <button class="btn" id="printSpread" title="Print this unit, or save it as a PDF, on one page">Print / PDF</button>
       <button class="btn" id="reset">Reset</button>
     </div>
   </div>
@@ -556,6 +600,8 @@ dialog::backdrop{background:rgba(4,9,15,.82)}
 <footer>
   MNO Gallery &amp; Encyclopedia · Modern Naval Operations for Sea Power. Works 100% offline directly from the mod's <code>Gallery/</code> folder — no server or external libraries required. Real photographs only; no AI imagery.
 </footer>
+
+<section id="sheet" aria-hidden="true"></section>
 
 <dialog id="detail">
   <div class="modalhead"><div class="modalhead-titles"><h2 id="modalTitle"></h2><p class="modal-sub hide" id="modalSub"></p></div><button class="close" id="close">Close</button></div>
