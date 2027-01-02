@@ -177,7 +177,11 @@ static class SpaceViewTests
         var fleet = Enumerable.Range(0, 60).Select(i => new SpaceShip { Lat = 2 + i % 10 * 4, Lon = 100 + i / 10 * 9, Ships = 2, By = SpaceService.Radar, Seen = start, Nm = i }).ToArray();
         var busy = SpaceViewRules.Draw(camera, start, no, none, all, new SpaceScene { Ships = fleet });
         Check(busy.Kept.Count > 30 && busy.Labels.Count == SpaceViewRules.ShipWords, "sixty groups have brackets, the nearest words: " + busy.Kept.Count + ", " + busy.Labels.Count);
-        Check(SpaceViewRules.Panel("TF 70", new List<SpaceOver>(), new List<SpaceOver>(), start, true).Last().StartsWith("He knows") && !SpaceViewRules.Panel("TF 70", new List<SpaceOver>(), new List<SpaceOver>(), start).Last().StartsWith("He knows"), "told when hiding from satellites changes nothing");
+        Check(SpaceViewRules.Panel("TF 70", new List<SpaceOver>(), new List<SpaceOver>(), start, true).Any(l => l.StartsWith("For information: he knows")) && SpaceViewRules.Panel("TF 70", new List<SpaceOver>(), new List<SpaceOver>(), start).Any(l => l.StartsWith("A look gives him your place")), "told what an enemy look does, and when hiding changes nothing");
+        // Speeds and heights of MNO's own missile files.
+        foreach (var (round, knots, feet, hot) in new[] { ("wp_ss-26", 2000.0, 165000.0, true), ("usa_mgm-140a", 2000, 150000, true), ("usa_prsm", 1984, 160000, true), ("wp_ss-1c", 2500, 280000, true), ("plaaf_yj-21_LQS", 2000, 180000, true), ("wp_k-47m2_kinzhal", 6500, 200000, true), ("pla_df-21d", 6600, 660000, true), ("usn_cps", 4000, 90000, true), ("usn_w88_mk5", 15667, 0, true), ("ods_fattah_2", 6500, 75000, true),
+            ("wp_3m22_mw", 5292, 200000, false), ("3M22", 5500, 84000, false), ("wp_ss-n-33", 5953, 200000, false), ("pla_yj-19_mw", 4256, 75000, false), ("wp_as-4b", 2400, 82000, false), ("usn_agm-88g", 3775, 85000, false), ("usn_agm-88e", 2100, 3000, false), ("plaaf_yj-91_ayone", 2300, 50000, false), ("wp_3m-25", 1889.84, 78740, false), ("plaaf_wz-8", 2640, 115000, false), ("usn_bgm-109", 480, 0, false) })
+            Check(SpaceLaunch.Ballistic(round, knots, feet) == hot, (hot ? "a ballistic launch: " : "no ballistic launch: ") + round);
         var jammed = crafts[0]; jammed.Level = 0.3; Check(SpaceViewRules.Words(jammed, start, null, "TF 70", 20, start).Contains("service poor"), "a jammed service says so"); jammed.Level = 1;
 
         var launch = new SpaceScene { Launches = new[] { new SpaceLaunch { Lat = la, Lon = lo, At = start } } };

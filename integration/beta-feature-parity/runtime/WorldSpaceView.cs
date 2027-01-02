@@ -73,9 +73,8 @@ internal static partial class WorldSpace
         foreach (object t in own)
             if (watched.TryGetValue((int)moverId.GetValue(t), out var w) && w.Seen <= s.Now && (s.Now - w.Seen).TotalHours <= SpaceShip.Hours)
             {
-                // Round our group where it is, not where it was seen: that one we know.
-                var q = Point(moverPosition.GetValue(t));
-                s.Ships.Add(new SpaceShip { Ours = true, Lat = q[0], Lon = q[1], By = w.By, Seen = w.Seen, Nm = spot == null ? 0 : WorldScore.Miles(spot[0], spot[1], q[0], q[1]) });
+                // Where it was seen, as the enemy has it: the ships have sailed on since.
+                s.Ships.Add(new SpaceShip { Ours = true, Lat = w.Lat, Lon = w.Lon, By = w.By, Seen = w.Seen, Nm = spot == null ? 0 : WorldScore.Miles(spot[0], spot[1], w.Lat, w.Lon) });
             }
     }
 
@@ -87,13 +86,25 @@ internal static partial class WorldSpace
         foreach (object v in All(salvosOf.GetValue(state)))
         {
             bool ours = (string)moverSide.GetValue(v) == player;
-            if (!ours && !warned || (double)salvoKnots.GetValue(v) < SpaceLaunch.Knots) continue;
+            if (!ours && !warned) continue;
             var at = (DateTime)launchedAt.GetValue(v);
             if (at > s.Now || (s.Now - at).TotalMinutes > SpaceLaunch.Minutes) continue;
+            var weapon = (string)salvoWeapon.GetValue(v) ?? "";
+            if (!climbs.TryGetValue(weapon, out double feet)) climbs[weapon] = feet = Climb(weapon);
+            if (!SpaceLaunch.Ballistic(weapon, (double)salvoKnots.GetValue(v), feet)) continue;
             var q = Point(launchedFrom.GetValue(v));
             s.Launches.Add(new SpaceLaunch { Ours = ours, Lat = q[0], Lon = q[1], At = at });
         }
     }
+
+    // How high a missile climbs, in feet, as its file has it: read once for each.
+    // DCM's own list of weapons does not have it. 0: it does not say.
+    private static readonly Dictionary<string, double> climbs = new Dictionary<string, double>();
+    internal static Func<string, double> Climb = weapon =>
+    {
+        try { return SeaPower.Utils.openIniFile("/ammunition", "/" + weapon + ".ini", logErrors: false)?.readValue("Guidance", "MaxLoftAlt", 0f, performLogging: false) ?? 0; }
+        catch (Exception ex) { Api.LogFailure("GCO satellite view: how high " + weapon + " climbs could not be read; told by its speed", ex); return 0; }
+    };
 
     internal static DateTime SimNow(object sim) => Now(simState.GetValue(sim));
     internal static bool Shows(object sim) => Running && sim != null && War(simState.GetValue(sim)) != null;

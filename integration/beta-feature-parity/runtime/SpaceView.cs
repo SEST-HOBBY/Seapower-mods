@@ -391,7 +391,7 @@ internal static class SpaceView
         Mode(SpaceViewMode.All, "All satellites", "Both sides' satellites. Those that do not come over your forces soon are faint.");
         shows.Children.Add(ToolUi.Toggle("Next looks", "The list of the next looks at the group you chose on the map.", choice.Looks, v => { choice.Looks = v; Chosen(); }));
         shows.Children.Add(ToolUi.Toggle("Passes", "The strips on the map that the next satellites will see, with the time they come over the group you chose.", choice.Passes, v => { choice.Passes = v; Chosen(); }));
-        shows.Children.Add(ToolUi.Toggle("Ships", "Brackets round the ships our satellites found, and round those you command that the enemy's satellites saw, for six hours. The nearest have words.", choice.Ships, v => { choice.Ships = v; Chosen(); }));
+        shows.Children.Add(ToolUi.Toggle("Ships", "Brackets round the ships our satellites found, and round the places where the enemy's satellites saw those you command. They stay where the look was and fade for six hours. The nearest have words.", choice.Ships, v => { choice.Ships = v; Chosen(); }));
         void Kind(string text, string tip, bool now, Action<bool> set) => kinds.Children.Add(ToolUi.Toggle(text, tip, now, v => { set(v); Chosen(); }));
         Kind("Cameras", "Camera satellites (diamonds), the lowest. They need daylight and a clear sky.", choice.Camera, v => choice.Camera = v);
         Kind("Radar", "Radar satellites (squares). They look to both sides, by day and night and through cloud.", choice.Radar, v => choice.Radar = v);
