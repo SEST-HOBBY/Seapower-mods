@@ -45,6 +45,11 @@ screen.
   the player fights it in the game, as DCM's battle ashore. A fast-forward stops for it whatever DCM's own stops are, and
   at a place in the hills heights count from the place, since DCM puts no vehicle above 250 m (`dcm/WorldAttackGround.cs`). Left to the commander, the same rules settle it. Losses carry
   into the campaign either way, and a garrison that beat off an attack is the weaker for ten days.
+- **Who does what in it.** Nobody steers the vehicles once the battle runs, neither the game's AI nor DCM's: each drives to
+  the one or two points it was given and halts to fire at the nearest enemy it sees. So everything is in how it is set up
+  (`GroundAttack.cs`). The garrison faces the column. The way in is dry: straight, or by one point round a bay, or to the
+  shore, since water ahead stops a vehicle for good. Of four vehicles dropped by parachute one at most is an
+  anti-aircraft vehicle; half of a US drop was Avengers, which can do next to nothing to a garrison.
 - **News.** Enemy troops seen on the move, a place lost and a road that closes ahead of the player's troops pause the
   clock (DCM's setting for alerts) and stop a fast-forward, "Forward a day" and "Forward a week" included. That our troops have arrived, won or
   lost stops a fast-forward only. In a Career this goes for the player's own missions and for places near their bases.
@@ -55,7 +60,8 @@ screen.
 - **Waters.** 63 straits, canals and harbour mouths: whoever holds their shore hears submarines there. Nobody's
   transports go through a canal on whose bank the enemy stands.
 - **Commanders.** Both sides send troops by the same rules, in every part of the world in turn, as often as the page
-  says. They never go into a country that is in nobody's camp unless the enemy has bases there; only the player can.
+  says. They send help to a place they took when the enemy is seen coming for it or few troops hold it, in the place of a
+  new attack (`GroundCommanders`: 1 both sides, 2 the player's side only, 0 nobody). They never go into a country that is in nobody's camp unless the enemy has bases there; only the player can.
 - **The land war's pace.** Crossings take time to load and unload, each army has a stock in days that attacks use up, and
   dug-in ground holds longer.
 
@@ -103,7 +109,7 @@ python3 data/battalions.py build
 ## Switches
 
 In `sest_runtime.ini`, `[Runtime]`, all 1 when missing: `GroundWar` (the whole plugin), `GroundPace`,
-`GroundVehicles`, `GroundMissions`, `GroundBattles`, `GroundDivisions`, `GroundGates`, `GroundMap`. It needs `WorldScore=1`, which keeps its
+`GroundVehicles`, `GroundMissions`, `GroundCommanders`, `GroundBattles`, `GroundDivisions`, `GroundGates`, `GroundMap`. It needs `WorldScore=1`, which keeps its
 record in the saved game. A fault switches a part off with a line in the log, and DCM's own rules apply again. On a DCM
 version MNO has not reviewed (`data/dcm-images.json`) the plugin waits for the next MNO update: no fingerprints of the
 methods it relies on are recorded in `data/dcm-contracts.json` yet.
@@ -142,7 +148,28 @@ Two runs of GCO for 30 days with nobody playing, on 1 January 2027, in DCM's own
 
 Before the new pace the same army went 252 km in 9 days.
 
+Six wars of 90 days in the rules alone, both sides regularly, with the commanders sending help and without (`staff`, 45
+days in the test):
+
+| | Without | With |
+|---|---|---|
+| Missions, of them help | 328, 0 | 325, 59 |
+| Places taken, blue and red | 100 and 114 | 84 and 95 |
+| Attacks beaten off | 112 | 89 |
+| Still held at the end, blue and red | 5 and 19 | 10 and 21 |
+
+Letting them choose among three bases for a target, or call back a column that could no longer win, changed nothing that
+could be measured, so neither is in.
+
+Ways to attack a place were compared in a small model of ranges, rates of fire and speeds (2 January 2027, not the
+game). Two battalions against the six vehicles of Al Abraq won 14 % as dropped then and 29 % with one anti-aircraft vehicle
+in four (700 battles each), and about 80 % by road with tanks and a gun (120). Starting side by
+side, a line to fire from, guns that stay back and waiting for each other gave nothing clear; anti-aircraft vehicles that
+stay back made it worse, because they draw fire. None of these was built.
+
 ## Limits
+
+- A drop on a place that has armour is a gamble, here as by the rules' own odds (31 % for two battalions against eight vehicles).
 
 - The battle has no roads, at most 60 land units in all and almost no infantry: a battalion is four vehicles.
 - A bridge is a target in the campaign; in a battle there is nothing to see of it.

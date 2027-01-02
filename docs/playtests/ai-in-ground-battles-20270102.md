@@ -1,0 +1,14 @@
+# The AI in GCO's ground war: what to try
+
+For the update after 1.2.28. Source only: built and tested against Dynamic Campaign Mod 1.0.7 in the cloud, never run in
+the game.
+
+| | Do | You should see |
+|---|---|---|
+| 1 | Lead a battle for a place, as attacker | The defenders' vehicles face your column as it begins, not the middle of the place |
+| 2 | The same with two US battalions "dropped from the air" | Six Bradleys and two Avengers, not four and four. Left alone they can still lose to tanks |
+| 3 | A battle for a place at a bay or a harbour | No vehicle of the column stops for good at the water's edge with a dry way beside it |
+| 4 | A few weeks with missions "regularly" on both sides, and a place of yours or your side's taken | Now and then "One battalion has arrived at" that place without an order of yours |
+
+If something goes wrong: `GroundCommanders=0` in `plugins/sest_runtime.ini` ends the help, `GroundBattles=0` leaves every
+battle for a place to the commanders.
