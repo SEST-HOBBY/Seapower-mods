@@ -77,6 +77,8 @@ internal sealed class CampaignScore
     internal NuclearRules Nuclear = new NuclearRules(); // GCO's nuclear rules, kept with the score they cost
     internal SpaceWar Space = new SpaceWar(); // satellites (SpaceRules.cs), kept with it
     internal CalmPlay Calm = new CalmPlay();  // the calm way to play (CalmRules.cs), kept with it
+    internal ActionZones Zones = new ActionZones(); // the action zones (ZoneRules.cs), kept with it
+    internal WeekOrders Week = new WeekOrders();    // the standing orders for a week (WeekRules.cs), kept with it
     internal LandWish Land = new LandWish(); // the player's wish for free divisions (LandWarRules.cs), kept with it
 
     internal CampaignScore(DateTime now) { Since = now; Day = now.Date; Watch = now; }
@@ -294,7 +296,7 @@ internal sealed class CampaignScore
         ["v"] = 1.0, ["since"] = Text(Since), ["day"] = Text(Day), ["watch"] = Text(Watch),
         ["sides"] = Sides.ToDictionary(p => p.Key, p => (object)p.Value.All.Cast<object>().ToList()),
         ["opinions"] = Opinions.ToDictionary(p => p.Key, p => (object)p.Value),
-        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["space"] = Space.Save(), ["calm"] = Calm.Save(), ["land"] = Land.Save(),
+        ["recent"] = Recent.Cast<object>().ToList(), ["nuclear"] = Nuclear.Save(), ["space"] = Space.Save(), ["calm"] = Calm.Save(), ["zones"] = Zones.Save(), ["week"] = Week.Save(), ["land"] = Land.Save(),
         ["ready"] = Ready.ToDictionary(p => p.Key, p => (object)new List<object> { p.Value.Key, Text(p.Value.Value) }), ["lastJoin"] = Text(LastJoin)
     };
 
@@ -308,6 +310,8 @@ internal sealed class CampaignScore
         if (kept.TryGetValue("nuclear", out object nuclear)) score.Nuclear = NuclearRules.Load((Dictionary<string, object>)nuclear);
         if (kept.TryGetValue("space", out object space)) score.Space = SpaceWar.Load((Dictionary<string, object>)space) ?? score.Space;
         if (kept.TryGetValue("calm", out object calm)) score.Calm = CalmPlay.Load((Dictionary<string, object>)calm) ?? score.Calm;
+        if (kept.TryGetValue("zones", out object zones)) score.Zones = ActionZones.Load((Dictionary<string, object>)zones) ?? score.Zones;
+        if (kept.TryGetValue("week", out object week)) score.Week = WeekOrders.Load((Dictionary<string, object>)week) ?? score.Week;
         if (kept.TryGetValue("land", out object land)) score.Land = LandWish.Load((Dictionary<string, object>)land);
         if (kept.TryGetValue("ready", out object ready))
             foreach (var p in (Dictionary<string, object>)ready)

@@ -310,6 +310,9 @@ Keep a copy of your changes, as a Steam update may replace this file.
 | GCO base access (Career) | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBaseAccess=0` turns it off |
 | GCO satellites | On | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldSpace=0` turns them off |
 | GCO calm pace and situation board | By choice, on GCO's first page or F11, Situation | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldCalm=0` removes the choice |
+| GCO action zones | In calm campaigns; by choice in any other, on F11, Situation | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldZones=0` turns them off |
+| GCO forward a day | Dynamic Campaign Mod's FAST-FORWARD menu, top right | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldSkip=0` removes the two buttons. |
+| GCO forward a week | The same menu: **Forward a week**, standing orders, **Start the week** | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldWeek=0` removes it. |
 | GCO battles with an aim and a size limit | In calm campaigns | Built and tested in automated checks against Dynamic Campaign Mod 1.0.7, awaiting PC confirmation. `WorldBattleShapes=0` turns them off |
 | GCO start chart base names | On | Built and tested in automated checks (all 71 starts), awaiting PC confirmation. `WorldStartChart=0` turns it off |
 | Replenishment at sea, cross-deck, photos | Always (data) | Data features; not tied to the code build. Some parts not yet confirmed in game |

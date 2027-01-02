@@ -86,7 +86,7 @@ static class GcoTogetherTests
         }
     }
 
-    static readonly string[] Features = { "WorldFixedFleet", "WorldBaseAccess", "WorldScore", "WorldNuclear", "WorldSpace", "WorldCalm", "WorldBattleSize", "WorldNeutrals", "PalletStrikes", "FlightStores", "SalvosFlyOn", "WorldMovesOn", "BattleSalvos" };
+    static readonly string[] Features = { "WorldFixedFleet", "WorldBaseAccess", "WorldScore", "WorldNuclear", "WorldSpace", "WorldCalm", "WorldZones", "WorldSkip", "WorldWeek", "WorldBattleSize", "WorldNeutrals", "PalletStrikes", "FlightStores", "SalvosFlyOn", "WorldMovesOn", "BattleSalvos" };
     static void Runs(string after)
     {
         foreach (string f in Features) Check(!(bool)Get(R(f), "stopped"), f + " stopped itself " + after);
