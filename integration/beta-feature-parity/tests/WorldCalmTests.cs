@@ -923,7 +923,7 @@ static class WorldCalmTests
         nav = T("Core.Geo.NavGrid").GetConstructors(All).First(c => c.GetParameters().Length == 2).Invoke(new[] { map, Get(definition, "bounds") });
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
-        if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
+        if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All, null, Type.EmptyTypes, null).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
         FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Fixed(); Skip(); Week(); War();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
