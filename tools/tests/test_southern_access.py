@@ -150,6 +150,12 @@ class SouthernAccess(unittest.TestCase):
             return value
         for key in ("convoys", "traffic"):
             built[key] = without_roro(built[key])
+        # Each nation's own garrisons, air defence, troops and batteries (2 January 2027):
+        # the nations stay, what stands on their bases is new (test_land_units.py).
+        for key in ("garrisons", "airDefence", "troops"):
+            self.assertEqual(set(built["ground"].pop(key)), set(published["ground"].pop(key)), key)
+        published["ground"].pop("defences", None)
+        built["ground"].pop("defences", None)
         for key in published:
             if key not in ("catalogue", "values", "yardChoices"):
                 self.assertEqual(built[key], published[key], key)

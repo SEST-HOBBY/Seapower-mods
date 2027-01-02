@@ -35,6 +35,9 @@ screen.
   three, fewer after losses) ready for missions from that port and the airfields within 20 km, and they may go as one
   force at any rank. They are not made good: what is lost of them is gone, and all of them with the port. In a Career these
   are the divisions the player asked for; a theatre commander also sends the others at sea.
+- **Battalions.** A nation's army may have several (`garrison`, `garrison 2` and so on in `data/battalions.json`). Each
+  base keeps one of them, a harbour and its airfield the same, and its columns are made of it. Beaches and the land
+  war's divisions use the first.
 - **On the way.** Along the road or rail network by class, country, mountains and whose ground it is, with the halts
   columns make. Lines held by an army are closed. Parachute troops take light vehicles only and lose aircraft to fighters
   and air defences near by.
@@ -81,7 +84,7 @@ fight and the losses in it, and what aircraft lose on a drop.
 | `pack/roads.bin`, `pack/rail.bin` | Natural Earth's roads, railways, rivers, land and borders, made into one network by `data/roads.py`: loose ends joined, cut at borders, a bridge where a road crosses a river | Public domain |
 | `pack/places.tsv` | Airfields: OurAirports. Ports: Natural Earth. Fuel: `data/fuel.json`, positions read off each place's English Wikipedia article, choice and words MNO's own. Every row names its source | Public domain; facts |
 | `pack/gates.tsv` | `data/keys.json`, set by hand on the narrows and compared with each water's article by `data/keys.py check` | MNO's own |
-| `pack/battalions.tsv` | `data/battalions.json`: 67 battalions of 49 nations out of units the standard mod list has, each with its claim ("in service", "closest type", "stand-in") | MNO's own |
+| `pack/battalions.tsv` | `data/battalions.json`: 99 battalions of 49 nations out of units the standard mod list has, each with its claim ("in service", "closest type", "stand-in") | MNO's own |
 
 No OpenStreetMap, no data with a share-alike licence, nothing out of another mod. Expanded Ground Forces was not read for
 this work and its code is not used.

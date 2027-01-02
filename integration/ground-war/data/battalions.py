@@ -29,6 +29,7 @@ ROLES = {'tank': 'Tank', 'light tank': 'LightTank', 'fighting vehicle': 'AntiTan
          'carrier': 'Carrier', 'air defence': 'AntiAir', 'artillery': 'Artillery'}
 BASES = ('in service', 'closest type', 'stand-in')
 SIZE = 4
+MOST = 9  # garrisons of one nation; each place keeps one of them (core/Battalions.cs, Choice)
 
 
 def claimed(data, forces, nation, unit):
@@ -53,8 +54,9 @@ def check(data, forces):
     if data['format'] != 'mno-ground-battalions/1':
         problems.append('unknown format')
     for nation, kinds in data['nations'].items():
-        if 'garrison' not in kinds or set(kinds) - {'garrison', 'landing'}:
-            problems.append(f'{nation}: needs a garrison, and may have a landing')
+        more = [f'garrison {n}' for n in range(2, MOST + 1)]
+        if 'garrison' not in kinds or set(kinds) - {'garrison', 'landing', *more} or [k for k in more if k in kinds] != more[:sum(k in kinds for k in more)]:
+            problems.append(f'{nation}: needs a garrison, and may have a garrison 2 to {MOST} without a gap, and a landing')
         for kind, battalion in kinds.items():
             if sum(v['count'] for v in battalion['vehicles']) != SIZE:
                 problems.append(f'{nation} {kind}: not {SIZE} vehicles')

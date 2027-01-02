@@ -366,6 +366,19 @@ static class GroundWarDcmTests
         Press("Call them back"); Check(Missions.Count == had || Get(Missions.Last(), "Phase").ToString() == "Back", "the page calls them back");
         foreach (object m in Missions) ((IList)Get(War, "Missions")).Remove(m);
 
+        // Several battalions for one army: each of its bases keeps one, a harbour and its airfield the same, and a column takes its base's.
+        var armies = (IList)G("WorldBattalions").GetField("battalions", All).GetValue(null); string host = side == "blue" ? "US" : "China"; object first = armies.Cast<object>().First(b => (string)Get(b, "Nation") == host && !(bool)Get(b, "Landing"));
+        object invasions = Get(sim, "Invasions"); List<string> Stand(object b) => (List<string>)Call(invasions, "GarrisonUnits", b);
+        var homes = Each(definition, "bases").Where(b => (string)Get(b, "nation") == host && Owner((string)Get(b, "id")) == side).ToList(); string plain = string.Join(" ", Stand(homes[0]).Distinct());
+        object second = Activator.CreateInstance(first.GetType(), true); foreach (string f in new[] { "Nation", "Name", "Support" }) Set(second, f, Get(first, f));
+        Set(second, "Kind", "garrison 2"); Set(second, "Vehicles", new List<(string, int, string)> { ("test_ifv", 4, "AntiTank") }); armies.Insert(armies.IndexOf(first) + 1, second);
+        var garrisons = homes.ToDictionary(b => (string)Get(b, "id"), b => string.Join(" ", Stand(b).Distinct()));
+        Check(garrisons.Values.Any(g => g.Contains("test_ifv")) && garrisons.Values.Any(g => g == plain) && garrisons.Values.All(g => g == plain || g.Contains("test_ifv")), host + "'s bases have one or the other: " + string.Join("; ", garrisons.Values.GroupBy(g => g).Select(g => g.Key + " at " + g.Count())));
+        Check(homes.All(b => string.Join(" ", Stand(b).Distinct()) == garrisons[(string)Get(b, "id")]), "and keep it");
+        foreach (object b in homes) if (Call(definition, "ColocatedPort", b) is object harbour) Check(string.Join(" ", Stand(harbour).Distinct()) == garrisons[(string)Get(b, "id")], "a harbour and its airfield have one garrison");
+        foreach (var g in garrisons.Take(40)) Check((Get(On(G("WorldBattalions"), null, "Army", host, side, g.Key), "Kind").ToString() == "garrison 2") == g.Value.Contains("test_ifv") || Call(definition, "ColocatedPort", homes.First(b => (string)Get(b, "id") == g.Key)) != null, "a column from " + g.Key + " is of its base's battalion");
+        armies.Remove(second);
+
         // On the road through a saved game: the same column, as far as it was.
         string from = side == "blue" ? "Gdynia" : "Baltiysk";
         object goal = Place("Gdansk Lech");

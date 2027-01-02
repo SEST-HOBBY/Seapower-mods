@@ -113,29 +113,6 @@ def page(title, who, task, form, tables):
             f"## Form of the answer\n\n```json\n{json.dumps(form, indent=1, ensure_ascii=False)}\n```\n\n{tables}\n")
 
 
-def ground(every):
-    forces = json.loads(FORCES.read_text(encoding="utf-8"))["nations"]
-    gaps = [(n, role, e["unit"], e["stands_for"]) for n, roles in sorted(forces.items())
-            for role in ROLES for e in roles.get(role, []) if e["basis"] != "in service"]
-    land = [r for r in every.values() if r["kind"] == "land" and use.current(r) and not r["invented"]]
-    form = {"package": "ground", "entries": [{
-        "nation": "Norway", "role": "garrisons", "now": "usa_spa_m109a2", "unit": "an id from table 2, or null",
-        "stands_for": "K9 Thunder", "basis": "in service | close relative | planned",
-        "source": "https://...", "words": "the words on that page", "note": ""}]}
-    return page("Work package G1: the right ground forces at each nation's bases", "GPT", f"""
-Each nation's bases in GCO are held by ground units in three roles: `garrisons` (artillery), `airDefence`
-and `troops` (tanks, carriers). Table 1 lists the {len(gaps)} places where today's unit is only a stand-in for
-what the nation really fields. Table 2 lists all {len(land)} land units the game has.
-
-For each row of table 1, find out whether table 2 holds something closer to the real thing: the same vehicle,
-the same family, or the same kind from the same maker. Give one entry per row, also where nothing fits
-(`"unit": null`). A unit already in place that is still the best choice is a good answer: repeat its id.
-""", form, "## Table 1: stand-ins today\n\n" + table(("nation", "role", "unit now", "stands for"), gaps)
-        + "\n\n## Table 2: every land unit there is\n\n"
-        + table(("id", "name", "nations it is registered to"),
-                [(r["unit"], r["name"], r["nations"]) for r in sorted(land, key=lambda r: r["unit"])]))
-
-
 def stations(every):
     data = gco()
     idle = [r for r in every.values() if r["kind"] in ("vessel", "aircraft") and use.current(r)
@@ -273,7 +250,9 @@ Do 40 rows to an answer.
                                                 [(r["unit"], r["name"], r["nations"], r["kind"]) for r in need]))
 
 
-PACKAGES = {"G1-GROUND-FORCES.md": ground, "G2-HOME-BASES.md": stations, **{f"G3-CAMPAIGN-{k.upper()}.md": (lambda every, k=k: missions(every, k)) for k in THEATRES},
+# G1, the ground forces, is done (2 January 2027: land-warfare/forces.json and
+# ground-war/data/battalions.json); `check` still reads an answer to it.
+PACKAGES = {"G2-HOME-BASES.md": stations, **{f"G3-CAMPAIGN-{k.upper()}.md": (lambda every, k=k: missions(every, k)) for k in THEATRES},
             "M1-SEA-TRAFFIC.md": sea, "M2-THEATRE-DOSSIERS.md": dossiers, "M3-PHOTOS.md": photos}
 
 

@@ -27,6 +27,30 @@
      "role": "artillery"
     }
    },
+   "garrison 2": {
+    "name": "US Army heavy battalion",
+    "vehicles": [
+     {
+      "unit": "usa_ifv_bradley",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 2,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "usa_m1064a3_705",
+     "role": "artillery"
+    }
+   },
    "landing": {
     "name": "US Marine battalion",
     "vehicles": [
@@ -83,12 +107,12 @@
     "name": "JGSDF battalion",
     "vehicles": [
      {
-      "unit": "jsdf_apc_type73",
+      "unit": "jp_type96_705",
       "count": 2,
       "role": "carrier"
      },
      {
-      "unit": "jsdf_mbt_type74",
+      "unit": "jp_type10_705",
       "count": 1,
       "role": "tank"
      },
@@ -99,7 +123,65 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "jp_type99_705",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "JGSDF rapid deployment battalion",
+    "vehicles": [
+     {
+      "unit": "jp_type25rec_705",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "jp_type96_705",
+      "count": 1,
+      "role": "carrier"
+     },
+     {
+      "unit": "jp_type16_705",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "jp_type99_705",
+     "role": "artillery"
+    }
+   },
+   "garrison 3": {
+    "name": "JGSDF armoured battalion",
+    "vehicles": [
+     {
+      "unit": "jp_type87_705",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "jsdf_apc_type73",
+      "count": 1,
+      "role": "carrier"
+     },
+     {
+      "unit": "jp_type90_705",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "brd_spaa_gepard1a2",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "jp_type99_705",
      "role": "artillery"
     }
    },
@@ -118,7 +200,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "usa_m1064a3_705",
      "role": "artillery"
     }
    }
@@ -144,7 +226,55 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "French light armoured battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_vab_ultima",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_arv_amx10",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
+   "garrison 3": {
+    "name": "French light infantry battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_serval",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_vbl_milan",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    },
@@ -168,7 +298,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -194,7 +324,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    },
@@ -213,7 +343,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    }
@@ -225,6 +355,35 @@
      {
       "unit": "uk_ifv_fv510",
       "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "uk_mbt_fv4030_4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "British Army reserve battalion",
+    "vehicles": [
+     {
+      "unit": "uk_ifv_fv510",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "uk_ifv_fv510ua",
+      "count": 1,
       "role": "fighting vehicle"
      },
      {
@@ -268,7 +427,7 @@
     "name": "Norwegian Army battalion",
     "vehicles": [
      {
-      "unit": "usa_ifv_bradley",
+      "unit": "swe_strf9040c",
       "count": 2,
       "role": "fighting vehicle"
      },
@@ -360,7 +519,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    }
@@ -370,7 +529,7 @@
     "name": "Netherlands Army battalion",
     "vehicles": [
      {
-      "unit": "usa_ifv_bradley",
+      "unit": "swe_strf9040c",
       "count": 2,
       "role": "fighting vehicle"
      },
@@ -386,7 +545,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    },
@@ -405,7 +564,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    }
@@ -426,6 +585,30 @@
      },
      {
       "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "de_pzh2000",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Hellenic Army island battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "adf_mbt_leopard1",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_9k331",
       "count": 1,
       "role": "air defence"
      }
@@ -460,6 +643,30 @@
      "unit": "kr_k9",
      "role": "artillery"
     }
+   },
+   "garrison 2": {
+    "name": "Polish Army reserve battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-1",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
    }
   },
   "Turkey": {
@@ -478,6 +685,30 @@
      },
      {
       "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Turkish Army mechanised battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m60",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "brd_spaa_gepard1a2",
       "count": 1,
       "role": "air defence"
      }
@@ -517,7 +748,7 @@
     "name": "Swedish Army battalion",
     "vehicles": [
      {
-      "unit": "usa_ifv_bradley",
+      "unit": "swe_strf9040c",
       "count": 2,
       "role": "fighting vehicle"
      },
@@ -527,13 +758,37 @@
       "role": "tank"
      },
      {
-      "unit": "usa_spaa_hmmwv_avenger",
+      "unit": "swe_lvkv90c",
       "count": 1,
       "role": "air defence"
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Swedish mechanised battalion",
+    "vehicles": [
+     {
+      "unit": "swe_strf9040b",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "swe_lvrb98",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -559,7 +814,31 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Belgian light battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_serval",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_afv_jaguar",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -569,9 +848,9 @@
     "name": "Danish Army battalion",
     "vehicles": [
      {
-      "unit": "usa_apc_m113",
+      "unit": "swe_strf9040c",
       "count": 2,
-      "role": "carrier"
+      "role": "fighting vehicle"
      },
      {
       "unit": "brd_mbt_leo2a4",
@@ -585,7 +864,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -638,6 +917,30 @@
     ],
     "support": {
      "unit": "kr_k9",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "ROK Army reserve battalion",
+    "vehicles": [
+     {
+      "unit": "skr_k200_705",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "skr_k1_705",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "skr_k136_705",
      "role": "artillery"
     }
    },
@@ -736,6 +1039,30 @@
      "role": "artillery"
     }
    },
+   "garrison 2": {
+    "name": "Royal Thai Army light armoured battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "rn_lt_scorpion",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
    "landing": {
     "name": "Royal Thai Marine battalion",
     "vehicles": [
@@ -807,6 +1134,59 @@
      "role": "artillery"
     }
    },
+   "garrison 2": {
+    "name": "ROC Army armoured battalion",
+    "vehicles": [
+     {
+      "unit": "roc_apc_cm32",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "roc_mbt_cm11",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "roc_sam_mim72",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "roc_spa_m110a2",
+     "role": "artillery"
+    }
+   },
+   "garrison 3": {
+    "name": "ROC Army outer islands battalion",
+    "vehicles": [
+     {
+      "unit": "roc_apc_m113",
+      "count": 1,
+      "role": "carrier"
+     },
+     {
+      "unit": "roc_mbt_m60a3",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "roc_apc_cm25",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "roc_car_tc1l_dyna",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "roc_mlrs_kf6",
+     "role": "artillery"
+    }
+   },
    "landing": {
     "name": "ROC Marine battalion",
     "vehicles": [
@@ -847,7 +1227,7 @@
       "role": "tank"
      },
      {
-      "unit": "usa_spaa_hmmwv_avenger",
+      "unit": "idf_aaa_machbet",
       "count": 1,
       "role": "air defence"
      }
@@ -905,7 +1285,31 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Qatari light armoured battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_vab_recon",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_arv_amx10",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    }
@@ -958,6 +1362,30 @@
     ],
     "support": {
      "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Saudi National Guard battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_vab_ultima",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_abrams",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -1036,6 +1464,30 @@
      "unit": "kr_k9",
      "role": "artillery"
     }
+   },
+   "garrison 2": {
+    "name": "Indian armoured battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72m1",
+      "count": 2,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4m4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
    }
   },
   "Egypt": {
@@ -1060,6 +1512,30 @@
     ],
     "support": {
      "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Egyptian mechanised battalion",
+    "vehicles": [
+     {
+      "unit": "usa_apc_m113",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "usa_mbt_m60",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_9k331",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
      "role": "artillery"
     }
    }
@@ -1138,6 +1614,30 @@
     ],
     "support": {
      "unit": "usa_spa_m109a2",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Royal Moroccan desert battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_vab_recon",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "fr_arv_amx10",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "usa_aaa_vulcan",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -1219,6 +1719,59 @@
      "role": "artillery"
     }
    },
+   "garrison 2": {
+    "name": "PLA combined arms battalion",
+    "vehicles": [
+     {
+      "unit": "pla_ifv_zbd-04a",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "pla_mbt_ztz-96",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "pla_hq-17a",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "pla_spa_plz-83",
+     "role": "artillery"
+    }
+   },
+   "garrison 3": {
+    "name": "PLA coastal defence battalion",
+    "vehicles": [
+     {
+      "unit": "pla_ifv_zbd-04a",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "pla_mbt_ztz-99a",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "pla_td_hj-10_zbd-04a",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "pla_spaa_pgz-04a",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "pla_spa_plz-83",
+     "role": "artillery"
+    }
+   },
    "landing": {
     "name": "PLA Navy Marine battalion",
     "vehicles": [
@@ -1260,6 +1813,59 @@
      },
      {
       "unit": "ru_spaa_mt-lb_sosna",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_2s19",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Russian motor rifle battalion with Tor",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR70",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_9k332",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_2s43",
+     "role": "artillery"
+    }
+   },
+   "garrison 3": {
+    "name": "Russian coastal troops battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 1,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_td_9p149",
+      "count": 1,
+      "role": "anti-tank"
+     },
+     {
+      "unit": "wp_spaa_sa-19a",
       "count": 1,
       "role": "air defence"
      }
@@ -1318,6 +1924,30 @@
      "unit": "wp_mlrs_bm-21",
      "role": "artillery"
     }
+   },
+   "garrison 2": {
+    "name": "Iranian armoured battalion",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "rn_mbt_chieftain",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_9k331",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_d-20",
+     "role": "artillery"
+    }
    }
   },
   "North_Korea": {
@@ -1342,6 +1972,30 @@
     ],
     "support": {
      "unit": "wp_mlrs_bm-21",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "KPA motorised battalion",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR60PB",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_mbt_t-55",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_aaa_ural_zu-23",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_d-20",
      "role": "artillery"
     }
    },
@@ -1395,6 +2049,30 @@
      "role": "artillery"
     }
    },
+   "garrison 2": {
+    "name": "Vietnamese motorised battalion",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR60PB",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_mbt_t-55",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_d-20",
+     "role": "artillery"
+    }
+   },
    "landing": {
     "name": "Vietnamese naval infantry battalion",
     "vehicles": [
@@ -1441,7 +2119,31 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "fr_spc_caesar",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Indonesian light battalion",
+    "vehicles": [
+     {
+      "unit": "fr_apc_vab_recon",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "rn_lt_scorpion",
+      "count": 1,
+      "role": "light tank"
+     },
+     {
+      "unit": "ei_aaa_sidam_mistral",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    },
@@ -1520,6 +2222,30 @@
      "unit": "wp_spa_2s3",
      "role": "artillery"
     }
+   },
+   "garrison 2": {
+    "name": "Algerian mechanised battalion",
+    "vehicles": [
+     {
+      "unit": "wp_apc_BTR60PB",
+      "count": 2,
+      "role": "carrier"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_spaa_zsu-23-4m4",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_spa_2s3",
+     "role": "artillery"
+    }
    }
   },
   "South_Africa": {
@@ -1572,6 +2298,30 @@
      "unit": "kr_k9",
      "role": "artillery"
     }
+   },
+   "garrison 2": {
+    "name": "Finnish armoured battalion",
+    "vehicles": [
+     {
+      "unit": "swe_strf9040c",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "brd_mbt_leo2a4",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "fin_ito2005",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "kr_k9",
+     "role": "artillery"
+    }
    }
   },
   "Estonia": {
@@ -1579,7 +2329,7 @@
     "name": "Estonian Army battalion",
     "vehicles": [
      {
-      "unit": "usa_ifv_bradley",
+      "unit": "swe_strf9040c",
       "count": 3,
       "role": "fighting vehicle"
      },
@@ -1591,6 +2341,25 @@
     ],
     "support": {
      "unit": "kr_k9",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Estonian reserve battalion",
+    "vehicles": [
+     {
+      "unit": "swe_strf9040c",
+      "count": 3,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "usa_spaa_hmmwv_avenger",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "fr_spc_caesar",
      "role": "artillery"
     }
    }
@@ -1632,7 +2401,7 @@
      }
     ],
     "support": {
-     "unit": "usa_spa_m109a2",
+     "unit": "de_pzh2000",
      "role": "artillery"
     }
    }
@@ -1653,6 +2422,30 @@
      },
      {
       "unit": "wp_sa-13_launcher",
+      "count": 1,
+      "role": "air defence"
+     }
+    ],
+    "support": {
+     "unit": "wp_spa_2s3",
+     "role": "artillery"
+    }
+   },
+   "garrison 2": {
+    "name": "Belarusian battalion with Tor",
+    "vehicles": [
+     {
+      "unit": "wp_ifv_bmp-2",
+      "count": 2,
+      "role": "fighting vehicle"
+     },
+     {
+      "unit": "wp_mbt_t-72b-1989",
+      "count": 1,
+      "role": "tank"
+     },
+     {
+      "unit": "wp_9k332",
       "count": 1,
       "role": "air defence"
      }
@@ -1707,6 +2500,13 @@
     "page": "BGM-71 TOW",
     "find": "Marine",
     "checked": "2027-01-01"
+   },
+   "usa_m1064a3_705": {
+    "stands_for": "M1064A3 mortar carrier",
+    "basis": "in service",
+    "page": "M113 armored personnel carrier",
+    "find": "M1064",
+    "checked": "2027-01-02"
    }
   },
   "Australia": {
@@ -1730,10 +2530,6 @@
     "find": "Oerlikon",
     "checked": "2027-01-01"
    },
-   "usa_spa_m109a2": {
-    "stands_for": "Type 99 155 mm howitzer",
-    "basis": "stand-in"
-   },
    "usa_apc_aav7": {
     "stands_for": "AAV7A1 RAM/RS",
     "basis": "in service",
@@ -1743,6 +2539,66 @@
    },
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "Type 93 (missiles on a light truck)",
+    "basis": "stand-in"
+   },
+   "jsdf_apc_type73": {
+    "stands_for": "Type 73 armoured personnel carrier",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "Type 73 armored personnel carrier",
+    "checked": "2027-01-02"
+   },
+   "jp_type96_705": {
+    "stands_for": "Type 96 armoured personnel carrier",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "Type 96 armored personnel carrier",
+    "checked": "2027-01-02"
+   },
+   "jp_type10_705": {
+    "stands_for": "Type 10",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "[[Type 10]]",
+    "checked": "2027-01-02"
+   },
+   "jp_type90_705": {
+    "stands_for": "Type 90",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "[[Type 90 tank|Type 90]]",
+    "checked": "2027-01-02"
+   },
+   "jp_type16_705": {
+    "stands_for": "Type 16 MCV",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "Type 16 MCV",
+    "checked": "2027-01-02"
+   },
+   "jp_type99_705": {
+    "stands_for": "Type 99 155 mm howitzer",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "Type 99 155 mm Self-propelled Howitzer",
+    "checked": "2027-01-02"
+   },
+   "jp_type25rec_705": {
+    "stands_for": "Type 25 reconnaissance vehicle (first 24 on order)",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "Type 25 RCV",
+    "checked": "2027-01-02"
+   },
+   "jp_type87_705": {
+    "stands_for": "Type 87 reconnaissance vehicle",
+    "basis": "in service",
+    "page": "List of equipment of the Japan Ground Self-Defense Force",
+    "find": "[[Type 87 RCV]]",
+    "checked": "2027-01-02"
+   },
+   "usa_m1064a3_705": {
+    "stands_for": "Type 96 120 mm mortar carrier",
     "basis": "stand-in"
    }
   },
@@ -1765,10 +2621,6 @@
     "stands_for": "Mistral (here on an Italian vehicle; France has it on the Serval)",
     "basis": "stand-in"
    },
-   "usa_spa_m109a2": {
-    "stands_for": "CAESAR",
-    "basis": "stand-in"
-   },
    "fr_apc_griffon": {
     "stands_for": "Griffon",
     "basis": "in service",
@@ -1782,19 +2634,57 @@
     "page": "EBRC Jaguar",
     "find": "French Army",
     "checked": "2027-01-01"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR",
+    "basis": "in service",
+    "page": "List of equipment of the French Army",
+    "find": "CAESAR self-propelled howitzer",
+    "checked": "2027-01-02"
+   },
+   "fr_apc_vab_ultima": {
+    "stands_for": "VAB Ultima",
+    "basis": "in service",
+    "page": "List of equipment of the French Army",
+    "find": "VAB VTT",
+    "checked": "2027-01-02"
+   },
+   "fr_arv_amx10": {
+    "stands_for": "AMX-10 RC",
+    "basis": "in service",
+    "page": "List of equipment of the French Army",
+    "find": "AMX-10",
+    "checked": "2027-01-02"
+   },
+   "fr_apc_serval": {
+    "stands_for": "Serval",
+    "basis": "in service",
+    "page": "List of equipment of the French Army",
+    "find": "VBMR-L Serval",
+    "checked": "2027-01-02"
+   },
+   "fr_vbl_milan": {
+    "stands_for": "VBL with an anti-tank missile",
+    "basis": "in service",
+    "page": "List of equipment of the French Army",
+    "find": "Véhicule Blindé Léger",
+    "checked": "2027-01-02"
    }
   },
   "Italy": {
-   "usa_spa_m109a2": {
-    "stands_for": "PzH 2000",
-    "basis": "stand-in"
-   },
    "usa_apc_aav7": {
     "stands_for": "AAV7",
     "basis": "in service",
     "page": "San Marco Marine Brigade",
     "find": "AAV7",
     "checked": "2027-01-01"
+   },
+   "de_pzh2000": {
+    "stands_for": "PzH 2000",
+    "basis": "in service",
+    "page": "List of equipment of the Italian Army",
+    "find": "PzH 2000",
+    "checked": "2027-01-02"
    }
   },
   "UK": {
@@ -1817,12 +2707,23 @@
     "basis": "stand-in"
    },
    "usa_spa_m109a2": {
-    "stands_for": "Archer",
+    "stands_for": "L118 light gun and older 155 mm guns",
     "basis": "stand-in"
    },
    "usa_apc_m113": {
     "stands_for": "Viking (BvS 10)",
     "basis": "stand-in"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "Archer (a wheeled 155 mm gun, as here)",
+    "basis": "stand-in"
+   },
+   "uk_ifv_fv510ua": {
+    "stands_for": "Warrior with added armour",
+    "basis": "in service",
+    "page": "List of equipment of the British Army",
+    "find": "Warrior tracked armoured vehicle",
+    "checked": "2027-01-02"
    }
   },
   "Norway": {
@@ -1836,6 +2737,13 @@
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "NOMADS with IRIS-T",
     "basis": "stand-in"
+   },
+   "swe_strf9040c": {
+    "stands_for": "CV9030N",
+    "basis": "closest type",
+    "page": "List of equipment of the Norwegian Army",
+    "find": "Combat Vehicle 90",
+    "checked": "2027-01-02"
    }
   },
   "Spain": {
@@ -1867,12 +2775,47 @@
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "Stinger on a light vehicle",
     "basis": "stand-in"
+   },
+   "swe_strf9040c": {
+    "stands_for": "CV9035NL",
+    "basis": "closest type",
+    "page": "List of equipment of the Royal Netherlands Army",
+    "find": "CV9035NL",
+    "checked": "2027-01-02"
+   },
+   "de_pzh2000": {
+    "stands_for": "PzH 2000NL",
+    "basis": "in service",
+    "page": "List of equipment of the Royal Netherlands Army",
+    "find": "PzH 2000",
+    "checked": "2027-01-02"
    }
   },
   "Greece": {
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "Stinger on a light vehicle",
     "basis": "stand-in"
+   },
+   "de_pzh2000": {
+    "stands_for": "PzH 2000GR",
+    "basis": "in service",
+    "page": "List of equipment of the Hellenic Army",
+    "find": "PzH 2000GR",
+    "checked": "2027-01-02"
+   },
+   "adf_mbt_leopard1": {
+    "stands_for": "Leopard 1A5",
+    "basis": "in service",
+    "page": "List of equipment of the Hellenic Army",
+    "find": "Leopard 1",
+    "checked": "2027-01-02"
+   },
+   "wp_9k331": {
+    "stands_for": "Tor-M1",
+    "basis": "in service",
+    "page": "List of equipment of the Hellenic Army",
+    "find": "Tor-M1",
+    "checked": "2027-01-02"
    }
   },
   "Poland": {
@@ -1886,6 +2829,20 @@
     "page": "K9 Thunder",
     "find": "Poland",
     "checked": "2027-01-01"
+   },
+   "usa_mbt_abrams": {
+    "stands_for": "M1A2 SEPv3 Abrams",
+    "basis": "closest type",
+    "page": "List of equipment of the Polish Land Forces",
+    "find": "Abrams",
+    "checked": "2027-01-02"
+   },
+   "wp_spaa_zsu-23-4": {
+    "stands_for": "ZSU-23-4MP Biała",
+    "basis": "in service",
+    "page": "List of equipment of the Polish Land Forces",
+    "find": "ZSU-23-4 Shilka",
+    "checked": "2027-01-02"
    }
   },
   "Turkey": {
@@ -1903,11 +2860,43 @@
    "usa_apc_aav7": {
     "stands_for": "FNSS ZAHA",
     "basis": "stand-in"
+   },
+   "brd_spaa_gepard1a2": {
+    "stands_for": "Korkut (twin 35 mm guns)",
+    "basis": "stand-in"
    }
   },
   "Sweden": {
-   "usa_spaa_hmmwv_avenger": {
-    "stands_for": "RBS 98 (IRIS-T)",
+   "swe_strf9040c": {
+    "stands_for": "Strf 9040C",
+    "basis": "in service",
+    "page": "Combat Vehicle 90",
+    "find": "9040C",
+    "checked": "2027-01-02"
+   },
+   "swe_strf9040b": {
+    "stands_for": "Strf 9040B",
+    "basis": "in service",
+    "page": "Combat Vehicle 90",
+    "find": "9040B",
+    "checked": "2027-01-02"
+   },
+   "swe_lvkv90c": {
+    "stands_for": "Lvkv 90C",
+    "basis": "in service",
+    "page": "Combat Vehicle 90",
+    "find": "Lvkv",
+    "checked": "2027-01-02"
+   },
+   "swe_lvrb98": {
+    "stands_for": "RBS 98 (IRIS-T SLS)",
+    "basis": "in service",
+    "page": "IRIS-T",
+    "find": "IRIS-T SLS variant used in ground-based",
+    "checked": "2027-01-02"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "Archer (a wheeled 155 mm gun, as here)",
     "basis": "stand-in"
    }
   },
@@ -1922,11 +2911,36 @@
    "ei_aaa_sidam_mistral": {
     "stands_for": "Mistral (here on an Italian vehicle)",
     "basis": "stand-in"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR NG",
+    "basis": "in service",
+    "page": "List of equipment of the Belgian Land Component",
+    "find": "CAESAR NG",
+    "checked": "2027-01-02"
+   },
+   "fr_apc_serval": {
+    "stands_for": "Serval",
+    "basis": "in service",
+    "page": "List of equipment of the Belgian Land Component",
+    "find": "Serval",
+    "checked": "2027-01-02"
    }
   },
   "Denmark": {
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "Skyranger 30",
+    "basis": "stand-in"
+   },
+   "swe_strf9040c": {
+    "stands_for": "CV9035DK",
+    "basis": "closest type",
+    "page": "List of equipment of the Royal Danish Army",
+    "find": "CV9035DK",
+    "checked": "2027-01-02"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "ATMOS (a wheeled 155 mm gun, as here)",
     "basis": "stand-in"
    }
   },
@@ -1957,6 +2971,13 @@
     "page": "Republic of Korea Marine Corps",
     "find": "K1 Main Battle Tank",
     "checked": "2027-01-01"
+   },
+   "skr_k136_705": {
+    "stands_for": "K136 Kooryong",
+    "basis": "in service",
+    "page": "List of equipment of the Republic of Korea Army",
+    "find": "K136 Kooryong",
+    "checked": "2027-01-02"
    }
   },
   "Philippines": {
@@ -1997,6 +3018,20 @@
     "page": "Royal Thai Marine Corps",
     "find": "TOW",
     "checked": "2027-01-01"
+   },
+   "rn_lt_scorpion": {
+    "stands_for": "FV101 Scorpion",
+    "basis": "in service",
+    "page": "List of equipment of the Royal Thai Army",
+    "find": "FV101 Scorpion",
+    "checked": "2027-01-02"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR",
+    "basis": "in service",
+    "page": "List of equipment of the Royal Thai Army",
+    "find": "CAESAR self-propelled howitzer",
+    "checked": "2027-01-02"
    }
   },
   "NewZealand": {
@@ -2062,12 +3097,68 @@
     "page": "BGM-71 TOW",
     "find": "Taiwan",
     "checked": "2027-01-01"
+   },
+   "roc_apc_cm32": {
+    "stands_for": "CM-32",
+    "basis": "in service",
+    "page": "CM-32",
+    "find": "CM-32",
+    "checked": "2027-01-02"
+   },
+   "roc_mbt_cm11": {
+    "stands_for": "CM-11",
+    "basis": "in service",
+    "page": "List of equipment of the Republic of China Army",
+    "find": "CM11 Brave Tiger",
+    "checked": "2027-01-02"
+   },
+   "roc_sam_mim72": {
+    "stands_for": "Chaparral",
+    "basis": "in service",
+    "page": "MIM-72 Chaparral",
+    "find": "Taiwan",
+    "checked": "2027-01-02"
+   },
+   "roc_spa_m110a2": {
+    "stands_for": "M110A2",
+    "basis": "in service",
+    "page": "List of equipment of the Republic of China Army",
+    "find": "M110A2",
+    "checked": "2027-01-02"
+   },
+   "roc_apc_m113": {
+    "stands_for": "M113",
+    "basis": "in service",
+    "page": "List of equipment of the Republic of China Army",
+    "find": "M113",
+    "checked": "2027-01-02"
+   },
+   "roc_apc_cm25": {
+    "stands_for": "CM-25 with TOW",
+    "basis": "in service",
+    "page": "List of equipment of the Republic of China Army",
+    "find": "CM25 TOW launcher",
+    "checked": "2027-01-02"
+   },
+   "roc_car_tc1l_dyna": {
+    "stands_for": "Antelope (Sky Sword TC-1), here on a light lorry",
+    "basis": "closest type",
+    "page": "List of equipment of the Republic of China Army",
+    "find": "Antelope",
+    "checked": "2027-01-02"
+   },
+   "roc_mlrs_kf6": {
+    "stands_for": "Kung Feng VI rockets (the Thunderbolt-2000 has followed them)",
+    "basis": "stand-in"
    }
   },
   "Israel": {
-   "usa_spaa_hmmwv_avenger": {
-    "stands_for": "Short-range air defence",
-    "basis": "stand-in"
+   "idf_aaa_machbet": {
+    "stands_for": "Machbet",
+    "basis": "in service",
+    "page": "List of equipment of the Israel Defense Forces",
+    "find": "Machbet",
+    "checked": "2027-01-02"
    }
   },
   "UAE": {
@@ -2090,6 +3181,27 @@
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "Short-range air defence",
     "basis": "stand-in"
+   },
+   "de_pzh2000": {
+    "stands_for": "PzH 2000",
+    "basis": "in service",
+    "page": "Qatari Emiri Land Force",
+    "find": "PzH 2000",
+    "checked": "2027-01-02"
+   },
+   "fr_apc_vab_recon": {
+    "stands_for": "VAB",
+    "basis": "in service",
+    "page": "Qatari Emiri Land Force",
+    "find": "Véhicule de l'Avant Blindé",
+    "checked": "2027-01-02"
+   },
+   "fr_arv_amx10": {
+    "stands_for": "AMX-10 RC",
+    "basis": "in service",
+    "page": "AMX-10 RC",
+    "find": "Qatar",
+    "checked": "2027-01-02"
    }
   },
   "Kuwait": {
@@ -2129,6 +3241,13 @@
     "page": "K9 Thunder",
     "find": "Vajra",
     "checked": "2027-01-01"
+   },
+   "wp_spaa_zsu-23-4m4": {
+    "stands_for": "ZSU-23-4M, modernised",
+    "basis": "in service",
+    "page": "List of equipment of the Indian Army",
+    "find": "Shilka",
+    "checked": "2027-01-02"
    }
   },
   "Egypt": {
@@ -2138,6 +3257,20 @@
     "page": "AN/TWQ-1 Avenger",
     "find": "Egypt",
     "checked": "2027-01-01"
+   },
+   "wp_9k331": {
+    "stands_for": "Tor-M1",
+    "basis": "in service",
+    "page": "List of equipment of the Egyptian Army",
+    "find": "Tor missile system",
+    "checked": "2027-01-02"
+   },
+   "kr_k9": {
+    "stands_for": "K9A1EGY",
+    "basis": "in service",
+    "page": "K9 Thunder",
+    "find": "K9A1EGY",
+    "checked": "2027-01-02"
    }
   },
   "Chile": {
@@ -2180,6 +3313,27 @@
     "page": "M109 howitzer",
     "find": "Morocco",
     "checked": "2027-01-01"
+   },
+   "fr_apc_vab_recon": {
+    "stands_for": "VAB",
+    "basis": "in service",
+    "page": "List of equipment of the Royal Moroccan Army",
+    "find": "VAB VCI",
+    "checked": "2027-01-02"
+   },
+   "fr_arv_amx10": {
+    "stands_for": "AMX-10 RC",
+    "basis": "in service",
+    "page": "List of equipment of the Royal Moroccan Army",
+    "find": "AMX-10 RC",
+    "checked": "2027-01-02"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR",
+    "basis": "in service",
+    "page": "List of equipment of the Royal Moroccan Army",
+    "find": "Caesar",
+    "checked": "2027-01-02"
    }
   },
   "Nigeria": {
@@ -2237,6 +3391,34 @@
     "page": "People's Liberation Army Navy Marine Corps",
     "find": "ZTL-11",
     "checked": "2027-01-01"
+   },
+   "pla_mbt_ztz-96": {
+    "stands_for": "Type 96",
+    "basis": "in service",
+    "page": "List of equipment of the People's Liberation Army Ground Force",
+    "find": "Type 96",
+    "checked": "2027-01-02"
+   },
+   "pla_hq-17a": {
+    "stands_for": "HQ-17A",
+    "basis": "in service",
+    "page": "List of equipment of the People's Liberation Army Ground Force",
+    "find": "HQ-17/A",
+    "checked": "2027-01-02"
+   },
+   "pla_td_hj-10_zbd-04a": {
+    "stands_for": "AFT-10 on the ZBD-04A",
+    "basis": "in service",
+    "page": "List of equipment of the People's Liberation Army Ground Force",
+    "find": "AFT-10 Carrier",
+    "checked": "2027-01-02"
+   },
+   "pla_spaa_pgz-04a": {
+    "stands_for": "PGZ-04A",
+    "basis": "in service",
+    "page": "List of equipment of the People's Liberation Army Ground Force",
+    "find": "PGZ-04",
+    "checked": "2027-01-02"
    }
   },
   "Russia": {
@@ -2246,6 +3428,41 @@
     "page": "Russian Naval Infantry",
     "find": "BTR-82A",
     "checked": "2027-01-01"
+   },
+   "wp_2s19": {
+    "stands_for": "2S19 Msta-S",
+    "basis": "in service",
+    "page": "List of equipment of the Russian Ground Forces",
+    "find": "2S19 Msta",
+    "checked": "2027-01-02"
+   },
+   "wp_2s43": {
+    "stands_for": "2S43 Malva",
+    "basis": "in service",
+    "page": "List of equipment of the Russian Ground Forces",
+    "find": "2S43 Malva",
+    "checked": "2027-01-02"
+   },
+   "wp_9k332": {
+    "stands_for": "Tor-M2",
+    "basis": "in service",
+    "page": "Tor missile system",
+    "find": "Tor-M2",
+    "checked": "2027-01-02"
+   },
+   "wp_td_9p149": {
+    "stands_for": "9P149 Shturm-S",
+    "basis": "in service",
+    "page": "List of equipment of the Russian Ground Forces",
+    "find": "9P149 Shturm-S",
+    "checked": "2027-01-02"
+   },
+   "wp_spaa_sa-19a": {
+    "stands_for": "Tunguska-M1",
+    "basis": "in service",
+    "page": "List of equipment of the Russian Ground Forces",
+    "find": "Tunguska",
+    "checked": "2027-01-02"
    }
   },
   "North_Korea": {
@@ -2255,6 +3472,17 @@
     "page": "PT-76",
     "find": "North Korean Type 82",
     "checked": "2027-01-01"
+   },
+   "wp_apc_BTR60PB": {
+    "stands_for": "BTR-60PB",
+    "basis": "in service",
+    "page": "List of equipment of the Korean People's Army Ground Force",
+    "find": "BTR-60PB",
+    "checked": "2027-01-02"
+   },
+   "wp_d-20": {
+    "stands_for": "D-20 and the towed 152 mm guns like it",
+    "basis": "stand-in"
    }
   },
   "Vietnam": {
@@ -2271,6 +3499,13 @@
     "page": "PT-76",
     "find": "Vietnam",
     "checked": "2027-01-01"
+   },
+   "wp_d-20": {
+    "stands_for": "D-20; Vietnam also carries it on a lorry as the PTH-152",
+    "basis": "in service",
+    "page": "152 mm towed gun-howitzer M1955 (D-20)",
+    "find": "PTH-152 is a self-propelled version of D-20",
+    "checked": "2027-01-02"
    }
   },
   "Indonesia": {
@@ -2302,6 +3537,27 @@
     "page": "RM-70 multiple rocket launcher",
     "find": "Indonesia",
     "checked": "2027-01-01"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR",
+    "basis": "in service",
+    "page": "List of equipment of the Indonesian Army",
+    "find": "Nexter CAESAR",
+    "checked": "2027-01-02"
+   },
+   "fr_apc_vab_recon": {
+    "stands_for": "VAB",
+    "basis": "in service",
+    "page": "List of equipment of the Indonesian Army",
+    "find": "Véhicule de l'Avant Blindé",
+    "checked": "2027-01-02"
+   },
+   "rn_lt_scorpion": {
+    "stands_for": "FV101 Scorpion 90",
+    "basis": "in service",
+    "page": "List of equipment of the Indonesian Army",
+    "find": "Scorpion",
+    "checked": "2027-01-02"
    }
   },
   "Algeria": {
@@ -2332,6 +3588,20 @@
     "page": "2S3 Akatsiya",
     "find": "{{ALG}}",
     "checked": "2027-01-01"
+   },
+   "wp_apc_BTR60PB": {
+    "stands_for": "BTR-60",
+    "basis": "in service",
+    "page": "List of equipment of the Algerian People's National Army",
+    "find": "BTR-60",
+    "checked": "2027-01-02"
+   },
+   "wp_spaa_zsu-23-4m4": {
+    "stands_for": "ZSU-23-4",
+    "basis": "in service",
+    "page": "List of equipment of the Algerian People's National Army",
+    "find": "ZSU-23-4 Shilka",
+    "checked": "2027-01-02"
    }
   },
   "South_Africa": {
@@ -2386,13 +3656,23 @@
     "page": "K9 Thunder",
     "find": "Finland",
     "checked": "2027-01-01"
+   },
+   "swe_strf9040c": {
+    "stands_for": "CV9030 FIN",
+    "basis": "closest type",
+    "page": "List of equipment of the Finnish Army",
+    "find": "CV9030 FIN",
+    "checked": "2027-01-02"
+   },
+   "fin_ito2005": {
+    "stands_for": "ITO 05 (ASRAD-R)",
+    "basis": "in service",
+    "page": "List of equipment of the Finnish Army",
+    "find": "ITO 05",
+    "checked": "2027-01-02"
    }
   },
   "Estonia": {
-   "usa_ifv_bradley": {
-    "stands_for": "CV90",
-    "basis": "stand-in"
-   },
    "usa_spaa_hmmwv_avenger": {
     "stands_for": "Mistral and Piorun on light vehicles",
     "basis": "stand-in"
@@ -2403,6 +3683,20 @@
     "page": "K9 Thunder",
     "find": "Estonia",
     "checked": "2027-01-01"
+   },
+   "swe_strf9040c": {
+    "stands_for": "CV9035EE",
+    "basis": "closest type",
+    "page": "Combat Vehicle 90",
+    "find": "CV9035EE",
+    "checked": "2027-01-02"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR Mk1",
+    "basis": "in service",
+    "page": "Estonian Land Forces",
+    "find": "CAESAR Mk.1",
+    "checked": "2027-01-02"
    }
   },
   "Latvia": {
@@ -2437,9 +3731,12 @@
     "find": "{{LTU}}",
     "checked": "2027-01-01"
    },
-   "usa_spa_m109a2": {
+   "de_pzh2000": {
     "stands_for": "PzH 2000",
-    "basis": "stand-in"
+    "basis": "in service",
+    "page": "Lithuanian Land Force",
+    "find": "Panzerhaubitze 2000",
+    "checked": "2027-01-02"
    }
   },
   "Belarus": {
@@ -2470,6 +3767,61 @@
     "page": "2S3 Akatsiya",
     "find": "{{BLR}}",
     "checked": "2027-01-01"
+   },
+   "wp_9k332": {
+    "stands_for": "Tor-M2K",
+    "basis": "in service",
+    "page": "List of equipment of the Armed Forces of Belarus",
+    "find": "Tor-M2K",
+    "checked": "2027-01-02"
+   }
+  },
+  "Germany": {
+   "de_pzh2000": {
+    "stands_for": "PzH 2000",
+    "basis": "in service",
+    "page": "List of modern equipment of the German Army",
+    "find": "PzH 2000",
+    "checked": "2027-01-02"
+   }
+  },
+  "Saudi": {
+   "fr_apc_vab_ultima": {
+    "stands_for": "VAB Mk3; for the National Guard it stands for the LAV",
+    "basis": "in service",
+    "page": "List of equipment of the Saudi Arabian Army",
+    "find": "VAB Mk3",
+    "checked": "2027-01-02"
+   },
+   "fr_spc_caesar": {
+    "stands_for": "CAESAR",
+    "basis": "in service",
+    "page": "Saudi Arabian National Guard",
+    "find": "CAESAR self-propelled howitzer",
+    "checked": "2027-01-02"
+   }
+  },
+  "Iran": {
+   "rn_mbt_chieftain": {
+    "stands_for": "Chieftain Mk 3 and Mk 5",
+    "basis": "in service",
+    "page": "Islamic Republic of Iran Ground Forces",
+    "find": "Chieftain",
+    "checked": "2027-01-02"
+   },
+   "wp_9k331": {
+    "stands_for": "Tor-M1",
+    "basis": "in service",
+    "page": "Tor missile system",
+    "find": "Iran",
+    "checked": "2027-01-02"
+   },
+   "wp_d-20": {
+    "stands_for": "D-20",
+    "basis": "in service",
+    "page": "152 mm towed gun-howitzer M1955 (D-20)",
+    "find": "An Iranian D20",
+    "checked": "2027-01-02"
    }
   }
  }
