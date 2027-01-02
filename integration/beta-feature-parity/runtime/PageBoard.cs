@@ -128,7 +128,13 @@ internal sealed class PageBoard
                     var one = Lit(c.Names[i], i == c.Now, () => c.Pick(n));
                     // A control that is off shows no tip of its own: what holds it says why in the last line.
                     var hold = new Border { Background = clear, Child = one };
-                    if (!c.May(i)) { one.IsEnabled = false; string why = c.Off[i]; hold.MouseEnter += (s, e) => ToolUi.Set(status, why); hold.MouseLeave += (s, e) => ToolUi.Set(status, Resting); }
+                    if (!c.May(i))
+                    {
+                        // The game's colour for a button that is off cannot be read on this page.
+                        one.IsEnabled = false; one.Content = new TextBlock { Text = c.Names[i], FontSize = one.FontSize, Foreground = normal };
+                        string why = c.Off[i];
+                        hold.MouseEnter += (s, e) => ToolUi.Set(status, why); hold.MouseLeave += (s, e) => ToolUi.Set(status, Resting);
+                    }
                     control.Children.Add(hold);
                 }
             else if (!string.IsNullOrEmpty(c.Value))

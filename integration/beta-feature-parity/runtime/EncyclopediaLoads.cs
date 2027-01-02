@@ -452,7 +452,9 @@ internal static class EncyclopediaLoads
 
         private void Position()
         {
-            Camera camera = CameraManager.Main;
+            // With the 3D view on another monitor there is no place for the numbers:
+            // this layer lies over the map. The rows do the same work.
+            Camera camera = Globals._mainGameViewModel?.WorldViewDetached == true ? null : CameraManager.Main;
             var covered = Covered();
             foreach (var marker in markers)
             {
@@ -467,14 +469,19 @@ internal static class EncyclopediaLoads
             }
         }
 
+        private static DependencyObject Top(DependencyObject of)
+        {
+            for (DependencyObject p = of; p != null; p = VisualTreeHelper.GetParent(p)) of = p;
+            return of;
+        }
+
         // No marker on top of the builder's panel or the Encyclopedia's window.
         private List<Rect> Covered()
         {
             var found = new List<Rect>();
-            DependencyObject top = view;
             FrameworkElement window = view;
-            for (DependencyObject p = view; p != null; p = VisualTreeHelper.GetParent(p)) { top = p; if (p is SeapowerUI.Window w) window = w; if (p is MainGameView) break; }
-            foreach (var e in top is MainGameView ? new[] { over, window } : new[] { over })
+            for (DependencyObject p = view; p != null; p = VisualTreeHelper.GetParent(p)) if (p is SeapowerUI.Window w) window = w;
+            foreach (var e in ReferenceEquals(Top(view), Top(layer)) ? new[] { over, window } : new[] { over })
             {
                 if (e == null || e.ActualWidth <= 0f) continue;
                 Point a = layer.PointFromScreen(e.PointToScreen(new Point(0f, 0f))), b = layer.PointFromScreen(e.PointToScreen(new Point(e.ActualWidth, e.ActualHeight)));
