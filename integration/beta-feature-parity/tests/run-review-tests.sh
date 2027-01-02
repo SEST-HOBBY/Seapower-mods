@@ -175,6 +175,7 @@ t StealthStrikesTests "$here/StealthStrikesTests.cs"
 t MedalTests "$here/MedalTests.cs"
 t WorldPressTests "$here/WorldPressTests.cs"
 t FlightStoresTests "$here/FlightStoresTests.cs" "$beta/runtime/FlightStoresRules.cs"
+t EncyclopediaLoadsTests "$here/EncyclopediaLoadsTests.cs" "$beta/runtime/EncyclopediaLoadsRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t LoadoutFlexTests "$here/LoadoutFlexTests.cs" "$beta/runtime/LauncherShareRules.cs" "$beta/runtime/SavedLoadoutsRules.cs" "$beta/runtime/OwnAirLoadsRules.cs"
 t WorldMovesOnTests "$here/WorldMovesOnTests.cs"
 t BattleSalvosTests "$here/BattleSalvosTests.cs" "$beta/runtime/BattleSalvoRules.cs"
@@ -382,6 +383,7 @@ run gco-newspapers mono "$out/WorldPressTests.exe" "$flat" "$out/SEST.RuntimeFix
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json" "$root/mods-source/3813157776"
 run flight-stores mono "$out/FlightStoresTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$root/mods-source" "$flat/Seapower-Scripts.dll" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run encyclopedia-loads mono "$out/EncyclopediaLoadsTests.exe" "$root"/integration/dist/SEST_Integration/aircraft/{usn,raaf}_fa-18f.ini "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run loadout-flex mono "$out/LoadoutFlexTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" "$root/mods-source"
 run world-moves-on mono "$out/WorldMovesOnTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$ws/3813157776/DynamicCampaignMod.dll" \
     "$gco/dynamic_campaigns/sest-world-regions-2028/campaign.json"
