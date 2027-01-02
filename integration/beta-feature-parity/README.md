@@ -1319,7 +1319,11 @@ finds ships.
 - **The coming passes** (the owner, 1 Jan 2027: "passes should be shown on the map"): the
   strips the next three enemy looks and our next one will see, with the time over the
   chosen group. The next of each side is filled, the later ones are outlines. They are
-  the looks of the panel, so of `day.Passes`.
+  the looks of the panel, so of `day.Passes`. They are worked out for where the group is
+  when each pass ends, along its planned route at its present speed on the map (DCM moves
+  ships at three times their own speed), with stops and the wait in port (`SpaceRoute`).
+  A small ring shows that place when it is 20 nm or more away. New orders, or a stop that
+  takes longer than an hour, change the list.
 - **Ships** ("the ship should show for some satellites"): blue brackets round a group
   whose last report is a satellite's (contact source, place, time and count as they
   stand), with the ships for a camera or radar and only "radiates" for a listener. Red

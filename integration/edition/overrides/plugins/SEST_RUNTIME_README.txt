@@ -14,7 +14,7 @@ with its own load. Divisions sail in roll-on ships, vehicle carriers and ferries
 (WorldTransports=0). Smaller landing ships are for sale earlier, and a captain may ask for them
 in the Shipyard (WorldLift=0). Running campaigns get both when you load them.
 Global Command Operations, satellites: they fly as orbits round the globe instead of flat
-lines, with the times they pass over your group and the ships they found. The switch
+lines, with the times they pass over your group along its route and the ships they found. The switch
 "Satellite passes" on the map shows or hides them (SpaceView=0 brings back the flat lines).
 China has 24 radar and 24 camera satellites instead of 12 (SpaceChinaLooks=12 takes it back).
 F11, Situation, action zones: places near you where something is at stake, each with real enemy

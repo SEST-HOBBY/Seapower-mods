@@ -16,6 +16,7 @@ internal sealed class SpaceSight
     internal string Force = "your forces";                       // the force the looks are worked out for
     internal List<SpaceOver> Enemy = new List<SpaceOver>(), Own = new List<SpaceOver>();
     internal List<SpaceOver> Coming = new List<SpaceOver>();     // both sides' looks at it, for the map: a day of them, as the map looks ahead
+    internal SpaceRoute Route;                                   // where that force will be, null without one
     internal bool Knows;                                         // the enemy plans on the truth in this campaign, not on what it found
     internal double Delay;                                       // minutes until a picture is with the player
 
@@ -30,12 +31,18 @@ internal static partial class WorldSpace
 {
     private static readonly Dictionary<string, DateTime> waiting = new Dictionary<string, DateTime>();
     private static object sightOf;
+    private static FieldInfo routeOf, legPoint, legStops, leavingUntil;
+    private static MethodInfo mapKnots, leavingPort;
     private static FieldInfo contactCount, contactSource, salvosOf, launchedAt, launchedFrom, salvoKnots;
 
     // Asked for by SpaceView, so that a member missing here leaves the satellites' own work alone.
     internal static void BindSight(Assembly a)
     {
         Type contact = Api.Type(a, Core + "State.Contact"), salvo = Api.Type(a, Core + "State.Salvo");
+        Type mover = Api.Type(a, Core + "State.Mover"), leg = Api.Type(a, Core + "State.RoutePoint"), force = Api.Type(a, Core + "State.TaskForce");
+        routeOf = WorldScore.F(mover, "Route", typeof(List<>).MakeGenericType(leg)); legPoint = WorldScore.F(leg, "Point", Api.Type(a, Core + "Geo.GeoPoint")); legStops = WorldScore.F(leg, "Stop", typeof(bool));
+        leavingUntil = WorldScore.F(force, "LeavingPortUntil", typeof(DateTime)); leavingPort = WorldScore.M(force, "LeavingPort", typeof(bool), typeof(DateTime));
+        mapKnots = WorldScore.M(Api.Type(a, Core + "Sim.Movement"), "MapKnots", typeof(double), mover);
         contactCount = WorldScore.F(contact, "Count", typeof(int)); contactSource = WorldScore.F(contact, "Source", typeof(string));
         salvosOf = WorldScore.F(Api.Type(a, Core + "State.CampaignState"), "Salvos", typeof(List<>).MakeGenericType(salvo));
         salvoKnots = WorldScore.F(salvo, "SpeedKnots", typeof(double));
@@ -106,6 +113,17 @@ internal static partial class WorldSpace
         catch (Exception ex) { Api.LogFailure("GCO satellite view: how high " + weapon + " climbs could not be read; told by its speed", ex); return 0; }
     };
 
+    // The planned route of a force, at the speed it makes on the map now: three times
+    // what its ships do, and less in heavy seas. New orders change it with the next look.
+    private static SpaceRoute RouteOf(object t, DateTime now, DateTime until)
+    {
+        var at = Point(moverPosition.GetValue(t));
+        if (mapKnots == null) return new SpaceRoute(at[0], at[1], now);
+        DateTime leaves = (bool)leavingPort.Invoke(t, new object[] { now }) ? (DateTime)leavingUntil.GetValue(t) : now;
+        return SpaceRoute.Of(at[0], at[1], now, leaves, (double)mapKnots.Invoke(null, new[] { t }),
+            ((System.Collections.IList)routeOf.GetValue(t)).Cast<object>().Select(l => { var q = Point(legPoint.GetValue(l)); return (q[0], q[1], (bool)legStops.GetValue(l)); }), until);
+    }
+
     internal static DateTime SimNow(object sim) => Now(simState.GetValue(sim));
     internal static bool Shows(object sim) => Running && sim != null && War(simState.GetValue(sim)) != null;
 
@@ -131,6 +149,11 @@ internal static partial class WorldSpace
         object force = chosen != null && moverSide.DeclaringType.IsInstanceOfType(chosen) && (string)moverSide.GetValue(chosen) == player ? chosen
             : his.FirstOrDefault(t => (bool)commands.Invoke(null, new[] { state, t })) ?? his.FirstOrDefault();
         double[] spot = force != null ? Point(moverPosition.GetValue(force)) : day.Near.FirstOrDefault();
+        DateTime last = s.Now.AddHours(2 * SpaceViewRules.AheadHours + 1);
+        s.Route = force != null ? RouteOf(force, s.Now, last) : spot != null ? new SpaceRoute(spot[0], spot[1], s.Now) : null;
+        // The player's own groups on their way; his bases when he has none.
+        var ways = his.Where(t => ReferenceEquals(t, force) || (bool)commands.Invoke(null, new[] { state, t })).Select(t => RouteOf(t, s.Now, at.AddMinutes(SpaceViewRules.SoonMinutes))).ToList();
+        if (ways.Count == 0) ways = day.Near.Select(n => new SpaceRoute(n[0], n[1], s.Now)).ToList();
         if (force != null && !string.IsNullOrEmpty(moverName.GetValue(force) as string)) s.Force = (string)moverName.GetValue(force);
         s.Knows = !PlansOnContacts(state, w, enemy);
         s.Delay = w.Delay(Rank(state), player, Nations(state, player), s.Now);
@@ -143,14 +166,15 @@ internal static partial class WorldSpace
         var comes = new List<SpacePass>();
         foreach (var p in day.Passes)
         {
-            if (spot != null && p.End >= s.Now && p.Start <= s.Now.AddHours(2 * SpaceViewRules.AheadHours) && p.Covers(spot[0], spot[1])) comes.Add(p);
-            if (p.End >= at && p.Start <= soon && !near.Contains(p.Orbit) && (spot != null && p.Covers(spot[0], spot[1]) || day.Near.Any(n => p.Covers(n[0], n[1])))) near.Add(p.Orbit);
+            bool Over(SpaceRoute way) { var n = way.At(p.End); return p.Covers(n[0], n[1]); }
+            if (s.Route != null && p.End >= s.Now && p.Start <= s.Now.AddHours(2 * SpaceViewRules.AheadHours) && Over(s.Route)) comes.Add(p);
+            if (p.End >= at && p.Start <= soon && !near.Contains(p.Orbit) && ways.Any(Over)) near.Add(p.Orbit);
         }
-        if (spot != null)
+        if (s.Route != null)
         {
-            s.Coming = SpaceViewRules.Over(comes, spot[0], spot[1], s.Now, s.Now.AddHours(2 * SpaceViewRules.AheadHours));
-            s.Enemy = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side != player), spot[0], spot[1], s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
-            s.Own = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side == player), spot[0], spot[1], s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
+            s.Coming = SpaceViewRules.Over(comes, s.Route, s.Now, s.Now.AddHours(2 * SpaceViewRules.AheadHours));
+            s.Enemy = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side != player), s.Route, s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
+            s.Own = SpaceViewRules.Over(comes.Where(p => p.Orbit.Side == player), s.Route, s.Now, s.Now.AddHours(SpaceViewRules.AheadHours));
         }
 
         foreach (var o in day.Orbits)

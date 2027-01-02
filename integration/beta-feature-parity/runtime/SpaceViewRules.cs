@@ -205,7 +205,54 @@ internal sealed class SpacePicture
 }
 
 // A look at a place: when a group of satellites is nearest to it.
-internal sealed class SpaceOver { internal SpaceOrbit Orbit; internal DateTime At; internal double Nm; }
+internal sealed class SpaceOver
+{
+    internal SpaceOrbit Orbit;
+    internal DateTime At;
+    internal double Nm, Lat, Lon;   // how far off the middle of its strip, and where the force is then
+    internal bool Sailed;           // it has gone on by then: its place is worth a mark
+}
+
+// Where a force will be: where it is, and the points of its planned route with
+// the time it is there. Between two it goes straight on the map, as the campaign
+// moves it; at the last it stays.
+internal sealed class SpaceRoute
+{
+    internal const double StopHours = 1; // at a point where it is to stop, as DCM's own times have it
+    private readonly List<DateTime> times = new List<DateTime>();
+    private readonly List<double[]> points = new List<double[]>();
+    internal bool Moves => points.Count > 1;
+
+    internal SpaceRoute(double lat, double lon, DateTime at) { times.Add(at); points.Add(new[] { lat, lon }); }
+    internal static SpaceRoute Of(double lat, double lon, DateTime now, DateTime leaves, double knots, IEnumerable<(double Lat, double Lon, bool Stop)> legs, DateTime until)
+    {
+        var r = new SpaceRoute(lat, lon, now);
+        if (!(knots > 0.1)) return r;
+        DateTime at = now;
+        void Waits(DateTime to) { if (to <= at) return; at = to; r.times.Add(at); r.points.Add(r.points[r.points.Count - 1]); }
+        bool first = true;
+        foreach (var l in legs)
+        {
+            if (at >= until) break;
+            if (first) { Waits(leaves); first = false; }
+            var last = r.points[r.points.Count - 1];
+            at = at.AddHours(Math.Min(1e5, WorldScore.Miles(last[0], last[1], l.Lat, l.Lon) / knots));
+            r.times.Add(at); r.points.Add(new[] { l.Lat, l.Lon });
+            if (l.Stop) Waits(at.AddHours(StopHours));
+        }
+        return r;
+    }
+
+    internal double[] At(DateTime t)
+    {
+        int i = times.FindIndex(x => x > t);
+        if (i < 0) return points[points.Count - 1];
+        if (i == 0) return points[0];
+        double share = (t - times[i - 1]).TotalSeconds / (times[i] - times[i - 1]).TotalSeconds;
+        double[] a = points[i - 1], b = points[i];
+        return new[] { a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share };
+    }
+}
 
 internal static class SpaceViewRules
 {
@@ -286,6 +333,8 @@ internal static class SpaceViewRules
             // An arrow head: the way it flies.
             if (camera.Project(Ground(PassDeg, 0), out double ax, out double ay) & camera.Project(Ground(PassDeg - 1.2, 0.014), out double bx, out double by) & camera.Project(Ground(PassDeg - 1.2, -0.014), out double cx, out double cy))
                 p.Line(ink, 0.9 * strength, 1.6f, new List<double> { bx, by, ax, ay, cx, cy });
+            // Where the force will be by then, when it is on its way.
+            if (l.Sailed && camera.Project(SpaceVector.At(l.Lat, l.Lon), out double fx, out double fy)) p.Line(ink, 0.9 * strength, 1.6f, Round(fx, fy, 5));
             // The time stands where there is room for it, off the force itself.
             string text = Clock(l.At, at) + " " + Name(o.Service).Replace(" satellites", "");
             foreach (double d in new[] { -PassDeg * 0.75, PassDeg * 0.75, -PassDeg * 0.45, PassDeg * 0.45 })
@@ -596,21 +645,32 @@ internal static class SpaceViewRules
     // The looks at one place in a span of time, from the same passes that find
     // ships. A quarter of an hour's track ends where the next begins: one look
     // that falls on the join counts once.
-    internal static List<SpaceOver> Over(IEnumerable<SpacePass> passes, double lat, double lon, DateTime from, DateTime to)
+    internal static List<SpaceOver> Over(IEnumerable<SpacePass> passes, double lat, double lon, DateTime from, DateTime to) => Over(passes, new SpaceRoute(lat, lon, from), from, to);
+
+    // At a force on its way. The campaign flies a pass when it ends, over the ships
+    // where they are then: so here.
+    internal const double SailedNm = 20;
+    internal static List<SpaceOver> Over(IEnumerable<SpacePass> passes, SpaceRoute route, DateTime from, DateTime to)
     {
         var looks = new List<SpaceOver>();
-        var here = SpaceVector.At(lat, lon);
+        var start = route.At(from);
         foreach (var p in passes)
         {
-            if (p.End < from || p.Start > to || !p.Covers(lat, lon)) continue;
+            if (p.End < from || p.Start > to) continue;
+            var spot = route.At(p.End);
+            if (!p.Covers(spot[0], spot[1])) continue;
+            var here = SpaceVector.At(spot[0], spot[1]);
             int best = 0; double most = -2;
             for (int i = 0; i < p.Lat.Length; i++) { double d = here.Dot(SpaceVector.At(p.Lat[i], p.Lon[i])); if (d > most) { most = d; best = i; } }
             DateTime at = p.Start.AddSeconds(best * SpaceOrbit.StepSeconds);
             if (at < from.AddMinutes(-1) || at > to) continue;
             double nm = Math.Acos(Math.Max(-1, Math.Min(1, most))) * Nm;
             var same = looks.FirstOrDefault(l => ReferenceEquals(l.Orbit, p.Orbit) && Math.Abs((l.At - at).TotalMinutes) < 8);
-            if (same == null) looks.Add(new SpaceOver { Orbit = p.Orbit, At = at, Nm = nm });
+            if (same == null) looks.Add(same = new SpaceOver { Orbit = p.Orbit, At = at, Nm = nm });
             else if (nm < same.Nm) { same.At = at; same.Nm = nm; }
+            else continue;
+            same.Lat = spot[0]; same.Lon = spot[1];
+            same.Sailed = route.Moves && WorldScore.Miles(start[0], start[1], spot[0], spot[1]) >= SailedNm;
         }
         return looks.OrderBy(l => l.At).ThenBy(l => l.Orbit.Id, StringComparer.Ordinal).ToList();
     }
@@ -628,10 +688,10 @@ internal static class SpaceViewRules
     }
 
     // The lines of the panel for one force.
-    internal static List<string> Panel(string name, List<SpaceOver> enemy, List<SpaceOver> ours, DateTime now, bool knows = false)
+    internal static List<string> Panel(string name, List<SpaceOver> enemy, List<SpaceOver> ours, DateTime now, bool knows = false, bool sails = false)
     {
         DateTime to = now.AddHours(AheadHours);
-        var lines = new List<string> { "Enemy looks at " + name };
+        var lines = new List<string> { "Enemy looks at " + name + (sails ? ", along its route" : "") };
         foreach (var l in enemy.Take(4)) lines.Add(Clock(l.At, now) + "  " + Name(l.Orbit.Service).Replace(" satellites", "") + (l.Orbit.Service == SpaceService.Signals ? " (if it radiates)" : ""));
         if (enemy.Count == 0) lines.Add("none in the next " + AheadHours.ToString("0") + " hours");
         else if (enemy.Count > 4) lines.Add("and " + (enemy.Count - 4) + " more in " + AheadHours.ToString("0") + " hours");
