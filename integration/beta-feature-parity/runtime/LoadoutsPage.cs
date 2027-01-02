@@ -19,7 +19,8 @@ namespace Sest.RuntimeFixes;
 // (OwnAirLoadsView.cs), at a ship the game's own stores editor with MNO's line
 // of saved loadouts above it (SavedLoadouts.cs). Both write the same two files
 // as in a mission, so what is made here is there in battles, scenarios,
-// campaigns, GCO and the mission editor, and the other way round.
+// campaigns, GCO and the mission editor, and the other way round. An aeroplane
+// can also be taken to the Encyclopedia's builder (EncyclopediaLoads.cs).
 //
 // No mission is open here and none is needed: the unit files and the lists are
 // read while the game starts. A ship is not changed by the page; only a set the
@@ -174,7 +175,9 @@ internal static class LoadoutsPage
 <ListBox x:Name='Units' Background='Transparent' BorderThickness='0' ScrollViewer.HorizontalScrollBarVisibility='Disabled'/></DockPanel></Border>
 <Border x:Name='Editor' Grid.Row='1' Grid.Column='2' Background='#F0161B20' Padding='14'><Grid TextElement.Foreground='#FFE4E8EC' TextElement.FontSize='14'>
 <TextBlock x:Name='Hint' Text='Pick an aircraft or a ship on the left.' FontSize='16' Opacity='0.85' HorizontalAlignment='Center' VerticalAlignment='Center'/>
-<Border x:Name='AirHost' Visibility='Collapsed'/>
+<DockPanel x:Name='AirSide' Visibility='Collapsed'><DockPanel x:Name='ModelRow' DockPanel.Dock='Top' Margin='0,0,0,12'><Button x:Name='Model' DockPanel.Dock='Right' Height='28' Margin='12,0,0,0' Padding='12,2' FontSize='13' Focusable='False' Content='Open on the 3D model'/>
+<TextBlock FontSize='12' TextWrapping='Wrap' VerticalAlignment='Center' Opacity='0.85' Text='Pick the weapons from the lists here, or hang them on the aircraft itself in the Encyclopedia. Save first: changes that are not saved stay behind.'/></DockPanel>
+<Border x:Name='AirHost'/></DockPanel>
 <DockPanel x:Name='SeaHost' Visibility='Collapsed'><TextBlock x:Name='SeaTitle' DockPanel.Dock='Top' FontSize='18' FontWeight='Bold' TextTrimming='CharacterEllipsis'/>
 <TextBlock DockPanel.Dock='Top' Margin='0,4,0,8' FontSize='12' TextWrapping='Wrap' Opacity='0.85' Text='Set the missiles and torpedoes, then save them under a name. In a mission or campaign, Load puts them aboard by the rules of that place: its points, years and stocks.'/>
 <DockPanel x:Name='VariantRow' DockPanel.Dock='Top' Margin='0,0,0,6'><TextBlock Text='Fitted as' Width='96' FontSize='12' VerticalAlignment='Center'/><ComboBox x:Name='Variant' Height='28' Padding='6,2' FontSize='12' VerticalContentAlignment='Center'/></DockPanel>
@@ -196,7 +199,7 @@ internal static class LoadoutsPage
         private readonly TextBlock count, hint, seaTitle;
         private readonly ListBox list;
         private readonly Border airHost;
-        private readonly DockPanel seaHost, variantRow;
+        private readonly DockPanel airSide, modelRow, seaHost, variantRow;
         private readonly ContentControl shown;
         private readonly OwnAirLoadsView.Builder builder;
         private List<LoadoutsPageRules.Unit> offered = new List<LoadoutsPageRules.Unit>();
@@ -209,7 +212,7 @@ internal static class LoadoutsPage
             this.units = units; this.stores = stores; this.before = before;
             air = F<ToggleButton>("Air"); sea = F<ToggleButton>("Sea"); search = F<TextBox>("Search"); nation = F<ComboBox>("Nation"); variant = F<ComboBox>("Variant");
             mine = F<CheckBox>("Mine"); count = F<TextBlock>("Count"); hint = F<TextBlock>("Hint"); seaTitle = F<TextBlock>("SeaTitle"); list = F<ListBox>("Units");
-            airHost = F<Border>("AirHost"); seaHost = F<DockPanel>("SeaHost"); variantRow = F<DockPanel>("VariantRow"); shown = F<ContentControl>("Stores");
+            airHost = F<Border>("AirHost"); airSide = F<DockPanel>("AirSide"); modelRow = F<DockPanel>("ModelRow"); seaHost = F<DockPanel>("SeaHost"); variantRow = F<DockPanel>("VariantRow"); shown = F<ContentControl>("Stores");
             if (withAircraft) { builder = new OwnAirLoadsView.Builder(Marks); airHost.Child = builder.Panel; }
             if (stores != null) shown.ContentTemplate = stores;
             ToolUi.Show(air, withAircraft); ToolUi.Show(sea, stores != null);
@@ -221,6 +224,7 @@ internal static class LoadoutsPage
             mine.Click += (s, e) => Filter();
             list.SelectionChanged += (s, e) => { if (!filling && list.SelectedIndex >= 0 && list.SelectedIndex < offered.Count) { var u = offered[list.SelectedIndex]; Act(() => Pick(u)); } };
             variant.SelectionChanged += (s, e) => { if (!filling && variant.SelectedIndex >= 0) Act(() => Ship(variants[variant.SelectedIndex])); };
+            F<Button>("Model").Click += (s, e) => { e.Handled = true; Act(OnModel); };
             F<Button>("Back").Click += (s, e) => { e.Handled = true; Back(); };
             Side(withAircraft);
         }
@@ -273,7 +277,8 @@ internal static class LoadoutsPage
         {
             picked = unit;
             ToolUi.Show(hint, unit == null);
-            ToolUi.Show(airHost, unit != null && unit.Aircraft);
+            ToolUi.Show(airSide, unit != null && unit.Aircraft);
+            ToolUi.Show(modelRow, unit != null && unit.Aircraft && EncyclopediaLoads.Takes(unit.Ini));
             ToolUi.Show(seaHost, unit != null && !unit.Aircraft);
             if (unit == null || unit.Aircraft) { shown.Content = null; waiting = false; }
         }
@@ -293,6 +298,12 @@ internal static class LoadoutsPage
             filling = false;
             ToolUi.Show(variantRow, variants.Count > 1);
             Ship(variants[0]);
+        }
+
+        // The same saved loadouts on the aircraft itself. Its way back is the main menu.
+        private void OnModel()
+        {
+            if (picked == null || !EncyclopediaLoads.OpenFor(picked.Ini, builder.Chosen)) ToolUi.Set(count, "The Encyclopedia could not be opened at this aircraft.");
         }
 
         private void Ship(string loadout)

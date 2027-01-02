@@ -76,6 +76,9 @@ static class LoadoutsPageTests
                 if (from == "Seapower-Scripts" && other != null && !member.DeclaringType.IsGenericInstance)
                     Check(other.GetType(member.DeclaringType.FullName)?.Methods.Any(m => m.Name == member.Name && m.Parameters.Count == member.Parameters.Count) == true, member.FullName + " in the other build");
             }
+            // The page's 3D button asks first.
+            foreach (string call in new[] { "Takes", "OpenFor" })
+                Check(bodies.Any(m => m.DeclaringType.Name == "Page" && m.Body.Instructions.Any(i => i.Operand is MethodReference r && r.DeclaringType.Name == "EncyclopediaLoads" && r.Name == call)), "the page's 3D button uses " + call);
             // What is typed in the three boxes is not taken for the game's keys.
             var typing = mod.MainModule.GetType("Sest.RuntimeFixes.ToolUi").Methods.Where(m => m.Name == "Typing").ToList();
             foreach (string field in new[] { "typingActive", "typingElement" })

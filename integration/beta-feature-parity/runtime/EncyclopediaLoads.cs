@@ -69,12 +69,15 @@ internal static class EncyclopediaLoads
         catch (Exception ex) { Fail(ex); }
     }
 
-    // For a button elsewhere, such as the main menu's LOADOUTS page: opens the
+    // An aeroplane, and the builder is on.
+    internal static bool Takes(string unit) => enabled && Utils.GetSOP("aircraft", unit)?._objectType == ObjectBase.ObjectType.Aircraft;
+
+    // For a button elsewhere, such as the main menu's page of loadouts: opens the
     // Encyclopedia as its own button does, at this aircraft, with the builder
     // open. key: the loadout to start from, or null. False: not possible here.
     internal static bool OpenFor(string unit, string key)
     {
-        if (!enabled || MainMenuView.Instance == null || Utils.GetSOP("aircraft", unit)?._objectType != ObjectBase.ObjectType.Aircraft) return false;
+        if (MainMenuView.Instance == null || !Takes(unit)) return false;
         wantedUnit = unit;
         wantedKey = key;
         try { Api.Method(typeof(MainMenuView), "ButtonEncyclopedia_Click", typeof(void), typeof(object), typeof(RoutedEventArgs)).Invoke(MainMenuView.Instance, new object[] { null, null }); }

@@ -101,6 +101,9 @@ internal static class OwnAirLoadsView
             ToolUi.Find<ScrollViewer>(Root, "Scroll").MaxHeight = 640;
             ToolUi.Show(ToolUi.Find<Button>(Root, "Close"), false);
         }
+        // What "Start from" stands at: the player's own, once it is saved.
+        internal string Chosen => unit == null || start.SelectedIndex < 0 ? null : starts[start.SelectedIndex];
+
         // Opens on the player's own, or the author's first that carries something.
         internal void Edit(string aircraft) => Act(() =>
         {
