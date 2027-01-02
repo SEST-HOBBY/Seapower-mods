@@ -1298,8 +1298,9 @@ GCO, instead:
   or ships with SM-3; the first costs war will and score, and fragments go on hitting
   everybody's. After nuclear release, a warhead set off in orbit, a what-if. What a
   Career officer may not order, headquarters does.
-- **An enemy that has to find you.** A switch on the F11 page, off at first
-  (`WorldSpaceEnemyLooks=1` turns it on for new campaigns).
+- **An enemy that has to find you.** On in every new campaign (owner, 2 Jan 2027: "realism
+  focused"); `WorldSpaceEnemyLooks=0` starts them with an enemy that knows. A running
+  campaign keeps what it has, and F11, Campaign changes it while its rules are open.
   `SpaceChinaLooks=24` is the number of China's radar satellites, and as many
   with a camera; 12 is the number MNO 1.2.25 has. A running campaign
   follows it when loaded.

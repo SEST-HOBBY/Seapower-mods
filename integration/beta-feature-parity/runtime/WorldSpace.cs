@@ -44,7 +44,7 @@ internal static partial class WorldSpace
 
     private static Type satelliteType, passType, pointType;
     private static FieldInfo simState, simSatellites, watchState, watchDetection, watchInvasions, watchAll, watchDay, watchPasses, watchNext, watchRecent, recentPass, recentText,
-        satId, satName, satSide, satKind, satSwath, satInclination, satPeriod, satNode, satNodeRate, satPhase, passEnd, reported, now, playerSide, mode, definitionField, sides, sideId, sideNations, fog,
+        satId, satName, satSide, satKind, satSwath, satInclination, satPeriod, satNode, satNodeRate, satPhase, passEnd, reported, now, playerSide, mode, definitionField, sides, sideId, sideNations, fog, begins,
         taskForces, moverSide, moverId, moverName, moverPosition, moverNation, lat, lon, ships, hullAmmo, hullName, baseId, baseKind, intelContacts, contactSeen, contactPosition, contactFixPosition, contactFixTime, contactKind, contactName,
         points, salvoSide, salvoWeapon, strikesState;
     private static PropertyInfo atSea, watchRevision;
@@ -84,7 +84,7 @@ internal static partial class WorldSpace
         satId = F(satelliteType, "Id", text); satName = F(satelliteType, "Name", text); satSide = F(satelliteType, "SideId", text); satKind = F(satelliteType, "Kind", kind); satSwath = F(satelliteType, "SwathNm", number);
         satInclination = F(satelliteType, "InclinationDeg", number); satPeriod = F(satelliteType, "PeriodMinutes", number); satNode = F(satelliteType, "NodeLon0Deg", number); satNodeRate = F(satelliteType, "NodeRateDegPerDay", number); satPhase = F(satelliteType, "Phase0Deg", number);
         passEnd = F(passType, "End", date); reported = F(state, "SatellitesReportedThrough", date); now = F(state, "Now", date); playerSide = F(state, "PlayerSideId", text); mode = F(state, "Mode");
-        definitionField = F(state, "Definition", definition); sides = F(definition, "sides", List(side)); sideId = F(side, "id", text); sideNations = F(side, "nations", typeof(List<string>)); fog = F(definition, "fogOfWar", flag);
+        definitionField = F(state, "Definition", definition); sides = F(definition, "sides", List(side)); sideId = F(side, "id", text); sideNations = F(side, "nations", typeof(List<string>)); fog = F(definition, "fogOfWar", flag); begins = F(definition, "start", date);
         taskForces = F(state, "TaskForces", List(force)); moverSide = F(mover, "SideId", text); moverId = F(mover, "Id", whole); moverName = F(mover, "Name", text); moverPosition = F(mover, "Position", pointType); moverNation = F(mover, "Nation", text);
         lat = F(pointType, "Lat", number); lon = F(pointType, "Lon", number); ships = F(force, "Ships", List(hull)); hullAmmo = F(hull, "Ammo", load); hullName = F(hull, "Name", text); baseId = F(site, "id", text); baseKind = F(site, "kind");
         intelContacts = F(intel, "Contacts", typeof(SortedDictionary<,>).MakeGenericType(whole, contact)); contactSeen = F(contact, "LastSeen", date); contactPosition = F(contact, "Position", pointType); contactFixPosition = F(contact, "FixPosition", pointType); contactFixTime = F(contact, "FixTime", date);
@@ -619,7 +619,7 @@ internal static partial class WorldSpace
 
     private static void Turn(object sim, object state, SpaceWar w, DateTime at, bool first)
     {
-        if (w.Day == default) { w.Day = at.Date; w.Hunted = EnemyHunts; }
+        if (w.Day == default) { w.Day = at.Date; w.Hunted = EnemyHunts && (at - (DateTime)begins.GetValue(definitionField.GetValue(state))).TotalDays < 1; } // one from before satellites keeps its enemy
         if (first) BuiltSpace.Attach(state.GetType().Assembly);
         string player = Player(state);
         if (player == null) return;

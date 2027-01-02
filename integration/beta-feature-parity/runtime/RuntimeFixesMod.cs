@@ -358,10 +358,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// WorldSpaceStations=0 leaves the ground stations out of every
 			// strike; SpaceWeapons=0 keeps satellites from being shot down;
 			// SpaceNuclearBurst=0 takes out the nuclear burst in orbit.
-			// WorldSpaceEnemyLooks=1 (default 0): in campaigns begun from now on
+			// WorldSpaceEnemyLooks (default 1; 0 = as before): in campaigns begun from now on
 			// the enemy has to find the player's ships; F11, Campaign changes it.
 			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
-			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
+			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "1") == "1";
 			// SpaceChinaLooks: China's radar satellites, and as many with a
 			// camera (default 24; 12 = as in MNO 1.2.25).
 			if (int.TryParse(Policy.TextOption(lines, "SpaceChinaLooks", "24"), out int china)) SpaceWar.China = china;

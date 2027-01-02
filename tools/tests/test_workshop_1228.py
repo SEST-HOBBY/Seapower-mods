@@ -185,9 +185,8 @@ class UpdateTests(unittest.TestCase):
                      "GcoMenuButton", "StealthStrikes", "StrikeWording", "MedalsEarned", "WorldPress",
                      "LoadoutsMenuButton", "WorldRulesFixed", "WarpSteps", "ContactClasses", "WorldPlanning", "EncyclopediaLoadouts", "EncyclopediaMenuLabel"):
             self.assertIn(f"\n{name}=1", switches)
-        # Nobody's campaign changes its pace or its enemy by itself.
-        for name in ("WorldCalmChosen", "WorldSpaceEnemyLooks"):
-            self.assertIn(f"\n{name}=0", switches)
+        # Nobody's campaign changes its pace by itself.
+        self.assertIn("\nWorldCalmChosen=0", switches)
 
     def test_the_decoy_launchers_have_their_lids(self):
         # The file was only in the Anchorchain pack, which left with 1.2.23. Every move a ship names is in it.

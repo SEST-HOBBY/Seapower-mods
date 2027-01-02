@@ -567,6 +567,14 @@ static class WorldSpaceTests
             Call(w, "Release", "blue", "ordered", Now()); Check(!(bool)Call(R("BuiltSpace"), "BeforeShoot", state), "not for one side alone");
             Call(w, "Release", "red", "first", Now()); Check((bool)Call(R("BuiltSpace"), "BeforeShoot", state), "then they fire");
         }
+
+        // How a campaign begins: a new one with an enemy that has to find us, one from before satellites with the enemy it had.
+        R("WorldSpace").GetField("EnemyHunts", All).SetValue(null, true);
+        war = War("TheatreCommander", "US Japan", "China Russia"); sim = war[0]; state = war[1]; definition = war[2];
+        Run(0.5); w = Get(Call(R("WorldScore"), "ScoreOf", state), "Space");
+        Check((bool)Get(w, "Hunted") && !TruthOf("red"), "in a new campaign the enemy has to find us");
+        Set(w, "Day", default(DateTime)); Set(w, "Hunted", false); Set(definition, "start", Now().AddDays(-5)); Run(1.2);
+        Check(!(bool)Get(w, "Hunted") && TruthOf("red"), "a running campaign does not change its enemy");
         Runs();
         Console.WriteLine("World space: " + checks + " checks passed.");
     }
