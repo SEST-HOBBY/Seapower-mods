@@ -43,6 +43,7 @@ LoadOrderOfferRules.cs
 LoadoutMergeRules.cs
 LocalWeatherPolicy.cs
 MapCursorRules.cs
+MedalRules.cs
 Metoc.cs
 MetocLive.cs
 MissionEndRules.cs

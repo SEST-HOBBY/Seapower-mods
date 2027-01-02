@@ -25,8 +25,8 @@ internal static class WorldAttack
 
     private static Type engagementType, landingType, unitType;
     private static FieldInfo eId, ePoint, eAt, ePlayer, eEnemy, eRanges, eLanding, eAttacks, eRing, eCentre, eHisAt, eTheirAt, eShipJoin, eAirJoin, eApart, lBase, lGroup, lSide, lAshore, lText, planContact, planUnits, planGoals, planOut,
-        uTag, uSide, uNation, uUnit, uKind, uPosition, uHeading, uWaypoint, uGroup, uGroupId, uAshore, uShip, uBattalion, uStrength, uVariant, uPart, uObjective, battlesState, invasionsState, reports, reportId, reportLanding, simBattles, simInvasions, deploySim, deployContact, garrisonSpots, sections;
-    private static MethodInfo nextId, rangesAt, shipJoin, heightAround, place, variants, holdPort, strengthAfter, rating, support, noteDefences, garrisonOf, planOf, screenDeployment, part;
+        uTag, uSide, uNation, uUnit, uKind, uPosition, uHeading, uWaypoint, uGroup, uGroupId, uAshore, uShip, uBattalion, uStrength, uVariant, uPart, uObjective, battlesState, invasionsState, reports, reportId, reportLanding, reportSides, sideVictory, sidePoints, sideRenown, sideDestroyed, simBattles, simInvasions, deploySim, deployContact, garrisonSpots, sections;
+    private static MethodInfo battlePoints, nextId, rangesAt, shipJoin, heightAround, place, variants, holdPort, strengthAfter, rating, support, noteDefences, garrisonOf, planOf, screenDeployment, part;
     private static object land;
     private static readonly Dictionary<string, FieldInfo> texts = new Dictionary<string, FieldInfo>();
 
@@ -57,7 +57,7 @@ internal static class WorldAttack
         uTag = F(unitType, "Tag", text); uSide = F(unitType, "SideId", text); uNation = F(unitType, "Nation", text); uUnit = F(unitType, "UnitIni", text); uKind = F(unitType, "Kind", kind); uPosition = F(unitType, "Position", Dcm.Point); uHeading = F(unitType, "HeadingDeg", number); uWaypoint = F(unitType, "Waypoint", Dcm.Maybe(Dcm.Point));
         uGroup = F(unitType, "GroupName", text); uGroupId = F(unitType, "GroupId", whole); uAshore = F(unitType, "Ashore", yes); uShip = F(unitType, "AshoreShipId", whole); uBattalion = F(unitType, "AshoreBattalion", whole); uStrength = F(unitType, "AshoreStrength", number); uVariant = F(unitType, "Variant", text); uPart = F(unitType, "Part", yes); uObjective = F(unitType, "Objective", yes);
         land = Enum.Parse(kind, "Land");
-        battlesState = F(battles, "_state", Dcm.State); invasionsState = F(invasions, "_state", Dcm.State); reports = F(Dcm.State, "Reports", Dcm.List(report)); reportId = F(report, "EngagementId", whole); reportLanding = F(report, "Landing", text); simBattles = F(Dcm.Sim, "Battles", battles); simInvasions = F(Dcm.Sim, "Invasions", invasions); noteDefences = M(invasions, "NoteDefences", typeof(void), engagementType); garrisonOf = M(invasions, "AssaultDefenders", typeof(List<string>), Dcm.Base);
+        battlesState = F(battles, "_state", Dcm.State); invasionsState = F(invasions, "_state", Dcm.State); reports = F(Dcm.State, "Reports", Dcm.List(report)); reportId = F(report, "EngagementId", whole); reportLanding = F(report, "Landing", text); reportSides = F(report, "Sides"); Type result = T("State.SideResult"); sideVictory = F(result, "Victory", yes); sidePoints = F(result, "Points", whole); sideRenown = F(result, "Renown", whole); sideDestroyed = F(result, "ValueDestroyed", number); battlePoints = M(T("Sim.Scoring"), "BattlePoints", whole, number, yes, yes); simBattles = F(Dcm.Sim, "Battles", battles); simInvasions = F(Dcm.Sim, "Invasions", invasions); noteDefences = M(invasions, "NoteDefences", typeof(void), engagementType); garrisonOf = M(invasions, "AssaultDefenders", typeof(List<string>), Dcm.Base);
         nextId = M(Dcm.State, "NextId", whole); rangesAt = M(battles, "RangesAt", ranges, Dcm.Point); shipJoin = M(T("Sim.ContactRings"), "ShipJoinNm", number, number); heightAround = M(battles, "HeightAround", height, Dcm.Point); part = M(battles, "Part", typeof(void), engagementType);
         place = M(assault, "Place", placed, height, Dcm.Point, Dcm.Point, whole, whole, yes); garrisonSpots = F(placed, "Garrison", Dcm.List(Dcm.Point));
         variants = M(battles, "LandVariants", typeof(List<string>), text, text, text);
@@ -89,6 +89,8 @@ internal static class WorldAttack
         Api.Hooks(onGround, typeof(WorldAttack), nameof(OnGround), null, HarmonyId); Api.Hooks(fought, typeof(WorldAttack), nameof(Fought), null, HarmonyId);
         Api.Hooks(callOff, typeof(WorldAttack), nameof(CalledOff), null, HarmonyId); Api.Hooks(garrisonAlone, typeof(WorldAttack), nameof(Alone), null, HarmonyId);
         Api.Hooks(settle, typeof(WorldAttack), nameof(Settled), null, HarmonyId); Api.Hooks(his, typeof(WorldAttack), null, nameof(AfterHis), HarmonyId); Api.Hooks(fast, typeof(WorldAttack), nameof(Hurried), null, HarmonyId);
+        var scored = Dcm.T(a, "Sim.Scoring").GetMethods(Api.All).Single(x => x.Name == "Report" && x.ReturnType == reportId.DeclaringType && x.GetParameters().Length > 1 && x.GetParameters()[0].ParameterType == plan && x.GetParameters()[1].ParameterType == typeof(ICollection<string>));
+        Api.Hooks(scored, typeof(WorldAttack), null, nameof(AfterScored), HarmonyId);
         WorldAttackGround.Install(a, place);
         Api.Hooks(build, typeof(WorldAttack), null, nameof(AfterBriefed), HarmonyId); Api.Hooks(chosen, typeof(WorldAttack), nameof(Planned), null, HarmonyId); Api.Hooks(made, typeof(WorldAttack), null, nameof(AfterShown), HarmonyId);
         on = true;
@@ -284,6 +286,24 @@ internal static class WorldAttack
             return false;
         }
         catch (Exception ex) { Stop(ex); return false; }
+    }
+
+    // DCM scores a battle by what was sunk or shot down, so a place taken came out as a draw without points.
+    // Where it finds no winner, the side that has the place at the end is the winner.
+    private static void AfterScored(object __0, ICollection<string> __1, object __result)
+    {
+        if (!Running || __result == null) return;
+        try
+        {
+            object contact = planContact.GetValue(__0); if (!(MissionOf(WorldGround.Current, contact, out _, out _) is GroundWar.Mission m)) return;
+            var sides = (IDictionary)reportSides.GetValue(__result); if (sides.Values.Cast<object>().Any(x => (bool)sideVictory.GetValue(x))) return;
+            bool Left(List<object> all) => all.Any(u => !__1.Contains((string)uTag.GetValue(u)));
+            var (ours, theirs) = Both(__0, m); bool attack = Left(ours), defence = Left(theirs); if (attack == defence || ours.Count == 0) return;
+            string winner = attack ? m.Side : GroundSim.Other(m.Side); if (!sides.Contains(winner)) return;
+            object won = sides[winner]; sideVictory.SetValue(won, true);
+            sidePoints.SetValue(won, battlePoints.Invoke(null, new object[] { sideDestroyed.GetValue(won), true, winner == (string)ePlayer.GetValue(contact) })); sideRenown.SetValue(won, (int)sideRenown.GetValue(won) + 5);
+        }
+        catch (Exception ex) { Stop(ex); }
     }
 
     // Not fought by him: the commander on the spot settles it, by the rules of every other mission.

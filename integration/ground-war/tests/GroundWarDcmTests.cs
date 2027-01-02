@@ -464,9 +464,18 @@ static class GroundWarDcmTests
         contact = Advance(6);
         Check(contact != null, "a battle waits at " + onto + ": " + string.Join("; ", Each(War, "Ended")));
         plan = On(T("Core.Sim.ContactDefaults"), null, "Plan", sim, contact, none);
+        // No value lost on either side is a draw to DCM; who has the place has won.
+        var guards = Each(plan, "Units").Where(u => Get(u, "Kind").ToString() == "Land" && (string)Get(u, "SideId") == foe).Select(u => (string)Get(u, "Tag")).ToList();
+        object Blank() { object r = New(T("Core.State.BattleReport")); Set(r, "PlayerSideId", side); foreach (string s in new[] { side, foe }) { object x = New(T("Core.State.SideResult")); Set(x, "SideId", s); ((IDictionary)Get(r, "Sides"))[s] = x; } return r; }
+        object blank = Blank(); On(G("WorldAttack"), null, "AfterScored", plan, new HashSet<string>(guards), blank);
+        Check((string)Get(blank, "Outcome") == "Victory" && (int)Get(Get(blank, "Player"), "Renown") == 5, "every defender gone: " + Get(blank, "Outcome"));
+        blank = Blank(); On(G("WorldAttack"), null, "AfterScored", plan, new HashSet<string>(), blank);
+        Check((string)Get(blank, "Outcome") == "Draw", "both still stand: " + Get(blank, "Outcome"));
         object outcome = On(T("Core.Sim.ContactDefaults"), null, "Fight", sim, plan, 5);
         On(T("Core.Sim.ContactDefaults"), null, "Apply", sim, plan, outcome);
         Check(Holder(goal) == side, onto + " is held by " + Holder(goal));
+        object stamped = Each(state, "Reports").Last(r => (int)Get(r, "EngagementId") == (int)Get(contact, "Id"));
+        Check((string)Get(stamped, "Outcome") == "Victory", "the report of a place taken says " + Get(stamped, "Outcome"));
         Check(Each(definition, "bases").Count > bases, "it is a base of the campaign");
         var kept = Each(War, "Places").Select(h => Get(h, "Place") + " " + Get(h, "Side")).ToList();
         Check(kept.Any(h => h == Get(goal, "Id") + " " + side), "held: " + string.Join("; ", kept));

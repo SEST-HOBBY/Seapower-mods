@@ -206,6 +206,14 @@
    "does": "puts a strike's missiles into a battle the player fights where they pass, and cuts the strike on the campaign map by what the battle did to it before the result is brought in",
    "unchanged": []
   },
+  "medals in the GCO career": {
+   "does": "changes which medal DCM's judgement of a battle names, keeps the same medal from coming again too soon, and puts the points that go with it into the service record as a line; what DCM judges by is left alone",
+   "unchanged": []
+  },
+  "GCO newspapers and memos": {
+   "does": "gives one of MNO's campaigns, once DCM has read it, its own copy of DCM's book of events and of the medals with MNO's newspapers in it, in DCM's own format and checked by DCM's own Validate",
+   "unchanged": []
+  },
   "missiles dropped in pallets": {
    "does": "gives a pallet box the facts of the round inside it, turns the boxes a flight releases and those already on their way into their rounds, and leaves a box alone whose speed is not the one in its file",
    "unchanged": []

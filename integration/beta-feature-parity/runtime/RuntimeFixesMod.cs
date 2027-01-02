@@ -467,6 +467,12 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// each binds DCM on its own, never throws into it.
 			if (Policy.TextOption(lines, "StealthStrikes", "1") == "1") StealthStrikes.Start(assembly);
 			if (Policy.TextOption(lines, "StrikeWording", "1") == "1") StrikeWording.Start(assembly);
+			// Default on: MedalsEarned=0 in [Runtime] leaves Dynamic Campaign Mod's
+			// medals in MNO's campaigns as easy to get as elsewhere (Medals.cs).
+			if (Policy.TextOption(lines, "MedalsEarned", "1") == "1") Medals.Start(assembly);
+			// Default on: WorldPress=0 in [Runtime] leaves GCO without a newspaper and
+			// with DCM's own memos and words (WorldPress.cs).
+			if (Policy.TextOption(lines, "WorldPress", "1") == "1") WorldPress.Start(assembly);
 			// Default on: FlightStores=0 in [Runtime] leaves Dynamic Campaign Mod
 			// giving an aircraft its whole loadout again in every battle, though
 			// its flight has fired on the campaign map or in a battle before. On,
