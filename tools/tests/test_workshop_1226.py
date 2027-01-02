@@ -320,7 +320,7 @@ class UpdateTests(unittest.TestCase):
                 self.assertIn(f"{folder}/{picture.removesuffix('.png')}.png", item)
 
     def test_every_navy_has_its_officers(self):
-        # Five navies keep seven painted officers; 39 have photographs of real ones (1 Jan 2027).
+        # Five navies keep seven painted officers; 39 have portraits redrawn from photographs of real ones (2 Jan 2027).
         item = rebuild.expected()
         faces = [name for name in item if re.fullmatch(r"gco_commanders/mno_\w+_0\d\.jpg", name)]
         navies = {name.rsplit("_", 1)[0] for name in faces}

@@ -88,6 +88,13 @@ licence, source and the changes made are recorded per image in `Gallery/PHOTO_CR
 `gco_briefing/GCO-BRIEFING-CREDITS.txt`. Coastlines on the briefing charts are from Natural Earth
 (public domain).
 
+The commander portraits `gco_commanders/mno_*.png` are redrawn from photographs of real officers with
+OpenAI image generation. The photographers' terms stay on what is theirs. The ones made from CC BY-SA
+photographs are adaptations of them and are shared under
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); sections 1 and 2 do not apply to those.
+The other redrawn portraits are under section 2. `gco_commanders/GCO-COMMANDERS-READ-ME.txt` lists each
+one with its photographer, licence and source, and says which are CC BY-SA 4.0.
+
 ## 5. Non-affiliation
 
 This is a free, non-commercial community mod project for *Sea Power: Naval Combat in the Missile Age*.
