@@ -217,6 +217,7 @@ t StrikePlanTests "$here/StrikePlanTests.cs" "$beta/runtime/StrikePlanner.cs" "$
 t MnoToolsTests "-r:$managed/System.Xml.Linq.dll" "$here/MnoToolsTests.cs" "$beta/runtime/TacticalRules.cs" "$beta/runtime/ContactListRules.cs" "$beta/runtime/StrikeRules.cs" "$beta/runtime/MapToolsRules.cs" "$beta/runtime/MnoToolsRules.cs" "$beta/runtime/AircraftGroupingRules.cs" "$beta/runtime/StormMapGeometry.cs" "$beta/runtime/SalvoSelectRules.cs"
 t ResupplyMenuTests "$here/ResupplyMenuTests.cs" "$beta/runtime/ResupplyRules.cs"
 t MenuWheelTests "$here/MenuWheelTests.cs" "$beta/runtime/MenuWheelRules.cs"
+t GcoMenuTests "$here/GcoMenuTests.cs"
 t GalleryLinkTests "-r:$managed/System.Xml.Linq.dll" "$here/GalleryLinkTests.cs" "$beta/runtime/GalleryLinkRules.cs" "$beta/runtime/MnoToolsRules.cs"
 t CitationFrontTests "$here/CitationFrontTests.cs"
 t TaskForcePortraitTests "$here/TaskForcePortraitTests.cs" "$beta/runtime/TaskForcePortraitRules.cs"
@@ -420,6 +421,8 @@ run resupply-menu mono "$out/ResupplyMenuTests.exe" "$flat" "$out/SEST.RuntimeFi
 run menu-wheel mono "$out/MenuWheelTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini"
 run gallery-link mono "$out/GalleryLinkTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/Gallery/gallery.html" "$dcm" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
+run gco-menu mono "$out/GcoMenuTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" "$dcm" \
+    "$root/integration/world-sandbox/SEST_World_Campaign/dynamic_campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}
 run citation-front mono "$out/CitationFrontTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$dcm"
 run task-force-portraits mono "$out/TaskForcePortraitTests.exe" "$flat" "$out/SEST.RuntimeFixes.dll" "$root/integration/runtime-fixes/sest_runtime.ini" \
     "$root/integration/dist/SEST_Integration/gco_commanders" "$root/integration/dist/SEST_Integration/campaigns" ${MNO_OTHER_GAME:+"$MNO_OTHER_GAME"}

@@ -922,6 +922,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// entry, a button on the menus before a battle and Ctrl+F1 open the MNO
 			// Gallery in the browser (GalleryLink.cs). GalleryLink=0 leaves it out.
 			GalleryLink.Start(assembly, (name, fallback) => Policy.TextOption(lines, name, fallback), fullName);
+			// Default on (owner, 2 Jan 2027: "The idea of GCO having its own menu
+			// button at the home screen"): GCO CAMPAIGN under the main menu's
+			// CAMPAIGNS opens GCO's first page (GcoMenu.cs). GcoMenuButton=0 leaves
+			// the menu as it is. Never throws.
+			GcoMenu.Start(assembly, Policy.TextOption(lines, "GcoMenuButton", "1") == "1");
 			// Default on (owner, 30 Dec 2026: "Maybe add the custom portraits to
 			// the task force campaigns"): the commander of a Task Force campaign
 			// gets one of MNO's painted faces of their navy in the game's Service
