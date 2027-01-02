@@ -940,6 +940,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// CAMPAIGNS opens GCO's first page (GcoMenu.cs). GcoMenuButton=0 leaves
 			// the menu as it is. Never throws.
 			GcoMenu.Start(assembly, Policy.TextOption(lines, "GcoMenuButton", "1") == "1");
+			// LOADOUTS on the main menu: the player's own aircraft loadouts and saved
+			// ship loadouts without a mission (LoadoutsPage.cs). After the two it
+			// shows. LoadoutsMenuButton=0 leaves the menu as it is.
+			LoadoutsPage.Start(assembly, Policy.TextOption(lines, "LoadoutsMenuButton", "1") == "1");
 			// Default on (owner, 30 Dec 2026: "Maybe add the custom portraits to
 			// the task force campaigns"): the commander of a Task Force campaign
 			// gets one of MNO's painted faces of their navy in the game's Service
