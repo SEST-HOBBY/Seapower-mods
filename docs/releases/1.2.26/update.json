@@ -7,7 +7,7 @@
  "files": [
   {
    "path": "COST-COMPATIBILITY.txt",
-   "sha256": "96d81722831f6ff41d8c434189c883aa3385f00b48cef7419464c2b5cdbbead6"
+   "sha256": "2b780be31a44b516413f4138e237e3e4ffee1a0c612fcbce05c1fa362a003df3"
   },
   {
    "path": "CREDITS.txt",
@@ -19,7 +19,7 @@
   },
   {
    "path": "Gallery/specs.js",
-   "sha256": "afaf2a9715c3a9bf49f823f0f725db64da5cbbddb70e97a05c0c4b1e15de0b85"
+   "sha256": "ed2726ba434df1607b52dffa7581367c8b71d722a6ea3a759225bebdd6d1e12a"
   },
   {
    "path": "LOAD-ORDER.txt",
@@ -35,11 +35,19 @@
   },
   {
    "path": "WORLD-CAMPAIGN-READ-ME.txt",
-   "sha256": "c9e9e571f40fa2581e113ea17ec09c82fe5c854b6830a89c9e9ebaccd61723b7"
+   "sha256": "5cc09a2388c5b49790d265821c5b4f6d03eeae8431d329d30cc1c17b76456f3e"
   },
   {
    "path": "_info.ini",
    "sha256": "c4f68b82f10960e4df2309c67121875f8fb2bbef53085fd55f1f7913502b50fe"
+  },
+  {
+   "path": "aircraft/usaf_c-17a.ini",
+   "sha256": "25e61d6d3a3636bc7e4066dbc5083f05cd6516043122bf2f88cc9fbf390c90e4"
+  },
+  {
+   "path": "aircraft/usaf_c-17a_squadrons.ini",
+   "sha256": "dfd0a425ebc54378cd0c41ca7b7a188e7028115e5ec2b87736c45bee9207750c"
   },
   {
    "path": "ammunition_overwrite/asw_rockets_and_depth_charges_UNREPPool_SEST.ini",
@@ -59,11 +67,11 @@
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/campaign.json",
-   "sha256": "b30679243dacd75db2460808a7c69c81c701b555348a47d8e0514f529c2f5643"
+   "sha256": "cc67d2586645d5a1781ea0444a24e8a1a0ef32e0e538b5dc7cc1f086f12996e0"
   },
   {
    "path": "dynamic_campaigns/sest-world-regions-2028/sest_operations.json",
-   "sha256": "a3f53523e582a220f0512b9a097e57f3e2d729e6ea821faabebd8d45cee698cf"
+   "sha256": "7f93cc3fcc71193148af1c7e28c09d466a854f61d745c50cd759530c9d66bbbb"
   },
   {
    "path": "gco_commanders/GCO-COMMANDERS-READ-ME.txt",
@@ -290,8 +298,12 @@
    "sha256": "38ddc4ee32241ccf0be09b1e0c92e0f4628677154dcfceb700d831372d3c8772"
   },
   {
+   "path": "language_en/aircraft_names.ini",
+   "sha256": "9e152f54d04b484667013c09ca6ac542733e1a281c8c90ff6e0f4d11a198bf25"
+  },
+  {
    "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
-   "sha256": "ad9515134fffbcb9e3b260ed4ffa34602a8828c84239d83d486f50e1584529af"
+   "sha256": "ea4af20cc23ae396a7dbdc7519514184ba322d26175bf19bc1f42423863637a5"
   },
   {
    "path": "missions/MNO Generated Forces/Coral Sea - Air raid.ini",
@@ -327,7 +339,7 @@
   },
   {
    "path": "plugins/MNO.GroundWar.dll",
-   "sha256": "ebf0d584c6ee7b40659d6e4fe55e83971ac2c010c7f905f560c9b2155d508b33"
+   "sha256": "a84a5a67ac63fab08d5327ed625faf19e858cf1e223dd2c53ffc78aaaf3be54a"
   },
   {
    "path": "plugins/README.txt",
@@ -335,19 +347,19 @@
   },
   {
    "path": "plugins/SEST.ContactsFix.dll",
-   "sha256": "b4ea8c34ac84f86ffa4771d6c63709fe353ab9f4be7b75f0fc3790ffc5bbc35b"
+   "sha256": "563c28f44e0864a77653fe3eb6a1eb9297b350cd03f549be9575de098a50e931"
   },
   {
    "path": "plugins/SEST.IdentifyDataPaths.dll",
-   "sha256": "53b0b9b838823af76766710dee0fcddcb7caf7c5dd634eddce58a73a3acbf3d9"
+   "sha256": "d3e84eb9622036d65cd6698ba625c40bd7c1a7e26b8a2969f659c535b7c472e5"
   },
   {
    "path": "plugins/SEST.RuntimeFixes.dll",
-   "sha256": "4da64bb6a612fb41276f6d9edd687a13a72c313f6f9009ee14e236b30571c2fe"
+   "sha256": "dd645f9228d348e5d8c4648fa17d2c46043a3e08f748f24713350e3ad99a6f4a"
   },
   {
    "path": "plugins/SEST_RUNTIME_README.txt",
-   "sha256": "d8235a5c89ad27263556e3c02f9197fabfa16b9c8207f3bd9b83bd85f4baf07b"
+   "sha256": "9d2f73522d8197d7fe51f3b5ddda1828cee8955d60b8ea1ad1f0fe9ffe3259dd"
   },
   {
    "path": "plugins/ground/battalions.tsv",
@@ -371,7 +383,11 @@
   },
   {
    "path": "plugins/sest_runtime.ini",
-   "sha256": "6a8e0fe6b19bcec015bcd74f227d22b789a9e2fa986b729e2128092ae75bea21"
+   "sha256": "9ff9f9176fa788eee95a3f7116ee988e9a784cede064e6814c6142376d9e814c"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "b2c2bb5e2790296a79d571f80c41e3c0c6e14f9bf1a785fa94af22537fe50d3a"
   },
   {
    "path": "systems/sest_land_costs.ini",
@@ -1046,6 +1062,10 @@
    "sha256": "ffd5aaebb5412d7ba18463c1a5c6f3c35ac4e58af728aaf386abf612cbb22eab"
   },
   {
+   "path": "language_en/aircraft_names.ini",
+   "sha256": "c19a2f918868ad5b06d4c070c581f9cfd7fe750c66b2cb4fcba49828c80c7046"
+  },
+  {
    "path": "legacy_campaigns/sest-world-sandbox/campaign.json",
    "sha256": "04180a689419d5b9c6b727eb2483da484e1342509b16be43409175666262b65a"
   },
@@ -1104,6 +1124,10 @@
   {
    "path": "plugins/sest_runtime.ini",
    "sha256": "0e4dea74ac4686fcd5452ce47c9adadce57bf954fa7bdc80c2f2717bcb4964c8"
+  },
+  {
+   "path": "systems/sest_aircraft_costs.ini",
+   "sha256": "3c7326bc015bd95c12cd4e1a2ba60a8fc0ccb401825ea94366dfcf63ddc7ea96"
   },
   {
    "path": "systems/sest_land_costs.ini",

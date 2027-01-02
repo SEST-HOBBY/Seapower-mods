@@ -5,7 +5,7 @@ the release that brings ground missions. This page says which source each one is
 build it, and which SHA-256 the build must give, so that anyone can check the Workshop files against
 this repository.
 
-State of 1 January 2027: Modern Naval Operations 1.2.24 (published)
+State of 2 January 2027: Modern Naval Operations 1.2.25 (published)
 ([Workshop 3849057685](https://steamcommunity.com/sharedfiles/filedetails/?id=3849057685)) and
 MNO Loader 1.2.8 (published, [Workshop 3857664985](https://steamcommunity.com/sharedfiles/filedetails/?id=3857664985)).
 Each release adds a block under "Expected results".
@@ -19,7 +19,7 @@ Each release adds a block under "Expected results".
 | `plugins/SEST.RuntimeFixes.dll` | MNO | `integration/beta-feature-parity/runtime` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.ContactsFix.dll` | MNO | `integration/beta-feature-parity/ui` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.IdentifyDataPaths.dll` | MNO | `integration/beta-feature-parity/identify` | `integration/mno-loader/build-keel-mods.sh` |
-| `plugins/MNO.GroundWar.dll` (not released yet) | MNO | `integration/ground-war/core`, `integration/ground-war/dcm`; its data in `plugins/ground/` is `integration/ground-war/pack` | `integration/mno-loader/build-keel-mods.sh` |
+| `plugins/MNO.GroundWar.dll` (from 1.2.26) | MNO | `integration/ground-war/core`, `integration/ground-war/dcm`; its data in `plugins/ground/` is `integration/ground-war/pack` | `integration/mno-loader/build-keel-mods.sh` |
 | `plugins/SEST.MenuBackground.dll` | MNO | `integration/menu-background/SestMenuBackground.cs`, `stubs/AnchorChain.cs` | `integration/menu-background/build_plugin.py` |
 
 Each of the three SEST Keel plugins also compiles `integration/mno-loader/src/KeelMods/BetaAssemblyPolicyShim.cs`;
@@ -33,7 +33,7 @@ the original plus exactly that line. Nothing else is generated.
 
 - Linux or Windows with Bash, and the .NET 8 SDK. The compiler version decides the bytes:
   - MNO Loader 1.2 and 1.2.4 were built with SDK 8.0.134 (Roslyn 4.8.0-7.25569.25).
-  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.25 (Roslyn 4.11.0-3.25569.22).
+  - The three Keel plugins of MNO 1.2.2 to 1.2.22 were built with SDK 8.0.428, as are those of 1.2.23 to 1.2.26, with the ground missions plugin in 1.2.26 (Roslyn 4.11.0-3.25569.22).
 - The game's own assemblies, which are not in this repository and may not be redistributed: a
   `references` folder with `managed/` (from `Sea Power_Data\Managed`), `bepinex/core/` and the
   captured Anchor Chain, and its `capture.json` one folder up. The scripts check every reference
@@ -60,7 +60,18 @@ builds from the same inputs give the same bytes.
 
 ## Expected results
 
-### MNO 1.2.25 (built 1 January 2027, not published)
+### MNO 1.2.26 (built 2 January 2027, not published)
+
+SDK 8.0.428. With MNO Loader 1.2.8. Record: `docs/releases/1.2.26/build-receipt.json`.
+
+| File | SHA-256 |
+|---|---|
+| `plugins/SEST.RuntimeFixes.dll` | `dd645f9228d348e5d8c4648fa17d2c46043a3e08f748f24713350e3ad99a6f4a` |
+| `plugins/SEST.ContactsFix.dll` | `563c28f44e0864a77653fe3eb6a1eb9297b350cd03f549be9575de098a50e931` |
+| `plugins/SEST.IdentifyDataPaths.dll` | `d3e84eb9622036d65cd6698ba625c40bd7c1a7e26b8a2969f659c535b7c472e5` |
+| `plugins/MNO.GroundWar.dll` | `a84a5a67ac63fab08d5327ed625faf19e858cf1e223dd2c53ffc78aaaf3be54a` |
+
+### MNO 1.2.25 (published 1 January 2027)
 
 SDK 8.0.428. Record: `docs/releases/1.2.25/build-receipt.json`.
 

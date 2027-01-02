@@ -10,10 +10,10 @@ Ammunition, embarked aircraft, removable pods and tank contents are excluded fro
 |---|---:|---:|---:|
 | weapon | 2870 | 2870 | 2870 |
 | vessel | 1478 | 1478 | 1478 |
-| aircraft | 1136 | 1136 | 1136 |
+| aircraft | 1137 | 1137 | 1137 |
 | land | 704 | 704 | 704 |
 
-Preserved 8597 pre-existing usable price fields. Filled 3779 missing fields. No acquisition-point field was used as USD.
+Preserved 8599 pre-existing usable price fields. Filled 3779 missing fields. No acquisition-point field was used as USD.
 
 ## Weapon
 
@@ -5239,6 +5239,7 @@ Preserved 8597 pre-existing usable price fields. Filled 3779 missing fields. No 
 | `usaf_b-52o` | Aircraft | 6700000 | 120000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_c-130` | Aircraft | 30100000 | 75500000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_c-141b` | Aircraft | 8000000 | 70000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
+| `usaf_c-17a` | Aircraft | 202300000 | 412746309 | historical: existing usable value preserved (SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)); current: existing usable value preserved (SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars)) | counted |
 | `usaf_c-17a_rd` | Aircraft | 202300000 | 412746309 | historical: existing usable value preserved (SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price); current: existing usable value preserved (SEST checked research: C-17A Globemaster III: USAF fact sheet unit cost USD 202.3M (FY1998 constant dollars); the Rapid Dragon fit adds no base price) | counted |
 | `usaf_e-3a` | Aircraft | 270000000 | 300000000 | historical: existing usable value preserved (tracker author catalog); current: existing usable value preserved (tracker author catalog) | counted |
 | `usaf_e-3c` | Aircraft | 270000000 | 550872483 | historical: existing usable value preserved (SEST checked research: E-3 Sentry: USAF fact sheet unit cost USD 270M (FY1998 constant dollars), the family figure); current: existing usable value preserved (SEST checked research: E-3 Sentry: USAF fact sheet unit cost USD 270M (FY1998 constant dollars), the family figure) | counted |
