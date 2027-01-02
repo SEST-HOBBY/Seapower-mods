@@ -1158,7 +1158,7 @@ def main():
           f"{', '.join(planes)}")
     print(f"  + {len(navies)} Turkish and Singapore file(s) corrected key by key: {', '.join(navies)}")
     print(f"  + nation flags: {', '.join(flags)}")
-    print(f"  + {len(retargeted)} stale Euromod overwrite(s) pointed off a unit no mod ships: "
+    print(f"  + {len(retargeted)} stale overwrite(s) pointed off a unit no mod ships: "
           f"{', '.join(retargeted)}")
     print(f"  + {len(malice)} AIM-424 round(s) given SEST's flight model and model block by "
           f"#!extend: {', '.join(malice)}")
@@ -2722,8 +2722,16 @@ STALE_OVERWRITES["usn_cvn_nimitz_2027s_adou_CombatSystems_OVWR.ini"] = (
     "U.S. Navy 2027 Capabilities retired that hull on 20 Nov 2026; this file now extends "
     "usn_cvn_nimitz_2025, the hull it aliased, with no keys, so it changes nothing",
     "3606774881")
+# Sea Lance & SUBROC, 2 Jan 2027: one of its five files names a Flight II of the
+# 1991 Gulf War that neither Euromod nor any other mod ships.
+STALE_OVERWRITES["usn_los_angeles_flt2_ods_subroc_OVWR.ini"] = (
+    "vessels/usn_ssn_los_angeles_flt2_ods.ini", "vessels/usn_ssn_los_angeles_flt2_90.ini",
+    "This file now extends usn_ssn_los_angeles_flt2_90, the Flight II that exists and that the "
+    "mod arms in another file, with no keys, so it changes nothing",
+    "3851194199")
 EUROMOD_MAIN = "3629144864"
-MOD_NAMES = {"3629144864": "Euromod Main Pack", "3606774881": "U.S. Navy 2027 Capabilities"}
+MOD_NAMES = {"3629144864": "Euromod Main Pack", "3606774881": "U.S. Navy 2027 Capabilities",
+             "3851194199": "USN Submarine Standoff ASW"}
 
 
 # The large airbases the SEST missions fly from, retuned to the game's own
@@ -2921,7 +2929,7 @@ def build_stale_overwrites():
             sys.exit(f"{name}: {owner} no longer ships it - drop it from STALE_OVERWRITES")
         text = read_file(src)
         if not text.lstrip("\ufeff").startswith(f"#!extend {old}"):
-            sys.exit(f"{name}: Euromod changed its target - re-check, then drop or update the entry")
+            sys.exit(f"{name}: {owner} changed its target - re-check, then drop or update the entry")
         old_id, new_id = (Path(t).stem for t in (old, new))
         if [c for c in idx.get(old_id, []) if c[1] != "_vanilla"]:
             sys.exit(f"{name}: a mod ships {old_id} again - drop it from STALE_OVERWRITES")
