@@ -1,6 +1,6 @@
 # Steam texts for MNO 1.2.28
 
-**Not posted yet.** Drafts for the update; each needs its publish step.
+**Posted** on 2 January 2027, 14:06 to 14:12 UTC, and read back from the public pages without a login: they match word for word.
 
 The change note is `STEAM-CHANGE-NOTE.txt`.
 
@@ -84,6 +84,7 @@ No Required Item joined or left (253 mods and MNO Loader), and the collection st
     [*][b]GCO, F11:[/b] the old pages Overview, Service, Land war, Nuclear, Space and Ground are now under Forces, Orders and Campaign. The map's left bar opens it with "War Room", in place of "Combat Costs". Tell us if something you used often is hard to find.
     [*][b]Time compression:[/b] tell us if ships or aircraft turn oddly at 5x or 10x, or if aircraft fly into the sea. WarpSteps=0 takes it back.
     [*][b]LOADOUTS:[/b] tell us if a loadout made there is missing on a flight deck or in the mission editor.
+    [*][b]LOADOUT EDITOR[/b] on the main menu is the game's Encyclopedia. With the 3D view on a second monitor the numbers on the aircraft stay away; use the rows.
     [/list]
 
     [b]New in 1.2.27: what to know and what to report[/b]
