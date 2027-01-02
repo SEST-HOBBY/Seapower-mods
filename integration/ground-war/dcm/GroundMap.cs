@@ -13,7 +13,7 @@ namespace Mno.Ground;
 
 // The ground war on the campaign's globe: the world's roads, the troops on
 // them with the way they still have to go, the bridges that are down and the
-// places troops can be sent to. A click on a place opens F11, Ground with it.
+// places troops can be sent to. A click on a place opens F11, Orders with it.
 //
 // The roads go through the game's own line renderer (MapControl.MapRenderable),
 // as Dynamic Campaign Mod's sea lanes do: one source of MNO's is handed to the
@@ -59,7 +59,7 @@ internal static class GroundMap
         Api.Hooks(detach, typeof(GroundMap), nameof(BeforeDetach), null, HarmonyId);
         WorldGround.Changed = game => redraw = true;
         on = true;
-        Api.Log("GCO road map installed: roads, troops on the way and broken bridges on the campaign's globe (F11, Ground)");
+        Api.Log("GCO road map installed: roads, troops on the way and broken bridges on the campaign's globe (F11, Orders)");
     }
 
     // ---- The lines -----------------------------------------------------------------------------
@@ -213,7 +213,7 @@ internal static class GroundMap
                 g.Name + "\n" + (us && them ? "Both sides listen there." : us ? "Our listening post hears submarines there." : them ? "The enemy listens there for our submarines." : "Nobody listens there.")
                 + (g.Canal ? t.Sim.Shut(g, side) ? "\nClosed to our transports." : t.Sim.Shut(g, enemy) ? "\nClosed to the enemy's transports." : "" : ""), () => GroundPage.Open(water));
         }
-        // Bridges: the player's targets always, the larger ones from near by. A click looks at one on F11, Ground.
+        // Bridges: the player's targets always, the larger ones from near by. A click looks at one on F11, Orders.
         void Bridge(int key, bool picked)
         {
             var s = t.Sim.Span(key); if (s == null || !In(s.Lat, s.Lon) || war.WaitNow(key, s.Wide, at) > 0) return;

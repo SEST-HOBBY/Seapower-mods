@@ -33,7 +33,6 @@ internal static class WorldOperations
     // One price catalogue per world-map visit. The UI cache is mission-scoped
     // and returns nothing on the map, where each build took up to ~300 ms.
     private static CombatPrices mapPrices;
-    private static string[] integrations;
     private static readonly Dictionary<int, Tuple<long, string>> positions = new Dictionary<int, Tuple<long, string>>();
     // Manual reports in the loaded save. They also link Combat Costs when the
     // profile service record is read-only or could not be written.
@@ -73,15 +72,27 @@ internal static class WorldOperations
         Api.Log("World Operations enabled: F11 overview, forces, costs and independent service record; Dynamic Campaign Mod state and saves are read, never written");
     }
 
-    private static readonly string[] own = { "Overview", "Forces", "Combat Costs", "Service", "Land war", "Nuclear", "Space", "Situation" };
-    internal static string[] Tabs { get; private set; } = own;
+    // Five pages in place of nine (owner, 2 Jan 2027): what happens and needs
+    // you, what we have, what you can order, what it cost, and how you stand.
+    internal static readonly string[] Tabs = { "Situation", "Forces", "Orders", "Costs", "Campaign" };
+    private const int SituationTab = 0, ForcesTab = 1, OrdersTab = 2, CostsTab = 3, CampaignTab = 4;
 
-    // A page that another plugin of MNO's brings along: its tab stands after these.
-    internal sealed class Page { internal string Name; internal Func<object, string> Signature; internal Action<CampaignCosts.CostView, object, object, string, Action> Draw; } // view, sim, state, side, what was changed
+    // What another plugin of MNO's brings along for these pages (the ground
+    // missions of MNO.GroundWar.dll). Each may be null.
+    internal sealed class Page
+    {
+        internal Func<object, string> Signature;                                     // state
+        internal Func<object, object, string, List<PageOrder>> Orders;               // sim, state, side
+        internal Func<object, object, string, CampaignCosts.CostView, List<PageChoice>> UnderWay;
+        internal Action<object, object, string, CampaignCosts.CostView> Situation, Forces, Rules, Habits;
+    }
     private static readonly List<Page> more = new List<Page>();
-    internal static void Add(Page page) { more.Add(page); Tabs = own.Concat(more.Select(p => p.Name)).ToArray(); }
+    internal static void Add(Page page) => more.Add(page);
 
     internal static void Open(string page) { int at = Array.IndexOf(Tabs, page); if (!StrategicActive || at < 0) return; shown = true; SelectTab(at); }
+
+    // From the map: one order, on its page.
+    internal static void OpenOrder(string key) { if (!StrategicActive) return; Open("Orders"); PageOrders.Show(key); }
 
     // For the tutorial's lesson on this window: is it there, and which tab shows (-1: closed).
     internal static bool Installed => ledger != null && !stopped;
@@ -91,20 +102,18 @@ internal static class WorldOperations
     internal static void SelectTab(int value)
     {
         if (value < 0 || value >= Tabs.Length) return;
-        Tab = value; report = null; nextView = 0;
+        Tab = value; PageOrders.Show(null); Refresh();
     }
+    private static void Refresh() { report = null; nextView = 0; }
 
-    internal static void OpenCosts()
-    {
-        if (!StrategicActive) return;
-        Tab = 2; shown = true; report = null; nextView = 0;
-    }
+    internal static void OpenCosts() => Open("Costs");
 
+    // F11: what needs the player comes first.
     internal static void ToggleMapReport()
     {
         if (!StrategicActive) return;
         if (shown) shown = false;
-        else OpenCosts();
+        else Open("Situation");
     }
 
     private static object Get(object value, string name)
@@ -215,7 +224,7 @@ internal static class WorldOperations
             bool inBattle = currentPlan != null;
             if (StrategicActive != wasStrategic)
             {
-                shown = false; report = null; nextSample = 0; mapPrices = null; integrations = null;
+                shown = false; report = null; nextSample = 0; mapPrices = null;
                 WorldMapCostsButton.Remove();
                 if (StrategicActive) CombatHistory.Observe(null, null);
                 if (wasStrategic) NativeCombatSurface.Close();
@@ -513,10 +522,11 @@ internal static class WorldOperations
     {
         var b = new StringBuilder(scope).Append('|').Append(Tab).Append('|').Append(campaignName);
         int Size(string field) => (Get(state, field) as ICollection)?.Count ?? -1;
+        b.Append('|').Append(PageOrders.Signature(state, (DateTime)Get(state, "Now")));
+        void More() { b.Append('|').Append(SituationPage.Signature(state)).Append('|').Append(SpacePage.Signature(state)); foreach (var p in more) b.Append('|').Append(p.Signature(state)); }
         switch (Tab)
         {
-            case 0:
-                b.Append('|').Append(Dict(Get(state, "Points"), side)).Append('|').Append(Lookup(Get(state, "Renown"), side)).Append('|').Append(Lookup(Get(state, "Ranks"), side));
+            case SituationTab:
                 dispatches = new string[0];
                 if (IsRegional && state != null && unsupportedDispatchState != state.GetType())
                 {
@@ -528,40 +538,33 @@ internal static class WorldOperations
                     }
                     foreach (string line in dispatches) b.Append('|').Append(line);
                 }
-                score = WorldScore.Report(state, side);
-                foreach (string line in score) b.Append('|').Append(line);
+                foreach (var order in Rows(Get(state, "AdmiraltyOrders"))) b.Append('|').Append(S(order, "Id")).Append(':').Append(S(order, "Status"));
+                b.Append('|').Append(WorldRules.Until(state) == null);
+                More();
+                break;
+            case ForcesTab:
+                // A snapshot: rebuilt when task forces or squadrons are added
+                // or removed, the land war moves, or when Forces is selected again.
                 var owners = Get(state, "BaseOwner") as IDictionary;
                 b.Append('|').Append(owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side));
-                b.Append('|').Append(Size("TaskForces")).Append('|').Append(Size("Squadrons")).Append('|').Append(Size("BuildOrders")).Append('|').Append(Size("Operations"));
-                foreach (var order in Rows(Get(state, "AdmiraltyOrders"))) b.Append('|').Append(S(order, "Id")).Append(':').Append(S(order, "Status"));
+                b.Append('|').Append(Size("TaskForces")).Append('|').Append(Size("Squadrons")).Append('|').Append(mapPrices != null).Append('|').Append(WorldLandWar.Signature(state));
+                foreach (var p in more) b.Append('|').Append(p.Signature(state));
                 break;
-            case 1:
-                // A snapshot: rebuilt when task forces or squadrons are added
-                // or removed, or when Forces is selected again.
-                b.Append('|').Append(Size("TaskForces")).Append('|').Append(Size("Squadrons")).Append('|').Append(mapPrices != null);
+            case OrdersTab:
+                b.Append('|').Append(WorldLandWar.Signature(state)).Append('|').Append(LandMissiles.Signature(state));
+                More();
                 break;
-            case 2:
+            case CostsTab:
                 var games = CombatHistory.Games;
                 b.Append('|').Append(Dict(Get(state, "Points"), side)).Append('|').Append(ledger.Revision).Append('|').Append(ledger.ReadOnly).Append('|').Append(liveReports.Count)
                  .Append('|').Append(games.Count).Append('|').Append(games.Count == 0 ? "" : games[0].Id + ":" + games[0].EndedUtc).Append('|').Append(mapPrices != null);
                 break;
-            case 3:
-                b.Append('|').Append(ledger.Revision).Append('|').Append(ledger.ReadOnly);
-                break;
-            case 4:
-                b.Append('|').Append(WorldLandWar.Signature(state));
-                break;
-            case 5:
-                b.Append('|').Append(LandMissiles.Signature(state));
-                break;
-            case 6:
-                b.Append('|').Append(SpacePage.Signature(state));
-                break;
-            case 7:
-                b.Append('|').Append(SituationPage.Signature(state));
-                break;
-            default:
-                b.Append('|').Append(more[Tab - own.Length].Signature(state));
+            case CampaignTab:
+                b.Append('|').Append(Dict(Get(state, "Points"), side)).Append('|').Append(Lookup(Get(state, "Renown"), side)).Append('|').Append(Lookup(Get(state, "Ranks"), side));
+                b.Append('|').Append(ledger.Revision).Append('|').Append(ledger.ReadOnly).Append('|').Append(WorldRules.Until(state) == null);
+                score = WorldScore.Report(state, side);
+                foreach (string line in score) b.Append('|').Append(line);
+                More();
                 break;
         }
         return b.ToString();
@@ -571,68 +574,131 @@ internal static class WorldOperations
 
     private static CampaignCosts.CostView View()
     {
-        var v = new CampaignCosts.CostView { Title = Tab == 2 ? "COMBAT COSTS: THIS CAMPAIGN" : "CAMPAIGN: " + Tabs[Tab].ToUpperInvariant(), Subtitle = Subtitle(), World = true };
-        v.Notes[0] = "Orders and purchases are made in the campaign's own windows.";
-        v.Notes[1] = v.Notes[2] = "";
+        string key = Tab == CostsTab || Tab == ForcesTab || Tab == CampaignTab ? null : PageOrders.Open;
+        var v = new CampaignCosts.CostView { Title = Tab == CostsTab ? "COMBAT COSTS: THIS CAMPAIGN" : "GLOBAL COMMAND OPERATIONS: " + Tabs[Tab].ToUpperInvariant(), Subtitle = Subtitle(), World = true, Changed = Refresh, Place = Tab + "|" + key };
+        if (!IsRegional && Tab != CostsTab) v.Title = "CAMPAIGN: " + Tabs[Tab].ToUpperInvariant();
+        v.Notes[0] = v.Notes[1] = v.Notes[2] = "";
+        object sim = Prop(session, "Sim");
+        if (key != null && Alone(v, sim, key)) return v;
         switch (Tab) {
-            case 0: Overview(v); break;
-            case 1: Forces(v); break;
-            case 2: Costs(v); break;
-            case 3: Service(v); break;
-            case 4: LandWar(v); break;
-            case 5: Nuclear(v); break;
-            case 6: Space(v); break;
-            case 7: Situation(v); break;
-            default: more[Tab - own.Length].Draw(v, Prop(session, "Sim"), state, side, () => { report = null; nextView = 0; }); break;
+            case SituationTab: Situation(v, sim); break;
+            case ForcesTab: Forces(v, sim); break;
+            case OrdersTab: OrdersPage(v, sim); break;
+            case CostsTab: Costs(v); break;
+            case CampaignTab: Campaign(v, sim); break;
         }
         return v;
     }
 
-    private static void Overview(CampaignCosts.CostView v)
+    // ---- One order, or one list, on a page of its own ------------------------------------
+
+    private static bool Alone(CampaignCosts.CostView v, object sim, string key)
     {
-        v.AddCard("Campaign budget", Dict(Get(state, "Points"), side) + " credits");
-        Progression(v, state, definition, side);
-        foreach (string line in score)
-            v.AddDetail(line[0] == '#' ? CostLineKind.Section : CostLineKind.Item, line.TrimStart('#'));
+        PageOrder order = key == SpacePage.Satellites ? new PageOrder { Key = key, Title = "Satellites and ground stations", Draw = x => SpacePage.All(x, state, side) }
+            : SituationPage.Zone(sim, state) ?? AllOrders(sim).FirstOrDefault(o => o.Key == key);
+        if (order?.Draw == null) return false;
+        v.Back = order.Title; v.Return = () => { PageOrders.Show(null); Refresh(); };
+        Answer(v);
+        order.Draw(v);
+        return true;
+    }
+
+    private static void Answer(CampaignCosts.CostView v) { if (PageOrders.Said is string said) v.AddDetail(CostLineKind.Amount, said); }
+
+    private static List<PageOrder> AllOrders(object sim)
+    {
+        var all = new List<PageOrder>();
+        foreach (var p in more) all.AddRange(p.Orders(sim, state, side));
+        all.AddRange(SpacePage.Orders(state, side));
+        if (WorldLandWar.Read(sim, out _) is LandWarRules.Picture war && LandWarRules.Order(war, change => WorldScore.Change(state, s => change(s.Land))) is PageOrder next) all.Add(next);
+        if (LandMissiles.Entry(sim, state, side) is PageOrder nuclear) all.Add(nuclear);
+        return all;
+    }
+
+    private static List<PageChoice> UnderWay(CampaignCosts.CostView v, object sim) => more.SelectMany(p => p.UnderWay(sim, state, side, v)).Concat(SpacePage.UnderWay(state, side)).ToList();
+
+    private static void OrdersPage(CampaignCosts.CostView v, object sim)
+    {
+        v.Notes[0] = "Ships, aircraft, strikes, supplies and purchases are ordered in the campaign's own windows.";
+        Answer(v);
+        var all = AllOrders(sim);
+        if (all.Count == 0) { v.AddDetail(CostLineKind.Body, IsRegional ? "The orders of this page are switched off, or could not be read." : "The orders of this page belong to Global Command Operations."); return; }
+        void Line(PageOrder o)
+        {
+            var row = new PageChoice { Label = o.Title, Note = o.Lock == null ? o.Note : null, Value = o.Lock, Locked = o.Lock != null };
+            if (o.Draw != null) row.Button(o.Lock == null ? o.Verb : "Look", () => { PageOrders.Show(o.Key); Refresh(); });
+            v.AddChoice(row);
+        }
+        v.AddHeading("ORDERS YOU CAN GIVE");
+        foreach (var o in all.Where(o => o.Lock == null)) Line(o);
+        var way = UnderWay(v, sim);
+        v.AddHeading("UNDER WAY", way.Count == 0 ? "nothing" : way.Count.ToString());
+        foreach (var c in way) v.AddChoice(c);
+        var held = all.Where(o => o.Lock != null).ToList();
+        if (held.Count > 0) v.AddHeading("NOT YOURS YET", held.Count.ToString());
+        foreach (var o in held) Line(o);
+    }
+
+    // ---- Situation -----------------------------------------------------------------------
+
+    private static void Situation(CampaignCosts.CostView v, object sim)
+    {
+        v.Notes[0] = "The board shows what our side knows. What nobody has seen is not on it.";
+        v.Notes[1] = "A fight you take stops the clock when it comes. What you decide here holds for two days.";
+        Answer(v);
+        if (!SituationPage.Page(sim, state, v, out string reason) && IsRegional) v.AddDetail(CostLineKind.Body, reason);
+        foreach (var p in more) p.Situation?.Invoke(sim, state, side, v);
+        Tasks(v, state, definition, side);
+        if (IsRegional)
+        {
+            var way = UnderWay(v, sim);
+            v.AddHeading("YOUR ORDERS UNDER WAY", way.Count == 0 ? "none" : way.Count.ToString(), way.Count == 0);
+            foreach (var c in way) v.AddChoice(c);
+            if (way.Count == 0) v.AddDetail(CostLineKind.Body, "Orders has what you can send, look at or jam.");
+        }
+        SpacePage.Short(v, state, side);
+        SituationPage.Settled(v, state);
         if (IsRegional && dispatches.Length > 0)
         {
-            v.AddDetail(CostLineKind.Section, "CONTACT AND SUPPLY REPORTS  |  LAST 24 HOURS");
+            v.AddHeading("CONTACT AND SUPPLY REPORTS", dispatches.Length + " in 24 hours", true);
             foreach (string line in dispatches) v.AddDetail(CostLineKind.Item, line);
         }
-        var owners = Get(state, "BaseOwner") as IDictionary;
-        int ports = owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side);
-        v.AddDetail(CostLineKind.Section, "OUR FORCES AND BASES");
-        v.AddRow("Bases we hold", ports + " of " + Rows(Get(definition, "bases")).Count);
-        v.AddRow("Task forces", N(Rows(Get(state, "TaskForces")).Count(x => S(x, "SideId") == side)));
-        v.AddRow("Squadrons ashore", N(Rows(Get(state, "Squadrons")).Count(x => S(x, "SideId") == side)));
-        v.AddDetail(CostLineKind.Section, "ORDERS ON BOTH SIDES");
-        v.AddRow("Ships and units being built", N(Rows(Get(state, "BuildOrders")).Count));
-        v.AddRow("Admiralty tasks", N(Rows(Get(state, "AdmiraltyOrders")).Count));
-        v.AddRow("Operations", N(Rows(Get(state, "Operations")).Count));
-        v.AddDetail(CostLineKind.Time, "Routes, supply, convoys and ground operations are ordered in the campaign's own force, base and supply windows.");
+    }
+
+    // ---- Campaign ------------------------------------------------------------------------
+
+    private static void Campaign(CampaignCosts.CostView v, object sim)
+    {
+        Progression(v, state, definition, side);
+        v.AddCard("Campaign budget", Dict(Get(state, "Points"), side) + " credits");
+        foreach (string line in score)
+        {
+            if (line[0] != '#') { v.AddDetail(CostLineKind.Item, line); continue; }
+            var parts = line.TrimStart('#').Split(new[] { "  |  " }, StringSplitOptions.None);
+            v.AddHeading(parts[0], parts.Length < 2 ? null : string.Join("  |  ", parts.Skip(1).Select(PageBoardRules.Sentence)), true);
+        }
+        Service(v);
+        if (IsRegional)
+        {
+            int at = v.DetailRows.Count;
+            SituationPage.Rules(v, state);
+            SpacePage.Rule(v, state);
+            foreach (var p in more) p.Rules?.Invoke(sim, state, side, v);
+            if (v.DetailRows.Count > at)
+            {
+                var until = WorldRules.Until(state); bool free = WorldRules.Free(state);
+                v.Insert(at, "RULES OF THIS CAMPAIGN", until is DateTime last ? "open until " + MissileSite.At(last) : free ? "change at any time" : "fixed");
+                if (until is DateTime end) v.AddChoice(new PageChoice { Label = "As you want them?", Note = "They change how hard the war is, so they are chosen once. They fix themselves on " + MissileSite.At(end) + "." }.Button("Fix them now", () => { WorldRules.Fix(state); Refresh(); }, true));
+            }
+            at = v.DetailRows.Count;
+            SituationPage.Habits(v, state);
+            foreach (var p in more) p.Habits?.Invoke(sim, state, side, v);
+            if (v.DetailRows.Count > at) v.Insert(at, "HOW YOU LIKE TO PLAY", "change at any time");
+        }
         v.AddDetail(CostLineKind.Help, "HOW TO EARN AND SUPPLY");
         v.AddDetail(CostLineKind.Body, "Renown and budget come from battle results and from Admiralty tasks you accept and complete. Escort, area control, shadowing and tasks in several phases are worth looking for. Read each task's conditions: moving about, or ending a battle, earns nothing by itself.");
         v.AddDetail(CostLineKind.Body, "Supplies: depots feed convoys, airlift brings urgent ammunition, and loaded supply ships support forces at sea. Protect deliveries, and raise the supply priority of a base that runs short. Credits buy things; they are not supplies.");
-        if (integrations == null)
-        {
-            string[] types = { "WeaponCostsMod.Overlay", "SeaPowerTopo.Plugin", "IdentifyExpanded.Plugin" };
-            string[] names = { "Combat Cost Tracker (not needed)", "Topographic Map", "Identify Expanded" };
-            var assemblies = AppDomain.CurrentDomain.GetAssemblies();
-            // Loaded is all that can be told here: not that the author's entry point ran.
-            integrations = types.Select((t, i) => names[i] + " | " + (assemblies.Any(a => a.GetType(t, false) != null) ? "loaded" : "not loaded")).ToArray();
-        }
-        v.AddDetail(CostLineKind.Help, "OTHER MODS IN USE");
-        foreach (var line in integrations) v.AddDetail(CostLineKind.Item, line);
-        if (IsRegional)
-        {
-            var loaded = AppDomain.CurrentDomain.GetAssemblies();
-            foreach (var item in new[]{"DCMGroundForces","DCMBuildings"})
-            {
-                var found = loaded.FirstOrDefault(a=>!a.IsDynamic && a.GetName().Name==item);
-                v.AddDetail(CostLineKind.Item, (item=="DCMBuildings" ? "Construction Extension" : "Expanded Ground Forces") + " | " + (found==null ? "not loaded" : "loaded, " + found.GetName().Version));
-            }
-            v.AddDetail(CostLineKind.Time, "The last two are optional and subscribed to separately. Buildings appear at a base, divisions at a land front. Keel's window shows whether a loaded mod is also running.");
-        }
+        WhatCounts(v);
         v.AddDetail(CostLineKind.Help, "ABOUT THIS CAMPAIGN");
         v.AddDetail(CostLineKind.Body, WorldOpeningBriefing.CampaignTitle + " is fiction: who fights with whom, the forces and the stocks are assumptions. New bases and command stages apply to campaigns started after they were added; an older save keeps its forces and stocks. Dynamic Campaign Mod does not open saves made with its version 0.25 or older.");
     }
@@ -664,8 +730,13 @@ internal static class WorldOperations
             }
             else v.AddDetail(CostLineKind.Body, "Final command stage reached.");
         }
-        v.AddDetail(CostLineKind.Section, "ADMIRALTY TASKS");
+    }
+
+    internal static void Tasks(CampaignCosts.CostView v, object gameState, object def, string ours)
+    {
         var orders = Rows(Get(gameState, "AdmiraltyOrders")).Where(x => S(x, "SideId") == ours && (S(x, "Status") == "Offered" || S(x, "Status") == "Active")).OrderBy(x => (DateTime)Get(x, "Deadline")).ToList();
+        int running = orders.Count(x => S(x, "Status") == "Active");
+        v.AddHeading("YOUR ADMIRALTY TASKS", orders.Count == 0 ? "none on offer" : running + " active, " + (orders.Count - running) + " on offer");
         if (GcoCampaigns.IsWorld(S(def, "id")))
         {
             var support = orders.Where(x => RegionalWatch.Priority(S(x, "Kind"))).ToList();
@@ -684,45 +755,58 @@ internal static class WorldOperations
         if (orders.Count > 4) v.AddDetail(CostLineKind.Body, (orders.Count - 4) + " more in the Admiralty window.");
     }
 
-    private static void Forces(CampaignCosts.CostView v)
+    private static void Forces(CampaignCosts.CostView v, object sim)
     {
         var prices = MapPrices();
         var total = new CombatAmount();
         int ships = 0, airframes = 0;
-        v.AddDetail(CostLineKind.Basis, "As of " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + ". Click Forces again for the latest fuel, damage and readiness.");
-        v.AddDetail(CostLineKind.Section, "OUR FLEET");
-        foreach (var force in Rows(Get(state, "TaskForces")).Where(x => S(x, "SideId") == side).OrderBy(x => S(x, "Name")))
+        v.AddDetail(CostLineKind.Basis, "As of " + ((DateTime)Get(state, "Now")).ToString("d MMM yyyy HH:mm", CultureInfo.InvariantCulture) + ". Click Forces again for the latest. Click a group for what is in it.");
+        // The groups come first; every ship and aircraft stands one click deeper.
+        var fleet = Rows(Get(state, "TaskForces")).Where(x => S(x, "SideId") == side).OrderBy(x => S(x, "Name")).ToList();
+        double Fuel(object hull) => Convert.ToDouble(Get(hull, "Fuel"));
+        double Damage(object hull) => Convert.ToDouble(Get(hull, "Damage"));
+        var all = fleet.SelectMany(f => Rows(Get(f, "Ships"))).ToList();
+        v.AddHeading("OUR FLEET", all.Count == 0 ? "no ships" : "lowest fuel " + Percent(all.Min(Fuel)), fleet.Count > 12);
+        foreach (var force in fleet)
         {
-            v.AddDetail(CostLineKind.Mission, Clean(Get(force, "Name")));
-            foreach (var hull in Rows(Get(force, "Ships")))
+            var hulls = Rows(Get(force, "Ships"));
+            int hurt = hulls.Count(h => Damage(h) > 0);
+            v.AddHeading(Clean(Get(force, "Name")), hulls.Count + (hulls.Count == 1 ? " ship" : " ships") + (hulls.Count == 0 ? "" : ", fuel " + Percent(hulls.Min(Fuel))) + (hurt > 0 ? ", " + hurt + " damaged" : ""), true, CostLineKind.Mission);
+            foreach (var hull in hulls)
             {
                 ships++;
                 string uid = S(hull, "UnitIni");
                 var price = prices?.Read("vessel", uid, "vessels") ?? new CombatPrice();
                 total.Add(price, 1);
-                double damage = Convert.ToDouble(Get(hull, "Damage"));
-                v.AddRow(Clean(Get(hull, "Name")) + "  |  " + CostNames.Of("vessel", uid) + "  |  " + (damage > 0 ? "damage " + Percent(damage) + ", " : "") + "fuel " + Percent(Get(hull, "Fuel")),
+                v.AddRow(Clean(Get(hull, "Name")) + "  |  " + CostNames.Of("vessel", uid) + "  |  " + (Damage(hull) > 0 ? "damage " + Percent(Damage(hull)) + ", " : "") + "fuel " + Percent(Fuel(hull)),
                     price.Amount.HasValue ? CombatAmount.Money(price.Amount.Value) : "no price", Clean(uid) + (price.Amount.HasValue ? ". Price from " + Clean(price.Source) : ""));
             }
         }
-        v.AddDetail(CostLineKind.Section, "AIRCRAFT ASHORE");
+        bool Ready(object frame) => S(frame, "Status") == "Ready" || S(frame, "Status") == "Armed";
+        var wings = Rows(Get(state, "Squadrons")).Where(x => S(x, "SideId") == side).OrderBy(x => S(x, "Name")).ToList();
+        var frames = wings.SelectMany(w => Rows(Get(w, "Airframes"))).ToList();
+        v.AddHeading("AIRCRAFT ASHORE", frames.Count(Ready) + " of " + frames.Count + " ready", true);
         var bases = Rows(Get(definition, "bases")).GroupBy(b => S(b, "id")).ToDictionary(g => g.Key, g => Clean(Get(g.First(), "name")), StringComparer.Ordinal);
-        foreach (var squadron in Rows(Get(state, "Squadrons")).Where(x => S(x, "SideId") == side).OrderBy(x => S(x, "Name")))
+        foreach (var squadron in wings)
         {
             var rows = Rows(Get(squadron, "Airframes"));
             airframes += rows.Count;
-            v.AddDetail(CostLineKind.Mission, Clean(Get(squadron, "Name")) + " | " + BaseName(S(squadron, "BaseId"), bases));
+            v.AddHeading(Clean(Get(squadron, "Name")) + ", " + BaseName(S(squadron, "BaseId"), bases), rows.Count(Ready) + " of " + rows.Count + " ready", true, CostLineKind.Mission);
             foreach (var g in rows.GroupBy(x => S(x, "UnitIni")))
             {
                 var price = prices?.Read("aircraft", g.Key, "aircraft") ?? new CombatPrice();
                 total.Add(price, g.Count());
-                v.AddRow(g.Count() + " x " + CostNames.Of("aircraft", g.Key) + "  |  " + g.Count(x => S(x, "Status") == "Ready" || S(x, "Status") == "Armed") + " ready",
+                v.AddRow(g.Count() + " x " + CostNames.Of("aircraft", g.Key) + "  |  " + g.Count(Ready) + " ready",
                     price.Amount.HasValue ? CombatAmount.Money(price.Amount.Value * g.Count()) : "no price", Clean(g.Key) + (price.Amount.HasValue ? ". Price from " + Clean(price.Source) : ""));
             }
         }
+        LandWar(v, sim);
+        foreach (var p in more) p.Forces?.Invoke(sim, state, side, v);
+        var owners = Get(state, "BaseOwner") as IDictionary;
+        v.AddCard("Ships", N(ships), fleet.Count + (fleet.Count == 1 ? " task force" : " task forces"), 2);
+        v.AddCard("Aircraft ashore", N(airframes), wings.Count + (wings.Count == 1 ? " squadron" : " squadrons"), 2);
+        v.AddCard("Bases we hold", N(owners == null ? 0 : owners.Values.Cast<object>().Count(x => Convert.ToString(x) == side)), "of " + bases.Count, 2);
         v.AddCard("Estimated worth", total.Text, "ships and aircraft ashore" + (total.Unknown > 0 ? ", " + total.Unknown + " without a price" : ""));
-        v.AddCard("Ships", N(ships), null, 2);
-        v.AddCard("Aircraft ashore", N(airframes), null, 2);
         v.Notes[0] = "Prices are estimates in US dollars" + (prices == null ? ", and none could be read" : " (" + prices.Basis + ")") + ". Aircraft aboard ships, weapons, cargo and ground units are not counted.";
     }
 
@@ -767,53 +851,14 @@ internal static class WorldOperations
         return games;
     }
 
-    // LandWarRules.cs has the page; WorldLandWar.cs reads it.
-    private static void LandWar(CampaignCosts.CostView v)
+    // LandWarRules.cs has the lines; WorldLandWar.cs reads them.
+    private static void LandWar(CampaignCosts.CostView v, object sim)
     {
-        v.Notes[0] = "Air support, strikes and convoys are ordered in Dynamic Campaign Mod's own windows; its Fronts window has the map.";
-        v.Notes[1] = "What is said of the enemy is what our troops and reconnaissance see.";
-        var war = WorldLandWar.Read(Prop(session, "Sim"), out string reason);
-        if (war == null) { v.AddDetail(CostLineKind.Body, reason); return; }
-        v.AddCard("Divisions on land", N(war.Divisions));
-        v.AddCard("Divisions at sea", N(war.AtSea.Count));
-        v.AddCard("Fronts with fighting", N(war.Fronts.Count), null, 2);
-        LandWarRules.Page(war, v.AddSummary, v.AddDetail, v.AddChoice, change =>
-        {
-            WorldScore.Change(state, s => change(s.Land));
-            report = null; nextView = 0;
-        });
-    }
-
-    // LandMissilesRules.cs has the page; LandMissiles.cs reads it and fires.
-    private static void Nuclear(CampaignCosts.CostView v)
-    {
-        v.Notes[0] = "The enemy answers a nuclear strike in kind. The first use costs score, war will and the goodwill of neutral countries.";
-        v.Notes[1] = "Missiles aboard submarines are fired from the submarine's own orders menu.";
-        if (WorldNuclear.Rules(state) is NuclearRules rules)
-        {
-            v.AddCard("Our nuclear missiles", rules.Open(side) ? "Released" : "Locked");
-            v.AddCard("The enemy's", rules.Open(CampaignScore.Other(side)) ? "Released" : "Locked", null, 1);
-        }
-        if (!LandMissiles.Page(Prop(session, "Sim"), state, side, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
-            v.AddDetail(CostLineKind.Body, reason);
-    }
-
-    // SpacePage.cs has the page.
-    private static void Space(CampaignCosts.CostView v)
-    {
-        v.Notes[0] = "Satellites in low orbits can be shot down. Those far out can only be jammed or lose their ground stations.";
-        v.Notes[1] = "Numbers of satellites and missiles are MNO's own estimates for 2028.";
-        if (!SpacePage.Page(state, side, v.AddCard, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
-            v.AddDetail(CostLineKind.Body, reason);
-    }
-
-    // SituationPage.cs has the page.
-    private static void Situation(CampaignCosts.CostView v)
-    {
-        v.Notes[0] = "The board shows what our side knows. What nobody has seen is not on it.";
-        v.Notes[1] = "A fight you take stops the clock when it comes. What you decide here holds for two days.";
-        if (!SituationPage.Page(Prop(session, "Sim"), state, v.AddCard, v.AddSummary, v.AddDetail, v.AddChoice, () => { report = null; nextView = 0; }, out string reason))
-            v.AddDetail(CostLineKind.Body, reason);
+        v.Notes[1] = "Air support, strikes and convoys are ordered in the campaign's own windows; its Fronts window has the map. What is said of the enemy is what our troops and reconnaissance see.";
+        var war = WorldLandWar.Read(sim, out string reason);
+        if (war != null) { LandWarRules.Page(war, v); return; }
+        v.AddHeading("THE LAND WAR", null, true);
+        v.AddDetail(CostLineKind.Body, reason);
     }
 
     private static void Service(CampaignCosts.CostView v)
@@ -822,11 +867,10 @@ internal static class WorldOperations
         int earned = ribbons.Count(r => r.Earned);
         var tasks = ledger.AdmiraltyTasks(scope);
         int operations = tasks.Count(t => t.Operation);
-        v.AddCard("Service ribbons earned", earned + " of " + ribbons.Count());
-        v.AddCard("Battles you fought", N(ledger.Entries.Count(e => e.Scope == scope && e.Manual)), null, 2);
-        v.AddCard("Admiralty tasks completed", N(tasks.Count), (tasks.Count - operations) + (tasks.Count - operations == 1 ? " order, " : " orders, ") + operations + (operations == 1 ? " operation" : " operations"), 2);
-        v.Notes[0] = "These ribbons are MNO's own and fictional. They bring no renown, credits or supplies.";
-        v.Notes[1] = "The record belongs to this campaign and your side, across all its saves.";
+        v.AddHeading("SERVICE RIBBONS", earned + " of " + ribbons.Count() + " earned", true);
+        v.AddRow("Battles you fought", N(ledger.Entries.Count(e => e.Scope == scope && e.Manual)));
+        v.AddDetail(CostLineKind.Item, "Admiralty tasks completed: " + N(tasks.Count) + " (" + (tasks.Count - operations) + (tasks.Count - operations == 1 ? " order, " : " orders, ") + operations + (operations == 1 ? " operation)" : " operations)"));
+        v.AddDetail(CostLineKind.Time, "These ribbons are MNO's own and fictional. They bring no renown, credits or supplies. The record belongs to this campaign and your side, across all its saves.");
         if (ledger.ReadOnly) v.AddDetail(CostLineKind.Body, "The service record could not be read. The file is left as it is, and nothing new is added.");
         foreach (var r in ribbons.OrderByDescending(r => r.Earned))
         {
@@ -835,7 +879,11 @@ internal static class WorldOperations
             v.DetailRows.Add(new CostReportLine(r.Earned ? CostLineKind.Ribbon : CostLineKind.Mission, name, r.Earned ? r.Colours : null));
             v.AddDetail(CostLineKind.Breakdown, r.Citation);
         }
-        v.AddDetail(CostLineKind.Help, "WHAT COUNTS");
+    }
+
+    private static void WhatCounts(CampaignCosts.CostView v)
+    {
+        v.AddDetail(CostLineKind.Help, "WHAT COUNTS FOR THE RIBBONS");
         v.AddDetail(CostLineKind.Body, "Battles: the ones you fought yourself, to their report. Battles resolved automatically do not count. Theatre ribbons need a battle in that theatre. Watch ribbons count the campaign days on which you fought.");
         v.AddDetail(CostLineKind.Body, "Admiralty tasks: each completed order counts once, and each multi-phase operation once when its final phase completes. Failed, lapsed, declined and cancelled tasks do not count, nor do those carried out in part. A task completed again after loading a save counts once.");
         v.AddDetail(CostLineKind.Body, "Convoy Protection counts convoy-escort orders and convoy-run operations. Route Security counts convoy-run operations, whose first phase clears the convoy's route. Maritime Surveillance counts shadowing orders and fleet-action operations, which open with shadowing. Every kind of task counts towards the Commendation and Versatility.");

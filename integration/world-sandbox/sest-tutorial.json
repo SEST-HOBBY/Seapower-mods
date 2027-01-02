@@ -194,12 +194,12 @@
       {
         "id": "costs",
         "title": "What it cost",
-        "text": "Every missile has a price, and MNO keeps the books. F11 on the campaign map opens World Operations. Its Combat Costs tab adds up, in dollars, what the battles you played yourself spent and destroyed. The Overview tab shows the command stage you have reached and the score of both coalitions. With your own choice of nations it also shows what neutral countries think of you. The dollars are estimates and nobody sends you the bill: the Shipyard asks for points, not dollars.",
-        "short": "on the campaign map, press F11, read Combat Costs, then Overview",
+        "text": "Every missile has a price, and MNO keeps the books. F11 on the campaign map opens a window of five pages, and the first says what needs you. Its Costs page adds up, in dollars, what the battles you played yourself spent and destroyed. The Campaign page shows the command stage you have reached and the score of both coalitions. With your own choice of nations it also shows what neutral countries think of you. The dollars are estimates and nobody sends you the bill: the Shipyard asks for points, not dollars.",
+        "short": "on the campaign map, press F11, read Costs, then Campaign",
         "opens": [],
         "tasks": [
-          { "text": "Open World Operations with F11 and look at Combat Costs", "done": "note:f11:costs" },
-          { "text": "Go to the Overview tab", "done": "note:f11:overview" }
+          { "text": "Press F11 and look at Costs", "done": "note:f11:costs" },
+          { "text": "Go to the Campaign page", "done": "note:f11:campaign" }
         ]
       },
       {

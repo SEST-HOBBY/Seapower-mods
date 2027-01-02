@@ -35,7 +35,7 @@ SOURCE = HERE / "sest-tutorial.json"
 FILE_NAME = "sest-tutorial.json"
 FORMAT = 1
 OWN_KEYS = {"format", "row", "removeForces", "forces"}
-F11_TABS = {"overview", "forces", "costs", "service", "land", "nuclear"}
+F11_TABS = {"situation", "forces", "orders", "costs", "campaign"}
 
 
 def load(path=SOURCE):

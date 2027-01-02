@@ -251,16 +251,19 @@ static class WorldCalmTests
     static object Call(MethodInfo m, object arg) => m.Invoke(null, new[] { arg });
     static bool Leave(object sim, object engagement) { bool left = (bool)Call(T("Core.Sim.CommandBattles"), "LeaveToCommanders", sim, engagement); Runs(); return left; }
 
-    static readonly List<string> lines = new List<string>();
-    static readonly Dictionary<string, Action<int>> arrows = new Dictionary<string, Action<int>>();
-    static readonly Dictionary<string, string> shown = new Dictionary<string, string>();
-    static void Line<K>(K kind, string text) => lines.Add(text);
-    static void Draw(object sim, object state)
+    static PageView view;
+    static List<string> lines => view.Lines;
+    static Dictionary<string, Action<int>> arrows => view.Steps;
+    static Dictionary<string, string> shown => view.Values;
+    static void Press(string line, string button) { string key = line + ": " + button; Check(view.Buttons.ContainsKey(key), "no button \"" + key + "\" among " + string.Join(", ", view.Buttons.Keys)); view.Buttons[key](); }
+    static string Fight => view.Values.Keys.FirstOrDefault(k => view.Buttons.ContainsKey(k + ": I take it") || view.Buttons.ContainsKey(k + ": Ask me then"));
+    static void Draw(object sim, object state, string zone = null)
     {
-        lines.Clear(); arrows.Clear(); shown.Clear();
-        var line = Delegate.CreateDelegate(typeof(Action<,>).MakeGenericType(R("CostLineKind"), typeof(string)), typeof(WorldCalmTests).GetMethod(nameof(Line), All).MakeGenericMethod(R("CostLineKind")));
-        Check((bool)R("SituationPage").GetMethod("Page", All).Invoke(null, new object[] { sim, state, (Action<string, string, string, int>)((n, v, note, tone) => lines.Add("[" + n + ": " + v + " (" + note + ")]")), line, line,
-            (Action<string, string, Action<int>>)((label, value, step) => { while (arrows.ContainsKey(label)) label += "'"; shown[label] = value; arrows[label] = step; }), (Action)(() => { }), null }), "the page is there");
+        view = view ?? new PageView(rt); view.Clear();
+        PageView.Call(R("PageOrders"), "Show", zone);
+        if (zone != null) { view.Orders(new[] { R("SituationPage").GetMethods(All).Single(m => m.Name == "Zone" && m.GetParameters().Length == 2).Invoke(null, new[] { sim, state }) }); Runs(); return; }
+        view.Add(v => Check((bool)PageView.Call(R("SituationPage"), "Page", sim, state, v, null), "the page is there"));
+        view.Add(v => { PageView.Call(R("SpacePage"), "Short", v, state, Player(state)); PageView.Call(R("SituationPage"), "Settled", v, state); PageView.Call(R("SituationPage"), "Rules", v, state); PageView.Call(R("SituationPage"), "Habits", v, state); });
         Runs();
     }
 
@@ -361,19 +364,17 @@ static class WorldCalmTests
         ((IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts")).Clear(); ((IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts"))[Get(seen, "Id")] = contact;
         Draw(sim, state);
         foreach (string l in lines.Concat(shown.Select(x => x.Key + " < " + x.Value + " >"))) Console.WriteLine("  | " + l);
-        Check(lines.Any(l => System.Text.RegularExpressions.Regex.IsMatch(l, "^Against: 4 ships \\| 1[0-9][0-9] nm away, last seen 2 hours ago")) && !lines.Any(l => l.Contains("8 ships")), "the board shows what is known, and no more");
+        Check(lines.Any(l => System.Text.RegularExpressions.Regex.IsMatch(l, "^Against 4 ships, 1[0-9][0-9] nm away, last seen 2 hours ago")) && !lines.Any(l => l.Contains("8 ships")), "the board shows what is known, and no more");
         string signed = (string)Call(R("SituationPage"), "Signature", state);
-        string fight = lines.First(l => l.StartsWith("1. ")); Check(fight.Skip(3).Any(char.IsLower) && fight.Skip(3).Any(char.IsUpper), "the fight's names as they are written: " + fight);
-        arrows["This fight is"](1); Draw(sim, state); Check(shown["This fight is"] == "yours" && (string)Call(R("SituationPage"), "Signature", state) != signed, "taken with one press");
+        string fight = Fight; Check(fight.Any(char.IsLower) && fight.Any(char.IsUpper), "the fight's names as they are written: " + fight);
+        Press(fight, "I take it"); Draw(sim, state); Check(shown[fight] == "yours" && (string)Call(R("SituationPage"), "Signature", state) != signed, "taken with one press");
         // With the satellites: a look at him from here, out of the same looks as on the Space page.
         object space = Call(R("WorldSpace"), "War", state);
-        Check(lines.Any(l => l.StartsWith("Our satellites over the sea | good")) && lines.Any(l => l.StartsWith("The enemy's | good | he knows where our ships are")), "who can see whom");
-        Check(shown["Satellite look"].StartsWith("2 looks left today"), "a task group's commander has two looks a day");
-        arrows["Satellite look"](-1); Check(((IList)Get(space, "Asks")).Count == 0, "the left arrow orders nothing");
+        Check(lines.Any(l => l.StartsWith("Our satellites over the sea | good")) && lines.Any(l => l.StartsWith("The enemy's | good")) && lines.Any(l => l == "WHO CAN SEE WHOM | he knows where our ships are"), "who can see whom");
         string before = (string)Call(R("SituationPage"), "Signature", state);
-        arrows["Satellite look"](1); Draw(sim, state);
+        Press(fight, "Satellite look"); Draw(sim, state);
         object ask = Each(Get(space, "Asks")).Single();
-        Check((string)Get(ask, "Place") == "c:" + Get(seen, "Id") && Math.Abs((double)Get(ask, "Lat") - (a + 2.5)) < 1e-6 && lines.Any(l => l.StartsWith("Satellite pictures of them on ")) && (string)Call(R("SituationPage"), "Signature", state) != before, "a look at the place he was last seen");
+        Check((string)Get(ask, "Place") == "c:" + Get(seen, "Id") && Math.Abs((double)Get(ask, "Lat") - (a + 2.5)) < 1e-6 && lines.Any(l => l.Contains(" Satellite pictures of them on ")) && !view.Buttons.ContainsKey(fight + ": Satellite look") && (string)Call(R("SituationPage"), "Signature", state) != before, "a look at the place he was last seen");
         object watch = R("WorldSpace").GetField("day", All).GetValue(null);
         void Found() { Set(space, "ToldAt", Now(state).AddHours(-7)); Set(space, "WarnedAt", Now(state).AddHours(-13)); Set(space, "New", 3); Set(space, "Under", 2); Set(space, "Newest", "06:00"); R("WorldSpace").GetMethod("Digest", All).Invoke(null, new object[] { state, Now(state) }); }
         if (watch == null) { watch = New(R("WorldSpace").GetField("day", All).FieldType); R("WorldSpace").GetField("day", All).SetValue(null, watch); }
@@ -382,7 +383,7 @@ static class WorldCalmTests
         Check(Told() == had && ((string)Call(p, "Summary")).Contains("Satellites located 3 groups that we had lost or not seen before. Enemy satellites looked at our forces at sea 2 times."), "what satellites find is in the daily summary");
         Set(p, "Calm", false); Found(); Check(Told() == had + 2, "as now: their own messages"); Set(p, "Calm", true); Runs();
         arrows["Pace"](1); Draw(sim, state); Check(shown["Pace"] == "As now" && !(bool)Get(p, "Calm"), "the pace can be changed"); arrows["Pace"](1);
-        ((IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts")).Clear(); Draw(sim, state); Check(!arrows.ContainsKey("This fight is"), "an empty board");
+        ((IDictionary)Get(Call(state, "IntelOf", "blue"), "Contacts")).Clear(); Draw(sim, state); Check(Fight == null, "an empty board");
 
         // Saved with the campaign's score.
         object score = Call(R("WorldScore"), "ScoreOf", state), back = Call(score.GetType(), "Load", Call(R("StormSidecar"), "ParseJson", Json(Call(score, "Save"))));
@@ -411,7 +412,7 @@ static class WorldCalmTests
         foreach (bool calm in new[] { true, false })
         {
             string pace = calm ? "calm" : "as now";
-            Set(p, "Calm", calm); Set(p, "Asked", default(DateTime)); Known(b); Draw(sim, state); arrows["This fight is"](-1); Draw(sim, state); Check(shown["This fight is"] == "left to the commanders", "left: " + shown["This fight is"]);
+            Set(p, "Calm", calm); Set(p, "Asked", default(DateTime)); Known(b); Draw(sim, state); string f = Fight; Press(f, "Leave it"); Draw(sim, state); Check(shown[f] == "left to the commanders", "left: " + shown[f]);
             Reload();
             Check(!Leave(sim, Engage(sim, state, lead, c)), pace + ": leaving the fight with B decides nothing about C");
             var said = Each(Get(state, "Messages")).Count; var had = new HashSet<object>(Each(Get(state, "Reports")));
@@ -427,7 +428,7 @@ static class WorldCalmTests
         object other = Put(state, "blue", "Other group", Destroyer, 2, a + 10, o + 30), near = Put(state, "red", "Near", Destroyer, 2, a + 10.7, o + 30), third = Put(state, "red", "Third", Destroyer, 2, a + 9.3, o + 33);
         Call(Get(state, "Command"), "Sync", state);
         bool His(object e) => (bool)Call(T("Core.Sim.CommandBattles"), "PlayersBattle", state, e);
-        Set(p, "Calm", true); Known(near); Draw(sim, state); arrows["This fight is"](1); Reload();
+        Set(p, "Calm", true); Known(near); Draw(sim, state); Press(Fight, "I take it"); Reload();
         object there = Get(near, "Position"); Set(near, "Position", Point(a + 30, o + 30));
         Check(!His(Engage(sim, state, other, third)), "no other fight of that group is his"); Set(near, "Position", there);
         Check(His(Engage(sim, state, other, near)), "the fight he took is");
@@ -615,6 +616,37 @@ static class WorldCalmTests
         Hours10(s2, now, 1.5); Check(Each(Get(Zones(now), "Zones")).Count == 2, "two when he asks for two");
     }
 
+    // The eight settings that change the war: free for three campaign days, then fixed (WorldRules.cs).
+    static void Fixed()
+    {
+        var rules = R("WorldRules"); rules.GetField("On", All).SetValue(null, true); R("WorldCalm").GetField("Chosen", All).SetValue(null, true);
+        object state = Begin(Start("gco_us_luzon_strait"), out object sim);
+        object score = Call(R("WorldScore"), "ScoreOf", state);
+        DateTime? Until() => (DateTime?)Call(rules, "Until", state);
+        int Said(string what) => Each(Get(state, "Messages")).Count(m => ((string)Get(m, "Text")).Contains(what));
+        Check(Until() == Now(state).AddHours(72) && (DateTime)Get(score, "RulesUntil") == default, "before the clock has run, three days from now");
+        Hours10(sim, state, 1);
+        DateTime until = Until().Value; Check((until - Now(state)).TotalHours > 70 && (until - Now(state)).TotalHours <= 72 && Said("The rules of this campaign can be set until") == 1, "the days begin with the clock, and he is told once");
+        Draw(sim, state); Check(view.Locked.Count == 0 && arrows.ContainsKey("Action zones") && lines.Any(l => l.Contains("set")), "all of them can be chosen: " + string.Join(", ", arrows.Keys));
+        Set(Zones(state), "Count", 2); Draw(sim, state); var wars = new[] { "Action zones", "His strength there", "What he may send", "Escalation", "A new one" }; Check(wars.All(arrows.ContainsKey), "the five of the action zones");
+        // Kept with a saved game, and a save from before this has its three days too.
+        string saved = Json(Call(score, "Save")); object read = R("CampaignScore").GetMethod("Load", All).Invoke(null, new object[] { Call(R("StormSidecar"), "ParseJson", saved) });
+        Check((DateTime)Get(read, "RulesUntil") == until && !(bool)Get(read, "RulesTold"), "saved and read back");
+        var old = (IDictionary)Call(R("StormSidecar"), "ParseJson", saved); old.Remove("rulesUntil"); old.Remove("rulesTold");
+        Check((DateTime)Get(R("CampaignScore").GetMethod("Load", All).Invoke(null, new object[] { old }), "RulesUntil") == default, "an older save: not begun");
+        // The reminder twelve hours before, once; then they stay.
+        Set(score, "RulesUntil", Now(state).AddHours(12.5)); Hours10(sim, state, 0.3); Check(Said("This is the last chance") == 0, "not yet");
+        Hours10(sim, state, 1); Check(Said("This is the last chance") == 1 && (bool)Get(score, "RulesTold"), "the reminder"); Hours10(sim, state, 1); Check(Said("This is the last chance") == 1, "once");
+        Set(score, "RulesUntil", Now(state).AddMinutes(5)); Hours10(sim, state, 0.5);
+        Check(Until() == null && !(bool)Call(rules, "Free", state), "fixed"); Draw(sim, state);
+        Console.WriteLine("  fixed: " + string.Join(", ", view.Locked.Select(k => k + " < " + shown[k] + " >")) + "; free: " + string.Join(", ", arrows.Keys));
+        Check(view.Locked.SetEquals(wars) && arrows.ContainsKey("Pace") && arrows.ContainsKey("Battles") && !wars.Any(arrows.ContainsKey), "the war's are shown and locked, comfort stays free");
+        // "Fix them now", and the switch that undoes it all.
+        object second = Begin(Start("gco_us_luzon_strait"), out object sim2); Call(rules, "Fix", second); Check((DateTime?)Call(rules, "Until", second) == null && !(bool)Call(rules, "Free", second), "he can fix them at once");
+        Hours10(sim2, second, 1); Check(!Each(Get(second, "Messages")).Any(m => ((string)Get(m, "Text")).Contains("can be set until")), "and hears no more of it");
+        rules.GetField("On", All).SetValue(null, false); Check((bool)Call(rules, "Free", second), "WorldRulesFixed=0: everything is free");
+    }
+
     static void ZonesPlay()
     {
         R("WorldCalm").GetField("Chosen", All).SetValue(null, true);
@@ -624,8 +656,11 @@ static class WorldCalmTests
         var zones = Each(Get(all, "Zones")); Check(zones.Count == 3, "three zones");
         Draw(sim, state); foreach (string l in lines) Console.WriteLine("    | " + l); foreach (var x in shown) Console.WriteLine("    > " + x.Key + ": " + x.Value);
         int before = Each(Get(state, "TaskForces")).Count;
-        arrows["Look first"](1); Check(Get(zones[0], "Look") is DateTime look && look > Now(state), "a satellite is turned to it");
-        arrows["Take it"](1); arrows["Or not'"](1); string passed = (string)Get(zones[2], "Region"); arrows["Or not''"](-1);
+        string Key(int i) => "zone:" + Get(zones[i], "Name"); string passed = (string)Get(zones[2], "Region");
+        Check(view.Buttons.Keys.Count(k => k.StartsWith("Action zone ") && k.EndsWith(": Look at it")) == 3, "each of them needs him");
+        Draw(sim, state, Key(0)); foreach (var x in view.Rows) Console.WriteLine("    : " + x.Key);
+        Press("His strength", "Satellite look"); Check(Get(zones[0], "Look") is DateTime look && look > Now(state), "a satellite is turned to it");
+        Draw(sim, state, Key(0)); Press("Take it", "Take it"); Draw(sim, state, Key(1)); Press("Take it", "Leave it to others"); Draw(sim, state, Key(2)); Press("Take it", "Let it go");
         object mine = zones[0], others = zones[1];
         Check(Get(mine, "Phase").ToString() == "Taken" && Get(others, "Phase").ToString() == "Left" && (int)Get(all, "Passed") == 1 && ((Dictionary<string, int>)Get(all, "Pressure"))[passed] == 1, "one taken, one left to others, one let go");
         Hours10(sim, state, 40, () => GroupOf(state, mine) != null && OrderOf(state, mine) != null);
@@ -888,8 +923,8 @@ static class WorldCalmTests
         nav = T("Core.Geo.NavGrid").GetConstructors(All).First(c => c.GetParameters().Length == 2).Invoke(new[] { map, Get(definition, "bounds") });
         units = new Units().GetTransparentProxy();
         // One part alone, so that the parts can be run side by side.
-        if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
-        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Skip(); Week(); War();
+        if (args.Length > 4) { typeof(WorldCalmTests).GetMethod(args[4], All, null, Type.EmptyTypes, null).Invoke(null, null); Console.WriteLine("World calm, " + args[4] + ": " + checks + " checks passed."); return; }
+        FirstPage(); Starts(); Contacts(); Decisions(); Shapes(); ZonesOpen(); ZonesPlay(); Fixed(); Skip(); Week(); War();
         Console.WriteLine("World calm: " + checks + " checks passed.");
     }
 }

@@ -24,6 +24,7 @@ CostCompactRules.cs
 CostLineKind.cs
 CostReportLine.cs
 PageBoardRules.cs
+PageChoice.cs
 DcmContracts.cs
 DcmImages.cs
 DeckStockRules.cs

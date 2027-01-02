@@ -143,7 +143,7 @@ internal static class WorldNuclear
     }
 
     internal static bool Running => !stopped && willOn != null;
-    private static bool World(object state) => state != null && GcoCampaigns.IsWorld(definitionId.GetValue(definitionField.GetValue(state)) as string);
+    private static bool World(object state) => state != null && definitionField != null && GcoCampaigns.IsWorld(definitionId.GetValue(definitionField.GetValue(state)) as string);
     internal static DateTime Now(object state) => (DateTime)now.GetValue(state);
     internal static bool Player(object state, string side) => (bool)isPlayer.Invoke(state, new object[] { side });
     internal static NuclearRules Rules(object state) => WorldScore.ScoreOf(state)?.Nuclear;
@@ -156,7 +156,7 @@ internal static class WorldNuclear
     internal static object StateIn(object sim) => simState.GetValue(sim);
     internal static object Strikes(object sim) => simStrikes.GetValue(sim);
     internal static bool InWorld(object state) => World(state);
-    internal static string CampaignId(object state) => definitionId.GetValue(definitionField.GetValue(state)) as string;
+    internal static string CampaignId(object state) => definitionField == null ? null : definitionId.GetValue(definitionField.GetValue(state)) as string;
     internal static bool InTutorial(object state) => CampaignId(state) == GcoCampaigns.Tutorial;
     // For WorldSpace.cs, which asks here with these rules off too.
     internal static void Ready(Assembly a) { if (willOn == null) Bind(a); }
@@ -374,7 +374,7 @@ internal static class WorldNuclear
             (mine ? "Expect an answer in kind." : released ? "Our own nuclear missiles are released. " + How(state, on) + "." : "Our nuclear missiles stay released."), alert, stopAttacked);
     }
 
-    internal static string How(object state, string side) => "Order them from the menu of a ballistic missile submarine at sea" + (LandMissiles.Any(state, side) ? ", or from the silos and launchers ashore with F11, Nuclear" : "") + (BuilderNuclear.Any(state, side) ? ", or from your own silos and launchers" : "");
+    internal static string How(object state, string side) => "Order them from the menu of a ballistic missile submarine at sea" + (LandMissiles.Any(state, side) ? ", or from the silos and launchers ashore with F11, Orders" : "") + (BuilderNuclear.Any(state, side) ? ", or from your own silos and launchers" : "");
 
     private static void Will(object state, string side, double amount, string why)
     {
@@ -421,7 +421,7 @@ internal static class WorldNuclear
         if (!rules.Authority && !rules.Open(his) && NuclearAuthority.May(state) && Armed(state, his))
         {
             WorldScore.Change(state, s => s.Nuclear.Authority = true);
-            Tell(state, "Your rank now lets you order the first use of nuclear weapons: F11, Nuclear. The first use costs score and nearly every neutral friend, and the enemy will answer.", notice);
+            Tell(state, "Your rank now lets you order the first use of nuclear weapons: F11, Orders. The first use costs score and nearly every neutral friend, and the enemy will answer.", notice);
         }
         foreach (string side in new[] { CampaignScore.Blue, CampaignScore.Red })
             if (!rules.Open(side) && Losing(state, side) && (Armed(state, side) || !Player(state, side) && Boats(sim, state, side).Any()))
@@ -573,7 +573,7 @@ internal static class WorldNuclear
 
     private static string LockWords(object state) => NuclearRules.Never ? "They stay locked on both sides: NuclearRelease=0 in sest_runtime.ini." :
         "They are released when the enemy uses his first, or when our war will is down to " + Math.Round(NuclearRules.LosingShare * 100) + " % of what it was and below the enemy's." +
-        (NuclearAuthority.May(state) ? " Your rank lets you release them yourself: F11, Nuclear." : NuclearAuthority.Words(state) is string rank ? " In a Career you can release them yourself from the rank of " + rank + "." : "");
+        (NuclearAuthority.May(state) ? " Your rank lets you release them yourself: F11, Orders." : NuclearAuthority.Words(state) is string rank ? " In a Career you can release them yourself from the rank of " + rank + "." : "");
 
     private static string CostWords(object state, string side)
     {
