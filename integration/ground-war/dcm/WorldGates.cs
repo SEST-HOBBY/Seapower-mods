@@ -21,6 +21,7 @@ internal static partial class WorldGround
 {
     internal static bool WantGates = true; // GroundGates in sest_runtime.ini
     internal static string Commanders = "1"; // GroundCommanders: who sends help to what it took
+    internal static bool Trains = true;      // GroundCommandersRail: the commanders load trains
     internal const double Hears = 1 / 3.0, StationKm = 40;
 
     private static FieldInfo simDetection, detectionNav, groupId;

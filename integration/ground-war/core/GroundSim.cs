@@ -658,6 +658,16 @@ internal sealed partial class GroundSim
     internal Func<string, bool> Helps = side => true;
     private const double Thin = 1.5;
 
+    // They take the train where it brings the troops there sooner than the road, loading included, or where the road is too
+    // long (ini GroundCommandersRail, WorldGround.cs).
+    internal Func<string, bool> Trains = side => true;
+    private bool ByRail(Place from, Place to, string side, int n, int arms, bool road)
+    {
+        if (!Trains(side) || Spot(from, true) == null || from.Km(to) < 100) return false; // loading a train takes longer than such a drive
+        var rail = Look(from, to, side, GroundWar.Rail, n, arms, 0, now);
+        return rail.No == null && rail.Hours <= PlanHours && (!road || rail.Whole < Look(from, to, side, GroundWar.Road, n, arms, 0, now).Whole);
+    }
+
     // A base of the campaign keeps the garrison it has, whoever is sent there; a place that was taken has who stands in it.
     private bool Reinforce(string side)
     {
@@ -674,7 +684,7 @@ internal sealed partial class GroundSim
             foreach (var b in from.Where(b => b.Id != p.Id && Math.Abs(b.Lat - p.Lat) < 4.1 && b.Km(p) < PlanKm).OrderBy(b => b.Km(p)).Take(2))
             {
                 int n = Math.Min(2, (int)(Ready(b) - OfDivisions(b)));
-                foreach (string way in new[] { GroundWar.Road, GroundWar.Lift })
+                foreach (string way in new[] { ByRail(b, p, side, n, 0, true) ? GroundWar.Rail : GroundWar.Road, GroundWar.Lift })
                 {
                     var o = Look(b, p, side, way, n, 0, 0, now); if (o.No != null || o.Risk > 0.2 || o.Muster + o.Hours > Math.Min(hours, PlanHours)) continue;
                     if (Order(b, p, side, way, n, 0, 0, false, now) == null) return true;
@@ -707,7 +717,9 @@ internal sealed partial class GroundSim
             double garrison = GroundWar.Defence(Stand(p), War.At(p.Id)?.Supply ?? 1); int most = (int)Math.Min(4, Ready(b) - OfDivisions(b)), arms = Roll("arms " + stamp + p.Id) < 0.5 ? 1 : 0;
             int n = 1; while (n < most && GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.65) n++;
             if (GroundWar.Chance(GroundWar.Attack(n, arms, 1), garrison) < 0.5) continue;
-            if (Way(b, p, side, arms, PlanHours) is GroundRoads.Way way && way.Km < Math.Max(200, b.Km(p) * 2.5)) { if (Order(b, p, side, GroundWar.Road, n, arms, 0, false, now) == null) return Gone(p); continue; }
+            bool road = Way(b, p, side, arms, PlanHours) is GroundRoads.Way way && way.Km < Math.Max(200, b.Km(p) * 2.5);
+            string land = ByRail(b, p, side, n, arms, road) ? GroundWar.Rail : road ? GroundWar.Road : null;
+            if (land != null) { if (Order(b, p, side, land, n, arms, 0, false, now) == null) return Gone(p); continue; }
             // No road: a drop from the air, where few guns are and somebody can reach them afterwards, and not every time.
             if (!Transports(b) || n > 2 || War.Missions.Any(m => m.Side == side && !m.Own && m.Way == GroundWar.Drop) || Roll("drop " + stamp + p.Id) < 0.4) continue;
             int zone = World.Guns(p.Lat, p.Lon, side) > 1 ? 2 : 1;
