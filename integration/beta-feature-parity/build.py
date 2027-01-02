@@ -90,7 +90,8 @@ def main():
              'System.Xml.dll', 'System.Numerics.dll', 'Seapower-Scripts.dll',
              'Noesis.NoesisGUI.dll', 'UniRx.dll', 'UnityEngine.dll', 'UnityEngine.CoreModule.dll',
              'UnityEngine.IMGUIModule.dll', 'UnityEngine.InputLegacyModule.dll',
-             'UnityEngine.ParticleSystemModule.dll']
+             'UnityEngine.ParticleSystemModule.dll',
+             'Unity.Entities.dll', 'Unity.Collections.dll', 'Unity.Mathematics.dll']
     references = [managed / n for n in names]
     references += [core / '0Harmony.dll', core / 'BepInEx.dll', core / 'Mono.Cecil.dll', preloader]
     prefix = [a.dotnet, str(a.compiler.resolve()), '-nologo', '-noconfig', '-nostdlib+',

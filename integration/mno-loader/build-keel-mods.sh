@@ -73,7 +73,7 @@ done
 # The fork flavour's reference set (build-roslyn.ps1), with Anchor Chain's
 # AnchorChain.dll in place of the fork's.
 names="mscorlib netstandard System System.Core System.Xml System.Numerics Seapower-Scripts Noesis.NoesisGUI UniRx UnityEngine
-UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule"
+UnityEngine.CoreModule UnityEngine.IMGUIModule UnityEngine.InputLegacyModule UnityEngine.ParticleSystemModule Unity.Entities Unity.Collections Unity.Mathematics"
 reflist=()
 for n in $names; do reflist+=("managed/$n.dll"); done
 reflist+=("bepinex/core/0Harmony.dll" "bepinex/core/BepInEx.dll" "bepinex/core/Mono.Cecil.dll" "bepinex/plugins/AnchorChain.Preloader.dll"
