@@ -91,7 +91,7 @@ internal static class WorldLandWar
         Api.Hooks(produceFor, typeof(WorldLandWar), nameof(BeforeProduceFor), null, HarmonyId);
         Api.Hooks(produced, typeof(WorldLandWar), nameof(BeforeProduced), null, HarmonyId, nameof(AfterProduced));
         Api.Postfix(homePort, typeof(WorldLandWar), nameof(AfterHomePort), HarmonyId);
-        Api.Log("GCO land war installed: named reinforcements arrive on their days, the player chooses the next free division (F11, Land war), American divisions embark at home");
+        Api.Log("GCO land war installed: named reinforcements arrive on their days, the player chooses the next free division (F11, Orders), American divisions embark at home");
     }
 
     private static bool Gco(object campaign) => !stopped && campaign != null && GcoCampaigns.Is(definitionId.GetValue(definition.GetValue(campaign)) as string);

@@ -1,7 +1,7 @@
 MODERN NAVAL OPERATIONS - RIBBONS AND NATIONAL AWARDS
 SEST-DEV
 
-WORLD OPERATIONS - F11 > SERVICE (BETA)
+WORLD OPERATIONS - F11 > CAMPAIGN (BETA)
 World Operations is part of SEST Runtime, which Keel starts from this
 item's plugins folder (see SEST-PROFILES.txt). 25 fictional world
 awards recognise manual battle service, distinct

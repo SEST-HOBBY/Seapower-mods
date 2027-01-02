@@ -403,7 +403,7 @@ internal static class WorldTutorial
     private static readonly HashSet<string> noted = new HashSet<string>(StringComparer.Ordinal);
     private static object notedState;
     private static int notedStep;
-    private static readonly string[] Tabs = { "overview", "forces", "costs", "service", "land", "nuclear" };
+    private static readonly string[] Tabs = { "situation", "forces", "orders", "costs", "campaign" };
 
     // Postfix on CampaignUI.NoteLessons, which runs while lessons do.
     internal static void AfterNotes(object __0)

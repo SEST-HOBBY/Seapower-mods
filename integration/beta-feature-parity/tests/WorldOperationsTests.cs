@@ -757,7 +757,12 @@ static class WorldOperationsTests
                 string bar; using (var reader = new StreamReader(resource.GetResourceStream())) bar = reader.ReadToEnd();
                 var layout = new XmlDocument(); layout.LoadXml(bar);
                 var economyButton = layout.SelectNodes("//*[local-name()='ToggleButton']").Cast<XmlElement>().Single(x => x.GetAttribute("IsChecked").Contains("EconomyOpen"));
-                Check(economyButton.ParentNode.LocalName == "StackPanel" && layout.SelectNodes("//*[local-name()='Style']").Cast<XmlElement>().Any(x => x.GetAttribute("x:Key") == "ToolButton"), "Map cost shortcut anchors to the captured Economy strip and normal button style");
+                Check(economyButton.ParentNode.LocalName == "StackPanel" && layout.SelectNodes("//*[local-name()='Style']").Cast<XmlElement>().Any(x => x.GetAttribute("x:Key") == "ToolButton"), "The rows of the bar anchor to the captured Economy strip, with the normal button style to fall back on");
+                // CampaignBarRow takes a row's look from Economy, and its place from these two.
+                var rows = economyButton.ParentNode.ChildNodes.OfType<XmlElement>().Where(x => x.LocalName == "ToggleButton").ToList();
+                Check(rows.Any(x => x.GetAttribute("IsChecked").Contains("VictoryOpen")) && rows.Any(x => x.GetAttribute("IsChecked").Contains("FleetOpen")), "Victory and Fleet stand in Economy's strip: the places of War Room and Fly Out");
+                Check(economyButton.GetAttribute("Tag") == "Economy" && economyButton.GetAttribute("Style") != "" && economyButton.SelectSingleNode("./*[local-name()='Grid']/*[local-name()='Path'][@Style]") != null &&
+                    economyButton.SelectNodes("./*[local-name()='ToggleButton.ToolTip']/*[local-name()='StackPanel']/*[local-name()='TextBlock'][@Style]").Count == 2, "Economy is a row with a name, an icon and a tooltip of two lines");
             }
             var xp = (IDictionary)Activator.CreateInstance(fakeState.GetType().GetField("Renown", All).FieldType);
             xp.Add("blue", 299); Set(fakeState, "Renown", xp);
@@ -776,7 +781,7 @@ static class WorldOperationsTests
             Set(fakeState, "AdmiraltyOrders", tasks);
             Func<object> progressView = () => {
                 object page = Activator.CreateInstance(view.GetType(), true);
-                Call(world, "Progression", page, fakeState, revised, "blue"); return page;
+                Call(world, "Progression", page, fakeState, revised, "blue"); Call(world, "Tasks", page, fakeState, revised, "blue"); return page;
             };
             Func<object, string> progressText = page => string.Join("\n", ((IEnumerable)Field(page, "Summary")).Cast<string>().Concat(((IEnumerable)Field(page, "Details")).Cast<string>()));
             object progress = progressView(); string displayed = progressText(progress);
@@ -799,16 +804,16 @@ static class WorldOperationsTests
             sessionType.GetField("_definition", All).SetValue(null, def);
             sessionType.GetProperty("Active", All).GetSetMethod(true).Invoke(null, new object[] { true });
             Check((bool)Call(world, "ReadContext") && (bool)world.GetProperty("StrategicActive", All).GetValue(null, null), "Real captured session getters expose the strategic context");
-            Call(world, "OpenCosts");
-            Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 2 && (bool)world.GetField("shown", All).GetValue(null), "Map shortcut opens cumulative combat costs directly");
+            Call(world, "Open", "Costs");
+            Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 3 && (int)world.GetProperty("OpenTab", All).GetValue(null, null) == 3, "A page opens by its name, and the War Room's row knows that the window is open");
             Call(world, "ToggleMapReport"); Check(!(bool)world.GetField("shown", All).GetValue(null), "F11 closes an open world report");
-            Call(world, "SelectTab", 0); Call(world, "ToggleMapReport");
-            Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 2 && (bool)world.GetField("shown", All).GetValue(null), "F11 opens Costs directly even after using Overview");
+            Call(world, "SelectTab", 1); Call(world, "ToggleMapReport");
+            Check((int)world.GetProperty("Tab", All).GetValue(null, null) == 0 && (bool)world.GetField("shown", All).GetValue(null), "F11 opens the Situation, whatever page was open last");
             Call(world, "ToggleMapReport");
             // The open tab is rebuilt from what it shows, not on a timer: the
             // campaign clock alone never rebuilds it (RU-5, WSA-4).
             world.GetField("ledger", All).SetValue(null, expanded); world.GetField("scope", All).SetValue(null, scope); world.GetField("side", All).SetValue(null, "blue");
-            foreach (int tab in new[] { 0, 1, 2, 3 })
+            foreach (int tab in new[] { 0, 1, 2, 3, 4 })
             {
                 Call(world, "SelectTab", tab);
                 string before = (string)Call(world, "Signature");
@@ -817,11 +822,11 @@ static class WorldOperationsTests
             }
             string service = (string)Call(world, "Signature");
             Call(expanded, "Merge", Events(scope, 400, 1));
-            Check((string)Call(world, "Signature") != service, "A new service-record entry rebuilds the Service tab");
-            Call(world, "SelectTab", 2); string costs = (string)Call(world, "Signature");
+            Check((string)Call(world, "Signature") != service, "A new service-record entry rebuilds the Campaign tab");
+            Call(world, "SelectTab", 3); string costs = (string)Call(world, "Signature");
             Call(expanded, "Merge", Events(scope, 401, 1));
             Check((string)Call(world, "Signature") != costs, "A new battle report rebuilds Combat Costs");
-            object servicePage = Activator.CreateInstance(viewType, true); Call(world, "Service", servicePage);
+            object servicePage = Activator.CreateInstance(viewType, true); Call(world, "Service", servicePage); Call(world, "WhatCounts", servicePage);
             string serviceText = string.Join("\n", ((IEnumerable)Field(servicePage, "Summary")).Cast<string>().Concat(((IEnumerable)Field(servicePage, "Details")).Cast<string>()));
             Check(serviceText.Contains("Admiralty tasks completed: 7 (4 orders, 3 operations)") && serviceText.Contains("each multi-phase operation once when its final phase completes") &&
                 serviceText.Contains("Route Security counts convoy-run operations") && !serviceText.Contains("non-moot"), "Service text states exactly which Admiralty results count");
@@ -832,16 +837,16 @@ static class WorldOperationsTests
             var noLists = new[] { "weapon", "vessel", "aircraft", "land" }.ToDictionary(k => k, k => noList);
             Func<string, string, Dictionary<string, string>> noUnit = (folder, id) => new Dictionary<string, string>();
             world.GetField("mapPrices", All).SetValue(null, rt.GetType("Sest.RuntimeFixes.CombatPrices", true).GetConstructors(All).Single(c => c.GetParameters().Length == 4).Invoke(new object[] { noLists, noList, noUnit, noLists }));
-            foreach (int tab in new[] { 0, 1, 2, 3, 4, 5 })
+            foreach (int tab in new[] { 0, 1, 2, 3, 4 })
             {
                 Call(world, "SelectTab", tab); Call(world, "Signature");
                 object page = Call(world, "View");
                 string all = string.Join("\n", ((IEnumerable)viewType.GetProperty("Lines", All).GetValue(page, null)).Cast<string>());
                 int cards = ((ICollection)Field(page, "Cards")).Count;
-                Check(tab == 2 ? cards == 0 && Field(page, "Sheets") != null : cards >= (tab == 4 || tab == 5 ? 0 : 3), "Tab " + tab + " has its cards or the cost board: " + cards);
+                Check(tab == 3 ? cards == 0 && Field(page, "Sheets") != null : cards >= (tab == 0 || tab == 2 ? 0 : 3), "Tab " + tab + " has its cards or the cost board: " + cards);
                 Check(!all.Contains("SEST") && !all.Contains("assembly") && !all.Contains("native"), "Tab " + tab + " speaks to the player: " + all);
             }
-            Call(world, "SelectTab", 2);
+            Call(world, "SelectTab", 3);
             sessionType.GetProperty("Active", All).GetSetMethod(true).Invoke(null, new object[] { false });
             battleType.GetProperty("Plan", All).GetSetMethod(true).Invoke(null, new[] { plan });
             Check((bool)Call(world, "ReadContext") && !(bool)world.GetProperty("StrategicActive", All).GetValue(null, null), "Battle context survives the author closing the strategic scene");

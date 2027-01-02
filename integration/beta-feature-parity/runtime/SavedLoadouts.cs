@@ -58,7 +58,9 @@ internal static class SavedLoadouts
         catch (Exception ex) { Api.LogFailure("saved ship loadouts unavailable", ex); }
     }
 
-    internal static void Seen(ItemsControl groups)
+    internal static int Count(string unit) => all.Count(s => s.Unit == unit);
+
+    internal static void Seen(ItemsControl groups, Action changed = null)
     {
         if (groups.GetType() != typeof(ItemsControl)) return;
         try
@@ -67,7 +69,7 @@ internal static class SavedLoadouts
             if (!(model is MissionEditorStoresViewModel) && model?.GetType().FullName != CampaignEditor) return;
             if (BindingOperations.GetBinding(groups, ItemsControl.ItemsSourceProperty)?.Path?.Path != "Groups") return;
             if (!(VisualTreeHelper.GetParent(groups) is StackPanel home) || home.Children.OfType<FrameworkElement>().Any(c => Equals(c.Tag, Mark))) return;
-            var bar = new Bar(groups);
+            var bar = new Bar(groups, changed);
             bar.Root.Tag = Mark;
             home.Children.Insert(home.Children.IndexOf(groups), bar.Root);
         }
@@ -222,6 +224,7 @@ internal static class SavedLoadouts
     {
         internal readonly StackPanel Root = ToolUi.Parse<StackPanel>(BarXaml);
         private readonly ItemsControl groups;
+        private readonly Action changed;     // the Loadouts page's list counts the sets
         private readonly ComboBox sets;
         private readonly TextBox name;
         private readonly TextBlock status;
@@ -230,9 +233,9 @@ internal static class SavedLoadouts
         private string shown;
         private bool sure;
 
-        internal Bar(ItemsControl groups)
+        internal Bar(ItemsControl groups, Action changed)
         {
-            this.groups = groups;
+            this.groups = groups; this.changed = changed;
             sets = ToolUi.Find<ComboBox>(Root, "Sets"); name = ToolUi.Find<TextBox>(Root, "Name"); status = ToolUi.Find<TextBlock>(Root, "Status"); delete = ToolUi.Find<Button>(Root, "Delete");
             ToolUi.Typing(name);
             Click(ToolUi.Find<Button>(Root, "Load"), Load);
@@ -305,6 +308,7 @@ internal static class SavedLoadouts
             name.Text = "";
             Fill(saved);
             Say("Saved as " + wanted + ".");
+            changed?.Invoke();
         }
 
         private void Delete()
@@ -319,6 +323,7 @@ internal static class SavedLoadouts
             shown = null;
             Fill(null);
             Say(saved.Name + " is deleted.");
+            changed?.Invoke();
         }
     }
 }

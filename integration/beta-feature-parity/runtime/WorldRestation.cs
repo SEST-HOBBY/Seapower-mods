@@ -11,8 +11,8 @@ namespace Sest.RuntimeFixes;
 
 // GCO Career only: restationing after the campaign has started (owner,
 // 16 Dec 2026: "the ability to go between some starting zones even after
-// game start. like restationing"; chose "Fly out only"). A "Fly Out" button
-// beside Dynamic Campaign Mod's Economy control lists the Career start zones
+// game start. like restationing"; chose "Fly out only"). A "Fly Out" row
+// under Fleet in Dynamic Campaign Mod's left bar lists the Career start zones
 // of the officer's navy, then the allied navies' zones. Choosing one flies
 // the officer out to take command of a group of ours already in that zone
 // (the nearest within 600 nm that fits: a surface group for a task force
@@ -180,7 +180,7 @@ internal static class WorldRestation
         installed = true;
         Api.Hooks(reliefPost, typeof(WorldRestation), nameof(BeforeReliefPost), null, HarmonyId);
         Api.Postfix(tick, typeof(WorldRestation), nameof(Poll), HarmonyId + ".map");
-        Api.Log("GCO restationing installed on Dynamic Campaign Mod " + DcmAttach.Version(a) + ": Fly Out beside Economy in a Global Command Operations Career, " +
+        Api.Log("GCO restationing installed on Dynamic Campaign Mod " + DcmAttach.Version(a) + ": Fly Out under Fleet in a Global Command Operations Career, " +
                 (WaitDays > 0 ? WaitDays.ToString("0.#", CultureInfo.InvariantCulture) + " days between moves" : "no wait between moves") + (GiveOrders ? ", the zone's opening order offered" : ""));
     }
 
@@ -349,11 +349,11 @@ internal static class WorldRestation
         return null;
     }
 
-    // ---- The map: a button beside Economy, a menu in DCM's style -------
+    // ---- The map: a row under Fleet, a menu in DCM's style -------
 
-    private static FrameworkElement view;
-    private static StackPanel strip;
-    private static Button button;
+    // An airliner on its way up.
+    private const string Icon = "M 19.8,4.2 C 20.5,4.9 19.8,6.3 18.7,7.4 L 15.9,10.2 L 18.4,19.7 L 17,21.1 L 12.7,13.4 L 8.8,17.3 L 9.2,20.4 L 8.5,21.1 L 6.4,17.6 L 2.9,15.5 L 3.6,14.8 L 6.7,15.2 L 10.6,11.3 L 2.9,7 L 4.3,5.6 L 13.8,8.1 L 16.6,5.3 C 17.7,4.2 19.1,3.5 19.8,4.2 Z";
+    private static CampaignBarRow row;
     private static double nextProbe;
 
     internal static void Poll()
@@ -375,52 +375,36 @@ internal static class WorldRestation
     private static void Ensure(FrameworkElement current)
     {
         if (NoesisTeardown.InProgress) return;
-        if (ReferenceEquals(view, current) && button != null) return;
+        if (row != null && row.In(current)) return;
         if (Now < nextProbe) return;
         nextProbe = Now + 1;
         Remove();
-        if (current == null || !current.IsLoaded) return;
-        var economy = NativeCombatSurface.Walk(current).OfType<ToggleButton>().FirstOrDefault(b =>
-            BindingOperations.GetBinding(b, ToggleButton.IsCheckedProperty)?.Path?.Path == "EconomyOpen");
-        var parent = economy == null ? null : VisualTreeHelper.GetParent(economy) as StackPanel;
-        if (parent == null) return;
-        var entry = new Button {
-            Name = "SestWorldRestation", Focusable = false, Width = 44f, Height = 44f, Padding = new Thickness(0f),
-            ToolTip = "Fly Out (restation): go to another start zone and take command of a group or an air base already there. Your present ships stay with their commander.",
-            Content = new TextBlock { Text = "Fly\nOut", TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, FontSize = 10f, FontWeight = FontWeight.DemiBold }
-        };
-        if (current.TryFindResource("ToolButton") is Style style) entry.Style = style;
-        entry.Click += Open;
-        parent.Children.Insert(parent.Children.IndexOf(economy) + 1, entry);
-        view = current; strip = parent; button = entry;
-        Api.Log("GCO restationing: Fly Out attached beside Economy");
+        row = CampaignBarRow.Add(current, "SestWorldRestation", "Fly Out", "Take command of a group or an air base in another start zone.",
+            Icon, "FleetOpen", null, Open);
+        if (row != null) Api.Log("GCO restationing: Fly Out attached " + (row.IsRow ? "under Fleet" : "as a box under Economy"));
     }
 
     internal static void Remove()
     {
-        if (!NoesisTeardown.InProgress && button != null)
-        {
-            button.Click -= Open;
-            if (button.ContextMenu != null) { button.ContextMenu.IsOpen = false; button.ContextMenu = null; }
-            strip?.Children.Remove(button);
-        }
-        button = null; strip = null; view = null;
+        if (!NoesisTeardown.InProgress && row?.Button.ContextMenu is ContextMenu menu) { menu.IsOpen = false; row.Button.ContextMenu = null; }
+        row?.Remove();
+        row = null;
     }
 
-    private static void Open(object sender, RoutedEventArgs args)
+    private static void Open(CampaignBarRow from)
     {
-        args.Handled = true;
-        if (stopped || button == null || view == null) return;
+        from.Lit(false);
+        if (stopped) return;
         try
         {
             object sim = V(session, "Sim");
             object state = V(sim, "State"), catalog = V(sim, "Catalog");
-            var menu = new ContextMenu { Placement = (PlacementMode)8, PlacementTarget = button };
+            var view = from.Button;
+            var menu = new ContextMenu { Placement = PlacementMode.Right, PlacementTarget = view };
             if (view.TryFindResource(typeof(ContextMenu)) is Style menuStyle) menu.Style = menuStyle;
             Style item = view.TryFindResource(typeof(MenuItem)) as Style, separator = null;
             try { separator = view.TryFindResource(MenuItem.SeparatorStyleKey) as Style; } catch (ArgumentException) { }
-            var owner = button;
-            menu.Closed += (s, e) => { if (owner.ContextMenu == menu) owner.ContextMenu = null; };
+            menu.Closed += (s, e) => { from.Lit(false); if (view.ContextMenu == menu) view.ContextMenu = null; };
             menu.Items.Add(Label("FLY OUT", true, item));
             menu.Items.Add(Label("Take command of a group or an air base already in another start zone. Your present ships stay with their commander; your rank and points go with you.", false, item));
             menu.Items.Add(separator == null ? new Separator() : new Separator { Style = separator });
@@ -447,8 +431,9 @@ internal static class WorldRestation
                 }
                 if (zones.Count == 0) menu.Items.Add(Label("This campaign has no start zones for your side.", false, item));
             }
-            button.ContextMenu = menu;
+            view.ContextMenu = menu;
             menu.IsOpen = true;
+            from.Lit(menu.IsOpen);
         }
         catch (Exception ex) { Stop(ex); }
     }

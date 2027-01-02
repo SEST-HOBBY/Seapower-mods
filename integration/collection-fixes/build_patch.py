@@ -1982,10 +1982,11 @@ ENGLISH_STORE_NAMES = {
 # The rest of the author's line is kept. The build stops when the author changes the line.
 MISNAMED_STORES = {
     # There is no powered GBU-32: Boeing's Powered JDAM / JDAM LR is the GBU-75, with a 500 lb warhead.
+    # This round homes by radar, so it stands for the maritime strike version Boeing plans (no designation of its own).
     "mq28_gbu-32": ("3855033344",
         "GBU-32(V)2/B JDAM-LR,Powered JDAM,Long-Range Cruise Bomb,1000-lb Boeing PJDAM turbojet-powered "
         "Long-Range penetrator weapon with",
-        "GBU-75/B JDAM-LR,Powered JDAM,Long-Range Cruise Bomb,Boeing's turbojet-powered JDAM with a 500-lb warhead and"),
+        "GBU-75/B JDAM-LR,Maritime Strike,Long-Range Cruise Bomb,Boeing's turbojet-powered JDAM with a 500-lb warhead and"),
 }
 MISNAMED_LOADOUTS = {
     "Heavy_JDAM": ("3855033344", "1x GBU-32 JDAM-LR", "1x GBU-75 JDAM-LR"),

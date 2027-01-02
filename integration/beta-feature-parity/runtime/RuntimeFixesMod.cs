@@ -12,7 +12,7 @@ namespace Sest.RuntimeFixes;
 [ACPlugin("io.github.sest-hobby.runtime-fixes", "SEST Runtime Fixes Beta", RuntimeFixesMod.Version, null, null)]
 public sealed class RuntimeFixesMod : IAnchorChainMod
 {
-	internal const string Version = "1.38.0";
+	internal const string Version = "1.39.0";
 
 	public void TriggerEntryPoint()
 	{
@@ -359,7 +359,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// strike; SpaceWeapons=0 keeps satellites from being shot down;
 			// SpaceNuclearBurst=0 takes out the nuclear burst in orbit.
 			// WorldSpaceEnemyLooks=1 (default 0): in campaigns begun from now on
-			// the enemy has to find the player's ships; F11, Space changes it.
+			// the enemy has to find the player's ships; F11, Campaign changes it.
 			WorldSpace.Stations = Policy.TextOption(lines, "WorldSpaceStations", "1") == "1";
 			WorldSpace.EnemyHunts = Policy.TextOption(lines, "WorldSpaceEnemyLooks", "0") == "1";
 			// SpaceChinaLooks: China's radar satellites, and as many with a
@@ -373,7 +373,7 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// (SpaceView.cs, SpaceViewRules.cs).
 			if (Policy.TextOption(lines, "SpaceView", "1") == "1") SpaceView.Start(assembly);
 			// Default on: WorldCalm=0 in [Runtime] takes the row "Pace" off GCO's
-			// first page and the choices off F11, Situation: every contact stops
+			// first page and the choices off F11, Campaign: every contact stops
 			// the clock, as in Dynamic Campaign Mod (WorldCalm.cs, CalmRules.cs).
 			// WorldCalmChosen=1 (default 0) has the row say "Calm" from the start.
 			// Needs WorldScore, which keeps its record.
@@ -383,6 +383,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// Situation (WorldZones.cs, ZoneRules.cs). Needs WorldCalm, whose page
 			// shows them, and WorldScore, which keeps their record.
 			if (Policy.TextOption(lines, "WorldZones", "1") == "1") WorldZones.Start(assembly);
+			// Default on: WorldRulesFixed=0 in [Runtime] leaves the eight settings
+			// that change GCO's war open for the whole campaign, and not for its
+			// first three days only (WorldRules.cs).
+			WorldRules.On = Policy.TextOption(lines, "WorldRulesFixed", "1") == "1";
 			// Default on: WorldSkip=0 in [Runtime] takes "Forward a day" and "Go
 			// on" off Dynamic Campaign Mod's fast-forward menu in GCO (WorldSkip.cs).
 			if (Policy.TextOption(lines, "WorldSkip", "1") == "1") WorldSkip.Start(assembly);
@@ -409,6 +413,10 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			WorldSites.On = Policy.TextOption(lines, "WorldSites", "1") == "1";
 			WorldLand.Memo = Policy.TextOption(lines, "SeaLaneMemo", "1") == "1";
 			if (Policy.TextOption(lines, "WorldLand", "1") == "1") WorldLand.Start(assembly);
+			// Default on: WorldPlanning=0 in [Runtime] leaves the computer's planning
+			// rounds in GCO looking for group patterns GCO does not have, which
+			// holds the map every half hour of campaign time (WorldPlanning.cs).
+			if (Policy.TextOption(lines, "WorldPlanning", "1") == "1") WorldPlanning.Start(assembly);
 			// Default on: WorldLift=0 in [Runtime] leaves a Global Command
 			// Operations campaign with Dynamic Campaign Mod's own airlift, which
 			// finds an airfield for two of its depots only, and its choice of
@@ -792,6 +800,13 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// two steps, so that the clock keeps up (ClockCatchUp.cs).
 			// ClockCatchUp=0 = as the game has it. Never throws.
 			ClockCatchUp.Start(assembly, Policy.TextOption(lines, "ClockCatchUp", "2"));
+			// Default on (owner, 2 Jan 2027: "Smooth the gameplay through high time
+			// warp"): slow frames from 4x to 10x make fewer, longer steps, none
+			// longer than the game's own at 20x (WarpSteps.cs), and the unit
+			// classes a contact can be are worked out once for each signature
+			// (ContactClasses.cs). 0 = as the game has them. Neither throws.
+			WarpSteps.Start(assembly, Policy.TextOption(lines, "WarpSteps", "1") == "1");
+			ContactClasses.Start(assembly, Policy.TextOption(lines, "ContactClasses", "1") == "1");
 			// Default on (owner, 19 Dec 2026: "MNO's own modern network"): modern
 			// missiles with a link in flight follow the live contacts of their
 			// side (MissileNetwork.cs, MissileNetworkRules.cs). NetworkGuidance=0
@@ -839,6 +854,11 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			if (Policy.TextOption(lines, "LauncherShare", "1") == "1") LauncherShare.Start(assembly);
 			if (Policy.TextOption(lines, "SavedLoadouts", "1") == "1") SavedLoadouts.Start();
 			if (Policy.TextOption(lines, "OwnAircraftLoadouts", "1") == "1") OwnAirLoads.Start(assembly);
+			// Off until it has been seen in the game (owner, 2 Jan 2027: "mix and
+			// match a loadout" in the Encyclopedia): "Build a loadout" on the main
+			// menu's Encyclopedia, on the aircraft itself (EncyclopediaLoads.cs).
+			// Needs OwnAircraftLoadouts. Never throws.
+			if (Policy.TextOption(lines, "EncyclopediaLoadouts", "0") == "1") EncyclopediaLoads.Start(assembly);
 			// Default on (owner, 19 Dec 2026: the topo overlay the same in the
 			// campaign's task force planner and in battle): R.A.T.S. Topographic
 			// Map also draws on the planning maps (campaign Task Force map, DCM's
@@ -940,6 +960,14 @@ public sealed class RuntimeFixesMod : IAnchorChainMod
 			// CAMPAIGNS opens GCO's first page (GcoMenu.cs). GcoMenuButton=0 leaves
 			// the menu as it is. Never throws.
 			GcoMenu.Start(assembly, Policy.TextOption(lines, "GcoMenuButton", "1") == "1");
+			// LOADOUTS on the main menu: the player's own aircraft loadouts and saved
+			// ship loadouts without a mission (LoadoutsPage.cs). After the two it
+			// shows. LoadoutsMenuButton=0 leaves the menu as it is.
+			LoadoutsPage.Start(assembly, Policy.TextOption(lines, "LoadoutsMenuButton", "1") == "1");
+			// Default on (owner, 2 Jan 2027: "for main menu label the encyclopedia as
+			// loadout editor or something alike"). After every part that looks for
+			// that entry. EncyclopediaMenuLabel=0 keeps the game's word.
+			EncyclopediaLoads.Label(assembly, Policy.TextOption(lines, "EncyclopediaMenuLabel", "1") == "1");
 			// Default on (owner, 30 Dec 2026: "Maybe add the custom portraits to
 			// the task force campaigns"): the commander of a Task Force campaign
 			// gets one of MNO's painted faces of their navy in the game's Service

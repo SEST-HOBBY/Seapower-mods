@@ -8,7 +8,7 @@ namespace Mno.Ground;
 
 // A bridge of the world's roads and railways as a target for Dynamic Campaign
 // Mod's own strikes, by the way the missile sites go (MissileSiteStrikes.cs):
-// what the player has picked on F11, Ground or on the road map is in the strike
+// what the player has picked on F11, Orders or on the road map is in the strike
 // menus of ships and aircraft in reach of it. Number -20000 and below.
 internal sealed class BridgeSite : AddedSite
 {
